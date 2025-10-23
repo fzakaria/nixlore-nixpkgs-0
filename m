@@ -1,24 +1,19 @@
-From: "izelnakri" <izelnakri@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] level-zero: Fix NixOS GPU driver lookup
-Date: Wed, 22 Oct 2025 21:20:20 +0000
-Message-ID: <432446.rc2453381445@nixpkgs.nixlore.dev>
-In-Reply-To: <432446.rc2414229571@nixpkgs.nixlore.dev>
-References: <432446@nixpkgs.nixlore.dev> <432446.rc2414229571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
+Date: Thu, 23 Oct 2025 19:16:02 +0000
+Message-ID: <432111.c3438719389@nixpkgs.nixlore.dev>
+In-Reply-To: <432111@nixpkgs.nixlore.dev>
+References: <432111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432446#discussion_r2453381445
-X-GitHub-Login: izelnakri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#issuecomment-3438719389
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/level-zero/setup-hook.sh b/pkgs/by-name/le/level-zero/setup-hook.sh
-> @@ -0,0 +1,7 @@
-> +if [ -d /run/opengl-driver/lib ]; then
-> +  export LD_LIBRARY_PATH="/run/opengl-driver/lib:$LD_LIBRARY_PATH"
-> +fi
-> +
-> +if [ -d /run/opengl-driver-32/lib ]; then
-> +  export LD_LIBRARY_PATH="/run/opengl-driver-32/lib:$LD_LIBRARY_PATH"
+> > Changed default from true to lib.versionAtLeast config.system.stateVersion "25.11"
+> 
+> This may be a good start, but I think it would also be wise to add this change to the release notes as well, just so people will know that this behavior was added.
 
-Done. Please have a look once again @SuperSandro2000 ;)
+Done. Also rebased on top of `master`.
