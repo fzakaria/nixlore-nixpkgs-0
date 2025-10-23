@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asapo-client: init at 25.03.0
-Date: Wed, 22 Oct 2025 08:02:41 +0000
-Message-ID: <443444.c3430941929@nixpkgs.nixlore.dev>
-In-Reply-To: <443444@nixpkgs.nixlore.dev>
-References: <443444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grooveauthor: init at 1.1.3
+Date: Thu, 23 Oct 2025 14:56:03 +0000
+Message-ID: <443511.rc2455450610@nixpkgs.nixlore.dev>
+In-Reply-To: <443511.rc2353200632@nixpkgs.nixlore.dev>
+References: <443511@nixpkgs.nixlore.dev> <443511.rc2353200632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443444#issuecomment-3430941929
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443511#discussion_r2455450610
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/gr/grooveauthor-bin/package.nix b/pkgs/by-name/gr/grooveauthor-bin/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    copyDesktopItems
+> +    makeWrapper
+> +    stdenv.cc.cc
+> +    wrapGAppsHook3
+> +  ];
+> +
+> +  desktopItems = [
+> +    (makeDesktopItem {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5973
+Had to revert this actually. It did not copy the desktop file and using `let desktopItem = …; in` would result in slightly more lines.
