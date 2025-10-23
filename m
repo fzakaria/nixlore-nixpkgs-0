@@ -1,36 +1,30 @@
 From: "drafolin" <derg@drafolin.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teamspeak6-client: 6.0.0-beta3.1 -> 6.0.0-beta3.2
-Date: Thu, 23 Oct 2025 18:26:22 +0000
-Message-ID: <454985.patch.5e37460bba0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] teamspeak6-client: added drafolin to maintainers list
+Date: Thu, 23 Oct 2025 18:26:23 +0000
+Message-ID: <454985.patch.b72e3b389d0b@nixpkgs.nixlore.dev>
 In-Reply-To: <454985@nixpkgs.nixlore.dev>
 References: <454985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454985/commits/5e37460bba0fd3a0e2092eb0a8e7f935f0936fd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454985/commits/b72e3b389d0be6c32fc25c69e7f202ca590f5b07
 X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/teamspeak6-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/teamspeak6-client/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/te/teamspeak6-client/package.nix b/pkgs/by-name/te/teamspeak6-client/package.nix
-index 3f3b138a948f..582f2a470e40 100644
+index 582f2a470e40..fb7ca2a4be55 100644
 --- a/pkgs/by-name/te/teamspeak6-client/package.nix
 +++ b/pkgs/by-name/te/teamspeak6-client/package.nix
-@@ -30,11 +30,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "teamspeak6-client";
--  version = "6.0.0-beta3.1";
-+  version = "6.0.0-beta3.2";
- 
-   src = fetchurl {
-     url = "https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.gz";
--    hash = "sha256-CWKyn49DSWgrkJyYcPwKUz2PBykvFQc1f7G/yvrHbWU=";
-+    hash = "sha256-sZrYGonBw3BgUSExovs8GW5E54vhr3i/VR9eH9/qjWM=";
-   };
- 
-   sourceRoot = ".";
+@@ -119,6 +119,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     license = lib.licenses.teamspeak;
+     mainProgram = "TeamSpeak";
+     maintainers = with lib.maintainers; [
++      drafolin
+       gepbird
+       jojosch
+     ];
