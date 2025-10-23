@@ -1,22 +1,17 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apple-sdk_26: init at 26.0
-Date: Thu, 23 Oct 2025 19:23:01 +0000
-Message-ID: <454747.rc2456901488@nixpkgs.nixlore.dev>
-In-Reply-To: <454747.rc2456028838@nixpkgs.nixlore.dev>
-References: <454747@nixpkgs.nixlore.dev> <454747.rc2456028838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netlify-cli: 19.0.2 -> 23.9.2
+Date: Thu, 23 Oct 2025 19:23:08 +0000
+Message-ID: <454891.r3372164420@nixpkgs.nixlore.dev>
+In-Reply-To: <454891@nixpkgs.nixlore.dev>
+References: <454891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454747#discussion_r2456901488
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454891#pullrequestreview-3372164420
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apple-sdk-26-test/package.nix b/pkgs/by-name/ap/apple-sdk-26-test/package.nix
-> @@ -18,6 +19,7 @@ stdenv.mkDerivation {
->  
->    buildInputs = [
->      apple-sdk_26
-> +    (darwinMinVersionHook "26.0")
+Approved.
 
-correct, amended
+Reviewed-by: roberth <roberth@users.noreply.github.com>
