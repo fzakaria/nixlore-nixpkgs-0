@@ -1,15 +1,22 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fstar:_2025.08.07_=E2=86=92_2025.10.06?=
-Date: Thu, 23 Oct 2025 07:46:32 +0000
-Message-ID: <454454.merged.1761205592@nixpkgs.nixlore.dev>
-In-Reply-To: <454454@nixpkgs.nixlore.dev>
-References: <454454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iio-niri: init at 1.2.1
+Date: Thu, 23 Oct 2025 08:02:40 +0000
+Message-ID: <454551.rc2454268768@nixpkgs.nixlore.dev>
+In-Reply-To: <454551.rc2454098474@nixpkgs.nixlore.dev>
+References: <454551@nixpkgs.nixlore.dev> <454551.rc2454098474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454454
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551#discussion_r2454268768
+X-GitHub-Login: Zhaith-Izaliel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f161de9446939fdb13c53037878978b40b40520d.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -240,6 +240,7 @@
+>    ./programs/iay.nix
+>    ./programs/iftop.nix
+>    ./programs/iio-hyprland.nix
+> +  ./programs/iio-niri.nix
+
+Do I need to squash the commit of the release note with the nixos module commit or should it be a separate one?
