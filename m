@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-pinyin-completion-rs: 0.3.2 -> 1.0.0
+Subject: Re: [PATCH 0/1] postgresqlPackages.pointcloud: init at 1.2.5
 Date: Thu, 23 Oct 2025 18:31:37 +0000
-Message-ID: <454896.c3438531052@nixpkgs.nixlore.dev>
-In-Reply-To: <454896@nixpkgs.nixlore.dev>
-References: <454896@nixpkgs.nixlore.dev>
+Message-ID: <454969.rc2456657134@nixpkgs.nixlore.dev>
+In-Reply-To: <454969@nixpkgs.nixlore.dev>
+References: <454969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454896#issuecomment-3438531052
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454969#discussion_r2456657134
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+> diff --git a/pkgs/servers/sql/postgresql/ext/pointcloud.nix b/pkgs/servers/sql/postgresql/ext/pointcloud.nix
+> @@ -0,0 +1,172 @@
+> [...]
+> +  '';
+> +
+> +  passthru.tests = {
+> +    extension = postgresqlTestExtension {
+> +      inherit (finalAttrs) finalPackage;
+> +      # see https://pgpointcloud.github.io/pointcloud/concepts/schemas.html
+> +      withPackages = [ "postgis" ];
+> +      sql = ''
+
+What about moving it to separate .sql file?
