@@ -1,36 +1,76 @@
-From: "hackeryarn" <artemchernyak@gmail.com>
+From: "artem" <artem@horizoninvestments.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add hackeryarn
-Date: Thu, 23 Oct 2025 00:40:43 +0000
-Message-ID: <454728.patch.51bf164bab2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Python3Packages.darkgraylib: init at 2.4.0
+Date: Thu, 23 Oct 2025 00:40:44 +0000
+Message-ID: <454728.patch.10d795d194d2@nixpkgs.nixlore.dev>
 In-Reply-To: <454728@nixpkgs.nixlore.dev>
 References: <454728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454728/commits/51bf164bab2fb4b5b4693d5bd7bcf5168d487182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454728/commits/10d795d194d287cfbcef10467a733bf09800d74d
 X-GitHub-Login: hackeryarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/darkgraylib/default.nix    | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/darkgraylib/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b22273ebd87..4cb7de14facb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9866,6 +9866,13 @@
-     github = "hacker1024";
-     githubId = 20849728;
-   };
-+  hackeryarn = {
-+    name = "Artem Chernyak";
-+    email = "artem@smallercircles.net";
-+    github = "hackeryarn";
-+    githubId = 827709;
-+    keys = [ { fingerprint = "1385 FB6A 82C2 4630 023E  9AE2 5F62 AEDC 40AE 8C1C"; } ];
+diff --git a/pkgs/development/python-modules/darkgraylib/default.nix b/pkgs/development/python-modules/darkgraylib/default.nix
+new file mode 100644
+index 000000000000..7dc018bc1bf2
+--- /dev/null
++++ b/pkgs/development/python-modules/darkgraylib/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++
++  # dependencies
++  toml,
++}:
++
++buildPythonPackage rec {
++  pname = "darkgraylib";
++  version = "2.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "akaihola";
++    repo = "darkgraylib";
++    tag = "v${version}";
++    hash = "sha256-C5uIHtjrle+HS8gqxAw6pAB1rLN2WL47Aa/MwuvZc6w=";
 +  };
-   hadilq = {
-     name = "Hadi Lashkari Ghouchani";
-     email = "hadilq.dev@gmail.com";
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    toml
++  ];
++
++  meta = {
++    homepage = "https://github.com/akaihola/darkgraylib";
++    description = "Common library for darker and graylint";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ hackeryarn ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 57a9b0966e50..7b2cb34cfb1c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3308,6 +3308,8 @@ self: super: with self; {
+ 
+   darkdetect = callPackage ../development/python-modules/darkdetect { };
+ 
++  darkgraylib = callPackage ../development/python-modules/darkgraylib { };
++
+   dartsim = toPythonModule (
+     pkgs.dartsim.override {
+       pythonSupport = true;
