@@ -1,19 +1,34 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyomo: 6.9.4 -> 6.9.5
-Date: Thu, 23 Oct 2025 14:32:28 +0000
-Message-ID: <454906.r3370279178@nixpkgs.nixlore.dev>
-In-Reply-To: <454906@nixpkgs.nixlore.dev>
-References: <454906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_integrity-scrub:_0.6.5_=E2=86=92_0.6.6;_provide?= =?utf-8?q?_meta.mainProgram?=
+Date: Thu, 23 Oct 2025 14:33:07 +0000
+Message-ID: <454905.c3437360654@nixpkgs.nixlore.dev>
+In-Reply-To: <454905@nixpkgs.nixlore.dev>
+References: <454905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454906#pullrequestreview-3370279178
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454905#issuecomment-3437360654
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jasonxue1 <jasonxue1@users.noreply.github.com>
+Command: `nixpkgs-review pr 454905`
+Commit: `337378e8fc5f69e439fc353460ae4ece07978387`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- integrity-scrub
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- integrity-scrub
