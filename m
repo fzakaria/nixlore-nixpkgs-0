@@ -1,62 +1,43 @@
 From: "kruziikrel13" <dev@michaelpetersen.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] keychron-udev-rules: init at 23-10-2025
-Date: Thu, 23 Oct 2025 04:38:18 +0000
-Message-ID: <454769.patch.6e34ca27418b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/qmk: add keychron support
+Date: Thu, 23 Oct 2025 04:38:19 +0000
+Message-ID: <454769.patch.5cd26d105127@nixpkgs.nixlore.dev>
 In-Reply-To: <454769@nixpkgs.nixlore.dev>
 References: <454769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454769/commits/6e34ca27418bdbc560275f66cacc8771e3e22fe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454769/commits/5cd26d1051279ba434024457cf3dabb67a54a1b6
 X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ke/keychron-udev-rules/package.nix        | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ke/keychron-udev-rules/package.nix
+ nixos/modules/hardware/keyboard/qmk.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ke/keychron-udev-rules/package.nix b/pkgs/by-name/ke/keychron-udev-rules/package.nix
-new file mode 100644
-index 000000000000..374ef9ff2a57
---- /dev/null
-+++ b/pkgs/by-name/ke/keychron-udev-rules/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  udevCheckHook,
-+  writeTextFile,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "keychron-udev-rules";
-+  version = "23-10-2025";
-+
-+  nativeBuildInputs = [ udevCheckHook ];
-+
-+  src = writeTextFile {
-+    name = "69-keychron.rules";
-+    text = ''
-+      KERNEL=="event*", SUBSYSTEM=="input", ENV{ID_VENDOR_ID}=="3434", ENV{ID_INPUT_JOYSTICK}=="*?", ENV{ID_INPUT_JOYSTICK}=""
-+    '';
-+  };
-+
-+  dontConfigure = true;
-+  dontUnpack = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm644 $src $out/lib/udev/rules.d/69-keychron.rules
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Keychron Keyboard Udev Rules, fixes issues with keyboard detection on Linux";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ kruziikrel13 ];
-+  };
-+})
+diff --git a/nixos/modules/hardware/keyboard/qmk.nix b/nixos/modules/hardware/keyboard/qmk.nix
+index 6690deca3506..b3fb02858b1d 100644
+--- a/nixos/modules/hardware/keyboard/qmk.nix
++++ b/nixos/modules/hardware/keyboard/qmk.nix
+@@ -8,15 +8,18 @@
+ let
+   cfg = config.hardware.keyboard.qmk;
+   inherit (lib) mkEnableOption mkIf;
+-
+ in
+ {
+   options.hardware.keyboard.qmk = {
+     enable = mkEnableOption "non-root access to the firmware of QMK keyboards";
++    keychronSupport = mkEnableOption "udev rules for keychron QMK based keyboards";
+   };
+ 
+   config = mkIf cfg.enable {
+-    services.udev.packages = [ pkgs.qmk-udev-rules ];
++    services.udev.packages = [
++      pkgs.qmk-udev-rules
++    ]
++    ++ lib.optionals cfg.keychronSupport [ pkgs.keychron-udev-rules ];
+     users.groups.plugdev = { };
+   };
+ }
