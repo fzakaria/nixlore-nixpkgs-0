@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: more pkgsCross.ucrt64 fixes
-Date: Thu, 23 Oct 2025 08:53:36 +0000
-Message-ID: <449004.r3368875016@nixpkgs.nixlore.dev>
-In-Reply-To: <449004@nixpkgs.nixlore.dev>
-References: <449004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x42-plugins: remove gtk2
+Date: Thu, 23 Oct 2025 09:13:57 +0000
+Message-ID: <448751.c3435890838@nixpkgs.nixlore.dev>
+In-Reply-To: <448751@nixpkgs.nixlore.dev>
+References: <448751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449004#pullrequestreview-3368875016
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448751#issuecomment-3435890838
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has a merge conflict right now. Otherwise LGTM.
+@orivej Could you have a look?
