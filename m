@@ -1,13 +1,13 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
-Date: Thu, 23 Oct 2025 03:47:44 +0000
-Message-ID: <454427.rc2453847162@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 03:56:12 +0000
+Message-ID: <454427.rc2453856202@nixpkgs.nixlore.dev>
 In-Reply-To: <454427.rc2453835259@nixpkgs.nixlore.dev>
 References: <454427@nixpkgs.nixlore.dev> <454427.rc2453835259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#discussion_r2453847162
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#discussion_r2453856202
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,5 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/QtExcel/QXlsx/commit/90d762625750c6b2c73f6cd96b633e9158aed72e.patch";
 
-Interesting. Thank you for the review.
-
-I have made the change, but no hash update was required, even when setting `hash=""` and rebuilding to get an updated hash.
+I was checking to see if `fetchpatch` had been updated to forcibly include `?full_index=1` but that doesn’t seem to be the case.
+Maybe a caching issue?
