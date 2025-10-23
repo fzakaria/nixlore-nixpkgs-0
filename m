@@ -1,38 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python312: 3.12.11 -> 3.12.12
-Date: Thu, 23 Oct 2025 12:13:44 +0000
-Message-ID: <454871.patch.20d75e78e77c@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] [staging-25.05] go_1_24: 1.24.6 -> 1.24.8 (#449799)
+Date: Thu, 23 Oct 2025 12:13:45 +0000
+Message-ID: <454871.patch.9f94d606184f@nixpkgs.nixlore.dev>
 In-Reply-To: <454871@nixpkgs.nixlore.dev>
 References: <454871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/20d75e78e77cccc8df5ede1371008b68167c60c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/9f94d606184fcc19bead78c062f440a0ab8acdb0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.12.12/whatsnew/changelog.html
-
-(cherry picked from commit 236ccf8c358ec7cceb0f6427047a012ac4482d66)
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 6d62a98d4ed8..80dfa7ee545b 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -21,10 +21,10 @@
-         sourceVersion = {
-           major = "3";
-           minor = "12";
--          patch = "11";
-+          patch = "12";
-           suffix = "";
-         };
--        hash = "sha256-wwuyS38emhmxG1WlRkNPdOc5u0wnGj46gP9DgNSfets=";
-+        hash = "sha256-+4WhNBSwKMSboYu9UjwtBVowtWsYuSzkVOosUe3GVsQ=";
-       };
-     };
- 
+[nixlore: commit 9f94d606184fcc19bead78c062f440a0ab8acdb0 is a merge and has no patch of its own.]
