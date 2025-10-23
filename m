@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papilo: 2.4.3 -> 2.4.4
-Date: Thu, 23 Oct 2025 15:39:28 +0000
-Message-ID: <454944.patch.cc176831b79b@nixpkgs.nixlore.dev>
-In-Reply-To: <454944@nixpkgs.nixlore.dev>
-References: <454944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niftyreg: fix build with cmake4
+Date: Thu, 23 Oct 2025 15:40:05 +0000
+Message-ID: <454932.c3437712704@nixpkgs.nixlore.dev>
+In-Reply-To: <454932@nixpkgs.nixlore.dev>
+References: <454932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454944/commits/cc176831b79b389dfc8980d2de8e7a601317174c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454932#issuecomment-3437712704
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/papilo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/papilo/package.nix b/pkgs/by-name/pa/papilo/package.nix
-index 0aac8f0dade3..b1792c608182 100644
---- a/pkgs/by-name/pa/papilo/package.nix
-+++ b/pkgs/by-name/pa/papilo/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "papilo";
--  version = "2.4.3";
-+  version = "2.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "scipopt";
-     repo = "papilo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SsRAwidqvisoDODBLRatVWFw7wGeLUavmPXSlPmD7d8=";
-+    hash = "sha256-VHOwr3uIhurab1zI9FeecBXZIp1ee2pk8fhVak6H0+A=";
-   };
- 
-   # skip SEGFAULT tests
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454932`
+Commit: [`5154bca56e9a68d60c64cc7918b07133733f4f6a`](https://github.com/NixOS/nixpkgs/commit/5154bca56e9a68d60c64cc7918b07133733f4f6a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5154bca56e9a68d60c64cc7918b07133733f4f6a..pull/454932/head))
+Merge: [`d5b1338f908e341af5af7802ecd5188eebc9ded9`](https://github.com/NixOS/nixpkgs/commit/d5b1338f908e341af5af7802ecd5188eebc9ded9)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752601913
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- niftyreg
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
