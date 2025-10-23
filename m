@@ -1,16 +1,27 @@
-From: "mcsimw" <mcsimw@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `readOnlyPkgs` Fails Due to lib.mkIf Definition in `hardware/facter/system.nix`
-Date: Thu, 23 Oct 2025 12:52:28 +0000
-Message-ID: <454884@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.03.2_=E2=86=92_8.04.00?=
+Date: Thu, 23 Oct 2025 12:52:40 +0000
+Message-ID: <454641.rc2455031533@nixpkgs.nixlore.dev>
+In-Reply-To: <454641.rc2455001908@nixpkgs.nixlore.dev>
+References: <454641@nixpkgs.nixlore.dev> <454641.rc2455001908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454884
-X-GitHub-Login: mcsimw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454641#discussion_r2455031533
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-facter does not work in the condition where you are using the readOnlyPkgs nixosModule (part of nixpkgs). I can't rebuild my system unless I  add ` disabledModules = [ "hardware/facter/system.nix" ];` to my configuration. Some check needs to be made to not override hostPlatform when using that module.
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -2245,7 +2245,21 @@ let
+> [...]
+> +                })
+> +              else
+> +                camlp5;
+> +          in
+> +          {
+> +            camlp5 = camlp5_;
+> +          }
+> +        );
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/454884
+Indeed. Thanks. Done.
