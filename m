@@ -1,15 +1,15 @@
-From: "er0k" <er0k@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aws-vault: 7.2.0 -> 7.7.5, switch to maintained fork
-Date: Thu, 23 Oct 2025 18:19:57 +0000
-Message-ID: <454705.c3438484747@nixpkgs.nixlore.dev>
-In-Reply-To: <454705@nixpkgs.nixlore.dev>
-References: <454705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.{clay,openapi3-code-generator}: Add turion as maintainer
+Date: Thu, 23 Oct 2025 18:20:57 +0000
+Message-ID: <454935.c3438488883@nixpkgs.nixlore.dev>
+In-Reply-To: <454935@nixpkgs.nixlore.dev>
+References: <454935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454705#issuecomment-3438484747
-X-GitHub-Login: er0k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454935#issuecomment-3438488883
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not really sure why this is failing on the Darwin builds. I was able to build it locally on an aarch64-darwin machine running macos 15.6.1 :thinking:
+Thanks for stepping up to maintain!
