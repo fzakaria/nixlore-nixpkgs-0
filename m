@@ -1,12 +1,12 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: Encourage use of python3Packages rather than python3.pkgs
-Date: Thu, 23 Oct 2025 14:58:27 +0000
-Message-ID: <439689.rc2455463870@nixpkgs.nixlore.dev>
-In-Reply-To: <439689.rc2427393224@nixpkgs.nixlore.dev>
-References: <439689@nixpkgs.nixlore.dev> <439689.rc2427393224@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 15:00:05 +0000
+Message-ID: <439689.rc2455472484@nixpkgs.nixlore.dev>
+In-Reply-To: <439689.rc2427395120@nixpkgs.nixlore.dev>
+References: <439689@nixpkgs.nixlore.dev> <439689.rc2427395120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439689#discussion_r2455463870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439689#discussion_r2455472484
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
 > @@ -1913,18 +1899,19 @@ If you need to change a package's attribute(s) from `configuration.nix` you coul
-> [...]
-> +              extension = "tar.bz2";
-> +            };
->            };
-> -        });
-> -      };
-> -    };
-> +        }
-> +      )).python3;
+>  ```nix
+>  {
+>    nixpkgs.config.packageOverrides = super: {
+> -    python3 = super.python3.override {
 
-Good catch.
+I agree.
