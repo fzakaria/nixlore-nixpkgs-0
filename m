@@ -1,21 +1,19 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "brianmcgee" <brianmcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-storagebox-exporter: 0-unstable-2025-07-28 -> 1.0.0
-Date: Thu, 23 Oct 2025 11:03:39 +0000
-Message-ID: <454363.r3369382358@nixpkgs.nixlore.dev>
-In-Reply-To: <454363@nixpkgs.nixlore.dev>
-References: <454363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 23.5 -> 25.0
+Date: Thu, 23 Oct 2025 11:10:53 +0000
+Message-ID: <454283.c3436367931@nixpkgs.nixlore.dev>
+In-Reply-To: <454283@nixpkgs.nixlore.dev>
+References: <454283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454363#pullrequestreview-3369382358
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454283#issuecomment-3436367931
+X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@bobvanderlinden I don't think everything we need was merged upstream.  
 
-LGTM, thank you for the patch and the software itself :D
+It's not clear to me why the override was removed, or nixos-facter would be failing to build with hwinfo being updated (we currently don't rely on it directly).
 
-PS. I made a typo on the meta.homepage field when I introduced the package (s/storage-/storagebox/), if you want to fix this in this PR feel free, otherwise I'll open a follow-up PR for this typo fix.
-
-Reviewed-by: Erethon <Erethon@users.noreply.github.com>
+I've created this issue to have a look at the latest state of upstream https://github.com/nix-community/nixos-facter/issues/218
