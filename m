@@ -1,25 +1,39 @@
-From: "Acture" <Acture@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flang: update support and add flang-rt
-Date: Thu, 23 Oct 2025 10:02:39 +0000
-Message-ID: <452306.c3436103943@nixpkgs.nixlore.dev>
-In-Reply-To: <452306@nixpkgs.nixlore.dev>
-References: <452306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] haskellPackages: stackage LTS 24.12 -> LTS 24.16
+Date: Thu, 23 Oct 2025 10:16:15 +0000
+Message-ID: <452254.c3436154743@nixpkgs.nixlore.dev>
+In-Reply-To: <452254@nixpkgs.nixlore.dev>
+References: <452254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#issuecomment-3436103943
-X-GitHub-Login: Acture
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452254#issuecomment-3436154743
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > > Is there any way to extend the build time for ci so it doesn’t get cancelled?
-> > > 
-> > > 
-> > > For ofborg, there's a way but I haven't seen much success in people asking for the time to be raised.
-> > 
-> > 
-> > Do you think it's better to leave cc-wrapper untouched for now? So envs and most pkgs don't have to be rebuilt
-> 
-> No, it's fine if things timeout because Ofborg isn't reliable. We mostly care if it builds on Hydra and doesn't cause a channel blocker.
+We have a lot of the following eval errors on the branch right now:
 
-Is there anything that I could do to help move this forward?
+```
+in job ‘pkgsCross.ghcjs.haskell.packages.ghc912.ghc.x86_64-linux’:
+error:
+       … while calling the 'deepSeq' builtin
+         at /nix/store/6d9p4yficzywbpgg3pbr3m1xmqw2zbvf-source/lib/customisation.nix:490:35:
+          489|     in
+          490|     if drv == null then null else deepSeq drv' drv';
+             |                                   ^
+          491|
+
+       … while evaluating the attribute 'outPath'
+         at /nix/store/6d9p4yficzywbpgg3pbr3m1xmqw2zbvf-source/lib/customisation.nix:479:13:
+          478|           value = commonAttrs // {
+          479|             outPath = output.outPath;
+             |             ^
+          480|             drvPath = output.drvPath;
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: no C compiler provided for this platform
+```
+
+These are also present on `master`.
