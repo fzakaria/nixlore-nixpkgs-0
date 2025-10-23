@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-biome: 0.10.5 -> 0.10.6
-Date: Thu, 23 Oct 2025 21:17:33 +0000
-Message-ID: <455028.patch.f43d3a5fd107@nixpkgs.nixlore.dev>
-In-Reply-To: <455028@nixpkgs.nixlore.dev>
-References: <455028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apple-sdk_26: init at 26.0
+Date: Thu, 23 Oct 2025 21:21:22 +0000
+Message-ID: <454747.r3372796501@nixpkgs.nixlore.dev>
+In-Reply-To: <454747@nixpkgs.nixlore.dev>
+References: <454747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455028/commits/f43d3a5fd10760ab66466af5e590503f6a1f5587
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454747#pullrequestreview-3372796501
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-index 829393d9bec0..d189ce665f8f 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "Biome (JS/TS) wrapper plugin";
--  hash = "sha256-GHl8Uo2U6K1yirfjwuD43ixkVtGdbZ2qxk0cySRLXys=";
-+  hash = "sha256-Ht63tW4FqykpuNlWtyw3cHD2HXs0b6U6Zo9Rd9AXqD8=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "biome";
-@@ -16,6 +16,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-biome";
-   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
--  url = "https://plugins.dprint.dev/biome-0.10.5.wasm";
--  version = "0.10.5";
-+  url = "https://plugins.dprint.dev/biome-0.10.6.wasm";
-+  version = "0.10.6";
- }
+Thank you!
+
+Your next task is to rewrite the entire `stdenv` bootstrap.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
