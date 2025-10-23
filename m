@@ -1,24 +1,20 @@
 From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] miniflux: 2.2.13 -> 2.2.14
-Date: Thu, 23 Oct 2025 19:34:07 +0000
-Message-ID: <454793.rc2456953672@nixpkgs.nixlore.dev>
-In-Reply-To: <454793.rc2456799309@nixpkgs.nixlore.dev>
-References: <454793@nixpkgs.nixlore.dev> <454793.rc2456799309@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 19:34:18 +0000
+Message-ID: <454793.rc2456954792@nixpkgs.nixlore.dev>
+In-Reply-To: <454793.rc2456838916@nixpkgs.nixlore.dev>
+References: <454793@nixpkgs.nixlore.dev> <454793.rc2456838916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454793#discussion_r2456953672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454793#discussion_r2456954792
 X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/miniflux.nix b/nixos/tests/miniflux.nix
-> @@ -81,7 +81,7 @@ in
->            '';
->          };
->          systemd.services.postgresql-setup.postStart = lib.mkAfter ''
-> -          psql -tAd miniflux -c 'CREATE EXTENSION hstore;'
-> +          psql -tAd miniflux -c 'DROP EXTENSION IF EXISTS hstore;'
->          '';
+> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+> @@ -22,7 +22,7 @@ let
+>    pgbin = "${config.services.postgresql.package}/bin";
+>    preStart = pkgs.writeScript "miniflux-pre-start" ''
 
-Makes sense. Removed.
+Added comment.
