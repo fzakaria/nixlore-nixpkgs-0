@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaml-language-server: 1.18.0 -> 1.19.2
-Date: Thu, 23 Oct 2025 15:09:16 +0000
-Message-ID: <453198.c3437538847@nixpkgs.nixlore.dev>
-In-Reply-To: <453198@nixpkgs.nixlore.dev>
-References: <453198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glauth: 2.3.2 -> 2.4.0
+Date: Thu, 23 Oct 2025 16:54:23 +0000
+Message-ID: <453419.merged.1761238463@nixpkgs.nixlore.dev>
+In-Reply-To: <453419@nixpkgs.nixlore.dev>
+References: <453419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453198#issuecomment-3437538847
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453419
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5977
+Merged into master as e026eee5d388114dd0bb02a19acdd7d7b55a4a8d.
