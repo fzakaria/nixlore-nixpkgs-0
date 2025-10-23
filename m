@@ -1,67 +1,61 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: fix build determinism
-Date: Thu, 23 Oct 2025 14:37:05 +0000
-Message-ID: <454750.c3437384096@nixpkgs.nixlore.dev>
-In-Reply-To: <454750@nixpkgs.nixlore.dev>
-References: <454750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] tome4: fix build, modernize
+Date: Thu, 23 Oct 2025 14:39:26 +0000
+Message-ID: <454928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454750#issuecomment-3437384096
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454928
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Closes https://github.com/NixOS/nixpkgs/issues/368887
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Hydra: https://hydra.nixos.org/build/309188854
 
-Command: `nixpkgs-review pr 454750`
-Commit: [`9a2c712f1c90d42e42a57ff0590591aa11e46a58`](https://github.com/NixOS/nixpkgs/commit/9a2c712f1c90d42e42a57ff0590591aa11e46a58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a2c712f1c90d42e42a57ff0590591aa11e46a58..pull/454750/head))
-Merge: [`cce182ed1ef97fe2bdce1b989de2f1a800791343`](https://github.com/NixOS/nixpkgs/commit/cce182ed1ef97fe2bdce1b989de2f1a800791343)
+Early ZHF if you will...
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18750211822
+Further steps: look into unvendoring. The vendored dependencies seem to be incompatible with nixpkgs ones though, possibly because they have been modified to be custom to t-engine.
 
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 4 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- cve-bin-tool
-- cve-bin-tool.dist
-- google-cloud-sdk
-- google-cloud-sdk-gce
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cve-bin-tool
-- cve-bin-tool.dist
-- google-cloud-sdk
-- google-cloud-sdk-gce
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- cve-bin-tool
-- cve-bin-tool.dist
-
-  :white_check_mark: 1 package built:
-
-- google-cloud-sdk
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- cve-bin-tool
-- cve-bin-tool.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 1 package built:
-
-- google-cloud-sdk
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454928
+base-commit: ddd7747c41a3d12106c6a8d9c81720e13460b761
