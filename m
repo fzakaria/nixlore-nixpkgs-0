@@ -1,24 +1,28 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Thu, 23 Oct 2025 22:23:32 +0000
-Message-ID: <432957.rc2457631833@nixpkgs.nixlore.dev>
-In-Reply-To: <432957.rc2410536978@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev> <432957.rc2410536978@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 22:29:11 +0000
+Message-ID: <432957.c3439492432@nixpkgs.nixlore.dev>
+In-Reply-To: <432957@nixpkgs.nixlore.dev>
+References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2457631833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#issuecomment-3439492432
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/special/buildenv.section.md b/doc/build-helpers/special/buildenv.section.md
-> @@ -0,0 +1,65 @@
-> +# buildEnv {#sec-buildEnv}
-> +
-> +`buildEnv` constructs a derivation containing directories and symbolic links,
-> +which resembles the profile layout where a list of derivations or store paths are installed.
 
-How about we come up with a description that alludes to both profiles and environments, acknowledging common usage to construct "environments" and its historic similarity to `nix-env`?
+> Requesting changes for:
+> 
+> 1. The questions I have about `pname`, `version`, and `name`.
 
-It would be good if we used similar terminology to the nix manual, but I don't think perfecting the description should block the PR.
+I think that is addressed by https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2457597814
+
+> 2. The situation with `derivationArgs` priority and overlap.
+
+I can't find that discussion thread 👀 
+
+> Beyond that, it would be so much easier to ✅ this PR with tests.
+
+I agree, having tests in place (ideally separately and before this PR) would make this much easier to review.
