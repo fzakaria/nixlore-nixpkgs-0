@@ -1,36 +1,31 @@
 From: "Lily Ballard" <lily@ballards.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] maintainers: add lilyball
-Date: Thu, 23 Oct 2025 09:51:31 +0000
-Message-ID: <454837.patch.8b45a0a4f0ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] macvim: add lilyball as maintainer
+Date: Thu, 23 Oct 2025 09:51:32 +0000
+Message-ID: <454837.patch.f20cb87b0a86@nixpkgs.nixlore.dev>
 In-Reply-To: <454837@nixpkgs.nixlore.dev>
 References: <454837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837/commits/8b45a0a4f0cea1b9c9e932aca579e75afbac0eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837/commits/f20cb87b0a864f5cfb7af71fbab7e31ae470ec2f
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/editors/vim/macvim.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0948524fc6a4..dd68132569b4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14728,6 +14728,13 @@
-     githubId = 54189319;
-     name = "Lilly Cham";
-   };
-+  lilyball = {
-+    email = "lily@ballards.net";
-+    github = "lilyball";
-+    githubId = 714;
-+    matrix = "@esperlily:matrix.org";
-+    name = "Lily Ballard";
-+  };
-   limeytexan = {
-     email = "limeytexan@gmail.com";
-     github = "limeytexan";
+diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+index 668604968f72..943fd5b3b29e 100644
+--- a/pkgs/applications/editors/vim/macvim.nix
++++ b/pkgs/applications/editors/vim/macvim.nix
+@@ -242,7 +242,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Vim - the text editor - for macOS";
+     homepage = "https://macvim.org/";
+     license = licenses.vim;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ lilyball ];
+     platforms = platforms.darwin;
+     hydraPlatforms = [ ]; # hydra can't build this as long as we rely on Xcode and sandboxProfile
+     knownVulnerabilities = [
