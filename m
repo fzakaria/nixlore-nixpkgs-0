@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: nextcloud-client
-Date: Thu, 23 Oct 2025 17:54:47 +0000
-Message-ID: <454970.reopened.1761242087@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 17:54:53 +0000
+Message-ID: <454970.closed.1761242093@nixpkgs.nixlore.dev>
 In-Reply-To: <454970@nixpkgs.nixlore.dev>
 References: <454970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed as a duplicate.
