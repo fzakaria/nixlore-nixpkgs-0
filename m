@@ -1,51 +1,71 @@
-From: "Larsianer" <lars@feilberg.de>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.sws12500: init at 1.6.6
-Date: Thu, 23 Oct 2025 19:05:58 +0000
-Message-ID: <454998.patch.c7b369c0084b@nixpkgs.nixlore.dev>
-In-Reply-To: <454998@nixpkgs.nixlore.dev>
-References: <454998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: CPUAccounting is deprecated
+Date: Thu, 23 Oct 2025 19:07:36 +0000
+Message-ID: <454999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454998/commits/c7b369c0084b894a1d3a03fb7575b7321ee7d1e3
-X-GitHub-Login: Larsianer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454999
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/sws12500/package.nix    | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/sws12500/package.nix
+systemd 258 has the following changes noted in systemd.resource-control(5):
 
-diff --git a/pkgs/servers/home-assistant/custom-components/sws12500/package.nix b/pkgs/servers/home-assistant/custom-components/sws12500/package.nix
-new file mode 100644
-index 000000000000..b74741f3873b
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/sws12500/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildHomeAssistantComponent,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "schizza";
-+  domain = "sws12500";
-+  version = "1.6.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "schizza";
-+    repo = "sws-12500-custom-component";
-+    tag = "v${version}";
-+    hash = "sha256-AH2ljZcsCXBZmmJc+97U03X2jqJlWQQTl9fmcGBtyrA=";
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/schizza/sws-12500-custom-component/releases/tag/${src.tag}";
-+    description = "Integrates your Sencor SWS 12500 or 16600, GARNI, BRESSER weather stations seamlessly into Home Assistant";
-+    homepage = "https://github.com/schizza/sws-12500-custom-component";
-+    maintainers = with lib.maintainers; [ larsianer ];
-+    license = lib.licenses.mit;
-+  };
-+}
+> `CPUAccounting=` setting is deprecated, because it is always available on the unified cgroup hierarchy and such setting has no effect.
+
+This commit removes it from the three services using it directly, as well as one instance of example text.
+
+---
+
+The above is the commit message verbatim.
+It should be noted that this only covers the *nixpkgs* side, as [some upstream units ship those values too](https://github.com/Zygo/bees/issues/327).
+
+This was found in the context of #360426 which was used to run `systemd-analyze verify` against my infrastructure, [uncovering this for the upstream *bees* unit](https://hydra.cloud.bsocat.net/build/507301/nixlog/103).
+I don't use any of the services actually touched in this commit, so a thorough review would be great!
+
+Also please don't backport this change as #427968 was not backported either.
+
+(I'll try to get around to running the NixOS tests ASAP, for now this is entirely untested; this notice is subject to be removed)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454999
+base-commit: f77379335700cdb2d7bfa93e497e8ce5c11c8a7c
