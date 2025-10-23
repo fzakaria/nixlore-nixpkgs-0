@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] Merge staging-next-25.05 into staging-25.05
-Date: Thu, 23 Oct 2025 12:12:43 +0000
-Message-ID: <454871.patch.6d7c15152264@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] jdk11: 11.0.28+6 -> 11.0.29+5
+Date: Thu, 23 Oct 2025 12:12:44 +0000
+Message-ID: <454871.patch.4280b6769857@nixpkgs.nixlore.dev>
 In-Reply-To: <454871@nixpkgs.nixlore.dev>
 References: <454871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/6d7c1515226442bcdbc2638dc2b165b8df9c51c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/4280b6769857105b3ec960232cee8f7d09ad4f31
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6d7c1515226442bcdbc2638dc2b165b8df9c51c3 is a merge and has no patch of its own.]
+(cherry picked from commit efaef9f99689d58ea69b1e1622ce2887b4581365)
+---
+ pkgs/development/compilers/openjdk/11/source.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/11/source.json b/pkgs/development/compilers/openjdk/11/source.json
+index f6a4db45ee48..ab37d28ec1be 100644
+--- a/pkgs/development/compilers/openjdk/11/source.json
++++ b/pkgs/development/compilers/openjdk/11/source.json
+@@ -1,6 +1,6 @@
+ {
+-  "hash": "sha256-yJljuO6jflh6kbe4ipflPiNDbKvKyA4grMAFu4UCM+Y=",
++  "hash": "sha256-u8SWC0T4rmQVV3TKfEW1/rCT8KWNsL5hZtUW3pXBIfA=",
+   "owner": "openjdk",
+   "repo": "jdk11u",
+-  "rev": "refs/tags/jdk-11.0.28+6"
++  "rev": "refs/tags/jdk-11.0.29+5"
+ }
