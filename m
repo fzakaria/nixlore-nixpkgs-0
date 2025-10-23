@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mplhep-data: 0.0.5 -> 0.1.0
-Date: Thu, 23 Oct 2025 06:54:50 +0000
-Message-ID: <454795.patch.8e1adec4ae3f@nixpkgs.nixlore.dev>
-In-Reply-To: <454795@nixpkgs.nixlore.dev>
-References: <454795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linyaps: fix build for Qt 6.10
+Date: Thu, 23 Oct 2025 06:55:43 +0000
+Message-ID: <454789.c3435432060@nixpkgs.nixlore.dev>
+In-Reply-To: <454789@nixpkgs.nixlore.dev>
+References: <454789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454795/commits/8e1adec4ae3f29bb4d45265f2df06d62d9beb45c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454789#issuecomment-3435432060
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mplhep-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mplhep-data/default.nix b/pkgs/development/python-modules/mplhep-data/default.nix
-index 6f8d0f42716b..0a6ea1f76c7f 100644
---- a/pkgs/development/python-modules/mplhep-data/default.nix
-+++ b/pkgs/development/python-modules/mplhep-data/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "mplhep-data";
--  version = "0.0.5";
-+  version = "0.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "mplhep_data";
-     inherit version;
--    hash = "sha256-TlxOrj5CN2LrPUrVQgYPG+fxIsGKFxZPf8/tz5Q/rH0=";
-+    hash = "sha256-v5zcxlw6nOfY8OMHj/ZZ7z/P3hGeYloPcfIbBu2rxMk=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454789`
+Commit: [`1d6d2d8cad190172d62093559eb1b87edf7ae7b2`](https://github.com/NixOS/nixpkgs/commit/1d6d2d8cad190172d62093559eb1b87edf7ae7b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d6d2d8cad190172d62093559eb1b87edf7ae7b2..pull/454789/head))
+Merge: [`6219404587089cb5753ceb160759af6ff3c203e3`](https://github.com/NixOS/nixpkgs/commit/6219404587089cb5753ceb160759af6ff3c203e3)
+
+Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/18739935052
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- linyaps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- linyaps
