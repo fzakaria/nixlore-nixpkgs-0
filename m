@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twmn: 2025_03_06 -> 2025_10_23
-Date: Thu, 23 Oct 2025 12:49:28 +0000
-Message-ID: <454883.patch.3a83ba5a76c3@nixpkgs.nixlore.dev>
-In-Reply-To: <454883@nixpkgs.nixlore.dev>
-References: <454883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.15.10 -> 0.15.14
+Date: Thu, 23 Oct 2025 12:50:34 +0000
+Message-ID: <454878.c3436754244@nixpkgs.nixlore.dev>
+In-Reply-To: <454878@nixpkgs.nixlore.dev>
+References: <454878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454883/commits/3a83ba5a76c3aab0e7dc9903cd82a0e84c12f226
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454878#issuecomment-3436754244
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/twmn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/twmn/default.nix b/pkgs/applications/misc/twmn/default.nix
-index bdf7ec15c384..4f84bf31bc34 100644
---- a/pkgs/applications/misc/twmn/default.nix
-+++ b/pkgs/applications/misc/twmn/default.nix
-@@ -10,13 +10,13 @@
- 
- mkDerivation rec {
-   pname = "twmn";
--  version = "2025_03_06";
-+  version = "2025_10_23";
- 
-   src = fetchFromGitHub {
-     owner = "sboli";
-     repo = "twmn";
-     tag = version;
--    hash = "sha256-JQhONBcTJUzsKJY6YstC6HB4d/t8vf155/lN4UUv4l4=";
-+    hash = "sha256-/yQtwoolGhtn19I+vus27OjaZgXXfhnWKQi+rUMozCY=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454878`
+Commit: [`c6d501e3c5560825dd3b0a0d48e28014ac9aebe9`](https://github.com/NixOS/nixpkgs/commit/c6d501e3c5560825dd3b0a0d48e28014ac9aebe9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6d501e3c5560825dd3b0a0d48e28014ac9aebe9..pull/454878/head))
+Merge: [`f83c685a8d75cc680111c7a2095df293050cccc1`](https://github.com/NixOS/nixpkgs/commit/f83c685a8d75cc680111c7a2095df293050cccc1)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/18748567999
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opencode
