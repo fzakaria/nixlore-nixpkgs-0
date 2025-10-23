@@ -1,32 +1,51 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/eval/compare/maintainers: simplify `meta.position` predicate
-Date: Thu, 23 Oct 2025 07:54:24 +0000
-Message-ID: <454812.patch.8c669392e7e8@nixpkgs.nixlore.dev>
-In-Reply-To: <454812@nixpkgs.nixlore.dev>
-References: <454812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.83.118 -> 1.83.120
+Date: Thu, 23 Oct 2025 07:56:29 +0000
+Message-ID: <454701.c3435615313@nixpkgs.nixlore.dev>
+In-Reply-To: <454701@nixpkgs.nixlore.dev>
+References: <454701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454812/commits/8c669392e7e88dfb3db75606b6d22543a5e9fcbe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454701#issuecomment-3435615313
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9ea88ca354f8c162b22cf7baf6f714d708eca585)
----
- ci/eval/compare/maintainers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index 854c1f730bda..9f19a4c382eb 100644
---- a/ci/eval/compare/maintainers.nix
-+++ b/ci/eval/compare/maintainers.nix
-@@ -73,7 +73,7 @@ let
-           (lib.unsafeGetAttrPos "pname" drv)
-           (lib.unsafeGetAttrPos "version" drv)
-         ]
--        ++ lib.optionals (drv.meta.position or null != null) [
-+        ++ lib.optionals (drv ? meta.position) [
-           # Use ".meta.position" for cases when most of the package is
-           # defined in a "common" section and the only place where
-           # reference to the file with a derivation the "pos"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454701`
+Commit: [`8bda19030f38d5ea23f58d93eb060d247904995e`](https://github.com/NixOS/nixpkgs/commit/8bda19030f38d5ea23f58d93eb060d247904995e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8bda19030f38d5ea23f58d93eb060d247904995e..pull/454701/head))
+Merge: [`ce53fbfcd1cee60ad0a2f91fe859d151377d1449`](https://github.com/NixOS/nixpkgs/commit/ce53fbfcd1cee60ad0a2f91fe859d151377d1449)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18741340016
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- brave
