@@ -1,33 +1,15 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gepetto-viewer-corba: clean
-Date: Thu, 23 Oct 2025 14:17:37 +0000
-Message-ID: <454919.patch.6fc2e5d5b123@nixpkgs.nixlore.dev>
-In-Reply-To: <454919@nixpkgs.nixlore.dev>
-References: <454919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngt: 1.12.3-alpha -> 2.5.0
+Date: Thu, 23 Oct 2025 14:18:15 +0000
+Message-ID: <454888.merged.1761229095@nixpkgs.nixlore.dev>
+In-Reply-To: <454888@nixpkgs.nixlore.dev>
+References: <454888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454919/commits/6fc2e5d5b123cb9813d2481f33825f07ea82c92d
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454888
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gepetto-viewer-corba/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/ge/gepetto-viewer-corba/package.nix b/pkgs/by-name/ge/gepetto-viewer-corba/package.nix
-index c941bb97311e..b73f39144885 100644
---- a/pkgs/by-name/ge/gepetto-viewer-corba/package.nix
-+++ b/pkgs/by-name/ge/gepetto-viewer-corba/package.nix
-@@ -1,10 +1,8 @@
- {
--  boost,
-   cmake,
-   doxygen,
-   fetchFromGitHub,
-   fontconfig,
--  gepetto-viewer,
-   lib,
-   pkg-config,
-   python3Packages,
+Merged into master as 0cfbb4d10f6e813e6e9750fbf5396747cf3b6212.
