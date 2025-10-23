@@ -1,27 +1,21 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ly: 1.1.2 -> 1.2.0
-Date: Thu, 23 Oct 2025 18:04:44 +0000
-Message-ID: <454744.rc2456523676@nixpkgs.nixlore.dev>
-In-Reply-To: <454744.rc2454028099@nixpkgs.nixlore.dev>
-References: <454744@nixpkgs.nixlore.dev> <454744.rc2454028099@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 18:05:18 +0000
+Message-ID: <454744.r3371729115@nixpkgs.nixlore.dev>
+In-Reply-To: <454744@nixpkgs.nixlore.dev>
+References: <454744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454744#discussion_r2456523676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454744#pullrequestreview-3371729115
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-> @@ -5,27 +5,27 @@
-> [...]
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "ly";
-> -  version = "1.1.2";
-> +  version = "1.2.0";
->  
->    src = fetchFromGitea {
->      domain = "codeberg.org";
->      owner = "AnErrupTion";
+Approved.
 
-You need to squash your commits into one. `ly: 1.1.2 -> 1.2.0`
+Please squash the commits into one, otherwise LGTM.
+
+Also we can't backport this to stable (release-25.05) as zig_0_15 is not in stable.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
