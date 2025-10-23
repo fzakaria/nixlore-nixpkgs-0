@@ -1,29 +1,20 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.03.2_=E2=86=92_8.04.00?=
-Date: Thu, 23 Oct 2025 11:31:23 +0000
-Message-ID: <454641.rc2454812316@nixpkgs.nixlore.dev>
-In-Reply-To: <454641.patch.e9fc04cf0f23@nixpkgs.nixlore.dev>
-References: <454641@nixpkgs.nixlore.dev> <454641.patch.e9fc04cf0f23@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/librenms: update config cache
+Date: Thu, 23 Oct 2025 11:34:58 +0000
+Message-ID: <454858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454641#discussion_r2454812316
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-> @@ -14,92 +14,85 @@
-> [...]
-> -        maintainers = with maintainers; [
-> -          vbgl
-> -        ];
-> -      };
-> -    }
-> -  )
-> +    meta = with lib; {
-> +      broken =
+Bot-based backport to `release-25.05`, triggered by a label in #454718.
 
-nice! i feel like throwing is a bit too aggressive
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-maybe we could adopt this in other pkgs?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454858
+base-commit: d5648ca7f1bae7eb75a1022b938abafac19510be
