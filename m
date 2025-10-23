@@ -1,56 +1,56 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 0.15.10 -> 0.15.14
+Subject: [PATCH 1/1] php82Extensions.dom: fix build with libxml 2.15.0
 Date: Thu, 23 Oct 2025 12:36:43 +0000
-Message-ID: <454878.patch.c6d501e3c556@nixpkgs.nixlore.dev>
-In-Reply-To: <454878@nixpkgs.nixlore.dev>
-References: <454878@nixpkgs.nixlore.dev>
+Message-ID: <454879.patch.1f6186dd9ad4@nixpkgs.nixlore.dev>
+In-Reply-To: <454879@nixpkgs.nixlore.dev>
+References: <454879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454878/commits/c6d501e3c5560825dd3b0a0d48e28014ac9aebe9
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454879/commits/1f6186dd9ad4b8836553db163e25ae6ffe39a10f
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sst/opencode/releases/tag/v0.15.11
-https://github.com/sst/opencode/releases/tag/v0.15.12
-https://github.com/sst/opencode/releases/tag/v0.15.13
-https://github.com/sst/opencode/releases/tag/v0.15.14
 ---
- pkgs/by-name/op/opencode/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/top-level/php-packages.nix | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 1d38172673f5..a3def7a3309d 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -22,12 +22,12 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "0.15.10";
-+  version = "0.15.14";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aP0CLHfuF21GXIvBTgs8RWpcCXOwy1oPW2P8jEU/4u4=";
-+    hash = "sha256-K7TmsJm11uDNjN3fUaapM1A01FmHUSfXMiqOzhLzRI8=";
-   };
- 
-   tui = buildGoModule {
-@@ -111,10 +111,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     outputHash =
-       {
--        x86_64-linux = "sha256-iJbflfKwDwKrJQgy5jxrEhkyCie2hsEMmiLf2btE60E=";
--        aarch64-linux = "sha256-wQ+ToXRi+l24WM24PHGCw6acD9cvLDldOv9WvOzHYGU=";
--        x86_64-darwin = "sha256-DyvteSN+mEFZojH8mY4LNQE2C6lCWwrIVbJUFn4lAh0=";
--        aarch64-darwin = "sha256-oICPefgikykFWNDlxCXH4tILdjv4NytgQdejdQBeQ+A=";
-+        x86_64-linux = "sha256-8pJBLNPuF7+wcUCNoI9z68q5Pl6Mvm1ZvIDianLPdHo=";
-+        aarch64-linux = "sha256-zODR/4mcE4Hh3I6Yh8ExUi3WdBttrRBf00ItQ4TmVMU=";
-+        x86_64-darwin = "sha256-ZJFT0qY82UK9jXVMQweXXjZ4ohZLKVJEf+CjfRkJB9E=";
-+        aarch64-darwin = "sha256-0bjdbPXm2TkOEsSyqvPJnFLIzmBJt5SH40hwYutWYBY=";
-       }
-       .${stdenv.hostPlatform.system};
-     outputHashAlgo = "sha256";
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 2e3fe3d68310..fd753977bf87 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -447,14 +447,25 @@ lib.makeScope pkgs.newScope (
+               configureFlags = [
+                 "--enable-dom"
+               ];
+-              patches = lib.optionals (lib.versionAtLeast php.version "8.4") [
+-                # Fix build of ext-dom.
+-                # https://github.com/php/php-src/pull/20023 (will be part of 8.4.14)
+-                (fetchpatch {
+-                  url = "https://github.com/php/php-src/commit/4fe040290da2822c70d3b60d30a2c1256264735d.patch";
+-                  hash = "sha256-hCs59X5gCApXMjU9dKEtgdTJBHYq3BcKr9tlQjRCTIA=";
+-                })
+-              ];
++              patches =
++                lib.optionals (lib.versionAtLeast php.version "8.4") [
++                  # Fix build of ext-dom.
++                  # https://github.com/php/php-src/pull/20023 (will be part of 8.4.14)
++                  (fetchpatch {
++                    url = "https://github.com/php/php-src/commit/4fe040290da2822c70d3b60d30a2c1256264735d.patch";
++                    hash = "sha256-hCs59X5gCApXMjU9dKEtgdTJBHYq3BcKr9tlQjRCTIA=";
++                  })
++                ]
++                ++ lib.optionals (lib.versionOlder php.version "8.3") [
++                  # Fix gh10234 test with libxml 2.15.0
++                  (fetchpatch {
++                    url = "https://github.com/php/php-src/commit/d6e70e705323a50b616ffee9402245ab97de3e4e.patch";
++                    hash = "sha256-Axu09l3uQ83qe30aDsR+Bt29cJiF4mLknwDyQf94vic=";
++                    includes = [
++                      "ext/dom/tests/gh10234.phpt"
++                    ];
++                  })
++                ];
+             }
+             {
+               name = "enchant";
