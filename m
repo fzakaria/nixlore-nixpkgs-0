@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pymitsubishi: 0.3.0 -> 0.4.0, home-assistant-custom-components.mitsubishi: 0.2.0 -> 0.4.0
-Date: Thu, 23 Oct 2025 21:51:08 +0000
-Message-ID: <454836.merged.1761256268@nixpkgs.nixlore.dev>
-In-Reply-To: <454836@nixpkgs.nixlore.dev>
-References: <454836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.92 -> 141.0.3537.99
+Date: Thu, 23 Oct 2025 21:51:14 +0000
+Message-ID: <455001.c3439363981@nixpkgs.nixlore.dev>
+In-Reply-To: <455001@nixpkgs.nixlore.dev>
+References: <455001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454836
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455001#issuecomment-3439363981
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff074ec8ad9c1c73cd649260d314df7c1b9167b1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455001`
+Commit: `0afbc214eef0dce4e39b236d697762a37af9ff8a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microsoft-edge
