@@ -1,23 +1,55 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] birdtray: move to `by-name`, refresh
-Date: Thu, 23 Oct 2025 14:28:03 +0000
-Message-ID: <454840.c3437333553@nixpkgs.nixlore.dev>
-In-Reply-To: <454840@nixpkgs.nixlore.dev>
-References: <454840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: 1.21.9-41 -> 1.21.10-91
+Date: Thu, 23 Oct 2025 14:30:01 +0000
+Message-ID: <454822.c3437343861@nixpkgs.nixlore.dev>
+In-Reply-To: <454822@nixpkgs.nixlore.dev>
+References: <454822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454840#issuecomment-3437333553
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454822#issuecomment-3437343861
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This only makes a different if you run with "local eval" with the specific flag. If you don't, the GitHub Eval results will be used, so this will be a no-op when there are no rebuilds on GHA.
+## `nixpkgs-review` result
 
-Edi: The logs of your nixpkgs-review-gha run also show this:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```
--> Successfully fetched rebuilds: no local evaluation needed
-```
+Command: `nixpkgs-review pr 454822`
+Commit: [`bd292b2c7c9875b78490772ca016688a04a78c23`](https://github.com/NixOS/nixpkgs/commit/bd292b2c7c9875b78490772ca016688a04a78c23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd292b2c7c9875b78490772ca016688a04a78c23..pull/454822/head))
+Merge: [`15b4860f9db335f9fb096523ccec358d457f3045`](https://github.com/NixOS/nixpkgs/commit/15b4860f9db335f9fb096523ccec358d457f3045)
 
-This means the GHA results were used.
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18751152183
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- papermc (papermcServers.papermc, papermcServers.papermc-1_21_10)
+- papermcServers.papermc-1_21_9
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- papermc (papermcServers.papermc, papermcServers.papermc-1_21_10)
+- papermcServers.papermc-1_21_9
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- papermc (papermcServers.papermc, papermcServers.papermc-1_21_10)
+- papermcServers.papermc-1_21_9
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- papermc (papermcServers.papermc, papermcServers.papermc-1_21_10)
+- papermcServers.papermc-1_21_9
