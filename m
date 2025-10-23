@@ -1,52 +1,34 @@
 From: "Lily Ballard" <lily@ballards.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] macvim: work around Xcode 26.0 bug
-Date: Thu, 23 Oct 2025 09:51:25 +0000
-Message-ID: <454837.patch.636104f2d93f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] macvim: delete incorrect manpages
+Date: Thu, 23 Oct 2025 09:51:26 +0000
+Message-ID: <454837.patch.427a98e1292d@nixpkgs.nixlore.dev>
 In-Reply-To: <454837@nixpkgs.nixlore.dev>
 References: <454837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837/commits/636104f2d93f1b777bb97f898d2603db51d90f76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837/commits/427a98e1292d7cb6a1693af54b8176fb184e6cc6
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Xcode 26.0 sets `*_DEPLOYMENT_TARGET` env vars for all platforms in
-shell script build phases, which breaks invocations of clang from those
-phases, as they target the wrong platform.
+We don't provide `eview` so we need to get rid of that manpage, and
+there's also a bad `man/man1/mvim.1` symlink that goes nowhere.
 ---
- pkgs/applications/editors/vim/macvim.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vim/macvim.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-index fcb8a7de920e..a4c87e2283bd 100644
+index a4c87e2283bd..cb6c36d51451 100644
 --- a/pkgs/applications/editors/vim/macvim.nix
 +++ b/pkgs/applications/editors/vim/macvim.nix
-@@ -92,6 +92,13 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     echo "Patching file src/MacVim/MacVim.xcodeproj/project.pbxproj"
-     sed -e '/Sparkle\.framework/d' -i src/MacVim/MacVim.xcodeproj/project.pbxproj
-+  ''
-+  # Xcode 26.0 sets *_DEPLOYMENT_TARGET env vars for all platforms in shell script build phases.
-+  # This breaks invocations of clang in those phases, as they target the wrong platform.
-+  # Note: The shell script build phase in question uses /bin/zsh.
-+  + ''
-+    substituteInPlace src/MacVim/MacVim.xcodeproj/project.pbxproj \
-+      --replace-fail 'make \' $'for x in ''${(k)parameters}; do if [[ $x = *_DEPLOYMENT_TARGET ]]; then [[ $x = MACOSX_DEPLOYMENT_TARGET ]] || unset $x; fi; done\nmake \\'
+@@ -203,7 +203,8 @@ stdenv.mkDerivation (finalAttrs: {
+     install_name_tool -add_rpath ${ruby}/lib $exe
+ 
+     # Remove manpages from tools we aren't providing
+-    find $out/Applications/MacVim.app/Contents/man -name evim.1 -delete
++    find $out/Applications/MacVim.app/Contents/man \( -name evim.1 -or -name eview.1 \) -delete
++    rm $out/Applications/MacVim.app/Contents/man/man1/mvim.1
    '';
  
-   # This is unfortunate, but we need to use the same compiler as Xcode, but Xcode doesn't provide a
-@@ -149,9 +156,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # Xcode project or pass it as a flag to xcodebuild as well.
-   postConfigure = ''
-     substituteInPlace src/auto/config.mk \
--      --replace " -L${stdenv.cc.libc}/lib" "" \
--      --replace " -L${darwin.libunwind}/lib" "" \
--      --replace " -L${libiconv}/lib" ""
-+      --replace-warn " -L${stdenv.cc.libc}/lib" "" \
-+      --replace-warn " -L${darwin.libunwind}/lib" "" \
-+      --replace-warn " -L${libiconv}/lib" ""
- 
-     # All the libraries we stripped have -osx- in their name as of this time.
-     # Assert now that this pattern no longer appears in config.mk.
+   # We rely on the user's Xcode install to build. It may be located in an arbitrary place, and
