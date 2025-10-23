@@ -1,61 +1,73 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] tome4: fix build, modernize
-Date: Thu, 23 Oct 2025 14:39:26 +0000
-Message-ID: <454928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] tome4: remove references to pname
+Date: Thu, 23 Oct 2025 14:39:27 +0000
+Message-ID: <454928.patch.cdfabd6440d3@nixpkgs.nixlore.dev>
+In-Reply-To: <454928@nixpkgs.nixlore.dev>
+References: <454928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454928/commits/cdfabd6440d380c75b8501d38be357475db4b87d
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/368887
-
-Hydra: https://hydra.nixos.org/build/309188854
-
-Early ZHF if you will...
-
-Further steps: look into unvendoring. The vendored dependencies seem to be incompatible with nixpkgs ones though, possibly because they have been modified to be custom to t-engine.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/to/tome4/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454928
-base-commit: ddd7747c41a3d12106c6a8d9c81720e13460b761
+diff --git a/pkgs/by-name/to/tome4/package.nix b/pkgs/by-name/to/tome4/package.nix
+index c9c23e185156..2cad28ec24a9 100644
+--- a/pkgs/by-name/to/tome4/package.nix
++++ b/pkgs/by-name/to/tome4/package.nix
+@@ -25,17 +25,17 @@ stdenv.mkDerivation rec {
+   };
+ 
+   desktop = makeDesktopItem {
+-    desktopName = pname;
+-    name = pname;
+-    exec = "@out@/bin/${pname}";
+-    icon = pname;
++    desktopName = "tome4";
++    name = "Tales of Maj'Eyal";
++    exec = "@out@/bin/tome4";
++    icon = "tome4";
+     comment = "An open-source, single-player, role-playing roguelike game set in the world of Eyal.";
+     type = "Application";
+     categories = [
+       "Game"
+       "RolePlaying"
+     ];
+-    genericName = pname;
++    genericName = "2D roguelike RPG";
+   };
+ 
+   prePatch = ''
+@@ -74,21 +74,21 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    dir=$out/share/${pname}
++    dir=$out/share/tome4
+ 
+     install -Dm755 t-engine $dir/t-engine
+     cp -r bootstrap game $dir
+-    makeWrapper $dir/t-engine $out/bin/${pname} \
++    makeWrapper $dir/t-engine $out/bin/tome4 \
+       --chdir "$dir"
+ 
+-    install -Dm755 ${desktop}/share/applications/${pname}.desktop $out/share/applications/${pname}.desktop
+-    substituteInPlace $out/share/applications/${pname}.desktop \
++    install -Dm755 ${desktop}/share/applications/tome4.desktop $out/share/applications/tome4.desktop
++    substituteInPlace $out/share/applications/tome4.desktop \
+       --subst-var out
+ 
+     unzip -oj -qq game/engines/te4-${version}.teae data/gfx/te4-icon.png
+-    install -Dm644 te4-icon.png $out/share/icons/hicolor/64x64/${pname}.png
++    install -Dm644 te4-icon.png $out/share/icons/hicolor/64x64/tome4.png
+ 
+-    install -Dm644 -t $out/share/doc/${pname} CONTRIBUTING COPYING COPYING-MEDIA CREDITS
++    install -Dm644 -t $out/share/doc/tome4 CONTRIBUTING COPYING COPYING-MEDIA CREDITS
+ 
+     runHook postInstall
+   '';
