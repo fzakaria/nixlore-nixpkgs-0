@@ -1,38 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] go_1_24: 1.24.7 -> 1.24.8
-Date: Thu, 23 Oct 2025 12:13:39 +0000
-Message-ID: <454871.patch.f8fc26fe8ac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Merge release-25.05 into staging-next-25.05
+Date: Thu, 23 Oct 2025 12:13:40 +0000
+Message-ID: <454871.patch.698410120f42@nixpkgs.nixlore.dev>
 In-Reply-To: <454871@nixpkgs.nixlore.dev>
 References: <454871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/f8fc26fe8ac438f5663402d082737dc54904bb0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/698410120f42327906dca8414ccbfbdfc58bc980
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.24
-(cherry picked from commit d100301784475821325b6cec09ecae5a69f56cb1)
----
- pkgs/development/compilers/go/1.24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
-index 788b27fbba01..7085edc50ebd 100644
---- a/pkgs/development/compilers/go/1.24.nix
-+++ b/pkgs/development/compilers/go/1.24.nix
-@@ -27,11 +27,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.24.7";
-+  version = "1.24.8";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-Ko9Q2w+IgDYHxQ1+qINNy3vUg8a0KKkeNg/fhiS0ZGQ=";
-+    hash = "sha256-sf8yxcSlDd+hoct4tg3Vo2KushhLt48Ai0JbYglXVfs=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit 698410120f42327906dca8414ccbfbdfc58bc980 is a merge and has no patch of its own.]
