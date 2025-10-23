@@ -1,54 +1,82 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "jasonxue" <jason@xuechunxi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymupdf: 1.26.4 -> 1.26.5
-Date: Thu, 23 Oct 2025 13:35:51 +0000
-Message-ID: <454901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymupdf: 1.26.4 -> 1.26.5
+Date: Thu, 23 Oct 2025 13:35:52 +0000
+Message-ID: <454901.patch.0a198ad869ea@nixpkgs.nixlore.dev>
+In-Reply-To: <454901@nixpkgs.nixlore.dev>
+References: <454901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454901/commits/0a198ad869ead0a36616cec482e365cf83ac0105
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pymupdf/default.nix        | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454901
-base-commit: 5b2f3d53d51a499deaaa6cfd5e62de0bdf1e1559
+diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+index 1ecf81796a86..2a76a7bcba37 100644
+--- a/pkgs/development/python-modules/pymupdf/default.nix
++++ b/pkgs/development/python-modules/pymupdf/default.nix
+@@ -45,7 +45,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pymupdf";
+-  version = "1.26.4";
++  version = "1.26.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     owner = "pymupdf";
+     repo = "PyMuPDF";
+     tag = version;
+-    hash = "sha256-bzyScV7vznuBQNP8nTjHL2exIs/rVmJBH+soyuAwIGI=";
++    hash = "sha256-8TdUuVJNd8bL4/NP/L+pBCEujrHT1pHqXji4cV+0CXs=";
+   };
+ 
+   # swig is not wrapped as Python package
+@@ -89,8 +89,21 @@ buildPythonPackage rec {
+     # provide MuPDF paths
+     PYMUPDF_MUPDF_LIB = "${mupdf-cxx-lib}/lib";
+     PYMUPDF_MUPDF_INCLUDE = "${mupdf-cxx-dev}/include";
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # Ensure the build system links with the C++ compiler wrapper instead of cctools ld.
++    LD = "clang++";
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    # Reduce optimisation level to keep g++ memory usage manageable in CI/docker.
++    CFLAGS = "-O1 -g0";
++    CXXFLAGS = "-O1 -g0";
+   };
+ 
++  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export LD=clang++
++  '';
++
+   # TODO: manually add mupdf rpath until upstream fixes it
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     for lib in */*.so $out/${python.sitePackages}/*/*.so; do
+@@ -125,11 +138,19 @@ buildPythonPackage rec {
+     "test_4533"
+     # Not a git repository, so git ls-files fails
+     "test_open2"
++    # Relies on network/pip calls when using system MuPDF
++    "test_4702"
++    # Depends on bundled fonts and returns differing text extraction results
++    "test_3594"
++    "test_3705"
++    "test_4546"
+   ];
+ 
+   disabledTestPaths = [
+     # mad about markdown table formatting
+     "tests/test_tables.py::test_markdown"
++    # Extracted text differs when using system MuPDF build
++    "tests/test_tables.py::test_2979"
+   ];
+ 
+   pythonImportsCheck = [
