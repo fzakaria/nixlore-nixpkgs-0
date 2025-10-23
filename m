@@ -1,17 +1,16 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "dmitriiStepanidenko" <dmitriiStepanidenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wgpu-native: 25.0.2.2 -> 27.0.2.0, python3Packages.wgpu-py: 0.25.0 -> 0.26.0
-Date: Thu, 23 Oct 2025 21:36:08 +0000
-Message-ID: <455027.r3372878233@nixpkgs.nixlore.dev>
-In-Reply-To: <455027@nixpkgs.nixlore.dev>
-References: <455027@nixpkgs.nixlore.dev>
+Subject: location.{latitude/longitude} should support file version
+Date: Thu, 23 Oct 2025 21:36:26 +0000
+Message-ID: <455037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455027#pullrequestreview-3372878233
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455037
+X-GitHub-Login: dmitriiStepanidenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For privacy reasons, the location.{latitude/longitude} parameters should support the file option, to enable the use of nix-sops and similar solutions
 
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/455037
