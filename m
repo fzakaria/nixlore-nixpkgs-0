@@ -1,22 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iio-niri: init at 1.2.1
-Date: Thu, 23 Oct 2025 06:51:47 +0000
-Message-ID: <454551.rc2454098474@nixpkgs.nixlore.dev>
-In-Reply-To: <454551.patch.207f23bf08f0@nixpkgs.nixlore.dev>
-References: <454551@nixpkgs.nixlore.dev> <454551.patch.207f23bf08f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] grafana: 12.0.5 -> 12.0.6
+Date: Thu, 23 Oct 2025 06:52:04 +0000
+Message-ID: <454510.merged.1761202324@nixpkgs.nixlore.dev>
+In-Reply-To: <454510@nixpkgs.nixlore.dev>
+References: <454510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551#discussion_r2454098474
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454510
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -240,6 +240,7 @@
->    ./programs/iay.nix
->    ./programs/iftop.nix
->    ./programs/iio-hyprland.nix
-> +  ./programs/iio-niri.nix
-
-Could you add a release note?
+Merged into release-25.05 as 993f818ca123a52ec76a851987cfa9c772a379bd.
