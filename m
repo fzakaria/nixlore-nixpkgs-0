@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enyo-launcher: 2.0.6 -> 2.0.7
-Date: Thu, 23 Oct 2025 21:27:15 +0000
-Message-ID: <453158.merged.1761254835@nixpkgs.nixlore.dev>
-In-Reply-To: <453158@nixpkgs.nixlore.dev>
-References: <453158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-tailscale-exporter: init at 0.2.5
+Date: Thu, 23 Oct 2025 21:36:21 +0000
+Message-ID: <453075.r3372878989@nixpkgs.nixlore.dev>
+In-Reply-To: <453075@nixpkgs.nixlore.dev>
+References: <453075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453158
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453075#pullrequestreview-3372878989
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec38f5b32115ea9c920c0bf06a6c0b8a6ba368b3.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
