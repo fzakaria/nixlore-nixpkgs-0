@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.28.6 -> 2.30.0
-Date: Thu, 23 Oct 2025 15:41:23 +0000
-Message-ID: <454930.c3437719580@nixpkgs.nixlore.dev>
-In-Reply-To: <454930@nixpkgs.nixlore.dev>
-References: <454930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-viewer: 1.13.1 -> 1.14.1
+Date: Thu, 23 Oct 2025 15:41:46 +0000
+Message-ID: <454602.c3437721912@nixpkgs.nixlore.dev>
+In-Reply-To: <454602@nixpkgs.nixlore.dev>
+References: <454602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454930#issuecomment-3437719580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454602#issuecomment-3437721912
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454930`
-Commit: [`f375a68a5aeef07fb897ba4b50e819d4282cf844`](https://github.com/NixOS/nixpkgs/commit/f375a68a5aeef07fb897ba4b50e819d4282cf844) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f375a68a5aeef07fb897ba4b50e819d4282cf844..pull/454930/head))
-Merge: [`cad11833e31d98ab6e046fa8108c489f06270f39`](https://github.com/NixOS/nixpkgs/commit/cad11833e31d98ab6e046fa8108c489f06270f39)
+Command: `nixpkgs-review pr 454602`
+Commit: [`f37ffce72553040794141bf22501fe8f3c64d016`](https://github.com/NixOS/nixpkgs/commit/f37ffce72553040794141bf22501fe8f3c64d016) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f37ffce72553040794141bf22501fe8f3c64d016..pull/454602/head))
+Merge: [`fe42dde743356eecda984a67c14f67f8da5c390d`](https://github.com/NixOS/nixpkgs/commit/fe42dde743356eecda984a67c14f67f8da5c390d)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752603212
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752610951
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- tart
+- slint-viewer
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- tart
+- slint-viewer
