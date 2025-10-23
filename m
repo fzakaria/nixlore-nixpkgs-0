@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: add --compile-no-warning-as-error to default cmakeFlags
-Date: Thu, 23 Oct 2025 15:33:43 +0000
-Message-ID: <454937.c3437680251@nixpkgs.nixlore.dev>
-In-Reply-To: <454937@nixpkgs.nixlore.dev>
-References: <454937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.05] signal-desktop: 7.73.0 -> 7.75.1
+Date: Thu, 23 Oct 2025 15:34:37 +0000
+Message-ID: <454870.r3370662938@nixpkgs.nixlore.dev>
+In-Reply-To: <454870@nixpkgs.nixlore.dev>
+References: <454870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454937#issuecomment-3437680251
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454870#pullrequestreview-3370662938
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-via @OPNA2608
+Approved.
 
-> please only gated behind an option to disable the addition of that flag. I do want to know when new warnings pop up in stuff i maintain...
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
