@@ -1,38 +1,38 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] go_1_24: 1.24.6 -> 1.24.7
-Date: Thu, 23 Oct 2025 12:13:38 +0000
-Message-ID: <454871.patch.e23f9a9920ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] go_1_24: 1.24.7 -> 1.24.8
+Date: Thu, 23 Oct 2025 12:13:39 +0000
+Message-ID: <454871.patch.f8fc26fe8ac4@nixpkgs.nixlore.dev>
 In-Reply-To: <454871@nixpkgs.nixlore.dev>
 References: <454871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/e23f9a9920ce85a8c1bfb3809ec3cee66fbd5ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/f8fc26fe8ac438f5663402d082737dc54904bb0f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://go.dev/doc/devel/release#go1.24
-(cherry picked from commit 8fd5914085d49f3b698bd437c94e032609af1f2f)
+(cherry picked from commit d100301784475821325b6cec09ecae5a69f56cb1)
 ---
  pkgs/development/compilers/go/1.24.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
-index f9a2b243bcec..788b27fbba01 100644
+index 788b27fbba01..7085edc50ebd 100644
 --- a/pkgs/development/compilers/go/1.24.nix
 +++ b/pkgs/development/compilers/go/1.24.nix
 @@ -27,11 +27,11 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "go";
--  version = "1.24.6";
-+  version = "1.24.7";
+-  version = "1.24.7";
++  version = "1.24.8";
  
    src = fetchurl {
      url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-4ctVgqq1iGaLwEwH3hhogHD2uMmyqvNh+CHhm9R8/b0=";
-+    hash = "sha256-Ko9Q2w+IgDYHxQ1+qINNy3vUg8a0KKkeNg/fhiS0ZGQ=";
+-    hash = "sha256-Ko9Q2w+IgDYHxQ1+qINNy3vUg8a0KKkeNg/fhiS0ZGQ=";
++    hash = "sha256-sf8yxcSlDd+hoct4tg3Vo2KushhLt48Ai0JbYglXVfs=";
    };
  
    strictDeps = true;
