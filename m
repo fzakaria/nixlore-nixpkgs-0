@@ -1,39 +1,23 @@
-From: "mrtnvgr" <martynovegorOF@yandex.ru>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ufetch: add nix-update-script
-Date: Thu, 23 Oct 2025 06:36:46 +0000
-Message-ID: <454791.patch.84faa36c5030@nixpkgs.nixlore.dev>
-In-Reply-To: <454791@nixpkgs.nixlore.dev>
-References: <454791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: refresh outdated nixos.org links
+Date: Thu, 23 Oct 2025 06:40:26 +0000
+Message-ID: <454790.rc2454076350@nixpkgs.nixlore.dev>
+In-Reply-To: <454790.patch.e133a8ab7858@nixpkgs.nixlore.dev>
+References: <454790@nixpkgs.nixlore.dev> <454790.patch.e133a8ab7858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454791/commits/84faa36c5030923311b1ecc98cabd850a8f83d76
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454790#discussion_r2454076350
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uf/ufetch/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/default.nix b/default.nix
+> @@ -22,10 +22,10 @@ if missingFeatures != [ ] then
+>            curl -L https://nixos.org/nix/install | sh
+>  
+>      For more information, please see the NixOS release notes at
+> -    https://nixos.org/nixos/manual or locally at
+> +    https://nixos.org/manual/nixos/stable/release-notes or locally at
 
-diff --git a/pkgs/by-name/uf/ufetch/package.nix b/pkgs/by-name/uf/ufetch/package.nix
-index 3f2543d53263..00f6fca8e348 100644
---- a/pkgs/by-name/uf/ufetch/package.nix
-+++ b/pkgs/by-name/uf/ufetch/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenvNoCC,
-   fetchFromGitLab,
-+  nix-update-script,
-   lib,
-   full ? true,
-   # see https://gitlab.com/jschx/ufetch for a list
-@@ -34,6 +35,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Tiny system info for Unix-like operating systems";
-     homepage = "https://gitlab.com/jschx/ufetch";
+no sure if this place should link to stable or unstable manual (sadly there's no such marker in Nixpkgs)
