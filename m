@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qgit: 2.11 -> 2.12
-Date: Wed, 22 Oct 2025 19:23:54 +0000
-Message-ID: <448913.merged.1761161034@nixpkgs.nixlore.dev>
-In-Reply-To: <448913@nixpkgs.nixlore.dev>
-References: <448913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.firedrake: 2025.4.2 -> 2025.10.1
+Date: Thu, 23 Oct 2025 00:12:17 +0000
+Message-ID: <449013.r3367887196@nixpkgs.nixlore.dev>
+In-Reply-To: <449013@nixpkgs.nixlore.dev>
+References: <449013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448913
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449013#pullrequestreview-3367887196
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fed9f37b5a2be02df46b246b95936f05ce6df2d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
