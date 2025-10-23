@@ -1,55 +1,60 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ngt: 1.12.3-alpha -> 2.5.0
-Date: Thu, 23 Oct 2025 13:05:52 +0000
-Message-ID: <454888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ngt: 1.12.3-alpha -> 2.5.0
+Date: Thu, 23 Oct 2025 13:05:53 +0000
+Message-ID: <454888.patch.ff4ea44ce41b@nixpkgs.nixlore.dev>
+In-Reply-To: <454888@nixpkgs.nixlore.dev>
+References: <454888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454888/commits/ff4ea44ce41b9028ae6d75b9c5ce8f08ef3c629f
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ng/ngt/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454888
-base-commit: 9a1c9bbe48b08da0acdbf1590b7ed6fd03bcfe61
+diff --git a/pkgs/by-name/ng/ngt/package.nix b/pkgs/by-name/ng/ngt/package.nix
+index 44f3bb1d69e9..76427d914f1c 100644
+--- a/pkgs/by-name/ng/ngt/package.nix
++++ b/pkgs/by-name/ng/ngt/package.nix
+@@ -4,22 +4,26 @@
+   fetchFromGitHub,
+   cmake,
+   llvmPackages,
++  openblas,
+   enableAVX ? stdenv.hostPlatform.avxSupport,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "NGT";
+-  version = "1.12.3-alpha";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "yahoojapan";
+     repo = "NGT";
+-    rev = "29c88ff6cd5824d3196986d1f50b834565b6c9dd";
+-    sha256 = "sha256-nu0MJNpaenOB4+evoSVLKmPIuZXVj1Rm9x53+TfhezY=";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-2cCuVeg7y3butTIAQaYIgx+DPqIFEA2qqVe3exAoAY8=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ llvmPackages.openmp ];
++  buildInputs = [
++    llvmPackages.openmp
++    openblas
++  ];
+ 
+   NIX_ENFORCE_NO_NATIVE = !enableAVX;
+   __AVX2__ = if enableAVX then 1 else 0;
+@@ -31,4 +35,4 @@ stdenv.mkDerivation {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ tomberek ];
+   };
+-}
++})
