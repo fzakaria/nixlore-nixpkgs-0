@@ -1,34 +1,20 @@
-From: "Sav Tripodi" <sav@sanico.com.au>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pre-commit: add savtrip as maintainer
-Date: Thu, 23 Oct 2025 07:25:26 +0000
-Message-ID: <454805.patch.ee5be45861af@nixpkgs.nixlore.dev>
-In-Reply-To: <454805@nixpkgs.nixlore.dev>
-References: <454805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mattermostLatest: 10.12.0 -> 10.12.1
+Date: Thu, 23 Oct 2025 07:25:31 +0000
+Message-ID: <454806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454805/commits/ee5be45861af29137e5b527b2f2e43895523fef3
-X-GitHub-Login: savtrip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454806
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/pre-commit/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #452361.
 
-diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index 7e5f493deb05..31ffa0a866c6 100644
---- a/pkgs/by-name/pr/pre-commit/package.nix
-+++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -222,7 +222,10 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://pre-commit.com/";
-     changelog = "https://github.com/pre-commit/pre-commit/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ borisbabic ];
-+    maintainers = with lib.maintainers; [
-+      borisbabic
-+      savtrip
-+    ];
-     mainProgram = "pre-commit";
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454806
+base-commit: 993f818ca123a52ec76a851987cfa9c772a379bd
