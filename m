@@ -1,38 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.bokeh: don't test coverage
-Date: Thu, 23 Oct 2025 03:16:58 +0000
-Message-ID: <454759.patch.18d2433f218e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.versioningit: don't test coverage
+Date: Thu, 23 Oct 2025 03:16:59 +0000
+Message-ID: <454759.patch.aec115f36cb3@nixpkgs.nixlore.dev>
 In-Reply-To: <454759@nixpkgs.nixlore.dev>
 References: <454759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454759/commits/18d2433f218e6208046994752541aa717e36c821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454759/commits/aec115f36cb3fd46251004442a0706b1703b1e6c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bokeh/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/versioningit/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
-index 62f0badbdc7b..73474c854bb0 100644
---- a/pkgs/development/python-modules/bokeh/default.nix
-+++ b/pkgs/development/python-modules/bokeh/default.nix
-@@ -21,7 +21,6 @@
-   channels,
-   click,
-   colorcet,
+diff --git a/pkgs/development/python-modules/versioningit/default.nix b/pkgs/development/python-modules/versioningit/default.nix
+index 42cf3a141c0d..802614d21df8 100644
+--- a/pkgs/development/python-modules/versioningit/default.nix
++++ b/pkgs/development/python-modules/versioningit/default.nix
+@@ -5,7 +5,6 @@
+   fetchPypi,
+   packaging,
+   tomli,
 -  coverage,
-   firefox,
-   geckodriver,
-   isort,
-@@ -81,7 +80,6 @@ buildPythonPackage rec {
-     channels
-     click
-     colorcet
+   pytestCheckHook,
+   build,
+   hatchling,
+@@ -27,6 +26,11 @@ buildPythonPackage rec {
+     hash = "sha256-uRrX1z5z0hIg5pVA8gIT8rcpofmzXATp4Tfq8o0iFNo=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace tox.ini \
++      --replace-fail "ignore:.*No source for code:coverage.exceptions.CoverageWarning" ""
++  '';
++
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+@@ -35,7 +39,6 @@ buildPythonPackage rec {
+   ++ lib.optionals (pythonOlder "3.11") [ tomli ];
+ 
+   nativeCheckInputs = [
 -    coverage
-     firefox
-     geckodriver
-     isort
+     pytestCheckHook
+     build
+     hatchling
