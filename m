@@ -1,27 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] funkwhale: init dependencies
-Date: Thu, 23 Oct 2025 20:49:11 +0000
-Message-ID: <453976.rc2457283654@nixpkgs.nixlore.dev>
-In-Reply-To: <453976.rc2452545066@nixpkgs.nixlore.dev>
-References: <453976@nixpkgs.nixlore.dev> <453976.rc2452545066@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 20:55:10 +0000
+Message-ID: <453976.c3439131943@nixpkgs.nixlore.dev>
+In-Reply-To: <453976@nixpkgs.nixlore.dev>
+References: <453976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976#discussion_r2457283654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976#issuecomment-3439131943
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-ffmpeg/default.nix b/pkgs/development/python-modules/python-ffmpeg/default.nix
-> @@ -1,24 +1,46 @@
-> [...]
-> +    substituteInPlace ffmpeg/{ffmpeg.py,asyncio/ffmpeg.py,protocol.py} \
-> +      --replace-fail 'executable: str = "ffmpeg"' 'executable: str = "${lib.getExe ffmpeg-headless}"'
-> +    substituteInPlace tests/helpers.py \
-> +      --replace-fail '"ffprobe"' '"${lib.getExe' ffmpeg-headless "ffprobe"}"'
-> +
-> +    # Computers be fast.
-> +    substituteInPlace tests/test_{,asyncio_}timeout.py \
-> +      --replace-fail 'ffmpeg.execute(timeout=0.1)' 'ffmpeg.execute(timeout=0.01)'
-
-python-ffmpeg builds fine with your change
+For typesense you need my patch from https://github.com/typesense/typesense-python/pull/103. But I also often see `tests/operations_test.py::test_snapshot` fail with `typesense.exceptions.ServerError: [Errno 500] API error.` I thought it's related to
+```
+W20251023 20:51:53.816639 18428261 default_variables.cpp:117] Fail to sscanf: Undefined error: 0 [0]
+sh: ps: command not found
+E20251023 20:51:53.818825 18428261 default_variables.cpp:232] Fail to read memory state
+sh: sysctl: command not found
+```
+but even after adding `procps` to `nativeCheckInputs` I get
+```
+E20251023 20:53:50.351596 18434080 default_variables.cpp:232] Fail to read memory state
+ps: rss: requires entitlement
+ps: vsz: requires entitlement
+ps: no valid keywords; valid keywords:
+```
+If I add `test_snapshot` to `disabledTests`, then the tests finish but afterwards the above errors are continuously printed and the build never finishes.
