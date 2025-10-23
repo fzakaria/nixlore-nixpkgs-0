@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: remove deprecated vhost option enableSSL
-Date: Thu, 23 Oct 2025 13:39:24 +0000
-Message-ID: <446053.merged.1761226764@nixpkgs.nixlore.dev>
-In-Reply-To: <446053@nixpkgs.nixlore.dev>
-References: <446053@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.nsight_systems: nsys-ui: No such file or directory
+Date: Thu, 23 Oct 2025 13:53:22 +0000
+Message-ID: <445783.c3437158022@nixpkgs.nixlore.dev>
+In-Reply-To: <445783@nixpkgs.nixlore.dev>
+References: <445783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446053
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445783#issuecomment-3437158022
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05026b194ce667f4c86375045dbfbba22ed81dc0.
+There’s a CUDA team so @NixOS/cuda-maintainers is preferred.
+
+I’ll take a look at this when I have some time available. IIRC the -ui files were deprecated wrapper scripts… but maybe I’m misremembering.
