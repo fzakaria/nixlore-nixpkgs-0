@@ -1,19 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.coverage: 7.10.7 -> 7.11.0
-Date: Thu, 23 Oct 2025 05:00:39 +0000
-Message-ID: <454759.r3368247239@nixpkgs.nixlore.dev>
-In-Reply-To: <454759@nixpkgs.nixlore.dev>
-References: <454759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] riffdiff: 3.4.1 -> 3.5.0
+Date: Thu, 23 Oct 2025 05:03:37 +0000
+Message-ID: <454773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454759#pullrequestreview-3368247239
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #454125.
 
-wandb diff lgtm as long as it still builds
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454773
+base-commit: 3dc2e13075dd0b52952a905927096a16dc2bfc35
