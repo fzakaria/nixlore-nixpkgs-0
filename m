@@ -1,12 +1,12 @@
 From: "Patrizio Bekerle" <patrizio@bekerle.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixbit: init at 0.1.5
-Date: Thu, 23 Oct 2025 07:18:01 +0000
-Message-ID: <454801.patch.6e978ef038fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nixbit: init module
+Date: Thu, 23 Oct 2025 07:18:02 +0000
+Message-ID: <454801.patch.61d3a758fc7c@nixpkgs.nixlore.dev>
 In-Reply-To: <454801@nixpkgs.nixlore.dev>
 References: <454801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454801/commits/6e978ef038fd84b97a83bed721ccdc7f8c1a1d5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454801/commits/61d3a758fc7c9c322db240c2670138d88c60d6a5
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,76 +14,89 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Patrizio Bekerle <patrizio@bekerle.com>
 ---
- pkgs/by-name/ni/nixbit/package.nix | 63 ++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixbit/package.nix
+ .../manual/release-notes/rl-2511.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/nixbit.nix             | 49 +++++++++++++++++++
+ 3 files changed, 52 insertions(+)
+ create mode 100644 nixos/modules/programs/nixbit.nix
 
-diff --git a/pkgs/by-name/ni/nixbit/package.nix b/pkgs/by-name/ni/nixbit/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 381d12c93600..8e40272ed48a 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -168,6 +168,8 @@
+ 
+ - [Tenstorrent](https://tenstorrent.com) hardware module has been added.
+ 
++- [nixbit](https://github.com/pbek/nixbit), a GUI application for updating your NixOS system from a Nix Flakes Git repository. Available as [programs.nixbit](#opt-programs.nixbit.enable).
++
+ ## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2b98c1cc23e1..f79f9594d080 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -277,6 +277,7 @@
+   ./programs/nix-index.nix
+   ./programs/nix-ld.nix
+   ./programs/nix-required-mounts.nix
++  ./programs/nixbit.nix
+   ./programs/nm-applet.nix
+   ./programs/nncp.nix
+   ./programs/noisetorch.nix
+diff --git a/nixos/modules/programs/nixbit.nix b/nixos/modules/programs/nixbit.nix
 new file mode 100644
-index 000000000000..5c507514b6d7
+index 000000000000..23bc5273409a
 --- /dev/null
-+++ b/pkgs/by-name/ni/nixbit/package.nix
-@@ -0,0 +1,63 @@
++++ b/nixos/modules/programs/nixbit.nix
+@@ -0,0 +1,49 @@
 +{
-+  cmake,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  kdePackages,
++  config,
 +  lib,
-+  libgit2,
-+  ninja,
-+  pkg-config,
-+  qt6,
-+  stdenv,
-+  xvfb-run,
++  pkgs,
++  ...
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nixbit";
-+  version = "0.1.5";
++let
++  inherit (lib)
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    types
++    ;
++  cfg = config.programs.nixbit;
++in
++{
++  options.programs.nixbit = {
++    enable = mkEnableOption "Nixbit configuration";
 +
-+  src = fetchFromGitHub {
-+    owner = "pbek";
-+    repo = "nixbit";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DpjLPvmn61rEn6ui8cFfqeZEPYGyCUVVP/V7mQw1l5Y=";
++    package = mkPackageOption pkgs "nixbit" { };
++
++    repository = mkOption {
++      type = types.str;
++      description = "Git repository URL for Nixbit";
++    };
++
++    forceAutostart = mkEnableOption "" // {
++      description = "Force creation of autostart desktop entry when application starts";
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    installShellFiles
-+    kdePackages.extra-cmake-modules
-+    ninja
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ xvfb-run ];
++  config = mkIf cfg.enable {
++    environment = {
++      systemPackages = [ cfg.package ];
 +
-+  buildInputs = [
-+    kdePackages.kconfig
-+    kdePackages.kcoreaddons
-+    kdePackages.ki18n
-+    kdePackages.kirigami
-+    libgit2
-+    qt6.qtbase
-+    qt6.qtdeclarative
-+    qt6.qtwayland
-+  ];
-+
-+  # Install shell completion on Linux (with xvfb-run)
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd nixbit \
-+      --bash <(xvfb-run $out/bin/nixbit --completion-bash) \
-+      --fish <(xvfb-run $out/bin/nixbit --completion-fish)
-+  '';
-+
-+  meta = with lib; {
-+    description = "KDE Plasma application to update your NixOS system from a git repository";
-+    homepage = "https://github.com/pbek/nixbit";
-+    changelog = "https://github.com/pbek/nixbit/releases/tag/v${finalAttrs.version}";
-+    license = licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ pbek ];
-+    platforms = platforms.linux;
-+    mainProgram = "nixbit";
++      etc."nixbit.conf".text =
++        lib.optionalString (cfg.repository != "") ''
++          [Repository]
++          Url = ${cfg.repository}
++        ''
++        + ''
++          [Autostart]
++          Force = ${if cfg.forceAutostart then "true" else "false"}
++        '';
++    };
 +  };
-+})
++}
