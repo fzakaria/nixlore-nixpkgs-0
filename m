@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metabase: 0.56.6 -> 0.56.10
-Date: Thu, 23 Oct 2025 18:50:26 +0000
-Message-ID: <449018.merged.1761245426@nixpkgs.nixlore.dev>
-In-Reply-To: <449018@nixpkgs.nixlore.dev>
-References: <449018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otto-matic: 4.0.1-unstable-2025-04-27 -> 4.0.1-unstable-2025-09-28
+Date: Thu, 23 Oct 2025 19:02:10 +0000
+Message-ID: <448764.merged.1761246130@nixpkgs.nixlore.dev>
+In-Reply-To: <448764@nixpkgs.nixlore.dev>
+References: <448764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448764
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64dc5cf1f09859e65d9ca897dbf8e38503269db5.
+Merged into master as 0eaac7256523b873f6392e98477df845d3c14dc8.
