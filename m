@@ -1,43 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: Compile fixes for Qt 6.10
-Date: Thu, 23 Oct 2025 16:32:16 +0000
-Message-ID: <454838.c3437982141@nixpkgs.nixlore.dev>
-In-Reply-To: <454838@nixpkgs.nixlore.dev>
-References: <454838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antec-flux-pro-display: init at 1.0
+Date: Thu, 23 Oct 2025 16:32:28 +0000
+Message-ID: <454768.rc2455935392@nixpkgs.nixlore.dev>
+In-Reply-To: <454768.patch.cc7882e92261@nixpkgs.nixlore.dev>
+References: <454768@nixpkgs.nixlore.dev> <454768.patch.cc7882e92261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454838#issuecomment-3437982141
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454768#discussion_r2455935392
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/hardware/antec.nix b/nixos/modules/hardware/antec.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ antec-flux-pro-pkg ];
+> +    services.udev.packages = [ antec-flux-pro-pkg.udev ];
+> +
+> +    systemd.services.antec-flux-pro-display = {
+> +      unitConfig = {
+> +        Description = "Antec Flux Pro Display Service";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+It would be nice if this could have a better description for this. Is there a good way to describe what this service is responsible for doing functionally in few words?
 
-Command: `nixpkgs-review pr 454838`
-Commit: [`663318b71e9d9254972bb920f63432f90bba1c72`](https://github.com/NixOS/nixpkgs/commit/663318b71e9d9254972bb920f63432f90bba1c72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/663318b71e9d9254972bb920f63432f90bba1c72..pull/454838/head))
-Merge: [`dd1f5a27ea3a8f7e700de1753a52cd93c05db40f`](https://github.com/NixOS/nixpkgs/commit/dd1f5a27ea3a8f7e700de1753a52cd93c05db40f)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752609774
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- kdePackages.qodeassist-plugin (qt6Packages.qodeassist-plugin)
-- qtcreator
-- qtcreator.dev
-- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
-- rocmPackages.mivisionx-cpu
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- kdePackages.qodeassist-plugin (qt6Packages.qodeassist-plugin)
-- qtcreator
-- qtcreator.dev
+See https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html#Description=
