@@ -1,45 +1,205 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu: fix build with Qt 6.10
-Date: Thu, 23 Oct 2025 15:58:45 +0000
-Message-ID: <454951.patch.f45d7d6cde32@nixpkgs.nixlore.dev>
-In-Reply-To: <454951@nixpkgs.nixlore.dev>
-References: <454951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: 0.14.1 -> 0.14.2
+Date: Thu, 23 Oct 2025 16:00:18 +0000
+Message-ID: <454922.c3437818105@nixpkgs.nixlore.dev>
+In-Reply-To: <454922@nixpkgs.nixlore.dev>
+References: <454922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454951/commits/f45d7d6cde32dd06321018540a2080a4413936ce
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454922#issuecomment-3437818105
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/do/dolphin-emu/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index 92da789dbf6b..205fcf578325 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
- 
-   # nativeBuildInputs
-   cmake,
-@@ -71,6 +72,13 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/dolphin-emu/dolphin/commit/8edef722ce1aae65d5a39faf58753044de48b6e0.patch?full_index=1";
-+      hash = "sha256-QEG0p+AzrExWrOxL0qRPa+60GlL0DlLyVBrbG6pGuog=";
-+    })
-+  ];
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454922`
+Commit: [`64061357f6ffda9d3db46d5db2a8afff1ae92a4b`](https://github.com/NixOS/nixpkgs/commit/64061357f6ffda9d3db46d5db2a8afff1ae92a4b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64061357f6ffda9d3db46d5db2a8afff1ae92a4b..pull/454922/head))
+Merge: [`bad568adf839e46cd27981f2df9d887937c1d1dd`](https://github.com/NixOS/nixpkgs/commit/bad568adf839e46cd27981f2df9d887937c1d1dd)
+
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18753572519
+
+---
+### `x86_64-linux`
+
+  :x: 59 packages failed to build:
+
+- authenticator
+- cobang
+- daikhan
+- dorion
+- footage
+- fractal
+- gnome-contacts
+- gnome-decoder
+- gst_all_1.gst-plugins-rs
+- gst_all_1.gst-plugins-rs.dev
+- mopidy-bandcamp
+- mopidy-bandcamp.dist
+- mopidy-iris
+- mopidy-iris.dist
+- mopidy-jellyfin
+- mopidy-jellyfin.dist
+- mopidy-listenbrainz
+- mopidy-listenbrainz.dist
+- mopidy-local
+- mopidy-local.dist
+- mopidy-mopify
+- mopidy-mopify.dist
+- mopidy-mpd
+- mopidy-mpd.dist
+- mopidy-mpris
+- mopidy-mpris.dist
+- mopidy-muse
+- mopidy-muse.dist
+- mopidy-musicbox-webclient
+- mopidy-musicbox-webclient.dist
+- mopidy-notify
+- mopidy-notify.dist
+- mopidy-podcast
+- mopidy-podcast.dist
+- mopidy-scrobbler
+- mopidy-scrobbler.dist
+- mopidy-somafm
+- mopidy-somafm.dist
+- mopidy-soundcloud
+- mopidy-soundcloud.dist
+- mopidy-spotify
+- mopidy-spotify.dist
+- mopidy-subidy
+- mopidy-subidy.dist
+- mopidy-tidal
+- mopidy-tidal.dist
+- mopidy-tunein
+- mopidy-tunein.dist
+- mopidy-youtube
+- mopidy-youtube.dist
+- mopidy-ytmusic
+- mopidy-ytmusic.dist
+- muzika
+- pantheon.elementary-camera
+- pantheon.elementary-videos
+- recordbox
+- showtime
+- snapshot
+- strawberry
+
+---
+
+Error logs: `x86_64-linux`
+
+gst_all_1.gst-plugins-rs
+<pre>   |
+10 + use crate::colordetect::imp::color_name::Color;
+   |
+10 + use color_name::Color;
+   |
+10 + use color_thief::Color;
+   |
+help: if you import `Color`, refer to it directly
+   |
+78 -             color_name::css::Color::similar([dominant_color.r, dominant_color.g, dominant_color.b])
+78 +             Color::similar([dominant_color.r, dominant_color.g, dominant_color.b])
+   |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `gst-plugin-videofx` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+Error: CliError { error: Some(1 job failed), exit_code: 101 }
+FAILED: [code=1] plugins/libgstrsaudiofx.so plugins/libgstclaxon.so plugins/libgstlewton.so plugins/libgstspotify.so plugins/libgstrsfile.so plugins/libgstthreadshare.so plugins/libgstmp4.so plugins/libgstfmp4.so plugins/libgstaws.so plugins/libgsthlssink3.so plugins/libgstndi.so plugins/libgstrsonvif.so plugins/libgstraptorq.so plugins/libgstreqwest.so plugins/libgstrsrtp.so plugins/libgstwebrtchttp.so plugins/libgstrswebrtc.so plugins/libgsttextahead.so plugins/libgstjson.so plugins/libgstregex.so plugins/libgsttextwrap.so plugins/libgstrstracers.so plugins/libgsturiplaylistbin.so plugins/libgstcdg.so plugins/libgstrsclosedcaption.so plugins/libgstdav1d.so plugins/libgstffv1.so plugins/libgstrsflv.so plugins/libgstgif.so plugins/libgsthsv.so plugins/libgstrspng.so plugins/libgstrav1e.so plugins/libgstrsvideofx.so plugins/libgstrswebp.so plugins/libgstsodium.so plugins/libgstgtk4.so plugins/libgstfallbackswitch.so plugins/libgsttogglerecord.so
+env SODIUM_USE_PKG_CONFIG=1 NASM=/nix/store/5q1xvp71wzax965l1xdwpz8ijkvhymsb-nasm-2.16.03/bin/nasm PKG_CONFIG=/nix/store/0skggkamysbh0ksc3582lb69wzrpabcg-pkg-config-wrapper-0.29.2/bin/pkg-config PKG_CONFIG_PATH=/nix/store/774mgrhgf2vrz45ajrjqxqhzslz7d8sh-gstreamer-1.26.5-dev/lib/pkgconfig:/nix/store/ly2cp9lbsbds7qkn04098svwc5m64yvv-glib-2.84.4-dev/lib/pkgconfig:/nix/store/hwqbid7b85dfdvyj0ckgi2c6a4ir653q-zlib-1.3.1-dev/lib/pkgconfig:/nix/store/z0hijbjl01x3xwqwmabddhj7l9nm7zy5-libffi-3.5.2-dev/lib/pkgconfig:/nix/store/8xqn5aalma004wc37qn4q4hh3cmk9m5n-gst-plugins-base-1.26.5-dev/lib/pkgconfig:/nix/store/qy6wc8j2pnsi5hp7h8xrjy85a6fzs47d-libdrm-2.4.126-dev/lib/pkgconfig:/nix/store/4vm27ldxmphlgyj3vf1h7dlgvj5hvj0w-openssl-3.6.0-dev/lib/pkgconfig:/nix/store/8xd82yxllimranyhgx3372c16iydxgsa-pango-1.56.4-dev/lib/pkgconfig:/nix/store/qzl1rm9n79k7019r0mm5cxvgy5h28lfi-cairo-1.18.4-dev/lib/pkgconfig:/nix/store/ip8lx91f7w540zinadr4zk32xi1hq5ky-fontconfig-2.17.1-dev/lib/pkgconfig:/nix/store/104x1y8lq59bnmh71vcvym57grcdzc9b-freetype-2.13.3-dev/lib/pkgconfig:/nix/store/i20l7xn2a2yxdalwc2c8yp29dia5v2j7-bzip2-1.0.8-dev/lib/pkgconfig:/nix/store/r5dnrkpnds4xi52cdwakbjvvx049cj3x-brotli-1.1.0-dev/lib/pkgconfig:/nix/store/1hkdki45cpkpkmszjm3mafac1igj6qyf-libpng-apng-1.6.50-dev/lib/pkgconfig:/nix/store/zx88hmmi1an1gfyrfbzm4ga77qii30d5-pixman-0.46.4/lib/pkgconfig:/nix/store/c70mx04ih0h6lnyqji8hgh7q1hgwcg59-libxext-1.3.6-dev/lib/pkgconfig:/nix/store/nml7jra2yzxg133ssim80aj39f4668gc-xorgproto-2024.1/share/pkgconfig:/nix/store/psd6a1kxjs4xyrqxy623s2948k0y5ash-libxau-1.0.12-dev/lib/pkgconfig:/nix/store/xgc6bxmjmsw5qd8yfr22cqc8x215j8cs-libxrender-0.9.12-dev/lib/pkgconfig:/nix/store/20q72vi8wdb7j6p9sdnpi32477j6nv2z-libx11-1.8.12-dev/lib/pkgconfig:/nix/store/27czksni7m3kji791lvfdl40n99f71q8-libxcb-1.17.0-dev/lib/pkgconfig:/nix/store/izaxd55idp7vqyxsw8kci0y4d12zbc7h-harfbuzz-12.1.0-dev/lib/pkgconfig:/nix/store/xpwg3r0dcmn431h2ms1j0zq66ag3qsb7-graphite2-1.3.14-dev/lib/pkgconfig:/nix/store/y2kz6kw58c3hdya6h7xx308v3vj2p023-libxft-2.3.9-dev/lib/pkgconfig:/nix/store/i4gvh20y3jqfibap1hv0q3aaa1idd37d-dav1d-1.5.1-dev/lib/pkgconfig:/nix/store/y4cf6q9h3qgdvn98a9k9dcwrr78wjysj-gtk4-4.18.6-dev/lib/pkgconfig:/nix/store/1czky7inzmyir9421d8aybahp51lf2ds-gdk-pixbuf-2.42.12-dev/lib/pkgconfig:/nix/store/ks8qbv15kvqsixbhs1vwy0nnh17y5fga-libtiff-4.7.1-dev/lib/pkgconfig:/nix/store/mfnqd0l258v2vdyxynbw2dq129z7sad3-libjpeg-turbo-3.1.2-dev/lib/pkgconfig:/nix/store/jbg4x930kfzpjfrw239y78bl6df4i8xw-graphene-1.10.8-dev/lib/pkgconfig:/nix/store/465lj8xn3vp4xfand16iqlwx1kqgc4id-wayland-1.24.0-dev/lib/pkgconfig:/nix/store/szq0xnk6r3wnq1j9xl77vbxsc4xi87wb-vulkan-loader-1.4.328.0-dev/lib/pkgconfig:/nix/store/03iq7iqv9avzxhxpf791n0asqg11rj3a-gsettings-desktop-schemas-48.0/share/pkgconfig:/nix/store/j7grhvsgxqgmr0bzf8grpn29a998qp4p-libsodium-1.0.20-dev/lib/pkgconfig:/nix/store/0vdhbsw15wcllh9q0jvhyzgn8asmavfi-libwebp-1.6.0/lib/pkgconfig:/nix/store/nk793jp7c4kjx6ahi6dkcbb8xqpivrjw-gst-plugins-bad-1.26.5-dev/lib/pkgconfig &#x27;RUSTC=rustc -C linker=gcc&#x27; /nix/store/cfapjd2rvqrpry4grb0kljnp8bvnvfxz-python3-3.13.8/bin/python3.13 /build/source/cargo_wrapper.py build /build/source/build/plugins /build/source/plugins/.. /build/source/build release /nix/store/gsk9a8d81wxp6yqlzd972g4hh5xsikgw-gst-plugins-rs-0.14.2 lib --packages gst-plugin-audiofx gst-plugin-claxon gst-plugin-lewton gst-plugin-spotify gst-plugin-file gst-plugin-threadshare gst-plugin-mp4 gst-plugin-fmp4 gst-plugin-aws gst-plugin-hlssink3 gst-plugin-ndi gst-plugin-onvif gst-plugin-raptorq gst-plugin-reqwest gst-plugin-rtp gst-plugin-webrtchttp gst-plugin-webrtc gst-plugin-textahead gst-plugin-json gst-plugin-regex gst-plugin-textwrap gst-plugin-tracers gst-plugin-uriplaylistbin gst-plugin-cdg gst-plugin-closedcaption gst-plugin-dav1d gst-plugin-ffv1 gst-plugin-flavors gst-plugin-gif gst-plugin-hsv gst-plugin-png gst-plugin-rav1e gst-plugin-videofx gst-plugin-webp gst-plugin-sodium gst-plugin-gtk4 gst-plugin-fallbackswitch gst-plugin-togglerecord --depfile plugins/gst-plugins-rs.dep --lib-suffixes so --target-dir /build/source/build/plugins/../target --features gst-plugin-rav1e/asm v1_26 gst/v1_22 v1_22 gst/v1_26 clap gst-base/v1_26 v1_26 gst/v1_18 gst-base/v1_18 gst-video/v1_18 serde serde_json clap waylandegl x11egl x11glx dmabuf v1_20 gst/v1_20 gio/v2_74 glib/v2_74 gtk_v4_18
+ninja: build stopped: subcommand failed.</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 59 packages failed to build:
+
+- authenticator
+- cobang
+- daikhan
+- dorion
+- footage
+- fractal
+- gnome-contacts
+- gnome-decoder
+- gst_all_1.gst-plugins-rs
+- gst_all_1.gst-plugins-rs.dev
+- mopidy-bandcamp
+- mopidy-bandcamp.dist
+- mopidy-iris
+- mopidy-iris.dist
+- mopidy-jellyfin
+- mopidy-jellyfin.dist
+- mopidy-listenbrainz
+- mopidy-listenbrainz.dist
+- mopidy-local
+- mopidy-local.dist
+- mopidy-mopify
+- mopidy-mopify.dist
+- mopidy-mpd
+- mopidy-mpd.dist
+- mopidy-mpris
+- mopidy-mpris.dist
+- mopidy-muse
+- mopidy-muse.dist
+- mopidy-musicbox-webclient
+- mopidy-musicbox-webclient.dist
+- mopidy-notify
+- mopidy-notify.dist
+- mopidy-podcast
+- mopidy-podcast.dist
+- mopidy-scrobbler
+- mopidy-scrobbler.dist
+- mopidy-somafm
+- mopidy-somafm.dist
+- mopidy-soundcloud
+- mopidy-soundcloud.dist
+- mopidy-spotify
+- mopidy-spotify.dist
+- mopidy-subidy
+- mopidy-subidy.dist
+- mopidy-tidal
+- mopidy-tidal.dist
+- mopidy-tunein
+- mopidy-tunein.dist
+- mopidy-youtube
+- mopidy-youtube.dist
+- mopidy-ytmusic
+- mopidy-ytmusic.dist
+- muzika
+- pantheon.elementary-camera
+- pantheon.elementary-videos
+- recordbox
+- showtime
+- snapshot
+- strawberry
+
+---
+
+Error logs: `aarch64-linux`
+
+gst_all_1.gst-plugins-rs
+<pre>   |
+10 + use crate::colordetect::imp::color_name::Color;
+   |
+10 + use color_name::Color;
+   |
+10 + use color_thief::Color;
+   |
+help: if you import `Color`, refer to it directly
+   |
+78 -             color_name::css::Color::similar([dominant_color.r, dominant_color.g, dominant_color.b])
+78 +             Color::similar([dominant_color.r, dominant_color.g, dominant_color.b])
+   |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `gst-plugin-videofx` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+Error: CliError { error: Some(1 job failed), exit_code: 101 }
+FAILED: [code=1] plugins/libgstrsaudiofx.so plugins/libgstclaxon.so plugins/libgstlewton.so plugins/libgstspotify.so plugins/libgstrsfile.so plugins/libgstthreadshare.so plugins/libgstmp4.so plugins/libgstfmp4.so plugins/libgstaws.so plugins/libgsthlssink3.so plugins/libgstndi.so plugins/libgstrsonvif.so plugins/libgstreqwest.so plugins/libgstrsrtp.so plugins/libgstwebrtchttp.so plugins/libgstrswebrtc.so plugins/libgsttextahead.so plugins/libgstjson.so plugins/libgstregex.so plugins/libgsttextwrap.so plugins/libgstrstracers.so plugins/libgsturiplaylistbin.so plugins/libgstcdg.so plugins/libgstrsclosedcaption.so plugins/libgstdav1d.so plugins/libgstffv1.so plugins/libgstrsflv.so plugins/libgstgif.so plugins/libgsthsv.so plugins/libgstrspng.so plugins/libgstrav1e.so plugins/libgstrsvideofx.so plugins/libgstrswebp.so plugins/libgstsodium.so plugins/libgstgtk4.so plugins/libgstfallbackswitch.so plugins/libgsttogglerecord.so
+env SODIUM_USE_PKG_CONFIG=1 NASM=/nix/store/vr6fabhag6hd9x4qvam46sbdbw4myb0p-nasm-2.16.03/bin/nasm PKG_CONFIG=/nix/store/5a64chsiyriwrhdp88xag0spyryzaqv3-pkg-config-wrapper-0.29.2/bin/pkg-config PKG_CONFIG_PATH=/nix/store/arzypbpqg1855vn803banp86h351ivgy-gstreamer-1.26.5-dev/lib/pkgconfig:/nix/store/40aa0k987cnm1wnwd3yzddq0zw91vgri-glib-2.84.4-dev/lib/pkgconfig:/nix/store/gf9gccpv89cpq9jii4w9105byp9rhby9-zlib-1.3.1-dev/lib/pkgconfig:/nix/store/b5g9cmbqlrqp7glr1zviwzh0khjbgh4v-libffi-3.5.2-dev/lib/pkgconfig:/nix/store/l5x3dbvkc86a14ywwny7zdhpl564yrlf-gst-plugins-base-1.26.5-dev/lib/pkgconfig:/nix/store/qj39gl7ayhraazdzfd5jqwpf1wz9kjlj-libdrm-2.4.126-dev/lib/pkgconfig:/nix/store/zqjp5aj4fdr4r0hh09h37v867dmfh8gg-openssl-3.6.0-dev/lib/pkgconfig:/nix/store/c6bl37933r0p9fby0cmcj9jgmb3zff0z-pango-1.56.4-dev/lib/pkgconfig:/nix/store/y11wfchm4plrs7wxjhw433686bn3qv65-cairo-1.18.4-dev/lib/pkgconfig:/nix/store/r9p0d1b2yclcxqdkm99ci9xkzwkq14i2-fontconfig-2.17.1-dev/lib/pkgconfig:/nix/store/hl1kgfi4m11pa4an162q9jdyy771j3kb-freetype-2.13.3-dev/lib/pkgconfig:/nix/store/zxwdirzgpqafjl80dlhkp3kfziihb8z6-bzip2-1.0.8-dev/lib/pkgconfig:/nix/store/3bb36hk1alr3wcpsjn5ncw2cksx5pv97-brotli-1.1.0-dev/lib/pkgconfig:/nix/store/i4wj4hjz70qx3awyx1kli6ifi0vha3ki-libpng-apng-1.6.50-dev/lib/pkgconfig:/nix/store/gqjlvq6ylfkd71q888fp3kxhqxh4dkgw-pixman-0.46.4/lib/pkgconfig:/nix/store/hfl0q3lkdx6n7xm6br9lrwq8mmm4553x-libxext-1.3.6-dev/lib/pkgconfig:/nix/store/bc6ikv7rq9nwdacf61g4plqv689kdaic-xorgproto-2024.1/share/pkgconfig:/nix/store/jilhraq4m90nhdaj4bp9shb7haipidpb-libxau-1.0.12-dev/lib/pkgconfig:/nix/store/9jilcynjx8z55msrpa5csbk9k0d79nck-libxrender-0.9.12-dev/lib/pkgconfig:/nix/store/clmxrr73vj8vpz5i1lqvffdmz3b4vpnx-libx11-1.8.12-dev/lib/pkgconfig:/nix/store/vbikh53xidbdjjbi8xib3xf6cqkj1r9i-libxcb-1.17.0-dev/lib/pkgconfig:/nix/store/0qdig1lmsn7cv8f9mbjh7pha82v2hlsl-harfbuzz-12.1.0-dev/lib/pkgconfig:/nix/store/djy4fjfh893g3bms9pd4xyhn6jikbqyx-graphite2-1.3.14-dev/lib/pkgconfig:/nix/store/wd78r4lzy36nihlzl6zwqv0law9iy5n6-libxft-2.3.9-dev/lib/pkgconfig:/nix/store/dbgiyhy32ww0lczagdqngn61nrdrm4sn-dav1d-1.5.1-dev/lib/pkgconfig:/nix/store/mni5v8sjl5ldfqzkbi9cif6k8fm786w4-gtk4-4.18.6-dev/lib/pkgconfig:/nix/store/yygda2gmfrpd67n56prrv2pcbydamk26-gdk-pixbuf-2.42.12-dev/lib/pkgconfig:/nix/store/l57akhimcrd214sagy12ndv17vkcjn8c-libtiff-4.7.1-dev/lib/pkgconfig:/nix/store/9a7zz6lbvxvhhjfq0j1c8cxgz4da5zxn-libjpeg-turbo-3.1.2-dev/lib/pkgconfig:/nix/store/yn50ndi5015gvvd2yr9bgpyj96vy7nhn-graphene-1.10.8-dev/lib/pkgconfig:/nix/store/7gmhhcdckmcgf4pri1s2n2wlczcqsv58-wayland-1.24.0-dev/lib/pkgconfig:/nix/store/8sq6109n1zwdfziiy1rc08myzf3h2nhf-vulkan-loader-1.4.328.0-dev/lib/pkgconfig:/nix/store/sbyg8nchrk2sj5gblgidrldpd54n532r-gsettings-desktop-schemas-48.0/share/pkgconfig:/nix/store/syn22gzx2k6kznjpwgawfpazlii0w38s-libsodium-1.0.20-dev/lib/pkgconfig:/nix/store/qxbfidkf0mvmrn0j999pcsx0biryvsmn-libwebp-1.6.0/lib/pkgconfig:/nix/store/7fnnw6yg37j01izqpsc09val8z9pb1fm-gst-plugins-bad-1.26.5-dev/lib/pkgconfig &#x27;RUSTC=rustc -C linker=gcc&#x27; /nix/store/m0b67b3lmjcxa8aplpl75qpb26gr5vsf-python3-3.13.8/bin/python3.13 /build/source/cargo_wrapper.py build /build/source/build/plugins /build/source/plugins/.. /build/source/build release /nix/store/fk006x34gq1kl4cfis5lzbgy8yzlp0dp-gst-plugins-rs-0.14.2 lib --packages gst-plugin-audiofx gst-plugin-claxon gst-plugin-lewton gst-plugin-spotify gst-plugin-file gst-plugin-threadshare gst-plugin-mp4 gst-plugin-fmp4 gst-plugin-aws gst-plugin-hlssink3 gst-plugin-ndi gst-plugin-onvif gst-plugin-reqwest gst-plugin-rtp gst-plugin-webrtchttp gst-plugin-webrtc gst-plugin-textahead gst-plugin-json gst-plugin-regex gst-plugin-textwrap gst-plugin-tracers gst-plugin-uriplaylistbin gst-plugin-cdg gst-plugin-closedcaption gst-plugin-dav1d gst-plugin-ffv1 gst-plugin-flavors gst-plugin-gif gst-plugin-hsv gst-plugin-png gst-plugin-rav1e gst-plugin-videofx gst-plugin-webp gst-plugin-sodium gst-plugin-gtk4 gst-plugin-fallbackswitch gst-plugin-togglerecord --depfile plugins/gst-plugins-rs.dep --lib-suffixes so --target-dir /build/source/build/plugins/../target --features gst-plugin-rav1e/asm v1_26 gst/v1_22 v1_22 gst/v1_26 clap gst-base/v1_26 v1_26 gst/v1_18 gst-base/v1_18 gst-video/v1_18 serde serde_json clap waylandegl x11egl x11glx dmabuf v1_20 gst/v1_20 gio/v2_74 glib/v2_74 gtk_v4_18
+ninja: build stopped: subcommand failed.</pre>
