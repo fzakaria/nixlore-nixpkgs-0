@@ -1,88 +1,51 @@
-From: "Dilip" <igoldlip@gmail.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tgv: init at 0.1.0
-Date: Thu, 23 Oct 2025 14:26:57 +0000
-Message-ID: <454925.patch.db1f2287c61e@nixpkgs.nixlore.dev>
-In-Reply-To: <454925@nixpkgs.nixlore.dev>
-References: <454925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.27.0 -> 1.27.1
+Date: Thu, 23 Oct 2025 14:27:28 +0000
+Message-ID: <454913.c3437330977@nixpkgs.nixlore.dev>
+In-Reply-To: <454913@nixpkgs.nixlore.dev>
+References: <454913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454925/commits/db1f2287c61e4f82b461893aac3be5690e23fcd2
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454913#issuecomment-3437330977
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Dilip <igoldlip@gmail.com>
-Co-authored-by: Mikael Voss <mvs@nyantec.com>
----
- pkgs/by-name/tg/tgv/package.nix | 61 +++++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/tg/tgv/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tg/tgv/package.nix b/pkgs/by-name/tg/tgv/package.nix
-new file mode 100644
-index 000000000000..c49e45efac43
---- /dev/null
-+++ b/pkgs/by-name/tg/tgv/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  perl,
-+  openssl,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tgv";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "zeqianli";
-+    repo = "tgv";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-i+ODCIpR7RpcC4y7c9hbH/mBilvZZRhu9/hJwUcdoNI=";
-+  };
-+
-+  cargoHash = "sha256-+VggRnjIq+nB91pB5LEbPAsSigXJEV3IcBEQQnWjKRI=";
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    pkg-config
-+    perl
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  nativeCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  checkFlags = [
-+    # requires network access
-+    "--skip=tests::download_integration_test"
-+    "--skip=tests::integration_test::case_1"
-+    "--skip=tests::integration_test::case_2"
-+    "--skip=tests::integration_test::case_3"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal genome explorer";
-+    homepage = "https://github.com/zeqianli/tgv";
-+    changelog = "https://github.com/zeqianli/tgv/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      idlip
-+      mvs
-+    ];
-+
-+    mainProgram = "tgv";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454913`
+Commit: [`9e718dc939e5bbe8827cef4f66f6de147d6f301c`](https://github.com/NixOS/nixpkgs/commit/9e718dc939e5bbe8827cef4f66f6de147d6f301c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e718dc939e5bbe8827cef4f66f6de147d6f301c..pull/454913/head))
+Merge: [`050e0f00db371029f84bbe6a2b58b8acbbc05dee`](https://github.com/NixOS/nixpkgs/commit/050e0f00db371029f84bbe6a2b58b8acbbc05dee)
+
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18751108369
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kubectl-cnpg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kubectl-cnpg
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kubectl-cnpg
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kubectl-cnpg
