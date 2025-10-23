@@ -1,34 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cppcodec, nitrokey-app: fix build failure with cmake 4
-Date: Thu, 23 Oct 2025 12:48:42 +0000
-Message-ID: <453359.r3369773135@nixpkgs.nixlore.dev>
-In-Reply-To: <453359@nixpkgs.nixlore.dev>
-References: <453359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ngtcp2-gnutls: 1.16.0 -> 1.17.0
+Date: Thu, 23 Oct 2025 12:55:32 +0000
+Message-ID: <453340.c3436772882@nixpkgs.nixlore.dev>
+In-Reply-To: <453340@nixpkgs.nixlore.dev>
+References: <453340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453359#pullrequestreview-3369773135
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453340#issuecomment-3436772882
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the fixes!
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 453359`
-Commit: `c5c6917336ff7830b708ac52b67a04b494a7aeca`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cppcodec
-- nitrokey-app
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+In knot-dns upstream the update was done in https://gitlab.nic.cz/knot/knot-dns/-/commit/35d6dcacbbeede00a5ae82a6fd9955fdd2080722
