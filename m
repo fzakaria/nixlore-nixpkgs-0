@@ -1,15 +1,16 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop: Tray icon missing
-Date: Wed, 22 Oct 2025 08:04:42 +0000
-Message-ID: <449783.c3430953093@nixpkgs.nixlore.dev>
-In-Reply-To: <449783@nixpkgs.nixlore.dev>
-References: <449783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [staging-next] Qt 6.10
+Date: Thu, 23 Oct 2025 05:57:01 +0000
+Message-ID: <449572.c3435278824@nixpkgs.nixlore.dev>
+In-Reply-To: <449572@nixpkgs.nixlore.dev>
+References: <449572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449783#issuecomment-3430953093
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449572#issuecomment-3435278824
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that Element 1.12.1 is also missing tray icon on GNOME (NixOS 25.05).
+@romildo: interested in lxqt regressions?
+https://hydra.nixos.org/eval/1819581?filter=lxqt
