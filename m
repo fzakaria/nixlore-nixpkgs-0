@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotlin: 2.2.20 -> 2.2.21
-Date: Thu, 23 Oct 2025 13:57:52 +0000
-Message-ID: <454916.patch.edadddc82691@nixpkgs.nixlore.dev>
-In-Reply-To: <454916@nixpkgs.nixlore.dev>
-References: <454916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jack-passthrough: cleanup, change version to be 0-unstable format, add nix-update-script, add maintainer l1npengtul
+Date: Thu, 23 Oct 2025 13:59:05 +0000
+Message-ID: <454885.rc2455244368@nixpkgs.nixlore.dev>
+In-Reply-To: <454885.patch.bee37c0bd80a@nixpkgs.nixlore.dev>
+References: <454885@nixpkgs.nixlore.dev> <454885.patch.bee37c0bd80a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454916/commits/edadddc82691242cbcca72259d75afc551db4de0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454885#discussion_r2455244368
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/kotlin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ja/jack-passthrough/package.nix b/pkgs/by-name/ja/jack-passthrough/package.nix
+> @@ -26,22 +27,28 @@ stdenv.mkDerivation {
+> [...]
+>        ports. Common uses include tricking stubborn applications into creating
+>        more ports than they normally would or to prevent them from
+>        auto-connecting to certain things.
+>      '';
+> -    # license unknown: https://github.com/guysherman/jack-passthrough/issues/2
+> -    license = licenses.unfree;
+> -    maintainers = [ maintainers.PowerUser64 ];
+> +    #
 
-diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-index 03b588f085e5..1e2ec624894d 100644
---- a/pkgs/development/compilers/kotlin/default.nix
-+++ b/pkgs/development/compilers/kotlin/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kotlin";
--  version = "2.2.20";
-+  version = "2.2.21";
- 
-   src = fetchurl {
-     url = "https://github.com/JetBrains/kotlin/releases/download/v${finalAttrs.version}/kotlin-compiler-${finalAttrs.version}.zip";
--    sha256 = "sha256-gfAmTJBztcu9s/+EGM8sXawHaHn8FW+hpkYvWlrMRCA=";
-+    sha256 = "sha256-piOHHxzZyTiUaUi3DvkXCHnwdYBDiFu9MMMvAk5RFxQ=";
-   };
- 
-   propagatedBuildInputs = [ jre ];
+Could probably remove line 46.
