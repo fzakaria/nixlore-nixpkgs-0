@@ -1,15 +1,15 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] turingplus: init at 6.2.1, opentxl: init at 11.3.7
-Date: Wed, 22 Oct 2025 23:38:04 +0000
-Message-ID: <446211.c3434562936@nixpkgs.nixlore.dev>
-In-Reply-To: <446211@nixpkgs.nixlore.dev>
-References: <446211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: don't hardcode kubeadm, make it an overridable component
+Date: Thu, 23 Oct 2025 11:38:56 +0000
+Message-ID: <446317.merged.1761219536@nixpkgs.nixlore.dev>
+In-Reply-To: <446317@nixpkgs.nixlore.dev>
+References: <446317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446211#issuecomment-3434562936
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446317
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir would you mind taking another look? Also let me know if there's anybody else I should be going to for review
+Merged into master as 9c31e033fca3309fee19f44fd1a60f5256ad3e39.
