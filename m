@@ -1,25 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-lts: fix check failure
-Date: Thu, 23 Oct 2025 16:22:12 +0000
-Message-ID: <454941.rc2455883352@nixpkgs.nixlore.dev>
-In-Reply-To: <454941.rc2455659925@nixpkgs.nixlore.dev>
-References: <454941@nixpkgs.nixlore.dev> <454941.rc2455659925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antec-flux-pro-display: init at 1.0
+Date: Thu, 23 Oct 2025 16:22:48 +0000
+Message-ID: <454768.rc2455886278@nixpkgs.nixlore.dev>
+In-Reply-To: <454768.patch.cc7882e92261@nixpkgs.nixlore.dev>
+References: <454768@nixpkgs.nixlore.dev> <454768.patch.cc7882e92261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454941#discussion_r2455883352
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454768#discussion_r2455886278
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
-> @@ -52,7 +53,7 @@ let
->      '';
->    };
->  in
-> -buildGoModule rec {
-> +buildGoModule (finalAttrs: {
+> diff --git a/nixos/modules/hardware/antec.nix b/nixos/modules/hardware/antec.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +      unitConfig = {
+> +        Description = "Antec Flux Pro Display Service";
+> +        StartLimitIntervalSec = "5";
+> +      };
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        ExecStartPre = "${pkgs.coreutils}/bin/sleep 5";
 
-The only thing you moved to `finalAttrs` is `tags`. There is much more work needed to make proper use of the `finalAttrs` pattern.
-
-`overrideAttrs` won't apply to the `frontend`, nor `src`, nor `data-compressed`, nor `version`.
+What is this sleep doing?
