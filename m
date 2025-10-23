@@ -1,51 +1,34 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] victoriametrics: 1.127.0 -> 1.128.0
-Date: Thu, 23 Oct 2025 05:44:38 +0000
-Message-ID: <454778.patch.eb73b221b403@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] victoriametrics: patch go version req in vendor/modules.txt and by regex
+Date: Thu, 23 Oct 2025 05:44:39 +0000
+Message-ID: <454778.patch.ba492b59a3c7@nixpkgs.nixlore.dev>
 In-Reply-To: <454778@nixpkgs.nixlore.dev>
 References: <454778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454778/commits/eb73b221b4036811d262703d8ec3355f7997c1d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454778/commits/ba492b59a3c7d7837e5772268b4ada812547d78c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.128.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.127.0...v1.128.0
-
-(cherry picked from commit 41c4edc26bc025a9764f33359f74a3526a1f3e58)
+(cherry picked from commit f1f26b85c0450aee7e7f4e61a9d93db7529f5465)
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index b1766310f304..f6c4ea207f16 100644
+index f6c4ea207f16..b69533dec5e1 100644
 --- a/pkgs/by-name/vi/victoriametrics/package.nix
 +++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.127.0";
-+  version = "1.128.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-j0PikCV0VWSfp2rvwssXwvkRGQzFNd6hidZv3bufUuI=";
-+    hash = "sha256-X1TkE0lJNu68iETf8M8U5IZvRadtIPR6LqP61uzhD3Y=";
-   };
- 
-   vendorHash = null;
-@@ -60,7 +60,7 @@ buildGoModule (finalAttrs: {
+@@ -59,8 +59,8 @@ buildGoModule (finalAttrs: {
+     rm -f app/vmui/packages/vmui/web/{go.mod,main.go}
  
      # Allow older go versions
-     substituteInPlace go.mod \
--      --replace-fail "go 1.25.1" "go ${finalAttrs.passthru.go.version}"
-+      --replace-fail "go 1.25.3" "go ${finalAttrs.passthru.go.version}"
+-    substituteInPlace go.mod \
+-      --replace-fail "go 1.25.3" "go ${finalAttrs.passthru.go.version}"
++    sed -i go.mod -e 's/^go .*/go ${finalAttrs.passthru.go.version}/'
++    sed -i vendor/modules.txt -e 's/## explicit; go .*/## explicit; go ${finalAttrs.passthru.go.version}/'
  
      # Increase timeouts in tests to prevent failure on heavily loaded builders
      substituteInPlace lib/storage/storage_test.go \
