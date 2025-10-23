@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgv: init at 0.1.0
-Date: Thu, 23 Oct 2025 15:41:50 +0000
-Message-ID: <454925.c3437722387@nixpkgs.nixlore.dev>
-In-Reply-To: <454925@nixpkgs.nixlore.dev>
-References: <454925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knobkraft-orm: init at 2.7.1
+Date: Thu, 23 Oct 2025 15:42:00 +0000
+Message-ID: <454672.c3437723171@nixpkgs.nixlore.dev>
+In-Reply-To: <454672@nixpkgs.nixlore.dev>
+References: <454672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454925#issuecomment-3437722387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454672#issuecomment-3437723171
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454925`
-Commit: [`db1f2287c61e4f82b461893aac3be5690e23fcd2`](https://github.com/NixOS/nixpkgs/commit/db1f2287c61e4f82b461893aac3be5690e23fcd2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/db1f2287c61e4f82b461893aac3be5690e23fcd2..pull/454925/head))
-Merge: [`a9f0b86aabe1f9fbc0ac1addf310e12227935d53`](https://github.com/NixOS/nixpkgs/commit/a9f0b86aabe1f9fbc0ac1addf310e12227935d53)
+Command: `nixpkgs-review pr 454672`
+Commit: [`75b1094415c57362b47bd6d8f2caf3514cdbb87e`](https://github.com/NixOS/nixpkgs/commit/75b1094415c57362b47bd6d8f2caf3514cdbb87e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75b1094415c57362b47bd6d8f2caf3514cdbb87e..pull/454672/head))
+Merge: [`ac9af8a7b78e0ed8b2829b74f961f369c9ae5bf0`](https://github.com/NixOS/nixpkgs/commit/ac9af8a7b78e0ed8b2829b74f961f369c9ae5bf0)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752600466
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752612932
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- tgv
+- knobkraft-orm
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- tgv
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tgv
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tgv
+- knobkraft-orm
