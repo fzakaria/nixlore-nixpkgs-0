@@ -1,101 +1,60 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdserve: 0.4.1 -> 0.5.0
-Date: Thu, 23 Oct 2025 19:35:22 +0000
-Message-ID: <455000.c3438795833@nixpkgs.nixlore.dev>
-In-Reply-To: <455000@nixpkgs.nixlore.dev>
-References: <455000@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tailscale_1.88.4_=E2=86=92_1.90.2?=
+Date: Thu, 23 Oct 2025 19:35:41 +0000
+Message-ID: <455009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455000#issuecomment-3438795833
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455009
+X-GitHub-Login: R1kaB3rN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 455000`
-Commit: [`3de5254b4bdafcc8f5f7a1fd05d334c9f6b30d17`](https://github.com/NixOS/nixpkgs/commit/3de5254b4bdafcc8f5f7a1fd05d334c9f6b30d17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3de5254b4bdafcc8f5f7a1fd05d334c9f6b30d17..pull/455000/head))
-Merge: [`723011695593602746d19e6d2c61b4d645c2701b`](https://github.com/NixOS/nixpkgs/commit/723011695593602746d19e6d2c61b4d645c2701b)
+### Package name
 
-Logs: https://github.com/vinnymeller/nixpkgs-review-gha/actions/runs/18759418886
+tailscale
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :white_check_mark: 1 package built:
+1.90.2
 
-- mdserve
+### Nixpkgs version
 
----
-### `aarch64-linux`
+1.88.4
 
-  :white_check_mark: 1 package built:
+### Changelog
 
-- mdserve
+https://tailscale.com/changelog#2025-10-24
 
----
-### `x86_64-darwin` (sandbox = true)
+### Additional context
 
-  :x: 1 package failed to build:
+_No response_
 
-- mdserve
+### Notify maintainers
 
+
+@martinbaillie @06kellyjac @mfrw @philiptaron @pyrox0 @ryan4yin
 ---
 
-Error logs: `x86_64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-mdserve
-<pre>---- test_directory_mode_websocket_file_modification stdout ----
 
-thread &#x27;test_directory_mode_websocket_file_modification&#x27; panicked at tests/integration_test.rs:667:13:
-Timeout waiting for WebSocket update after file modification
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+### I assert that this issue is relevant for Nixpkgs
 
----- test_no_404_during_editor_save_sequence stdout ----
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-thread &#x27;test_no_404_during_editor_save_sequence&#x27; panicked at tests/integration_test.rs:862:5:
-Should receive reload after save
+### Is this issue important to you?
 
-failures:
-    test_directory_mode_new_file_triggers_reload
-    test_directory_mode_websocket_file_modification
-    test_no_404_during_editor_save_sequence
+Add a :+1: [reaction] to [issues you find important].
 
-test result: FAILED. 21 passed; 3 failed; 0 ignored; 0 measured; 1 filtered out; finished in 5.78s
-
-error: test failed, to rerun pass `--test integration_test`</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- mdserve
-
----
-
-Error logs: `aarch64-darwin`
-
-mdserve
-<pre>
----- test_directory_mode_new_file_triggers_reload stdout ----
-
-thread &#x27;test_directory_mode_new_file_triggers_reload&#x27; panicked at tests/integration_test.rs:703:13:
-Timeout waiting for WebSocket update after new file creation
-
----- test_no_404_during_editor_save_sequence stdout ----
-
-thread &#x27;test_no_404_during_editor_save_sequence&#x27; panicked at tests/integration_test.rs:862:5:
-Should receive reload after save
-
-failures:
-    test_directory_mode_new_file_triggers_reload
-    test_directory_mode_websocket_file_modification
-    test_no_404_during_editor_save_sequence
-
-test result: FAILED. 21 passed; 3 failed; 0 ignored; 0 measured; 1 filtered out; finished in 5.71s
-
-error: test failed, to rerun pass `--test integration_test`</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/455009
