@@ -1,17 +1,19 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mudlet: 4.17.2 -> 4.19.1
-Date: Thu, 23 Oct 2025 18:33:25 +0000
-Message-ID: <451846.c3438538570@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 18:55:52 +0000
+Message-ID: <451846.r3372022103@nixpkgs.nixlore.dev>
 In-Reply-To: <451846@nixpkgs.nixlore.dev>
 References: <451846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451846#issuecomment-3438538570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451846#pullrequestreview-3372022103
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> oh, i should probably edit the commit message to reflect current changes, right?
+Approved.
 
-Yeah, that will definitely be helpful. PR message too.
+LGTM, thank you!
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
