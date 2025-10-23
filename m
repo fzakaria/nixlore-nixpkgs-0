@@ -1,49 +1,51 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.75.1 -> 7.76.0
-Date: Thu, 23 Oct 2025 20:20:44 +0000
-Message-ID: <455018.patch.d45372196683@nixpkgs.nixlore.dev>
-In-Reply-To: <455018@nixpkgs.nixlore.dev>
-References: <455018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.augment.vscode-augment: init at 0.603.0
+Date: Thu, 23 Oct 2025 20:20:53 +0000
+Message-ID: <455015.c3438981882@nixpkgs.nixlore.dev>
+In-Reply-To: <455015@nixpkgs.nixlore.dev>
+References: <455015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455018/commits/d453721966833621a55518fcb687a688abaff3b7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455015#issuecomment-3438981882
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/signalapp/Signal-Desktop/releases/tag/v7.76.0
-(cherry picked from commit 6961589f103d9d2f2e4d37e1c1a7471bc36e8f5a)
----
- pkgs/by-name/si/signal-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index f3c268e54dfc..43f1e7dc1303 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -50,13 +50,13 @@ let
-     '';
-   });
- 
--  version = "7.75.1";
-+  version = "7.76.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "Signal-Desktop";
-     tag = "v${version}";
--    hash = "sha256-l5fMVXwuXHaGcBuemkwzUcEuktTseGL2k13oxoo81+0=";
-+    hash = "sha256-zwywpQ/1LYSofXPMLtYt7c0PLlzgNedRGqslPJur61g=";
-   };
- 
-   sticker-creator = stdenv.mkDerivation (finalAttrs: {
-@@ -140,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-     SIGNAL_ENV = "production";
--    SOURCE_DATE_EPOCH = 1760633959;
-+    SOURCE_DATE_EPOCH = 1761172657;
-   };
- 
-   preBuild = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455015`
+Commit: [`1fbbd18ad6b85c98eb3c24820652b1967f7bb7a1`](https://github.com/NixOS/nixpkgs/commit/1fbbd18ad6b85c98eb3c24820652b1967f7bb7a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fbbd18ad6b85c98eb3c24820652b1967f7bb7a1..pull/455015/head))
+Merge: [`a8be19001ef3aed0376dca01f54e6bd9731271bb`](https://github.com/NixOS/nixpkgs/commit/a8be19001ef3aed0376dca01f54e6bd9731271bb)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18760724024
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.augment.vscode-augment
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.augment.vscode-augment
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.augment.vscode-augment
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.augment.vscode-augment
