@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_prometheus:_Move_assets_to_npmBuildPackage;_3.8?= =?utf-8?q?.0_=E2=86=92_3.8.1?=
-Date: Thu, 23 Oct 2025 16:14:08 +0000
-Message-ID: <454900.c3437896893@nixpkgs.nixlore.dev>
-In-Reply-To: <454900@nixpkgs.nixlore.dev>
-References: <454900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiwix: fix build error with latest qt
+Date: Thu, 23 Oct 2025 16:15:40 +0000
+Message-ID: <454949.c3437904797@nixpkgs.nixlore.dev>
+In-Reply-To: <454949@nixpkgs.nixlore.dev>
+References: <454949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454900#issuecomment-3437896893
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454949#issuecomment-3437904797
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,44 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454900`
-Commit: [`ae86cd2c113b84a3b696d330fe79ead8a31850ec`](https://github.com/NixOS/nixpkgs/commit/ae86cd2c113b84a3b696d330fe79ead8a31850ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae86cd2c113b84a3b696d330fe79ead8a31850ec..pull/454900/head))
-Merge: [`6f96bb71b84b2aabdb55743543cc378c94b1a8d7`](https://github.com/NixOS/nixpkgs/commit/6f96bb71b84b2aabdb55743543cc378c94b1a8d7)
+Command: `nixpkgs-review pr 454949`
+Commit: [`3efe5715cfc845a7d7a2490f1df02fb86b7ff18c`](https://github.com/NixOS/nixpkgs/commit/3efe5715cfc845a7d7a2490f1df02fb86b7ff18c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3efe5715cfc845a7d7a2490f1df02fb86b7ff18c..pull/454949/head))
+Merge: [`02aff2d4d9cdc6be234c9dd00318cd0ca1f7a7e4`](https://github.com/NixOS/nixpkgs/commit/02aff2d4d9cdc6be234c9dd00318cd0ca1f7a7e4)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752606228
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18754638293
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- prometheus
-- prometheus.cli
-- prometheus.doc
+- kiwix
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- prometheus
-- prometheus.cli
-- prometheus.doc
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- prometheus
-- prometheus.cli
-- prometheus.doc
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- prometheus
-- prometheus.cli
-- prometheus.doc
+- kiwix
