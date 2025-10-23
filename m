@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stackage LTS 24.15: One of your hackage packages fails to build!
-Date: Thu, 23 Oct 2025 10:35:42 +0000
-Message-ID: <453312.c3436226489@nixpkgs.nixlore.dev>
-In-Reply-To: <453312@nixpkgs.nixlore.dev>
-References: <453312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.32.1 -> 33.0.1
+Date: Thu, 23 Oct 2025 12:03:04 +0000
+Message-ID: <453181.r3369597965@nixpkgs.nixlore.dev>
+In-Reply-To: <453181@nixpkgs.nixlore.dev>
+References: <453181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453312#issuecomment-3436226489
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453181#pullrequestreview-3369597965
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> proto3-suite and proto3-wire are frequently updated in git but rarely in hackage - neither has been released in over a year. Do we have a better way of dealing with that than renewing a `overrideSrc` on potentially both every time proto3-suite breaks?
+Approved.
 
-Maybe work with upstream to have them automate their hackage releases?
+I've been using this for a few days, and it looks good.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
