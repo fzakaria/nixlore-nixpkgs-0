@@ -1,41 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tamarin-prover: mark as broken
-Date: Thu, 23 Oct 2025 10:34:08 +0000
-Message-ID: <454844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tamarin-prover: mark as broken
+Date: Thu, 23 Oct 2025 10:34:09 +0000
+Message-ID: <454844.patch.ec4ed42ca79a@nixpkgs.nixlore.dev>
+In-Reply-To: <454844@nixpkgs.nixlore.dev>
+References: <454844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454844/commits/ec4ed42ca79a653057adcc621ef4eb3987ce695b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This keeps showing up in haskell-updates' build reports, but is not automatically marked broken by our scripts, because it is a top-level package.
+This keeps showing up in haskell-updates' build reports, but is not
+automatically marked broken by our scripts, because it is a top-level
+package.
 
 Let's mark it as broken until somebody can get around to fixing it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/science/logic/tamarin-prover/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454844
-base-commit: 115cf728541fdec8b9c1905a493a3fe2ff0308a4
+diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
+index c03d1825e152..6d382ed87d3d 100644
+--- a/pkgs/applications/science/logic/tamarin-prover/default.nix
++++ b/pkgs/applications/science/logic/tamarin-prover/default.nix
+@@ -32,6 +32,9 @@ let
+     description = "Security protocol verification in the symbolic model";
+     maintainers = [ lib.maintainers.thoughtpolice ];
+     hydraPlatforms = lib.platforms.linux; # maude is broken on darwin
++    # Has been broken for a while now:
++    # https://hydra.nixos.org/job/nixpkgs/trunk/tamarin-prover.x86_64-linux
++    broken = true;
+   };
+ 
+   # tamarin use symlinks to the LICENSE and Setup.hs files, so for these sublibraries
