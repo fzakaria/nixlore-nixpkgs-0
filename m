@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] treewide: Fix passthru.updateScripts of NGI-maintained derivations
-Date: Thu, 23 Oct 2025 19:17:30 +0000
-Message-ID: <444745.c3438725960@nixpkgs.nixlore.dev>
-In-Reply-To: <444745@nixpkgs.nixlore.dev>
-References: <444745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyperglot: init at 0.7.3
+Date: Thu, 23 Oct 2025 21:19:45 +0000
+Message-ID: <444808.merged.1761254385@nixpkgs.nixlore.dev>
+In-Reply-To: <444808@nixpkgs.nixlore.dev>
+References: <444808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444745#issuecomment-3438725960
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444808
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-ngi-team-update-september-2025/71200/1
+Merged into master as 2887987465784ca233fbfe6fad1f037694d0f424.
