@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slint-viewer: 1.13.1 -> 1.14.1
-Date: Thu, 23 Oct 2025 15:41:46 +0000
-Message-ID: <454602.c3437721912@nixpkgs.nixlore.dev>
-In-Reply-To: <454602@nixpkgs.nixlore.dev>
-References: <454602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantata: fix build with qt 6.10
+Date: Thu, 23 Oct 2025 15:41:49 +0000
+Message-ID: <454827.c3437722348@nixpkgs.nixlore.dev>
+In-Reply-To: <454827@nixpkgs.nixlore.dev>
+References: <454827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454602#issuecomment-3437721912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454827#issuecomment-3437722348
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454602`
-Commit: [`f37ffce72553040794141bf22501fe8f3c64d016`](https://github.com/NixOS/nixpkgs/commit/f37ffce72553040794141bf22501fe8f3c64d016) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f37ffce72553040794141bf22501fe8f3c64d016..pull/454602/head))
-Merge: [`fe42dde743356eecda984a67c14f67f8da5c390d`](https://github.com/NixOS/nixpkgs/commit/fe42dde743356eecda984a67c14f67f8da5c390d)
+Command: `nixpkgs-review pr 454827`
+Commit: [`24695fc4d3dce86db5d0688d35c06d23a1449296`](https://github.com/NixOS/nixpkgs/commit/24695fc4d3dce86db5d0688d35c06d23a1449296) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24695fc4d3dce86db5d0688d35c06d23a1449296..pull/454827/head))
+Merge: [`4ba864fa3f973fb6e8074456e7e42b3d5d611512`](https://github.com/NixOS/nixpkgs/commit/4ba864fa3f973fb6e8074456e7e42b3d5d611512)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752610951
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752612378
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- slint-viewer
+- cantata
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- slint-viewer
+- cantata
