@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] various: drop due to broken src
-Date: Wed, 22 Oct 2025 12:45:21 +0000
-Message-ID: <439158.c3432184927@nixpkgs.nixlore.dev>
-In-Reply-To: <439158@nixpkgs.nixlore.dev>
-References: <439158@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: servo
+Date: Thu, 23 Oct 2025 05:38:44 +0000
+Message-ID: <439547.c3435167173@nixpkgs.nixlore.dev>
+In-Reply-To: <439547@nixpkgs.nixlore.dev>
+References: <439547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439158#issuecomment-3432184927
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439547#issuecomment-3435167173
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked hydra, it seems like most of these packages still build fine on release-25.05, I assume due to cached sources. I don't think we need to do anything more here.
+Thank you all. This was closed by https://github.com/NixOS/nixpkgs/pull/453957
