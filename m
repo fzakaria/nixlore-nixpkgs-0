@@ -1,32 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pointcloud: init at 1.2.5
-Date: Thu, 23 Oct 2025 17:19:36 +0000
-Message-ID: <454969.rc2456224000@nixpkgs.nixlore.dev>
-In-Reply-To: <454969@nixpkgs.nixlore.dev>
-References: <454969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] chhoto-url: 6.3.2 -> 6.4.0
+Date: Thu, 23 Oct 2025 17:19:44 +0000
+Message-ID: <454972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454969#discussion_r2456224000
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pointcloud.nix b/pkgs/servers/sql/postgresql/ext/pointcloud.nix
-> @@ -0,0 +1,165 @@
-> [...]
-> +          description = "Casting a pcpoint to a postgis geometry works";
-> +        }
-> +      ];
-> +    };
-> +  };
-> +
-> +  meta = {
-> +    description = "A PostgreSQL extension for storing point cloud (LIDAR) data.";
+Bot-based backport to `release-25.05`, triggered by a label in #454696.
 
-The contribution guidelines ask for:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-
-```suggestion
-    description = "PostgreSQL extension for storing point cloud (LIDAR) data";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454972
+base-commit: 3fb0adb820d614ba83a57b1d68ea7bdb6dc6158c
