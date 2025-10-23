@@ -1,47 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "objectprototype" <objectprototype@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thin-provisioning-tools: 1.2.2 -> 1.3.0
-Date: Thu, 23 Oct 2025 01:52:40 +0000
-Message-ID: <454743.patch.756c738fa2af@nixpkgs.nixlore.dev>
-In-Reply-To: <454743@nixpkgs.nixlore.dev>
-References: <454743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ly: 1.1.2 -> 1.2.0
+Date: Thu, 23 Oct 2025 01:57:18 +0000
+Message-ID: <454744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454743/commits/756c738fa2affc0077fe401a0c8265e9cb42a381
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454744
+X-GitHub-Login: objectprototype
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thin-provisioning-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+update to newest release
+changelog: https://codeberg.org/fairyglade/ly/releases/tag/v1.2.0
 
-diff --git a/pkgs/by-name/th/thin-provisioning-tools/package.nix b/pkgs/by-name/th/thin-provisioning-tools/package.nix
-index ba60faa15860..8a6e1def88de 100644
---- a/pkgs/by-name/th/thin-provisioning-tools/package.nix
-+++ b/pkgs/by-name/th/thin-provisioning-tools/package.nix
-@@ -9,13 +9,13 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "thin-provisioning-tools";
--  version = "1.2.2";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "jthornber";
-     repo = "thin-provisioning-tools";
-     rev = "v${version}";
--    hash = "sha256-JnibI3txqPXwEemLtgtfe6NAZrOX09p0w4sp9/HEXBQ=";
-+    hash = "sha256-KjX+qAiHkbv3DicAfJxEFv/4CKdE0ZeB9Ktia93oiaU=";
-   };
- 
-   strictDeps = true;
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
-     udev
-   ];
- 
--  cargoHash = "sha256-1spipVIT49G0l6yLyv3/7jsR2xyJQPjtB5vouyAjpgA=";
-+  cargoHash = "sha256-IgP5JehP/mlsjYSTn5hepWVgZmPGoyZix83rgO08WfA=";
- 
-   passthru.tests = {
-     inherit (nixosTests.lvm2) lvm-thinpool-linux-latest;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454744
+base-commit: efe71b8313115b0e266e7472cdd295a6f7c2c866
