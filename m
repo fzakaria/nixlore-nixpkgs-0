@@ -1,15 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi: 0.57.0 -> 0.58.0
-Date: Thu, 23 Oct 2025 13:41:10 +0000
-Message-ID: <454875.c3437080672@nixpkgs.nixlore.dev>
-In-Reply-To: <454875@nixpkgs.nixlore.dev>
-References: <454875@nixpkgs.nixlore.dev>
+Subject: Re: `readOnlyPkgs` Fails Due to lib.mkIf Definition in `hardware/facter/system.nix`
+Date: Thu, 23 Oct 2025 13:41:11 +0000
+Message-ID: <454884.c3437080767@nixpkgs.nixlore.dev>
+In-Reply-To: <454884@nixpkgs.nixlore.dev>
+References: <454884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454875#issuecomment-3437080672
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454884#issuecomment-3437080767
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I mean anything in NixOS that uses `nixpkgs.*` will break when using `readOnlyPkgs`. That doesn't sound like a bug.
