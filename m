@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] cachix: 1.7.9 -> 1.9.1
-Date: Thu, 23 Oct 2025 10:10:41 +0000
-Message-ID: <454831.c3436133195@nixpkgs.nixlore.dev>
-In-Reply-To: <454831@nixpkgs.nixlore.dev>
-References: <454831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.14.16 -> 1.14.17
+Date: Thu, 23 Oct 2025 10:10:54 +0000
+Message-ID: <454814.r3369188275@nixpkgs.nixlore.dev>
+In-Reply-To: <454814@nixpkgs.nixlore.dev>
+References: <454814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454831#issuecomment-3436133195
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454814#pullrequestreview-3369188275
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Approved.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
