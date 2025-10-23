@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typescript-go: 0-unstable-2025-10-17 -> 0-unstable-2025-10-22
-Date: Thu, 23 Oct 2025 13:13:26 +0000
-Message-ID: <454893.patch.d1a5c248176a@nixpkgs.nixlore.dev>
-In-Reply-To: <454893@nixpkgs.nixlore.dev>
-References: <454893@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.03.2_=E2=86=92_8.04.00?=
+Date: Thu, 23 Oct 2025 13:14:15 +0000
+Message-ID: <454641.rc2455097890@nixpkgs.nixlore.dev>
+In-Reply-To: <454641.patch.e9fc04cf0f23@nixpkgs.nixlore.dev>
+References: <454641@nixpkgs.nixlore.dev> <454641.patch.e9fc04cf0f23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454893/commits/d1a5c248176a9292e60b2dcd0f4201c6192a0c0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454641#discussion_r2455097890
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typescript-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -2245,7 +2245,16 @@ let
+>  
+>          google-drive-ocamlfuse = callPackage ../applications/networking/google-drive-ocamlfuse { };
+>  
+> -        hol_light = callPackage ../applications/science/logic/hol_light { };
+> +        hol_light = callPackage ../applications/science/logic/hol_light {
+> +          camlp5 =
+> +            if lib.versionAtLeast camlp5.version "8.04.00" then
+> +              camlp5.overrideAttrs (_: {
 
-diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
-index 5e5012860ba0..92b1ad63fdf7 100644
---- a/pkgs/by-name/ty/typescript-go/package.nix
-+++ b/pkgs/by-name/ty/typescript-go/package.nix
-@@ -10,13 +10,13 @@ let
- in
- buildGoModule {
-   pname = "typescript-go";
--  version = "0-unstable-2025-10-17";
-+  version = "0-unstable-2025-10-22";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "typescript-go";
--    rev = "20b1482ea8b55d51fc21c60718dc934d763c918b";
--    hash = "sha256-+sfewMFnvq4zJO6KCvii9qF8LdAd+5Rqk2GJcJrJAeI=";
-+    rev = "42241ec50d438ce9ef1f2b90a7b2cdd1bfa5f51d";
-+    hash = "sha256-5vm9ht3nZ3ELODN+J5PfAOWrxIUCyvsIxbf29geSYrA=";
-     fetchSubmodules = false;
-   };
- 
+no need to add `(_: { ... })` as mentioned here https://github.com/NixOS/nixpkgs/blob/88a0763bd35e97e3cef2bb4ce03860880b00a7aa/doc/using/overrides.chapter.md?plain=1#L79L83
+
+```suggestion
+              camlp5.overrideAttrs {
+```
