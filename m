@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pkgs/development/compilers/llvm: use makeScopeWithSplicing
-Date: Thu, 23 Oct 2025 11:34:04 +0000
-Message-ID: <445668.rc2454818341@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 13:19:22 +0000
+Message-ID: <445668.rc2455113067@nixpkgs.nixlore.dev>
 In-Reply-To: <445668.rc2374294779@nixpkgs.nixlore.dev>
 References: <445668@nixpkgs.nixlore.dev> <445668.rc2374294779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#discussion_r2454818341
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#discussion_r2455113067
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -                      inherit (prevStage.llvmPackages) clang;
 > -                    }
 
-Running `nixpkgs-review` with this patch results in only one rebuild: `flang_21`.
+Yay! Down to zero rebuilds now.
+
+stdenv mess to get it there was not fun, thanks for helping out.
