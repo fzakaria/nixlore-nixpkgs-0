@@ -1,17 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bitsandbytes: 0.48.1 -> 0.48.2
-Date: Thu, 23 Oct 2025 16:59:24 +0000
-Message-ID: <454962.r3371228095@nixpkgs.nixlore.dev>
-In-Reply-To: <454962@nixpkgs.nixlore.dev>
-References: <454962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nginxModules.lua: 0.10.26 -> 0.10.28
+Date: Thu, 23 Oct 2025 16:59:55 +0000
+Message-ID: <454960.c3438113645@nixpkgs.nixlore.dev>
+In-Reply-To: <454960@nixpkgs.nixlore.dev>
+References: <454960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454962#pullrequestreview-3371228095
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454960#issuecomment-3438113645
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+`emiluaPlugins.tdlib` fails to build not because of this PR but due to an incompatibility with CMake >= 4.0. [^1][^2]
 
-Please add an updateScript that ignores this tag.
+[^1]:https://gitlab.com/emilua/tdlib/-/blob/v1.0.4/CMakeLists.txt#L1
+[^2]:https://cmake.org/cmake/help/v4.1/command/cmake_minimum_required.html
