@@ -1,60 +1,55 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scipy: use Accelerate on darwin
-Date: Thu, 23 Oct 2025 23:06:15 +0000
-Message-ID: <455057.patch.06b851dec850@nixpkgs.nixlore.dev>
-In-Reply-To: <455057@nixpkgs.nixlore.dev>
-References: <455057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/synapse: add extraArgs option
+Date: Thu, 23 Oct 2025 23:15:31 +0000
+Message-ID: <455058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455057/commits/06b851dec8507f0680dd1077965ca979bd3923d7
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455058
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that target sdk is 14.4, scipy can be built using native Accelerate
-implementation of blas.
----
- pkgs/development/python-modules/scipy/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+To be able to --no-secrets-in-config (https://github.com/element-hq/synapse/commit/2159b3852e79103c791eda159c8895c3b5cf2ff5)
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 663389069579..b5b57b744852 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -127,13 +127,15 @@ buildPythonPackage {
-   ];
- 
-   buildInputs = [
--    blas
--    lapack
-     pybind11
-     pooch
-     xsimd
-     boost188
-     qhull
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+    blas
-+    lapack
-   ];
- 
-   dependencies = [ numpy ];
-@@ -183,13 +185,15 @@ buildPythonPackage {
-   ));
- 
-   mesonFlags = [
--    "-Dblas=${blas.pname}"
--    "-Dlapack=${lapack.pname}"
-+    "-Dblas=${if stdenv.hostPlatform.isDarwin then "accelerate" else blas.pname}"
-     # We always run what's necessary for cross compilation, which is passing to
-     # meson the proper cross compilation related arguments. See also:
-     # https://docs.scipy.org/doc/scipy/building/cross_compilation.html
-     "--cross-file=${crossFileScipy}"
-     "-Duse-system-libraries=all"
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+    "-Dlapack=${lapack.pname}"
-   ];
- 
-   # disable stackprotector on aarch64-darwin for now
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455058
+base-commit: 4255bb2f46c986e5948b37163143e3098d32a151
