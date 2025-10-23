@@ -1,34 +1,48 @@
-From: "sarunint" <sarunint@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: fix build failure with Qt 6.10
-Date: Thu, 23 Oct 2025 13:31:28 +0000
-Message-ID: <454758.c3437016096@nixpkgs.nixlore.dev>
-In-Reply-To: <454758@nixpkgs.nixlore.dev>
-References: <454758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-hy: init at 2024-10-06
+Date: Thu, 23 Oct 2025 13:31:48 +0000
+Message-ID: <454894.c3437018338@nixpkgs.nixlore.dev>
+In-Reply-To: <454894@nixpkgs.nixlore.dev>
+References: <454894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454758#issuecomment-3437016096
-X-GitHub-Login: sarunint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454894#issuecomment-3437018338
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi! I'm testing your pull request with nixpkgs-review, but the build still fails.
-> 
-> There's a slightly better fix from [upstream](https://github.com/musescore/MuseScore/pull/30691). I've tested importing that patch directly and it works.
-> 
-> I've applied the patch with the following code:
-> 
-> ```nix
->   patches = [
->     (
->       fetchpatch2 {
->         url = "https://patch-diff.githubusercontent.com/raw/musescore/MuseScore/pull/30691.patch";
->         hash = "sha256-MfHLFQbgvgNTd5G3mxCMlS7bF8LrNWMLZUQ+A21l/RM=";
->       }
->     )
->   ];
-> ```
+## `nixpkgs-review` result
 
-I think the fix from musescore/MuseScore#30422 needs to be applied too.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also 4.6.3 is released, maybe we can knock 2 birds out with 1 stone. 😉
+Command: `nixpkgs-review pr 454894 --package vimPlugins.vim-hy`
+Commit: `84704f3ecb46931a3e4caf12faf823bfa1db22a4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-hy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-hy
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-hy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-hy
