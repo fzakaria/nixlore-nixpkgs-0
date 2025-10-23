@@ -1,16 +1,16 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netlify-cli: 19.0.2 -> 23.9.2
-Date: Thu, 23 Oct 2025 13:08:30 +0000
-Message-ID: <454891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netlify-cli: 19.0.2 -> 23.9.2
+Date: Thu, 23 Oct 2025 13:08:31 +0000
+Message-ID: <454891.patch.6898384e7112@nixpkgs.nixlore.dev>
+In-Reply-To: <454891@nixpkgs.nixlore.dev>
+References: <454891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454891/commits/6898384e71123caed119cc8536381ab910f5d6d6
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Things done
 
 Upgrades for netlify-cli were broken for a while because postinstall
 script was changed to not build the packages into dist directory ahead
@@ -19,38 +19,60 @@ run postinstall logic entirely.
 Also disable edge functions in tests using an internal flag, because
 they try to download Deno, some types definitions, and maybe other stuff
 at runtime.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ne/netlify-cli/package.nix | 12 +++++++++---
+ pkgs/by-name/ne/netlify-cli/test.nix    |  9 +++++++--
+ 2 files changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454891
-base-commit: 9a1c9bbe48b08da0acdbf1590b7ed6fd03bcfe61
+diff --git a/pkgs/by-name/ne/netlify-cli/package.nix b/pkgs/by-name/ne/netlify-cli/package.nix
+index e913e4bb00a7..ceda6d70bf65 100644
+--- a/pkgs/by-name/ne/netlify-cli/package.nix
++++ b/pkgs/by-name/ne/netlify-cli/package.nix
+@@ -11,16 +11,22 @@
+ 
+ buildNpmPackage rec {
+   pname = "netlify-cli";
+-  version = "19.0.2";
++  version = "23.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "netlify";
+     repo = "cli";
+     tag = "v${version}";
+-    hash = "sha256-+P+hS/g/xRFNvzESZ5LyxyQSSRZ7BzCg9ZX/ndNLeDg=";
++    hash = "sha256-rjxm/TrKsvYCKwoHkZRZXFpFTfLd0s0D/H6p5Bull0E=";
+   };
+ 
+-  npmDepsHash = "sha256-3C+tTqLJCm48pAbQMiIq2SsHmb4bcCaf3IU/cTeR5BA=";
++  # Prevent postinstall script from running before package is built
++  # See https://github.com/netlify/cli/blob/v23.9.2/scripts/postinstall.js#L70
++  postPatch = ''
++    touch .git
++  '';
++
++  npmDepsHash = "sha256-itzEmCOBXxspGiwxt8t6di7/EuCo2Qkl5JVSkMfUemI=";
+ 
+   inherit nodejs;
+ 
+diff --git a/pkgs/by-name/ne/netlify-cli/test.nix b/pkgs/by-name/ne/netlify-cli/test.nix
+index 2d311105a094..cb36c91fb253 100644
+--- a/pkgs/by-name/ne/netlify-cli/test.nix
++++ b/pkgs/by-name/ne/netlify-cli/test.nix
+@@ -27,10 +27,15 @@ runCommand "netlify-cli-test"
+     echo '/with-redirect /' >_redirects
+ 
+     # Start a local server and wait for it to respond
+-    netlify dev --offline --port 8888 2>&1 | tee log &
++    # Edge functions require specific version of Deno and internet access for other Netlify stuff
++    netlify dev --offline --internal-disable-edge-functions --port 8888 --debug 2>&1 | tee log &
+     sleep 0.1 || true
+     for (( i=0; i<300; i++ )); do
+-      if grep --ignore-case 'Server now ready' <log; then
++      if ! jobs %% > /dev/null; then
++        echo "Server died before starting" >&2
++        exit 1
++      fi
++      if grep --ignore-case 'Local dev server ready' <log; then
+         break
+       else
+         sleep 1
