@@ -1,10 +1,12 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "benaryorg" <binary@benary.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: CPUAccounting is deprecated
-Date: Thu, 23 Oct 2025 19:07:36 +0000
-Message-ID: <454999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: CPUAccounting is deprecated
+Date: Thu, 23 Oct 2025 19:07:37 +0000
+Message-ID: <454999.patch.27323e52cc79@nixpkgs.nixlore.dev>
+In-Reply-To: <454999@nixpkgs.nixlore.dev>
+References: <454999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454999/commits/27323e52cc79e88d972419d3f3e4971ade3572ff
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,56 +18,68 @@ systemd 258 has the following changes noted in systemd.resource-control(5):
 
 This commit removes it from the three services using it directly, as well as one instance of example text.
 
+Signed-off-by: benaryorg <binary@benary.org>
 ---
+ nixos/modules/services/cluster/kubernetes/kubelet.nix | 1 -
+ nixos/modules/services/scheduling/prefect.nix         | 2 --
+ nixos/modules/system/boot/systemd/user.nix            | 2 +-
+ nixos/modules/virtualisation/waagent.nix              | 1 -
+ 4 files changed, 1 insertion(+), 5 deletions(-)
 
-The above is the commit message verbatim.
-It should be noted that this only covers the *nixpkgs* side, as [some upstream units ship those values too](https://github.com/Zygo/bees/issues/327).
-
-This was found in the context of #360426 which was used to run `systemd-analyze verify` against my infrastructure, [uncovering this for the upstream *bees* unit](https://hydra.cloud.bsocat.net/build/507301/nixlog/103).
-I don't use any of the services actually touched in this commit, so a thorough review would be great!
-
-Also please don't backport this change as #427968 was not backported either.
-
-(I'll try to get around to running the NixOS tests ASAP, for now this is entirely untested; this notice is subject to be removed)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454999
-base-commit: f77379335700cdb2d7bfa93e497e8ce5c11c8a7c
+diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+index 9ab5d0baf8c7..31616a22e1af 100644
+--- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
++++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+@@ -364,7 +364,6 @@ in
+         '';
+         serviceConfig = {
+           Slice = "kubernetes.slice";
+-          CPUAccounting = true;
+           MemoryAccounting = true;
+           Restart = "on-failure";
+           RestartSec = "1000ms";
+diff --git a/nixos/modules/services/scheduling/prefect.nix b/nixos/modules/services/scheduling/prefect.nix
+index 72179533cfe8..ae42d30168ab 100644
+--- a/nixos/modules/services/scheduling/prefect.nix
++++ b/nixos/modules/services/scheduling/prefect.nix
+@@ -173,7 +173,6 @@ in
+           ProtectKernelLogs = true;
+           ProtectControlGroups = true;
+           MemoryAccounting = true;
+-          CPUAccounting = true;
+ 
+           ExecStart = "${pkgs.prefect}/bin/prefect server start --host ${cfg.host} --port ${toString cfg.port}";
+           Restart = "always";
+@@ -216,7 +215,6 @@ in
+           ProtectKernelLogs = true;
+           ProtectControlGroups = true;
+           MemoryAccounting = true;
+-          CPUAccounting = true;
+           ExecStart = ''
+             ${pkgs.prefect}/bin/prefect worker start \
+               --pool ${poolName} \
+diff --git a/nixos/modules/system/boot/systemd/user.nix b/nixos/modules/system/boot/systemd/user.nix
+index 48903742a919..d9a9631fba92 100644
+--- a/nixos/modules/system/boot/systemd/user.nix
++++ b/nixos/modules/system/boot/systemd/user.nix
+@@ -71,7 +71,7 @@ in
+     systemd.user.extraConfig = mkOption {
+       default = "";
+       type = types.lines;
+-      example = "DefaultCPUAccounting=yes";
++      example = "DefaultTimeoutStartSec=60";
+       description = ''
+         Extra config options for systemd user instances. See {manpage}`systemd-user.conf(5)` for
+         available options.
+diff --git a/nixos/modules/virtualisation/waagent.nix b/nixos/modules/virtualisation/waagent.nix
+index 407aa261b764..83113c1902df 100644
+--- a/nixos/modules/virtualisation/waagent.nix
++++ b/nixos/modules/virtualisation/waagent.nix
+@@ -370,7 +370,6 @@ in
+         Type = "simple";
+         Restart = "always";
+         Slice = "azure.slice";
+-        CPUAccounting = true;
+         MemoryAccounting = true;
+       };
+     };
