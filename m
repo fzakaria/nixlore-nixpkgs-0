@@ -1,60 +1,45 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] weblate: 5.13.3 -> 5.14
-Date: Thu, 23 Oct 2025 16:03:47 +0000
-Message-ID: <454952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.ahocorasick-rs: 0.22.2 -> 1.0.3
+Date: Thu, 23 Oct 2025 16:03:48 +0000
+Message-ID: <454952.patch.72bd32e562ed@nixpkgs.nixlore.dev>
+In-Reply-To: <454952@nixpkgs.nixlore.dev>
+References: <454952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454952/commits/72bd32e562edfb7eac058f2453da61101a6dd2e4
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.14
-
-Upstream requires Django 5.2 now, so I decided to just disable [the failing tests for `crispy-bootstrap3`](https://github.com/django-crispy-forms/crispy-bootstrap3/issues/12) now.
-
-Closes https://github.com/NixOS/nixpkgs/pull/450368
-Closes https://github.com/NixOS/nixpkgs/pull/442504
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/ahocorasick-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454952
-base-commit: 3f173303fa32419a05ef1c0138045b03987adc05
+diff --git a/pkgs/development/python-modules/ahocorasick-rs/default.nix b/pkgs/development/python-modules/ahocorasick-rs/default.nix
+index e8c3b47854db..f60ebfe67ef0 100644
+--- a/pkgs/development/python-modules/ahocorasick-rs/default.nix
++++ b/pkgs/development/python-modules/ahocorasick-rs/default.nix
+@@ -13,19 +13,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "ahocorasick-rs";
+-  version = "0.22.2";
++  version = "1.0.3";
+ 
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "ahocorasick_rs";
+-    hash = "sha256-h/J6ZCLb+U7A+f6ErAGI1KZrXHsvX23rFl8MXj25dpw=";
++    hash = "sha256-V503Bwp8Idqc2ZiLn7RxKXJztgy0EmWG1tzZn6r8XKU=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-uB3r6+Ewpi4dVke/TsCZltfc+ZABYLOLKuNxw+Jfu/M=";
++    hash = "sha256-RfgjO0qffiAZynQ/xChd81L8S0sqTGdWvpHPrz3bKlQ=";
+   };
+ 
+   nativeBuildInputs = with rustPlatform; [
