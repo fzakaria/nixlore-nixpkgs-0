@@ -1,53 +1,73 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antec-flux-pro-display: init at 1.0
-Date: Thu, 23 Oct 2025 16:26:39 +0000
-Message-ID: <454768.rc2455905514@nixpkgs.nixlore.dev>
-In-Reply-To: <454768.patch.447af150ede7@nixpkgs.nixlore.dev>
-References: <454768@nixpkgs.nixlore.dev> <454768.patch.447af150ede7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdl: allow click >= 8.2.0, enable across linux and darwin
+Date: Thu, 23 Oct 2025 16:27:23 +0000
+Message-ID: <454624.c3437959339@nixpkgs.nixlore.dev>
+In-Reply-To: <454624@nixpkgs.nixlore.dev>
+References: <454624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454768#discussion_r2455905514
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454624#issuecomment-3437959339
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/antec-flux-pro/package.nix b/pkgs/by-name/an/antec-flux-pro/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +      --replace "PathBuf::from(\"/etc/antec-flux-pro-display\");" \
-> +      "PathBuf::from(\"$out/etc/antec-flux-pro-display\");"
-> +  '';
-> +
-> +  postInstall = ''
-> +    install -Dm644 ${finalAttrs.udevRules} $udev/lib/udev/rules.d/70-antec-flux-pro.rules
-> +    install -D ${finalAttrs.configFile} $out/etc/antec-flux-pro-display/config.conf
-> +  '';
+## `nixpkgs-review` result
 
-This avoids making 2 extra derivations.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```suggestion
-  udevRules = ''
-    SUBSYSTEM=="usb", ATTR{idVendor}=="2022", ATTR{idProduct}=="0522", GROUP="plugdev", TAG+="uaccess"
-  '';
-  configFile = ''
-    cpu_device=${cpu_device}
-    cpu_temp_type=${cpu_temp_type}
-    gpu_device=${gpu_device}
-    gpu_temp_type=${gpu_temp_type}
-    update_interval=1000
-  '';
-  passAsFile = [ "udevRules" "configFile" ];
+Command: `nixpkgs-review pr 454624`
+Commit: [`c1821f76f88f2b3dfb335a3978dae1e3ebfb1e1e`](https://github.com/NixOS/nixpkgs/commit/c1821f76f88f2b3dfb335a3978dae1e3ebfb1e1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1821f76f88f2b3dfb335a3978dae1e3ebfb1e1e..pull/454624/head))
+Merge: [`472cf631c3ae38be7f38c164cd2dbbec854a3b36`](https://github.com/NixOS/nixpkgs/commit/472cf631c3ae38be7f38c164cd2dbbec854a3b36)
 
-  # Replace hardcoded config path with path to nix store
-  postPatch = ''
-    substituteInPlace src/main.rs \
-      --replace "PathBuf::from(\"/etc/antec-flux-pro-display\");" \
-      "PathBuf::from(\"$out/etc/antec-flux-pro-display\");"
-  '';
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752626746
 
-  postInstall = ''
-    install -Dm644 "$udevRulesPath" $udev/lib/udev/rules.d/70-antec-flux-pro.rules
-    install -D "$configFilePath" $out/etc/antec-flux-pro-display/config.conf
-  '';
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- adl
+- animdl
+- animdl.dist
+- python312Packages.anchor
+- python312Packages.anchor.dist
+- python313Packages.anchor
+- python313Packages.anchor.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- adl
+- animdl
+- animdl.dist
+- python312Packages.anchor
+- python312Packages.anchor.dist
+- python313Packages.anchor
+- python313Packages.anchor.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- animdl
+- animdl.dist
+- python312Packages.anchor
+- python312Packages.anchor.dist
+- python313Packages.anchor
+- python313Packages.anchor.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- animdl
+- animdl.dist
+- python312Packages.anchor
+- python312Packages.anchor.dist
+- python313Packages.anchor
+- python313Packages.anchor.dist
