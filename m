@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atuin: 18.8.0 -> 18.10.0
-Date: Thu, 23 Oct 2025 12:20:38 +0000
-Message-ID: <454425.closed.1761222038@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 12:20:39 +0000
+Message-ID: <454425.reopened.1761222039@nixpkgs.nixlore.dev>
 In-Reply-To: <454425@nixpkgs.nixlore.dev>
 References: <454425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
