@@ -1,15 +1,22 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxysql: 3.0.1 -> 3.0.2
-Date: Thu, 23 Oct 2025 07:07:55 +0000
-Message-ID: <454531.merged.1761203275@nixpkgs.nixlore.dev>
-In-Reply-To: <454531@nixpkgs.nixlore.dev>
-References: <454531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iio-niri: init at 1.2.1
+Date: Thu, 23 Oct 2025 07:37:03 +0000
+Message-ID: <454551.rc2454206803@nixpkgs.nixlore.dev>
+In-Reply-To: <454551.rc2454098474@nixpkgs.nixlore.dev>
+References: <454551@nixpkgs.nixlore.dev> <454551.rc2454098474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454531
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551#discussion_r2454206803
+X-GitHub-Login: Zhaith-Izaliel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19ae2e15c789cae2f539c31e72d9053a2706ceb5.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -240,6 +240,7 @@
+>    ./programs/iay.nix
+>    ./programs/iftop.nix
+>    ./programs/iio-hyprland.nix
+> +  ./programs/iio-niri.nix
+
+Can you point me to the documentation on where to write (and how to format) that release note please?
