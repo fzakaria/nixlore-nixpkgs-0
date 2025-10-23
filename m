@@ -1,29 +1,32 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
-Date: Thu, 23 Oct 2025 09:12:51 +0000
-Message-ID: <445672.rc2454454329@nixpkgs.nixlore.dev>
-In-Reply-To: <445672.rc2426288417@nixpkgs.nixlore.dev>
-References: <445672@nixpkgs.nixlore.dev> <445672.rc2426288417@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 09:13:23 +0000
+Message-ID: <445672.rc2454455600@nixpkgs.nixlore.dev>
+In-Reply-To: <445672.patch.ec6331eee204@nixpkgs.nixlore.dev>
+References: <445672@nixpkgs.nixlore.dev> <445672.patch.ec6331eee204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2454454329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2454455600
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -282,6 +285,55 @@ let
+> @@ -10,12 +10,81 @@
 > [...]
-> +            PORT=$((5000 + $RANDOM % 5000))
-> +            (>&2 echo "---> Starting interpreter on port $PORT")
-> +            ${emulator.path} ${hostProxy} tmp $PORT &
-> +            (>&2 echo "---| interpreter should have started on $PORT")
-> +            RISERV_PID="$!"
-> +            ${buildProxy} $@ 127.0.0.1 "$PORT"
-> +            (>&2 echo "---> killing interpreter...")
-> +            kill $RISERV_PID
+> +
+> +    hasBuiltinTH = stdenv.hostPlatform.isGhcjs;
+> +
+> +    canProxyTH =
+> +      pname:
+> +      lib.versionAtLeast ghc.version "9.6"
+> +      && stdenv.hostPlatform.emulatorAvailable buildPackages
+> +      && !(crossSupport.iservProxyDependency pname);
 
-I think we should keep this minimal. If we don't need to kill the interpreter, let's get rid of that code. We can always add it later.
+We're inside the `crossSupport = rec`, so:
 
-Just to double check: The same also happens without sandbox, yes?
+
+```suggestion
+      && !(iservProxyDependency pname);
+```
