@@ -1,54 +1,77 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "kruziikrel13" <dev@michaelpetersen.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] antec-flux-pro-display: init at 1.0
-Date: Thu, 23 Oct 2025 04:28:27 +0000
-Message-ID: <454768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] antec-flux-pro: init at 1.0
+Date: Thu, 23 Oct 2025 04:28:28 +0000
+Message-ID: <454768.patch.447af150ede7@nixpkgs.nixlore.dev>
+In-Reply-To: <454768@nixpkgs.nixlore.dev>
+References: <454768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454768/commits/447af150ede728df2f416d951307134324fe3964
 X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This supplies a program / service for the antec flux pro display case that allows for GPU / CPU Temperature to be displayed on the case.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/an/antec-flux-pro/package.nix | 52 ++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/an/antec-flux-pro/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454768
-base-commit: 378927e5268efd046eed2aa024095e5ff05f7c7e
+diff --git a/pkgs/by-name/an/antec-flux-pro/package.nix b/pkgs/by-name/an/antec-flux-pro/package.nix
+new file mode 100644
+index 000000000000..1d779f20f5ac
+--- /dev/null
++++ b/pkgs/by-name/an/antec-flux-pro/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  lm_sensors,
++  usbutils,
++  udevCheckHook,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "antec-flux-pro";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "Reikooters";
++    repo = "antec-flux-pro-display";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1omQVWSIrwQIsB+pfhDz0N8A3T/qMRBlLseBxANMS9c=";
++  };
++  cargoHash = "sha256-GR/ZcT1v1Tv4KAfD+IldhkYwz0kaT/lhN6wXtMbmO9o=";
++
++  buildInputs = [
++    lm_sensors
++    usbutils
++  ];
++
++  nativeBuildInputs = [
++    udevCheckHook
++  ];
++
++  outputs = [
++    "out"
++    "udev"
++  ];
++
++  udevRules = ''
++    SUBSYSTEM=="usb", ATTR{idVendor}=="2022", ATTR{idProduct}=="0522", GROUP="plugdev", TAG+="uaccess"
++  '';
++
++  passAsFile = [ "udevRules" ];
++
++  postInstall = ''
++    install -Dm644 "$udevRulesPath" $udev/lib/udev/rules.d/70-antec-flux-pro.rules
++  '';
++
++  meta = {
++    homepage = "https://github.com/Reikooters/antec-flux-pro-display";
++    description = "Antec Flux Pro Hardware Display Service";
++    mainProgram = "antec-flux-pro-display";
++    license = lib.licenses.gpl3;
++    maintainers = [ lib.maintainers.kruziikrel13 ];
++  };
++})
