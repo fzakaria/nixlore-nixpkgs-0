@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "onnimonni" <onnimonni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
-Date: Thu, 23 Oct 2025 12:58:48 +0000
-Message-ID: <444225.r3369817057@nixpkgs.nixlore.dev>
-In-Reply-To: <444225@nixpkgs.nixlore.dev>
-References: <444225@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 13:10:37 +0000
+Message-ID: <444225.rc2455086775@nixpkgs.nixlore.dev>
+In-Reply-To: <444225.rc2455049178@nixpkgs.nixlore.dev>
+References: <444225@nixpkgs.nixlore.dev> <444225.rc2455049178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#pullrequestreview-3369817057
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#discussion_r2455086775
+X-GitHub-Login: onnimonni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can drop the `harlequin` and `sqlfmt` commits as I fixed both packages in https://github.com/NixOS/nixpkgs/pull/454682.
+> diff --git a/pkgs/development/python-modules/sqlfmt/default.nix b/pkgs/development/python-modules/sqlfmt/default.nix
+> @@ -68,8 +68,14 @@ buildPythonPackage rec {
+>    ++ lib.flatten (builtins.attrValues optional-dependencies);
+>    versionCheckProgramArg = "--version";
+>  
+> +  preCheck = ''
+> +    export PATH="$PATH:$out/bin";
+> +  '';
+> +
+
+Gotcha, I will rebase again. Thanks for the review.
+
+Can you also guide me how I can run the nice `nixpkgs-review` which @cameronraysmith did above?
