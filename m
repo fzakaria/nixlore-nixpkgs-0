@@ -1,25 +1,25 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/31] python3Packages.langchain-perplexity: 0.1.2 -> 1.0.0
-Date: Thu, 23 Oct 2025 21:30:22 +0000
-Message-ID: <455030.patch.fa0922dd7702@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/31] python3Packages.langchain-fireworks: 0.3.0 -> 1.0.0
+Date: Thu, 23 Oct 2025 21:30:23 +0000
+Message-ID: <455030.patch.6c322b7a8e96@nixpkgs.nixlore.dev>
 In-Reply-To: <455030@nixpkgs.nixlore.dev>
 References: <455030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/fa0922dd770243fbe8b8d5fb4a18bbc5f2db5782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/6c322b7a8e960a57454c0108d1357f853c08819b
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-perplexity/default.nix  | 12 ++++++------
+ .../python-modules/langchain-fireworks/default.nix   | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-perplexity/default.nix b/pkgs/development/python-modules/langchain-perplexity/default.nix
-index 9638e5aa883d..55d0109f1ad5 100644
---- a/pkgs/development/python-modules/langchain-perplexity/default.nix
-+++ b/pkgs/development/python-modules/langchain-perplexity/default.nix
+diff --git a/pkgs/development/python-modules/langchain-fireworks/default.nix b/pkgs/development/python-modules/langchain-fireworks/default.nix
+index 3a614511e244..e30ec4de5018 100644
+--- a/pkgs/development/python-modules/langchain-fireworks/default.nix
++++ b/pkgs/development/python-modules/langchain-fireworks/default.nix
 @@ -4,7 +4,7 @@
    fetchFromGitHub,
  
@@ -28,33 +28,33 @@ index 9638e5aa883d..55d0109f1ad5 100644
 +  hatchling,
  
    # dependencies
-   langchain-core,
-@@ -23,19 +23,19 @@
+   aiohttp,
+@@ -24,19 +24,19 @@
  
  buildPythonPackage rec {
-   pname = "langchain-perplexity";
--  version = "0.1.2";
+   pname = "langchain-fireworks";
+-  version = "0.3.0";
 +  version = "1.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-perplexity==${version}";
--    hash = "sha256-4KYLyhGbG8Y8cDGffE4/8OM61eAKRFTgxKDKMTQExic=";
-+    hash = "sha256-RUvzV1DQqg0nK/SABBekXlhuKmMT7vHTlyxb7RVpoiI=";
+     tag = "langchain-fireworks==${version}";
+-    hash = "sha256-OZou323FAk2I4YuQV7sllbzDwFQWy/90FK3gIHnEBd0=";
++    hash = "sha256-JULxbSSSerM7HifVBRxkv5YgpP5jFdm3XzHIJbM8T1Y=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/perplexity";
+   sourceRoot = "${src.name}/libs/partners/fireworks";
  
 -  build-system = [ pdm-backend ];
 +  build-system = [ hatchling ];
  
    dependencies = [
-     langchain-core
-@@ -73,8 +73,8 @@ buildPythonPackage rec {
-     description = "Build LangChain applications with Perplexity";
-     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/perplexity";
+     aiohttp
+@@ -75,8 +75,8 @@ buildPythonPackage rec {
+     description = "Build LangChain applications with Fireworks";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/fireworks";
      license = lib.licenses.mit;
 -    maintainers = [
 -      lib.maintainers.sarahec
