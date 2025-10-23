@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vector: 1.6.3 -> 1.7.0
-Date: Thu, 23 Oct 2025 17:15:33 +0000
-Message-ID: <454295.c3438182195@nixpkgs.nixlore.dev>
-In-Reply-To: <454295@nixpkgs.nixlore.dev>
-References: <454295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.maestral, maestral-qt: 1.9.4 -> 1.9.5
+Date: Thu, 23 Oct 2025 17:16:21 +0000
+Message-ID: <454245.c3438185781@nixpkgs.nixlore.dev>
+In-Reply-To: <454245@nixpkgs.nixlore.dev>
+References: <454245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454295#issuecomment-3438182195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454245#issuecomment-3438185781
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,80 +16,52 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454295`
-Commit: [`11079dfb1401b0fcef429b7244f618bbaa784a75`](https://github.com/NixOS/nixpkgs/commit/11079dfb1401b0fcef429b7244f618bbaa784a75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11079dfb1401b0fcef429b7244f618bbaa784a75..pull/454295/head))
-Merge: [`3fe6596e8f7fe6d1ab4663862554da1a037cdade`](https://github.com/NixOS/nixpkgs/commit/3fe6596e8f7fe6d1ab4663862554da1a037cdade)
+Command: `nixpkgs-review pr 454245`
+Commit: [`93d6ac4860f46b9b19764b8bd6460646fa922f1d`](https://github.com/NixOS/nixpkgs/commit/93d6ac4860f46b9b19764b8bd6460646fa922f1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93d6ac4860f46b9b19764b8bd6460646fa922f1d..pull/454245/head))
+Merge: [`25965087c0f3ca7957b35ec9e9425a2bc145ee0a`](https://github.com/NixOS/nixpkgs/commit/25965087c0f3ca7957b35ec9e9425a2bc145ee0a)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752641920
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752643580
 
 ---
 ### `x86_64-linux`
 
-  :x: 12 packages failed to build:
+  :white_check_mark: 6 packages built:
 
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fastjet
-- python312Packages.fastjet.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-- python313Packages.fastjet
-- python313Packages.fastjet.dist
-- python313Packages.vector
-- python313Packages.vector.dist
+- maestral (python313Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python313Packages.maestral.dist)
+- python312Packages.maestral
+- python312Packages.maestral.dist
 
 ---
 ### `aarch64-linux`
 
-  :x: 12 packages failed to build:
+  :white_check_mark: 6 packages built:
 
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fastjet
-- python312Packages.fastjet.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-- python313Packages.fastjet
-- python313Packages.fastjet.dist
-- python313Packages.vector
-- python313Packages.vector.dist
+- maestral (python313Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python313Packages.maestral.dist)
+- python312Packages.maestral
+- python312Packages.maestral.dist
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :x: 12 packages failed to build:
+  :white_check_mark: 4 packages built:
 
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fastjet
-- python312Packages.fastjet.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-- python313Packages.fastjet
-- python313Packages.fastjet.dist
-- python313Packages.vector
-- python313Packages.vector.dist
+- maestral (python313Packages.maestral)
+- maestral.dist (python313Packages.maestral.dist)
+- python312Packages.maestral
+- python312Packages.maestral.dist
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 12 packages failed to build:
+  :white_check_mark: 4 packages built:
 
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fastjet
-- python312Packages.fastjet.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-- python313Packages.fastjet
-- python313Packages.fastjet.dist
-- python313Packages.vector
-- python313Packages.vector.dist
+- maestral (python313Packages.maestral)
+- maestral.dist (python313Packages.maestral.dist)
+- python312Packages.maestral
+- python312Packages.maestral.dist
