@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rpi-imager
-Date: Thu, 23 Oct 2025 20:09:12 +0000
-Message-ID: <454826.c3438939329@nixpkgs.nixlore.dev>
-In-Reply-To: <454826@nixpkgs.nixlore.dev>
-References: <454826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootik: 0.19.6 -> 0.19.7
+Date: Thu, 23 Oct 2025 20:09:24 +0000
+Message-ID: <455006.merged.1761250164@nixpkgs.nixlore.dev>
+In-Reply-To: <455006@nixpkgs.nixlore.dev>
+References: <455006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454826#issuecomment-3438939329
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455006
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be solved with v2.0.0 https://github.com/NixOS/nixpkgs/pull/454282
+Merged into master as 232757bfe615b36c15eec173a34dd16fd2cd34ce.
