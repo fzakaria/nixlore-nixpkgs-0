@@ -1,19 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: add man to inputs to avoid command not found messages during build
-Date: Thu, 23 Oct 2025 00:20:10 +0000
-Message-ID: <454009.r3367897795@nixpkgs.nixlore.dev>
-In-Reply-To: <454009@nixpkgs.nixlore.dev>
-References: <454009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.165.0 -> 3.167.0
+Date: Thu, 23 Oct 2025 02:25:33 +0000
+Message-ID: <454024.c3434840997@nixpkgs.nixlore.dev>
+In-Reply-To: <454024@nixpkgs.nixlore.dev>
+References: <454024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454009#pullrequestreview-3367897795
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454024#issuecomment-3434840997
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I had a similar PR here: https://github.com/NixOS/nixpkgs/pull/438409 but gave up. It's a good change nevertheless.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
