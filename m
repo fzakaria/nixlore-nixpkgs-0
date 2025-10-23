@@ -1,39 +1,54 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/31] python312Packages.langgraph: 0.6.4 -> 1.0.1
-Date: Thu, 23 Oct 2025 21:30:04 +0000
-Message-ID: <455030.patch.12200a9c9b2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/31] python3Packages.langchain-core: 0.3.72 -> 1.0.0
+Date: Thu, 23 Oct 2025 21:30:05 +0000
+Message-ID: <455030.patch.91877f3f19de@nixpkgs.nixlore.dev>
 In-Reply-To: <455030@nixpkgs.nixlore.dev>
 References: <455030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/12200a9c9b2ad0f8abdb31b42fbc06a76007e4f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/91877f3f19de29407cef2c9a1f9d76a36309c74e
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langgraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/langchain-core/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
-index ef3089303418..8c0ac5e6875a 100644
---- a/pkgs/development/python-modules/langgraph/default.nix
-+++ b/pkgs/development/python-modules/langgraph/default.nix
-@@ -40,14 +40,14 @@
- }:
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+index 80ef77828e11..3b103a45a49d 100644
+--- a/pkgs/development/python-modules/langchain-core/default.nix
++++ b/pkgs/development/python-modules/langchain-core/default.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+ 
+   # build-system
+-  pdm-backend,
++  hatchling,
+ 
+   # dependencies
+   jsonpatch,
+@@ -36,19 +36,19 @@
+ 
  buildPythonPackage rec {
-   pname = "langgraph";
--  version = "0.6.4";
-+  version = "1.0.1";
+   pname = "langchain-core";
+-  version = "0.3.72";
++  version = "1.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langgraph";
-     tag = version;
--    hash = "sha256-9jl16cKp3E7j79PXrr/3splrcJtfQQN7yFJ5sfa6c+I=";
-+    hash = "sha256-YjO8KfDx7lZOps+dG7CPsY7LOqhKIBdfCXexPsR2pB4=";
+     repo = "langchain";
+     tag = "langchain-core==${version}";
+-    hash = "sha256-Q2uGMiODUtwkPdOyuSqp8vqjlLjiXk75QjXp7rr20tc=";
++    hash = "sha256-/V2xwpVIR7AWkN85D51LYokMrTrnJlIkGr0q1ztVh8A=";
    };
  
-   postgresqlTestSetupPost = ''
+   sourceRoot = "${src.name}/libs/core";
+ 
+-  build-system = [ pdm-backend ];
++  build-system = [ hatchling ];
+ 
+   pythonRelaxDeps = [
+     "packaging"
