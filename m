@@ -1,18 +1,25 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nginxModules.lua: 0.10.26 -> 0.10.28
-Date: Thu, 23 Oct 2025 16:59:55 +0000
-Message-ID: <454960.c3438113645@nixpkgs.nixlore.dev>
-In-Reply-To: <454960@nixpkgs.nixlore.dev>
-References: <454960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] macvim: 179 -> 181
+Date: Thu, 23 Oct 2025 17:00:28 +0000
+Message-ID: <454837.rc2456090606@nixpkgs.nixlore.dev>
+In-Reply-To: <454837.patch.f20cb87b0a86@nixpkgs.nixlore.dev>
+References: <454837@nixpkgs.nixlore.dev> <454837.patch.f20cb87b0a86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454960#issuecomment-3438113645
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837#discussion_r2456090606
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`emiluaPlugins.tdlib` fails to build not because of this PR but due to an incompatibility with CMake >= 4.0. [^1][^2]
+> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+> @@ -58,8 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      ruby
+>      tcl
+>      perl
+> -    python3
+> -  ];
+> +  ]
+> +  ++ optional enablePython python3;
 
-[^1]:https://gitlab.com/emilua/tdlib/-/blob/v1.0.4/CMakeLists.txt#L1
-[^2]:https://cmake.org/cmake/help/v4.1/command/cmake_minimum_required.html
+Using the Nixpkgs toolchain would presumably fix this.
