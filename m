@@ -1,27 +1,30 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pointcloud: init at 1.2.5
-Date: Thu, 23 Oct 2025 18:31:37 +0000
-Message-ID: <454969.rc2456657134@nixpkgs.nixlore.dev>
-In-Reply-To: <454969@nixpkgs.nixlore.dev>
-References: <454969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gate: 0.53.0 -> 0.57.1
+Date: Thu, 23 Oct 2025 18:33:15 +0000
+Message-ID: <454966.rc2456664063@nixpkgs.nixlore.dev>
+In-Reply-To: <454966.patch.dc12b5912482@nixpkgs.nixlore.dev>
+References: <454966@nixpkgs.nixlore.dev> <454966.patch.dc12b5912482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454969#discussion_r2456657134
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454966#discussion_r2456664063
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pointcloud.nix b/pkgs/servers/sql/postgresql/ext/pointcloud.nix
-> @@ -0,0 +1,172 @@
+> diff --git a/pkgs/by-name/ga/gate/package.nix b/pkgs/by-name/ga/gate/package.nix
+> @@ -15,16 +15,20 @@ buildGoModule {
 > [...]
-> +  '';
-> +
-> +  passthru.tests = {
-> +    extension = postgresqlTestExtension {
-> +      inherit (finalAttrs) finalPackage;
-> +      # see https://pgpointcloud.github.io/pointcloud/concepts/schemas.html
-> +      withPackages = [ "postgis" ];
-> +      sql = ''
+> +  vendorHash = "sha256-2ZRfvjIGUznHjn7KA20uzEpVbI7EByNUYu6xALJEUfo=";
+>  
+>    ldflags = [
+>      "-s"
+>      "-w"
+>    ];
+>  
+> +  preCheck = ''
 
-What about moving it to separate .sql file?
+```suggestion
+ # this test requires network access, therefor it should not be run
+  preCheck = ''
+```
