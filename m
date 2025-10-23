@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phrase-cli: 2.48.0 -> 2.49.0
-Date: Thu, 23 Oct 2025 12:40:04 +0000
-Message-ID: <454880.patch.12482942c1de@nixpkgs.nixlore.dev>
-In-Reply-To: <454880@nixpkgs.nixlore.dev>
-References: <454880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vital: cleanup, add desktop item, add maintainer l1npengtul
+Date: Thu, 23 Oct 2025 12:42:28 +0000
+Message-ID: <454877.r3369748270@nixpkgs.nixlore.dev>
+In-Reply-To: <454877@nixpkgs.nixlore.dev>
+References: <454877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454880/commits/12482942c1de70f4c9daaf505a0ba7eed765b5bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454877#pullrequestreview-3369748270
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phrase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ph/phrase-cli/package.nix b/pkgs/by-name/ph/phrase-cli/package.nix
-index 5e7465bfb19a..3f98171435bf 100644
---- a/pkgs/by-name/ph/phrase-cli/package.nix
-+++ b/pkgs/by-name/ph/phrase-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "phrase-cli";
--  version = "2.48.0";
-+  version = "2.49.0";
- 
-   src = fetchFromGitHub {
-     owner = "phrase";
-     repo = "phrase-cli";
-     rev = version;
--    sha256 = "sha256-X6Y7B9LLxoxsMbLlhJTlHWdnJV6ZG4EuV+Dww6mtgAc=";
-+    sha256 = "sha256-P3tCYmqLnskuBJBgeEvdjkNAqVCFtDUes1CTHoj/k5M=";
-   };
- 
--  vendorHash = "sha256-si1io4DMjhUhpAwb4ctUFLdIblZOBskn9dGwCTy4pAo=";
-+  vendorHash = "sha256-VFJfpMVMHUkfH04hBpeoH5lUeW+5eG8V03W0DgcVpDM=";
- 
-   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${version}" ];
- 
+Thanks!
+
+Reviewed-by: PowerUser64 <PowerUser64@users.noreply.github.com>
