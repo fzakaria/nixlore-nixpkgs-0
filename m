@@ -1,27 +1,15 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.entsoe-apy: init at 0.5.1
-Date: Thu, 23 Oct 2025 07:06:12 +0000
-Message-ID: <451742.rc2454127454@nixpkgs.nixlore.dev>
-In-Reply-To: <451742.rc2453442110@nixpkgs.nixlore.dev>
-References: <451742@nixpkgs.nixlore.dev> <451742.rc2453442110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixseparatedebuginfod2: v0.1.0 -> 1.0.1, replace nixseparatedebuginfod
+Date: Thu, 23 Oct 2025 10:34:51 +0000
+Message-ID: <452053.c3436223972@nixpkgs.nixlore.dev>
+In-Reply-To: <452053@nixpkgs.nixlore.dev>
+References: <452053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451742#discussion_r2454127454
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452053#issuecomment-3436223972
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xsdata-pydantic/default.nix b/pkgs/development/python-modules/xsdata-pydantic/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    xsdata
-> +    pydantic
-> +  ];
-> +
-
-As they also use pytest I guess we can also just add the `pytestCheckHook`?
+I disabled the offending tests for now. I'd like to see this merged before the breaking change deadline in two days, if you see no other blocker @SuperSandro2000. A solution for the flakiness can come later.
