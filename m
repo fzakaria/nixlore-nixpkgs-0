@@ -1,15 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.15.10 -> 0.15.14
-Date: Thu, 23 Oct 2025 13:04:00 +0000
-Message-ID: <454878.merged.1761224640@nixpkgs.nixlore.dev>
-In-Reply-To: <454878@nixpkgs.nixlore.dev>
-References: <454878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC Beta 3
+Date: Thu, 23 Oct 2025 13:04:59 +0000
+Message-ID: <454667.r3369850582@nixpkgs.nixlore.dev>
+In-Reply-To: <454667@nixpkgs.nixlore.dev>
+References: <454667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454667#pullrequestreview-3369850582
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a1c9bbe48b08da0acdbf1590b7ed6fd03bcfe61.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
