@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinfoil-cli: 0.1.5 -> 0.10.1
-Date: Thu, 23 Oct 2025 22:11:47 +0000
-Message-ID: <455044.patch.e998b1686ba7@nixpkgs.nixlore.dev>
-In-Reply-To: <455044@nixpkgs.nixlore.dev>
-References: <455044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] macvim: 179 -> 181
+Date: Thu, 23 Oct 2025 22:12:01 +0000
+Message-ID: <454837.r3372991970@nixpkgs.nixlore.dev>
+In-Reply-To: <454837@nixpkgs.nixlore.dev>
+References: <454837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455044/commits/e998b1686ba7688e1755351aaf076bdf05fdc89b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837#pullrequestreview-3372991970
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinfoil-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ti/tinfoil-cli/package.nix b/pkgs/by-name/ti/tinfoil-cli/package.nix
-index 95023383ba3c..e13aeefcd4dc 100644
---- a/pkgs/by-name/ti/tinfoil-cli/package.nix
-+++ b/pkgs/by-name/ti/tinfoil-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tinfoil-cli";
--  version = "0.1.5";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "tinfoilsh";
-     repo = "tinfoil-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Aa+n1Yc3jzPT1Fbq1xhphBwq5mdxPwbCcGn4ikTABW8=";
-+    hash = "sha256-ei3noC/RXUCfwLHjiYZ/+M1vjn/9g1JhTI2A4O4DJZM=";
-   };
- 
-   vendorHash = "sha256-S+aiL1nY57gOXgaNwFXUk9xfUpFOok8XHYKBtQKHmOc=";
+This seems fine as an incremental improvement. I didn’t test the build, because it scares me.
+
+`xcbuild` being inadequate could indeed be a problem. Swift Build includes a FOSS implementation of the Xcode build system which should solve this, but it’s waiting on @reckenrode to finish his Swift 6.2 work for 26.05 before it’ll be available for us. I am not sure if our SDK can be used with the Xcode `xcodebuild(1)`; I think in theory it should be possible, but IIRC Randy had to adjust the SDK to work with Swift Build, so there may be annoying complications. Still, it’s probably worth trying, or even just patching around `xcbuild` issues for now; I doubt the contortions for that could be worse than the ones this currently has to use. Otherwise, Swift Build should do the trick.
+
+FWIW, it looks like the r181.2 prerelease isn’t affected by any of the remaining vulnerabilities, so we could probably bump to that.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
