@@ -1,47 +1,37 @@
-From: "emilylange" <git@emilylange.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbao: 2.4.1 -> 2.4.3
-Date: Thu, 23 Oct 2025 16:28:23 +0000
-Message-ID: <454959.patch.7e25e67f6b24@nixpkgs.nixlore.dev>
-In-Reply-To: <454959@nixpkgs.nixlore.dev>
-References: <454959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apple-sdk_26: init at 26.0
+Date: Thu, 23 Oct 2025 16:29:29 +0000
+Message-ID: <454747.c3437969335@nixpkgs.nixlore.dev>
+In-Reply-To: <454747@nixpkgs.nixlore.dev>
+References: <454747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454959/commits/7e25e67f6b2444d59a772b9e094d975db8de3ee5
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454747#issuecomment-3437969335
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.4.2 was skipped because of issues upstream had with their CI.
+## `nixpkgs-review` result
 
-https://github.com/openbao/openbao/releases/tag/v2.4.3
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-diff: https://github.com/openbao/openbao/compare/v2.4.1...v2.4.3
+Command: `nixpkgs-review pr 454747`
+Commit: [`9f03a502d3caa1045aa394bcdcdc86332b0325ad`](https://github.com/NixOS/nixpkgs/commit/9f03a502d3caa1045aa394bcdcdc86332b0325ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f03a502d3caa1045aa394bcdcdc86332b0325ad..pull/454747/head))
+Merge: [`750311633af73ac9cf2763db4eef1a4854ab5299`](https://github.com/NixOS/nixpkgs/commit/750311633af73ac9cf2763db4eef1a4854ab5299)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752615277
+
 ---
- pkgs/by-name/op/openbao/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-darwin` (sandbox = true)
 
-diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
-index 1c57ce5a4e69..7fafe1f938b9 100644
---- a/pkgs/by-name/op/openbao/package.nix
-+++ b/pkgs/by-name/op/openbao/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openbao";
--  version = "2.4.1";
-+  version = "2.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HfPkjeScegylpA/i8KlS3t468pmD5sRwp2Ct164fkTo=";
-+    hash = "sha256-gutZATBAaMXOZM/fDwU+T1fajFI/OIuKX/Na217r5y4=";
-   };
- 
--  vendorHash = "sha256-4SWpWGWoesUCgSpgOpblkxOpPbBC/grC2S1m7R9qasY=";
-+  vendorHash = "sha256-YxpWdwaPCk5mX8ZYJVNIG9end6/HkhXeGvgEq14cErY=";
- 
-   proxyVendor = true;
- 
+  :white_check_mark: 1 package built:
+
+- apple-sdk_26
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- apple-sdk_26
