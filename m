@@ -1,142 +1,72 @@
-From: "ChandlerSwift" <ChandlerSwift@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: musescore
-Date: Thu, 23 Oct 2025 02:00:24 +0000
-Message-ID: <454746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] apple-sdk_26: init at 26.0
+Date: Thu, 23 Oct 2025 02:12:29 +0000
+Message-ID: <454747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454746
-X-GitHub-Login: ChandlerSwift
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454747
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+It's October again, and you know what that means... a new macOS release! This year, building on the foundation of #346043 and following in the footsteps of #347862, we aim to introduce a new `apple-sdk` version, as part of what will hopefully continue to be a regular process.
 
-- Unstable (25.11)
+This PR adds the macOS 26.0 Tahoe SDK as `apple-sdk_26`. I followed the steps that @emilazy thoroughly documented in #347862, so I won't go into too much detail, but I do have a few notes.
 
-### Steps to reproduce
+The biggest challenge I faced was coming up with a test package. I've never had a reason to go looking for APIs introduced in a specific version before, so I wasn't sure where to start. I ended up searching for `__sqrtf16`, which led me to the strategy of grepping inside `/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk/usr/include` for `macos(26`. This worked, and I found many new APIs. I picked an API from the new Spatial framework and got down to business.
 
-1. build musescore package
+Everything seemed to be working as expected: my test program compiled with the Xcode toolchain and ran on my Tahoe VM, but took the fallback path after failing the availability check on my Sequoia laptop. It failed to compile with the latest apple-sdk in nixpkgs (15), but when I added the 26.0 SDK it built fine, exhibiting the same behavior as my Xcode-toolchain-built binary. However, things got confusing when I added `(darwinMinVersionHook "26.0")`: the resulting binary continued to work on my Tahoe VM but surprisingly also worked on my Sequoia laptop.
 
-### Can Hydra reproduce this build failure?
+This was surprising and unintuitive to me. It sounds like (based on conversations on Matrix with people who understand this better than I do) that this implies Spatial was a private framework on Sequoia that was nonetheless usable. I went back to my ripgrep results and picked an old reliable posix_spawn API, which behaved as I expected it to.
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/310418165
-
-### Relevant log output
-```console
-[…]
--- Configuring muse_workspace <muse::workspace>
--- Configuring muse_update <muse::update>
--- Configuring muse_vst <muse::vst> [stub]
-CMake Warning at /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake:285 (message):
-  The GuiPrivate target is mentioned as a dependency for kddockwidgets, but
-  not declared.  The linking might be incomplete.
-Call Stack (most recent call first):
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake:249 (__qt_internal_walk_libs)
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake:337 (__qt_internal_walk_libs)
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:772 (__qt_internal_collect_all_target_dependencies)
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:877 (_qt_internal_finalize_executable)
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:921:EVAL:1 (qt6_finalize_target)
-  src/app/CMakeLists.txt:DEFERRED
-
-
-CMake Warning at /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake:285 (message):
-  The GuiPrivate target is mentioned as a dependency for kddockwidgets, but
-  not declared.  The linking might be incomplete.
-Call Stack (most recent call first):
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake:249 (__qt_internal_walk_libs)
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake:337 (__qt_internal_walk_libs)
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:772 (__qt_internal_collect_all_target_dependencies)
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:877 (_qt_internal_finalize_executable)
-  /nix/store/r7wdw4nkkjii690wwnzkgj68cg4shh2v-qtbase-6.10.0/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:921:EVAL:1 (qt6_finalize_target)
-  src/app/CMakeLists.txt:DEFERRED
-
-
--- Configuring appshell <>
--- Configuring liblouis <>
--- Configuring braille <>
-[…]
--- Configuring project <>
--- Found 'gzip'. Man pages will be compressed.
--- Found 'ln'. Symlink aliases will be created for MuseScore executable and the man pages.
-CMake Warning (dev) at buildscripts/packaging/Linux+BSD/SetupAppImagePackaging.cmake:139 (add_custom_command):
-  Exactly one of PRE_BUILD, PRE_LINK, or POST_BUILD must be given.  Assuming
-  POST_BUILD to preserve backward compatibility.
-
-  Policy CMP0175 is not set: add_custom_command() rejects invalid arguments.
-  Run "cmake --help-policy CMP0175" for policy details.  Use the cmake_policy
-  command to set the policy and suppress this warning.
-Call Stack (most recent call first):
-  CMakeLists.txt:208 (include)
-This warning is for project developers.  Use -Wno-dev to suppress it.
-
--- Configuring done (3.8s)
-CMake Error at src/framework/dockwindow/thirdparty/KDDockWidgets/src/CMakeLists.txt:298 (target_link_libraries):
-  Target "kddockwidgets" links to:
-
-    Qt6::GuiPrivate
-
-  but the target was not found.  Possible reasons include:
-
-    * There is a typo in the target name.
-    * A find_package call is missing for an IMPORTED target.
-    * An ALIAS target is missing.
-
-
-
--- Generating done (0.7s)
-CMake Warning:
-  Manually-specified variables were not used by the project:
-
-    BUILD_TESTING
-    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
-    CMAKE_POLICY_DEFAULT_CMP0025
-
-
-CMake Generate step failed.  Build files cannot be regenerated correctly.
+The other note I have is about the software update catalog URL. I used the same gist with a list of URLs, but I noticed that the prediction there assumed that upcoming versions would be macOS 16, macOS 17, etc., while we instead got macOS 26. I checked and both of the following URLs produced the same download:
 ```
-### Additional context
+https://swscan.apple.com/content/catalogs/others/index-16-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz
+https://swscan.apple.com/content/catalogs/others/index-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz
+```
+Evidently this was done for backwards compatibility, but there is no guarantee that this will continue indefinitely (though admittedly, the presence of "10.16" instead of "11" supports the argument that it will). This was not an issue in practice, but is worth noting for the future, especially if this part of the process is automated. Fortunately, this was the _only_ 16/26 related issue (if it can even be called that) that I faced while working on this PR.
 
-Likely related to https://doc-snapshots.qt.io/qt6-6.10/whatsnew610.html#build-system-changes
+I have no comments on the source releases; they were very straightforward once they were finally released by Apple.
 
-Possibly a similar fix to https://github.com/NixOS/nixpkgs/issues/454439
+## Things done
 
-Upstream doesn't appear to have a bug fix or even a bug report. (I'd submit at least a report if not a fix, but they require signing a CLA.)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### System metadata
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.43, NixOS, 25.11 (Xantusia), 25.11pre873798.c9b6fb798541`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"home-manager, nixos, nixos-hardware"`
- - nixpkgs: `/nix/store/c1fa8wjqki6ki11wsqzjwwvl34mqgqkh-nixos/nixos`
-
-### Notify maintainers
-
-@vandenoever @doronbehar @orivej
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/454746
+GitHub: https://github.com/NixOS/nixpkgs/pull/454747
+base-commit: 6903507805be289830f2e4b77e9d25694236cf42
