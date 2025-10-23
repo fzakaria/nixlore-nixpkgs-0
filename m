@@ -1,15 +1,21 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.88.4_=E2=86=92_1.90.2?=
-Date: Thu, 23 Oct 2025 19:49:25 +0000
-Message-ID: <455009.c3438855109@nixpkgs.nixlore.dev>
-In-Reply-To: <455009@nixpkgs.nixlore.dev>
-References: <455009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teamspeak6-client: 6.0.0-beta3.1 -> 6.0.0-beta3.2
+Date: Thu, 23 Oct 2025 19:50:51 +0000
+Message-ID: <454985.r3372305384@nixpkgs.nixlore.dev>
+In-Reply-To: <454985@nixpkgs.nixlore.dev>
+References: <454985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455009#issuecomment-3438855109
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454985#pullrequestreview-3372305384
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs https://github.com/NixOS/nixpkgs/pull/451802 to be merged into `master` first, since 1.90.1 relies on it.
+Approved.
+
+Looks good, thanks!
+
+Changelog: https://community.teamspeak.com/t/hotfix-teamspeak-6-0-0-beta3-2-foundation-i-hotfix-2/62467
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
