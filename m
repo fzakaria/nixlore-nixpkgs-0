@@ -1,45 +1,25 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlroots: 0.19.1 -> 0.19.2
-Date: Thu, 23 Oct 2025 20:58:35 +0000
-Message-ID: <455021.patch.17125c36b710@nixpkgs.nixlore.dev>
-In-Reply-To: <455021@nixpkgs.nixlore.dev>
-References: <455021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.makeOverridable: observe `<result>.__overriders`
+Date: Thu, 23 Oct 2025 20:59:06 +0000
+Message-ID: <454997.rc2457325860@nixpkgs.nixlore.dev>
+In-Reply-To: <454997.patch.4bd7f344aa3b@nixpkgs.nixlore.dev>
+References: <454997@nixpkgs.nixlore.dev> <454997.patch.4bd7f344aa3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455021/commits/17125c36b7106360023eb7247aab50460ac6666f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454997#discussion_r2457325860
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/wlroots/wlroots/-/tags/0.19.2
----
- pkgs/development/libraries/wlroots/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -198,10 +209,16 @@ rec {
+>              #       design/tech debt issue: https://github.com/NixOS/nixpkgs/issues/273815
+>              fdrv: overrideResult (x: x.overrideAttrs fdrv);
+>          }
+> +        // optionalAttrs (result ? __overriders) (
+> +          genAttrs (filter (
+> +            x: x != "override" && x != "overrideAttrs" && x != "overrideDerivation" && result ? ${x}
+> +          ) result.__overriders) (name: fdrv: overrideResult (x: x.${name} fdrv))
 
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index 7518d68b2fb1..0a9ae47f1704 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -169,19 +169,10 @@ in
-   };
- 
-   wlroots_0_19 = generic {
--    version = "0.19.1";
--    hash = "sha256-Q4x6obwzYYncgoUzqFVzn/scjxsiUeAIlEWY43emdvA=";
-+    version = "0.19.2";
-+    hash = "sha256-8VOhSaH9D0GkqyIP42W3uGcDT5ixPVDMT/OLlMXBNXA=";
-     extraBuildInputs = [
-       lcms2
-     ];
--    patches = [
--      (fetchpatch {
--        # https://gitlab.freedesktop.org/wlroots/wlroots/-/merge_requests/5134
--        # > backend, output: send commit events after applying all in wlr_backend_commit()
--        # fixes potential crash in sway. Remove once a new release is made of wlroots
--        url = "https://gitlab.freedesktop.org/wlroots/wlroots/-/commit/7392b3313a7b483c61f4fea648ba8f2aa4ce8798.patch";
--        sha256 = "sha256-SK463pnIX2qjwRblCJRbvJeZTL6wAXho6wBIJ10OuNk=";
--      })
--    ];
-   };
- }
+An interesting option here would be to explicitly allow `override` here, which could potentially be used to allow migrating `foo = bar.override { … };` definitions into `by-name` without breaking override interfaces. However, there are other complications there, with regards to the `mirrorArgs` stuff. (I got something to allow composing override interfaces working locally, but wasn’t entirely happy with the trade-offs.)
