@@ -1,27 +1,17 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vital: cleanup, add desktop item, add maintainer l1npengtul
-Date: Thu, 23 Oct 2025 12:31:15 +0000
-Message-ID: <454877.c3436680576@nixpkgs.nixlore.dev>
-In-Reply-To: <454877@nixpkgs.nixlore.dev>
-References: <454877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gotosocial: 0.20.0 -> 0.20.1
+Date: Thu, 23 Oct 2025 12:32:49 +0000
+Message-ID: <454704.r3369708695@nixpkgs.nixlore.dev>
+In-Reply-To: <454704@nixpkgs.nixlore.dev>
+References: <454704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454877#issuecomment-3436680576
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454704#pullrequestreview-3369708695
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `46b2761c272fc223cd8ccc1c05a17165fd355240`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vital
+Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
