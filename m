@@ -1,27 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mcsimw" <mcsimw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.03.2_=E2=86=92_8.04.00?=
-Date: Thu, 23 Oct 2025 12:51:58 +0000
-Message-ID: <454641.rc2455029075@nixpkgs.nixlore.dev>
-In-Reply-To: <454641.rc2454807352@nixpkgs.nixlore.dev>
-References: <454641@nixpkgs.nixlore.dev> <454641.rc2454807352@nixpkgs.nixlore.dev>
+Subject: `readOnlyPkgs` Fails Due to lib.mkIf Definition in `hardware/facter/system.nix`
+Date: Thu, 23 Oct 2025 12:52:28 +0000
+Message-ID: <454884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454641#discussion_r2455029075
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454884
+X-GitHub-Login: mcsimw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-> @@ -14,92 +14,85 @@
-> [...]
-> -        platforms = ocaml.meta.platforms or [ ];
-> -        maintainers = with maintainers; [
-> -          vbgl
-> -        ];
-> -      };
-> -    }
-> -  )
-> +    meta = with lib; {
+facter does not work in the condition where you are using the readOnlyPkgs nixosModule (part of nixpkgs). I can't rebuild my system unless I  add ` disabledModules = [ "hardware/facter/system.nix" ];` to my configuration. Some check needs to be made to not override hostPlatform when using that module.
 
-Thanks. Done.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/454884
