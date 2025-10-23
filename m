@@ -1,19 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-lts: fix check failure
-Date: Thu, 23 Oct 2025 16:41:16 +0000
-Message-ID: <454941.r3371107434@nixpkgs.nixlore.dev>
-In-Reply-To: <454941@nixpkgs.nixlore.dev>
-References: <454941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: fix build with Qt 6.10
+Date: Thu, 23 Oct 2025 16:42:13 +0000
+Message-ID: <454951.r3371114678@nixpkgs.nixlore.dev>
+In-Reply-To: <454951@nixpkgs.nixlore.dev>
+References: <454951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454941#pullrequestreview-3371107434
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454951#pullrequestreview-3371114678
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+Built and tested on `x86_64-linux`.
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
