@@ -1,27 +1,20 @@
-From: "objectprototype" <objectprototype@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 1.1.2 -> 1.2.0
-Date: Thu, 23 Oct 2025 17:43:42 +0000
-Message-ID: <454744.rc2456375079@nixpkgs.nixlore.dev>
-In-Reply-To: <454744.rc2454028099@nixpkgs.nixlore.dev>
-References: <454744@nixpkgs.nixlore.dev> <454744.rc2454028099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] shogihome: 1.25.0 -> 1.25.1
+Date: Thu, 23 Oct 2025 17:44:14 +0000
+Message-ID: <454981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454744#discussion_r2456375079
-X-GitHub-Login: objectprototype
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-> @@ -5,27 +5,27 @@
-> [...]
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "ly";
-> -  version = "1.1.2";
-> +  version = "1.2.0";
->  
->    src = fetchFromGitea {
->      domain = "codeberg.org";
->      owner = "AnErrupTion";
+Bot-based backport to `release-25.05`, triggered by a label in #454967.
 
-done! please see https://github.com/NixOS/nixpkgs/pull/454744/commits/1129efc97648a1cf30a0c135beb378b97f87e170 for these changes
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454981
+base-commit: 3adb06cb306a191a7ec4bbafc8702315fab2d0b3
