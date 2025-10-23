@@ -1,45 +1,27 @@
-From: "Eric Helgeson" <erichelgeson@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: Add upstream patch for Qt 6.10+
-Date: Thu, 23 Oct 2025 16:24:52 +0000
-Message-ID: <454957.patch.75c9e6694415@nixpkgs.nixlore.dev>
-In-Reply-To: <454957@nixpkgs.nixlore.dev>
-References: <454957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pixieditor: init at 2.0.1.14
+Date: Thu, 23 Oct 2025 16:25:06 +0000
+Message-ID: <454954.c3437948225@nixpkgs.nixlore.dev>
+In-Reply-To: <454954@nixpkgs.nixlore.dev>
+References: <454954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454957/commits/75c9e6694415682eea0f73a87a269502bc7a7048
-X-GitHub-Login: erichelgeson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454954#issuecomment-3437948225
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpcs3/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index ed68bcb2ec19..109f71454fe2 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   fetchFromGitHub,
-   nix-update-script,
-   cmake,
-@@ -148,6 +149,14 @@ stdenv.mkDerivation (finalAttrs: {
-     qtwayland
-   ];
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-build-qt-6.10.patch";
-+      url = "https://github.com/RPCS3/rpcs3/commit/038ee090b731bf63917371a3586c2f7d7cf4e585.patch";
-+      hash = "sha256-jTIxsheG9b9zp0JEeWQ73BunAXmEIg5tj4SrWBfdHy8=";
-+    })
-+  ];
-+
-   doInstallCheck = true;
- 
-   preFixup = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454954`
+Commit: `3f9676717af447db2c5dbd86a8266e55c0f8f28a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pixieditor
