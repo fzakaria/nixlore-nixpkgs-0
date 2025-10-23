@@ -1,17 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjson-rpc-cpp: fix build with cmake4
-Date: Thu, 23 Oct 2025 09:36:02 +0000
-Message-ID: <454311.c3435980651@nixpkgs.nixlore.dev>
-In-Reply-To: <454311@nixpkgs.nixlore.dev>
-References: <454311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-workflows: 1.18.2 -> 1.19.0
+Date: Thu, 23 Oct 2025 09:37:34 +0000
+Message-ID: <454138.merged.1761212254@nixpkgs.nixlore.dev>
+In-Reply-To: <454138@nixpkgs.nixlore.dev>
+References: <454138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454311#issuecomment-3435980651
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454138
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@judgeNotFound merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+Merged into master as ac84006d74e91d21388c1bd5af732e3a7bb50c48.
