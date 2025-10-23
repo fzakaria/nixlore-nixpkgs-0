@@ -1,27 +1,27 @@
-From: "ArmelClo" <ArmelClo@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logisim-evolution: 3.9.0 -> 4.0.0
-Date: Thu, 23 Oct 2025 16:29:43 +0000
-Message-ID: <454934.rc2455920757@nixpkgs.nixlore.dev>
-In-Reply-To: <454934.patch.50fccc29d7d8@nixpkgs.nixlore.dev>
-References: <454934@nixpkgs.nixlore.dev> <454934.patch.50fccc29d7d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antec-flux-pro-display: init at 1.0
+Date: Thu, 23 Oct 2025 16:29:45 +0000
+Message-ID: <454768.rc2455921037@nixpkgs.nixlore.dev>
+In-Reply-To: <454768.patch.cc7882e92261@nixpkgs.nixlore.dev>
+References: <454768@nixpkgs.nixlore.dev> <454768.patch.cc7882e92261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454934#discussion_r2455920757
-X-GitHub-Login: ArmelClo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454768#discussion_r2455921037
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/logisim-evolution/package.nix b/pkgs/by-name/lo/logisim-evolution/package.nix
-> @@ -18,11 +18,11 @@ let
+> diff --git a/nixos/modules/hardware/antec.nix b/nixos/modules/hardware/antec.nix
+> @@ -0,0 +1,84 @@
 > [...]
-> -  version = "3.9.0";
-> +  version = "4.0.0";
->  
->    src = fetchurl {
->      url = "https://github.com/logisim-evolution/logisim-evolution/releases/download/v${finalAttrs.version}/logisim-evolution-${finalAttrs.version}-all.jar";
-> -    hash = "sha256-QxU1h6LKzWy25wtXgEufPT0KsIsLhrKnq9CRcS4Mlzc=";
-> +    hash = "sha256-aZ+VekHVLAtPy8KJmhWpGC6RwZBui31lNCCABDhxYfQ=";
->    };
+> +        ProtectHome = "read-only";
+> +        PrivateTmp = "true";
+> +        NoNewPrivileges = "true";
+> +        MemoryDenyWriteExecute = "true";
+> +        RestrictRealtime = "true";
+> +
+> +        LimitNOFILE = "1024";
+> +        MemoryMax = "128M";
 
-Why use fetchurl and not fetchFromGitHub ?
+You are absolutely certain this service will never use more than 128M, and if it does it's a memory leak?
