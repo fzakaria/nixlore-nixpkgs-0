@@ -1,57 +1,98 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "l1npengtul" <l1npengtul@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sonobus: remove webkitgtk, cleanup, add maintaner l1npengtul
-Date: Thu, 23 Oct 2025 10:51:23 +0000
-Message-ID: <454848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sonobus: general cleanup, add desktop item, add nix-update-script
+Date: Thu, 23 Oct 2025 10:51:24 +0000
+Message-ID: <454848.patch.6332c09ecef1@nixpkgs.nixlore.dev>
+In-Reply-To: <454848@nixpkgs.nixlore.dev>
+References: <454848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454848/commits/6332c09ecef12b203a8c09ef8acd9767132937dc
 X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Due to recent removal of `webkitgtk_4_0` it has been removed from this package's dependencies. I have added desktop item and nix-update-script, and have done some general cleanup.
-
-I am also adding myself as maintainer with @PowerUser64's blessing.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/so/sonobus/package.nix | 38 +++++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454848
-base-commit: ebd7f8737181edb8666972978810b3762a1a9fee
+diff --git a/pkgs/by-name/so/sonobus/package.nix b/pkgs/by-name/so/sonobus/package.nix
+index c3de44a3f59f..c300bf7ce724 100644
+--- a/pkgs/by-name/so/sonobus/package.nix
++++ b/pkgs/by-name/so/sonobus/package.nix
+@@ -17,8 +17,10 @@
+   libopus,
+   curl,
+   gtk3,
++  nix-update-script,
++  copyDesktopItems,
++  makeDesktopItem,
+ }:
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sonobus";
+   version = "1.7.2";
+@@ -31,10 +33,26 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = "sonobus";
++      desktopName = "Sonobus";
++      comment = "High-quality network audio streaming";
++      icon = "sonobus";
++      exec = "sonobus";
++      categories = [
++        "Audio"
++        "AudioVideo"
++      ];
++    })
++  ];
++
+   nativeBuildInputs = [
+     autoPatchelfHook
+     cmake
+     pkg-config
++    copyDesktopItems
+   ];
+ 
+   buildInputs = [
+@@ -44,7 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libopus
+     curl
+     gtk3
+-    # webkitgtk_4_0
+   ];
+ 
+   runtimeDependencies = [
+@@ -71,17 +88,22 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
+     cd ../linux
+     ./install.sh "$out"
++
++    install -Dm444 $src/images/sonobus_logo_96.png $out/share/pixmaps/sonobus.png
++
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
+-    # webkitgtk_4_0 was removed
+-    broken = true;
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     description = "High-quality network audio streaming";
+     homepage = "https://sonobus.net/";
+-    license = with licenses; [ gpl3Plus ];
+-    maintainers = with maintainers; [ PowerUser64 ];
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      PowerUser64
++    ];
++    platforms = lib.platforms.unix;
+     mainProgram = "sonobus";
+   };
+ })
