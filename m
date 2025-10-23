@@ -1,15 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2511: Move entries from incorrect sections
-Date: Thu, 23 Oct 2025 04:38:26 +0000
-Message-ID: <454570.merged.1761194306@nixpkgs.nixlore.dev>
-In-Reply-To: <454570@nixpkgs.nixlore.dev>
-References: <454570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 12.5.1 -> 12.6.0
+Date: Thu, 23 Oct 2025 06:37:36 +0000
+Message-ID: <454560.r3368433624@nixpkgs.nixlore.dev>
+In-Reply-To: <454560@nixpkgs.nixlore.dev>
+References: <454560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454570
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454560#pullrequestreview-3368433624
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a3f5287d6c644e53169c693ce023c0731582df7.
+Approved.
+
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
