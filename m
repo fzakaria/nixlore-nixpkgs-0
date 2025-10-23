@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zandronum-alpha, zandronum-alpha-server: drop
-Date: Thu, 23 Oct 2025 12:27:37 +0000
-Message-ID: <453640.rc2454958005@nixpkgs.nixlore.dev>
-In-Reply-To: <453640.patch.932c796fa263@nixpkgs.nixlore.dev>
-References: <453640@nixpkgs.nixlore.dev> <453640.patch.932c796fa263@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 12:30:49 +0000
+Message-ID: <453640.rc2454966785@nixpkgs.nixlore.dev>
+In-Reply-To: <453640.rc2454958005@nixpkgs.nixlore.dev>
+References: <453640@nixpkgs.nixlore.dev> <453640.rc2454958005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453640#discussion_r2454958005
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453640#discussion_r2454966785
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  zandronum-alpha = throw "'zandronum-alpha' has been removed as stable version caught up to it and is broken"; # Added 2025-10-19
 > +  zandronum-alpha-server = throw "'zandronum-alpha-server' has been removed as stable version caught up to it and is broken"; # Added 2025-10-19
 
-Uhm, this reads like the stable version is broken? Do you mean this?
-
-
-```suggestion
-  zandronum-alpha = throw "'zandronum-alpha' has been removed as it was broken and the stable version has caught up"; # Added 2025-10-19
-  zandronum-alpha-server = throw "'zandronum-alpha-server' has been removed as it was broken and the stable version has caught up"; # Added 2025-10-19
-```
+Thank you for the rewording, that sounds much clearer! I will apply the changes.
