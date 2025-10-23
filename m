@@ -1,55 +1,34 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_apacheKafka:_4=5F0:_4.0.0_=E2=86=92_4.0.1?=
-Date: Thu, 23 Oct 2025 15:24:46 +0000
-Message-ID: <454942@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_apacheKafka:_4=5F0:_4.0.0_=E2=86=92_4.0.1?=
+Date: Thu, 23 Oct 2025 15:24:47 +0000
+Message-ID: <454942.patch.d179757d5e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <454942@nixpkgs.nixlore.dev>
+References: <454942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454942/commits/d179757d5e3f52cf8efca29808bc37927de4108d
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://dlcdn.apache.org/kafka/4.0.1/RELEASE_NOTES.html
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/apache-kafka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454942
-base-commit: 8ab784840bf6010ca82262e256e407164adc48b1
+diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
+index 024646625193..fdda9d510d90 100644
+--- a/pkgs/servers/apache-kafka/default.nix
++++ b/pkgs/servers/apache-kafka/default.nix
+@@ -22,9 +22,9 @@ let
+       nixosTest = nixosTests.kafka.base.kafka_4_1;
+     };
+     "4_0" = {
+-      kafkaVersion = "4.0.0";
++      kafkaVersion = "4.0.1";
+       scalaVersion = "2.13";
+-      sha256 = "sha256-e4Uuk4vAneEM2W7KN1UljH0l+4nb3XYwVxdgfhg14qo=";
++      sha256 = "sha256-M8xc04WE6w9yYWxMLwX7SINKVvoKnNn+AKxzIMNM9SQ=";
+       jre = jdk17_headless;
+       nixosTest = nixosTests.kafka.base.kafka_4_0;
+     };
