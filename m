@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] iio-niri: init at 1.2.1
-Date: Thu, 23 Oct 2025 08:08:06 +0000
-Message-ID: <454551.rc2454281835@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 08:09:24 +0000
+Message-ID: <454551.rc2454285092@nixpkgs.nixlore.dev>
 In-Reply-To: <454551.rc2454098474@nixpkgs.nixlore.dev>
 References: <454551@nixpkgs.nixlore.dev> <454551.rc2454098474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551#discussion_r2454281835
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551#discussion_r2454285092
+X-GitHub-Login: Zhaith-Izaliel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    ./programs/iio-hyprland.nix
 > +  ./programs/iio-niri.nix
 
-I think it's fine to squash them, but I have seen people do it differently. The rule of thumb is that each commit should be a separate logical change, but some consider the updating of release notes to be the same logical change as the code that warranted the release note.
+Since I'm not sure how I should be formatting the commit message, I'm gonna put that in the module commit, worst case I'll change the commit history if another reviewer prefers it to be on a specific commit.
