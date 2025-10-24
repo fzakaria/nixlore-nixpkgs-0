@@ -1,29 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: 3.4.2 -> 4.1.1
-Date: Fri, 24 Oct 2025 21:50:25 +0000
-Message-ID: <451380.rc2462091670@nixpkgs.nixlore.dev>
-In-Reply-To: <451380.patch.969bd4539c2c@nixpkgs.nixlore.dev>
-References: <451380@nixpkgs.nixlore.dev> <451380.patch.969bd4539c2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: fix executables built for ghcjs
+Date: Fri, 24 Oct 2025 23:42:02 +0000
+Message-ID: <451527.rc2462223259@nixpkgs.nixlore.dev>
+In-Reply-To: <451527.rc2426017081@nixpkgs.nixlore.dev>
+References: <451527@nixpkgs.nixlore.dev> <451527.rc2426017081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451380#discussion_r2462091670
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451527#discussion_r2462223259
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
-> @@ -3,63 +3,41 @@
-> [...]
->      ytmusicapi
->    ];
->  
->    build-system = with python3Packages; [
-> -    pip
->      setuptools
-> -    wheel
-> +    pip
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -239,6 +239,10 @@
+>            hash = "sha256-sb+AHdkGkCu8MW0xoQIpD5kEc0zYX8udAMDoC+TWc0Q=";
+>          })
+>        ]
+> +      ++ lib.optionals stdenv.targetPlatform.isGhcjs [
 
-```suggestion
-```
-that should not be required
+https://github.com/NixOS/nixpkgs/pull/455401
