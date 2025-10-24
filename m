@@ -1,15 +1,17 @@
-From: "dmitriiStepanidenko" <dmitriiStepanidenko@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: location.{latitude/longitude} should support file version
-Date: Fri, 24 Oct 2025 01:49:45 +0000
-Message-ID: <455037.c3440367841@nixpkgs.nixlore.dev>
-In-Reply-To: <455037@nixpkgs.nixlore.dev>
-References: <455037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prettier: don't put anything in package root, and wrap plugins properly
+Date: Fri, 24 Oct 2025 02:02:07 +0000
+Message-ID: <454726.rc2458382279@nixpkgs.nixlore.dev>
+In-Reply-To: <454726.rc2457151572@nixpkgs.nixlore.dev>
+References: <454726@nixpkgs.nixlore.dev> <454726.rc2457151572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455037#issuecomment-3440367841
-X-GitHub-Login: dmitriiStepanidenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454726#discussion_r2458382279
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant partially. For example, I wrote a template for redshift, but it would return an error if location.{latitude/longitude} was undefined, so I assigned some dummy value for location.{latitude/longitude} and then redshift works with my template. But I still think that secret files would be a better solution
+> diff --git a/pkgs/by-name/pr/prettier/package.json b/pkgs/by-name/pr/prettier/package.json
+
+It's not needed. I also added a line at the end of the update script to remove it. The only reason it's downloaded is to pull some information from it.
