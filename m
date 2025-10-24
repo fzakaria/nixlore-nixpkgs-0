@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kexec-tools: 2.0.31 -> 2.0.32
-Date: Fri, 24 Oct 2025 22:56:12 +0000
-Message-ID: <455122.merged.1761346572@nixpkgs.nixlore.dev>
-In-Reply-To: <455122@nixpkgs.nixlore.dev>
-References: <455122@nixpkgs.nixlore.dev>
+Subject: Re: yt-dlp: will be broken soon
+Date: Fri, 24 Oct 2025 22:57:14 +0000
+Message-ID: <455290.c3445164363@nixpkgs.nixlore.dev>
+In-Reply-To: <455290@nixpkgs.nixlore.dev>
+References: <455290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455122
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455290#issuecomment-3445164363
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b6100101ffac27dfa64588be1e094ce7e351a76f.
+> I don't even see a `package.json` in [yt-dlp/yt-dlp#14157](https://github.com/yt-dlp/yt-dlp/pull/14157).
+
+It's in the other repo - https://github.com/yt-dlp/ejs
+Which the [linked PR](https://github.com/yt-dlp/yt-dlp/pull/14157) will use.
+
+(@dtomvan already mentioned this, just reiterating.)
