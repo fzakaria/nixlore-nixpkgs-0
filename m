@@ -1,34 +1,40 @@
-From: "Arthur Gautier" <arthur.gautier@arista.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/image/repart: fixup partitions example
-Date: Fri, 24 Oct 2025 20:34:41 +0000
-Message-ID: <455358.patch.869de83cc42e@nixpkgs.nixlore.dev>
-In-Reply-To: <455358@nixpkgs.nixlore.dev>
-References: <455358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: refactor
+Date: Fri, 24 Oct 2025 20:36:10 +0000
+Message-ID: <455342.c3444833630@nixpkgs.nixlore.dev>
+In-Reply-To: <455342@nixpkgs.nixlore.dev>
+References: <455342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455358/commits/869de83cc42e356851f2e21a604607440ed5bf9c
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455342#issuecomment-3444833630
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fat` is not a valid value for `Format`
+## `nixpkgs-review` result
 
-See https://www.freedesktop.org/software/systemd/man/latest/repart.d.html#Format=
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455342`
+Commit: [`ac527d27cee66cce38f24f0d760b5bc9fcd12e34`](https://github.com/NixOS/nixpkgs/commit/ac527d27cee66cce38f24f0d760b5bc9fcd12e34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac527d27cee66cce38f24f0d760b5bc9fcd12e34..pull/455342/head))
+Merge: [`71d71d27e620589d13305d380b678d0c0f604659`](https://github.com/NixOS/nixpkgs/commit/71d71d27e620589d13305d380b678d0c0f604659)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18791317045
+
+
 ---
- nixos/modules/image/repart.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-index 1f276590f9c2..8f892b96438b 100644
---- a/nixos/modules/image/repart.nix
-+++ b/nixos/modules/image/repart.nix
-@@ -223,7 +223,7 @@ in
-             }
-             repartConfig = {
-               Type = "esp";
--              Format = "fat";
-+              Format = "vfat";
-             };
-           };
-           "20-root" = {
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
