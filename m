@@ -1,17 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imageio: 2.37.0 -> 2.37.1
-Date: Fri, 24 Oct 2025 13:53:43 +0000
-Message-ID: <454652.r3376930928@nixpkgs.nixlore.dev>
-In-Reply-To: <454652@nixpkgs.nixlore.dev>
-References: <454652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluej: fix desktop executable name
+Date: Fri, 24 Oct 2025 13:58:36 +0000
+Message-ID: <454825.c3443307945@nixpkgs.nixlore.dev>
+In-Reply-To: <454825@nixpkgs.nixlore.dev>
+References: <454825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454652#pullrequestreview-3376930928
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454825#issuecomment-3443307945
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+What else has to be done to get this merged?
