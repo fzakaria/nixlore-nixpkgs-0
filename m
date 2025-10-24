@@ -1,15 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound-with-systemd: 1.24.0 -> 1.24.1
-Date: Fri, 24 Oct 2025 13:29:57 +0000
-Message-ID: <454535.c3443173416@nixpkgs.nixlore.dev>
-In-Reply-To: <454535@nixpkgs.nixlore.dev>
-References: <454535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bat-extras: 2024.08.24 -> 2024.08.24-unstable-2025-02-22
+Date: Fri, 24 Oct 2025 13:33:47 +0000
+Message-ID: <454542.rc2460499536@nixpkgs.nixlore.dev>
+In-Reply-To: <454542.patch.78f92255c2cf@nixpkgs.nixlore.dev>
+References: <454542@nixpkgs.nixlore.dev> <454542.patch.78f92255c2cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454535#issuecomment-3443173416
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454542#discussion_r2460499536
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #454534
+> diff --git a/pkgs/tools/misc/bat-extras/modules/batpipe.nix b/pkgs/tools/misc/bat-extras/modules/batpipe.nix
+> @@ -1,9 +1,23 @@
+> [...]
+> +    less
+> +    procps
+> +  ];
+> +
+> +  patches = [
+> +    ../patches/batpipe-skip-outdated-test.patch
+> +  ]
+> +  ++ lib.optional stdenv.hostPlatform.isDarwin [
+
+```suggestion
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+```
