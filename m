@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nfs-client: add dns_resolver entry to request-key.conf
-Date: Fri, 24 Oct 2025 11:37:35 +0000
-Message-ID: <455207.c3442678577@nixpkgs.nixlore.dev>
-In-Reply-To: <455207@nixpkgs.nixlore.dev>
-References: <455207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.backports-zstd: fix hash
+Date: Fri, 24 Oct 2025 11:38:06 +0000
+Message-ID: <455143.c3442681008@nixpkgs.nixlore.dev>
+In-Reply-To: <455143@nixpkgs.nixlore.dev>
+References: <455143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455207#issuecomment-3442678577
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455143#issuecomment-3442681008
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nfs4
+fetchSubmodules = true? maybe without?
