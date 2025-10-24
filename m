@@ -1,173 +1,60 @@
-From: "Zhaith Izaliel" <zhaith.izaliel@ethereal-edelweiss.cloud>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/iio-niri: move from programs to services/misc
-Date: Fri, 24 Oct 2025 12:29:15 +0000
-Message-ID: <455219.patch.0e6c2a2595ad@nixpkgs.nixlore.dev>
-In-Reply-To: <455219@nixpkgs.nixlore.dev>
-References: <455219@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_net-news-wire_6.1.9_=E2=86=92_6.1.10?=
+Date: Fri, 24 Oct 2025 12:30:18 +0000
+Message-ID: <455220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455219/commits/0e6c2a2595ad24da85b1086cb228ae931daabcec
-X-GitHub-Login: Zhaith-Izaliel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455220
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module was wrongly put in programs following PR #454551 and we didn't catch it during review. This commit fixes that issue so the path is compliant to the guidelines.
----
- nixos/modules/module-list.nix            |  2 +-
- nixos/modules/programs/iio-niri.nix      | 59 ------------------------
- nixos/modules/services/misc/iio-niri.nix | 59 ++++++++++++++++++++++++
- 3 files changed, 60 insertions(+), 60 deletions(-)
- delete mode 100644 nixos/modules/programs/iio-niri.nix
- create mode 100644 nixos/modules/services/misc/iio-niri.nix
+### Nixpkgs version
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2f84328f30d4..4d37bdd41875 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -240,7 +240,6 @@
-   ./programs/iay.nix
-   ./programs/iftop.nix
-   ./programs/iio-hyprland.nix
--  ./programs/iio-niri.nix
-   ./programs/immersed.nix
-   ./programs/iotop.nix
-   ./programs/java.nix
-@@ -857,6 +856,7 @@
-   ./services/misc/heisenbridge.nix
-   ./services/misc/homepage-dashboard.nix
-   ./services/misc/ihaskell.nix
-+  ./services/misc/iio-niri.nix
-   ./services/misc/input-remapper.nix
-   ./services/misc/invidious-router.nix
-   ./services/misc/irkerd.nix
-diff --git a/nixos/modules/programs/iio-niri.nix b/nixos/modules/programs/iio-niri.nix
-deleted file mode 100644
-index 2c2810b0ee0f..000000000000
---- a/nixos/modules/programs/iio-niri.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--let
--  inherit (lib)
--    mkEnableOption
--    mkPackageOption
--    mkOption
--    types
--    mkIf
--    getExe
--    escapeShellArgs
--    mkDefault
--    ;
--  cfg = config.services.iio-niri;
--in
--{
--  options.services.iio-niri = {
--    enable = mkEnableOption "IIO-Niri";
--
--    package = mkPackageOption pkgs "iio-niri" { };
--
--    niriUnit = mkOption {
--      type = types.nonEmptyStr;
--      default = "niri.service";
--      description = "The Niri **user** service unit to bind IIO-Niri's **user** service unit to.";
--    };
--
--    extraArgs = mkOption {
--      type = types.listOf types.str;
--      default = [ ];
--      description = "Extra arguments to pass to IIO-Niri.";
--    };
--  };
--
--  config = mkIf cfg.enable {
--    hardware.sensor.iio.enable = mkDefault true;
--
--    environment.systemPackages = [ cfg.package ];
--
--    systemd.user.services.iio-niri = {
--      description = "IIO-Niri";
--      wantedBy = [ cfg.niriUnit ];
--      bindsTo = [ cfg.niriUnit ];
--      partOf = [ cfg.niriUnit ];
--      after = [ cfg.niriUnit ];
--      serviceConfig = {
--        Type = "simple";
--        ExecStart = "${getExe cfg.package} ${escapeShellArgs cfg.extraArgs}";
--        Restart = "on-failure";
--      };
--    };
--  };
--
--  meta.maintainers = with lib.maintainers; [ zhaithizaliel ];
--}
-diff --git a/nixos/modules/services/misc/iio-niri.nix b/nixos/modules/services/misc/iio-niri.nix
-new file mode 100644
-index 000000000000..2c2810b0ee0f
---- /dev/null
-+++ b/nixos/modules/services/misc/iio-niri.nix
-@@ -0,0 +1,59 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  inherit (lib)
-+    mkEnableOption
-+    mkPackageOption
-+    mkOption
-+    types
-+    mkIf
-+    getExe
-+    escapeShellArgs
-+    mkDefault
-+    ;
-+  cfg = config.services.iio-niri;
-+in
-+{
-+  options.services.iio-niri = {
-+    enable = mkEnableOption "IIO-Niri";
-+
-+    package = mkPackageOption pkgs "iio-niri" { };
-+
-+    niriUnit = mkOption {
-+      type = types.nonEmptyStr;
-+      default = "niri.service";
-+      description = "The Niri **user** service unit to bind IIO-Niri's **user** service unit to.";
-+    };
-+
-+    extraArgs = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      description = "Extra arguments to pass to IIO-Niri.";
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    hardware.sensor.iio.enable = mkDefault true;
-+
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd.user.services.iio-niri = {
-+      description = "IIO-Niri";
-+      wantedBy = [ cfg.niriUnit ];
-+      bindsTo = [ cfg.niriUnit ];
-+      partOf = [ cfg.niriUnit ];
-+      after = [ cfg.niriUnit ];
-+      serviceConfig = {
-+        Type = "simple";
-+        ExecStart = "${getExe cfg.package} ${escapeShellArgs cfg.extraArgs}";
-+        Restart = "on-failure";
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ zhaithizaliel ];
-+}
+- Unstable (25.11)
+
+### Package name
+
+net-news-wire
+
+### Upstream version
+
+6.1.10
+
+### Nixpkgs version
+
+6.1.9
+
+### Changelog
+
+https://github.com/Ranchero-Software/NetNewsWire/releases/tag/mac-6.1.10
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@jakuzure @DimitarNestorov 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/455220
