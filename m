@@ -1,35 +1,51 @@
-From: "dcunited001" <dcunited001@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fcitx5
-Date: Fri, 24 Oct 2025 07:57:17 +0000
-Message-ID: <454887.c3441648052@nixpkgs.nixlore.dev>
-In-Reply-To: <454887@nixpkgs.nixlore.dev>
-References: <454887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shipwright: 9.0.5 -> 9.1.0
+Date: Fri, 24 Oct 2025 08:02:18 +0000
+Message-ID: <454721.c3441671831@nixpkgs.nixlore.dev>
+In-Reply-To: <454721@nixpkgs.nixlore.dev>
+References: <454721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454887#issuecomment-3441648052
-X-GitHub-Login: dcunited001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454721#issuecomment-3441671831
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing `pkgs.fcitx5-gtk` fixed the issue for me.... i also had to not add `pkgs.fcitx5-configtool` to `1i18n.inputmethod.fcitx5.addons` since i later discovered that it's not really an addon
+## `nixpkgs-review` result
 
-i add `pkgs.fcitx5-configtool` elsewhere. fcitx5 builds with qt by default from within the module defining the addons functionality.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```nix
-{pkgs,...}:{
-  i18n.inputMethod = {
-    enable = true;
-    type = "fcitx5";
-  };
-  
-  i18n.inputMethod.fcitx5 = {
-    waylandFrontend = true;
-    addons = [
-      pkgs.fcitx5-mozc
-      # pkgs.fcitx5-nord
-    ];
-  };
-  # ...
-}
-```
+Command: `nixpkgs-review pr 454721`
+Commit: [`d4fdb2c3c8cea2fb4e80c5239bfe81c0e08756e9`](https://github.com/NixOS/nixpkgs/commit/d4fdb2c3c8cea2fb4e80c5239bfe81c0e08756e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4fdb2c3c8cea2fb4e80c5239bfe81c0e08756e9..pull/454721/head))
+Merge: [`6d610a1f2af950204c40993ba4a5022ac69fcfa5`](https://github.com/NixOS/nixpkgs/commit/6d610a1f2af950204c40993ba4a5022ac69fcfa5)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18772199188
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
