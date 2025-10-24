@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imageio: 2.37.0 -> 2.37.1
-Date: Fri, 24 Oct 2025 11:42:48 +0000
-Message-ID: <454652.c3442701995@nixpkgs.nixlore.dev>
-In-Reply-To: <454652@nixpkgs.nixlore.dev>
-References: <454652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pixieditor: init at 2.0.1.14
+Date: Fri, 24 Oct 2025 12:03:17 +0000
+Message-ID: <454954.merged.1761307397@nixpkgs.nixlore.dev>
+In-Reply-To: <454954@nixpkgs.nixlore.dev>
+References: <454954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454652#issuecomment-3442701995
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454954
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [imageio/imageio#1142](https://github.com/imageio/imageio/pull/1142) was merged, so please remove those tests from `disabledTests`.
-
-Nice! Done.
+Merged into release-25.05 as e948360ccbe7cd6bc4236997ee704b5afb6278e3.
