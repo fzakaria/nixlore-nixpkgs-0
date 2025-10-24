@@ -1,17 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.10.7 -> 10.11.0
-Date: Fri, 24 Oct 2025 16:49:34 +0000
-Message-ID: <453777.c3444063416@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 16:55:13 +0000
+Message-ID: <453777.c3444077172@nixpkgs.nixlore.dev>
 In-Reply-To: <453777@nixpkgs.nixlore.dev>
 References: <453777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453777#issuecomment-3444063416
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453777#issuecomment-3444077172
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @pyrox0 oh wow that was a bit too fast a merge, in my opinion… Even if we didn't have a solution for the check, no-one had time to respond, and I still wanted to polish the release note text…
+The jellyfin release page at least says that the old library will be backed up (as `library.db.old`). If there aren't stable releases of NixOS that users could use to incrementally migrate/upgrade their jellyfin libraries to 10.10.7 and then to 10.11, then there's no way for users to follow the jellyfin incremental migration instructions anyway.
 
-That's fair, though I've also done a migration, and it worked, so I don't think any issues will be very widespread. Polishing the release notes would be good though.
+I seem to recall that in the Sonarr 3->4 upgrade (a907d05c506f) similar dire migration warnings were made upstream, and we decided that a release note was sufficient. So I don't know that I'd overthink things here.
