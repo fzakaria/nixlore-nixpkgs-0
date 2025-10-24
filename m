@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libminc: 2.4.06 -> 2.4.07
-Date: Fri, 24 Oct 2025 15:20:49 +0000
-Message-ID: <455267.patch.bdcdbfb40398@nixpkgs.nixlore.dev>
-In-Reply-To: <455267@nixpkgs.nixlore.dev>
-References: <455267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval: fix eval report with formatting changes
+Date: Fri, 24 Oct 2025 15:20:57 +0000
+Message-ID: <455235.r3377472916@nixpkgs.nixlore.dev>
+In-Reply-To: <455235@nixpkgs.nixlore.dev>
+References: <455235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455267/commits/bdcdbfb403984fed97e6d9b8bc67bd6dd1115d3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455235#pullrequestreview-3377472916
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libminc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libminc/package.nix b/pkgs/by-name/li/libminc/package.nix
-index c30eab86fe5b..207f215e5653 100644
---- a/pkgs/by-name/li/libminc/package.nix
-+++ b/pkgs/by-name/li/libminc/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libminc";
--  version = "2.4.06";
-+  version = "2.4.07";
- 
-   src = fetchFromGitHub {
-     owner = "BIC-MNI";
-     repo = "libminc";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-HTt3y0AFM9pkEkWPb9cDmvUz4iBQWfpX7wLF9Vlg8hc=";
-+    hash = "sha256-F5c0S4fybkrdpDJQ0nz6MvTdjq1qM1nJVxXuxXbCeSI=";
-   };
- 
-   postPatch = ''
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
