@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apko: 0.30.16 -> 0.30.17
-Date: Fri, 24 Oct 2025 20:37:11 +0000
-Message-ID: <454762.r3378765308@nixpkgs.nixlore.dev>
-In-Reply-To: <454762@nixpkgs.nixlore.dev>
-References: <454762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ionide.ionide-fsharp: 7.28.0 -> 7.28.1
+Date: Fri, 24 Oct 2025 20:37:21 +0000
+Message-ID: <454835.merged.1761338241@nixpkgs.nixlore.dev>
+In-Reply-To: <454835@nixpkgs.nixlore.dev>
+References: <454835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454762#pullrequestreview-3378765308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454835
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 9f04130a974c5feb51acdf2dfd77bddd1f231cde.
