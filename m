@@ -1,24 +1,21 @@
 From: "Acture" <Acture@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flang: update support and add flang-rt
-Date: Fri, 24 Oct 2025 08:12:25 +0000
-Message-ID: <452306.rc2459264299@nixpkgs.nixlore.dev>
-In-Reply-To: <452306.rc2456192732@nixpkgs.nixlore.dev>
-References: <452306@nixpkgs.nixlore.dev> <452306.rc2456192732@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 08:20:33 +0000
+Message-ID: <452306.c3441753431@nixpkgs.nixlore.dev>
+In-Reply-To: <452306@nixpkgs.nixlore.dev>
+References: <452306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#discussion_r2459264299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#issuecomment-3441753431
 X-GitHub-Login: Acture
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -819,6 +827,7 @@ stdenvNoCC.mkDerivation {
->            && !(cc.isROCm or false)
->            && !targetPlatform.isDarwin
->            && !targetPlatform.isAndroid
-> +          && ((cc.langC or false) || (cc.langCC or false))
+> Just a matter of limited review capacity on the LLVM team. I’m interested in this work, though, as I’d like to use it by default on Darwin instead of GFortran if possible.
+> 
+> Rebuilds are fine – we rebuild the world every few weeks – but this should target `staging` as a result. You’ll need to rebase, as there are changes on `staging` relating to the C++ include stuff. (I’d suggest waiting a couple of days for #445668, which will cause conflicts in `pkgs/development/compilers/llvm/common/default.nix` anyway.)
 
-This conditional logic for  -nostdlibinc was inherited from @picostove's earlier work. I wasn't entirely certain of the original rationale for excluding GCC (or Darwin/ROCm), so I left if as-is. `monorepoSrc != null` and `libcxx ` likewise
+Thank you for the context and guidance. I will wait for #445668 to be merged before proceeding, as you suggested.
 
-Will remove.
+I'll also re-target this PR to staging. I wasn't entirely clear on the distinction between master and staging—is the primary distinction that staging is for changes like this that are expected to trigger large-scale rebuilds? This work was originally based on `staging`. Should I prioritize `staging` for any work similar to this in the future?
