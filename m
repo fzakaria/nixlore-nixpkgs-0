@@ -1,15 +1,61 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/42] Merge master into staging-nixos
+Subject: [PATCH 2/9] electron-source.electron_37: 37.6.1 -> 37.7.1
 Date: Fri, 24 Oct 2025 11:31:45 +0000
-Message-ID: <455209.patch.54136514d65f@nixpkgs.nixlore.dev>
-In-Reply-To: <455209@nixpkgs.nixlore.dev>
-References: <455209@nixpkgs.nixlore.dev>
+Message-ID: <455210.patch.0adc0f1cd33f@nixpkgs.nixlore.dev>
+In-Reply-To: <455210@nixpkgs.nixlore.dev>
+References: <455210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455209/commits/54136514d65f91a2b6fcab251a62f4df37553b7b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455210/commits/0adc0f1cd33fe1b3a391086a8858d3210c2c7684
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 54136514d65f91a2b6fcab251a62f4df37553b7b is a merge and has no patch of its own.]
+- Changelog: https://github.com/electron/electron/releases/tag/v37.7.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v37.6.1...v37.7.1
+---
+ pkgs/development/tools/electron/info.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 14447b632b1f..8a5fa2380914 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -1380,10 +1380,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-7b9JFee1fNw23ufv5oEHKuP/JQFDFdfryD74n2maKRY=",
++                    "hash": "sha256-gq7gu3ZhV2W02oQUtRFSAJfcCchB8zflqexllmg9GCU=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v37.6.1"
++                    "tag": "v37.7.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1717,10 +1717,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-UiyMCw/ci9btcROpq6pJd5ur92hJzfRLjn6Bl2k7mcY=",
++                    "hash": "sha256-mguNvnynyvdqpk3JEgmKTI1vMRMeiD1jICsK6gqkvLQ=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v22.19.0"
++                    "tag": "v22.20.0"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -2652,8 +2652,8 @@
+         },
+         "electron_yarn_hash": "0hm126bl9cscs2mjb3yx2yr4b22agqp9r0c5kv25r3lvc020r9pk",
+         "modules": "136",
+-        "node": "22.19.0",
+-        "version": "37.6.1"
++        "node": "22.20.0",
++        "version": "37.7.1"
+     },
+     "38": {
+         "chrome": "140.0.7339.133",
