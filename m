@@ -1,8 +1,8 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] asciinema_3: 3.0.0 -> 3.0.1
-Date: Fri, 24 Oct 2025 18:42:07 +0000
-Message-ID: <455281.closed.1761331327@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 18:42:09 +0000
+Message-ID: <455281.reopened.1761331329@nixpkgs.nixlore.dev>
 In-Reply-To: <455281@nixpkgs.nixlore.dev>
 References: <455281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
