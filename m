@@ -1,61 +1,64 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.domain-name: 0.4.1 -> 0.5.0
-Date: Fri, 24 Oct 2025 11:54:38 +0000
-Message-ID: <455216.patch.87a554621aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.magic-trace: fix platforms
+Date: Fri, 24 Oct 2025 11:54:39 +0000
+Message-ID: <455216.patch.1360493b853d@nixpkgs.nixlore.dev>
 In-Reply-To: <455216@nixpkgs.nixlore.dev>
 References: <455216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455216/commits/87a554621aebca1e574bdb553fc8613c1bb6f558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455216/commits/1360493b853d4df2cbddcc5834deebf3bed742be
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/domain-name/default.nix      | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ .../ocaml-modules/magic-trace/default.nix         | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/domain-name/default.nix b/pkgs/development/ocaml-modules/domain-name/default.nix
-index 2e1682076efe..279641b3d67f 100644
---- a/pkgs/development/ocaml-modules/domain-name/default.nix
-+++ b/pkgs/development/ocaml-modules/domain-name/default.nix
-@@ -1,31 +1,27 @@
- {
-   lib,
-   buildDunePackage,
--  ocaml,
-   fetchurl,
-   alcotest,
+diff --git a/pkgs/development/ocaml-modules/magic-trace/default.nix b/pkgs/development/ocaml-modules/magic-trace/default.nix
+index 8bf19a921081..4debd6a5994c 100644
+--- a/pkgs/development/ocaml-modules/magic-trace/default.nix
++++ b/pkgs/development/ocaml-modules/magic-trace/default.nix
+@@ -18,7 +18,7 @@
+   zstandard ? null,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "domain-name";
--  version = "0.4.1";
-+  version = "0.5.0";
+   pname = "magic-trace";
+   version = "1.2.4";
  
-   src = fetchurl {
--    url = "https://github.com/hannesm/domain-name/releases/download/v${version}/domain-name-${version}.tbz";
--    sha256 = "sha256-Hboy81p81cyBh9IeLMIaC2Z6ZFRHoO7+V6/jyiW8RWY=";
-+    url = "https://github.com/hannesm/domain-name/releases/download/v${finalAttrs.version}/domain-name-${finalAttrs.version}.tbz";
-+    hash = "sha256-nseuLCJ3LBULhM+j8h2b8l+uFKeW8x4g31LYb0ZJnYk=";
+@@ -27,13 +27,14 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner = "janestreet";
+     repo = "magic-trace";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-LkhnlOd5rI8cbOYbVqrkRJ2qTcRn3Zzl6GjQEdjBjVA=";
    };
  
--  minimalOCamlVersion = "4.04";
--  duneVersion = "3";
--
-+  doCheck = true;
-   checkInputs = [ alcotest ];
+   nativeBuildInputs = [
+     ocaml-crunch
+   ];
++
+   buildInputs = [
+     angstrom
+     async
+@@ -50,10 +51,12 @@ buildDunePackage rec {
+     zstandard
+   ];
  
--  doCheck = lib.versionAtLeast ocaml.version "4.08";
--
-   meta = {
-     homepage = "https://github.com/hannesm/domain-name";
-+    changelog = "https://github.com/hannesm/domain-name/blob/v${finalAttrs.version}/CHANGES.md";
-     description = "RFC 1035 Internet domain names";
-     license = lib.licenses.isc;
-     maintainers = [ lib.maintainers.vbgl ];
+-  meta = with lib; {
++  meta = {
+     description = "Collects and displays high-resolution traces of what a process is doing";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.alizter ];
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.alizter ];
+     homepage = "https://github.com/janestreet/magic-trace";
++    platforms = lib.platforms.linux;
++    mainProgram = "magic-trace";
    };
 -}
 +})
