@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/84] python312Packages.mypy-boto3-resiliencehub: 1.40.0 -> 1.40.58
-Date: Fri, 24 Oct 2025 13:06:26 +0000
-Message-ID: <455231.patch.317d9b06ca85@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/84] python312Packages.mypy-boto3-route53: 1.40.23 -> 1.40.57
+Date: Fri, 24 Oct 2025 13:06:27 +0000
+Message-ID: <455231.patch.1fc7c712ca19@nixpkgs.nixlore.dev>
 In-Reply-To: <455231@nixpkgs.nixlore.dev>
 References: <455231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455231/commits/317d9b06ca852afebc41bc9d7c0fec0814e205a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455231/commits/1fc7c712ca1952ce599ba5bbdeea83c4c6962aa4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index b88b0626b75c..8ed7e08d74f3 100644
+index 8ed7e08d74f3..f5da36c2f131 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1109,8 +1109,8 @@ in
-       "sha256-uVQIk3XxR7mwd/sY5TQk6jy6m5qzr0pMu/0Q4fItu3U=";
+@@ -1133,8 +1133,8 @@ in
+       "sha256-CoF3Aw759lxUzg9iRCfKofDkbq/idAIy4Eu4L7yrRL0=";
  
-   mypy-boto3-resiliencehub =
--    buildMypyBoto3Package "resiliencehub" "1.40.0"
--      "sha256-PaBrmTZ/EpFDH94bw/zQqRcLiQrOQlKrIHQgXcuR0Qo=";
-+    buildMypyBoto3Package "resiliencehub" "1.40.58"
-+      "sha256-EHVAJ8ElONBpXvZoXfuL7UbHNOYZyZN6ABHViQg+a5k=";
+   mypy-boto3-route53 =
+-    buildMypyBoto3Package "route53" "1.40.23"
+-      "sha256-0cvqZsSwlq6o5XE+U9Vh3/+7I4ZhVAtlZ7Qlm5KuI1I=";
++    buildMypyBoto3Package "route53" "1.40.57"
++      "sha256-GcfGVmcrqgC3MAoqJWrzUXFDr6b9QeSTOP8uCBpnzCc=";
  
-   mypy-boto3-resource-explorer-2 =
-     buildMypyBoto3Package "resource-explorer-2" "1.40.46"
+   mypy-boto3-route53-recovery-cluster =
+     buildMypyBoto3Package "route53-recovery-cluster" "1.40.18"
