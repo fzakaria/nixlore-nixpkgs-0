@@ -1,59 +1,57 @@
-From: "Colin" <colin@uninsane.org>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland-scanner: define `meta.pkgConfigModules`
-Date: Fri, 24 Oct 2025 04:10:20 +0000
-Message-ID: <455121.patch.dfa34da489aa@nixpkgs.nixlore.dev>
-In-Reply-To: <455121@nixpkgs.nixlore.dev>
-References: <455121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.0.162 -> 0.0.166
+Date: Fri, 24 Oct 2025 04:21:24 +0000
+Message-ID: <455114.r3374425458@nixpkgs.nixlore.dev>
+In-Reply-To: <455114@nixpkgs.nixlore.dev>
+References: <455114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455121/commits/dfa34da489aa27af648e10e5122072b96b70d283
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455114#pullrequestreview-3374425458
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wayland/scanner.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/wayland/scanner.nix b/pkgs/development/libraries/wayland/scanner.nix
-index 55366ac5c16c..844092c5eab0 100644
---- a/pkgs/development/libraries/wayland/scanner.nix
-+++ b/pkgs/development/libraries/wayland/scanner.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  testers,
-   wayland,
-   meson,
-   pkg-config,
-@@ -10,7 +11,7 @@
-   libxml2,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "wayland-scanner";
-   inherit (wayland) version src;
- 
-@@ -41,10 +42,18 @@ stdenv.mkDerivation {
-     libxml2
-   ];
- 
-+  passthru = {
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+      versionCheck = true;
-+    };
-+  };
-+
-   meta = with lib; {
-     inherit (wayland.meta) homepage license maintainers;
-     mainProgram = "wayland-scanner";
-     description = "C code generator for Wayland protocol XML files";
-     platforms = platforms.unix;
-+    pkgConfigModules = [ "wayland-scanner" ];
-   };
--}
-+})
+Tested with markdown files in this repository
+```console
+> time /nix/store/hj5rbcy63s3rpz6f7qn510crjk1kk9n2-rumdl-0.0.166/bin/rumdl check --quiet
+/nix/store/hj5rbcy63s3rpz6f7qn510crjk1kk9n2-rumdl-0.0.166/bin/rumdl check   0.24s user 0.46s system 102% cpu 0.688 total
+```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455114`
+Commit: `ad23c591bb74cbc0e6438653acb57a89d908b907`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
