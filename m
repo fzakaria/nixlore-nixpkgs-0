@@ -1,17 +1,15 @@
-From: "mzonski" <mzonski@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/coolercontrol: fix nvidia support
-Date: Fri, 24 Oct 2025 17:17:57 +0000
-Message-ID: <453147.c3444160272@nixpkgs.nixlore.dev>
-In-Reply-To: <453147@nixpkgs.nixlore.dev>
-References: <453147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/labels: close empty PRs
+Date: Fri, 24 Oct 2025 17:26:03 +0000
+Message-ID: <453060.c3444184510@nixpkgs.nixlore.dev>
+In-Reply-To: <453060@nixpkgs.nixlore.dev>
+References: <453060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453147#issuecomment-3444160272
-X-GitHub-Login: mzonski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453060#issuecomment-3444184510
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608 I have updated the PR with the requested changes. If you find my deprecation method acceptable, I would appreciate if you could merge this PR. Otherwise, please let me know what deprecation approach I should use instead. I have tested the changes on my system (I needed to backport it to 25.05), and everything seems to work without any issues.
-
-https://github.com/user-attachments/assets/af0d92b0-4cbf-42c8-be91-44ae645791e2
+No, I don't think so. The "unable to reopen" is a thing that happens when a PR is closed and then the branch is force pushed to while it's closed. I'm not sure what the PR closed, but it was not this job.
