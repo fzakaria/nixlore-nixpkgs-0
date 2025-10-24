@@ -1,45 +1,55 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {palemoon-bin,palemoon-gtk2-bin}: 33.9.0.1 -> 33.9.1
-Date: Fri, 24 Oct 2025 17:24:37 +0000
-Message-ID: <455305.patch.f6d81d86335c@nixpkgs.nixlore.dev>
-In-Reply-To: <455305@nixpkgs.nixlore.dev>
-References: <455305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxqt.lxqt-build-tools_0_13: fix build with cmake4
+Date: Fri, 24 Oct 2025 17:24:54 +0000
+Message-ID: <455306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455305/commits/f6d81d86335cff66fe970a124c24ffc0abbfe6d5
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455306
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- https://github.com/NixOS/nixpkgs/issues/445447
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 96e0a2ab8a93..10841acb7672 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.9.0.1";
-+  version = "33.9.1";
- 
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -173,11 +173,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-QhER20l8GP0wQ0pDVwBZbYb2FImbX0kiUS9RCcR7gvg=";
-+          hash = "sha256-muFqS3NpYX0Walhd+RFIZh7pUKQ5ZbPMZJasm9+rqTE=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-13lq59H8xGNbZHalZo87xAaoQg61t2v+B/LXnPoEyoU=";
-+          hash = "sha256-lRFXpv+dp3ALVSiEDwE4kiaVjBX5XuVZeugEr+St53I=";
-         };
-       };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455306
+base-commit: 385f0a2ebbff162a2ba67c72e6ab2f21f5a2f006
