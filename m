@@ -1,46 +1,51 @@
-From: "winston" <hey@winston.sh>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 38.0.1 -> 38.0.3
-Date: Fri, 24 Oct 2025 23:29:14 +0000
-Message-ID: <455400.patch.9dd1fc3b06b8@nixpkgs.nixlore.dev>
-In-Reply-To: <455400@nixpkgs.nixlore.dev>
-References: <455400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shared_desktop_ontologies: drop
+Date: Fri, 24 Oct 2025 23:37:06 +0000
+Message-ID: <455380.c3445251070@nixpkgs.nixlore.dev>
+In-Reply-To: <455380@nixpkgs.nixlore.dev>
+References: <455380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455400/commits/9dd1fc3b06b853d5d8e870674a52a3c372b51bd5
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455380#issuecomment-3445251070
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index 28e6b2958b4f..3788dee242c9 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -13,20 +13,20 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasmtime";
--  version = "38.0.1";
-+  version = "38.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasmtime";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Arb4wUIJx3OyE8wbshotpy5Br7ZHHA7zXP98uGm/gyo=";
-+    hash = "sha256-eszpPYtueCuAMIVrWKagS1qFCWGd0rVFTsCqRYaSGu4=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
- 
--  cargoHash = "sha256-ZF+uaMjhBMdLPp8TP4DnPB23igOE92YuhQ1US65NNRk=";
-+  cargoHash = "sha256-agTF0GszX1f6oqo9oIPMD/GSmwbL8Ovg52TmtPq/z78=";
-   cargoBuildFlags = [
-     "--package"
-     "wasmtime-cli"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455380`
+Commit: [`976d2bb44da8f4f3f544a1e6c9ab5010c79d2e69`](https://github.com/NixOS/nixpkgs/commit/976d2bb44da8f4f3f544a1e6c9ab5010c79d2e69) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/976d2bb44da8f4f3f544a1e6c9ab5010c79d2e69..pull/455380/head))
+Merge: [`14e5e91c94c72e517b087dcaf52779a77dc07efc`](https://github.com/NixOS/nixpkgs/commit/14e5e91c94c72e517b087dcaf52779a77dc07efc)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18794605770
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shared_desktop_ontologies
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shared_desktop_ontologies
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- shared_desktop_ontologies
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- shared_desktop_ontologies
