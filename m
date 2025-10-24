@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.onnxruntime: add ROCm support
-Date: Wed, 22 Oct 2025 03:52:18 +0000
-Message-ID: <436498.c3430393030@nixpkgs.nixlore.dev>
-In-Reply-To: <436498@nixpkgs.nixlore.dev>
-References: <436498@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pkgs/development/compilers/llvm:_add_replacemen?= =?utf-8?q?t_entrypoint_using_mak=E2=80=A6?=
+Date: Fri, 24 Oct 2025 23:50:45 +0000
+Message-ID: <436350.c3445266330@nixpkgs.nixlore.dev>
+In-Reply-To: <436350@nixpkgs.nixlore.dev>
+References: <436350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436498#issuecomment-3430393030
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436350#issuecomment-3445266330
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #454399 to implement this
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/overriding-llvmpackage-source-with-local-checkout-in-flake-for-clang-tools-package/67502/17
