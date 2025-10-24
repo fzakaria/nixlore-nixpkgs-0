@@ -1,71 +1,106 @@
-From: "Roverp1" <Roverp1@users.noreply.github.com>
+From: "Roverp" <yar.zubaha@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scilab-bin: 6.1.1 -> 2026.0.0
-Date: Fri, 24 Oct 2025 14:47:34 +0000
-Message-ID: <455256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scilab-bin: 6.1.1 -> 2026.0.0
+Date: Fri, 24 Oct 2025 14:47:35 +0000
+Message-ID: <455256.patch.f86c28216a16@nixpkgs.nixlore.dev>
+In-Reply-To: <455256@nixpkgs.nixlore.dev>
+References: <455256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455256/commits/f86c28216a167ec4c792a21417a450bee9c89d8c
 X-GitHub-Login: Roverp1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates scilab-bin from 6.1.1 to 2026.0.0.
-
-**Changes:**
-- Updated version to 2026.0.0
-- Updated source URLs and hashes for all platforms (x86_64-linux,
-x86_64-darwin, aarch64-darwin)
-- Added additional dependencies required for JCEF (Chromium Embedded
-Framework) support
-
-**Known Issue:**
-It looks like GUI has a known upstream crash issue on some linux distributions. I wasn't able to launch gui, but built was successful and cli seems to work fine. Related issue might be:
-- https://gitlab.com/scilab/scilab/-/issues/17323
-- https://gitlab.com/scilab/scilab/-/issues/17324
-
-scilab-bin wasn't updated for a while (6.1.1 was released in 2021), and the current version from nixpkgs had longstanding [issues](https://github.com/NixOS/nixpkgs/issues/51173). I hope this pr could raise some discussion about those issues. To make scilab finally work on nixos, as my knowledge isn't enough to fix this
-
-**Release notes:** https://help.scilab.org/docs/2026.0.0/en_US/CHANGES.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sc/scilab-bin/package.nix | 46 ++++++++++++++++++--------
+ 1 file changed, 33 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455256
-base-commit: ee8c33714267b42b5249656cdba97069cb31bdd9
+diff --git a/pkgs/by-name/sc/scilab-bin/package.nix b/pkgs/by-name/sc/scilab-bin/package.nix
+index 3c6fd4251f41..c8f09ae318fe 100644
+--- a/pkgs/by-name/sc/scilab-bin/package.nix
++++ b/pkgs/by-name/sc/scilab-bin/package.nix
+@@ -8,24 +8,34 @@
+   alsa-lib,
+   ncurses5,
+   xorg,
++  libgbm,
++  expat,
++  libxkbcommon,
++  pango,
++  cairo,
++  systemd,
++  at-spi2-core,
++  nss,
++  nspr,
++  cups,
+ }:
+ 
+ let
+   pname = "scilab-bin";
+-  version = "6.1.1";
++  version = "2026.0.0";
+ 
+   srcs = {
+     aarch64-darwin = fetchurl {
+-      url = "https://www.utc.fr/~mottelet/scilab/download/${version}/scilab-${version}-accelerate-arm64.dmg";
+-      sha256 = "sha256-L4dxD8R8bY5nd+4oDs5Yk0LlNsFykLnAM+oN/O87SRI=";
++      url = "https://www.scilab.org/download/${version}/scilab-${version}-arm64.dmg";
++      sha256 = "sha256-omfxtzQfkwmApDxbGlTKnzcptfdhjFJRlwW9oGWw1Ko=";
+     };
+     x86_64-darwin = fetchurl {
+-      url = "https://www.utc.fr/~mottelet/scilab/download/${version}/scilab-${version}-x86_64.dmg";
+-      sha256 = "sha256-tBeqzllMuogrGcJxGqEl2DdNXaiwok3yhzWSdlWY5Fc=";
++      url = "https://www.scilab.org/download/${version}/scilab-${version}-x86_64.dmg";
++      sha256 = "sha256-avnob3gFVS/6yMQnb6NBeKeQogX8n6hJIWijSQEGbxs=";
+     };
+     x86_64-linux = fetchurl {
+-      url = "https://www.scilab.org/download/${version}/scilab-${version}.bin.linux-x86_64.tar.gz";
+-      sha256 = "sha256-PuGnz2YdAhriavwnuf5Qyy0cnCeRHlWC6dQzfr7bLHk=";
++      url = "https://www.scilab.org/download/${version}/scilab-${version}.bin.x86_64-linux-gnu.tar.xz";
++      sha256 = "sha256-gAtaj1weThztFhjiRbfmqdQg0XMquU6LX5E/BeG+ilc=";
+     };
+   };
+   src =
+@@ -80,25 +90,35 @@ let
+       meta
+       ;
+ 
+-    nativeBuildInputs = [
+-      autoPatchelfHook
+-    ];
++    nativeBuildInputs = [ autoPatchelfHook ];
+ 
+     buildInputs = [
+       alsa-lib
+       ncurses5
+       stdenv.cc.cc
++      # for JCEF
++      libgbm
++      expat
++      libxkbcommon
++      pango
++      cairo
++      systemd
++      at-spi2-core
++      nss
++      nspr
++      cups
+     ]
+     ++ (with xorg; [
+       libX11
+-      libXcursor
+       libXext
+-      libXft
+       libXi
+-      libXrandr
+       libXrender
+       libXtst
+       libXxf86vm
++      libXrandr
++      libXcursor
++      libXcomposite
++      libXdamage
+     ]);
+ 
+     installPhase = ''
