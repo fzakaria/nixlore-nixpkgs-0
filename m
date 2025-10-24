@@ -1,55 +1,74 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.maestral, maestral-qt: set updateScript
-Date: Fri, 24 Oct 2025 07:22:26 +0000
-Message-ID: <455148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.maestral, maestral-qt: set updateScript
+Date: Fri, 24 Oct 2025 07:22:27 +0000
+Message-ID: <455148.patch.764dfbc538ee@nixpkgs.nixlore.dev>
+In-Reply-To: <455148@nixpkgs.nixlore.dev>
+References: <455148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455148/commits/764dfbc538ee2d1723e4f7c4cfbf041fe33fa2db
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid automatic updates to development tags, e.g. https://github.com/NixOS/nixpkgs/pull/456101
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Avoid automatic updates to development tags.
 ---
+ pkgs/by-name/ma/maestral-gui/package.nix             | 9 ++++++++-
+ pkgs/development/python-modules/maestral/default.nix | 9 ++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455148
-base-commit: 10edfe4e48df313d698b24569a61eea09c725c0a
+diff --git a/pkgs/by-name/ma/maestral-gui/package.nix b/pkgs/by-name/ma/maestral-gui/package.nix
+index 0d2ecbeee604..2fbe16bae18a 100644
+--- a/pkgs/by-name/ma/maestral-gui/package.nix
++++ b/pkgs/by-name/ma/maestral-gui/package.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   python3,
+   qt6,
++  gitUpdater,
+   nixosTests,
+ }:
+ 
+@@ -64,7 +65,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+ 
+   pythonImportsCheck = [ "maestral_qt" ];
+ 
+-  passthru.tests.maestral = nixosTests.maestral;
++  passthru = {
++    updateScript = gitUpdater {
++      ignoredVersions = "dev";
++      rev-prefix = "v";
++    };
++    tests.maestral = nixosTests.maestral;
++  };
+ 
+   __structuredAttrs = true;
+ 
+diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
+index bb7e36e65961..027768672711 100644
+--- a/pkgs/development/python-modules/maestral/default.nix
++++ b/pkgs/development/python-modules/maestral/default.nix
+@@ -25,6 +25,7 @@
+   watchdog,
+   xattr,
+   pytestCheckHook,
++  gitUpdater,
+   nixosTests,
+ }:
+ 
+@@ -117,7 +118,13 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "maestral" ];
+ 
+-  passthru.tests.maestral = nixosTests.maestral;
++  passthru = {
++    updateScript = gitUpdater {
++      ignoredVersions = "dev";
++      rev-prefix = "v";
++    };
++    tests.maestral = nixosTests.maestral;
++  };
+ 
+   meta = {
+     description = "Open-source Dropbox client for macOS and Linux";
