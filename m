@@ -1,32 +1,41 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/32] nodejs_24: skip failing test on darwin
-Date: Fri, 24 Oct 2025 11:00:05 +0000
-Message-ID: <455195.patch.1f007fba8fd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/32] flatpak: set sysconfdir
+Date: Fri, 24 Oct 2025 11:00:06 +0000
+Message-ID: <455195.patch.2179b94a8d3c@nixpkgs.nixlore.dev>
 In-Reply-To: <455195@nixpkgs.nixlore.dev>
 References: <455195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455195/commits/1f007fba8fd73dbd70cb25550c1e1ec114274815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455195/commits/2179b94a8d3c26f40efc9b75ed66bffe7c678a5d
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e667d8bf97325b548394485b9d8d800b058f0d8)
----
- pkgs/development/web/nodejs/nodejs.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Otherwise, flatpak looks for configuration files inside the Nix store:
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index fd84c71c0159..04b3bbda97cc 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -442,6 +442,8 @@ let
-             ]
-             # Those are annoyingly flaky, but not enough to be marked as such upstream.
-             ++ lib.optional (majorVersion == "22") "test-child-process-stdout-flush-exit"
-+            # This is failing on newer macOS versions, no fix has yet been provided upstream:
-+            ++ lib.optional (majorVersion == "24" && stdenv.buildPlatform.isDarwin) "test-cluster-dgram-1"
-           )
-         }"
-       ];
+	$ flatpak list --installation=test -v
+	F: No installations directory in /nix/store/gb76s3h00k2r95snjdxs3840sn3ab22f-flatpak-1.16.1/etc/flatpak/installations.d. Skipping
+	error: Could not find installation test
+
+This was previously fixed in 01189fb83231 ("flatpak: fix config
+location") but lost in the conversion to Meson in
+ae96b319207d ("flatpak: 1.14.10 -> 1.16.0").
+
+(cherry picked from commit 8d747abaec96d58c3bdbaef4c6be69c445dd2efa)
+---
+ pkgs/by-name/fl/flatpak/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+index 6412d8166338..73ab3651c4c3 100644
+--- a/pkgs/by-name/fl/flatpak/package.nix
++++ b/pkgs/by-name/fl/flatpak/package.nix
+@@ -228,6 +228,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonOption "system_dbus_proxy" (lib.getExe xdg-dbus-proxy))
+     (lib.mesonOption "system_fusermount" "/run/wrappers/bin/fusermount3")
+     (lib.mesonOption "system_install_dir" "/var/lib/flatpak")
++    (lib.mesonOption "sysconfdir" "/etc")
+   ];
+ 
+   nativeCheckInputs = [
