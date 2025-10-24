@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-websecurityscanner: 1.17.3 -> 1.18.0
-Date: Fri, 24 Oct 2025 20:19:57 +0000
-Message-ID: <455324.merged.1761337197@nixpkgs.nixlore.dev>
-In-Reply-To: <455324@nixpkgs.nixlore.dev>
-References: <455324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hubble: 1.18.0 -> 1.18.3
+Date: Fri, 24 Oct 2025 20:20:10 +0000
+Message-ID: <455352.c3444775951@nixpkgs.nixlore.dev>
+In-Reply-To: <455352@nixpkgs.nixlore.dev>
+References: <455352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455324
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455352#issuecomment-3444775951
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc46bb4f949d95cc87a045e5c6b1f0118127084.
+https://github.com/user-attachments/assets/bff07f65-076a-4610-8961-453862ac5057
