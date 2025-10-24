@@ -1,118 +1,133 @@
-From: "Thore Sommer" <thore.sommer@tum.de>
+From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spdk: enable crypto support
-Date: Fri, 24 Oct 2025 11:07:51 +0000
-Message-ID: <455199.patch.efa40191164b@nixpkgs.nixlore.dev>
-In-Reply-To: <455199@nixpkgs.nixlore.dev>
-References: <455199@nixpkgs.nixlore.dev>
+Subject: Build failure: `hyprsysteminfo`
+Date: Fri, 24 Oct 2025 11:09:31 +0000
+Message-ID: <455200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455199/commits/efa40191164bd19770c405d53425d1a8a9c44bb8
-X-GitHub-Login: THS-on
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455200
+X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spdk/package.nix             | 35 ++++++++++++++++++++
- pkgs/by-name/sp/spdk/patches/configure.patch | 14 ++++++++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/sp/spdk/patches/configure.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sp/spdk/package.nix b/pkgs/by-name/sp/spdk/package.nix
-index 83fc98dbe95d..20abc59efc7d 100644
---- a/pkgs/by-name/sp/spdk/package.nix
-+++ b/pkgs/by-name/sp/spdk/package.nix
-@@ -10,6 +10,10 @@
-   libaio,
-   libbsd,
-   libuuid,
-+  nasm,
-+  autoconf,
-+  automake,
-+  libtool,
-   numactl,
-   openssl,
-   pkg-config,
-@@ -76,24 +80,46 @@ stdenv.mkDerivation rec {
-     ncurses
-     zlib
-     zstd
-+    nasm
-+    autoconf
-+    automake
-+    libtool
-   ];
- 
-   propagatedBuildInputs = [
-     python3.pkgs.configshell-fb
-   ];
- 
-+  patches = [
-+    # Otherwise the DPDK version is not detected correctly
-+    # Fix already upstream: https://github.com/spdk/spdk/commit/c3618c42ac3f6fdfcc9c04e29953fd6cf4f71c11
-+    ./patches/configure.patch
-+  ];
-+
-   postPatch = ''
-     patchShebangs .
-     # Override pip install command to use hatchling directly without downloading dependencies
-     substituteInPlace python/Makefile \
-       --replace-fail "setup_cmd = pip install --prefix=\$(CONFIG_PREFIX)" \
-                      "setup_cmd = python3 -m pip install --no-deps --no-build-isolation --prefix=\$(CONFIG_PREFIX)"
-+
-+    # The nasm detection in the vendored version of isa-l_crypto is broken
-+    # Upstream fix: https://github.com/intel/isa-l_crypto/commit/0850c01cc03e45f77d5883372dd6be983ba163ce
-+    substituteInPlace isa-l-crypto/configure.ac \
-+      --replace-fail "AC_LANG_CONFTEST([AC_LANG_SOURCE([[vpcompressb zmm0, k1, zmm1;]])])" \
-+                     "AC_LANG_CONFTEST([AC_LANG_SOURCE([[vpcompressb zmm0 {k1}, zmm1;]])])"
-   '';
- 
-   enableParallelBuilding = true;
- 
-+  # Required for the vendored isa-l version to find nasm
-+  preConfigure = ''
-+    export AS=nasm
-+  '';
-+
-   configureFlags = [
-     "--with-dpdk=${dpdk'}"
-+    "--with-crypto"
-   ]
-   ++ lib.optional (!stdenv.hostPlatform.isStatic) "--with-shared";
- 
-@@ -106,6 +132,15 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     unset patchelf
- 
-+    # Clean up rpaths to remove /build references to the vendored isa-l and isa-l_crypto libs
-+    for f in $(find $out/lib $out/bin -executable -type f 2>/dev/null); do
-+      if patchelf --print-rpath "$f" 2>/dev/null | grep /build; then
-+        echo "Stripping rpath of $f"
-+        newrp=$(patchelf --print-rpath "$f" | sed -r "s|/build[^:]*:||g")
-+        patchelf --set-rpath "$newrp" "$f"
-+      fi
-+    done
-+
-     # SPDK scripts assume that they can read the includes also relative to the scripts.
-     # Therefore we are not copying them into $out/share.
-     mkdir $out/scripts
-diff --git a/pkgs/by-name/sp/spdk/patches/configure.patch b/pkgs/by-name/sp/spdk/patches/configure.patch
-new file mode 100644
-index 000000000000..93c221058adc
---- /dev/null
-+++ b/pkgs/by-name/sp/spdk/patches/configure.patch
-@@ -0,0 +1,14 @@
-+diff --git a/configure b/configure
-+index b0fdef9ec..413b7a968 100755
-+--- a/configure
-++++ b/configure
-+@@ -959,6 +959,9 @@
-+ 		dpdk_ver=$(< "$rootdir/dpdk/VERSION")
-+ 	elif [[ -f "${CONFIG[DPDK_DIR]}"/../VERSION ]]; then
-+ 		dpdk_ver=$(< "${CONFIG[DPDK_DIR]}"/../VERSION)
-++       elif [[ "${CONFIG[DPDK_LIB_DIR]}" != "" && -e "${CONFIG[DPDK_LIB_DIR]}"/pkgconfig ]]; then
-++               # Try pkg-config to figure out the module version
-++               dpdk_ver=$(PKG_CONFIG_PATH="${CONFIG[DPDK_LIB_DIR]}"/pkgconfig pkg-config --modversion libdpdk)
-+ 	fi
-+ 	echo $dpdk_ver
-+ }
+- Unstable (25.11)
+
+### Steps to reproduce
+
+1. Update flake
+2. Rebuild
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/310586346
+
+### Relevant log output
+
+```console
+Running phase: qtPreHook
+@nix { "action": "setPhase", "phase": "qtPreHook" }
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/mdr1dhp84mixpj2488cgdvr5z7yljr7m-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/share/doc/hsi -DCMAKE_INSTALL_INFODIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/include -DCMAKE_INSTALL_SBINDIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/qdwim37sf31raprhmrjgrqfhppl7d5vb-gcc-wrapper-15.2.0/bin/strip -DCMAKE_RANLIB=/nix/store/qdwim37sf31raprhmrjgrqfhppl7d5vb-gcc-wrapper-15.2.0/bin/ranlib -DCMAKE_AR=/nix/store/qdwim37sf31raprhmrjgrqfhppl7d5vb-gcc-wrapper-15.2.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/xj70mqq0v438p9ii443gd4s6hpj3c9bk-hyprsysteminfo-0.1.3
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/qdwim37sf31raprhmrjgrqfhppl7d5vb-gcc-wrapper-15.2.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Found OpenGL: /nix/store/as2rg79vk4z7frb7hy27nmadc3fp1a4j-libglvnd-1.7.0/lib/libOpenGL.so
+-- Found WrapOpenGL: TRUE
+-- Found WrapVulkanHeaders: /nix/store/icyb0ffm7i4sajzphnf818firkqlx71h-vulkan-headers-1.4.328.0/include
+-- Found Wayland_Client: /nix/store/sk1nyvzlzffrmk2xmy14rswyafhp7bz8-wayland-1.24.0/lib/libwayland-client.so (found version "1.24.0")
+-- Found Wayland_Server: /nix/store/sk1nyvzlzffrmk2xmy14rswyafhp7bz8-wayland-1.24.0/lib/libwayland-server.so (found version "1.24.0")
+-- Found Wayland_Cursor: /nix/store/sk1nyvzlzffrmk2xmy14rswyafhp7bz8-wayland-1.24.0/lib/libwayland-cursor.so (found version "1.24.0")
+-- Found Wayland_Egl: /nix/store/sk1nyvzlzffrmk2xmy14rswyafhp7bz8-wayland-1.24.0/lib/libwayland-egl.so (found version "18.1.0")
+-- Found Wayland: /nix/store/sk1nyvzlzffrmk2xmy14rswyafhp7bz8-wayland-1.24.0/lib/libwayland-client.so;/nix/store/sk1nyvzlzffrmk2xmy14rswyafhp7bz8-wayland-1.24.0/lib/libwayland-server.so;/nix/store/sk1nyvzlzffrmk2xmy14rswyafhp7bz8-wayland-1.24.0/lib/libwayland-cursor.so;/nix/store/sk1nyvzlzffrmk2xmy14rswyafhp7bz8-wayland-1.24.0/lib/libwayland-egl.so (found version "1.24.0")
+-- Found WaylandScanner: /nix/store/pd0fbk9yrygb8c5p36j4cazpf6lw8v75-wayland-scanner-1.24.0-bin/bin/wayland-scanner
+-- Found PkgConfig: /nix/store/0skggkamysbh0ksc3582lb69wzrpabcg-pkg-config-wrapper-0.29.2/bin/pkg-config (found version "0.29.2")
+-- Checking for module 'hyprutils'
+--   Found hyprutils, version 0.10.0
+-- Configuring done (4.2s)
+CMake Error at src/CMakeLists.txt:15 (target_link_libraries):
+  Target "hyprsysteminfo" links to:
+
+    Qt6::WaylandClientPrivate
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+
+
+-- Generating done (0.1s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_TESTING
+    CMAKE_C_COMPILER
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_POLICY_DEFAULT_CMP0025
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.1-zen1, NixOS, 25.11 (Xantusia), 25.11.20251015.544961d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Determinate Nix 3.11.3) 2.31.2`
+ - nixpkgs: `/nix/store/pv11fms46b44vv50nvi3l1ckjdlrm6lf-source`
+
+### Notify maintainers
+
+@donovanglover @fufexan @johnrtitor @khaneliman @NotAShelf
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/455200
