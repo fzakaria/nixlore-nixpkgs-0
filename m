@@ -1,19 +1,17 @@
-From: "nip3o" <nip3o@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sentry-cli: fix build on Darwin
-Date: Fri, 24 Oct 2025 09:52:42 +0000
-Message-ID: <452812.c3442240430@nixpkgs.nixlore.dev>
-In-Reply-To: <452812@nixpkgs.nixlore.dev>
-References: <452812@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Unifying feature flag conventions in nixpkgs (enableXXX vs withXXX vs XXXSupport)
+Date: Fri, 24 Oct 2025 10:40:08 +0000
+Message-ID: <452987.c3442447107@nixpkgs.nixlore.dev>
+In-Reply-To: <452987@nixpkgs.nixlore.dev>
+References: <452987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452812#issuecomment-3442240430
-X-GitHub-Login: nip3o
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452987#issuecomment-3442447107
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks reasonable to me, thanks so much for looking at this!
-> 
-> will merge tomorrow morning assuming Randy doesn’t have any comments
+> Thanks, i guess at least it is encouraged we migrate mpiSupport/pythonSupport to enableMpi/enablePython ?
 
-Any chance you could merge this soon? 🙂
+It probably makes sense to unify XYZSupport/enableXYZ towards enableXYZ where there is a split (which is probably almost everywhere).
