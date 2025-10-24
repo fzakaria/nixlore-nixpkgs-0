@@ -1,15 +1,17 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support more metadata in Nixpkgs PR Tracker?
-Date: Fri, 24 Oct 2025 07:00:40 +0000
-Message-ID: <454866.c3441399782@nixpkgs.nixlore.dev>
-In-Reply-To: <454866@nixpkgs.nixlore.dev>
-References: <454866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.augment.vscode-augment: init at 0.603.0
+Date: Fri, 24 Oct 2025 07:02:01 +0000
+Message-ID: <455015.c3441404561@nixpkgs.nixlore.dev>
+In-Reply-To: <455015@nixpkgs.nixlore.dev>
+References: <455015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454866#issuecomment-3441399782
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455015#issuecomment-3441404561
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant, thank you for the clarification. 🙇
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5978
