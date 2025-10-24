@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splitcode: 0.31.3 -> 0.31.4
-Date: Fri, 24 Oct 2025 03:36:21 +0000
-Message-ID: <454808.c3440781244@nixpkgs.nixlore.dev>
-In-Reply-To: <454808@nixpkgs.nixlore.dev>
-References: <454808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribus: fix qt6.10 build
+Date: Fri, 24 Oct 2025 03:37:25 +0000
+Message-ID: <455046.r3374258701@nixpkgs.nixlore.dev>
+In-Reply-To: <455046@nixpkgs.nixlore.dev>
+References: <455046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454808#issuecomment-3440781244
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455046#pullrequestreview-3374258701
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/445447
+Approved.
+
+Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
