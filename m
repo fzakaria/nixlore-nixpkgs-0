@@ -1,37 +1,70 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.yamlfix: skip tests broken by click update
-Date: Fri, 24 Oct 2025 13:29:55 +0000
-Message-ID: <455238.patch.94b9cca422b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.yamlfix: cleanup, add versionCheckHook
+Date: Fri, 24 Oct 2025 13:29:56 +0000
+Message-ID: <455238.patch.d86fa7ed2b01@nixpkgs.nixlore.dev>
 In-Reply-To: <455238@nixpkgs.nixlore.dev>
 References: <455238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455238/commits/94b9cca422b6e68849eab718702dce485300c8f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455238/commits/d86fa7ed2b019eb86e82cecef250601122a32a6f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken since click was updated to 8.2.1 in
-https://github.com/NixOS/nixpkgs/pull/448189
 ---
- pkgs/development/python-modules/yamlfix/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/yamlfix/default.nix        | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/yamlfix/default.nix b/pkgs/development/python-modules/yamlfix/default.nix
-index 1c1cda272d74..0454fc8f2efe 100644
+index 0454fc8f2efe..2c1524627516 100644
 --- a/pkgs/development/python-modules/yamlfix/default.nix
 +++ b/pkgs/development/python-modules/yamlfix/default.nix
-@@ -52,6 +52,12 @@ buildPythonPackage rec {
-     "-Wignore::ResourceWarning"
+@@ -1,16 +1,23 @@
+ {
+   lib,
+   buildPythonPackage,
+-  click,
+   fetchFromGitHub,
+-  maison,
++
++  # build-system
+   pdm-backend,
++  setuptools,
++
++  # dependencies
++  click,
++  maison,
+   pydantic,
++  ruyaml,
++
++  # tests
+   pytest-freezegun,
+   pytest-xdist,
+   pytestCheckHook,
+-  ruyaml,
+-  setuptools,
++  versionCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
+ 
+@@ -27,8 +34,8 @@ buildPythonPackage rec {
+   };
+ 
+   build-system = [
+-    setuptools
+     pdm-backend
++    setuptools
    ];
  
-+  disabledTestPaths = [
-+    # Broken since click was updated to 8.2.1 in https://github.com/NixOS/nixpkgs/pull/448189
-+    # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
-+    "tests/e2e/test_cli.py"
-+  ];
-+
-   meta = {
-     description = "Python YAML formatter that keeps your comments";
-     homepage = "https://github.com/lyz-code/yamlfix";
+   dependencies = [
+@@ -43,7 +50,9 @@ buildPythonPackage rec {
+     pytest-xdist
+     pytestCheckHook
+     writableTmpDirAsHomeHook
++    versionCheckHook
+   ];
++  versionCheckProgramArg = "--version";
+ 
+   pythonImportsCheck = [ "yamlfix" ];
+ 
