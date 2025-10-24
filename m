@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioshutil: 1.6.a1 -> 1.6
-Date: Fri, 24 Oct 2025 20:10:37 +0000
-Message-ID: <454472.closed.1761336637@nixpkgs.nixlore.dev>
-In-Reply-To: <454472@nixpkgs.nixlore.dev>
-References: <454472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcpu: 0.11.0 -> 0.11.1
+Date: Fri, 24 Oct 2025 20:12:35 +0000
+Message-ID: <454441.merged.1761336755@nixpkgs.nixlore.dev>
+In-Reply-To: <454441@nixpkgs.nixlore.dev>
+References: <454441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454441
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 285e3ace0a09c6e87f0d9c25b89177d8eae02db5.
