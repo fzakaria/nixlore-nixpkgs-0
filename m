@@ -1,36 +1,28 @@
-From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctest: fix static build
-Date: Fri, 24 Oct 2025 17:38:02 +0000
-Message-ID: <455309.patch.7b4aed5b3948@nixpkgs.nixlore.dev>
-In-Reply-To: <455309@nixpkgs.nixlore.dev>
-References: <455309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages.libquotient: 0.9.1 -> 0.9.5; fix use by library consumers
+Date: Fri, 24 Oct 2025 17:39:57 +0000
+Message-ID: <455083.rc2461410403@nixpkgs.nixlore.dev>
+In-Reply-To: <455083.rc2459018560@nixpkgs.nixlore.dev>
+References: <455083@nixpkgs.nixlore.dev> <455083.rc2459018560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455309/commits/7b4aed5b3948114d1ce43758d68050d2bc5740fb
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455083#discussion_r2461410403
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the examples/tests doctest tries to build involves a dynamic library,
-which fails with the usual linker errors on static platforms. Disable them in
-this case to fix the build.
----
- pkgs/by-name/do/doctest/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/libraries/libquotient/default.nix b/pkgs/development/libraries/libquotient/default.nix
+> @@ -23,9 +24,16 @@ stdenv.mkDerivation rec {
+> [...]
+>      rev = version;
+> -    hash = "sha256-R9ms3sYGdHaYKUMnZyBjw5KCik05k93vlvXMRtAXh5Y=";
+> +    hash = "sha256-wdIE5LI4l3WUvpGfoJBL8sjBl2k8NfZTh9CjfJc9FIA=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch2 {
+> +      url = "https://github.com/quotient-im/libQuotient/pull/932.patch";
 
-diff --git a/pkgs/by-name/do/doctest/package.nix b/pkgs/by-name/do/doctest/package.nix
-index 590252b0fdad..b7c486f4d576 100644
---- a/pkgs/by-name/do/doctest/package.nix
-+++ b/pkgs/by-name/do/doctest/package.nix
-@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = lib.optionals stdenv.hostPlatform.isStatic [
-+    (lib.cmakeBool "DOCTEST_WITH_TESTS" false)
-+  ];
-+
-   doCheck = true;
- 
-   # Fix the build with LLVM 21 / GCC 15.
+we have such fetchpatches all over nixpkgs, if that would be an issue, i think we would have noticed...
+AFAIK we try to avoid adding such patches if they are available upstream.
