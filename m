@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: 0-unstable-2025-10-18 -> 0-unstable-2025-11-15
-Date: Fri, 24 Oct 2025 22:27:25 +0000
-Message-ID: <455384.patch.3252d8ccc37f@nixpkgs.nixlore.dev>
-In-Reply-To: <455384@nixpkgs.nixlore.dev>
-References: <455384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: unconditionally add .override
+Date: Fri, 24 Oct 2025 22:28:42 +0000
+Message-ID: <455362.c3445108249@nixpkgs.nixlore.dev>
+In-Reply-To: <455362@nixpkgs.nixlore.dev>
+References: <455362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455384/commits/3252d8ccc37f5dec0d95af39b568d4ca362cee66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455362#issuecomment-3445108249
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/flycast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Is this still accurate? https://github.com/NixOS/nixpkgs/pull/366593#issuecomment-3445062723 seems to contradict.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
-index 3d530034d18c..57e32ee51b3c 100644
---- a/pkgs/applications/emulators/libretro/cores/flycast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/flycast.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "flycast";
--  version = "0-unstable-2025-10-18";
-+  version = "0-unstable-2025-11-15";
- 
-   src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "5d628f8167947bc8a2a7608d52e4ff8b71b9ef34";
--    hash = "sha256-QKUAVJsJL1Ff8KNz6lpMU/IZNb1I09++AqqccIBdAPw=";
-+    rev = "4747e6190899949bafd3391b3ba33b8e4c37219c";
-+    hash = "sha256-su1nWwLEUcJtf85U9ABXMHltWOBVqlrYsMLHqNebWUs=";
-     fetchSubmodules = true;
-   };
- 
+`staging` contains the breaking commit but not yet the fixing one
+```
+$ git checkout staging
+$ git rev-parse HEAD
+ed14c53d9e2c95dc22a6283d3537699d643a8d26
+$ git log | grep -i buildPython | head -n 8
+    buildPython*: bring back buildPython*.override (#366593)
+    buildPython*: bring back buildPython*.override
+    and unshadow `buildPython*.override`.
+    This makes it possible to override the dependencies of buildPython*.
+    E.g., `buildPythonPackage.override { unzip = unzip-custom; }`
+    returns a derived version of `buildPythonPackage` with
+    buildPythonPackage: Enable direct attribute overriding via overrideAttrs (the non-staging ones) (#376372)
+    python3Packages.buildPythonPackage: remove ineffective outputs cleanAttrs
+
+$ git checkout master
+$ git rev-parse HEAD
+a811a240963a40a979ec7fcdbf75305d35a3f20b
+$ git log | grep -i buildPython | head -n 8
+    Enable `stdenv` customization through `(buildPython*.override { inherit stdenv; })` (#271762)
+    buildPython*: warn about deprecated argument stdenv
+    warn about the use of buildPython*'s deprecated argument `stdenv`.
+    doc: document buildPython* stdenv overriding via <function>.override
+    python3Packages.torch: specify custom stdenv by overriding buildPythonPackage
+    buildPython*: allow stdenv customization through <function>.override
+    buildPython*: bring back buildPython*.override (#366593)
+    buildPython*: bring back buildPython*.override
+```
