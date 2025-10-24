@@ -1,60 +1,51 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appimageupdate: 2.0.0-alpha-1-20230526 -> 2.0.0-alpha-1-20251018
-Date: Fri, 24 Oct 2025 01:44:26 +0000
-Message-ID: <455099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appimageupdate: 2.0.0-alpha-1-20230526 -> 2.0.0-alpha-1-20251018
+Date: Fri, 24 Oct 2025 01:44:27 +0000
+Message-ID: <455099.patch.b315300bfb73@nixpkgs.nixlore.dev>
+In-Reply-To: <455099@nixpkgs.nixlore.dev>
+References: <455099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455099/commits/b315300bfb739285ea24a94cf4d28e09cb19b2a5
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-Changelog: https://github.com/AppImageCommunity/AppImageUpdate/releases/tag/2.0.0-alpha-1-20251018
-Diff: https://github.com/AppImageCommunity/AppImageUpdate/compare/2.0.0-alpha-1-20230526...2.0.0-alpha-1-20251018
-
-Closes #455094
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ap/appimageupdate/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455099
-base-commit: d792a6e0cd4ba35c90ea787b717d72410f56dc40
+diff --git a/pkgs/by-name/ap/appimageupdate/package.nix b/pkgs/by-name/ap/appimageupdate/package.nix
+index b0ff7b158f7e..1ffd5111dd79 100644
+--- a/pkgs/by-name/ap/appimageupdate/package.nix
++++ b/pkgs/by-name/ap/appimageupdate/package.nix
+@@ -19,26 +19,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "appimageupdate";
+-  version = "2.0.0-alpha-1-20230526";
++  version = "2.0.0-alpha-1-20251018";
+ 
+   src = fetchFromGitHub {
+     owner = "AppImageCommunity";
+     repo = "AppImageUpdate";
+     rev = finalAttrs.version;
+-    hash = "sha256-b2RqSw0Ksn9OLxQV9+3reBiqrty+Kx9OwV93jlvuPnY=";
++    hash = "sha256-S3MRBTtPc4S6lqvAZpbZFgOVgsX6GpHZ8PkwEtipT1M=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "include-algorithm-header.patch";
+-      url = "https://github.com/AppImageCommunity/AppImageUpdate/commit/5e91de84aba775ba8d3a4771e4f7f06056f9b764.patch";
+-      hash = "sha256-RX2HFAlGsEjXona7cL3WdwwiiA0u9CnfvHMC6S0DeLY=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+-      --replace-fail 'VERSION 1-alpha' 'VERSION ${finalAttrs.version}' \
+       --replace-fail 'env LC_ALL=C date -u "+%Y-%m-%d %H:%M:%S %Z"' 'bash -c "echo 1970-01-01 00:00:01 UTC"' \
+       --replace-fail 'git rev-parse --short HEAD' 'bash -c "echo unknown"' \
+       --replace-fail '<local dev build>' '<nixpkgs build>'
