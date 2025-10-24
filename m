@@ -1,15 +1,19 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/utils: Add support for LoadCredential= with genJqSecretsReplacementSnippet
-Date: Fri, 24 Oct 2025 09:48:15 +0000
-Message-ID: <453185.c3442211605@nixpkgs.nixlore.dev>
-In-Reply-To: <453185@nixpkgs.nixlore.dev>
-References: <453185@nixpkgs.nixlore.dev>
+Subject: Re: playbar2: upstream gone
+Date: Fri, 24 Oct 2025 11:23:27 +0000
+Message-ID: <453365.c3442614092@nixpkgs.nixlore.dev>
+In-Reply-To: <453365@nixpkgs.nixlore.dev>
+References: <453365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453185#issuecomment-3442211605
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453365#issuecomment-3442614092
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Rebased on master
+I fixed it here:
+
+- https://github.com/NixOS/nixpkgs/pull/455063
+
+I switched to the most popular fork available, same hash applied.
