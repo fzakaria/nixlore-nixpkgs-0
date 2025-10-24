@@ -1,59 +1,147 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xremap: refactor
-Date: Fri, 24 Oct 2025 19:28:21 +0000
-Message-ID: <455342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xremap: refactor
+Date: Fri, 24 Oct 2025 19:28:22 +0000
+Message-ID: <455342.patch.ac527d27cee6@nixpkgs.nixlore.dev>
+In-Reply-To: <455342@nixpkgs.nixlore.dev>
+References: <455342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455342/commits/ac527d27cee66cce38f24f0d760b5bc9fcd12e34
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reshaped the derivation to expose "withVariant" selector, which allows picking among the variants.
-
-I also moved all known variants to `passthru`, so that `xremap.gnome` pulls in the GNOME version, `xremap.kde` the KDE variant, and so on.
-
-No rebuilds.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xr/xremap/package.nix | 94 +++++++++++++-----------------
+ 1 file changed, 41 insertions(+), 53 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455342
-base-commit: 6e159806c5603a89dfbb33586d1fd61f477df41a
+diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
+index f5573c08cc7b..eb7939f9f189 100644
+--- a/pkgs/by-name/xr/xremap/package.nix
++++ b/pkgs/by-name/xr/xremap/package.nix
+@@ -3,83 +3,71 @@
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
++  xremap,
++
++  withVariant ? "wlroots",
+ }:
+ let
+-  pname = "xremap";
+-  version = "0.14.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "xremap";
+-    repo = "xremap";
+-    tag = "v${version}";
+-    hash = "sha256-5BHet5kKpmJFpjga7QZoLPydtzs5iPX5glxP4YvsYx0=";
+-  };
+-
+-  cargoHash = "sha256-NZNLO+wmzEdIZPp5Zu81m/ux8Au+8EMq31QpuZN9l5w=";
+-
+-  buildXremap =
+-    {
+-      suffix ? "",
+-      features ? [ ],
+-      descriptionSuffix ? "",
+-    }:
+-    assert descriptionSuffix != "" && features != [ ];
+-    rustPlatform.buildRustPackage {
+-      pname = "${pname}${suffix}";
+-      inherit version src cargoHash;
+-
+-      nativeBuildInputs = [ pkg-config ];
+-
+-      buildNoDefaultFeatures = true;
+-      buildFeatures = features;
+-
+-      meta = {
+-        description =
+-          "Key remapper for X11 and Wayland"
+-          + lib.optionalString (descriptionSuffix != "") " (${descriptionSuffix} support)";
+-        homepage = "https://github.com/xremap/xremap";
+-        changelog = "https://github.com/xremap/xremap/blob/${src.tag}/CHANGELOG.md";
+-        license = lib.licenses.mit;
+-        mainProgram = "xremap";
+-        maintainers = [ lib.maintainers.hakan-demirli ];
+-        platforms = lib.platforms.linux;
+-      };
+-    };
+-
+   variants = {
+-    x11 = buildXremap {
++    x11 = {
+       features = [ "x11" ];
+       descriptionSuffix = "X11";
+     };
+-    gnome = buildXremap {
++    gnome = {
+       suffix = "-gnome";
+       features = [ "gnome" ];
+       descriptionSuffix = "Gnome";
+     };
+-    kde = buildXremap {
++    kde = {
+       suffix = "-kde";
+       features = [ "kde" ];
+       descriptionSuffix = "KDE";
+     };
+-    wlroots = buildXremap {
++    wlroots = {
+       suffix = "-wlroots";
+       features = [ "wlroots" ];
+       descriptionSuffix = "wlroots";
+     };
+-    hyprland = buildXremap {
++    hyprland = {
+       suffix = "-hyprland";
+       features = [ "hypr" ];
+       descriptionSuffix = "Hyprland";
+     };
+   };
+ 
++  variant = variants.${withVariant} or null;
+ in
+-variants.wlroots.overrideAttrs (finalAttrs: {
+-  passthru = {
+-    gnome = variants.gnome;
+-    kde = variants.kde;
+-    wlroots = variants.wlroots;
+-    hyprland = variants.hyprland;
+-    x11 = variants.x11;
++assert (
++  lib.assertMsg (variant != null)
++    "Unknown variant ${withVariant}: expected one of ${lib.concatStringsSep ", " (lib.attrNames variants)}"
++);
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "xremap${variant.suffix or ""}";
++  version = "0.14.2";
++
++  src = fetchFromGitHub {
++    owner = "xremap";
++    repo = "xremap";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5BHet5kKpmJFpjga7QZoLPydtzs5iPX5glxP4YvsYx0=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildNoDefaultFeatures = true;
++  buildFeatures = variant.features;
++
++  cargoHash = "sha256-NZNLO+wmzEdIZPp5Zu81m/ux8Au+8EMq31QpuZN9l5w=";
++
++  passthru = lib.mapAttrs (name: lib.const (xremap.override { withVariant = name; })) variants;
++
++  meta = {
++    description = "Key remapper for X11 and Wayland (${variant.descriptionSuffix} support)";
++    homepage = "https://github.com/xremap/xremap";
++    changelog = "https://github.com/xremap/xremap/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    mainProgram = "xremap";
++    maintainers = [ lib.maintainers.hakan-demirli ];
++    platforms = lib.platforms.linux;
+   };
+ })
