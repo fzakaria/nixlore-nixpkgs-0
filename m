@@ -1,60 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.yamlfix: skip tests broken by click update
-Date: Fri, 24 Oct 2025 13:49:36 +0000
-Message-ID: <455238.c3443263437@nixpkgs.nixlore.dev>
-In-Reply-To: <455238@nixpkgs.nixlore.dev>
-References: <455238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.domain-name: 0.4.1 -> 0.5.0
+Date: Fri, 24 Oct 2025 13:54:15 +0000
+Message-ID: <455216.rc2460603857@nixpkgs.nixlore.dev>
+In-Reply-To: <455216.patch.87a554621aeb@nixpkgs.nixlore.dev>
+References: <455216@nixpkgs.nixlore.dev> <455216.patch.87a554621aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455238#issuecomment-3443263437
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455216#discussion_r2460603857
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/domain-name/default.nix b/pkgs/development/ocaml-modules/domain-name/default.nix
+> @@ -2,30 +2,31 @@
+> [...]
+>    pname = "domain-name";
+> -  version = "0.4.1";
+> -
+> -  src = fetchurl {
+> -    url = "https://github.com/hannesm/domain-name/releases/download/v${version}/domain-name-${version}.tbz";
+> -    sha256 = "sha256-Hboy81p81cyBh9IeLMIaC2Z6ZFRHoO7+V6/jyiW8RWY=";
+> -  };
+> +  version = "0.5.0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 455238`
-Commit: `63baff495a9e8294f4d92bc864a37721ac2f254b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.yamlfix
-- python312Packages.yamlfix.dist
-- yamlfix (python313Packages.yamlfix)
-- yamlfix.dist (python313Packages.yamlfix.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.yamlfix
-- python312Packages.yamlfix.dist
-- yamlfix (python313Packages.yamlfix)
-- yamlfix.dist (python313Packages.yamlfix.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.yamlfix
-- python312Packages.yamlfix.dist
-- yamlfix (python313Packages.yamlfix)
-- yamlfix.dist (python313Packages.yamlfix.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.yamlfix
-- python312Packages.yamlfix.dist
-- yamlfix (python313Packages.yamlfix)
-- yamlfix.dist (python313Packages.yamlfix.dist)
+This change is wrong. What was before is the correct URL.
