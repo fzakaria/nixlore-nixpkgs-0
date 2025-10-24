@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.10.4 -> 0.10.6
-Date: Fri, 24 Oct 2025 08:26:28 +0000
-Message-ID: <455115.merged.1761294388@nixpkgs.nixlore.dev>
-In-Reply-To: <455115@nixpkgs.nixlore.dev>
-References: <455115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: 3.2.6 -> 3.2.7
+Date: Fri, 24 Oct 2025 08:27:43 +0000
+Message-ID: <455084.merged.1761294463@nixpkgs.nixlore.dev>
+In-Reply-To: <455084@nixpkgs.nixlore.dev>
+References: <455084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455115
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455084
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e7b2e554a77018dec2f259b782d062500c133d49.
+Merged into master as 26c953d16cde6658ab10816ada36fa789869f7a3.
