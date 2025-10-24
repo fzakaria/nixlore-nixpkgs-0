@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantata: fix build with qt 6.10
-Date: Fri, 24 Oct 2025 18:22:54 +0000
-Message-ID: <454827.c3444367585@nixpkgs.nixlore.dev>
-In-Reply-To: <454827@nixpkgs.nixlore.dev>
-References: <454827@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.88.4_=E2=86=92_1.90.2?=
+Date: Fri, 24 Oct 2025 18:25:17 +0000
+Message-ID: <455009.c3444374780@nixpkgs.nixlore.dev>
+In-Reply-To: <455009@nixpkgs.nixlore.dev>
+References: <455009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454827#issuecomment-3444367585
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455009#issuecomment-3444374780
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Just kidding, Tailscale tagged 1.90.2 and it solves the issue. 🚀 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5980
+PR is up
