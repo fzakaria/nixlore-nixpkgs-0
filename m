@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subarulink: 0.7.14 -> 0.7.15
-Date: Fri, 24 Oct 2025 20:57:07 +0000
-Message-ID: <455118.r3378818684@nixpkgs.nixlore.dev>
-In-Reply-To: <455118@nixpkgs.nixlore.dev>
-References: <455118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supercronic: 0.2.35 -> 0.2.38
+Date: Fri, 24 Oct 2025 20:57:46 +0000
+Message-ID: <455125.r3378819984@nixpkgs.nixlore.dev>
+In-Reply-To: <455125@nixpkgs.nixlore.dev>
+References: <455125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455118#pullrequestreview-3378818684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455125#pullrequestreview-3378819984
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
