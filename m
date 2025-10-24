@@ -1,61 +1,56 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] waydroid-nftables: init
-Date: Fri, 24 Oct 2025 14:49:57 +0000
-Message-ID: <455257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] waydroid: add nftables support
+Date: Fri, 24 Oct 2025 14:49:58 +0000
+Message-ID: <455257.patch.828686b4041f@nixpkgs.nixlore.dev>
+In-Reply-To: <455257@nixpkgs.nixlore.dev>
+References: <455257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455257/commits/828686b4041ffc47f2df4925ecb19501bb9aac14
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **waydroid: add nftables support**
-  - see https://github.com/waydroid/waydroid/issues/178
-  - fixes #455336
-  - fixes https://github.com/waydroid/waydroid/issues/2094
-- **waydroid-nftables: init**
-- **nixos/waydroid: use waydroid-nftables by default if nftables is enabled**
-  - reduces the manual effort to resolve the issue
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wa/waydroid/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455257
-base-commit: 5e3a0ee2dba0d29f992f5a61efc72df2365bb547
+diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
+index 7c69c637fe9c..4d6920f37407 100644
+--- a/pkgs/by-name/wa/waydroid/package.nix
++++ b/pkgs/by-name/wa/waydroid/package.nix
+@@ -12,11 +12,13 @@
+   lxc,
+   iproute2,
+   iptables,
++  nftables,
+   util-linux,
+   wrapGAppsHook3,
+   wl-clipboard,
+   runtimeShell,
+   nix-update-script,
++  withNftables ? false,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -65,6 +67,10 @@ python3Packages.buildPythonApplication rec {
+     "USE_SYSTEMD=0"
+     "SYSCONFDIR=$(out)/etc"
+   ];
++  postInstall = lib.optionalString withNftables ''
++    substituteInPlace $out/lib/waydroid/data/scripts/waydroid-net.sh \
++      --replace-fail 'LXC_USE_NFT="false"' 'LXC_USE_NFT="true"'
++  '';
+ 
+   preFixup = ''
+     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+@@ -76,7 +82,7 @@ python3Packages.buildPythonApplication rec {
+           dnsmasq
+           getent
+           iproute2
+-          iptables
++          (if withNftables then nftables else iptables)
+         ]
+       }
+ 
