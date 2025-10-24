@@ -1,15 +1,19 @@
-From: "dibenzepin" <dibenzepin@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qtbase - materialgram & telegram-desktop & more packages on darwin
-Date: Fri, 24 Oct 2025 06:26:02 +0000
-Message-ID: <455059.c3441285924@nixpkgs.nixlore.dev>
-In-Reply-To: <455059@nixpkgs.nixlore.dev>
-References: <455059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtheora: apply ARMv7 conditionals to all 32-bit ARM
+Date: Fri, 24 Oct 2025 06:30:02 +0000
+Message-ID: <455107.r3374731291@nixpkgs.nixlore.dev>
+In-Reply-To: <455107@nixpkgs.nixlore.dev>
+References: <455107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455059#issuecomment-3441285924
-X-GitHub-Login: dibenzepin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455107#pullrequestreview-3374731291
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`qbittorrent` too
+Approved.
+
+Seems totally reasonable to me. Thanks!
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
