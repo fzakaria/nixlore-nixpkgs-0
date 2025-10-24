@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libultrahdr: init at 1.4.0
-Date: Fri, 24 Oct 2025 19:18:41 +0000
-Message-ID: <451276.merged.1761333521@nixpkgs.nixlore.dev>
-In-Reply-To: <451276@nixpkgs.nixlore.dev>
-References: <451276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud-notify_push: automatically install notify_push nextcloud app
+Date: Fri, 24 Oct 2025 19:45:09 +0000
+Message-ID: <451501.c3444676169@nixpkgs.nixlore.dev>
+In-Reply-To: <451501@nixpkgs.nixlore.dev>
+References: <451501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451276
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451501#issuecomment-3444676169
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46bbb14798cefe109bf38098b3a803e7080d0bf0.
+We probably need to remove some left over piece. I try to look at this latest tomorrow.
