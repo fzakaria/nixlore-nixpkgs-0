@@ -1,15 +1,17 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: calibre
-Date: Fri, 24 Oct 2025 06:08:24 +0000
-Message-ID: <454784.closed.1761286104@nixpkgs.nixlore.dev>
-In-Reply-To: <454784@nixpkgs.nixlore.dev>
-References: <454784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.60.3 -> 0.60.7
+Date: Fri, 24 Oct 2025 06:22:41 +0000
+Message-ID: <455023.r3374716440@nixpkgs.nixlore.dev>
+In-Reply-To: <455023@nixpkgs.nixlore.dev>
+References: <455023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454784
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455023#pullrequestreview-3374716440
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: nazarewk <nazarewk@users.noreply.github.com>
