@@ -1,75 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiotarfile: 0.5.1 -> 0.5.2
-Date: Fri, 24 Oct 2025 17:17:05 +0000
-Message-ID: <455304.patch.715a86abe3b4@nixpkgs.nixlore.dev>
-In-Reply-To: <455304@nixpkgs.nixlore.dev>
-References: <455304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiotarfile: 0.5.1 -> 0.5.2
+Date: Fri, 24 Oct 2025 17:19:25 +0000
+Message-ID: <455298.rc2461352729@nixpkgs.nixlore.dev>
+In-Reply-To: <455298.patch.e347feb14fdf@nixpkgs.nixlore.dev>
+References: <455298@nixpkgs.nixlore.dev> <455298.patch.e347feb14fdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455304/commits/715a86abe3b40912b96370f35dc99330d3c776e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455298#discussion_r2461352729
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rhelmot/aiotarfile/compare/v0.5.1...v0.5.2
+> diff --git a/pkgs/development/python-modules/aiotarfile/default.nix b/pkgs/development/python-modules/aiotarfile/default.nix
+> @@ -17,16 +19,29 @@ buildPythonPackage rec {
+> [...]
+> +      tag = "v${version}";
+> +      hash = "sha256-DslG+XxIYb04I3B7m0fmRmE3hFCczF039QhSVdHGPL8=";
+> +    };
+> +
+> +    patches = [
+> +      (fetchpatch {
+> +        name = "CVE-2025-62518.patch";
+> +        url = "https://github.com/rhelmot/aiotarfile/commit/a4e31edf05b6eaf80c8c99c6d91f8135d3ff6390.patch?full_index=1";
 
-Changelog: https://github.com/rhelmot/aiotarfile/commits/v0.5.2
----
- .../python-modules/aiotarfile/default.nix          | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiotarfile/default.nix b/pkgs/development/python-modules/aiotarfile/default.nix
-index fe9cfbd2fb83..84068164ee63 100644
---- a/pkgs/development/python-modules/aiotarfile/default.nix
-+++ b/pkgs/development/python-modules/aiotarfile/default.nix
-@@ -1,10 +1,8 @@
- {
-   lib,
-   fetchFromGitHub,
--  nix-update-script,
-   buildPythonPackage,
-   unittestCheckHook,
--  pythonOlder,
-   cargo,
-   rustc,
-   rustPlatform,
-@@ -12,21 +10,19 @@
- 
- buildPythonPackage rec {
-   pname = "aiotarfile";
--  version = "0.5.1";
-+  version = "0.5.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "rhelmot";
-     repo = "aiotarfile";
-     tag = "v${version}";
--    hash = "sha256-DslG+XxIYb04I3B7m0fmRmE3hFCczF039QhSVdHGPL8=";
-+    hash = "sha256-V88cvVw6ss7iiojhlqDd2frG/gCEH0YKTP0IpgeFASw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-e3NbFlBQu9QkGnIwqy2OmlQFVHjlfpMVRFWD2ADGGSc=";
-+    hash = "sha256-Yf6N615X9ZB+HDp3xehMc3kjKbdsSbIJrqARRXwCRDQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,12 +38,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "aiotarfile" ];
- 
--  passthru.updateScript = nix-update-script { };
--
-   meta = {
-     description = "Stream-based, asynchronous tarball processing";
-     homepage = "https://github.com/rhelmot/aiotarfile";
--    changelog = "https://github.com/rhelmot/aiotarfile/commits/v{version}";
-+    changelog = "https://github.com/rhelmot/aiotarfile/commits/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ nicoo ];
-   };
+```suggestion
+        url = "https://github.com/rhelmot/aiotarfile/commit/a4e31edf05b6eaf80c8c99c6d91f8135d3ff6390.patch";
+```
+only needed for `fetchpatch2`
