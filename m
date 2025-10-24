@@ -1,18 +1,18 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botan2: drop
-Date: Fri, 24 Oct 2025 15:55:11 +0000
-Message-ID: <446190.c3443866991@nixpkgs.nixlore.dev>
-In-Reply-To: <446190@nixpkgs.nixlore.dev>
-References: <446190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish-lsp: 1.0.10 -> 1.1.0
+Date: Fri, 24 Oct 2025 19:19:46 +0000
+Message-ID: <446470.c3444580381@nixpkgs.nixlore.dev>
+In-Reply-To: <446470@nixpkgs.nixlore.dev>
+References: <446470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446190#issuecomment-3443866991
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446470#issuecomment-3444580381
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for your input.
-then i will keep`botan3`  instead of making it a deprecated alias and replacing every reference with `botan`, so we are better prepared for a potential `botan4`.
+For my PR, I just removed the file, since ndonfris said this:
+> Since the bundled build step is minifying and embedding wasm for tree-sitter into the outputted commonjs code, I removed those folders from git tracking.
 
-all other PR's related to #445861 appear to have reached master, so this PR has been retargeted and is hopefully now ready to be merged.
+I don't think we need logic here for it.
