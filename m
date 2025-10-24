@@ -1,32 +1,28 @@
-From: "loudgolem" <phanirithvij2000@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apprise: licenses.bsd3 -> bsd2
-Date: Fri, 24 Oct 2025 17:09:57 +0000
-Message-ID: <455300.patch.f527620e4082@nixpkgs.nixlore.dev>
-In-Reply-To: <455300@nixpkgs.nixlore.dev>
-References: <455300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ufmt: cleanup, fix build
+Date: Fri, 24 Oct 2025 17:12:22 +0000
+Message-ID: <455249.rc2461334628@nixpkgs.nixlore.dev>
+In-Reply-To: <455249.rc2460971920@nixpkgs.nixlore.dev>
+References: <455249@nixpkgs.nixlore.dev> <455249.rc2460971920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455300/commits/f527620e4082a67c301f2b008825b42abc2b9f3b
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455249#discussion_r2461334628
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was changed after https://github.com/caronc/apprise/commit/34e52e5d9285f2612244560aca13abf3b2fe6dc1
----
- pkgs/development/python-modules/apprise/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/ufmt/default.nix b/pkgs/development/python-modules/ufmt/default.nix
+> @@ -1,36 +1,49 @@
+> [...]
+>      hash = "sha256-oEvvXUju7qne3pCwnrckplMs0kBJavB669qieXJZPKw=";
+>    };
+>  
+> +  # Broken since click was updated to 8.2.1 in https://github.com/NixOS/nixpkgs/pull/448189
+> +  # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
+> +  postPatch = ''
+> +    substituteInPlace ufmt/tests/__init__.py \
+> +      --replace-fail "from .cli import CliTest" ""
 
-diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-index 4bf5cedaa077..3f7d2cf211f0 100644
---- a/pkgs/development/python-modules/apprise/default.nix
-+++ b/pkgs/development/python-modules/apprise/default.nix
-@@ -72,7 +72,7 @@ buildPythonPackage rec {
-     description = "Push Notifications that work with just about every platform";
-     homepage = "https://github.com/caronc/apprise";
-     changelog = "https://github.com/caronc/apprise/releases/tag/v${version}";
--    license = lib.licenses.bsd3;
-+    license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ getchoo ];
-     mainProgram = "apprise";
-   };
+Would probably have been best to link to https://github.com/omnilib/ufmt/issues/259.
+We could also `fetchpatch` https://github.com/omnilib/ufmt/pull/260.
