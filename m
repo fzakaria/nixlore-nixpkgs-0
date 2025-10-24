@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510231 -> 0.1.202510241
-Date: Fri, 24 Oct 2025 18:21:31 +0000
-Message-ID: <455237.c3444361897@nixpkgs.nixlore.dev>
-In-Reply-To: <455237@nixpkgs.nixlore.dev>
-References: <455237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-binstall: 1.15.7 -> 1.15.9, fix CVE-2025-62518, add versionCheckHook
+Date: Fri, 24 Oct 2025 18:22:01 +0000
+Message-ID: <455310.c3444364240@nixpkgs.nixlore.dev>
+In-Reply-To: <455310@nixpkgs.nixlore.dev>
+References: <455310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455237#issuecomment-3444361897
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455310#issuecomment-3444364240
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 455237`
-Commit: `1b890680cbf4c896967681df20ebe35e0f899494`
+Command: `nixpkgs-review pr 455310`
+Commit: `cb2868d200a12e75b435495db18f7374c4c39290`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+- cargo-binstall
