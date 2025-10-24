@@ -1,60 +1,29 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] opencolorio_1: fix build with cmake4
-Date: Fri, 24 Oct 2025 18:39:39 +0000
-Message-ID: <455325.patch.06a49cbe69d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] opencolorio_1: mark as broken on darwin
+Date: Fri, 24 Oct 2025 18:39:40 +0000
+Message-ID: <455325.patch.b35579c4f807@nixpkgs.nixlore.dev>
 In-Reply-To: <455325@nixpkgs.nixlore.dev>
 References: <455325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455325/commits/06a49cbe69d7f94c2d422a35059d986d90b78ac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455325/commits/b35579c4f80787210a5c81a13798bf28742a682a
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/opencolorio/1.x.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/opencolorio/1.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/opencolorio/1.x.nix b/pkgs/development/libraries/opencolorio/1.x.nix
-index 4dc42994f6b7..50db3734c4dd 100644
+index 50db3734c4dd..289b96ab8b7a 100644
 --- a/pkgs/development/libraries/opencolorio/1.x.nix
 +++ b/pkgs/development/libraries/opencolorio/1.x.nix
-@@ -8,6 +8,7 @@
-   lcms2,
-   tinyxml,
-   boost,
-+  yaml-cpp_0_3,
- }:
- 
- stdenv.mkDerivation (finalAtts: {
-@@ -37,19 +38,28 @@ stdenv.mkDerivation (finalAtts: {
-   buildInputs = [
-     lcms2
-     tinyxml
-+    yaml-cpp_0_3
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin boost;
- 
-   postPatch = ''
-     substituteInPlace src/core/CMakeLists.txt --replace "-Werror" ""
-     substituteInPlace src/pyglue/CMakeLists.txt --replace "-Werror" ""
-+
-+    substituteInPlace src/core/CMakeLists.txt \
-+      --replace-fail "add_dependencies(OpenColorIO_STATIC TINYXML_LIB YAML_CPP_LIB)" ""
-+
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-+    substituteInPlace share/cmake/ParseArguments.cmake \
-+      --replace-fail "cmake_minimum_required(VERSION 2.4.7)" "cmake_minimum_required(VERSION 3.10)"
-   '';
- 
-   cmakeFlags = [
-     "-DUSE_EXTERNAL_LCMS=ON"
-     "-DUSE_EXTERNAL_TINYXML=ON"
-     # External yaml-cpp 0.6.* not compatible: https://github.com/imageworks/OpenColorIO/issues/517
--    "-DUSE_EXTERNAL_YAML=OFF"
-+    "-DUSE_EXTERNAL_YAML=ON"
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin "-DOCIO_USE_BOOST_PTR=ON"
-   ++ lib.optional (!stdenv.hostPlatform.isx86) "-DOCIO_USE_SSE=OFF"
+@@ -89,5 +89,6 @@ stdenv.mkDerivation (finalAtts: {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ yzx9 ];
+     platforms = lib.platforms.unix;
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
