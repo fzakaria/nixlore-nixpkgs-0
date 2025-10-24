@@ -1,236 +1,207 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] npush: modernize, move to by-name/
-Date: Fri, 24 Oct 2025 23:58:11 +0000
-Message-ID: <455402.patch.b427fd4b3064@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] blightmud: modernize, move to by-name/
+Date: Fri, 24 Oct 2025 23:58:12 +0000
+Message-ID: <455402.patch.36c03b6a2db7@nixpkgs.nixlore.dev>
 In-Reply-To: <455402@nixpkgs.nixlore.dev>
 References: <455402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402/commits/b427fd4b306494d05f90583a675ad9b186231e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402/commits/36c03b6a2db76eed82a774e06727fc37660e8dfd
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/np/npush/package.nix | 54 +++++++++++++++++++++++++++++++
- pkgs/by-name/np/npush/run.nix     | 32 ++++++++++++++++++
- pkgs/games/npush/default.nix      | 54 -------------------------------
- pkgs/games/npush/run.nix          | 32 ------------------
- pkgs/top-level/all-packages.nix   |  3 +-
- 5 files changed, 87 insertions(+), 88 deletions(-)
- create mode 100644 pkgs/by-name/np/npush/package.nix
- create mode 100644 pkgs/by-name/np/npush/run.nix
- delete mode 100644 pkgs/games/npush/default.nix
- delete mode 100644 pkgs/games/npush/run.nix
+ pkgs/by-name/bl/blightmud/package.nix | 79 +++++++++++++++++++++++++++
+ pkgs/games/blightmud/default.nix      | 79 ---------------------------
+ pkgs/top-level/all-packages.nix       |  4 +-
+ 3 files changed, 80 insertions(+), 82 deletions(-)
+ create mode 100644 pkgs/by-name/bl/blightmud/package.nix
+ delete mode 100644 pkgs/games/blightmud/default.nix
 
-diff --git a/pkgs/by-name/np/npush/package.nix b/pkgs/by-name/np/npush/package.nix
+diff --git a/pkgs/by-name/bl/blightmud/package.nix b/pkgs/by-name/bl/blightmud/package.nix
 new file mode 100644
-index 000000000000..b8ef0bbe4ad9
+index 000000000000..aa9341e472c3
 --- /dev/null
-+++ b/pkgs/by-name/np/npush/package.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/bl/blightmud/package.nix
+@@ -0,0 +1,79 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchurl,
-+  ncurses,
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  alsa-lib,
++  openssl,
++  withTTS ? false,
++  speechd-minimal,
 +}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "blightmud";
++  version = "5.3.1";
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "npush";
-+  version = "0.7";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/npush/npush/${finalAttrs.version}/npush-${finalAttrs.version}.tgz";
-+    hash = "sha256-8hbSsyeehzd4T3fUhDyebyI/oTHOHr3a8ArYAquivNk=";
++  src = fetchFromGitHub {
++    owner = "blightmud";
++    repo = "blightmud";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-9GUul5EoejcnCQqq1oX+seBtxttYIUhgcexaZk+7chk=";
 +  };
 +
-+  outputs = [
-+    "out"
-+    "doc"
++  cargoHash = "sha256-7cMd7pNWGV5DOSCLRW5fP3L1VnDTEsZZjhVz1AQLEXM=";
++
++  buildFeatures = lib.optional withTTS "tts";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
 +  ];
 +
 +  buildInputs = [
-+    ncurses
-+  ];
++    openssl
++  ]
++  ++ lib.optionals (withTTS && stdenv.hostPlatform.isLinux) [ speechd-minimal ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
 +
-+  dontConfigure = true;
-+
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}c++"
-+  ];
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/npush/levels $doc/share/doc/npush
-+    cp npush $out/bin/
-+    cp levels/* $out/share/npush/levels
-+    cp CHANGES COPYING CREDITS index.html \
-+       readme.txt screenshot1.png screenshot2.png $doc/share/doc/npush/
-+
-+    runHook postInstall
-+  '';
++  checkFlags =
++    let
++      # Most of Blightmud's unit tests pass without trouble in the isolated
++      # Nixpkgs build env. The following tests need to be skipped.
++      skipList = [
++        "test_connect"
++        "test_gmcp_negotiation"
++        "test_ttype_negotiation"
++        "test_reconnect"
++        "test_is_connected"
++        "test_mud"
++        "test_server"
++        "test_lua_script"
++        "timer_test"
++        "validate_assertion_fail"
++        "regex_smoke_test"
++        "test_tls_init_verify_err"
++        "test_tls_init_no_verify"
++        "test_tls_init_verify"
++      ];
++      skipFlag = test: "--skip " + test;
++    in
++    builtins.concatStringsSep " " (map skipFlag skipList);
 +
 +  meta = {
-+    broken = stdenv.hostPlatform.isDarwin;
-+    homepage = "https://npush.sourceforge.net/";
-+    description = "Sokoban-like game";
-+    mainProgram = "npush";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ ];
-+    platforms = lib.platforms.unix;
++    description = "Terminal MUD client written in Rust";
++    mainProgram = "blightmud";
++    longDescription = ''
++      Blightmud is a terminal client for connecting to Multi User Dungeon (MUD)
++      games. It is written in Rust and supports TLS, GMCP, MSDP, MCCP2, tab
++      completion, text searching and a split view for scrolling. Blightmud can
++      be customized with Lua scripting for aliases, triggers, timers, customized
++      status bars, and more. Blightmud supports several accessibility features
++      including an optional built-in text-to-speech engine and a screen reader
++      friendly mode.
++    '';
++    homepage = "https://github.com/Blightmud/Blightmud";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ cpu ];
++    platforms = with lib.platforms; linux ++ darwin;
 +  };
 +})
-diff --git a/pkgs/by-name/np/npush/run.nix b/pkgs/by-name/np/npush/run.nix
-new file mode 100644
-index 000000000000..0da93e880e38
---- /dev/null
-+++ b/pkgs/by-name/np/npush/run.nix
-@@ -0,0 +1,32 @@
-+{
-+  runtimeShell,
-+  symlinkJoin,
-+  writeShellScriptBin,
-+  npush,
-+}:
-+
-+let
-+  runScript = writeShellScriptBin "run-npush" ''
-+    set -euo pipefail
-+    CWD=$(pwd)
-+
-+    if [ -d "./levels" ]; then
-+      echo "Directory ./levels found; skipping levelset copy"
-+    else
-+      echo "Directory ./levels not found; copying the official levelset to the current directory"
-+      mkdir -p ./levels
-+      cp ${npush}/share/npush/levels/* levels/
-+      chmod 644 levels/*
-+    fi
-+    echo "Now calling npush"
-+    exec "${npush}/bin/npush"
-+  '';
-+in
-+symlinkJoin {
-+  name = "run-npush-${npush.version}";
-+
-+  paths = [
-+    npush
-+    runScript
-+  ];
-+}
-diff --git a/pkgs/games/npush/default.nix b/pkgs/games/npush/default.nix
+diff --git a/pkgs/games/blightmud/default.nix b/pkgs/games/blightmud/default.nix
 deleted file mode 100644
-index 137f8d041165..000000000000
---- a/pkgs/games/npush/default.nix
+index 23595aa070c2..000000000000
+--- a/pkgs/games/blightmud/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,79 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchurl,
--  ncurses,
+-  lib,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  pkg-config,
+-  alsa-lib,
+-  openssl,
+-  withTTS ? false,
+-  speechd-minimal,
 -}:
+-rustPlatform.buildRustPackage rec {
+-  pname = "blightmud";
+-  version = "5.3.1";
 -
--stdenv.mkDerivation rec {
--  pname = "npush";
--  version = "0.7";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/project/npush/${pname}/${version}/${pname}-${version}.tgz";
--    hash = "sha256-8hbSsyeehzd4T3fUhDyebyI/oTHOHr3a8ArYAquivNk=";
+-  src = fetchFromGitHub {
+-    owner = "blightmud";
+-    repo = "blightmud";
+-    rev = "v${version}";
+-    hash = "sha256-9GUul5EoejcnCQqq1oX+seBtxttYIUhgcexaZk+7chk=";
 -  };
 -
--  outputs = [
--    "out"
--    "doc"
+-  cargoHash = "sha256-7cMd7pNWGV5DOSCLRW5fP3L1VnDTEsZZjhVz1AQLEXM=";
+-
+-  buildFeatures = lib.optional withTTS "tts";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    rustPlatform.bindgenHook
 -  ];
 -
 -  buildInputs = [
--    ncurses
--  ];
+-    openssl
+-  ]
+-  ++ lib.optionals (withTTS && stdenv.hostPlatform.isLinux) [ speechd-minimal ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
 -
--  dontConfigure = true;
--
--  makeFlags = [
--    "CC=${stdenv.cc.targetPrefix}c++"
--  ];
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin $out/share/npush/levels $doc/share/doc/npush
--    cp npush $out/bin/
--    cp levels/* $out/share/npush/levels
--    cp CHANGES COPYING CREDITS index.html \
--       readme.txt screenshot1.png screenshot2.png $doc/share/doc/npush/
--
--    runHook postInstall
--  '';
+-  checkFlags =
+-    let
+-      # Most of Blightmud's unit tests pass without trouble in the isolated
+-      # Nixpkgs build env. The following tests need to be skipped.
+-      skipList = [
+-        "test_connect"
+-        "test_gmcp_negotiation"
+-        "test_ttype_negotiation"
+-        "test_reconnect"
+-        "test_is_connected"
+-        "test_mud"
+-        "test_server"
+-        "test_lua_script"
+-        "timer_test"
+-        "validate_assertion_fail"
+-        "regex_smoke_test"
+-        "test_tls_init_verify_err"
+-        "test_tls_init_no_verify"
+-        "test_tls_init_verify"
+-      ];
+-      skipFlag = test: "--skip " + test;
+-    in
+-    builtins.concatStringsSep " " (map skipFlag skipList);
 -
 -  meta = with lib; {
--    broken = stdenv.hostPlatform.isDarwin;
--    homepage = "https://npush.sourceforge.net/";
--    description = "Sokoban-like game";
--    mainProgram = "npush";
--    license = licenses.gpl2Plus;
--    maintainers = [ ];
--    platforms = with platforms; unix;
+-    description = "Terminal MUD client written in Rust";
+-    mainProgram = "blightmud";
+-    longDescription = ''
+-      Blightmud is a terminal client for connecting to Multi User Dungeon (MUD)
+-      games. It is written in Rust and supports TLS, GMCP, MSDP, MCCP2, tab
+-      completion, text searching and a split view for scrolling. Blightmud can
+-      be customized with Lua scripting for aliases, triggers, timers, customized
+-      status bars, and more. Blightmud supports several accessibility features
+-      including an optional built-in text-to-speech engine and a screen reader
+-      friendly mode.
+-    '';
+-    homepage = "https://github.com/Blightmud/Blightmud";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ cpu ];
+-    platforms = platforms.linux ++ platforms.darwin;
 -  };
 -}
-diff --git a/pkgs/games/npush/run.nix b/pkgs/games/npush/run.nix
-deleted file mode 100644
-index 0da93e880e38..000000000000
---- a/pkgs/games/npush/run.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{
--  runtimeShell,
--  symlinkJoin,
--  writeShellScriptBin,
--  npush,
--}:
--
--let
--  runScript = writeShellScriptBin "run-npush" ''
--    set -euo pipefail
--    CWD=$(pwd)
--
--    if [ -d "./levels" ]; then
--      echo "Directory ./levels found; skipping levelset copy"
--    else
--      echo "Directory ./levels not found; copying the official levelset to the current directory"
--      mkdir -p ./levels
--      cp ${npush}/share/npush/levels/* levels/
--      chmod 644 levels/*
--    fi
--    echo "Now calling npush"
--    exec "${npush}/bin/npush"
--  '';
--in
--symlinkJoin {
--  name = "run-npush-${npush.version}";
--
--  paths = [
--    npush
--    runScript
--  ];
--}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 044183deddec..f170b716b22e 100644
+index f170b716b22e..9e2ff27b154b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13267,8 +13267,7 @@ with pkgs;
+@@ -13263,9 +13263,7 @@ with pkgs;
+     lua = lua5_1;
+   };
  
-   blightmud-tts = callPackage ../games/blightmud { withTTS = true; };
+-  blightmud = callPackage ../games/blightmud { };
+-
+-  blightmud-tts = callPackage ../games/blightmud { withTTS = true; };
++  blightmud-tts = callPackage ../by-name/bl/blightmud/package.nix { withTTS = true; };
  
--  npush = callPackage ../games/npush { };
--  run-npush = callPackage ../games/npush/run.nix { };
-+  run-npush = callPackage ../by-name/np/npush/run.nix { };
- 
-   openloco = pkgsi686Linux.callPackage ../games/openloco { };
+   run-npush = callPackage ../by-name/np/npush/run.nix { };
  
