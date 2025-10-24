@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] nixos/config/sysfs: init module
-Date: Fri, 24 Oct 2025 01:39:36 +0000
-Message-ID: <445143.merged.1761269976@nixpkgs.nixlore.dev>
-In-Reply-To: <445143@nixpkgs.nixlore.dev>
-References: <445143@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Build Failures with CMake 4
+Date: Fri, 24 Oct 2025 02:09:41 +0000
+Message-ID: <445447.c3440456487@nixpkgs.nixlore.dev>
+In-Reply-To: <445447@nixpkgs.nixlore.dev>
+References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445143
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3440456487
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 7def83148285f4d9511b7c9233f8d73dd290f1e5.
+The `libsForQt5.kdb` package is listed here but was already failing on `x86_64-linux` before the change to CMake 4; that is, `nix-build -A libsForQt5.kdb` fails for me on commit d7f52a7a640bc54c7bb414cca603835bf8dd4b10.
