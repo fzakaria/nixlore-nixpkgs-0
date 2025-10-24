@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayugram-desktop: fix build with qt 6.10
-Date: Fri, 24 Oct 2025 17:44:05 +0000
-Message-ID: <454863.merged.1761327845@nixpkgs.nixlore.dev>
-In-Reply-To: <454863@nixpkgs.nixlore.dev>
-References: <454863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.2.13 -> 2.2.14
+Date: Fri, 24 Oct 2025 17:46:02 +0000
+Message-ID: <454793.merged.1761327962@nixpkgs.nixlore.dev>
+In-Reply-To: <454793@nixpkgs.nixlore.dev>
+References: <454793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454863
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454793
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98cf939fcccd9a155465226a1cc35706d3b7caf3.
+Merged into master as 06282906f2bf338878ad2c86f265150de68a44d6.
