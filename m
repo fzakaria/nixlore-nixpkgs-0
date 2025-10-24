@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waydroid-nftables: init
-Date: Fri, 24 Oct 2025 15:13:42 +0000
-Message-ID: <455257.c3443671921@nixpkgs.nixlore.dev>
-In-Reply-To: <455257@nixpkgs.nixlore.dev>
-References: <455257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Update windsurf info.json
+Date: Fri, 24 Oct 2025 15:13:51 +0000
+Message-ID: <455243.c3443672532@nixpkgs.nixlore.dev>
+In-Reply-To: <455243@nixpkgs.nixlore.dev>
+References: <455243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455257#issuecomment-3443671921
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455243#issuecomment-3443672532
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks for your first contribution. 
 
-https://discourse.nixos.org/t/waydroid-not-working/71189/8
+The default branch is `master`. It already has version 1.12.21, and the pull request for 1.12.25 is #455025.
+
+When contributing to Nixpkgs, you'll typically check out the `master` branch, make your changes, and submit a pull request against `master`.
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests
+
+Please remember to follow the conventions for commit messages and pull request titles.
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+
+Updates merged into `master` are normally incorporated into the stable release branch twice a year, though certain packages that meet specific criteria can be backported right away.
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions
