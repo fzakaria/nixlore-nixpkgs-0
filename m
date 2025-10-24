@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dockerfile: 8.3.2 -> 8.3.3
-Date: Fri, 24 Oct 2025 08:56:31 +0000
-Message-ID: <453227.closed.1761296191@nixpkgs.nixlore.dev>
-In-Reply-To: <453227@nixpkgs.nixlore.dev>
-References: <453227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/utils: Add support for LoadCredential= with genJqSecretsReplacementSnippet
+Date: Fri, 24 Oct 2025 09:48:15 +0000
+Message-ID: <453185.c3442211605@nixpkgs.nixlore.dev>
+In-Reply-To: <453185@nixpkgs.nixlore.dev>
+References: <453185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453227
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453185#issuecomment-3442211605
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+- Rebased on master
