@@ -1,15 +1,17 @@
-From: "birkb" <birkb@users.noreply.github.com>
+From: "weirdrock" <weirdrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_linuxKernel.packages.linux=5F6=5F16.drbd_9.?= =?utf-8?q?2.12_=E2=86=92_9.2.15?=
-Date: Fri, 24 Oct 2025 19:40:44 +0000
-Message-ID: <454752.c3444662158@nixpkgs.nixlore.dev>
-In-Reply-To: <454752@nixpkgs.nixlore.dev>
-References: <454752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluej: fix desktop executable name
+Date: Fri, 24 Oct 2025 19:52:59 +0000
+Message-ID: <454825.c3444698662@nixpkgs.nixlore.dev>
+In-Reply-To: <454825@nixpkgs.nixlore.dev>
+References: <454825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454752#issuecomment-3444662158
-X-GitHub-Login: birkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454825#issuecomment-3444698662
+X-GitHub-Login: weirdrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/455346
+We just need someone with merge permissions to add it to the queue. That sometimes takes a while. 
+
+If you need it now, you can simply add it with `pkgs.callPackage ./path/to/bluej.nix { };` in your config
