@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.subarulink: 0.7.14 -> 0.7.15
-Date: Fri, 24 Oct 2025 20:32:20 +0000
-Message-ID: <455357.patch.ad83c6112dca@nixpkgs.nixlore.dev>
-In-Reply-To: <455357@nixpkgs.nixlore.dev>
-References: <455357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pods: 2.1.2 -> 2.2.0, fix CVE-2025-62518, add versionCheckHook
+Date: Fri, 24 Oct 2025 20:33:22 +0000
+Message-ID: <455333.c3444821673@nixpkgs.nixlore.dev>
+In-Reply-To: <455333@nixpkgs.nixlore.dev>
+References: <455333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455357/commits/ad83c6112dca0e04e7e8a608cb0a65f634b80018
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455333#issuecomment-3444821673
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/G-Two/subarulink/compare/v0.7.14...v0.7.15
+## `nixpkgs-review` result
 
-Changelog: https://github.com/G-Two/subarulink/releases/tag/v0.7.15
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455333`
+Commit: `86b6c5636ec6f025c9a41752df2f89d35bd1ac63`
+
 ---
- pkgs/development/python-modules/subarulink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/development/python-modules/subarulink/default.nix b/pkgs/development/python-modules/subarulink/default.nix
-index 9ad9a47f2d80..ed0f5abbfbf8 100644
---- a/pkgs/development/python-modules/subarulink/default.nix
-+++ b/pkgs/development/python-modules/subarulink/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "subarulink";
--  version = "0.7.14";
-+  version = "0.7.15";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "G-Two";
-     repo = "subarulink";
-     tag = "v${version}";
--    hash = "sha256-iZWDi7vT1AQI7WbGOQZw2gE+3ht4YKnHO58ALrUGfIg=";
-+    hash = "sha256-7ymvnxZOpqVitUDHuHxYbYRl2Dnlgvuh+nXXUgE7cXo=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- pods
