@@ -1,45 +1,48 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] waydroid-nftables: init
-Date: Fri, 24 Oct 2025 14:49:59 +0000
-Message-ID: <455257.patch.1fec77ff0339@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/waydroid: use waydroid-nftables by default if nftables is enabled
+Date: Fri, 24 Oct 2025 14:50:00 +0000
+Message-ID: <455257.patch.098c4d08d7df@nixpkgs.nixlore.dev>
 In-Reply-To: <455257@nixpkgs.nixlore.dev>
 References: <455257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455257/commits/1fec77ff0339bae6ab8d9ba9cf32be4fb13477f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455257/commits/098c4d08d7dff9673a1cf1af6b477b3595932f10
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2511.section.md | 2 ++
- pkgs/top-level/all-packages.nix      | 2 ++
- 2 files changed, 4 insertions(+)
+ nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
+ nixos/modules/virtualisation/waydroid.nix         | 5 ++++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 77bdf0b9bdaf..68af70fe5783 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -294,6 +294,8 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 9189ed2088c8..33eaeeec5cec 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -305,6 +305,8 @@ and [release notes for v18](https://goteleport.com/docs/changelog/#1800-070325).
  
- - `forgejo-runner`: The upgrade to version 11 brings a license change from MIT to GPLv3-or-later.
+ - `vmalert` now supports multiple instances with the option `services.vmalert.instances."".enable`
  
-+- `waydroid-nftables`: New variant of `waydroid` that supports nftables instead of iptables.
++- [`virtualisation.waydroid.package`](#opt-virtualisation.waydroid.package) now defaults to `waydroid-nftables` on systems with nftables enabled.
 +
- - `lisp-modules` were brought in sync with the [June 2025 Quicklisp release](http://blog.quicklisp.org/2025/07/june-2025-quicklisp-dist-now-available.html).
+ - [`services.victorialogs.package`](#opt-services.victorialogs.package) now defaults to `victorialogs`, as `victoriametrics` no longer contains the VictoriaLogs binaries.
  
- - `ffmpeg_8`, `ffmpeg_8-headless`, and `ffmpeg_8-full` have been added. The default version of FFmpeg remains ffmpeg_7 for now, though this may change before release.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 46202b57e9a7..516072da033e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1133,6 +1133,8 @@ with pkgs;
+ - The `services.traccar.settings` attribute has been reworked. Instead of the previous flat attribute set the new implementation uses nested attribute sets. You need to update you configuration manually. For instance, `services.traccar.settings.loggerConsole` becomes `services.traccar.settings.logger.console`.
+diff --git a/nixos/modules/virtualisation/waydroid.nix b/nixos/modules/virtualisation/waydroid.nix
+index a26bddc393ae..706ee115ba8c 100644
+--- a/nixos/modules/virtualisation/waydroid.nix
++++ b/nixos/modules/virtualisation/waydroid.nix
+@@ -25,7 +25,10 @@ in
  
-   vprof = with python3Packages; toPythonApplication vprof;
+   options.virtualisation.waydroid = {
+     enable = lib.mkEnableOption "Waydroid";
+-    package = lib.mkPackageOption pkgs "waydroid" { };
++    package = lib.mkPackageOption pkgs "waydroid" { } // {
++      default = if config.networking.nftables.enable then pkgs.waydroid-nftables else pkgs.waydroid;
++      defaultText = lib.literalExpression ''if config.networking.nftables.enable then pkgs.waydroid-nftables else pkgs.waydroid'';
++    };
+   };
  
-+  waydroid-nftables = waydroid.override { withNftables = true; };
-+
-   winbox = winbox3;
-   winbox3 = callPackage ../tools/admin/winbox {
-     wine = wineWowPackages.stable;
+   config = lib.mkIf cfg.enable {
