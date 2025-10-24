@@ -1,17 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt-dlp: will be broken soon
-Date: Fri, 24 Oct 2025 19:12:23 +0000
-Message-ID: <455290.c3444538816@nixpkgs.nixlore.dev>
-In-Reply-To: <455290@nixpkgs.nixlore.dev>
-References: <455290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] chhoto-url: 6.4.0 -> 6.4.1
+Date: Fri, 24 Oct 2025 19:12:26 +0000
+Message-ID: <455337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455290#issuecomment-3444538816
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455337
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> although lockfile is uncommitted, which we can ask upstream to do so I guess
+Bot-based backport to `release-25.05`, triggered by a label in #455284.
 
-I don't even see a `package.json` in https://github.com/yt-dlp/yt-dlp/pull/14157.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455337
+base-commit: 35b8d97d79ba8bbe6b4453c459176cbb614ceda7
