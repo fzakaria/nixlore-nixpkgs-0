@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wezterm: no shell integrations
-Date: Thu, 23 Oct 2025 23:37:20 +0000
-Message-ID: <450347.closed.1761262640@nixpkgs.nixlore.dev>
-In-Reply-To: <450347@nixpkgs.nixlore.dev>
-References: <450347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/pinned: update
+Date: Fri, 24 Oct 2025 08:42:51 +0000
+Message-ID: <450451.c3441868835@nixpkgs.nixlore.dev>
+In-Reply-To: <450451@nixpkgs.nixlore.dev>
+References: <450451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450347
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450451#issuecomment-3441868835
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I updated to the latest unstable channel to get the builds fixed and ran treefmt.
