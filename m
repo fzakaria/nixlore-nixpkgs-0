@@ -1,57 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.yamlfix: skip tests broken by click update
-Date: Fri, 24 Oct 2025 13:29:54 +0000
-Message-ID: <455238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.yamlfix: skip tests broken by click update
+Date: Fri, 24 Oct 2025 13:29:55 +0000
+Message-ID: <455238.patch.94b9cca422b6@nixpkgs.nixlore.dev>
+In-Reply-To: <455238@nixpkgs.nixlore.dev>
+References: <455238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455238/commits/94b9cca422b6e68849eab718702dce485300c8f6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Broken since click was updated to 8.2.1 in https://github.com/NixOS/nixpkgs/pull/448189
-
-cc @koozz
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Broken since click was updated to 8.2.1 in
+https://github.com/NixOS/nixpkgs/pull/448189
 ---
+ pkgs/development/python-modules/yamlfix/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455238
-base-commit: dee46cb09b5e6c4500854c9d26406c85dbcb632e
+diff --git a/pkgs/development/python-modules/yamlfix/default.nix b/pkgs/development/python-modules/yamlfix/default.nix
+index 1c1cda272d74..0454fc8f2efe 100644
+--- a/pkgs/development/python-modules/yamlfix/default.nix
++++ b/pkgs/development/python-modules/yamlfix/default.nix
+@@ -52,6 +52,12 @@ buildPythonPackage rec {
+     "-Wignore::ResourceWarning"
+   ];
+ 
++  disabledTestPaths = [
++    # Broken since click was updated to 8.2.1 in https://github.com/NixOS/nixpkgs/pull/448189
++    # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
++    "tests/e2e/test_cli.py"
++  ];
++
+   meta = {
+     description = "Python YAML formatter that keeps your comments";
+     homepage = "https://github.com/lyz-code/yamlfix";
