@@ -1,23 +1,17 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaleido: remove sbcl dependency (!!!)
-Date: Fri, 24 Oct 2025 16:24:23 +0000
-Message-ID: <454818.c3443980230@nixpkgs.nixlore.dev>
-In-Reply-To: <454818@nixpkgs.nixlore.dev>
-References: <454818@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.88.4_=E2=86=92_1.90.2?=
+Date: Fri, 24 Oct 2025 16:26:17 +0000
+Message-ID: <455009.c3443988846@nixpkgs.nixlore.dev>
+In-Reply-To: <455009@nixpkgs.nixlore.dev>
+References: <455009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454818#issuecomment-3443980230
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455009#issuecomment-3443988846
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 are you running into any of the issues linked from here https://github.com/NixOS/nixpkgs/pull/444225#pullrequestreview-3372191316 or related in attempting to complete nixpkgs-review on this PR? 
+I tried to package it this morning and ran into a persistent test failure in `health_test.go`. It's fixed on the main branch, but I didn't see the right commit to pull in immediately.
 
-I realize this PR is quite rightly **removing** the sbcl dep from the `python3Packages.kaleido` package, but I wonder if the review is still attempting to induce sbcl recompilation, while the cache and build are likely still broken on darwin,
-https://hydra.nixos.org/job/nixpkgs/trunk/sbcl.aarch64-darwin -->
-https://hydra.nixos.org/build/310740111
-for some other associated package and if that's blocking the completion of the review process. If so, I believe the sbcl cache should still be intact on linux platforms, 
-https://hydra.nixos.org/job/nixpkgs/trunk/sbcl.x86_64-linux -->
-https://hydra.nixos.org/build/310740114
-and hopefully not a blocker to review there ;)!
+I think I'll follow my initial approach and slow-roll this.
