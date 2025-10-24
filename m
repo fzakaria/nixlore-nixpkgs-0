@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.atproto: allow cryptography 46
-Date: Fri, 24 Oct 2025 19:21:26 +0000
-Message-ID: <454387.merged.1761333686@nixpkgs.nixlore.dev>
-In-Reply-To: <454387@nixpkgs.nixlore.dev>
-References: <454387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaitai-struct-cpp-stl-runtime: init at 0.11
+Date: Fri, 24 Oct 2025 19:25:24 +0000
+Message-ID: <454243.c3444615743@nixpkgs.nixlore.dev>
+In-Reply-To: <454243@nixpkgs.nixlore.dev>
+References: <454243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454387
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454243#issuecomment-3444615743
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e159806c5603a89dfbb33586d1fd61f477df41a.
+@fzakaria if it is going to make a `.so` or `.dylib`, `out` vs `dev` is still good practice so you don't have headers you don't need around at runtime.
