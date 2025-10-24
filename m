@@ -1,15 +1,21 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jax: fix build
-Date: Fri, 24 Oct 2025 01:41:59 +0000
-Message-ID: <454876.c3440331529@nixpkgs.nixlore.dev>
-In-Reply-To: <454876@nixpkgs.nixlore.dev>
-References: <454876@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: crashes at nsPNGEncoder::ConvertHostARGBRow
+Date: Fri, 24 Oct 2025 01:45:56 +0000
+Message-ID: <454734.c3440349394@nixpkgs.nixlore.dev>
+In-Reply-To: <454734@nixpkgs.nixlore.dev>
+References: <454734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454876#issuecomment-3440331529
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454734#issuecomment-3440349394
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a build of 3fdfbf7a477014c2bfd1846c63e9d5ad3ab7353e again on x86_64-linux and it seems good.
+Hi! Happy to see someone from Mozilla side looking at it. Looks like Nix builds produced a lot of reports for your crash database. Sorry! :-|
+
+This is a duplicate of https://github.com/NixOS/nixpkgs/issues/453372
+
+I am an (informal) Darwin maintainer for Firefox here and I'm banging my head on it. I think this started happening once we bumped to 144.
+
+Let's use the other issue to discuss it since it has some more details and was reported earlier.
