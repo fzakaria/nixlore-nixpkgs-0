@@ -1,15 +1,35 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/32] [Backport release-25.05] dprint-plugins: update all plugins (#454850)
-Date: Fri, 24 Oct 2025 11:00:24 +0000
-Message-ID: <455195.patch.d5648ca7f1ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/32] nixos/librenms: update config cache
+Date: Fri, 24 Oct 2025 11:00:25 +0000
+Message-ID: <455195.patch.6dc1b1ed0fee@nixpkgs.nixlore.dev>
 In-Reply-To: <455195@nixpkgs.nixlore.dev>
 References: <455195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455195/commits/d5648ca7f1bae7eb75a1022b938abafac19510be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455195/commits/6dc1b1ed0feebfd255feb6c61c0163cd53cd9100
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d5648ca7f1bae7eb75a1022b938abafac19510be is a merge and has no patch of its own.]
+otherwise any change to .env is never reflected.
+
+(cherry picked from commit 1119d225de6747ee87b3674ae4e67b1a8e8fabb0)
+---
+ nixos/modules/services/monitoring/librenms.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
+index 43e5299cbdd6..4c0ed808a66d 100644
+--- a/nixos/modules/services/monitoring/librenms.nix
++++ b/nixos/modules/services/monitoring/librenms.nix
+@@ -668,6 +668,9 @@ in
+           ${artisanWrapper}/bin/librenms-artisan optimize
+           echo "${package}" > ${cfg.dataDir}/package
+         fi
++
++        # to make sure to not read an outdated .env file
++        ${artisanWrapper}/bin/librenms-artisan config:cache
+       '';
+     };
+ 
