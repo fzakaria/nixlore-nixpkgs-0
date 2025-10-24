@@ -1,57 +1,54 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melonDS: drop qt 6.10 patch
-Date: Fri, 24 Oct 2025 10:37:37 +0000
-Message-ID: <455193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melonDS: drop qt 6.10 patch
+Date: Fri, 24 Oct 2025 10:37:38 +0000
+Message-ID: <455193.patch.e0472106fdd9@nixpkgs.nixlore.dev>
+In-Reply-To: <455193@nixpkgs.nixlore.dev>
+References: <455193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455193/commits/e0472106fdd973dacd3850f31b5702fe1b9a7695
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is no longer necessary since building with qt 6.10 was fixed upstream.
-
-The `melonDS` version in `nixpkgs` already has the necessary changes, so it doesn't need a version bump.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch | 15 ---------------
+ pkgs/by-name/me/melonDS/package.nix             |  2 --
+ 2 files changed, 17 deletions(-)
+ delete mode 100644 pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455193
-base-commit: bd852e8bea6573acae09aa4346b372a1b7b82088
+diff --git a/pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch b/pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch
+deleted file mode 100644
+index a7138372240e..000000000000
+--- a/pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/src/frontend/qt_sdl/CMakeLists.txt b/src/frontend/qt_sdl/CMakeLists.txt
+-index 1afa856f..dcd36f84 100644
+---- a/src/frontend/qt_sdl/CMakeLists.txt
+-+++ b/src/frontend/qt_sdl/CMakeLists.txt
+-@@ -65,6 +65,10 @@ option(USE_QT6 "Use Qt 6 instead of Qt 5" ON)
+- if (USE_QT6)
+-     find_package(Qt6 COMPONENTS Core Gui Widgets Network Multimedia OpenGL OpenGLWidgets Svg REQUIRED)
+-     set(QT_LINK_LIBS Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Multimedia Qt6::OpenGL Qt6::OpenGLWidgets)
+-+    if(Qt6Gui_VERSION VERSION_GREATER_EQUAL "6.10")
+-+        find_package(Qt6 COMPONENTS GuiPrivate REQUIRED)
+-+        list(APPEND QT_LINK_LIBS Qt6::GuiPrivate)
+-+    endif()
+- else()
+-     find_package(Qt5 COMPONENTS Core Gui Widgets Network Multimedia Svg REQUIRED)
+-     set(QT_LINK_LIBS Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Network Qt5::Multimedia)
+diff --git a/pkgs/by-name/me/melonDS/package.nix b/pkgs/by-name/me/melonDS/package.nix
+index bde7555c6e54..831f12648b4e 100644
+--- a/pkgs/by-name/me/melonDS/package.nix
++++ b/pkgs/by-name/me/melonDS/package.nix
+@@ -38,8 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-04Wr7xUwz6Q9JDiEfTQh6Vx5q71dFVI9rScIpt6ywGY=";
+   };
+ 
+-  patches = [ ./fix-build-qt-6.10.patch ];
+-
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules
