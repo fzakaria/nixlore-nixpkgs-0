@@ -1,38 +1,123 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ifstate: 2.0.2 -> 1.13.9
-Date: Fri, 24 Oct 2025 20:22:04 +0000
-Message-ID: <455355.patch.83bdf78b4a50@nixpkgs.nixlore.dev>
-In-Reply-To: <455355@nixpkgs.nixlore.dev>
-References: <455355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: skip crashing test
+Date: Fri, 24 Oct 2025 20:22:14 +0000
+Message-ID: <455351.c3444782152@nixpkgs.nixlore.dev>
+In-Reply-To: <455351@nixpkgs.nixlore.dev>
+References: <455351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455355/commits/83bdf78b4a5060be2b3e58fdcebacdd31240ea07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455351#issuecomment-3444782152
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/if/ifstate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
-index e4ff233e07da..3036445f4559 100644
---- a/pkgs/by-name/if/ifstate/package.nix
-+++ b/pkgs/by-name/if/ifstate/package.nix
-@@ -14,13 +14,13 @@
- }:
- 
- let
--  version = "2.0.2";
-+  version = "1.13.9";
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "liske";
-     repo = "ifstate";
-     tag = version;
--    hash = "sha256-ghl2EVSum8KOh9wpFkrLGeIii2cj0a2+yOa48/JwFRk=";
-+    hash = "sha256-sIGuA9Dsl95OECna6/E4oYgH6L8mCUuM1te7n5XRxlM=";
-   };
-   docs = stdenv.mkDerivation {
-     pname = "ifstate-docs";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455351`
+Commit: `e30ba0572fdb2f8294a5bb05050a5591f7cfbfac`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.orange-widget-base
+- python312Packages.orange-widget-base.dist
+- python313Packages.orange-widget-base
+- python313Packages.orange-widget-base.dist
+
+  :x: 4 packages failed to build:
+
+- python312Packages.fmpy
+- python312Packages.fmpy.dist
+- python313Packages.fmpy
+- python313Packages.fmpy.dist
+
+  :white_check_mark: 35 packages built:
+
+- cfclient
+- cfclient.dist
+- gnss-sdr
+- gnuradio
+- gnuradioPackages.bladeRF
+- gnuradioPackages.fosphor
+- gnuradioPackages.lora_sdr
+- gnuradioPackages.lora_sdr.dev
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- hifiscan
+- hifiscan.dist
+- inkcut
+- inkcut.dist
+- inkscape-extensions.inkcut
+- opcua-client-gui
+- opcua-client-gui.dist
+- python312Packages.enamlx
+- python312Packages.enamlx.dist
+- python312Packages.pglive
+- python312Packages.pglive.dist
+- python312Packages.pyqtgraph
+- python312Packages.pyqtgraph.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python313Packages.enamlx
+- python313Packages.enamlx.dist
+- python313Packages.pglive
+- python313Packages.pglive.dist
+- python313Packages.pyqtgraph
+- python313Packages.pyqtgraph.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- qradiolink
+- trunk-recorder
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.orange-widget-base
+- python312Packages.orange-widget-base.dist
+- python313Packages.orange-widget-base
+- python313Packages.orange-widget-base.dist
+
+  :white_check_mark: 35 packages built:
+
+- cfclient
+- cfclient.dist
+- gnss-sdr
+- gnuradio
+- gnuradioPackages.bladeRF
+- gnuradioPackages.fosphor
+- gnuradioPackages.lora_sdr
+- gnuradioPackages.lora_sdr.dev
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- hifiscan
+- hifiscan.dist
+- inkcut
+- inkcut.dist
+- inkscape-extensions.inkcut
+- opcua-client-gui
+- opcua-client-gui.dist
+- python312Packages.enamlx
+- python312Packages.enamlx.dist
+- python312Packages.pglive
+- python312Packages.pglive.dist
+- python312Packages.pyqtgraph
+- python312Packages.pyqtgraph.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python313Packages.enamlx
+- python313Packages.enamlx.dist
+- python313Packages.pglive
+- python313Packages.pglive.dist
+- python313Packages.pyqtgraph
+- python313Packages.pyqtgraph.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- qradiolink
+- trunk-recorder
