@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirpstack-rest-api: 4.14.1 -> 4.15.0
-Date: Fri, 24 Oct 2025 06:33:47 +0000
-Message-ID: <453611.merged.1761287627@nixpkgs.nixlore.dev>
-In-Reply-To: <453611@nixpkgs.nixlore.dev>
-References: <453611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiohttp: 3.13.0 -> 3.13.1
+Date: Fri, 24 Oct 2025 07:04:13 +0000
+Message-ID: <453680.c3441412486@nixpkgs.nixlore.dev>
+In-Reply-To: <453680@nixpkgs.nixlore.dev>
+References: <453680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453611
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453680#issuecomment-3441412486
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d58f5213a11123fde226b943edb2e9ca03c44951.
+@dotlambda @mweinelt backports-zstd is broken
+```
+error: hash mismatch in fixed-output derivation '/nix/store/xfa579d8c2ch3vzglip985dn5nbsvmps-source.drv':
+         specified: sha256-MRtj40vjCPtV9/RDgun/APzva4lv+TnXeBKD9RNlkII=
+            got:    sha256-PNM/iaj4r2M1IYh6RDRVMm4gn/UMHqlxnI5Lh4DTRmQ=
+```
