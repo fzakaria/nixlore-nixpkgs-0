@@ -1,37 +1,40 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.ufmt: skip tests broken by click update
-Date: Fri, 24 Oct 2025 14:15:21 +0000
-Message-ID: <455249.patch.644dcf5ebb3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ufmt: move to by-name
+Date: Fri, 24 Oct 2025 14:15:22 +0000
+Message-ID: <455249.patch.032a192de691@nixpkgs.nixlore.dev>
 In-Reply-To: <455249@nixpkgs.nixlore.dev>
 References: <455249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455249/commits/644dcf5ebb3b7d4c56d698abd32cf170271fe78d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455249/commits/032a192de6910eba9b12ed520ca9b7eaa2861264
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/448189
 ---
- pkgs/development/python-modules/ufmt/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/uf/ufmt/package.nix | 1 +
+ pkgs/top-level/all-packages.nix  | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/uf/ufmt/package.nix
 
-diff --git a/pkgs/development/python-modules/ufmt/default.nix b/pkgs/development/python-modules/ufmt/default.nix
-index 91e01ec1beff..2b1e370f697d 100644
---- a/pkgs/development/python-modules/ufmt/default.nix
-+++ b/pkgs/development/python-modules/ufmt/default.nix
-@@ -37,6 +37,13 @@ buildPythonPackage rec {
-     hash = "sha256-oEvvXUju7qne3pCwnrckplMs0kBJavB669qieXJZPKw=";
+diff --git a/pkgs/by-name/uf/ufmt/package.nix b/pkgs/by-name/uf/ufmt/package.nix
+new file mode 100644
+index 000000000000..6c1728c35114
+--- /dev/null
++++ b/pkgs/by-name/uf/ufmt/package.nix
+@@ -0,0 +1 @@
++{ python3Packages }: with python3Packages; toPythonApplication ufmt
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a65617f48b5d..01f43f329f73 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4204,8 +4204,6 @@ with pkgs;
+     libjpeg_turbo = libjpeg_turbo.override { enableJava = true; };
    };
  
-+  # Broken since click was updated to 8.2.1 in https://github.com/NixOS/nixpkgs/pull/448189
-+  # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
-+  postPatch = ''
-+    substituteInPlace ufmt/tests/__init__.py \
-+      --replace-fail "from .cli import CliTest" ""
-+  '';
-+
-   build-system = [ flit-core ];
- 
-   dependencies = [
+-  ufmt = with python3Packages; toPythonApplication ufmt;
+-
+   unbound-with-systemd = unbound.override {
+     withSystemd = true;
+   };
