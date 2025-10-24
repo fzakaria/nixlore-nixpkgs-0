@@ -1,36 +1,26 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcon: fix build with cmake4
-Date: Fri, 24 Oct 2025 00:23:16 +0000
-Message-ID: <455076.patch.552cc19b4e6f@nixpkgs.nixlore.dev>
-In-Reply-To: <455076@nixpkgs.nixlore.dev>
-References: <455076@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qtbase - materialgram & telegram-desktop & more packages on darwin
+Date: Fri, 24 Oct 2025 00:23:21 +0000
+Message-ID: <455059.c3440045809@nixpkgs.nixlore.dev>
+In-Reply-To: <455059@nixpkgs.nixlore.dev>
+References: <455059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455076/commits/552cc19b4e6f66b02aad0c8a243aee50a1970cbf
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455059#issuecomment-3440045809
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rcon/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+wayland is introduced by qtbase.
+Note for maintainers (qtbase):
+@NickCao @LunNova
+```
 
-diff --git a/pkgs/by-name/rc/rcon/package.nix b/pkgs/by-name/rc/rcon/package.nix
-index 48fd4373a3f8..813c63b646e0 100644
---- a/pkgs/by-name/rc/rcon/package.nix
-+++ b/pkgs/by-name/rc/rcon/package.nix
-@@ -33,6 +33,13 @@ stdenv.mkDerivation rec {
-     pcre
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 3.1)" "cmake_minimum_required(VERSION 3.10)"
-+    substituteInPlace tests/CMakeLists.txt \
-+      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/n0la/rcon";
-     description = "Source RCON client for command line";
+         nix log /nix/store/58bfa8b8fs6qwrs2qqwhd4kh7c9zwxzc-wayland-1.24.0.drv
+error: Cannot build '/nix/store/iyql8psz0p6f6rvs1icpf26467l0jdfn-qtbase-6.10.0.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/5d6isdq2609gj01flm0y8zsdkrb1448a-qtbase-6.10.0
+         /nix/store/83jq4xnghz8vjgncwa88ndgy2qy6phmf-qtbase-6.10.0-dev
+```
