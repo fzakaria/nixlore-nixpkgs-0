@@ -1,15 +1,19 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ly_1.1.2_=E2=86=92_1.2.0?=
-Date: Fri, 24 Oct 2025 09:28:51 +0000
-Message-ID: <454920.c3442100286@nixpkgs.nixlore.dev>
-In-Reply-To: <454920@nixpkgs.nixlore.dev>
-References: <454920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubertooth: fix build with cmake4
+Date: Fri, 24 Oct 2025 09:48:14 +0000
+Message-ID: <454686.r3375455508@nixpkgs.nixlore.dev>
+In-Reply-To: <454686@nixpkgs.nixlore.dev>
+References: <454686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454920#issuecomment-3442100286
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454686#pullrequestreview-3375455508
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closed by  #454744
+Approved.
+
+Thanks!
+
+Reviewed-by: oxzi <oxzi@users.noreply.github.com>
