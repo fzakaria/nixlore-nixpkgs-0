@@ -1,24 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos-rebuild-ng: support using nix-output-monitor
-Date: Fri, 24 Oct 2025 22:38:23 +0000
-Message-ID: <455383.r3379106381@nixpkgs.nixlore.dev>
-In-Reply-To: <455383@nixpkgs.nixlore.dev>
-References: <455383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: unconditionally add .override
+Date: Fri, 24 Oct 2025 22:39:28 +0000
+Message-ID: <455362.c3445128651@nixpkgs.nixlore.dev>
+In-Reply-To: <455362@nixpkgs.nixlore.dev>
+References: <455362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455383#pullrequestreview-3379106381
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455362#issuecomment-3445128651
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> However, the very first commit of #271762, which this PR unblocked, fixes the eval issue again and was merged soon after.
 
-Did just a very high look at this, but there is a bunch of controversial changes:
+> `staging` contains the breaking commit but not yet the fixing one
 
-- It seems that now this always run the reexec code, while the original version this is conditionally enabled on purpose (we disable this if the user runs `nixos-rebuild-ng` standalone, i.e., not as part of NixOS, because reexec can do the wrong thing in those cases)
-- There is some undocumented changes in behavior, like printing help instead of the manpage
-- Hardcoding binary names to be patched later. This seems bad because we will need to update the patch every time we need to add a new executable
-- Not sure why we need to split the package in 3 files? I like the split between tests and the main package, but anything else seems unnecessary
+c4e3b67afb2508d5e174ed2ea3c5e339cfd37e9b adds an earlier `// { override }`, but _keeps_ the problematic one outer `// optionalAttrs (f ? override) { override }` fixed by this PR. I assume that the earlier fixed `// { override }` is giving nix a way to optimize away the strictness, or at least avoid the symptoms _caused_ by the strictness. So it makes sense that c4e3b67afb2508d5e174ed2ea3c5e339cfd37e9b would "resolve" or at least "mask" the issue.
 
-In general this PR just seems to be trying to many things at once. To get it to a mergeable state I would recommend trying to focus in either introducing `nix-output-monitor` or refactoring the code. But even them I would prefer for us to talk before doing bigger refactoring, there is a reason a few things are the way they are.
+Thanks both for your thorough investigation, analysis, fixes, improvements, etc!
+
+I'll merge this now, as it is an objectively good patch. Even if c4e3b67afb2508d5e174ed2ea3c5e339cfd37e9b means we won't see any changes _in practice_ with modern nix implementations, it's still good to remove unnecessary potential strictness from the code.
