@@ -1,64 +1,31 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ocamlPackages.magic-trace: fix platforms
-Date: Fri, 24 Oct 2025 11:54:39 +0000
-Message-ID: <455216.patch.1360493b853d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocamlPackages.tls-eio: fix test on darwin
+Date: Fri, 24 Oct 2025 11:54:40 +0000
+Message-ID: <455216.patch.a3330d2d6c56@nixpkgs.nixlore.dev>
 In-Reply-To: <455216@nixpkgs.nixlore.dev>
 References: <455216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455216/commits/1360493b853d4df2cbddcc5834deebf3bed742be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455216/commits/a3330d2d6c56cc18f68f961ffd543c0d0a887afa
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/magic-trace/default.nix         | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/tls/eio.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/magic-trace/default.nix b/pkgs/development/ocaml-modules/magic-trace/default.nix
-index 8bf19a921081..4debd6a5994c 100644
---- a/pkgs/development/ocaml-modules/magic-trace/default.nix
-+++ b/pkgs/development/ocaml-modules/magic-trace/default.nix
-@@ -18,7 +18,7 @@
-   zstandard ? null,
- }:
+diff --git a/pkgs/development/ocaml-modules/tls/eio.nix b/pkgs/development/ocaml-modules/tls/eio.nix
+index ef32131a26b1..f04129b6d26b 100644
+--- a/pkgs/development/ocaml-modules/tls/eio.nix
++++ b/pkgs/development/ocaml-modules/tls/eio.nix
+@@ -17,6 +17,8 @@ buildDunePackage {
  
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "magic-trace";
-   version = "1.2.4";
+   minimalOCamlVersion = "5.0";
  
-@@ -27,13 +27,14 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "janestreet";
-     repo = "magic-trace";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-LkhnlOd5rI8cbOYbVqrkRJ2qTcRn3Zzl6GjQEdjBjVA=";
-   };
- 
-   nativeBuildInputs = [
-     ocaml-crunch
-   ];
++  __darwinAllowLocalNetworking = true;
 +
-   buildInputs = [
-     angstrom
-     async
-@@ -50,10 +51,12 @@ buildDunePackage rec {
-     zstandard
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Collects and displays high-resolution traces of what a process is doing";
--    license = licenses.mit;
--    maintainers = [ maintainers.alizter ];
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.alizter ];
-     homepage = "https://github.com/janestreet/magic-trace";
-+    platforms = lib.platforms.linux;
-+    mainProgram = "magic-trace";
-   };
--}
-+})
+   doCheck = true;
+   nativeCheckInputs = [
+     mdx.bin
