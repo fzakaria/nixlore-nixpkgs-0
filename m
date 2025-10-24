@@ -1,17 +1,20 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeycomb-refinery: fix redis test timeout
-Date: Fri, 24 Oct 2025 22:37:57 +0000
-Message-ID: <455381.r3379105625@nixpkgs.nixlore.dev>
-In-Reply-To: <455381@nixpkgs.nixlore.dev>
-References: <455381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] batman-adv: 2025.3 -> 2025.4
+Date: Fri, 24 Oct 2025 22:38:02 +0000
+Message-ID: <455386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455381#pullrequestreview-3379105625
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #455255.
 
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455386
+base-commit: 57f0061dc756d3adbf3a628a0b665035d607839a
