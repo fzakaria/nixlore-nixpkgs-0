@@ -1,19 +1,25 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marl: fix build with cmake4
-Date: Fri, 24 Oct 2025 22:21:15 +0000
-Message-ID: <454541.r3379082531@nixpkgs.nixlore.dev>
-In-Reply-To: <454541@nixpkgs.nixlore.dev>
-References: <454541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.fenics-dolfinx: 0.9.0.post1 -> 0.10.0.post1
+Date: Fri, 24 Oct 2025 22:34:38 +0000
+Message-ID: <454312.rc2462159256@nixpkgs.nixlore.dev>
+In-Reply-To: <454312.patch.a938e2f7ea6c@nixpkgs.nixlore.dev>
+References: <454312@nixpkgs.nixlore.dev> <454312.patch.a938e2f7ea6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454541#pullrequestreview-3379082531
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454312#discussion_r2462159256
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/fenics-ffcx/default.nix b/pkgs/development/python-modules/fenics-ffcx/default.nix
+> @@ -42,6 +43,11 @@ buildPythonPackage rec {
+>      fenics-basix
+>    ];
+>  
+> +  # cffi need propagate gcc/clang to python-env
+> +  propagatedBuildInputs = [
+> +    (toPythonModule python.stdenv.cc)
+> +  ];
 
-Diff and nixpkgs-review LGTM.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+What's this about? Why do other packages using cffi not need this?
