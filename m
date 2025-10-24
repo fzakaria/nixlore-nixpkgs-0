@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestro: 2.0.3 -> 2.0.6
-Date: Fri, 24 Oct 2025 19:12:15 +0000
-Message-ID: <451843.merged.1761333135@nixpkgs.nixlore.dev>
-In-Reply-To: <451843@nixpkgs.nixlore.dev>
-References: <451843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melange: 0.31.6 -> 0.31.8
+Date: Fri, 24 Oct 2025 23:20:52 +0000
+Message-ID: <452040.r3379160560@nixpkgs.nixlore.dev>
+In-Reply-To: <452040@nixpkgs.nixlore.dev>
+References: <452040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451843
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452040#pullrequestreview-3379160560
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f4eeaaafab6cade1d5170d7c8e851a76d60338.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
