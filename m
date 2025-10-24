@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.coverage: 7.10.7 -> 7.11.0
-Date: Fri, 24 Oct 2025 00:27:15 +0000
-Message-ID: <454759.merged.1761265635@nixpkgs.nixlore.dev>
-In-Reply-To: <454759@nixpkgs.nixlore.dev>
-References: <454759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: 2025.09.17 -> 2025.10.17
+Date: Fri, 24 Oct 2025 00:33:49 +0000
+Message-ID: <454873.r3373695984@nixpkgs.nixlore.dev>
+In-Reply-To: <454873@nixpkgs.nixlore.dev>
+References: <454873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454759
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454873#pullrequestreview-3373695984
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f05aa9c921004e5dc9ba9f18ed0ed8318b3dc37b.
+Approved.
+
+Reviewed-by: gracicot <gracicot@users.noreply.github.com>
