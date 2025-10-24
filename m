@@ -1,19 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megaglest: fix build with cmake4
-Date: Fri, 24 Oct 2025 18:40:11 +0000
-Message-ID: <454575.r3378343012@nixpkgs.nixlore.dev>
-In-Reply-To: <454575@nixpkgs.nixlore.dev>
-References: <454575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glaze: 6.0.0 -> 6.0.1
+Date: Fri, 24 Oct 2025 20:06:32 +0000
+Message-ID: <454567.r3378672179@nixpkgs.nixlore.dev>
+In-Reply-To: <454567@nixpkgs.nixlore.dev>
+References: <454567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454575#pullrequestreview-3378343012
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454567#pullrequestreview-3378672179
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and runs on `aarch64-linux`
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
