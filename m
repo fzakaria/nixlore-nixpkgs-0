@@ -1,20 +1,15 @@
-From: "Pleune" <Pleune@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.12-rapidocr-onnxruntime
-Date: Fri, 24 Oct 2025 05:22:15 +0000
-Message-ID: <439898.c3441105166@nixpkgs.nixlore.dev>
-In-Reply-To: <439898@nixpkgs.nixlore.dev>
-References: <439898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jportaudio: init at 0-unstable-2025-10-24
+Date: Fri, 24 Oct 2025 07:24:31 +0000
+Message-ID: <439674.c3441499766@nixpkgs.nixlore.dev>
+In-Reply-To: <439674@nixpkgs.nixlore.dev>
+References: <439674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439898#issuecomment-3441105166
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439674#issuecomment-3441499766
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mean the `doCheck = false` introduced [here](https://github.com/wrvsrx/nixpkgs/commit/f36ece2a4790ef1862708d33aa32c88f77e9bd30) when we bumped to v2.x?
-
-Otherwise, I am not seeing additional tests disabled tests in the old versions of rapidocr-onnxruntime. Running into this now with open-webui build failing.
-
-edit: Oh, deja-vu... I had once submitted this patch https://github.com/NixOS/nixpkgs/pull/382920/files
-I think we should apply this to the old v1.4.4 package now.
+Is it necessary to build the .jar file as well? I have checked a few repositories (most notably lr2oraja and beatoraja, along with smaller repos) on GitHub and they all seem to bundle their own `jportaudio.jar` file. I have opened #439674 which packages jportaudio as well before I found this PR and it works well with lr2oraja-endlessdream
