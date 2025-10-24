@@ -1,45 +1,20 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "MFJoyBoy" <MFJoyBoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.88.4 -> 1.90.2
-Date: Fri, 24 Oct 2025 16:57:37 +0000
-Message-ID: <455296.patch.bdcf5f77404c@nixpkgs.nixlore.dev>
-In-Reply-To: <455296@nixpkgs.nixlore.dev>
-References: <455296@nixpkgs.nixlore.dev>
+Subject: Re: Online installation?
+Date: Fri, 24 Oct 2025 16:57:57 +0000
+Message-ID: <455283.c3444084116@nixpkgs.nixlore.dev>
+In-Reply-To: <455283@nixpkgs.nixlore.dev>
+References: <455283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455296/commits/bdcf5f77404cfbe6eb284e8a23c41c97a3cb26d5
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455283#issuecomment-3444084116
+X-GitHub-Login: MFJoyBoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://tailscale.com/changelog#2025-10-24
----
- pkgs/by-name/ta/tailscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+well i tried on real hardware and it failed me 
+i downloaded latest version which is:
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index d74d12f85971..ec9b9f06f8fc 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -24,7 +24,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tailscale";
--  version = "1.88.4";
-+  version = "1.90.2";
- 
-   outputs = [
-     "out"
-@@ -35,10 +35,10 @@ buildGoModule (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fzJwRTB2U2GuLmv1XUSMLnhyLlp+4kGorLGAvRVjDqw=";
-+    hash = "sha256-GToL03vH0/H6p3IN/UgFijlbonZ+48asr/XqzGQ0px4=";
-   };
- 
--  vendorHash = "sha256-8aE6dWMkTLdWRD9WnLVSzpOQQh61voEnjZAJHtbGCSs=";
-+  vendorHash = "sha256-rV3C2Vi48FCifGt58OdEO4+Av0HRIs8sUJVvp/gEBLw=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+> nixos-graphical-25.05.811621.c8aa8cc00a5c-x86_64-linux.iso
+
+i reboot my system, used gnome desktop installer, done partitioning, start installation and it stuck at 46% :(
