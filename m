@@ -1,21 +1,17 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "Loomeh" <Loomeh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-storagebox-exporter: 0-unstable-2025-07-28 -> 1.0.0
-Date: Fri, 24 Oct 2025 12:05:17 +0000
-Message-ID: <454363.c3442786275@nixpkgs.nixlore.dev>
-In-Reply-To: <454363@nixpkgs.nixlore.dev>
-References: <454363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libresplit: 0-unstable-2025-10-15 -> 0-unstable-2025-11-11
+Date: Fri, 24 Oct 2025 12:12:54 +0000
+Message-ID: <454352.c3442815263@nixpkgs.nixlore.dev>
+In-Reply-To: <454352@nixpkgs.nixlore.dev>
+References: <454352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454363#issuecomment-3442786275
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454352#issuecomment-3442815263
+X-GitHub-Login: Loomeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, thank you for the patch and the software itself :D
+Sorry for the hassle with the maintainer situation :(
 
-You're welcome. I'm always happy if people like and use my code :) 
-
-> PS. I made a typo on the meta.homepage field when I introduced the package (s/storage-/storagebox/), if you want to fix this in this PR feel free, otherwise I'll open a follow-up PR for this typo fix.
-
-Didn't catch that. Will take care of that
+We're progressing on this issue and should be able to report what's happening soon
