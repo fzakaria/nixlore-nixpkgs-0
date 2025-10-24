@@ -1,55 +1,60 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] odin4: init at 1.2.1-dc05e3ea
-Date: Fri, 24 Oct 2025 17:41:08 +0000
-Message-ID: <455311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] odin4: init at 1.2.1-dc05e3ea
+Date: Fri, 24 Oct 2025 17:41:09 +0000
+Message-ID: <455311.patch.13c60223cdd4@nixpkgs.nixlore.dev>
+In-Reply-To: <455311@nixpkgs.nixlore.dev>
+References: <455311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455311/commits/13c60223cdd449dc3d4f3005ced8f6a89664c293
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add odin4, a CLI-only Linux version of Odin3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
+ pkgs/by-name/od/odin4/package.nix | 34 +++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/od/odin4/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455311
-base-commit: 308a37390615ed78b9b4cc0dd651fccd61f233ae
+diff --git a/pkgs/by-name/od/odin4/package.nix b/pkgs/by-name/od/odin4/package.nix
+new file mode 100644
+index 000000000000..107e423ffebe
+--- /dev/null
++++ b/pkgs/by-name/od/odin4/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  autoPatchelfHook,
++}:
++stdenv.mkDerivation {
++  pname = "odin4";
++  version = "1.2.1-dc05e3ea";
++
++  src = fetchzip {
++    # https://xdaforums.com/t/official-samsung-odin-v4-1-2-1-dc05e3ea-for-linux.4453423/#post-86977569
++    url = "https://web.archive.org/web/20230225072710if_/https://forum.xda-developers.com/attachments/odin-zip.5629297/";
++    hash = "sha256-SoznK53UD/vblqeXBLRlkokaLJwhMZy7wqKufR0I8hI=";
++    extension = "zip";
++  };
++
++  nativeBuildInputs = [ autoPatchelfHook ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm555 -t $out/bin odin4
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Firmware flasher for Samsung devices";
++    license = lib.licenses.unfree;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ ungeskriptet ];
++    mainProgram = "odin4";
++  };
++}
