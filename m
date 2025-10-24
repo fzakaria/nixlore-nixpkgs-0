@@ -1,15 +1,19 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos no longer boots since kernel 6.17
-Date: Fri, 24 Oct 2025 00:40:05 +0000
-Message-ID: <449939.c3440111766@nixpkgs.nixlore.dev>
-In-Reply-To: <449939@nixpkgs.nixlore.dev>
-References: <449939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hadoop: fix build with cmake 4
+Date: Fri, 24 Oct 2025 01:20:25 +0000
+Message-ID: <449767.r3373820350@nixpkgs.nixlore.dev>
+In-Reply-To: <449767@nixpkgs.nixlore.dev>
+References: <449767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3440111766
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449767#pullrequestreview-3373820350
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im not sure if I'm having the same issue, but I'm also on nixos-unstable and I first noticed last week  (I'm not sure when it started) my luks prompt stopped showing when i started my laptop and it instead showed a blank black screen, but when an external monitor is plugged in the luks prompt shows correctly on the external monitor.
+Approved.
+
+This successfully builds for me on `x86_64-linux`; is there a particular reason this PR is still marked as draft?
+
+Reviewed-by: samestep <samestep@users.noreply.github.com>
