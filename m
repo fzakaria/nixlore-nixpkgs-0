@@ -1,27 +1,72 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-binstall: 1.15.7 -> 1.15.9, fix CVE-2025-62518, add versionCheckHook
-Date: Fri, 24 Oct 2025 18:55:58 +0000
-Message-ID: <455310.rc2461681031@nixpkgs.nixlore.dev>
-In-Reply-To: <455310.patch.b3c050b9c8de@nixpkgs.nixlore.dev>
-References: <455310@nixpkgs.nixlore.dev> <455310.patch.b3c050b9c8de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.paddlex: 3.1.4 -> 3.3.5
+Date: Fri, 24 Oct 2025 18:56:07 +0000
+Message-ID: <455321.c3444474569@nixpkgs.nixlore.dev>
+In-Reply-To: <455321@nixpkgs.nixlore.dev>
+References: <455321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455310#discussion_r2461681031
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455321#issuecomment-3444474569
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-> @@ -1,25 +1,35 @@
-> [...]
-> +    hash = "sha256-Veus7CAjnmBwHFL9/AS0EJe362HhenKBaETwwLNLn68=";
->    };
->  
-> -  cargoHash = "sha256-a9X8L4AZWhlcQ5lVo0I1GL2wpCjOClNuZLy+GwHJDcA=";
-> +  cargoPatches = [
-> +    (fetchpatch2 {
-> +      name = "CVE-2025-62518-fix";
-> +      url = "https://github.com/cargo-bins/cargo-binstall/commit/f79baa6f399256d19c79efb8e885ae5b3e2e6482.patch?full_index=1";
+## `nixpkgs-review` result
 
-Unmerged patches should be vendored into nixpkgs as they're more likely to disappear
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455321`
+Commit: `b8879e615acc63778b1c998ac8177ffa17a04551`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.paddleocr
+- python312Packages.paddleocr.dist
+- python312Packages.paddlex
+- python312Packages.paddlex.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
+- python313Packages.paddlex
+- python313Packages.paddlex.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.paddlex
+- python312Packages.paddlex.dist
+- python313Packages.paddlex
+- python313Packages.paddlex.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.paddleocr
+- python312Packages.paddleocr.dist
+- python312Packages.paddlex
+- python312Packages.paddlex.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
+- python313Packages.paddlex
+- python313Packages.paddlex.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.paddleocr
+- python312Packages.paddleocr.dist
+- python312Packages.paddlex
+- python312Packages.paddlex.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
+- python313Packages.paddlex
+- python313Packages.paddlex.dist
