@@ -1,15 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: unconditionally add .override
-Date: Fri, 24 Oct 2025 22:43:54 +0000
-Message-ID: <455362.merged.1761345834@nixpkgs.nixlore.dev>
-In-Reply-To: <455362@nixpkgs.nixlore.dev>
-References: <455362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] buildPython*: unconditionally add .override
+Date: Fri, 24 Oct 2025 22:44:47 +0000
+Message-ID: <455389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455362
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455389
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19144d4eea7ea12d55fe47eb48750d08e1e5eecf.
+Bot-based backport to `release-25.05`, triggered by a label in #455362.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455389
+base-commit: 57f0061dc756d3adbf3a628a0b665035d607839a
