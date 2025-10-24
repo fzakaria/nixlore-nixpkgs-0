@@ -1,13 +1,13 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] bat-extras: 2024.08.24 -> 2024.08.24-unstable-2025-02-22
-Date: Fri, 24 Oct 2025 15:18:47 +0000
-Message-ID: <454542.rc2460992957@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 15:21:23 +0000
+Message-ID: <454542.rc2461004631@nixpkgs.nixlore.dev>
 In-Reply-To: <454542.rc2460499536@nixpkgs.nixlore.dev>
 References: <454542@nixpkgs.nixlore.dev> <454542.rc2460499536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454542#discussion_r2460992957
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454542#discussion_r2461004631
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ]
 > +  ++ lib.optional stdenv.hostPlatform.isDarwin [
 
-Good catch!
+Done, thanks!
