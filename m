@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prettier: adds lots of junk to Nix profile
-Date: Fri, 24 Oct 2025 15:38:03 +0000
-Message-ID: <453920.closed.1761320283@nixpkgs.nixlore.dev>
-In-Reply-To: <453920@nixpkgs.nixlore.dev>
-References: <453920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.10.7 -> 10.11.0
+Date: Fri, 24 Oct 2025 16:21:22 +0000
+Message-ID: <453777.c3443969955@nixpkgs.nixlore.dev>
+In-Reply-To: <453777@nixpkgs.nixlore.dev>
+References: <453777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453920
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453777#issuecomment-3443969955
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@pyrox0 oh wow that was a bit too fast a merge, in my opinion… Even if we didn't have a solution for the check, no-one had time to respond, and I still wanted to polish the release note text…
