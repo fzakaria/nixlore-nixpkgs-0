@@ -1,56 +1,173 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] various: migrate pkgs/games to by-name/
-Date: Fri, 24 Oct 2025 23:58:06 +0000
-Message-ID: <455402@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/22] linthesia: modernize, move to by-name/
+Date: Fri, 24 Oct 2025 23:58:07 +0000
+Message-ID: <455402.patch.8435c2e68443@nixpkgs.nixlore.dev>
+In-Reply-To: <455402@nixpkgs.nixlore.dev>
+References: <455402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402/commits/8435c2e684435148db19937640f66e36174f5f94
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My quest to migrate by-name/ bit by bit continues.
-
-This is almost everything, I kinda ran out of energy to do the last of it, but I wanted to get this in. Should be zero rebuilds. (plus I learned how to run CI locally :tada:)
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/linthesia/package.nix | 63 +++++++++++++++++++++++++++
+ pkgs/games/linthesia/default.nix      | 63 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 -
+ 3 files changed, 63 insertions(+), 65 deletions(-)
+ create mode 100644 pkgs/by-name/li/linthesia/package.nix
+ delete mode 100644 pkgs/games/linthesia/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455402
-base-commit: 66c05d9ff3bf9bfdea924a0e6c42e4071cb29974
+diff --git a/pkgs/by-name/li/linthesia/package.nix b/pkgs/by-name/li/linthesia/package.nix
+new file mode 100644
+index 000000000000..013366e8ff40
+--- /dev/null
++++ b/pkgs/by-name/li/linthesia/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  SDL2,
++  SDL2_image,
++  SDL2_ttf,
++  alsa-lib,
++  fetchFromGitHub,
++  glibmm,
++  gtk3,
++  libGL,
++  libGLU,
++  meson,
++  ninja,
++  pkg-config,
++  python3,
++  sqlite,
++  stdenv,
++  wrapGAppsHook3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "linthesia";
++  version = "unstable-2023-05-23";
++
++  src = fetchFromGitHub {
++    owner = "linthesia";
++    repo = "linthesia";
++    rev = "1f2701241f8865c2f5c14a97b81ae64884cf0396";
++    hash = "sha256-3uPcpDUGtAGW9q/u8Cn+0bNqikII1Y/a0PKARW/5nao=";
++  };
++
++  postPatch = ''
++    patchShebangs meson_post_install.py
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    python3
++    wrapGAppsHook3
++  ];
++  buildInputs = [
++    libGL
++    libGLU
++    alsa-lib
++    glibmm
++    sqlite
++    SDL2
++    SDL2_ttf
++    SDL2_image
++    gtk3.out # icon cache
++  ];
++
++  meta = {
++    description = "Game of playing music using a MIDI keyboard following a MIDI file";
++    mainProgram = "linthesia";
++    inherit (finalAttrs.src.meta) homepage;
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = [ ];
++  };
++})
+diff --git a/pkgs/games/linthesia/default.nix b/pkgs/games/linthesia/default.nix
+deleted file mode 100644
+index a214c80b7792..000000000000
+--- a/pkgs/games/linthesia/default.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{
+-  lib,
+-  SDL2,
+-  SDL2_image,
+-  SDL2_ttf,
+-  alsa-lib,
+-  fetchFromGitHub,
+-  glibmm,
+-  gtk3,
+-  libGL,
+-  libGLU,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  python3,
+-  sqlite,
+-  stdenv,
+-  wrapGAppsHook3,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "linthesia";
+-  version = "unstable-2023-05-23";
+-
+-  src = fetchFromGitHub {
+-    owner = "linthesia";
+-    repo = "linthesia";
+-    rev = "1f2701241f8865c2f5c14a97b81ae64884cf0396";
+-    sha256 = "sha256-3uPcpDUGtAGW9q/u8Cn+0bNqikII1Y/a0PKARW/5nao=";
+-  };
+-
+-  postPatch = ''
+-    patchShebangs meson_post_install.py
+-  '';
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    python3
+-    wrapGAppsHook3
+-  ];
+-  buildInputs = [
+-    libGL
+-    libGLU
+-    alsa-lib
+-    glibmm
+-    sqlite
+-    SDL2
+-    SDL2_ttf
+-    SDL2_image
+-    gtk3.out # icon cache
+-  ];
+-
+-  meta = with lib; {
+-    description = "Game of playing music using a MIDI keyboard following a MIDI file";
+-    mainProgram = "linthesia";
+-    inherit (src.meta) homepage;
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e163d061a653..f085454caa53 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10012,8 +10012,6 @@ with pkgs;
+   libkrun-sev = libkrun.override { variant = "sev"; };
+   libkrun-tdx = libkrun.override { variant = "tdx"; };
+ 
+-  linthesia = callPackage ../games/linthesia/default.nix { };
+-
+   projecteur = libsForQt5.callPackage ../os-specific/linux/projecteur { };
+ 
+   lklWithFirewall = lkl.override { firewallSupport = true; };
