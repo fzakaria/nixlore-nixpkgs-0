@@ -1,15 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud-notify_push: automatically install notify_push nextcloud app
-Date: Fri, 24 Oct 2025 21:26:20 +0000
-Message-ID: <451501.c3444962277@nixpkgs.nixlore.dev>
-In-Reply-To: <451501@nixpkgs.nixlore.dev>
-References: <451501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird: correct document
+Date: Fri, 24 Oct 2025 21:35:51 +0000
+Message-ID: <451513.merged.1761341751@nixpkgs.nixlore.dev>
+In-Reply-To: <451513@nixpkgs.nixlore.dev>
+References: <451513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451501#issuecomment-3444962277
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451513
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed localy by https://github.com/NixOS/nixpkgs/pull/455371
+Merged into master as a029060ce2d1eda2bc1c8dfcd9e58d87339fd1e9.
