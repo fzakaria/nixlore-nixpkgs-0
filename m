@@ -1,55 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python313Packages.holidays: modernize
-Date: Fri, 24 Oct 2025 23:04:45 +0000
-Message-ID: <455393.patch.2f003f5be8b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.pyprobeplus: 1.1.1 -> 1.1.2
+Date: Fri, 24 Oct 2025 23:04:46 +0000
+Message-ID: <455393.patch.b14dabb63699@nixpkgs.nixlore.dev>
 In-Reply-To: <455393@nixpkgs.nixlore.dev>
 References: <455393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455393/commits/2f003f5be8b32857dc37659596656e8d176f5623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455393/commits/b14dabb63699291a8cc9fd56e039812a86c7a243
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/holidays/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Diff: https://github.com/pantherale0/pyprobeplus/compare/1.1.1...1.1.2
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index b83ebb22b8fc..fcf735dd999c 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -8,7 +8,6 @@
-   polib,
-   pytestCheckHook,
-   python-dateutil,
--  pythonOlder,
-   setuptools,
- }:
+Changelog: https://github.com/pantherale0/pyprobeplus/releases/tag/1.1.2
+---
+ pkgs/development/python-modules/pyprobeplus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyprobeplus/default.nix b/pkgs/development/python-modules/pyprobeplus/default.nix
+index 8e101a11d796..2e95175f44a3 100644
+--- a/pkgs/development/python-modules/pyprobeplus/default.nix
++++ b/pkgs/development/python-modules/pyprobeplus/default.nix
+@@ -9,14 +9,14 @@
  
-@@ -17,8 +16,6 @@ buildPythonPackage rec {
-   version = "0.83";
+ buildPythonPackage rec {
+   pname = "pyprobeplus";
+-  version = "1.1.1";
++  version = "1.1.2";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
-     owner = "vacanza";
-     repo = "python-holidays";
-@@ -57,12 +54,12 @@ buildPythonPackage rec {
+     owner = "pantherale0";
+     repo = "pyprobeplus";
+     tag = version;
+-    hash = "sha256-pD8o+Wb9X1yTMPh1eY1PwOc5KR2W5KoxDDQ/otHz6zI=";
++    hash = "sha256-CJbQs0xZHdXNPX71G1KrrHHV58gXaQsUHGcX9P8E+iY=";
+   };
  
-   pythonImportsCheck = [ "holidays" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Generate and work with holidays in Python";
-     homepage = "https://github.com/vacanza/python-holidays";
-     changelog = "https://github.com/vacanza/python-holidays/releases/tag/${src.tag}";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       fab
-       jluttine
-     ];
+   build-system = [ setuptools ];
