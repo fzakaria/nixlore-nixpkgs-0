@@ -1,15 +1,20 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.14.1 -> 0.14.2
-Date: Fri, 24 Oct 2025 09:37:19 +0000
-Message-ID: <455172.c3442142934@nixpkgs.nixlore.dev>
-In-Reply-To: <455172@nixpkgs.nixlore.dev>
-References: <455172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] owntone: 28.12 -> 29.0
+Date: Fri, 24 Oct 2025 09:37:25 +0000
+Message-ID: <455183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455172#issuecomment-3442142934
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455183
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.05`, triggered by a label in #452289.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455183
+base-commit: e7b2e554a77018dec2f259b782d062500c133d49
