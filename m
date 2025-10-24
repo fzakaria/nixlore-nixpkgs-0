@@ -1,39 +1,59 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/ceph: move to by-name
-Date: Fri, 24 Oct 2025 12:38:03 +0000
-Message-ID: <455186.r3376198936@nixpkgs.nixlore.dev>
-In-Reply-To: <455186@nixpkgs.nixlore.dev>
-References: <455186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bind: fix listenOnPort option
+Date: Fri, 24 Oct 2025 12:38:37 +0000
+Message-ID: <455222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455186#pullrequestreview-3376198936
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455222
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+PR #389406 removed `listenOnPort` and `listenOnIpv6Port` from the config file.
 
-Looks good to me, I left 2 minor comments, and will push a fix for them on top of this PR (that does not change the eval).
+Readded them in the config and also added a test.
 
-From my perspective this can me merged independent of whteher @benaryorg wants to implement those.
+## Things done
 
-I built it and tests pass.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-This PR indeed greatly reduces the diff to https://github.com/NixOS/nixpkgs/pull/443671, so it will make that one easier to review.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+**cc:** @spacekitteh
 
 ---
-
-Side remark: I noticed this output:
-
-```
-/nix/store/av6vjncjgylmdakdxgf2ni91vqmnd34z-wrap-python-hook/nix-support/setup-hook: line 84: warning: command substitution: ignored null byte in input
-Rewriting ELF>0Y@���@8@$#@@PPPSSH�>H�>�>�>�>q�q�@A@A@A..@ho@ho@ho���2h�sh�sh�s��\o�\o�\o@�\o�\o�\o  @ho@ho@hS�td�\o�\o�\o@P�td�OK�OK�OK��Q�tdR�td@ho@ho@ho�w�w/nix/store/daamdpmaz2vjvna55ccrc30qw3qb8h6d-glibc-2.40-66/lib/ld-linux-x86-64.so.2�h#!WKF!X�A�F7m`��\�H
-         Vz  M�M�]��7�R+BQ$y         3�J~�8�! to #!/nix/store/sm8xkb2i0b6dbsll92iyfavy0b0cw0p6-python3-3.11.14
-```
-
-That's independent from this PR, but might be good to understand why such binary gets rewritten to a text hashbang, or if this is due to my terminal, how that comes to be.
-
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/455222
+base-commit: 583c21d85932e16398451c574e53f10124224e3c
