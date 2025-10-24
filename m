@@ -1,51 +1,23 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppe: fix build with cmake 4
-Date: Fri, 24 Oct 2025 13:41:53 +0000
-Message-ID: <455096.c3443226983@nixpkgs.nixlore.dev>
-In-Reply-To: <455096@nixpkgs.nixlore.dev>
-References: <455096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: set withWayland to isLinux
+Date: Fri, 24 Oct 2025 13:42:04 +0000
+Message-ID: <455171.c3443227784@nixpkgs.nixlore.dev>
+In-Reply-To: <455171@nixpkgs.nixlore.dev>
+References: <455171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455096#issuecomment-3443226983
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455171#issuecomment-3443227784
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> ```
+> CMake Error: The following variables are used in this project, but they are set to NOTFOUND.
+> Please set them or make sure they are set and tested correctly in the CMake files:
+> FWNetwork
+>     linked by target "Network" in directory /nix/store/p8dkm0aadr4qjs825gk8fzkfspx84lid-qtbase-6.10.0/.build/qtbase-everywhere-src-6.10.0/src/network
+>     linked by target "QAppleNetworkInformationPlugin" in directory /nix/store/p8dkm0aadr4qjs825gk8fzkfspx84lid-qtbase-6.10.0/.build/qtbase-everywhere-src-6.10.0/src/plugins/networkinformatio>
+> ```
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 455096`
-Commit: [`1f81501af3a36cf200293cb5e3012b6fbd48f1a0`](https://github.com/NixOS/nixpkgs/commit/1f81501af3a36cf200293cb5e3012b6fbd48f1a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f81501af3a36cf200293cb5e3012b6fbd48f1a0..pull/455096/head))
-Merge: [`d3c5bb5f54dd79b6032ed18a9ab17dca93b1cebd`](https://github.com/NixOS/nixpkgs/commit/d3c5bb5f54dd79b6032ed18a9ab17dca93b1cebd)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18781344181
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cppe
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cppe
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cppe
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cppe
+I cannot figure out how to fix FWNetwork dependency error. wait for someone who knows darwin
