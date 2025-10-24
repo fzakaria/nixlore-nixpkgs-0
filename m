@@ -1,15 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/eval: fix eval report with formatting changes
-Date: Fri, 24 Oct 2025 15:41:42 +0000
-Message-ID: <455235.merged.1761320502@nixpkgs.nixlore.dev>
-In-Reply-To: <455235@nixpkgs.nixlore.dev>
-References: <455235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libminc: 2.4.06 -> 2.4.07
+Date: Fri, 24 Oct 2025 15:41:50 +0000
+Message-ID: <455267.r3377556559@nixpkgs.nixlore.dev>
+In-Reply-To: <455267@nixpkgs.nixlore.dev>
+References: <455267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455235
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455267#pullrequestreview-3377556559
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1456ff76eef8222a25d9bf80719073cceb619d6b.
+Approved.
+
+LGTM - failing packages are already broken mostly due to CMake4 update.
+
+CI has failed for reasons unrelated to this package, I think.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
