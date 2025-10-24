@@ -1,48 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.slixmpp: 1.11.0 -> 1.12.0
-Date: Fri, 24 Oct 2025 09:16:17 +0000
-Message-ID: <455177.patch.f8b6ec93b208@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.slixmpp: remove disabled
+Date: Fri, 24 Oct 2025 09:16:18 +0000
+Message-ID: <455177.patch.a84015a940f1@nixpkgs.nixlore.dev>
 In-Reply-To: <455177@nixpkgs.nixlore.dev>
 References: <455177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455177/commits/f8b6ec93b208690205463a49626338b4887faa87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455177/commits/a84015a940f1618305e0f206c84343cc4d19f723
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Remove the restriction on Python version for slixmpp.
 ---
- pkgs/development/python-modules/slixmpp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/slixmpp/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/slixmpp/default.nix b/pkgs/development/python-modules/slixmpp/default.nix
-index f297951a08b1..eebd1e6dabc9 100644
+index eebd1e6dabc9..ee478927da57 100644
 --- a/pkgs/development/python-modules/slixmpp/default.nix
 +++ b/pkgs/development/python-modules/slixmpp/default.nix
-@@ -18,14 +18,14 @@
+@@ -13,7 +13,6 @@
+   pytestCheckHook,
+   replaceVars,
+   rustPlatform,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "slixmpp";
--  version = "1.11.0";
-+  version = "1.12.0";
+@@ -21,8 +20,6 @@ buildPythonPackage rec {
+   version = "1.12.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
- 
+-  disabled = pythonOlder "3.9";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-hQxfOxlkpQdCWlGSdotZY6eHkJr6M3xkkRv4bR0urPM=";
-+    hash = "sha256-dGn23K9XQv1i4OZu5EfFM4p0UgwZgqcHhOe3kN7y/dU=";
-   };
- 
-   patches = [
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname src;
--    hash = "sha256-z0X9s36n1p31boxoe6Er0Ieirinaehoucsi89oDAS0c=";
-+    hash = "sha256-eKXQeZ2RLHsTZmYszws4fCHgeiSO9wsrRbPkVV1gqZY=";
-   };
- 
-   dependencies = [
+     hash = "sha256-dGn23K9XQv1i4OZu5EfFM4p0UgwZgqcHhOe3kN7y/dU=";
