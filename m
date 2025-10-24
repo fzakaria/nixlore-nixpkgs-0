@@ -1,60 +1,59 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyqtgraph: skip crashing test
-Date: Fri, 24 Oct 2025 20:00:03 +0000
-Message-ID: <455351.patch.e30ba0572fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <455351@nixpkgs.nixlore.dev>
-References: <455351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.68.0 -> 3.68.1
+Date: Fri, 24 Oct 2025 20:00:41 +0000
+Message-ID: <455278.r3378651621@nixpkgs.nixlore.dev>
+In-Reply-To: <455278@nixpkgs.nixlore.dev>
+References: <455278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455351/commits/e30ba0572fdb2f8294a5bb05050a5591f7cfbfac
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455278#pullrequestreview-3378651621
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyqtgraph/default.nix            | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
-index 7e4ba8303c7e..bb44eef839e6 100644
---- a/pkgs/development/python-modules/pyqtgraph/default.nix
-+++ b/pkgs/development/python-modules/pyqtgraph/default.nix
-@@ -20,7 +20,7 @@ in
- buildPythonPackage rec {
-   pname = "pyqtgraph";
-   version = "0.13.7";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyqtgraph";
-@@ -29,9 +29,9 @@ buildPythonPackage rec {
-     hash = "sha256-MUwg1v6oH2TGmJ14Hp9i6KYierJbzPggK59QaHSXHVA=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     scipy
-     pyopengl
-@@ -69,10 +69,15 @@ buildPythonPackage rec {
-       "test_rescaleData"
-     ];
- 
-+  disabledTestPaths = [
-+    # Segmentation fault
-+    "tests/test_qpainterpathprivate.py"
-+  ];
-+
-   meta = {
-     description = "Scientific Graphics and GUI Library for Python";
-     homepage = "https://www.pyqtgraph.org/";
--    changelog = "https://github.com/pyqtgraph/pyqtgraph/blob/master/CHANGELOG";
-+    changelog = "https://github.com/pyqtgraph/pyqtgraph/blob/${src.tag}/CHANGELOG";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [
+## `nixpkgs-review` result for [#455278](https://github.com/NixOS/nixpkgs/pull/455278)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455278`
+Commit: [`a02f8b117602b46fcaf0115919ed3c2f99ef9aa0`](https://github.com/NixOS/nixpkgs/commit/a02f8b117602b46fcaf0115919ed3c2f99ef9aa0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a02f8b117602b46fcaf0115919ed3c2f99ef9aa0..pull/455278/head))
+Merge: [`ea66f1f10cb58fe672f0badf70011f1d2518879e`](https://github.com/NixOS/nixpkgs/commit/ea66f1f10cb58fe672f0badf70011f1d2518879e)
+
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/18790317303
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+Reviewed-by: FKouhai <FKouhai@users.noreply.github.com>
