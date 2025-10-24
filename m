@@ -1,137 +1,94 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "somasis" <somasis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cegui: fix build with cmake 4
-Date: Fri, 24 Oct 2025 01:47:53 +0000
-Message-ID: <455100.patch.c4cc3fe926f4@nixpkgs.nixlore.dev>
-In-Reply-To: <455100@nixpkgs.nixlore.dev>
-References: <455100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-rounded-corners: add upstream patch for Qt >=6.10
+Date: Fri, 24 Oct 2025 01:48:55 +0000
+Message-ID: <455101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455100/commits/c4cc3fe926f4b35681afb2cf6111dc76903854d6
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455101
+X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ce/cegui/cmake-minimum-required.patch     | 96 +++++++++++++++++++
- pkgs/by-name/ce/cegui/package.nix             |  4 +
- 2 files changed, 100 insertions(+)
- create mode 100644 pkgs/by-name/ce/cegui/cmake-minimum-required.patch
+Without this, it fails to build:
+```text
+> -- Configuring done (11.6s)
+> CMake Error at src/CMakeLists.txt:28 (target_link_libraries):
+>   Target "kwin4_effect_shapecorners" links to:
+>
+>     Qt6::CorePrivate
+>
+>   but the target was not found.  Possible reasons include:
+>
+>     * There is a typo in the target name.
+>     * A find_package call is missing for an IMPORTED target.
+>     * An ALIAS target is missing.
+>
+>
+> 
+> CMake Error at src/kcm/CMakeLists.txt:17 (target_link_libraries):
+>   Target "kwin_shapecorners_config" links to:
+>
+>     Qt6::CorePrivate
+>
+>   but the target was not found.  Possible reasons include:
+>
+>     * There is a typo in the target name.
+>     * A find_package call is missing for an IMPORTED target.
+>     * An ALIAS target is missing.
+>
+>
+> 
+> -- Generating done (0.1s)
+> CMake Warning:
+>   Manually-specified variables were not used by the project:
+>
+>     CMAKE_C_COMPILER
+>     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+>     CMAKE_POLICY_DEFAULT_CMP0025
+>
+> 
+> CMake Generate step failed.  Build files cannot be regenerated correctly.
+For full logs, run 'nix log /nix/store/w1pcp9c9ji1yrfmm5cb30dkalkkwskhj-kde-rounded-corners-0.8.5.drv'.
+```
+## Things done
 
-diff --git a/pkgs/by-name/ce/cegui/cmake-minimum-required.patch b/pkgs/by-name/ce/cegui/cmake-minimum-required.patch
-new file mode 100644
-index 000000000000..244c8256683d
---- /dev/null
-+++ b/pkgs/by-name/ce/cegui/cmake-minimum-required.patch
-@@ -0,0 +1,96 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 16b26eac8..7bbdab0c7 100755
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -1,13 +1,13 @@
-+ ################################################################################
-+ # Top-level CMakeLists.txt file for Crazy Eddie's GUI System
-+ ################################################################################
-+-cmake_minimum_required(VERSION 3.1)
-++cmake_minimum_required(VERSION 3.10)
-+ if (POLICY CMP0017)
-+-    cmake_policy(SET CMP0017 OLD)
-++    cmake_policy(SET CMP0017 NEW)
-+ endif()
-+ 
-+ if (POLICY CMP0045)
-+-    cmake_policy(SET CMP0045 OLD)
-++    cmake_policy(SET CMP0045 NEW)
-+ endif()
-+ 
-+ if (APPLE AND NOT CMAKE_OSX_ARCHITECTURES)
-+@@ -112,7 +112,7 @@ if(NOT ${OGRE_FOUND})
-+ endif()
-+ if(${OGRE_FOUND})
-+     if (${OGRE_VERSION} VERSION_GREATER 1.11)
-+-        set(CMAKE_CXX_STANDARD 11)
-++        set(CMAKE_CXX_STANDARD 14)
-+         set(CMAKE_CXX_STANDARD_REQUIRED ON)
-+         set(CMAKE_CXX_EXTENSIONS OFF)
-+ 
-+diff --git a/cmake/CEGUIMacros.cmake b/cmake/CEGUIMacros.cmake
-+index 2aca3ff3d..6c3384d63 100644
-+--- a/cmake/CEGUIMacros.cmake
-++++ b/cmake/CEGUIMacros.cmake
-+@@ -51,17 +51,15 @@ endmacro()
-+ macro (cegui_target_link_libraries _TARGET_NAME)
-+     target_link_libraries(${_TARGET_NAME} ${ARGN})
-+ 
-+-    get_target_property(_TARGET_EXISTS ${_TARGET_NAME}_Static TYPE)
-+-    if (_TARGET_EXISTS)
-++    if (TARGET ${_TARGET_NAME}_Static)
-+         foreach(_LIB ${ARGN})
-+             if (${_LIB} STREQUAL optimized OR ${_LIB} STREQUAL debug OR ${_LIB} STREQUAL general)
-+                 set (_BUILD ${_LIB})
-+             else()
-+-                get_target_property(_LIB_IS_IN_PROJECT ${_LIB}_Static TYPE)
-+-
-+-                if (_LIB_IS_IN_PROJECT)
-++                if (TARGET ${_LIB}_Static)
-+                     target_link_libraries(${_TARGET_NAME}_Static ${_BUILD} ${_LIB}_Static)
-+                 else()
-++                    # Fall back to the provided dependency if it is not a CMake target
-+                     target_link_libraries(${_TARGET_NAME}_Static ${_BUILD} ${_LIB})
-+                 endif()
-+             endif()
-+@@ -73,9 +71,7 @@ endmacro()
-+ # add dynamic dependency libraries to a target
-+ #
-+ macro (cegui_add_dependency_dynamic_libs _TARGET_NAME _DEP_NAME)
-+-    get_target_property(_TARGET_EXISTS ${_TARGET_NAME} TYPE)
-+-
-+-    if (_TARGET_EXISTS)
-++    if (TARGET ${_TARGET_NAME})
-+         if (${_DEP_NAME}_LIBRARIES)
-+             if (${_DEP_NAME}_LIBRARIES_DBG)
-+                 foreach(_LIB ${${_DEP_NAME}_LIBRARIES})
-+@@ -98,9 +94,7 @@ endmacro()
-+ # if static do not exist)
-+ #
-+ macro (cegui_add_dependency_static_libs _TARGET_NAME _DEP_NAME)
-+-    get_target_property(_TARGET_EXISTS ${_TARGET_NAME} TYPE)
-+-
-+-    if (_TARGET_EXISTS)
-++    if (TARGET ${_TARGET_NAME})
-+         if (${_DEP_NAME}_LIBRARIES_STATIC)
-+             if (${_DEP_NAME}_LIBRARIES_STATIC_DBG)
-+                 foreach(_LIB ${${_DEP_NAME}_LIBRARIES_STATIC})
-+@@ -137,8 +131,16 @@ endmacro()
-+ #
-+ macro (cegui_add_dependency _TARGET_NAME _DEP_NAME)
-+ # Optional additional arguments: "SCOPE" "IS_SYSTEM"
-+-    get_target_property(_DYNAMIC_EXISTS ${_TARGET_NAME} TYPE)
-+-    get_target_property(_STATIC_EXISTS ${_TARGET_NAME}_Static TYPE)
-++    if (TARGET ${_TARGET_NAME})
-++        set(_DYNAMIC_EXISTS TRUE)
-++    else()
-++        set(_DYNAMIC_EXISTS FALSE)
-++    endif()
-++    if (TARGET ${_TARGET_NAME}_Static)
-++        set(_STATIC_EXISTS TRUE)
-++    else()
-++        set(_STATIC_EXISTS FALSE)
-++    endif()
-+     if ("${ARGC}" GREATER 2)
-+         if (("${ARGC}" GREATER 3) AND "${ARGV3}")
-+             if (_DYNAMIC_EXISTS)
-diff --git a/pkgs/by-name/ce/cegui/package.nix b/pkgs/by-name/ce/cegui/package.nix
-index f95bd65faef8..8415b5492972 100644
---- a/pkgs/by-name/ce/cegui/package.nix
-+++ b/pkgs/by-name/ce/cegui/package.nix
-@@ -22,6 +22,10 @@ stdenv.mkDerivation {
-     hash = "sha256-9lZ7eBwmxZ33XNDJXQ2lbCcH5JyH0KoY1mj/g+2HOJs=";
-   };
- 
-+  patches = [
-+    ./cmake-minimum-required.patch
-+  ];
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455101
+base-commit: d792a6e0cd4ba35c90ea787b717d72410f56dc40
