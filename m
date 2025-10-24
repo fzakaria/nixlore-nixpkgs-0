@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-mcp-server: 0.18.0 -> 0.19.1
-Date: Fri, 24 Oct 2025 21:29:22 +0000
-Message-ID: <455373.patch.1865951dbe74@nixpkgs.nixlore.dev>
-In-Reply-To: <455373@nixpkgs.nixlore.dev>
-References: <455373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotly: disable Darwin test that needs osascript
+Date: Fri, 24 Oct 2025 21:30:10 +0000
+Message-ID: <455368.c3444977500@nixpkgs.nixlore.dev>
+In-Reply-To: <455368@nixpkgs.nixlore.dev>
+References: <455368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455373/commits/1865951dbe743455a7dab6703630004492e8bbf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455368#issuecomment-3444977500
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-mcp-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I don't have a darwin machine to test this but LGTM
 
-diff --git a/pkgs/by-name/gi/github-mcp-server/package.nix b/pkgs/by-name/gi/github-mcp-server/package.nix
-index 30f03e0d90ac..76c41030464a 100644
---- a/pkgs/by-name/gi/github-mcp-server/package.nix
-+++ b/pkgs/by-name/gi/github-mcp-server/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "github-mcp-server";
--  version = "0.18.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "github-mcp-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tVKzJlj3zemoKOr18r+1ElfbqBdJa4La1x0fFVxPO1U=";
-+    hash = "sha256-/i/Gk47IZtTGHUJ3ok9Y2LDTRHqlz0N4IrNmyRqSTNk=";
-   };
- 
-   vendorHash = "sha256-esd4Ly8cbN3z9fxC1j4wQqotV2ULqK3PDf1bEovewUY=";
+It's a Catch-22: this is needed so the Kaleido fix will pass nixpkgs-review, and the Kaleido fix is needed so this would pass.
