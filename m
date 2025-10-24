@@ -1,29 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bat-extras: 2024.08.24 -> 2024.08.24-unstable-2025-02-22
-Date: Fri, 24 Oct 2025 13:33:47 +0000
-Message-ID: <454542.rc2460499536@nixpkgs.nixlore.dev>
-In-Reply-To: <454542.patch.78f92255c2cf@nixpkgs.nixlore.dev>
-References: <454542@nixpkgs.nixlore.dev> <454542.patch.78f92255c2cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scopehal-apps: build fix
+Date: Fri, 24 Oct 2025 14:34:14 +0000
+Message-ID: <454171.c3443491196@nixpkgs.nixlore.dev>
+In-Reply-To: <454171@nixpkgs.nixlore.dev>
+References: <454171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454542#discussion_r2460499536
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454171#issuecomment-3443491196
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bat-extras/modules/batpipe.nix b/pkgs/tools/misc/bat-extras/modules/batpipe.nix
-> @@ -1,9 +1,23 @@
-> [...]
-> +    less
-> +    procps
-> +  ];
-> +
-> +  patches = [
-> +    ../patches/batpipe-skip-outdated-test.patch
-> +  ]
-> +  ++ lib.optional stdenv.hostPlatform.isDarwin [
+After https://github.com/NixOS/nixpkgs/pull/454166 got merged
 
-```suggestion
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-```
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454171`
+Commit: `89c86e8cf7676fb93f3bdd56f6d2dd62a05a6ba0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
