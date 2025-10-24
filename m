@@ -1,70 +1,59 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghostty: centralize maintainers
-Date: Fri, 24 Oct 2025 07:04:45 +0000
-Message-ID: <455142.patch.b2f0aa30d6f2@nixpkgs.nixlore.dev>
-In-Reply-To: <455142@nixpkgs.nixlore.dev>
-References: <455142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.backports-zstd: fix hash
+Date: Fri, 24 Oct 2025 07:07:06 +0000
+Message-ID: <455143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455142/commits/b2f0aa30d6f22b5445bb89d8a8df60e506f9eb8c
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455143
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the merge, having `meta.maintainers` evaluate inconsistently
-across platforms is kinda Weird
+introduced via https://github.com/NixOS/nixpkgs/pull/453680
+```
+error: hash mismatch in fixed-output derivation '/nix/store/xfa579d8c2ch3vzglip985dn5nbsvmps-source.drv':
+         specified: sha256-MRtj40vjCPtV9/RDgun/APzva4lv+TnXeBKD9RNlkII=
+            got:    sha256-PNM/iaj4r2M1IYh6RDRVMm4gn/UMHqlxnI5Lh4DTRmQ=
+```
+## Things done
 
-It also seems like this has been the case practically, with all updates
-since `ghostty-bin` being added having been done together with `ghostty`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/gh/ghostty/dmg.nix     | 1 -
- pkgs/by-name/gh/ghostty/package.nix | 6 ++++++
- pkgs/by-name/gh/ghostty/source.nix  | 5 -----
- 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/gh/ghostty/dmg.nix b/pkgs/by-name/gh/ghostty/dmg.nix
-index d93c4ea0d8e2..0ac3aeb9669a 100644
---- a/pkgs/by-name/gh/ghostty/dmg.nix
-+++ b/pkgs/by-name/gh/ghostty/dmg.nix
-@@ -81,7 +81,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
--    maintainers = with lib.maintainers; [ Enzime ];
-     outputsToInstall = [
-       "out"
-       "man"
-diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-index 47a5c9433968..9b81eaf07d36 100644
---- a/pkgs/by-name/gh/ghostty/package.nix
-+++ b/pkgs/by-name/gh/ghostty/package.nix
-@@ -42,6 +42,12 @@ package.overrideAttrs (
-         builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version
-       }";
-       license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [
-+        jcollie
-+        pluiedev
-+        getchoo
-+        Enzime
-+      ];
-       mainProgram = "ghostty";
-     } oldAttrs.meta or { };
-   }
-diff --git a/pkgs/by-name/gh/ghostty/source.nix b/pkgs/by-name/gh/ghostty/source.nix
-index af987a66ca91..684179bf27df 100644
---- a/pkgs/by-name/gh/ghostty/source.nix
-+++ b/pkgs/by-name/gh/ghostty/source.nix
-@@ -155,11 +155,6 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
--    maintainers = with lib.maintainers; [
--      jcollie
--      pluiedev
--      getchoo
--    ];
-     outputsToInstall = [
-       "out"
-     ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455143
+base-commit: e971691cd0344c53b87a5ea377fbede332319bba
