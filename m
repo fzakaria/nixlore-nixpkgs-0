@@ -1,20 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt-dlp: will be broken soon
-Date: Fri, 24 Oct 2025 22:57:14 +0000
-Message-ID: <455290.c3445164363@nixpkgs.nixlore.dev>
-In-Reply-To: <455290@nixpkgs.nixlore.dev>
-References: <455290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.4.1 -> 26.4.2
+Date: Fri, 24 Oct 2025 22:58:07 +0000
+Message-ID: <455287.r3379133099@nixpkgs.nixlore.dev>
+In-Reply-To: <455287@nixpkgs.nixlore.dev>
+References: <455287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455290#issuecomment-3445164363
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455287#pullrequestreview-3379133099
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't even see a `package.json` in [yt-dlp/yt-dlp#14157](https://github.com/yt-dlp/yt-dlp/pull/14157).
+Approved.
 
-It's in the other repo - https://github.com/yt-dlp/ejs
-Which the [linked PR](https://github.com/yt-dlp/yt-dlp/pull/14157) will use.
-
-(@dtomvan already mentioned this, just reiterating.)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
