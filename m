@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asciinema_3: 3.0.0 -> 3.0.1
-Date: Fri, 24 Oct 2025 18:09:40 +0000
-Message-ID: <455281.c3444318118@nixpkgs.nixlore.dev>
-In-Reply-To: <455281@nixpkgs.nixlore.dev>
-References: <455281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.88.4 -> 1.90.2
+Date: Fri, 24 Oct 2025 18:10:25 +0000
+Message-ID: <455296.c3444321425@nixpkgs.nixlore.dev>
+In-Reply-To: <455296@nixpkgs.nixlore.dev>
+References: <455296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455281#issuecomment-3444318118
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455296#issuecomment-3444321425
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the actions are failing. Can someone rerun?
+https://github.com/tailscale/tailscale/releases/tag/v1.90.2 was just tagged.
