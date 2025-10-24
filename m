@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.brotli-asgi: 1.4.0 -> 1.5.0
-Date: Fri, 24 Oct 2025 00:26:49 +0000
-Message-ID: <455051.merged.1761265609@nixpkgs.nixlore.dev>
-In-Reply-To: <455051@nixpkgs.nixlore.dev>
-References: <455051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.coverage: 7.10.7 -> 7.11.0
+Date: Fri, 24 Oct 2025 00:27:15 +0000
+Message-ID: <454759.merged.1761265635@nixpkgs.nixlore.dev>
+In-Reply-To: <454759@nixpkgs.nixlore.dev>
+References: <454759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455051
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454759
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 050fae73f90f6e2f56527de0a46ae37f9a96f810.
+Merged into staging as f05aa9c921004e5dc9ba9f18ed0ed8318b3dc37b.
