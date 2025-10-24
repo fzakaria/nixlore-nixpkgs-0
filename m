@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caesura: 0.25.2 -> 0.26.0
-Date: Fri, 24 Oct 2025 00:38:00 +0000
-Message-ID: <455080.patch.2b15d269b813@nixpkgs.nixlore.dev>
-In-Reply-To: <455080@nixpkgs.nixlore.dev>
-References: <455080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redshift-plasma-applet: drop
+Date: Fri, 24 Oct 2025 00:38:22 +0000
+Message-ID: <455078.c3440107013@nixpkgs.nixlore.dev>
+In-Reply-To: <455078@nixpkgs.nixlore.dev>
+References: <455078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455080/commits/2b15d269b8132c56868590b54b76ed72bde42253
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455078#issuecomment-3440107013
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caesura/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/caesura/package.nix b/pkgs/by-name/ca/caesura/package.nix
-index 812674c5767b..bb1ed2b88df5 100644
---- a/pkgs/by-name/ca/caesura/package.nix
-+++ b/pkgs/by-name/ca/caesura/package.nix
-@@ -30,16 +30,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "caesura";
--  version = "0.25.2";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "RogueOneEcho";
-     repo = "caesura";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rpaOFmD/0/c5F6TIS7vGn7G3+rLOoBZKMW/HuzroUxM=";
-+    hash = "sha256-atB7IrG9KchFOc1EXChlsqlrZs7mQ9tiXmdw1SptLI0=";
-   };
- 
--  cargoHash = "sha256-agdhYEhhw3gMdZmYiQZVeLARkMsYQ/AWLTrpiaH0mtA=";
-+  cargoHash = "sha256-Iz/RYmuCc5XuyktYIN/zDrbyPpRU2eps0yqExPu+5J8=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455078`
+Commit: [`072bf7d9de228201ed2f142b45067d0136743ad3`](https://github.com/NixOS/nixpkgs/commit/072bf7d9de228201ed2f142b45067d0136743ad3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/072bf7d9de228201ed2f142b45067d0136743ad3..pull/455078/head))
+Merge: [`fb26c9c534b1fc58452e254b576352e697f9904e`](https://github.com/NixOS/nixpkgs/commit/fb26c9c534b1fc58452e254b576352e697f9904e)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18765808316
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redshift-plasma-applet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redshift-plasma-applet
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
