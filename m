@@ -1,54 +1,63 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: unconditionally apply GHC patches waiting on upstream developments
-Date: Fri, 24 Oct 2025 23:41:49 +0000
-Message-ID: <455401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: unconditionally apply GHC patches waiting on upstream developments
+Date: Fri, 24 Oct 2025 23:41:50 +0000
+Message-ID: <455401.patch.43cc9f578ad2@nixpkgs.nixlore.dev>
+In-Reply-To: <455401@nixpkgs.nixlore.dev>
+References: <455401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455401/commits/43cc9f578ad2f94238bccb2e32f3055dffbb1806
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../compilers/ghc/common-hadrian.nix          | 27 +++++++++----------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455401
-base-commit: 34e4d92ca3a0d31aa8d315aa94ee8ed1caf90164
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index d87a363d3472..6443f66c7731 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -211,18 +211,6 @@
+             ./Cabal-3.16-paths-fix-cycle-aarch64-darwin.patch
+         )
+       ]
+-      ++ lib.optionals stdenv.targetPlatform.isWindows [
+-        # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13919
+-        (fetchpatch {
+-          name = "include-modern-utimbuf.patch";
+-          url = "https://gitlab.haskell.org/ghc/ghc/-/commit/7e75928ed0f1c4654de6ddd13d0b00bf4b5c6411.patch";
+-          hash = "sha256-sb+AHdkGkCu8MW0xoQIpD5kEc0zYX8udAMDoC+TWc0Q=";
+-        })
+-      ]
+-      ++ lib.optionals stdenv.targetPlatform.isGhcjs [
+-        # https://gitlab.haskell.org/ghc/ghc/-/issues/26290
+-        ./export-heap-methods.patch
+-      ]
+       # Prevents passing --hyperlinked-source to haddock. Note that this can
+       # be configured via a user defined flavour now. Unfortunately, it is
+       # impossible to import an existing flavour in UserSettings, so patching
+@@ -274,8 +262,19 @@
+         })
+       ]
+ 
+-      # Missing ELF symbols
+-      ++ lib.optionals stdenv.targetPlatform.isAndroid [
++      # Unreleased or still in-progress upstream
++      ++ [
++        # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13919
++        (fetchpatch {
++          name = "include-modern-utimbuf.patch";
++          url = "https://gitlab.haskell.org/ghc/ghc/-/commit/7e75928ed0f1c4654de6ddd13d0b00bf4b5c6411.patch";
++          hash = "sha256-sb+AHdkGkCu8MW0xoQIpD5kEc0zYX8udAMDoC+TWc0Q=";
++        })
++
++        # https://gitlab.haskell.org/ghc/ghc/-/issues/26290 krank:ignore-line
++        ./export-heap-methods.patch
++
++        # https://gitlab.haskell.org/ghc/ghc/-/issues/26518 krank:ignore-line
+         ./ghc-define-undefined-elf-st-visibility.patch
+       ]
+ 
