@@ -1,58 +1,97 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.scikit-bio: cleanup, disable tests on darwin
-Date: Fri, 24 Oct 2025 14:30:34 +0000
-Message-ID: <455251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.scikit-bio: cleanup
+Date: Fri, 24 Oct 2025 14:30:35 +0000
+Message-ID: <455251.patch.99271ca28ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <455251@nixpkgs.nixlore.dev>
+References: <455251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455251/commits/99271ca28ef55a79b305722737a71054ca43f263
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.scikit-bio: cleanup**
-- **python3Packages.scikit-bio: disable tests on darwin**
-
-cc @TomaSajt
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/scikit-bio/default.nix     | 33 +++++++++++--------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455251
-base-commit: 1ea46e58cda6a67270c7610301badc44bde04262
+diff --git a/pkgs/development/python-modules/scikit-bio/default.nix b/pkgs/development/python-modules/scikit-bio/default.nix
+index ef4e4ed9719b..10e635b53b65 100644
+--- a/pkgs/development/python-modules/scikit-bio/default.nix
++++ b/pkgs/development/python-modules/scikit-bio/default.nix
+@@ -3,24 +3,27 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
++  # build-system
+   setuptools,
+   cython,
+   oldest-supported-numpy,
+ 
+-  requests,
++  # dependencies
++  array-api-compat,
++  biom-format,
+   decorator,
++  h5py,
+   natsort,
+   numpy,
+   pandas,
++  patsy,
++  requests,
+   scipy,
+-  h5py,
+-  biom-format,
+   statsmodels,
+-  patsy,
+-  array-api-compat,
+ 
+-  python,
++  # tests
+   pytestCheckHook,
++  python,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -42,20 +45,22 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    requests
++    array-api-compat
++    biom-format
+     decorator
++    h5py
+     natsort
+     numpy
+     pandas
++    patsy
++    requests
+     scipy
+-    h5py
+-    biom-format
+     statsmodels
+-    patsy
+-    array-api-compat
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   # only the $out dir contains the built cython extensions, so we run the tests inside there
+   enabledTestPaths = [ "${placeholder "out"}/${python.sitePackages}/skbio" ];
+@@ -63,8 +68,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "skbio" ];
+ 
+   meta = {
+-    homepage = "http://scikit-bio.org/";
+     description = "Data structures, algorithms and educational resources for bioinformatics";
++    homepage = "http://scikit-bio.org/";
++    downloadPage = "https://github.com/scikit-bio/scikit-bio";
++    changelog = "https://github.com/scikit-bio/scikit-bio/blob/${version}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ tomasajt ];
+   };
