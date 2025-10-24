@@ -1,15 +1,15 @@
-From: "schromp" <schromp@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vicinae: init at 0.15.5
-Date: Thu, 23 Oct 2025 21:49:02 +0000
-Message-ID: <451675.c3439358233@nixpkgs.nixlore.dev>
-In-Reply-To: <451675@nixpkgs.nixlore.dev>
-References: <451675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix cmake builds #445447
+Date: Fri, 24 Oct 2025 01:05:47 +0000
+Message-ID: <451892.merged.1761267947@nixpkgs.nixlore.dev>
+In-Reply-To: <451892@nixpkgs.nixlore.dev>
+References: <451892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451675#issuecomment-3439358233
-X-GitHub-Login: schromp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451892
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the version is outdated already so we should bump that
+Merged into master as 7b443cf28fd4b1eb6c7c32e58196221bc56a94c6.
