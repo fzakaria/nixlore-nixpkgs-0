@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] Update windsurf info.json
-Date: Fri, 24 Oct 2025 13:56:02 +0000
-Message-ID: <455243.closed.1761314162@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 13:56:04 +0000
+Message-ID: <455243.reopened.1761314164@nixpkgs.nixlore.dev>
 In-Reply-To: <455243@nixpkgs.nixlore.dev>
 References: <455243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
