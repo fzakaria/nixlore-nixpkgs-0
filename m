@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Update windsurf info.json
-Date: Fri, 24 Oct 2025 14:35:12 +0000
-Message-ID: <455243.reopened.1761316512@nixpkgs.nixlore.dev>
-In-Reply-To: <455243@nixpkgs.nixlore.dev>
-References: <455243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.mirage-ptime: 5.1.0 -> 5.2.0
+Date: Fri, 24 Oct 2025 14:36:01 +0000
+Message-ID: <455179.rc2460805020@nixpkgs.nixlore.dev>
+In-Reply-To: <455179.rc2460568633@nixpkgs.nixlore.dev>
+References: <455179@nixpkgs.nixlore.dev> <455179.rc2460568633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455243
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455179#discussion_r2460805020
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/development/ocaml-modules/http-mirage-client/default.nix b/pkgs/development/ocaml-modules/http-mirage-client/default.nix
+> @@ -12,15 +12,19 @@
+> [...]
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "robur-coop";
+> +    repo = "http-mirage-client";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-p+EWYjN2L6cDEAU3qARABIuKj/T6jHWagVlUzPTLBAc=";
+>    };
+
+This is not a matter of taste. You are downloading something different.
