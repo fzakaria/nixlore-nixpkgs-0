@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/facter: add boot and storage detection
-Date: Fri, 24 Oct 2025 07:24:29 +0000
-Message-ID: <454847.merged.1761290669@nixpkgs.nixlore.dev>
-In-Reply-To: <454847@nixpkgs.nixlore.dev>
-References: <454847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: 1.1.2 -> 1.2.0
+Date: Fri, 24 Oct 2025 07:28:32 +0000
+Message-ID: <454744.rc2459149859@nixpkgs.nixlore.dev>
+In-Reply-To: <454744.rc2454028099@nixpkgs.nixlore.dev>
+References: <454744@nixpkgs.nixlore.dev> <454744.rc2454028099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454847
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454744#discussion_r2459149859
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02e209909116deae0637ab36bf02815e39cfcb85.
+> diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
+> @@ -5,27 +5,27 @@
+> [...]
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "ly";
+> -  version = "1.1.2";
+> +  version = "1.2.0";
+>  
+>    src = fetchFromGitea {
+>      domain = "codeberg.org";
+>      owner = "AnErrupTion";
+
+You can mark this thread resolved.
