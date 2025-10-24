@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/84] python312Packages.mypy-boto3-redshift-data: 1.40.0 -> 1.40.57
-Date: Fri, 24 Oct 2025 13:06:25 +0000
-Message-ID: <455231.patch.0980ffc7d825@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/84] python312Packages.mypy-boto3-resiliencehub: 1.40.0 -> 1.40.58
+Date: Fri, 24 Oct 2025 13:06:26 +0000
+Message-ID: <455231.patch.317d9b06ca85@nixpkgs.nixlore.dev>
 In-Reply-To: <455231@nixpkgs.nixlore.dev>
 References: <455231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455231/commits/0980ffc7d8255615e7f502e0f4030ed8812d5a50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455231/commits/317d9b06ca852afebc41bc9d7c0fec0814e205a6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 85e604a11c68..b88b0626b75c 100644
+index b88b0626b75c..8ed7e08d74f3 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1097,8 +1097,8 @@ in
-       "sha256-S2Kq4+up5zWfLS2rM14qwmzLd1h13hz8YURBq9O715w=";
+@@ -1109,8 +1109,8 @@ in
+       "sha256-uVQIk3XxR7mwd/sY5TQk6jy6m5qzr0pMu/0Q4fItu3U=";
  
-   mypy-boto3-redshift-data =
--    buildMypyBoto3Package "redshift-data" "1.40.0"
--      "sha256-rJnEK9W8zZ6hxp5YvysRaxk01vaCv3+zpE9GSdRb1jA=";
-+    buildMypyBoto3Package "redshift-data" "1.40.57"
-+      "sha256-G8yP5UD+srdmTHkuwC5A05L47Piun60kHoPzWG7MvGM=";
+   mypy-boto3-resiliencehub =
+-    buildMypyBoto3Package "resiliencehub" "1.40.0"
+-      "sha256-PaBrmTZ/EpFDH94bw/zQqRcLiQrOQlKrIHQgXcuR0Qo=";
++    buildMypyBoto3Package "resiliencehub" "1.40.58"
++      "sha256-EHVAJ8ElONBpXvZoXfuL7UbHNOYZyZN6ABHViQg+a5k=";
  
-   mypy-boto3-redshift-serverless =
-     buildMypyBoto3Package "redshift-serverless" "1.40.0"
+   mypy-boto3-resource-explorer-2 =
+     buildMypyBoto3Package "resource-explorer-2" "1.40.46"
