@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rdflib: patch a test instead of skipping
-Date: Fri, 24 Oct 2025 10:13:25 +0000
-Message-ID: <455190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rdflib: patch a test instead of skipping
+Date: Fri, 24 Oct 2025 10:13:26 +0000
+Message-ID: <455190.patch.30a4fcbaad6b@nixpkgs.nixlore.dev>
+In-Reply-To: <455190@nixpkgs.nixlore.dev>
+References: <455190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455190/commits/30a4fcbaad6b2e6cca9bfc1499bfed7fa03a6aca
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,47 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Upstream has resolved this, better patch it.
 Otherwise we risk of keeping to skip the test forever.
-
-/cc PR #454260
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/rdflib/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455190
-base-commit: 5fe0b3b4c792e08b76f201058601d9ab14a2721d
+diff --git a/pkgs/development/python-modules/rdflib/default.nix b/pkgs/development/python-modules/rdflib/default.nix
+index 07c57be63ef0..7c0884f08dd5 100644
+--- a/pkgs/development/python-modules/rdflib/default.nix
++++ b/pkgs/development/python-modules/rdflib/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pythonOlder,
+ 
+   # builds
+@@ -38,6 +39,12 @@ buildPythonPackage rec {
+     tag = version;
+     hash = "sha256-FisMiBTiL6emJS0d7UmlwGUzayA+CME5GGWgw/owfhc=";
+   };
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/RDFLib/rdflib/commit/0ab817f86b5733c9a3b4ede7ef065b8d79e53fc5.diff";
++      hash = "sha256-+yWzQ3MyH0wihgiQRMMXV/FpG8WlXaIBhpsDF4e3rbY=";
++    })
++  ];
+ 
+   build-system = [ poetry-core ];
+ 
+@@ -66,8 +73,6 @@ buildPythonPackage rec {
+     # requires network access
+     "rdflib/__init__.py::rdflib"
+     "test/jsonld/test_onedotone.py::test_suite"
+-    # https://github.com/RDFLib/rdflib/issues/3274
+-    "test/test_sparql/test_translate_algebra.py::test_roundtrip"
+   ];
+ 
+   disabledTests = [
