@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaleido: remove sbcl dependency (!!!)
-Date: Fri, 24 Oct 2025 14:42:35 +0000
-Message-ID: <454818.r3377248952@nixpkgs.nixlore.dev>
-In-Reply-To: <454818@nixpkgs.nixlore.dev>
-References: <454818@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.88.4_=E2=86=92_1.90.2?=
+Date: Fri, 24 Oct 2025 14:44:01 +0000
+Message-ID: <455009.c3443536565@nixpkgs.nixlore.dev>
+In-Reply-To: <455009@nixpkgs.nixlore.dev>
+References: <455009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454818#pullrequestreview-3377248952
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455009#issuecomment-3443536565
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am all for removing unused dependencies but I could not test the python module. If it still works as expected in a typical environment I would merge the PR.
+Yes, this update will make its way through staging. If someone doesn't beat me to it, I'll get the PR up today. 
+
+There are a large set of concerning issues on the upstream issue tracker with respect to TPM state upgrades. I anticipate there will be at least one important dot release before this update makes it to the channels.
