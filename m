@@ -1,43 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python313Packages.holidays: 0.82 -> 0.83
-Date: Fri, 24 Oct 2025 23:04:44 +0000
-Message-ID: <455393.patch.44d7eb31366d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python313Packages.holidays: modernize
+Date: Fri, 24 Oct 2025 23:04:45 +0000
+Message-ID: <455393.patch.2f003f5be8b3@nixpkgs.nixlore.dev>
 In-Reply-To: <455393@nixpkgs.nixlore.dev>
 References: <455393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455393/commits/44d7eb31366dc86793612877d1cfd8a3d7517d79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455393/commits/2f003f5be8b32857dc37659596656e8d176f5623
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vacanza/python-holidays/compare/v0.82...v0.83
-
-Changelog: https://github.com/vacanza/python-holidays/releases/tag/v0.83
 ---
- pkgs/development/python-modules/holidays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/holidays/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 10e386867eca..b83ebb22b8fc 100644
+index b83ebb22b8fc..fcf735dd999c 100644
 --- a/pkgs/development/python-modules/holidays/default.nix
 +++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -14,7 +14,7 @@
+@@ -8,7 +8,6 @@
+   polib,
+   pytestCheckHook,
+   python-dateutil,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "holidays";
--  version = "0.82";
-+  version = "0.83";
+@@ -17,8 +16,6 @@ buildPythonPackage rec {
+   version = "0.83";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
      owner = "vacanza";
      repo = "python-holidays";
-     tag = "v${version}";
--    hash = "sha256-H+qG9GqSPFODn0kWSIY/XJ1wAPI/iArCWR3yG+pFZXE=";
-+    hash = "sha256-GlOydhDSg03uZUxLXDoaT/Jq3DMk+HsSxBtPQE9DQ3U=";
-   };
+@@ -57,12 +54,12 @@ buildPythonPackage rec {
  
-   build-system = [
+   pythonImportsCheck = [ "holidays" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Generate and work with holidays in Python";
+     homepage = "https://github.com/vacanza/python-holidays";
+     changelog = "https://github.com/vacanza/python-holidays/releases/tag/${src.tag}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       fab
+       jluttine
+     ];
