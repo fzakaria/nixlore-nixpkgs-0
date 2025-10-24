@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asciinema_3: 3.0.0 -> 3.0.1
-Date: Fri, 24 Oct 2025 18:42:09 +0000
-Message-ID: <455281.reopened.1761331329@nixpkgs.nixlore.dev>
-In-Reply-To: <455281@nixpkgs.nixlore.dev>
-References: <455281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.nixseparatedebuginfod: remove
+Date: Fri, 24 Oct 2025 18:43:54 +0000
+Message-ID: <455308.merged.1761331434@nixpkgs.nixlore.dev>
+In-Reply-To: <455308@nixpkgs.nixlore.dev>
+References: <455308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455281
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455308
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 277e1153f521cacc9f8b4c8fcf11336af368797a.
