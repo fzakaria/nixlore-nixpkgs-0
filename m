@@ -1,40 +1,60 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opendungeons: fix build with cmake4
-Date: Fri, 24 Oct 2025 13:49:35 +0000
-Message-ID: <455242.patch.b2503469fae5@nixpkgs.nixlore.dev>
-In-Reply-To: <455242@nixpkgs.nixlore.dev>
-References: <455242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.yamlfix: skip tests broken by click update
+Date: Fri, 24 Oct 2025 13:49:36 +0000
+Message-ID: <455238.c3443263437@nixpkgs.nixlore.dev>
+In-Reply-To: <455238@nixpkgs.nixlore.dev>
+References: <455238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455242/commits/b2503469fae50cae8fbe0b7e3d06b739f7c948a8
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455238#issuecomment-3443263437
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opendungeons/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opendungeons/package.nix b/pkgs/by-name/op/opendungeons/package.nix
-index 8af16ad1da9e..ccb6529ebe51 100644
---- a/pkgs/by-name/op/opendungeons/package.nix
-+++ b/pkgs/by-name/op/opendungeons/package.nix
-@@ -46,9 +46,14 @@ stdenv.mkDerivation {
-   ];
- 
-   # source/utils/StackTraceUnix.cpp:122:2: error: #error Unsupported architecture.
--  postPatch = lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
--    cp source/utils/StackTrace{Stub,Unix}.cpp
--  '';
-+  postPatch =
-+    lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
-+      cp source/utils/StackTrace{Stub,Unix}.cpp
-+    ''
-+    + ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-+    '';
- 
-   strictDeps = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455238`
+Commit: `63baff495a9e8294f4d92bc864a37721ac2f254b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yamlfix
+- python312Packages.yamlfix.dist
+- yamlfix (python313Packages.yamlfix)
+- yamlfix.dist (python313Packages.yamlfix.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yamlfix
+- python312Packages.yamlfix.dist
+- yamlfix (python313Packages.yamlfix)
+- yamlfix.dist (python313Packages.yamlfix.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yamlfix
+- python312Packages.yamlfix.dist
+- yamlfix (python313Packages.yamlfix)
+- yamlfix.dist (python313Packages.yamlfix.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yamlfix
+- python312Packages.yamlfix.dist
+- yamlfix (python313Packages.yamlfix)
+- yamlfix.dist (python313Packages.yamlfix.dist)
