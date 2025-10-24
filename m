@@ -1,32 +1,62 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add intel-ipsec-mb to dpdk
-Date: Fri, 24 Oct 2025 11:05:48 +0000
-Message-ID: <455170.c3442545867@nixpkgs.nixlore.dev>
-In-Reply-To: <455170@nixpkgs.nixlore.dev>
-References: <455170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mackup: 0.8.41 -> 0.9.3
+Date: Fri, 24 Oct 2025 11:06:11 +0000
+Message-ID: <455198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455170#issuecomment-3442545867
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455198
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine:
+Updates `mackup` from version 0.8.41 to 0.9.3.
 
-```
-dpdk-x86_64-linux> building '/nix/store/dl309p55aj25b2b585bs00wlck78rk5m-dpdk-25.07.drv' on 'ssh-ng://nix@jamie'
-dpdk-x86_64-linux> building '/nix/store/iggk65wniwii8270icjyvsg27h9dv8qp-dpdk-25.03.drv' on 'ssh-ng://nix@jamie'
-dpdk-x86_64-linux> building '/nix/store/x8p9w4w3gyd8ayd6d8rfvpzs35rc5mmw-dpdk-25.07.drv' on 'ssh-ng://nix@jamie'
-copying 0 paths
-copying 2 paths
-copying path '/nix/store/c3yaakg06ybfhlz06w3hfz9d5b4s176a-dpdk-25.07' from 'ssh-ng://nix@jamie'
-copying path '/nix/store/wc0zgl24r71ygl6lrnpbnlf36ic04m3b-dpdk-25.07-doc' from 'ssh-ng://nix@jamie'
-copying 0 paths
-copying 1 paths
-copying path '/nix/store/fnp475gg40nx5ghfzlg8mzlw4hpmslpq-dpdk-25.03' from 'ssh-ng://nix@jamie'
-copying 0 paths
-copying 2 paths
-copying path '/nix/store/0prq4cwn8z273r8sq5k0xsk9dq2xjmdr-dpdk-25.07-doc' from 'ssh-ng://nix@jamie'
-copying path '/nix/store/sx7nfsk4yvpag73zz87wr54p78i83q9p-dpdk-25.07' from 'ssh-ng://nix@jamie'
-```
+Changes in upstream: https://github.com/lra/mackup/compare/0.8.41...0.9.3
+
+## Things done
+
+* sorted arguments
+* updated version and corresponding hash
+* changed build system from poetry to hatchling in accordance with upstream
+* conditionally disabled test for darwin
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455198
+base-commit: 1040bc4182556f5826892136e4e3d8b7225ddf5a
