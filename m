@@ -1,15 +1,31 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/32] [Backport release-25.05] bind: 9.20.12 -> 9.20.15 (#454860)
-Date: Fri, 24 Oct 2025 11:00:29 +0000
-Message-ID: <455195.patch.c638ad8a77bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/32] qq: disable auto updates
+Date: Fri, 24 Oct 2025 11:00:30 +0000
+Message-ID: <455195.patch.ddb21d44be0c@nixpkgs.nixlore.dev>
 In-Reply-To: <455195@nixpkgs.nixlore.dev>
 References: <455195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455195/commits/c638ad8a77bf70546d76753452838d27cc909d36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455195/commits/ddb21d44be0ce6a880402e8bbdbf877d45d3493a
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c638ad8a77bf70546d76753452838d27cc909d36 is a merge and has no patch of its own.]
+(cherry picked from commit d4bc75e4d497e1b4afc13fccb6797752ac02a065)
+---
+ pkgs/by-name/qq/qq/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
+index 1ca56f038925..cb9ebeccdcec 100644
+--- a/pkgs/by-name/qq/qq/package.nix
++++ b/pkgs/by-name/qq/qq/package.nix
+@@ -37,6 +37,7 @@ let
+   pname = "qq";
+   inherit (source) version src;
+   passthru = {
++    # nixpkgs-update: no auto update
+     updateScript = ./update.sh;
+   };
+   meta = {
