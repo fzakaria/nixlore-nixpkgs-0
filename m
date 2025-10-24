@@ -1,21 +1,33 @@
-From: "Smephite" <Smephite@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nylon-wg: init
-Date: Fri, 24 Oct 2025 17:20:55 +0000
-Message-ID: <454600.c3444168926@nixpkgs.nixlore.dev>
-In-Reply-To: <454600@nixpkgs.nixlore.dev>
-References: <454600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: reindex VectorChord indices
+Date: Fri, 24 Oct 2025 17:28:14 +0000
+Message-ID: <454606.c3444190520@nixpkgs.nixlore.dev>
+In-Reply-To: <454606@nixpkgs.nixlore.dev>
+References: <454606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454600#issuecomment-3444168926
-X-GitHub-Login: Smephite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454606#issuecomment-3444190520
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the module to implement my suggestion b).
+I found a way to do this natively with psql:
 
-In short the options in service.nylon-wg.node will be compiled into a yaml file.
-The key can be either specified as a string or an absolute path.  
-If it is a string it will be incorporated in the generated yaml and stored to the nix store.
+```sql
+-- run before updating
+SELECT COALESCE(installed_version, '') AS vectorchord_version_before FROM pg_available_extensions WHERE name = 'vchord' \gset
 
-In the systemd service an ExecStartPre is used to concatenate the generated yaml with key by appending "key: ${content_of_file}" and storing it in the runtime folder for the service from where it is fed into nylon.
+-- already part of the module
+CREATE EXTENSION IF NOT EXISTS "vchord";
+ALTER EXTENSION "vchord" UPDATE;
+
+-- run after updating
+SELECT COALESCE(installed_version, '') AS vectorchord_version_after FROM pg_available_extensions WHERE name = 'vchord' \gset
+
+SELECT :'vectorchord_version_before' != :'vectorchord_version_after' AS has_vectorchord_updated \gset
+\if :has_vectorchord_updated
+  REINDEX INDEX face_index;
+  REINDEX INDEX clip_index;
+\endif
+```
