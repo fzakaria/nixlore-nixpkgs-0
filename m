@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] redshift-plasma-applet: drop
-Date: Fri, 24 Oct 2025 00:38:22 +0000
-Message-ID: <455078.c3440107013@nixpkgs.nixlore.dev>
-In-Reply-To: <455078@nixpkgs.nixlore.dev>
-References: <455078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcon: fix build with cmake4
+Date: Fri, 24 Oct 2025 00:38:45 +0000
+Message-ID: <455076.c3440108385@nixpkgs.nixlore.dev>
+In-Reply-To: <455076@nixpkgs.nixlore.dev>
+References: <455076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455078#issuecomment-3440107013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455076#issuecomment-3440108385
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 455078`
-Commit: [`072bf7d9de228201ed2f142b45067d0136743ad3`](https://github.com/NixOS/nixpkgs/commit/072bf7d9de228201ed2f142b45067d0136743ad3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/072bf7d9de228201ed2f142b45067d0136743ad3..pull/455078/head))
-Merge: [`fb26c9c534b1fc58452e254b576352e697f9904e`](https://github.com/NixOS/nixpkgs/commit/fb26c9c534b1fc58452e254b576352e697f9904e)
+Command: `nixpkgs-review pr 455076`
+Commit: [`552cc19b4e6f66b02aad0c8a243aee50a1970cbf`](https://github.com/NixOS/nixpkgs/commit/552cc19b4e6f66b02aad0c8a243aee50a1970cbf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/552cc19b4e6f66b02aad0c8a243aee50a1970cbf..pull/455076/head))
+Merge: [`bc74a0d3d670c23bd709f022d5794d5affab2e3c`](https://github.com/NixOS/nixpkgs/commit/bc74a0d3d670c23bd709f022d5794d5affab2e3c)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18765808316
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18765804702
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- redshift-plasma-applet
+- rcon
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- redshift-plasma-applet
+- rcon
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rcon
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rcon
