@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
-Date: Fri, 24 Oct 2025 21:09:14 +0000
-Message-ID: <455030.c3444918810@nixpkgs.nixlore.dev>
-In-Reply-To: <455030@nixpkgs.nixlore.dev>
-References: <455030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] undercut-f1: init at 3.3.51
+Date: Fri, 24 Oct 2025 21:13:15 +0000
+Message-ID: <455016.r3378859697@nixpkgs.nixlore.dev>
+In-Reply-To: <455016@nixpkgs.nixlore.dev>
+References: <455016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030#issuecomment-3444918810
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455016#pullrequestreview-3378859697
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this needs to target staging?
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
