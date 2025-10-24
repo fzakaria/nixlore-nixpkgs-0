@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarp: 2.3.70.2 -> 3.12.1
-Date: Thu, 23 Oct 2025 19:02:52 +0000
-Message-ID: <443489.merged.1761246172@nixpkgs.nixlore.dev>
-In-Reply-To: <443489@nixpkgs.nixlore.dev>
-References: <443489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asapo-client: init at 25.03.0
+Date: Fri, 24 Oct 2025 06:09:56 +0000
+Message-ID: <443444.rc2459001308@nixpkgs.nixlore.dev>
+In-Reply-To: <443444.rc2356577334@nixpkgs.nixlore.dev>
+References: <443444@nixpkgs.nixlore.dev> <443444.rc2356577334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443489
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443444#discussion_r2459001308
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34531d605824199f53b18f963ea8b4a862ad90d2.
+> diff --git a/pkgs/by-name/as/asapo-client/package.nix b/pkgs/by-name/as/asapo-client/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  cmakeFlags = [
+> +    "-DBUILD_PYTHON=OFF"
+> +    "-DBUILD_CLIENTS_ONLY=ON"
+> +  ];
+> +
+> +  patches = [ ./remove-git.patch ];
+> +
+> +  # The bundled rapidjson doesn't compile with gcc-14 and higher.
+
+You know what, I've never thought about it that way, but you're right. I think putting asapo-client directly in nixpkgs is not sensible right now as maintaining compatibility with (often very recent) nixpkgs package versions is too difficult. Thank you so much for the review though!
