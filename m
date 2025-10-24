@@ -1,55 +1,36 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doctest: fix static build
-Date: Fri, 24 Oct 2025 17:38:01 +0000
-Message-ID: <455309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doctest: fix static build
+Date: Fri, 24 Oct 2025 17:38:02 +0000
+Message-ID: <455309.patch.7b4aed5b3948@nixpkgs.nixlore.dev>
+In-Reply-To: <455309@nixpkgs.nixlore.dev>
+References: <455309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455309/commits/7b4aed5b3948114d1ce43758d68050d2bc5740fb
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the examples/tests doctest tries to build involves a dynamic library, which fails with the usual linker errors on static platforms. Disable them in this case to fix the build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+One of the examples/tests doctest tries to build involves a dynamic library,
+which fails with the usual linker errors on static platforms. Disable them in
+this case to fix the build.
 ---
+ pkgs/by-name/do/doctest/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455309
-base-commit: bf4eab3af033b6c42fbc250c3c74a6ee2fc2ddee
+diff --git a/pkgs/by-name/do/doctest/package.nix b/pkgs/by-name/do/doctest/package.nix
+index 590252b0fdad..b7c486f4d576 100644
+--- a/pkgs/by-name/do/doctest/package.nix
++++ b/pkgs/by-name/do/doctest/package.nix
+@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  cmakeFlags = lib.optionals stdenv.hostPlatform.isStatic [
++    (lib.cmakeBool "DOCTEST_WITH_TESTS" false)
++  ];
++
+   doCheck = true;
+ 
+   # Fix the build with LLVM 21 / GCC 15.
