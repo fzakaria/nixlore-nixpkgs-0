@@ -1,55 +1,40 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdl-jstest: 2018-06-15 -> 0.2.2-unstable-2025-03-27
-Date: Fri, 24 Oct 2025 17:30:20 +0000
-Message-ID: <455307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdl-jstest: 2018-06-15 -> 0.2.2-unstable-2025-03-27
+Date: Fri, 24 Oct 2025 17:30:21 +0000
+Message-ID: <455307.patch.67bf5838945f@nixpkgs.nixlore.dev>
+In-Reply-To: <455307@nixpkgs.nixlore.dev>
+References: <455307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455307/commits/67bf5838945fbe9ea2d8202c75d890ba053e1a38
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to: https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/sd/sdl-jstest/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455307
-base-commit: 385f0a2ebbff162a2ba67c72e6ab2f21f5a2f006
+diff --git a/pkgs/by-name/sd/sdl-jstest/package.nix b/pkgs/by-name/sd/sdl-jstest/package.nix
+index 5292d012d0df..57e47ca9ef61 100644
+--- a/pkgs/by-name/sd/sdl-jstest/package.nix
++++ b/pkgs/by-name/sd/sdl-jstest/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "sdl-jstest";
+-  version = "2018-06-15";
++  version = "0.2.2-unstable-2025-03-27";
+ 
+   src = fetchFromGitHub {
+     owner = "Grumbel";
+     repo = "sdl-jstest";
+-    rev = "aafbdb1ed3e687583037ba55ae88b1210d6ce98b";
+-    hash = "sha256-Mw+ENOVZ0O8WercdDNLAAkNMPZ2NyxSa+nMtgNmXjFw=";
++    rev = "917d27b3b45a335137bd2c8597f8bcf2bac8a569";
++    hash = "sha256-lUHI72fcIEllbcieUrp9A/iKSjUHqmKOUXbzdXCV5jE=";
+     fetchSubmodules = true;
+   };
+ 
