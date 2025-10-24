@@ -1,289 +1,411 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] soi: modernize, move to by-name/
-Date: Fri, 24 Oct 2025 23:58:26 +0000
-Message-ID: <455402.patch.4dc22b276cce@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] mudlet: modernize, move to by-name/
+Date: Fri, 24 Oct 2025 23:58:27 +0000
+Message-ID: <455402.patch.f25d07b9605d@nixpkgs.nixlore.dev>
 In-Reply-To: <455402@nixpkgs.nixlore.dev>
 References: <455402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402/commits/4dc22b276cceb42866327d92909e06635587241a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402/commits/f25d07b9605d0f9ce684d47120b2a9b613507963
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/soi/cmake-4-build.patch | 60 +++++++++++++++++++++++++
- pkgs/by-name/so/soi/package.nix         | 52 +++++++++++++++++++++
- pkgs/games/soi/cmake-4-build.patch      | 60 -------------------------
- pkgs/games/soi/default.nix              | 52 ---------------------
- pkgs/top-level/all-packages.nix         |  4 --
- 5 files changed, 112 insertions(+), 116 deletions(-)
- create mode 100644 pkgs/by-name/so/soi/cmake-4-build.patch
- create mode 100644 pkgs/by-name/so/soi/package.nix
- delete mode 100644 pkgs/games/soi/cmake-4-build.patch
- delete mode 100644 pkgs/games/soi/default.nix
+ pkgs/by-name/mu/mudlet/package.nix | 179 ++++++++++++++++++++++++++++
+ pkgs/games/mudlet/default.nix      | 183 -----------------------------
+ pkgs/top-level/all-packages.nix    |   4 -
+ 3 files changed, 179 insertions(+), 187 deletions(-)
+ create mode 100644 pkgs/by-name/mu/mudlet/package.nix
+ delete mode 100644 pkgs/games/mudlet/default.nix
 
-diff --git a/pkgs/by-name/so/soi/cmake-4-build.patch b/pkgs/by-name/so/soi/cmake-4-build.patch
+diff --git a/pkgs/by-name/mu/mudlet/package.nix b/pkgs/by-name/mu/mudlet/package.nix
 new file mode 100644
-index 000000000000..e0d18c3a70cd
+index 000000000000..90cc8791a155
 --- /dev/null
-+++ b/pkgs/by-name/so/soi/cmake-4-build.patch
-@@ -0,0 +1,60 @@
-+diff --git i/CMakeLists.txt w/CMakeLists.txt
-+index 1298088..73a5c2d 100644
-+--- i/CMakeLists.txt
-++++ w/CMakeLists.txt
-+@@ -1,11 +1,11 @@
-+ #CMake script for Spheres of Influence
-+ #Run 'cmake <source_directory>' to generate a makefile
-+-cmake_minimum_required(VERSION 2.6)
-++cmake_minimum_required(VERSION 3.10)
-+ 
-+ #definitions
-+ set(PROJECT_NAME "Spheres\ of\ Influence")
-+ set(APP_NAME soi)
-+-set(PROJECT_VERSION 0 1 2)
-++set(PROJECT_VERSION "0.1.2")
-+ set(DESCRIPTION "A physics-based 3D puzzle game")
-+ set(README README.txt)
-+ set(LICENSE ${README})
-+@@ -52,7 +52,7 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
-+     "${CMAKE_SOURCE_DIR}/${EXTRA_MODULES_IN}")
-+ 
-+ #declare the project
-+-project(${PROJECT_NAME})
-++project(${PROJECT_NAME} VERSION ${PROJECT_VERSION})
-+ 
-+ #grab source files
-+ file(GLOB_RECURSE HEADERS ${CMAKE_SOURCE_DIR}/src/*.h)
-+@@ -105,18 +105,13 @@ endif()
-+ #declare the target program
-+ add_executable(${APP_NAME} ${SOURCES} ${EXTRA_SOURCES} ${HEADERS})
-+ 
-+-#extract the proper versioning breakdown
-+-list(GET PROJECT_VERSION 0 VERSION_MAJOR )
-+-list(GET PROJECT_VERSION 1 VERSION_MINOR )
-+-list(GET PROJECT_VERSION 2 VERSION_PATCH )
-+-
-+ #add some useful preprocessor defines
-+ set_property(
-+     TARGET ${APP_NAME} PROPERTY COMPILE_DEFINITIONS
-+     ${COMPILEDEFS}
-+ #     PROJECT_NAME="${PROJECT_NAME}"
-+ #     AUTHOR_NAMES="${AUTHORS}"
-+-#     PROJECT_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}"
-++#     PROJECT_VERSION="${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}"
-+ )
-+ 
-+ #pass on the flags
-+@@ -168,9 +163,9 @@ set(CPACK_PACKAGE_INSTALL_DIRECTORY ${PROJECT_NAME})
-+ set(CPACK_PACKAGE_DESCRIPTION_FILE ${README})
-+ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY ${DESCRIPTION})
-+ set(CPACK_PACKAGE_DESCRIPTION ${DESCRIPTION})
-+-set(CPACK_PACKAGE_VERSION_MAJOR ${VERSION_MAJOR})
-+-set(CPACK_PACKAGE_VERSION_MINOR ${VERSION_MINOR})
-+-set(CPACK_PACKAGE_VERSION_PATCH ${VERSION_PATCH})
-++set(CPACK_PACKAGE_PROJECT_VERSION_MAJOR ${PROJECT_VERSION_MAJOR})
-++set(CPACK_PACKAGE_PROJECT_VERSION_MINOR ${PROJECT_VERSION_MINOR})
-++set(CPACK_PACKAGE_PROJECT_VERSION_PATCH ${PROJECT_VERSION_PATCH})
-+ #set(CPACK_PACKAGE_EXECUTABLES "${APP_NAME}";${PROJECT_NAME})
-+ set(CPACK_RESOURCE_FILE_README ${README})
-+ set(CPACK_RESOURCE_FILE_LICENSE ${CMAKE_SOURCE_DIR}/${LICENSE})
-diff --git a/pkgs/by-name/so/soi/package.nix b/pkgs/by-name/so/soi/package.nix
-new file mode 100644
-index 000000000000..fdf1a2995284
---- /dev/null
-+++ b/pkgs/by-name/so/soi/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/mu/mudlet/package.nix
+@@ -0,0 +1,179 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
++  fetchFromGitHub,
++  fetchpatch,
 +  cmake,
++  git,
++  pkg-config,
++  which,
 +  boost,
-+  eigen2,
-+  lua5_1,
-+  luabind,
++  hunspell,
 +  libGLU,
-+  libGL,
-+  SDL,
++  libsForQt5,
++  libsecret,
++  libzip,
++  lua5_1,
++  pcre,
++  pugixml,
++  discord-rpc,
++  yajl,
++  withDiscordRpc ? false,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "soi";
-+  version = "0.1.2";
++let
++  overrideLua =
++    let
++      packageOverrides = self: super: {
++        # luasql-sqlite3 master branch broke compatibility with lua 5.1. Pin to
++        # an earlier commit.
++        # https://github.com/lunarmodules/luasql/issues/147
++        luasql-sqlite3 = super.luaLib.overrideLuarocks super.luasql-sqlite3 (drv: {
++          version = "2.6.0-1-custom";
++          src = fetchFromGitHub {
++            owner = "lunarmodules";
++            repo = "luasql";
++            rev = "8c58fd6ee32faf750daf6e99af015a31402578d1";
++            hash = "sha256-XlTB5O81yWCrx56m0cXQp7EFzeOyfNeqGbuiYqMrTUk=";
++          };
++        });
++      };
++    in
++    lua5_1.override { inherit packageOverrides; };
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/soi/Spheres%20of%20Influence-${finalAttrs.version}-Source.tar.bz2";
-+    name = "soi-${finalAttrs.version}.tar.bz2";
-+    sha256 = "03c3wnvhd42qh8mi68lybf8nv6wzlm1nx16d6pdcn2jzgx1j2lzd";
++  luaEnv = overrideLua.withPackages (
++    ps: with ps; [
++      luazip
++      luafilesystem
++      lrexlib-pcre
++      luasql-sqlite3
++      lua-yajl
++      luautf8
++    ]
++  );
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mudlet";
++  version = "4.19.1";
++
++  src = fetchFromGitHub {
++    owner = "Mudlet";
++    repo = "Mudlet";
++    rev = "Mudlet-${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-I4RRIfHw9kZwxMlc9pvdtwPpq9EvNJU69WpGgZ+0uiw=";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
++  patches = [
++    (fetchpatch {
++      name = "cmake4-fix.patch";
++      url = "https://github.com/Mudlet/Mudlet/commit/933f2551fe3084f0fad6d8b971c6176fe154d8d7.patch?full_index=1";
++      hash = "sha256-MElSRhTaT1a5r/Pz3e7MTrzq0krjdspgW0woAB2C8jc=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    git
++    luaEnv
++    pkg-config
++    libsForQt5.qttools
++    which
++    libsForQt5.wrapQtAppsHook
++  ];
++
 +  buildInputs = [
 +    boost
-+    lua5_1
-+    luabind
++    hunspell
 +    libGLU
-+    libGL
-+    SDL
-+  ];
++    libsForQt5.qtkeychain
++    libsecret
++    libzip
++    luaEnv
++    pcre
++    pugixml
++    libsForQt5.qtbase
++    libsForQt5.qtmultimedia
++    yajl
++  ]
++  ++ lib.optional withDiscordRpc discord-rpc;
 +
 +  cmakeFlags = [
-+    "-DEIGEN_INCLUDE_DIR=${eigen2}/include/eigen2"
-+    "-DLUABIND_LIBRARY=${luabind}/lib/libluabind09.a"
++    # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
++    "-DCMAKE_SKIP_BUILD_RPATH=ON"
 +  ];
 +
-+  # CMake 2.6 is deprecated and is no longer supported by CMake > 4
-+  # https://github.com/NixOS/nixpkgs/issues/445447
-+  patches = [ ./cmake-4-build.patch ];
++  WITH_FONTS = "NO";
++  WITH_UPDATER = "NO";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -pv $out/lib
++    cp 3rdparty/edbee-lib/edbee-lib/qslog/lib/libQsLog${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib
++    mkdir -pv $out/share/mudlet
++    cp -r ../src/mudlet-lua/lua $out/share/mudlet/
++
++    mkdir -pv $out/share/pixmaps
++    cp -r ../mudlet.png $out/share/pixmaps/
++
++    cp -r ../translations $out/share/
++
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/Applications
++    cp -r src/mudlet.app/ $out/Applications/mudlet.app
++    mv $out/Applications/mudlet.app/Contents/MacOS/mudlet $out/Applications/mudlet.app/Contents/MacOS/mudlet-unwrapped
++    makeQtWrapper $out/Applications/Mudlet.app/Contents/MacOS/mudlet-unwrapped $out/Applications/Mudlet.app/Contents/MacOS/mudlet \
++      --set LUA_CPATH "${luaEnv}/lib/lua/${lua5_1.luaversion}/?.so" \
++      --prefix LUA_PATH : "$NIX_LUA_PATH" \
++      --prefix DYLD_LIBRARY_PATH : "${
++        lib.makeLibraryPath (
++          [
++            libsForQt5.qtkeychain
++          ]
++          ++ lib.optional withDiscordRpc discord-rpc
++        )
++      }:$out/lib" \
++      --chdir "$out";
++
++  ''
++  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    mkdir -pv $out/bin
++    cp src/mudlet $out/bin/mudlet-unwrapped
++    makeQtWrapper $out/bin/mudlet-unwrapped $out/bin/mudlet \
++      --set LUA_CPATH "${luaEnv}/lib/lua/${lua5_1.luaversion}/?.so" \
++      --prefix LUA_PATH : "$NIX_LUA_PATH" \
++      --prefix LD_LIBRARY_PATH : "${
++        lib.makeLibraryPath (
++          [
++            libsForQt5.qtkeychain
++          ]
++          ++ lib.optional withDiscordRpc discord-rpc
++        )
++      }" \
++      --chdir "$out";
++
++    mkdir -pv $out/share/applications
++    cp ../mudlet.desktop $out/share/applications/
++
++  ''
++  + ''
++    runHook postInstall
++  '';
 +
 +  meta = {
-+    description = "Physics-based puzzle game";
-+    mainProgram = "soi";
-+    maintainers = with lib.maintainers; [ raskin ];
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.free;
-+    downloadPage = "https://sourceforge.net/projects/soi/files/";
++    description = "Crossplatform mud client";
++    homepage = "https://www.mudlet.org/";
++    maintainers = with lib.maintainers; [
++      wyvie
++      pstn
++      cpu
++      felixalbrigtsen
++    ];
++    platforms = with lib.platforms; linux ++ darwin;
++    broken = stdenv.hostPlatform.isDarwin;
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "mudlet";
 +  };
 +})
-diff --git a/pkgs/games/soi/cmake-4-build.patch b/pkgs/games/soi/cmake-4-build.patch
+diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
 deleted file mode 100644
-index e0d18c3a70cd..000000000000
---- a/pkgs/games/soi/cmake-4-build.patch
+index f8638aaff306..000000000000
+--- a/pkgs/games/mudlet/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
--diff --git i/CMakeLists.txt w/CMakeLists.txt
--index 1298088..73a5c2d 100644
----- i/CMakeLists.txt
--+++ w/CMakeLists.txt
--@@ -1,11 +1,11 @@
-- #CMake script for Spheres of Influence
-- #Run 'cmake <source_directory>' to generate a makefile
---cmake_minimum_required(VERSION 2.6)
--+cmake_minimum_required(VERSION 3.10)
-- 
-- #definitions
-- set(PROJECT_NAME "Spheres\ of\ Influence")
-- set(APP_NAME soi)
---set(PROJECT_VERSION 0 1 2)
--+set(PROJECT_VERSION "0.1.2")
-- set(DESCRIPTION "A physics-based 3D puzzle game")
-- set(README README.txt)
-- set(LICENSE ${README})
--@@ -52,7 +52,7 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
--     "${CMAKE_SOURCE_DIR}/${EXTRA_MODULES_IN}")
-- 
-- #declare the project
---project(${PROJECT_NAME})
--+project(${PROJECT_NAME} VERSION ${PROJECT_VERSION})
-- 
-- #grab source files
-- file(GLOB_RECURSE HEADERS ${CMAKE_SOURCE_DIR}/src/*.h)
--@@ -105,18 +105,13 @@ endif()
-- #declare the target program
-- add_executable(${APP_NAME} ${SOURCES} ${EXTRA_SOURCES} ${HEADERS})
-- 
---#extract the proper versioning breakdown
---list(GET PROJECT_VERSION 0 VERSION_MAJOR )
---list(GET PROJECT_VERSION 1 VERSION_MINOR )
---list(GET PROJECT_VERSION 2 VERSION_PATCH )
---
-- #add some useful preprocessor defines
-- set_property(
--     TARGET ${APP_NAME} PROPERTY COMPILE_DEFINITIONS
--     ${COMPILEDEFS}
-- #     PROJECT_NAME="${PROJECT_NAME}"
-- #     AUTHOR_NAMES="${AUTHORS}"
---#     PROJECT_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}"
--+#     PROJECT_VERSION="${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}"
-- )
-- 
-- #pass on the flags
--@@ -168,9 +163,9 @@ set(CPACK_PACKAGE_INSTALL_DIRECTORY ${PROJECT_NAME})
-- set(CPACK_PACKAGE_DESCRIPTION_FILE ${README})
-- set(CPACK_PACKAGE_DESCRIPTION_SUMMARY ${DESCRIPTION})
-- set(CPACK_PACKAGE_DESCRIPTION ${DESCRIPTION})
---set(CPACK_PACKAGE_VERSION_MAJOR ${VERSION_MAJOR})
---set(CPACK_PACKAGE_VERSION_MINOR ${VERSION_MINOR})
---set(CPACK_PACKAGE_VERSION_PATCH ${VERSION_PATCH})
--+set(CPACK_PACKAGE_PROJECT_VERSION_MAJOR ${PROJECT_VERSION_MAJOR})
--+set(CPACK_PACKAGE_PROJECT_VERSION_MINOR ${PROJECT_VERSION_MINOR})
--+set(CPACK_PACKAGE_PROJECT_VERSION_PATCH ${PROJECT_VERSION_PATCH})
-- #set(CPACK_PACKAGE_EXECUTABLES "${APP_NAME}";${PROJECT_NAME})
-- set(CPACK_RESOURCE_FILE_README ${README})
-- set(CPACK_RESOURCE_FILE_LICENSE ${CMAKE_SOURCE_DIR}/${LICENSE})
-diff --git a/pkgs/games/soi/default.nix b/pkgs/games/soi/default.nix
-deleted file mode 100644
-index d46f093092e1..000000000000
---- a/pkgs/games/soi/default.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,183 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
+-  fetchFromGitHub,
+-  fetchpatch,
 -  cmake,
+-  git,
+-  pkg-config,
+-  qttools,
+-  which,
+-  wrapQtAppsHook,
 -  boost,
--  eigen2,
--  lua,
--  luabind,
+-  hunspell,
 -  libGLU,
--  libGL,
--  SDL,
+-  libsForQt5,
+-  libsecret,
+-  libzip,
+-  lua,
+-  pcre,
+-  pugixml,
+-  qtbase,
+-  qtmultimedia,
+-  discord-rpc,
+-  yajl,
+-  withDiscordRpc ? false,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "soi";
--  version = "0.1.2";
+-let
+-  overrideLua =
+-    let
+-      packageOverrides = self: super: {
+-        # luasql-sqlite3 master branch broke compatibility with lua 5.1. Pin to
+-        # an earlier commit.
+-        # https://github.com/lunarmodules/luasql/issues/147
+-        luasql-sqlite3 = super.luaLib.overrideLuarocks super.luasql-sqlite3 (drv: {
+-          version = "2.6.0-1-custom";
+-          src = fetchFromGitHub {
+-            owner = "lunarmodules";
+-            repo = "luasql";
+-            rev = "8c58fd6ee32faf750daf6e99af015a31402578d1";
+-            hash = "sha256-XlTB5O81yWCrx56m0cXQp7EFzeOyfNeqGbuiYqMrTUk=";
+-          };
+-        });
+-      };
+-    in
+-    lua.override { inherit packageOverrides; };
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/project/soi/Spheres%20of%20Influence-${version}-Source.tar.bz2";
--    name = "${pname}-${version}.tar.bz2";
--    sha256 = "03c3wnvhd42qh8mi68lybf8nv6wzlm1nx16d6pdcn2jzgx1j2lzd";
+-  luaEnv = overrideLua.withPackages (
+-    ps: with ps; [
+-      luazip
+-      luafilesystem
+-      lrexlib-pcre
+-      luasql-sqlite3
+-      lua-yajl
+-      luautf8
+-    ]
+-  );
+-in
+-stdenv.mkDerivation rec {
+-  pname = "mudlet";
+-  version = "4.19.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "Mudlet";
+-    repo = "Mudlet";
+-    rev = "Mudlet-${version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-I4RRIfHw9kZwxMlc9pvdtwPpq9EvNJU69WpGgZ+0uiw=";
 -  };
 -
--  nativeBuildInputs = [ cmake ];
+-  patches = [
+-    (fetchpatch {
+-      name = "cmake4-fix.patch";
+-      url = "https://github.com/Mudlet/Mudlet/commit/933f2551fe3084f0fad6d8b971c6176fe154d8d7.patch?full_index=1";
+-      hash = "sha256-MElSRhTaT1a5r/Pz3e7MTrzq0krjdspgW0woAB2C8jc=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    git
+-    luaEnv
+-    pkg-config
+-    qttools
+-    which
+-    wrapQtAppsHook
+-  ];
+-
 -  buildInputs = [
 -    boost
--    lua
--    luabind
+-    hunspell
 -    libGLU
--    libGL
--    SDL
--  ];
+-    libsForQt5.qtkeychain
+-    libsecret
+-    libzip
+-    luaEnv
+-    pcre
+-    pugixml
+-    qtbase
+-    qtmultimedia
+-    yajl
+-  ]
+-  ++ lib.optional withDiscordRpc discord-rpc;
 -
 -  cmakeFlags = [
--    "-DEIGEN_INCLUDE_DIR=${eigen2}/include/eigen2"
--    "-DLUABIND_LIBRARY=${luabind}/lib/libluabind09.a"
+-    # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
+-    "-DCMAKE_SKIP_BUILD_RPATH=ON"
 -  ];
 -
--  # CMake 2.6 is deprecated and is no longer supported by CMake > 4
--  # https://github.com/NixOS/nixpkgs/issues/445447
--  patches = [ ./cmake-4-build.patch ];
+-  WITH_FONTS = "NO";
+-  WITH_UPDATER = "NO";
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -pv $out/lib
+-    cp 3rdparty/edbee-lib/edbee-lib/qslog/lib/libQsLog${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib
+-    mkdir -pv $out/share/mudlet
+-    cp -r ../src/mudlet-lua/lua $out/share/mudlet/
+-
+-    mkdir -pv $out/share/pixmaps
+-    cp -r ../mudlet.png $out/share/pixmaps/
+-
+-    cp -r ../translations $out/share/
+-
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p $out/Applications
+-    cp -r src/mudlet.app/ $out/Applications/mudlet.app
+-    mv $out/Applications/mudlet.app/Contents/MacOS/mudlet $out/Applications/mudlet.app/Contents/MacOS/mudlet-unwrapped
+-    makeQtWrapper $out/Applications/Mudlet.app/Contents/MacOS/mudlet-unwrapped $out/Applications/Mudlet.app/Contents/MacOS/mudlet \
+-      --set LUA_CPATH "${luaEnv}/lib/lua/${lua.luaversion}/?.so" \
+-      --prefix LUA_PATH : "$NIX_LUA_PATH" \
+-      --prefix DYLD_LIBRARY_PATH : "${
+-        lib.makeLibraryPath (
+-          [
+-            libsForQt5.qtkeychain
+-          ]
+-          ++ lib.optional withDiscordRpc discord-rpc
+-        )
+-      }:$out/lib" \
+-      --chdir "$out";
+-
+-  ''
+-  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    mkdir -pv $out/bin
+-    cp src/mudlet $out/bin/mudlet-unwrapped
+-    makeQtWrapper $out/bin/mudlet-unwrapped $out/bin/mudlet \
+-      --set LUA_CPATH "${luaEnv}/lib/lua/${lua.luaversion}/?.so" \
+-      --prefix LUA_PATH : "$NIX_LUA_PATH" \
+-      --prefix LD_LIBRARY_PATH : "${
+-        lib.makeLibraryPath (
+-          [
+-            libsForQt5.qtkeychain
+-          ]
+-          ++ lib.optional withDiscordRpc discord-rpc
+-        )
+-      }" \
+-      --chdir "$out";
+-
+-    mkdir -pv $out/share/applications
+-    cp ../mudlet.desktop $out/share/applications/
+-
+-  ''
+-  + ''
+-    runHook postInstall
+-  '';
 -
 -  meta = with lib; {
--    description = "Physics-based puzzle game";
--    mainProgram = "soi";
--    maintainers = with maintainers; [ raskin ];
--    platforms = platforms.linux;
--    license = licenses.free;
--    downloadPage = "https://sourceforge.net/projects/soi/files/";
+-    description = "Crossplatform mud client";
+-    homepage = "https://www.mudlet.org/";
+-    maintainers = with maintainers; [
+-      wyvie
+-      pstn
+-      cpu
+-      felixalbrigtsen
+-    ];
+-    platforms = platforms.linux ++ platforms.darwin;
+-    broken = stdenv.hostPlatform.isDarwin;
+-    license = licenses.gpl2Plus;
+-    mainProgram = "mudlet";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6395d07aee7..9aa120f61dbf 100644
+index 9aa120f61dbf..4009daf8a6dc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13341,10 +13341,6 @@ with pkgs;
-   # get binaries without data built by Hydra
-   simutrans_binaries = lowPrio simutrans.binaries;
+@@ -13237,10 +13237,6 @@ with pkgs;
+   luanti-client = luanti.override { buildServer = false; };
+   luanti-server = luanti.override { buildClient = false; };
  
--  soi = callPackage ../games/soi {
+-  mudlet = libsForQt5.callPackage ../games/mudlet {
 -    lua = lua5_1;
 -  };
 -
-   steam-run = steam.run;
-   steam-run-free = steam.run-free;
+   blightmud-tts = callPackage ../by-name/bl/blightmud/package.nix { withTTS = true; };
  
+   run-npush = callPackage ../by-name/np/npush/run.nix { };
