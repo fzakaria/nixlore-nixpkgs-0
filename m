@@ -1,27 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 1.1.2 -> 1.2.0
-Date: Fri, 24 Oct 2025 07:28:32 +0000
-Message-ID: <454744.rc2459149859@nixpkgs.nixlore.dev>
-In-Reply-To: <454744.rc2454028099@nixpkgs.nixlore.dev>
-References: <454744@nixpkgs.nixlore.dev> <454744.rc2454028099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasilibc: disable libcxxhardeningfast and libcxxhardeningextensive
+Date: Fri, 24 Oct 2025 07:33:41 +0000
+Message-ID: <455043.c3441540648@nixpkgs.nixlore.dev>
+In-Reply-To: <455043@nixpkgs.nixlore.dev>
+References: <455043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454744#discussion_r2459149859
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455043#issuecomment-3441540648
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-> @@ -5,27 +5,27 @@
-> [...]
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "ly";
-> -  version = "1.1.2";
-> +  version = "1.2.0";
->  
->    src = fetchFromGitea {
->      domain = "codeberg.org";
->      owner = "AnErrupTion";
-
-You can mark this thread resolved.
+LGTM! A lot of the usual hardening can't work in Wasm, (like stack canaries)
