@@ -1,15 +1,18 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
-Date: Fri, 24 Oct 2025 13:13:54 +0000
-Message-ID: <455210.c3443101787@nixpkgs.nixlore.dev>
-In-Reply-To: <455210@nixpkgs.nixlore.dev>
-References: <455210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages: CRAN and BioC update
+Date: Fri, 24 Oct 2025 13:18:20 +0000
+Message-ID: <455157.c3443121826@nixpkgs.nixlore.dev>
+In-Reply-To: <455157@nixpkgs.nixlore.dev>
+References: <455157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455210#issuecomment-3443101787
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455157#issuecomment-3443121826
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building on `aarch64-linux`
+> I meant R release
+
+I figured. But I meant I could figure out when would be an appropriate time to update R packages within nixpkgs.
+After an R relesse makes perfect sense I guess.
