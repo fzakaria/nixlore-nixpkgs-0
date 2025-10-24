@@ -1,46 +1,118 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pyglossary: enable cmd UI features
-Date: Fri, 24 Oct 2025 07:42:42 +0000
-Message-ID: <455155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3.pkgs.pyglossary: remove unused patch
+Date: Fri, 24 Oct 2025 07:42:43 +0000
+Message-ID: <455155.patch.037491370c1d@nixpkgs.nixlore.dev>
+In-Reply-To: <455155@nixpkgs.nixlore.dev>
+References: <455155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455155/commits/037491370c1df6206b289914ff543ce193993cb1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pyglossary/fix-install-issues.patch       | 93 -------------------
+ 1 file changed, 93 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyglossary/fix-install-issues.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455155
-base-commit: 02e209909116deae0637ab36bf02815e39cfcb85
+diff --git a/pkgs/development/python-modules/pyglossary/fix-install-issues.patch b/pkgs/development/python-modules/pyglossary/fix-install-issues.patch
+deleted file mode 100644
+index d9e5db1a8111..000000000000
+--- a/pkgs/development/python-modules/pyglossary/fix-install-issues.patch
++++ /dev/null
+@@ -1,93 +0,0 @@
+-diff --git c/pyproject.toml w/pyproject.toml
+-index abfb59ac..8f9c2121 100644
+---- c/pyproject.toml
+-+++ w/pyproject.toml
+-@@ -416,11 +416,10 @@ version = "5.1.1"
+- description = "A tool for converting dictionary files aka glossaries."
+- readme = "README.md"
+- authors = [{ name = "Saeed Rasooli", email = "saeed.gnu@gmail.com" }]
+--license = { text = "GPLv3+" }
+-+license = "GPL-3.0-or-later"
+- keywords = ["dictionary", "glossary"]
+- classifiers = [
+- 	"Development Status :: 5 - Production/Stable",
+--	"License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+- 	"Operating System :: OS Independent",
+- 	"Typing :: Typed",
+- 	"Programming Language :: Python :: 3.11",
+-@@ -430,6 +429,9 @@ classifiers = [
+- requires-python = ">= 3.11"
+- dependencies = []
+- 
+-+[project.scripts]
+-+pyglossary = "pyglossary.ui.main:main"
+-+
+- [project.optional-dependencies]
+- all = ["PyICU", "lxml", "beautifulsoup4"]
+- 
+-diff --git c/setup.py w/setup.py
+-index fd38a060..19df9ee3 100755
+---- c/setup.py
+-+++ w/setup.py
+-@@ -8,8 +8,7 @@ import sys
+- from glob import glob
+- from os.path import dirname, exists, isdir, join
+- 
+--from setuptools import setup
+--from setuptools.command.install import install
+-+from setuptools import setup, find_packages
+- 
+- VERSION = "5.1.1"
+- log = logging.getLogger("root")
+-@@ -46,29 +45,6 @@ def getPipSafeVersion() -> str:
+- 	return VERSION
+- 
+- 
+--class my_install(install):
+--	def run(self) -> None:
+--		install.run(self)
+--		if os.sep == "/":
+--			binPath = join(self.install_scripts, "pyglossary")
+--			log.info(f"creating script file {binPath!r}")
+--			if not exists(self.install_scripts):
+--				os.makedirs(self.install_scripts)
+--				# let it fail on wrong permissions.
+--			elif not isdir(self.install_scripts):
+--				raise OSError(
+--					"installation path already exists "
+--					f"but is not a directory: {self.install_scripts}",
+--				)
+--			open(binPath, "w", encoding="ascii").write("""#!/usr/bin/env -S python3 -O
+--import sys
+--from os.path import dirname
+--sys.path.insert(0, dirname(__file__))
+--from pyglossary.ui.main import main
+--main()""")
+--			os.chmod(binPath, 0o755)
+--
+--
+- root_data_file_names = [
+- 	"about",
+- 	"LICENSE",
+-@@ -146,19 +122,14 @@ setup(
+- 	name="pyglossary",
+- 	version=getPipSafeVersion(),
+- 	python_requires=">=3.10.0",
+--	cmdclass={
+--		"install": my_install,
+--	},
+- 	description="A tool for converting dictionary files aka glossaries.",
+- 	long_description_content_type="text/markdown",
+- 	long_description=long_description,
+- 	author="Saeed Rasooli",
+- 	author_email="saeed.gnu@gmail.com",
+--	license="GPLv3+",
+-+	license="GPL-3.0-or-later",
+- 	url="https://github.com/ilius/pyglossary",
+--	packages=[
+--		"pyglossary",
+--	],
+-+	packages=find_packages(),
+- 	entry_points={
+- 		"console_scripts": [
+- 			"pyglossary = pyglossary.ui.main:main",
