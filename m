@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ogen: 1.14.0 -> 1.16.0
-Date: Thu, 23 Oct 2025 19:28:32 +0000
-Message-ID: <446041.merged.1761247712@nixpkgs.nixlore.dev>
-In-Reply-To: <446041@nixpkgs.nixlore.dev>
-References: <446041@nixpkgs.nixlore.dev>
+Subject: Re: OpenRGB: RC Version 1.0rc2 fails to build due to new Systemd file installation
+Date: Fri, 24 Oct 2025 02:28:16 +0000
+Message-ID: <446002.c3440525161@nixpkgs.nixlore.dev>
+In-Reply-To: <446002@nixpkgs.nixlore.dev>
+References: <446002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446041
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446002#issuecomment-3440525161
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c373dda2cd8f30c50db552c32cfd057c3f1d7f1.
+wont-fix at the moment.
