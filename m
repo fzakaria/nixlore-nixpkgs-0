@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wit-bindgen: 0.46.0 -> 0.47.0
-Date: Fri, 24 Oct 2025 18:29:32 +0000
-Message-ID: <455322.patch.bf41851cc49f@nixpkgs.nixlore.dev>
-In-Reply-To: <455322@nixpkgs.nixlore.dev>
-References: <455322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmsquic: 2.5.4 -> 2.5.5
+Date: Fri, 24 Oct 2025 18:29:50 +0000
+Message-ID: <455095.c3444389356@nixpkgs.nixlore.dev>
+In-Reply-To: <455095@nixpkgs.nixlore.dev>
+References: <455095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455322/commits/bf41851cc49fa2d99eef382fca9a099132364898
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455095#issuecomment-3444389356
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wit-bindgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@NixOS/nixpkgs-merge-bot merge
 
-diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
-index 1c1e22d7c819..0e950640a512 100644
---- a/pkgs/by-name/wi/wit-bindgen/package.nix
-+++ b/pkgs/by-name/wi/wit-bindgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wit-bindgen";
--  version = "0.46.0";
-+  version = "0.47.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wit-bindgen";
-     rev = "v${version}";
--    hash = "sha256-PBvFa5BrgtKC8f999JJsCdFz34w/xZD57qBFW510oeI=";
-+    hash = "sha256-yeL97ljyfxH7qiCeLngYEnIV2ZZp8v5i7TAhv/wfXcc=";
-   };
- 
--  cargoHash = "sha256-5nz7+2pB5F63vvCecYpp3ExBDIqbRU3MwLNfmMdA2vE=";
-+  cargoHash = "sha256-fkaNgWpKOSuZXe2FEM4Llqn8hw0fokejGYJNgsxwliI=";
- 
-   # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
-   # However, GitHub Actions ensures a proper build.
+-- From Phone
+
+On Thu, Oct 23, 2025, 21:44 nix-owners[bot] ***@***.***>
+wrote:
+
+> @nix-owners[bot] requested your review on: #455095
+> <https://github.com/NixOS/nixpkgs/pull/455095> libmsquic: 2.5.4 -> 2.5.5.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/455095#event-20470217787>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABWJLT2LSV3DYUACX6NF5XL3ZGAADAVCNFSM6AAAAACKCDVDROVHI2DSMVQWIX3LMV45UABCJFZXG5LFIV3GK3TUJZXXI2LGNFRWC5DJN5XDWMRQGQ3TAMRRG43TQNY>
+> .
+> You are receiving this because your review was requested.Message ID:
+> ***@***.***>
+>
