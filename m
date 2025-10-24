@@ -1,23 +1,27 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtbase: set withWayland to isLinux
-Date: Fri, 24 Oct 2025 13:42:04 +0000
-Message-ID: <455171.c3443227784@nixpkgs.nixlore.dev>
-In-Reply-To: <455171@nixpkgs.nixlore.dev>
-References: <455171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.qlipper: 5.1.2-unstable-2025-07-04 -> 5.1.2-unstable-2025-10-29, fix build
+Date: Fri, 24 Oct 2025 13:43:54 +0000
+Message-ID: <455203.rc2460550704@nixpkgs.nixlore.dev>
+In-Reply-To: <455203.patch.9e4b90753e77@nixpkgs.nixlore.dev>
+References: <455203@nixpkgs.nixlore.dev> <455203.patch.9e4b90753e77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455171#issuecomment-3443227784
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455203#discussion_r2460550704
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> CMake Error: The following variables are used in this project, but they are set to NOTFOUND.
-> Please set them or make sure they are set and tested correctly in the CMake files:
-> FWNetwork
->     linked by target "Network" in directory /nix/store/p8dkm0aadr4qjs825gk8fzkfspx84lid-qtbase-6.10.0/.build/qtbase-everywhere-src-6.10.0/src/network
->     linked by target "QAppleNetworkInformationPlugin" in directory /nix/store/p8dkm0aadr4qjs825gk8fzkfspx84lid-qtbase-6.10.0/.build/qtbase-everywhere-src-6.10.0/src/plugins/networkinformatio>
-> ```
+> diff --git a/pkgs/desktops/lxqt/qlipper/default.nix b/pkgs/desktops/lxqt/qlipper/default.nix
+> @@ -21,6 +21,13 @@ stdenv.mkDerivation {
+> [...]
+>    };
+>  
+> +  postPatch = ''
+> +    # https://github.com/pvanek/qlipper/pull/161
+> +    # Maybe upstream wants to remove the use of a private module instead,
+> +    # but meanwhile we can do this quick fix:
+> +    sed -i "59i find_package(Qt6 COMPONENTS GuiPrivate)" CMakeLists.txt
+> +  '';
 
-I cannot figure out how to fix FWNetwork dependency error. wait for someone who knows darwin
+Can we apply https://github.com/pvanek/qlipper/pull/161#pullrequestreview-3376820221 as an patch instead? sed can silently fail in funny ways.
