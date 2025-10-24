@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_7: fix bazelBootstrap hash mismatch from prior version bump
-Date: Thu, 23 Oct 2025 18:50:48 +0000
-Message-ID: <438781.merged.1761245448@nixpkgs.nixlore.dev>
-In-Reply-To: <438781@nixpkgs.nixlore.dev>
-References: <438781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shira: init at 1.7.1-unstable-2025-08-31
+Date: Fri, 24 Oct 2025 21:57:24 +0000
+Message-ID: <439052.merged.1761343044@nixpkgs.nixlore.dev>
+In-Reply-To: <439052@nixpkgs.nixlore.dev>
+References: <439052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439052
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d0f8ced9927560e97ed4be4016cda6e74f0a430.
+Merged into master as deecb882aa7d61fc0025763fdb162417fe836f7c.
