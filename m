@@ -1,22 +1,51 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.kdb: mark as broken
-Date: Fri, 24 Oct 2025 13:40:54 +0000
-Message-ID: <455230.rc2460535332@nixpkgs.nixlore.dev>
-In-Reply-To: <455230.rc2460503219@nixpkgs.nixlore.dev>
-References: <455230@nixpkgs.nixlore.dev> <455230.rc2460503219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppe: fix build with cmake 4
+Date: Fri, 24 Oct 2025 13:41:53 +0000
+Message-ID: <455096.c3443226983@nixpkgs.nixlore.dev>
+In-Reply-To: <455096@nixpkgs.nixlore.dev>
+References: <455096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455230#discussion_r2460535332
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455096#issuecomment-3443226983
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kdb/default.nix b/pkgs/development/libraries/kdb/default.nix
-> @@ -55,6 +55,7 @@ mkDerivation rec {
->      mainProgram = "kdb3_sqlite3_dump";
->      license = licenses.lgpl2;
->      platforms = platforms.linux;
-> +    broken = true;
+## `nixpkgs-review` result
 
-@SuperSandro2000 what should the comment say? I don't actually know what specifically about #380680 broke this package.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455096`
+Commit: [`1f81501af3a36cf200293cb5e3012b6fbd48f1a0`](https://github.com/NixOS/nixpkgs/commit/1f81501af3a36cf200293cb5e3012b6fbd48f1a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f81501af3a36cf200293cb5e3012b6fbd48f1a0..pull/455096/head))
+Merge: [`d3c5bb5f54dd79b6032ed18a9ab17dca93b1cebd`](https://github.com/NixOS/nixpkgs/commit/d3c5bb5f54dd79b6032ed18a9ab17dca93b1cebd)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18781344181
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cppe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cppe
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cppe
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cppe
