@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.88.4_=E2=86=92_1.90.2?=
-Date: Fri, 24 Oct 2025 18:25:17 +0000
-Message-ID: <455009.c3444374780@nixpkgs.nixlore.dev>
-In-Reply-To: <455009@nixpkgs.nixlore.dev>
-References: <455009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmo-sigtran: 2.1.0 -> 2.1.2
+Date: Fri, 24 Oct 2025 18:55:22 +0000
+Message-ID: <454723.merged.1761332122@nixpkgs.nixlore.dev>
+In-Reply-To: <454723@nixpkgs.nixlore.dev>
+References: <454723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455009#issuecomment-3444374780
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454723
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just kidding, Tailscale tagged 1.90.2 and it solves the issue. 🚀 
-
-PR is up
+Merged into master as 5df1a99b56116169be69b0acb93ccb9641b6d8d3.
