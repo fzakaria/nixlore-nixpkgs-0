@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
-Date: Tue, 21 Oct 2025 05:50:55 +0000
-Message-ID: <440456.c3424797632@nixpkgs.nixlore.dev>
-In-Reply-To: <440456@nixpkgs.nixlore.dev>
-References: <440456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snowemu: init at 1.1.0
+Date: Fri, 24 Oct 2025 21:59:09 +0000
+Message-ID: <440511.r3379023867@nixpkgs.nixlore.dev>
+In-Reply-To: <440511@nixpkgs.nixlore.dev>
+References: <440511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456#issuecomment-3424797632
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440511#pullrequestreview-3379023867
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on top of staging-next
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
