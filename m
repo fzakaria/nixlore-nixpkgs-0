@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.10.7 -> 10.11.0
-Date: Fri, 24 Oct 2025 01:32:25 +0000
-Message-ID: <453777.merged.1761269545@nixpkgs.nixlore.dev>
-In-Reply-To: <453777@nixpkgs.nixlore.dev>
-References: <453777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-25.05] libarchive: 3.8.0 -> 3.8.2
+Date: Fri, 24 Oct 2025 05:13:39 +0000
+Message-ID: <453870.c3441091126@nixpkgs.nixlore.dev>
+In-Reply-To: <453870@nixpkgs.nixlore.dev>
+References: <453870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453777
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453870#issuecomment-3441091126
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed5187e040371ff216664eb622c3803293b735ec.
+Unfortunately, it fails now on *-darwin:
+https://hydra.nixos.org/build/310854511
+https://hydra.nixos.org/build/310854515
