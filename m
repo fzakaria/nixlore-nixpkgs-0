@@ -1,27 +1,89 @@
-From: "Alexander Ben Nasrallah" <me@abn.sh>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages: CRAN and BioC update
-Date: Fri, 24 Oct 2025 07:47:51 +0000
-Message-ID: <455157.patch.6a770970c229@nixpkgs.nixlore.dev>
-In-Reply-To: <455157@nixpkgs.nixlore.dev>
-References: <455157@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: rustc-unwrapped
+Date: Fri, 24 Oct 2025 07:50:24 +0000
+Message-ID: <455158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455157/commits/6a770970c229fdb9c7246f543fd288357752b0ff
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455158
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Nixpkgs Revision
+
+544961dfcce8
+
+### Introduction
+
+Building **rustc-unwrapped** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A rustc-unwrapped && nix-build '<nixpkgs>' -A rustc-unwrapped --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#rustc-unwrapped && nix build nixpkgs#rustc-unwrapped --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A rustc-unwrapped)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#rustc-unwrapped)
+```
+### Diffoscope log
+
+https://reproducible.nixos.org/diffoscope/rustc-unwrapped-544961dfcce8
+
+### Notify maintainers
+
+@Havvy
+
 ---
- .../r-modules/bioc-experiment-packages.json   |    14 +-
- pkgs/development/r-modules/bioc-packages.json |   444 +-
- pkgs/development/r-modules/cran-packages.json | 17115 +++++++++-------
- 3 files changed, 10273 insertions(+), 7300 deletions(-)
 
-[nixlore: this patch is 1566435 bytes, so its hunks are left out. The file headers below are complete.]
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.json b/pkgs/development/r-modules/bioc-experiment-packages.json
-diff --git a/pkgs/development/r-modules/bioc-packages.json b/pkgs/development/r-modules/bioc-packages.json
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
+### I assert that this issue is relevant for Nixpkgs
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6a770970c229fdb9c7246f543fd288357752b0ff.patch
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/455158
