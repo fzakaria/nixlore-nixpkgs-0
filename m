@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.backports-zstd: fix hash
-Date: Fri, 24 Oct 2025 11:38:46 +0000
-Message-ID: <455143.c3442684510@nixpkgs.nixlore.dev>
-In-Reply-To: <455143@nixpkgs.nixlore.dev>
-References: <455143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] staging-nixos merge for 2025-10-24
+Date: Fri, 24 Oct 2025 11:39:13 +0000
+Message-ID: <455209.merged.1761305953@nixpkgs.nixlore.dev>
+In-Reply-To: <455209@nixpkgs.nixlore.dev>
+References: <455209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455143#issuecomment-3442684510
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455209
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fetchSubmodules = true? maybe without?
-
-That file `src/c/zstd/build/VS2008/fullbench/fullbench.vcproj` is from a submodule.
+Merged into master as 2a5306e15c16a49320a3ddb701e2fe5860d63d48.
