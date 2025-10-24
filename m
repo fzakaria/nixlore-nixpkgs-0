@@ -1,55 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.venv-selector-nvim: init at 2025-10-21
-Date: Fri, 24 Oct 2025 16:48:26 +0000
-Message-ID: <455295.patch.705e80fc2cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <455295@nixpkgs.nixlore.dev>
-References: <455295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oatpp: fix build with cmake4
+Date: Fri, 24 Oct 2025 16:49:03 +0000
+Message-ID: <455266.c3444062147@nixpkgs.nixlore.dev>
+In-Reply-To: <455266@nixpkgs.nixlore.dev>
+References: <455266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455295/commits/705e80fc2cc761e973c1982d0f414e33037ae205
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455266#issuecomment-3444062147
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 2 files changed, 14 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 73bf6c5e54ee..21a4b22f4d4b 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -16146,6 +16146,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  venv-selector-nvim = buildVimPlugin {
-+    pname = "venv-selector.nvim";
-+    version = "2025-10-21";
-+    src = fetchFromGitHub {
-+      owner = "linux-cultist";
-+      repo = "venv-selector.nvim";
-+      rev = "9d528643ab17795c69dc42ce018120c397a36f8b";
-+      sha256 = "03jag019p5kfwghff0f1w0xk3sfkpza71pprpm7gnwxi49y77pvi";
-+    };
-+    meta.homepage = "https://github.com/linux-cultist/venv-selector.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   verilog_systemverilog-vim = buildVimPlugin {
-     pname = "verilog_systemverilog.vim";
-     version = "2024-10-13";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index fade945e948b..99fd521eb44c 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1239,6 +1239,7 @@ https://github.com/KabbAmine/vCoolor.vim/,,
- https://github.com/junegunn/vader.vim/,,
- https://github.com/vague-theme/vague.nvim/,HEAD,
- https://github.com/jbyuki/venn.nvim/,,
-+https://github.com/linux-cultist/venv-selector.nvim/,HEAD,
- https://github.com/vhda/verilog_systemverilog.vim/,,
- https://github.com/vifm/vifm.vim/,,
- https://github.com/Konfekt/vim-CtrlXA/,,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455266`
+Commit: [`528569533c72b10440e0de1b786f2828c9f85c30`](https://github.com/NixOS/nixpkgs/commit/528569533c72b10440e0de1b786f2828c9f85c30) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/528569533c72b10440e0de1b786f2828c9f85c30..pull/455266/head))
+Merge: [`2abed63915010b70030eb86454b9002a95fea62b`](https://github.com/NixOS/nixpkgs/commit/2abed63915010b70030eb86454b9002a95fea62b)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18786015955
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oatpp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oatpp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- oatpp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- oatpp
