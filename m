@@ -1,15 +1,46 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_27/42]_nixos-rebuild-ng:_make_the_version_correlated_to_?= =?utf-8?q?the_release_we_are_i=E2=80=A6?=
+Subject: [PATCH 1/9] electron-source.electron_36: 36.9.4 -> 36.9.5
 Date: Fri, 24 Oct 2025 11:31:44 +0000
-Message-ID: <455209.patch.af10efa2095d@nixpkgs.nixlore.dev>
-In-Reply-To: <455209@nixpkgs.nixlore.dev>
-References: <455209@nixpkgs.nixlore.dev>
+Message-ID: <455210.patch.e6a7e4a4a194@nixpkgs.nixlore.dev>
+In-Reply-To: <455210@nixpkgs.nixlore.dev>
+References: <455210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455209/commits/af10efa2095d47ce16b75d4cdbeb5de271f46c6c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455210/commits/e6a7e4a4a1946c1e3fe81034a0b38332b2516ad0
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit af10efa2095d47ce16b75d4cdbeb5de271f46c6c is a merge and has no patch of its own.]
+- Changelog: https://github.com/electron/electron/releases/tag/v36.9.5
+- Diff: https://github.com/electron/electron/compare/refs/tags/v36.9.4...v36.9.5
+---
+ pkgs/development/tools/electron/info.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 3cce8d230af4..14447b632b1f 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -56,10 +56,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-7+WcLF6RjoN+MZyo4nVr8n/PpJHbzn12VSXsv6LfwH0=",
++                    "hash": "sha256-2oJRD32zDb26fieeW+q+n/8xlF9V7GgePYhRn6QSuKs=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v36.9.4"
++                    "tag": "v36.9.5"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1321,7 +1321,7 @@
+         "electron_yarn_hash": "0hm126bl9cscs2mjb3yx2yr4b22agqp9r0c5kv25r3lvc020r9pk",
+         "modules": "135",
+         "node": "22.19.0",
+-        "version": "36.9.4"
++        "version": "36.9.5"
+     },
+     "37": {
+         "chrome": "138.0.7204.251",
