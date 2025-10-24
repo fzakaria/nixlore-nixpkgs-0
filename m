@@ -1,27 +1,40 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.libquotient: 0.9.1 -> 0.9.5; fix use by library consumers
+Subject: Re: [PATCH 0/1] python3Packages.aiotarfile: 0.5.1 -> 0.5.2
 Date: Fri, 24 Oct 2025 17:44:05 +0000
-Message-ID: <455083.rc2461418593@nixpkgs.nixlore.dev>
-In-Reply-To: <455083.rc2459018560@nixpkgs.nixlore.dev>
-References: <455083@nixpkgs.nixlore.dev> <455083.rc2459018560@nixpkgs.nixlore.dev>
+Message-ID: <455304.c3444236272@nixpkgs.nixlore.dev>
+In-Reply-To: <455304@nixpkgs.nixlore.dev>
+References: <455304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455083#discussion_r2461418593
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455304#issuecomment-3444236272
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libquotient/default.nix b/pkgs/development/libraries/libquotient/default.nix
-> @@ -23,9 +24,16 @@ stdenv.mkDerivation rec {
-> [...]
->      rev = version;
-> -    hash = "sha256-R9ms3sYGdHaYKUMnZyBjw5KCik05k93vlvXMRtAXh5Y=";
-> +    hash = "sha256-wdIE5LI4l3WUvpGfoJBL8sjBl2k8NfZTh9CjfJc9FIA=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch2 {
-> +      url = "https://github.com/quotient-im/libQuotient/pull/932.patch";
+## `nixpkgs-review` result
 
-It is explicitly documented towards the end of https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#fetching-patches that only stable URLs should be used, and open pull requests are not. It it of course possible that old instances of this issue exist, but this should not be an excuse to add more of it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455304`
+Commit: `715a86abe3b40912b96370f35dc99330d3c776e5`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiotarfile
+- python312Packages.aiotarfile.dist
+- python313Packages.aiotarfile
+- python313Packages.aiotarfile.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiotarfile
+- python312Packages.aiotarfile.dist
+- python313Packages.aiotarfile
+- python313Packages.aiotarfile.dist
