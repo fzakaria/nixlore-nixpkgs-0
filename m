@@ -1,17 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiotarfile: 0.5.1 -> 0.5.2
-Date: Fri, 24 Oct 2025 17:44:19 +0000
-Message-ID: <455304.r3378075860@nixpkgs.nixlore.dev>
-In-Reply-To: <455304@nixpkgs.nixlore.dev>
-References: <455304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 2.51.0 -> 2.51.1
+Date: Fri, 24 Oct 2025 17:44:54 +0000
+Message-ID: <455229.merged.1761327894@nixpkgs.nixlore.dev>
+In-Reply-To: <455229@nixpkgs.nixlore.dev>
+References: <455229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455304#pullrequestreview-3378075860
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455229
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+Merged into master as e715e1dd4a0c6807c44e62cae2d27e01b0150be8.
