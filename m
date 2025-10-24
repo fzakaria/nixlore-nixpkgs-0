@@ -1,15 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hubble: 1.18.0 -> 1.18.3
-Date: Fri, 24 Oct 2025 20:20:10 +0000
-Message-ID: <455352.c3444775951@nixpkgs.nixlore.dev>
-In-Reply-To: <455352@nixpkgs.nixlore.dev>
-References: <455352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.coinmetrics-api-client: 2025.9.30.16 -> 2025.10.21.15
+Date: Fri, 24 Oct 2025 20:20:46 +0000
+Message-ID: <455263.merged.1761337246@nixpkgs.nixlore.dev>
+In-Reply-To: <455263@nixpkgs.nixlore.dev>
+References: <455263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455352#issuecomment-3444775951
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455263
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/bff07f65-076a-4610-8961-453862ac5057
+Merged into master as 9873a80b0a49d3962fcf60b3f5df04e5daca074f.
