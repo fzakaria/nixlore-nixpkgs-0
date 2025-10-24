@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.bluemsx: 0-unstable-2025-09-27 -> 0-unstable-2025-10-24
-Date: Fri, 24 Oct 2025 08:58:20 +0000
-Message-ID: <455173.patch.f031ffe4aed9@nixpkgs.nixlore.dev>
-In-Reply-To: <455173@nixpkgs.nixlore.dev>
-References: <455173@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qtbase - materialgram & telegram-desktop & more packages on darwin
+Date: Fri, 24 Oct 2025 08:59:04 +0000
+Message-ID: <455059.c3441950614@nixpkgs.nixlore.dev>
+In-Reply-To: <455059@nixpkgs.nixlore.dev>
+References: <455059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455173/commits/f031ffe4aed92d483775b5a49825ffbfc2b6b6e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455059#issuecomment-3441950614
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/bluemsx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I tried to override qtbase like this
+```
+    kdePackages = prev.kdePackages.overrideScope (sfinal: sprev: {
+      qtbase = sprev.qtbase.override { withWayland = prev.stdenv.hostPlatform.isLinux; };
+    });
 
-diff --git a/pkgs/applications/emulators/libretro/cores/bluemsx.nix b/pkgs/applications/emulators/libretro/cores/bluemsx.nix
-index 21d55863beb9..39b99eb8e1de 100644
---- a/pkgs/applications/emulators/libretro/cores/bluemsx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/bluemsx.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "bluemsx";
--  version = "0-unstable-2025-09-27";
-+  version = "0-unstable-2025-10-24";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "bluemsx-libretro";
--    rev = "7074551cf50ebdae78c8cce4e77560f9fc4575ca";
--    hash = "sha256-kmG0LCvWG+4wM+hwZ8TYQid12nZuQpNbaljym+glbz4=";
-+    rev = "3a2855e30c7f39a41064ca36264e9bf9f6170f8e";
-+    hash = "sha256-k0j15MqmgaTrUc/FoZHuIyALCnMJXeSkx4dfnfrfG5o=";
-   };
- 
-   meta = {
+```
+
+But it seems that wayland dependency somehow still ends up in propogated build inputs
+```
+┃        … while evaluating derivation 'qtbase-6.10.0'
+┃          whose name attribute is located at «github:NixOS/nixpkgs/de79463aa9128bf3e4a2c0ad377a63239e3f1543?narHash=sha256-LnHXQ9DJ1lFS0ySJilHJy8cxwmdKM/pAo/Uigif2dWU%3D»/pkgs/stdenv/generic/make-derivation.nix:544:13
+┃
+┃        … while evaluating attribute 'propagatedBuildInputs' of derivation 'qtbase-6.10.0'
+┃          at «github:NixOS/nixpkgs/de79463aa9128bf3e4a2c0ad377a63239e3f1543?narHash=sha256-LnHXQ9DJ1lFS0ySJilHJy8cxwmdKM/pAo/Uigif2dWU%3D»/pkgs/stdenv/generic/make-derivation.nix:603:13:
+┃           602|             depsHostHostPropagated = elemAt (elemAt propagatedDependencies 1) 0;
+┃           603|             propagatedBuildInputs = elemAt (elemAt propagatedDependencies 1) 1;
+┃              |             ^
+┃           604|             depsTargetTargetPropagated = elemAt (elemAt propagatedDependencies 2) 0;
+
+```
+Not sure why, may be my override setup is not correct for this case.
