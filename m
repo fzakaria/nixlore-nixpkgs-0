@@ -1,19 +1,29 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "lenianiva" <lenianiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: add sdl3 client
-Date: Thu, 23 Oct 2025 23:35:44 +0000
-Message-ID: <439680.c3439795943@nixpkgs.nixlore.dev>
-In-Reply-To: <439680@nixpkgs.nixlore.dev>
-References: <439680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] concourse: init at 7.14.2
+Date: Fri, 24 Oct 2025 03:36:46 +0000
+Message-ID: <440052.rc2458651696@nixpkgs.nixlore.dev>
+In-Reply-To: <440052.rc2457004076@nixpkgs.nixlore.dev>
+References: <440052@nixpkgs.nixlore.dev> <440052.rc2457004076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439680#issuecomment-3439795943
-X-GitHub-Login: Qusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440052#discussion_r2458651696
+X-GitHub-Login: lenianiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we want to remove gtk2 now or not? What is the plan with that?
+> diff --git a/nixos/tests/concourse.nix b/nixos/tests/concourse.nix
+> @@ -0,0 +1,324 @@
+> [...]
+> +          };
+> +        };
+> +        services = {
+> +          openssh.enable = true;
+> +          concourse.web = {
+> +            enable = true;
+> +            postgres = {
+> +              inherit database password;
 
-Personally I think we can just keep sdl2 build until it's completely removed from upstream codebase. Because even after deprecation, bug fixes are still accepted for sdl2, for example, https://github.com/FreeRDP/FreeRDP/pull/11685.
+but this is communication between two machines, a client and a server. There is no way for the two servers to use the same unix domain socket.
 
-Let's ping the maintainer again @peterhoeg and see his comments.
+If you're referring to the communication between concourse web and postgres, that already uses the socket by default. Vide https://concourse-ci.org/concourse-web.html
