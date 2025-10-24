@@ -1,55 +1,55 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.venv-selector-nvim: init at 2025-10-21
-Date: Fri, 24 Oct 2025 16:48:25 +0000
-Message-ID: <455295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.venv-selector-nvim: init at 2025-10-21
+Date: Fri, 24 Oct 2025 16:48:26 +0000
+Message-ID: <455295.patch.705e80fc2cc7@nixpkgs.nixlore.dev>
+In-Reply-To: <455295@nixpkgs.nixlore.dev>
+References: <455295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455295/commits/705e80fc2cc761e973c1982d0f414e33037ae205
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [venv-selector.nvim](https://github.com/linux-cultist/venv-selector.nvim), a Neovim plugin to select a python virtual environment.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455295
-base-commit: 385f0a2ebbff162a2ba67c72e6ab2f21f5a2f006
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 73bf6c5e54ee..21a4b22f4d4b 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -16146,6 +16146,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  venv-selector-nvim = buildVimPlugin {
++    pname = "venv-selector.nvim";
++    version = "2025-10-21";
++    src = fetchFromGitHub {
++      owner = "linux-cultist";
++      repo = "venv-selector.nvim";
++      rev = "9d528643ab17795c69dc42ce018120c397a36f8b";
++      sha256 = "03jag019p5kfwghff0f1w0xk3sfkpza71pprpm7gnwxi49y77pvi";
++    };
++    meta.homepage = "https://github.com/linux-cultist/venv-selector.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   verilog_systemverilog-vim = buildVimPlugin {
+     pname = "verilog_systemverilog.vim";
+     version = "2024-10-13";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index fade945e948b..99fd521eb44c 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1239,6 +1239,7 @@ https://github.com/KabbAmine/vCoolor.vim/,,
+ https://github.com/junegunn/vader.vim/,,
+ https://github.com/vague-theme/vague.nvim/,HEAD,
+ https://github.com/jbyuki/venn.nvim/,,
++https://github.com/linux-cultist/venv-selector.nvim/,HEAD,
+ https://github.com/vhda/verilog_systemverilog.vim/,,
+ https://github.com/vifm/vifm.vim/,,
+ https://github.com/Konfekt/vim-CtrlXA/,,
