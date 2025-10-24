@@ -1,43 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildPython*: unconditionally add .override
-Date: Fri, 24 Oct 2025 20:47:50 +0000
-Message-ID: <455362.patch.0443b98ab3aa@nixpkgs.nixlore.dev>
-In-Reply-To: <455362@nixpkgs.nixlore.dev>
-References: <455362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnd: 0.53 -> 0.56
+Date: Fri, 24 Oct 2025 20:48:25 +0000
+Message-ID: <455068.merged.1761338905@nixpkgs.nixlore.dev>
+In-Reply-To: <455068@nixpkgs.nixlore.dev>
+References: <455068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455362/commits/0443b98ab3aa88d5eb7ff231781d679be89868e8
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455068
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be able to splice, we can't fail to eval before returning an
-attribute set. By checking for f ? override, we need to force f which
-isn't always possible, whereas mirrorFunctionArgs serves as an
-indirection which wraps the inner thunks in an attribute set that can
-always be returned. Fortunately, there should be no case when f
-evaluates successfully and does not have the override attribute, so we
-can just remove the condition.
-
-This fixes evaluation of buildPython* based packages in certain splicing
-situations by being lazier. An example of this is
-pkgsCross.ghcjs.buildPackages.nixpkgs-openjdk-updater on staging right
-now (ff5098e).
----
- pkgs/development/interpreters/python/python-packages-base.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-index 19a46dc7ee74..e3a92bef52f3 100644
---- a/pkgs/development/interpreters/python/python-packages-base.nix
-+++ b/pkgs/development/interpreters/python/python-packages-base.nix
-@@ -39,7 +39,7 @@ let
-       else
-         result
-     )
--    // lib.optionalAttrs (f ? override) {
-+    // {
-       # Support overriding `f` itself, e.g. `buildPythonPackage.override { }`.
-       # Ensure `makeOverridablePythonPackage` is applied to the result.
-       override = lib.mirrorFunctionArgs f.override (fdrv: makeOverridablePythonPackage (f.override fdrv));
+Merged into master as 19e15474088c108250e40994ed3c5e97ff6136a1.
