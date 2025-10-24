@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.meilisearch: 0.37.0 -> 0.37.1
-Date: Fri, 24 Oct 2025 20:19:08 +0000
-Message-ID: <455254.merged.1761337148@nixpkgs.nixlore.dev>
-In-Reply-To: <455254@nixpkgs.nixlore.dev>
-References: <455254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-websecurityscanner: 1.17.3 -> 1.18.0
+Date: Fri, 24 Oct 2025 20:19:57 +0000
+Message-ID: <455324.merged.1761337197@nixpkgs.nixlore.dev>
+In-Reply-To: <455324@nixpkgs.nixlore.dev>
+References: <455324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455324
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dc8d75089c1c5da0f4bd38e92cdfac289e6e296.
+Merged into master as 3dc46bb4f949d95cc87a045e5c6b1f0118127084.
