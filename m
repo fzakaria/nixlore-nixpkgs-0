@@ -1,19 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "steven-michaud" <steven-michaud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: playbar2: upstream gone
-Date: Fri, 24 Oct 2025 11:23:27 +0000
-Message-ID: <453365.c3442614092@nixpkgs.nixlore.dev>
-In-Reply-To: <453365@nixpkgs.nixlore.dev>
-References: <453365@nixpkgs.nixlore.dev>
+Subject: Re: firefox: 144.0 crashes on page load in `nsPNGEncoder::ConvertHostARGBRow` when favicons are enabled when official Homebrew builds unaffected on macOS 26 aarch64-darwin
+Date: Fri, 24 Oct 2025 16:56:44 +0000
+Message-ID: <453372.c3444080910@nixpkgs.nixlore.dev>
+In-Reply-To: <453372@nixpkgs.nixlore.dev>
+References: <453372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453365#issuecomment-3442614092
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453372#issuecomment-3444080910
+X-GitHub-Login: steven-michaud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed it here:
+>     3. `gh clone nixos/nixpkgs`
+> 
+>     4. `gh pr checkout 454842` (it's another fix that is needed for successful `firefox` build right now)
+> 
+>     5. `nix-build . -A firefox`
 
-- https://github.com/NixOS/nixpkgs/pull/455063
+`nix` and `nix-build` are in my path, but `gh` isn't.
 
-I switched to the most popular fork available, same hash applied.
+Using `find` in the `/nix/` directory, I notice there's a `gh` package is in my "store". But how do I get at it?
+
+Do I need to create a profile? If so, how do I do that?
+
+Thanks in advance, @booxter. I'm a total novice at Nix.
