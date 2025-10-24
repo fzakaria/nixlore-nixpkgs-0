@@ -1,33 +1,45 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/42] linux_6_12: 6.12.54 -> 6.12.55
+Subject: [PATCH 9/9] electron-chromedriver_38: 38.2.2 -> 38.4.0
 Date: Fri, 24 Oct 2025 11:31:52 +0000
-Message-ID: <455209.patch.a041086e600f@nixpkgs.nixlore.dev>
-In-Reply-To: <455209@nixpkgs.nixlore.dev>
-References: <455209@nixpkgs.nixlore.dev>
+Message-ID: <455210.patch.a6760c4a1862@nixpkgs.nixlore.dev>
+In-Reply-To: <455210@nixpkgs.nixlore.dev>
+References: <455210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455209/commits/a041086e600fe605f1098061f4ac8893f804ce94
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455210/commits/a6760c4a186274f6989e6e2f776f4aeab15fa374
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Changelog: https://github.com/electron/electron/releases/tag/v38.4.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v38.2.2...v38.4.0
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/electron/chromedriver/info.json          | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 62ee69975403..33176be8bec1 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,8 +30,8 @@
-         "lts": true
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index 965c08e6ff2a..641805a3b778 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
+@@ -34,13 +34,13 @@
      },
-     "6.12": {
--        "version": "6.12.54",
--        "hash": "sha256:0qny8c4r9rf55bvchs5vjplfldngmydn0j47a97c9vpgj0rws38v",
-+        "version": "6.12.55",
-+        "hash": "sha256:17zv8ail05wnbfl9yhgs4llapyk3f6qjjbfqbwx0clx61138z3rj",
-         "lts": true
-     },
-     "6.16": {
+     "38": {
+         "hashes": {
+-            "aarch64-darwin": "5e353ab266b42c80145ce4d39f359016bfff58f534032e565f16f3d0be7bb726",
+-            "aarch64-linux": "8ac413b566389f0c4daa1c94fc595248a59da6587c4db4e9e0693c4a2caf37fa",
+-            "armv7l-linux": "d1abf283b0af0d1c6daba8eca1668378ed29ab68d1493a370337b99652eb7466",
+-            "headers": "096wv1fp5m6nlsv11hsa2jj4yr8mb8pjh16s7ip5amj0phlx5783",
+-            "x86_64-darwin": "964260edb04cd53b8448daa5a6392ff78d5123c56368c3f8708a431cac03c619",
+-            "x86_64-linux": "f6bbb6ca7b5a1033576c8634e98a2538ae4fc085e5caccc03d7c036b45f030ac"
++            "aarch64-darwin": "7249795788e05d625944f0c0234928eb8176ff0ac03177628d06606975bcfbbe",
++            "aarch64-linux": "f47d45fb8c153fee979564bca8491e2588f0848f03087bb38573ebfbe62e63aa",
++            "armv7l-linux": "36c65512c5eec0ab9741a06e91b38a503de00c1e39cf177db676f5c665f357f4",
++            "headers": "006xw8afgy4irkfyia1idh8nvv5n6xn59gzbqjmzqslv7b1kyz95",
++            "x86_64-darwin": "e3a3dfc38b5f45ad884d2ac8eb165331247c5dbed030f925508fc8ff95a53f1e",
++            "x86_64-linux": "af7e2c995608b2635ea484ed2589a7ff7f79e3b05dd8c14a332f78c13b2a6892"
+         },
+-        "version": "38.2.2"
++        "version": "38.4.0"
+     }
+ }
