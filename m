@@ -1,44 +1,27 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.kf5gpgmepp: fix build with cmake 4
-Date: Fri, 24 Oct 2025 13:59:47 +0000
-Message-ID: <455245.patch.73c9f97beb62@nixpkgs.nixlore.dev>
-In-Reply-To: <455245@nixpkgs.nixlore.dev>
-References: <455245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.domain-name: 0.4.1 -> 0.5.0
+Date: Fri, 24 Oct 2025 14:01:08 +0000
+Message-ID: <455216.rc2460640950@nixpkgs.nixlore.dev>
+In-Reply-To: <455216.rc2460603857@nixpkgs.nixlore.dev>
+References: <455216@nixpkgs.nixlore.dev> <455216.rc2460603857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455245/commits/73c9f97beb620f9162a1ce77348b568ecaf880fe
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455216#discussion_r2460640950
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kf5gpgmepp/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/ocaml-modules/domain-name/default.nix b/pkgs/development/ocaml-modules/domain-name/default.nix
+> @@ -2,30 +2,31 @@
+> [...]
+>    pname = "domain-name";
+> -  version = "0.4.1";
+> -
+> -  src = fetchurl {
+> -    url = "https://github.com/hannesm/domain-name/releases/download/v${version}/domain-name-${version}.tbz";
+> -    sha256 = "sha256-Hboy81p81cyBh9IeLMIaC2Z6ZFRHoO7+V6/jyiW8RWY=";
+> -  };
+> +  version = "0.5.0";
 
-diff --git a/pkgs/development/libraries/kf5gpgmepp/default.nix b/pkgs/development/libraries/kf5gpgmepp/default.nix
-index 826a2f25f3c6..a2f8c0926817 100644
---- a/pkgs/development/libraries/kf5gpgmepp/default.nix
-+++ b/pkgs/development/libraries/kf5gpgmepp/default.nix
-@@ -9,7 +9,7 @@
-   gpgme,
- }:
- 
--mkDerivation {
-+mkDerivation rec {
-   pname = "kf5gpgmepp";
-   version = "16.08.3";
- 
-@@ -19,6 +19,12 @@ mkDerivation {
-     sha256 = "02ck2l3s8s7xh44blqaqnc5k49ccicdnzvhiwa67a3zgicz5i0vh";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8.12)" "cmake_minimum_required(VERSION 3.10)" \
-+      --replace-fail "project(Gpgmepp)" "project(Gpgmepp VERSION ${version})"
-+  '';
-+
-   buildInputs = [
-     qtbase
-     boost
+see https://github.com/NixOS/nixpkgs/pull/455179#discussion_r2460626769
