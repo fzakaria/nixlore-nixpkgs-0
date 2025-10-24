@@ -1,27 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.domain-name: 0.4.1 -> 0.5.0
-Date: Fri, 24 Oct 2025 14:01:08 +0000
-Message-ID: <455216.rc2460640950@nixpkgs.nixlore.dev>
-In-Reply-To: <455216.rc2460603857@nixpkgs.nixlore.dev>
-References: <455216@nixpkgs.nixlore.dev> <455216.rc2460603857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
+Date: Fri, 24 Oct 2025 14:02:23 +0000
+Message-ID: <455210.c3443328353@nixpkgs.nixlore.dev>
+In-Reply-To: <455210@nixpkgs.nixlore.dev>
+References: <455210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455216#discussion_r2460640950
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455210#issuecomment-3443328353
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/domain-name/default.nix b/pkgs/development/ocaml-modules/domain-name/default.nix
-> @@ -2,30 +2,31 @@
-> [...]
->    pname = "domain-name";
-> -  version = "0.4.1";
-> -
-> -  src = fetchurl {
-> -    url = "https://github.com/hannesm/domain-name/releases/download/v${version}/domain-name-${version}.tbz";
-> -    sha256 = "sha256-Hboy81p81cyBh9IeLMIaC2Z6ZFRHoO7+V6/jyiW8RWY=";
-> -  };
-> +  version = "0.5.0";
-
-see https://github.com/NixOS/nixpkgs/pull/455179#discussion_r2460626769
+Building on `x86_64-linux`
