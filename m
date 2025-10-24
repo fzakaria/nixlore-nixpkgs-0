@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 26.4.1 -> 26.4.2
-Date: Fri, 24 Oct 2025 16:19:02 +0000
-Message-ID: <455287.patch.ed6e532faa85@nixpkgs.nixlore.dev>
-In-Reply-To: <455287@nixpkgs.nixlore.dev>
-References: <455287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajitPackages.lux-lua: symlink to 5.1 directory
+Date: Fri, 24 Oct 2025 16:23:22 +0000
+Message-ID: <455208.c3443977285@nixpkgs.nixlore.dev>
+In-Reply-To: <455208@nixpkgs.nixlore.dev>
+References: <455208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455287/commits/ed6e532faa85d1093a02f7cfaf4a48f7cbf54547
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455208#issuecomment-3443977285
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keycloak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
-index c9ee2bbe0b7b..c0e4d6f5665d 100644
---- a/pkgs/by-name/ke/keycloak/package.nix
-+++ b/pkgs/by-name/ke/keycloak/package.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keycloak";
--  version = "26.4.1";
-+  version = "26.4.2";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
--    hash = "sha256-TUTTBsxRuk907OLFxFyABuOGMaO7EjqnzD0eEQVfl98=";
-+    hash = "sha256-Gq4nfr3rzd58TpAM1EYoj3R856IWcR3sz63Au3UanwQ=";
-   };
- 
-   nativeBuildInputs = [
+is there any scenario where installing to share/lua/jit/lux.so make sense ? looking at lua https://github.com/lua/lua/blob/fca974486d12aa29bb6d731fdb5b25055157ece8/luaconf.h#L254 or luajit header, seems like the folder is always "5.1" so maybe it's best to change upstream path (if possible ?). Otherwise not opposed to working around it here.
