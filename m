@@ -1,17 +1,36 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qtbase - materialgram & telegram-desktop & more packages on darwin
-Date: Fri, 24 Oct 2025 08:52:20 +0000
-Message-ID: <455059.c3441916386@nixpkgs.nixlore.dev>
-In-Reply-To: <455059@nixpkgs.nixlore.dev>
-References: <455059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.dockerfile: 8.3.2 -> 8.3.3
+Date: Fri, 24 Oct 2025 08:55:00 +0000
+Message-ID: <455167.c3441930965@nixpkgs.nixlore.dev>
+In-Reply-To: <455167@nixpkgs.nixlore.dev>
+References: <455167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455059#issuecomment-3441916386
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455167#issuecomment-3441930965
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The metaAvailableOn does not work well with broken. Maybe we should change Wayland to no longer include Darwin in meta.platforms
+## `nixpkgs-review` result
 
-maybe we should change it to isLinux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455167`
+Commit: `b8bf170aa9119754a9e284e50644dde8cccc5390`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- ocamlPackages.dockerfile
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- ocamlPackages.dockerfile
