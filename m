@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foundry: 1.4.1 -> 1.4.3
-Date: Fri, 24 Oct 2025 07:20:10 +0000
-Message-ID: <455022.merged.1761290410@nixpkgs.nixlore.dev>
-In-Reply-To: <455022@nixpkgs.nixlore.dev>
-References: <455022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/facter: add boot and storage detection
+Date: Fri, 24 Oct 2025 07:24:29 +0000
+Message-ID: <454847.merged.1761290669@nixpkgs.nixlore.dev>
+In-Reply-To: <454847@nixpkgs.nixlore.dev>
+References: <454847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455022
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454847
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef41fb30ee800f9576ecad012a2bbbe4f0f35c08.
+Merged into master as 02e209909116deae0637ab36bf02815e39cfcb85.
