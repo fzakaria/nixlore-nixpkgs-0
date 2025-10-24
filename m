@@ -1,60 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mattfield" <mattfield@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite-cli: 1.7.2 -> 1.7.16
-Date: Fri, 24 Oct 2025 12:38:43 +0000
-Message-ID: <455223.patch.3bb03bfb8cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <455223@nixpkgs.nixlore.dev>
-References: <455223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.kubectl-aliases: init at unstable-2025-05-11
+Date: Fri, 24 Oct 2025 12:39:34 +0000
+Message-ID: <455224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455223/commits/3bb03bfb8cbf79632a99dc88f025b2cc551f5ea7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455224
+X-GitHub-Login: mattfield
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphite-cli/package-lock.json | 4 ++--
- pkgs/by-name/gr/graphite-cli/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Adds new `fishPlugins.kubectl-aliases` package containing Fish abbreviations from https://github.com/ahmetb/kubectl-aliases.
 
-diff --git a/pkgs/by-name/gr/graphite-cli/package-lock.json b/pkgs/by-name/gr/graphite-cli/package-lock.json
-index e69d407354b0..120d37b8a800 100644
---- a/pkgs/by-name/gr/graphite-cli/package-lock.json
-+++ b/pkgs/by-name/gr/graphite-cli/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@withgraphite/graphite-cli",
--  "version": "1.7.2",
-+  "version": "1.7.16",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@withgraphite/graphite-cli",
--      "version": "1.7.2",
-+      "version": "1.7.16",
-       "hasInstallScript": true,
-       "license": "None",
-       "dependencies": {
-diff --git a/pkgs/by-name/gr/graphite-cli/package.nix b/pkgs/by-name/gr/graphite-cli/package.nix
-index 6ca571867814..e1f431649d9b 100644
---- a/pkgs/by-name/gr/graphite-cli/package.nix
-+++ b/pkgs/by-name/gr/graphite-cli/package.nix
-@@ -9,14 +9,14 @@
- 
- buildNpmPackage rec {
-   pname = "graphite-cli";
--  version = "1.7.2";
-+  version = "1.7.16";
- 
-   src = fetchurl {
-     url = "https://registry.npmjs.org/@withgraphite/graphite-cli/-/graphite-cli-${version}.tgz";
--    hash = "sha256-FoQvtywam4AXAavRtwfoTMaaMijW67hp317VLupCaCI=";
-+    hash = "sha256-5/BOlO2sGfZwg6JGMxYeerA0zQEW1xom4ZSJEUXBO80=";
-   };
- 
--  npmDepsHash = "sha256-POWRxgrny27+7ymrhP5iFPBYzCmjCDWB8jGmOSieq0k=";
-+  npmDepsHash = "sha256-wMs2je2FCZUpeKkxaKyeA5NN4+cR4lVNV1v7HDpUHG8=";
- 
-   postPatch = ''
-     ln -s ${./package-lock.json} package-lock.json
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455224
+base-commit: 62be5c9d5c404e5f31db5dfaf069f74b2cb060ca
