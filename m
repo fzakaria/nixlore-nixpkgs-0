@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt-dlp: will be broken soon
-Date: Fri, 24 Oct 2025 18:33:08 +0000
-Message-ID: <455290.c3444403631@nixpkgs.nixlore.dev>
-In-Reply-To: <455290@nixpkgs.nixlore.dev>
-References: <455290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmsquic: 2.5.4 -> 2.5.5
+Date: Fri, 24 Oct 2025 18:33:47 +0000
+Message-ID: <455095.merged.1761330827@nixpkgs.nixlore.dev>
+In-Reply-To: <455095@nixpkgs.nixlore.dev>
+References: <455095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455290#issuecomment-3444403631
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455095
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`yt-dlp` already broke unfortunately. Also, Deno will not be a required dependency (just like ffmpeg is not). They just highly recommend Deno from a security standpoint, since you are technically executing arbitrary code locally, outside of a sandboxed browser environment. I don't know what it'll look like though, as nothing seems to be actually implemented yet, but according to the announcement Node will work just as well. Maybe we could wrap it some way using bubblewrap, but that seems beyond the scope of the nix package itself, let me know what you think tho
+Merged into master as 388b4b2707dabe3d02a0382ee9efa7e6bf25d503.
