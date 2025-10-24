@@ -1,13 +1,13 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "mzonski" <mzonski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-binstall: 1.15.7 -> 1.15.9, fix CVE-2025-62518, add versionCheckHook
-Date: Fri, 24 Oct 2025 18:22:01 +0000
-Message-ID: <455310.c3444364240@nixpkgs.nixlore.dev>
-In-Reply-To: <455310@nixpkgs.nixlore.dev>
-References: <455310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: 2.1.0 -> 3.0.1
+Date: Fri, 24 Oct 2025 18:23:19 +0000
+Message-ID: <455317.c3444368790@nixpkgs.nixlore.dev>
+In-Reply-To: <455317@nixpkgs.nixlore.dev>
+References: <455317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455310#issuecomment-3444364240
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455317#issuecomment-3444368790
+X-GitHub-Login: mzonski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 455310`
-Commit: `cb2868d200a12e75b435495db18f7374c4c39290`
+Command: `nixpkgs-review pr 455317`
+Commit: `25caa2d25a5ffc8f463c220128dc35928880c640`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 2 packages blacklisted:
 
-- cargo-binstall
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- coolercontrol.coolercontrol-gui
+- coolercontrol.coolercontrol-ui-data
+- coolercontrol.coolercontrold
