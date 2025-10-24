@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vnc: 0.6.1 -> 0.6.2
-Date: Fri, 24 Oct 2025 19:12:15 +0000
-Message-ID: <455241.merged.1761333135@nixpkgs.nixlore.dev>
-In-Reply-To: <455241@nixpkgs.nixlore.dev>
-References: <455241@nixpkgs.nixlore.dev>
+Subject: Re: yt-dlp: will be broken soon
+Date: Fri, 24 Oct 2025 19:12:23 +0000
+Message-ID: <455290.c3444538816@nixpkgs.nixlore.dev>
+In-Reply-To: <455290@nixpkgs.nixlore.dev>
+References: <455290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455241
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455290#issuecomment-3444538816
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89b1c0aaa88cd38cf875b9f465b7f08b1e9ddd1c.
+> although lockfile is uncommitted, which we can ask upstream to do so I guess
+
+I don't even see a `package.json` in https://github.com/yt-dlp/yt-dlp/pull/14157.
