@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
-Date: Fri, 24 Oct 2025 21:29:02 +0000
-Message-ID: <455030.c3444973043@nixpkgs.nixlore.dev>
-In-Reply-To: <455030@nixpkgs.nixlore.dev>
-References: <455030@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: etcd.deps.etcdserver
+Date: Fri, 24 Oct 2025 21:47:38 +0000
+Message-ID: <454788.c3445026872@nixpkgs.nixlore.dev>
+In-Reply-To: <454788@nixpkgs.nixlore.dev>
+References: <454788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030#issuecomment-3444973043
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454788#issuecomment-3445026872
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might as well get around to doing the kaleido 1.0 bump then. I believe that drops a number of dependencies
+3.5.24 is the latest 3.5 release and it's currently supported. 3.6.5 is the latest stable release. 3.7 is not released yet so it's very much still supported.
