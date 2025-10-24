@@ -1,17 +1,17 @@
-From: "weirdrock" <weirdrock@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluej: fix desktop executable name
-Date: Fri, 24 Oct 2025 19:52:59 +0000
-Message-ID: <454825.c3444698662@nixpkgs.nixlore.dev>
-In-Reply-To: <454825@nixpkgs.nixlore.dev>
-References: <454825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impala: 0.4.0 -> 0.4.1
+Date: Fri, 24 Oct 2025 20:14:36 +0000
+Message-ID: <454740.r3378693704@nixpkgs.nixlore.dev>
+In-Reply-To: <454740@nixpkgs.nixlore.dev>
+References: <454740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454825#issuecomment-3444698662
-X-GitHub-Login: weirdrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454740#pullrequestreview-3378693704
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We just need someone with merge permissions to add it to the queue. That sometimes takes a while. 
+Approved.
 
-If you need it now, you can simply add it with `pkgs.callPackage ./path/to/bluej.nix { };` in your config
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
