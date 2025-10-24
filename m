@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.2.13 -> 2.2.14
-Date: Fri, 24 Oct 2025 17:46:02 +0000
-Message-ID: <454793.merged.1761327962@nixpkgs.nixlore.dev>
-In-Reply-To: <454793@nixpkgs.nixlore.dev>
-References: <454793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspades: fix build with cmake4
+Date: Fri, 24 Oct 2025 17:47:03 +0000
+Message-ID: <455041.merged.1761328023@nixpkgs.nixlore.dev>
+In-Reply-To: <455041@nixpkgs.nixlore.dev>
+References: <455041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454793
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455041
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06282906f2bf338878ad2c86f265150de68a44d6.
+Merged into master as 972bb1779b70c4c9708f29f48545b62c4f875101.
