@@ -1,81 +1,50 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] linux_6_16: remove
-Date: Fri, 24 Oct 2025 13:10:52 +0000
-Message-ID: <455233.patch.fc4bf6830d73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linux-rt_5_10: 5.10.240-rt134 -> 5.10.245-rt139
+Date: Fri, 24 Oct 2025 13:10:53 +0000
+Message-ID: <455233.patch.26787f35233e@nixpkgs.nixlore.dev>
 In-Reply-To: <455233@nixpkgs.nixlore.dev>
 References: <455233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455233/commits/fc4bf6830d73a1bc643e0d225f06c7a23bec36db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455233/commits/26787f35233ea7d5372cd0d9a2c958b145efdc10
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EOL upstream.
-
-(cherry picked from commit 4a8ef0e0cf75aaf5e65d726a1e87de833d2fd951)
+(cherry picked from commit 91eb7cd17eb54b567c14e75a490ba8bc4b3ae5a5)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json |  5 -----
- pkgs/top-level/linux-kernels.nix               | 11 ++---------
- 2 files changed, 2 insertions(+), 14 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 144d74916ee7..b2addeb3c360 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -34,11 +34,6 @@
-         "hash": "sha256:0qny8c4r9rf55bvchs5vjplfldngmydn0j47a97c9vpgj0rws38v",
-         "lts": true
-     },
--    "6.16": {
--        "version": "6.16.12",
--        "hash": "sha256:0vm257d76hmimnac8hzg66gd1mdg330sai39lywfn4m9bjydx93w",
--        "lts": false
--    },
-     "6.17": {
-         "version": "6.17.4",
-         "hash": "sha256:1nwi0hzikziwkxm9xzf819wb3lsz93i1ns1nzybpbfkgdqli42h1",
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index d7925d3f3b35..137f2d38c3d6 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -211,14 +211,6 @@ in
-           ];
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+index a4019bd33645..c3c11fd7cd94 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+@@ -10,7 +10,7 @@
+ }@args:
+ 
+ let
+-  version = "5.10.240-rt134"; # updated by ./update-rt.sh
++  version = "5.10.245-rt139"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in
+@@ -25,7 +25,7 @@ buildLinux (
+ 
+     src = fetchurl {
+       url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
+-      sha256 = "04sdcf4aqsqchii38anzmk9f9x65wv8q1x3m9dandmi6fabw724d";
++      sha256 = "17wxs8i8vd5ivv99ra0sri3wmkw5c22wsaw8nf1xcvys2kmpa7hk";
+     };
+ 
+     kernelPatches =
+@@ -34,7 +34,7 @@ buildLinux (
+           name = "rt";
+           patch = fetchurl {
+             url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-            sha256 = "0f2wq6w0707qn798a9lk7r31mfmdll6xwnxq8fy86574gl08ah79";
++            sha256 = "1nqdshpcf775cmb1kqcq939b7qx6wsy91pf0l0vsd3rdpixidzyk";
+           };
          };
- 
--        linux_6_16 = callPackage ../os-specific/linux/kernel/mainline.nix {
--          branch = "6.16";
--          kernelPatches = [
--            kernelPatches.bridge_stp_helper
--            kernelPatches.request_key_helper
--          ];
--        };
--
-         linux_6_17 = callPackage ../os-specific/linux/kernel/mainline.nix {
-           branch = "6.17";
-           kernelPatches = [
-@@ -320,6 +312,7 @@ in
-         linux_6_13 = throw "linux 6.13 was removed because it has reached its end of life upstream";
-         linux_6_14 = throw "linux 6.14 was removed because it has reached its end of life upstream";
-         linux_6_15 = throw "linux 6.15 was removed because it has reached its end of life upstream";
-+        linux_6_16 = throw "linux 6.16 was removed because it has reached its end of life upstream";
- 
-         linux_4_19_hardened = throw "linux 4.19 was removed because it will reach its end of life within 24.11";
-         linux_6_9_hardened = throw "linux 6.9 was removed because it has reached its end of life upstream";
-@@ -752,7 +745,6 @@ in
-     linux_6_1 = recurseIntoAttrs (packagesFor kernels.linux_6_1);
-     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
-     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
--    linux_6_16 = recurseIntoAttrs (packagesFor kernels.linux_6_16);
-     linux_6_17 = recurseIntoAttrs (packagesFor kernels.linux_6_17);
-   }
-   // lib.optionalAttrs config.allowAliases {
-@@ -763,6 +755,7 @@ in
-     linux_6_13 = throw "linux 6.13 was removed because it reached its end of life upstream"; # Added 2025-06-22
-     linux_6_14 = throw "linux 6.14 was removed because it reached its end of life upstream"; # Added 2025-06-22
-     linux_6_15 = throw "linux 6.15 was removed because it reached its end of life upstream"; # Added 2025-08-23
-+    linux_6_16 = throw "linux 6.16 was removed because it reached its end of life upstream"; # Added 2025-10-22
-   };
- 
-   rtPackages = {
+       in
