@@ -1,287 +1,111 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] chiaki-ng: modernize, move to by-name/
-Date: Fri, 24 Oct 2025 23:58:24 +0000
-Message-ID: <455402.patch.aa2106ad9b3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] rogue: modernize, move to by-name/
+Date: Fri, 24 Oct 2025 23:58:25 +0000
+Message-ID: <455402.patch.c37ed775a74e@nixpkgs.nixlore.dev>
 In-Reply-To: <455402@nixpkgs.nixlore.dev>
 References: <455402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402/commits/aa2106ad9b3f6f4f1225afa251389913934f9df4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402/commits/c37ed775a74ef97b80ff14b1ec7fc184779d33a2
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chiaki-ng/package.nix | 117 ++++++++++++++++++++++++
- pkgs/games/chiaki-ng/default.nix      | 123 --------------------------
- pkgs/top-level/all-packages.nix       |   2 -
- 3 files changed, 117 insertions(+), 125 deletions(-)
- create mode 100644 pkgs/by-name/ch/chiaki-ng/package.nix
- delete mode 100644 pkgs/games/chiaki-ng/default.nix
+ pkgs/by-name/ro/rogue/package.nix | 31 +++++++++++++++++++++++++++++++
+ pkgs/games/rogue/default.nix      | 31 -------------------------------
+ pkgs/top-level/all-packages.nix   |  4 ----
+ 3 files changed, 31 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/ro/rogue/package.nix
+ delete mode 100644 pkgs/games/rogue/default.nix
 
-diff --git a/pkgs/by-name/ch/chiaki-ng/package.nix b/pkgs/by-name/ch/chiaki-ng/package.nix
+diff --git a/pkgs/by-name/ro/rogue/package.nix b/pkgs/by-name/ro/rogue/package.nix
 new file mode 100644
-index 000000000000..1545b1a40148
+index 000000000000..67209409c59b
 --- /dev/null
-+++ b/pkgs/by-name/ch/chiaki-ng/package.nix
-@@ -0,0 +1,117 @@
++++ b/pkgs/by-name/ro/rogue/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  stdenv,
-+  cmake,
-+  pkg-config,
-+  protobuf,
-+  python3,
-+  ffmpeg,
-+  libopus,
-+  SDL2,
-+  libevdev,
-+  udev,
-+  curlFull,
-+  hidapi,
-+  json_c,
-+  fftw,
-+  miniupnpc,
-+  nanopb,
-+  speexdsp,
-+  libplacebo,
-+  vulkan-loader,
-+  vulkan-headers,
-+  libunwind,
-+  shaderc,
-+  lcms2,
-+  libdovi,
-+  xxHash,
-+  kdePackages,
++  fetchurl,
++  ncurses5,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "chiaki-ng";
-+  version = "1.9.9";
++  pname = "rogue";
++  version = "5.4.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "streetpea";
-+    repo = "chiaki-ng";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7pDQnlElnBkW+Nr6R+NaylZbsGH8dB31nd7jxYD66yQ=";
-+    fetchSubmodules = true;
++  src = fetchurl {
++    urls = [
++      "https://src.fedoraproject.org/repo/pkgs/rogue/rogue${finalAttrs.version}-src.tar.gz/033288f46444b06814c81ea69d96e075/rogue${finalAttrs.version}-src.tar.gz"
++      "http://ftp.vim.org/ftp/pub/ftp/os/Linux/distr/slitaz/sources/packages-cooking/r/rogue${finalAttrs.version}-src.tar.gz"
++      "http://rogue.rogueforge.net/files/rogue${lib.versions.majorMinor finalAttrs.version}/rogue${finalAttrs.version}-src.tar.gz"
++    ];
++    sha256 = "18g81274d0f7sr04p7h7irz0d53j6kd9j1y3zbka1gcqq0gscdvx";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    kdePackages.wrapQtAppsHook
-+    protobuf
-+    python3
-+    python3.pkgs.wrapPython
-+    python3.pkgs.protobuf
-+    python3.pkgs.setuptools
-+  ];
-+
-+  buildInputs = [
-+    ffmpeg
-+    libopus
-+    kdePackages.qtbase
-+    kdePackages.qtmultimedia
-+    kdePackages.qtsvg
-+    kdePackages.qtdeclarative
-+    kdePackages.qtwayland
-+    kdePackages.qtwebengine
-+    protobuf
-+    SDL2
-+    curlFull
-+    hidapi
-+    json_c
-+    fftw
-+    miniupnpc
-+    nanopb
-+    libevdev
-+    udev
-+    speexdsp
-+    libplacebo
-+    vulkan-headers
-+    libunwind
-+    shaderc
-+    lcms2
-+    libdovi
-+    xxHash
-+  ];
-+
-+  cmakeFlags = [
-+    "-Wno-dev"
-+    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
-+  ];
-+
-+  qtWrapperArgs = [
-+    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
-+  ];
-+
-+  pythonPath = [
-+    python3.pkgs.requests
-+  ];
-+
-+  postInstall = ''
-+    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
-+  '';
-+
-+  postFixup = ''
-+    wrapPythonPrograms
-+  '';
++  buildInputs = [ ncurses5 ];
 +
 +  meta = {
-+    homepage = "https://streetpea.github.io/chiaki-ng/";
-+    description = "Next-Generation of Chiaki (the open-source remote play client for PlayStation)";
-+    # Includes OpenSSL linking exception that we currently have no way
-+    # to represent.
-+    #
-+    # See also: <https://github.com/spdx/license-list-XML/issues/939>
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ devusb ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "chiaki";
++    homepage = "http://rogue.rogueforge.net/rogue-5-4/";
++    description = "Final version of the original Rogue game developed for the UNIX operating system";
++    mainProgram = "rogue";
++    platforms = lib.platforms.all;
++    license = lib.licenses.bsd3;
++    maintainers = [ ];
 +  };
 +})
-diff --git a/pkgs/games/chiaki-ng/default.nix b/pkgs/games/chiaki-ng/default.nix
+diff --git a/pkgs/games/rogue/default.nix b/pkgs/games/rogue/default.nix
 deleted file mode 100644
-index 3ec054b901ed..000000000000
---- a/pkgs/games/chiaki-ng/default.nix
+index dcb16306767a..000000000000
+--- a/pkgs/games/rogue/default.nix
 +++ /dev/null
-@@ -1,123 +0,0 @@
+@@ -1,31 +0,0 @@
 -{
 -  lib,
--  fetchFromGitHub,
 -  stdenv,
--  cmake,
--  pkg-config,
--  protobuf,
--  python3,
--  ffmpeg,
--  libopus,
--  wrapQtAppsHook,
--  qtbase,
--  qtmultimedia,
--  qtsvg,
--  qtwayland,
--  qtdeclarative,
--  qtwebengine,
--  SDL2,
--  libevdev,
--  udev,
--  curlFull,
--  hidapi,
--  json_c,
--  fftw,
--  miniupnpc,
--  nanopb,
--  speexdsp,
--  libplacebo,
--  vulkan-loader,
--  vulkan-headers,
--  libunwind,
--  shaderc,
--  lcms2,
--  libdovi,
--  xxHash,
+-  fetchurl,
+-  ncurses,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "chiaki-ng";
--  version = "1.9.9";
+-stdenv.mkDerivation rec {
+-  pname = "rogue";
+-  version = "5.4.4";
 -
--  src = fetchFromGitHub {
--    owner = "streetpea";
--    repo = "chiaki-ng";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-7pDQnlElnBkW+Nr6R+NaylZbsGH8dB31nd7jxYD66yQ=";
--    fetchSubmodules = true;
+-  src = fetchurl {
+-    urls = [
+-      "https://src.fedoraproject.org/repo/pkgs/rogue/rogue${version}-src.tar.gz/033288f46444b06814c81ea69d96e075/rogue${version}-src.tar.gz"
+-      "http://ftp.vim.org/ftp/pub/ftp/os/Linux/distr/slitaz/sources/packages-cooking/r/rogue${version}-src.tar.gz"
+-      "http://rogue.rogueforge.net/files/rogue${lib.versions.majorMinor version}/rogue${version}-src.tar.gz"
+-    ];
+-    sha256 = "18g81274d0f7sr04p7h7irz0d53j6kd9j1y3zbka1gcqq0gscdvx";
 -  };
 -
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    wrapQtAppsHook
--    protobuf
--    python3
--    python3.pkgs.wrapPython
--    python3.pkgs.protobuf
--    python3.pkgs.setuptools
--  ];
--
--  buildInputs = [
--    ffmpeg
--    libopus
--    qtbase
--    qtmultimedia
--    qtsvg
--    qtdeclarative
--    qtwayland
--    qtwebengine
--    protobuf
--    SDL2
--    curlFull
--    hidapi
--    json_c
--    fftw
--    miniupnpc
--    nanopb
--    libevdev
--    udev
--    speexdsp
--    libplacebo
--    vulkan-headers
--    libunwind
--    shaderc
--    lcms2
--    libdovi
--    xxHash
--  ];
--
--  cmakeFlags = [
--    "-Wno-dev"
--    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
--  ];
--
--  qtWrapperArgs = [
--    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
--  ];
--
--  pythonPath = [
--    python3.pkgs.requests
--  ];
--
--  postInstall = ''
--    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
--  '';
--
--  postFixup = ''
--    wrapPythonPrograms
--  '';
+-  buildInputs = [ ncurses ];
 -
 -  meta = with lib; {
--    homepage = "https://streetpea.github.io/chiaki-ng/";
--    description = "Next-Generation of Chiaki (the open-source remote play client for PlayStation)";
--    # Includes OpenSSL linking exception that we currently have no way
--    # to represent.
--    #
--    # See also: <https://github.com/spdx/license-list-XML/issues/939>
--    license = licenses.agpl3Only;
--    maintainers = with maintainers; [ devusb ];
--    platforms = platforms.linux;
--    mainProgram = "chiaki";
+-    homepage = "http://rogue.rogueforge.net/rogue-5-4/";
+-    description = "Final version of the original Rogue game developed for the UNIX operating system";
+-    mainProgram = "rogue";
+-    platforms = platforms.all;
+-    license = licenses.bsd3;
+-    maintainers = [ ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 413f0c04ceec..30891541bbd1 100644
+index 30891541bbd1..c6395d07aee7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13078,8 +13078,6 @@ with pkgs;
+@@ -13310,10 +13310,6 @@ with pkgs;
  
-   cataclysm-dda-git = cataclysmDDA.git.tiles;
+   vkquake = callPackage ../by-name/qu/quakespasm/vulkan.nix { };
  
--  chiaki-ng = kdePackages.callPackage ../games/chiaki-ng { };
+-  rogue = callPackage ../games/rogue {
+-    ncurses = ncurses5;
+-  };
 -
-   cockatrice = libsForQt5.callPackage ../games/cockatrice {
-     protobuf = protobuf_21;
+   rott-shareware = callPackage ../by-name/ro/rott/package.nix {
+     buildShareware = true;
    };
