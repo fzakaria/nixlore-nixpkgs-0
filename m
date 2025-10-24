@@ -1,60 +1,56 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.31.1_=E2=86=92_2.32.0?=
-Date: Fri, 24 Oct 2025 02:29:24 +0000
-Message-ID: <455109@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.31.1_=E2=86=92_2.32.0?=
+Date: Fri, 24 Oct 2025 02:29:25 +0000
+Message-ID: <455109.patch.16ab20b72e96@nixpkgs.nixlore.dev>
+In-Reply-To: <455109@nixpkgs.nixlore.dev>
+References: <455109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455109/commits/16ab20b72e96ccc970b8695b9017f849c223511c
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade the Mozilla VPN client from 2.31.1 to 2.32.0, and apply an upstream patch to fix building with Qt 6.10.
-
-- https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.32.0
-- https://github.com/mozilla-mobile/mozilla-vpn-client/compare/v2.31.1...v2.32.0
-
-Fixes #455343.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
+ pkgs/by-name/mo/mozillavpn/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455109
-base-commit: 98e12f213d7702f1408a40eabf9851af110a9514
+diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
+index a854164749f2..924bd54e79bc 100644
+--- a/pkgs/by-name/mo/mozillavpn/package.nix
++++ b/pkgs/by-name/mo/mozillavpn/package.nix
+@@ -4,6 +4,7 @@
+   cargo,
+   cmake,
+   fetchFromGitHub,
++  fetchpatch,
+   go,
+   lib,
+   libcap,
+@@ -22,15 +23,21 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mozillavpn";
+-  version = "2.31.1";
++  version = "2.32.0";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-+Aexwj/iNIhriiUrMhtj2c9S3e5jGN7OvREXUzi/03s=";
++    hash = "sha256-STp/BCh3gELF0UgkMF2uUV9U5JgTNsqoh+Cog8fQy2c=";
+   };
+-  patches = [ ];
++  patches = [
++    # VPN-7309: Qt 6.10 QML loading fixes (#10832)
++    (fetchpatch {
++      url = "https://github.com/mozilla-mobile/mozilla-vpn-client/commit/5e7a26efd5acc3cdeeda8d1954459bff1a7e373e.patch";
++      hash = "sha256-CdvEuASPNYzQwyCMKXWZObOHH55WRFsxGYlEP8b20Mc=";
++    })
++  ];
+ 
+   netfilter = buildGoModule {
+     pname = "${finalAttrs.pname}-netfilter";
