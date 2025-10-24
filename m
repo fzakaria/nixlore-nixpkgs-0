@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/ceph: move to by-name
-Date: Fri, 24 Oct 2025 12:48:06 +0000
-Message-ID: <455186.c3442985320@nixpkgs.nixlore.dev>
-In-Reply-To: <455186@nixpkgs.nixlore.dev>
-References: <455186@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openmw
+Date: Fri, 24 Oct 2025 12:48:21 +0000
+Message-ID: <455160.c3442986816@nixpkgs.nixlore.dev>
+In-Reply-To: <455160@nixpkgs.nixlore.dev>
+References: <455160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455186#issuecomment-3442985320
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455160#issuecomment-3442986816
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I click "Merge when ready". If something blocks the automerge (e.g. ofborg not being able to build it due to resource use, or it taking long on Darwin), any committer please merge, or ping me here and I will force-merge.
+Thanks for the report. I'm a bit busy at the moment so it may take a while until I can get back to OpenMW, but if anyone wants to beat me to it, a good place to investigate is the upstream gitlab repo to see if the OpenMW team has already fixed this issue on 0.50.
