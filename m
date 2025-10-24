@@ -1,145 +1,213 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] chiaki: modernize, move to by-name/
-Date: Fri, 24 Oct 2025 23:58:23 +0000
-Message-ID: <455402.patch.d833a6648459@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] chiaki-ng: modernize, move to by-name/
+Date: Fri, 24 Oct 2025 23:58:24 +0000
+Message-ID: <455402.patch.aa2106ad9b3f@nixpkgs.nixlore.dev>
 In-Reply-To: <455402@nixpkgs.nixlore.dev>
 References: <455402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402/commits/d833a664845968330607bd6f2d4b90562d5e33dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402/commits/aa2106ad9b3f6f4f1225afa251389913934f9df4
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chiaki/package.nix | 68 ++++++++++++++++++++++++++++
- pkgs/games/chiaki/default.nix      | 71 ------------------------------
- pkgs/top-level/all-packages.nix    |  2 -
- 3 files changed, 68 insertions(+), 73 deletions(-)
- create mode 100644 pkgs/by-name/ch/chiaki/package.nix
- delete mode 100644 pkgs/games/chiaki/default.nix
+ pkgs/by-name/ch/chiaki-ng/package.nix | 117 ++++++++++++++++++++++++
+ pkgs/games/chiaki-ng/default.nix      | 123 --------------------------
+ pkgs/top-level/all-packages.nix       |   2 -
+ 3 files changed, 117 insertions(+), 125 deletions(-)
+ create mode 100644 pkgs/by-name/ch/chiaki-ng/package.nix
+ delete mode 100644 pkgs/games/chiaki-ng/default.nix
 
-diff --git a/pkgs/by-name/ch/chiaki/package.nix b/pkgs/by-name/ch/chiaki/package.nix
+diff --git a/pkgs/by-name/ch/chiaki-ng/package.nix b/pkgs/by-name/ch/chiaki-ng/package.nix
 new file mode 100644
-index 000000000000..76bba18cd7c4
+index 000000000000..1545b1a40148
 --- /dev/null
-+++ b/pkgs/by-name/ch/chiaki/package.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/by-name/ch/chiaki-ng/package.nix
+@@ -0,0 +1,117 @@
 +{
 +  lib,
++  fetchFromGitHub,
 +  stdenv,
-+  fetchgit,
 +  cmake,
 +  pkg-config,
++  protobuf,
++  python3,
 +  ffmpeg,
 +  libopus,
 +  SDL2,
 +  libevdev,
 +  udev,
++  curlFull,
++  hidapi,
++  json_c,
++  fftw,
++  miniupnpc,
 +  nanopb,
-+  libsForQt5,
++  speexdsp,
++  libplacebo,
++  vulkan-loader,
++  vulkan-headers,
++  libunwind,
++  shaderc,
++  lcms2,
++  libdovi,
++  xxHash,
++  kdePackages,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "chiaki";
-+  version = "2.2.0";
++  pname = "chiaki-ng";
++  version = "1.9.9";
 +
-+  src = fetchgit {
-+    url = "https://git.sr.ht/~thestr4ng3r/chiaki";
++  src = fetchFromGitHub {
++    owner = "streetpea";
++    repo = "chiaki-ng";
 +    tag = "v${finalAttrs.version}";
++    hash = "sha256-7pDQnlElnBkW+Nr6R+NaylZbsGH8dB31nd7jxYD66yQ=";
 +    fetchSubmodules = true;
-+    hash = "sha256-mLx2ygMlIuDJt9iT4nIj/dcLGjMvvmneKd49L7C3BQk=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +    pkg-config
-+    libsForQt5.wrapQtAppsHook
++    kdePackages.wrapQtAppsHook
++    protobuf
++    python3
++    python3.pkgs.wrapPython
++    python3.pkgs.protobuf
++    python3.pkgs.setuptools
 +  ];
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+    'cmake_minimum_required(VERSION 3.2)' \
-+    'cmake_minimum_required(VERSION 3.5)'
-+  '';
 +
 +  buildInputs = [
 +    ffmpeg
 +    libopus
-+    libsForQt5.qtbase
-+    libsForQt5.qtmultimedia
-+    libsForQt5.qtsvg
++    kdePackages.qtbase
++    kdePackages.qtmultimedia
++    kdePackages.qtsvg
++    kdePackages.qtdeclarative
++    kdePackages.qtwayland
++    kdePackages.qtwebengine
++    protobuf
 +    SDL2
++    curlFull
++    hidapi
++    json_c
++    fftw
++    miniupnpc
 +    nanopb
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
 +    libevdev
 +    udev
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    libsForQt5.qtmacextras
++    speexdsp
++    libplacebo
++    vulkan-headers
++    libunwind
++    shaderc
++    lcms2
++    libdovi
++    xxHash
 +  ];
 +
-+  doCheck = true;
++  cmakeFlags = [
++    "-Wno-dev"
++    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
++  ];
 +
-+  installCheckPhase = "$out/bin/chiaki --help";
++  qtWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
++  ];
++
++  pythonPath = [
++    python3.pkgs.requests
++  ];
++
++  postInstall = ''
++    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
++  '';
++
++  postFixup = ''
++    wrapPythonPrograms
++  '';
 +
 +  meta = {
-+    homepage = "https://git.sr.ht/~thestr4ng3r/chiaki";
-+    description = "Free and Open Source PlayStation Remote Play Client";
++    homepage = "https://streetpea.github.io/chiaki-ng/";
++    description = "Next-Generation of Chiaki (the open-source remote play client for PlayStation)";
++    # Includes OpenSSL linking exception that we currently have no way
++    # to represent.
++    #
++    # See also: <https://github.com/spdx/license-list-XML/issues/939>
 +    license = lib.licenses.agpl3Only;
-+    maintainers = [ ];
-+    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ devusb ];
++    platforms = lib.platforms.linux;
 +    mainProgram = "chiaki";
 +  };
 +})
-diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
+diff --git a/pkgs/games/chiaki-ng/default.nix b/pkgs/games/chiaki-ng/default.nix
 deleted file mode 100644
-index 03e5c528ac2f..000000000000
---- a/pkgs/games/chiaki/default.nix
+index 3ec054b901ed..000000000000
+--- a/pkgs/games/chiaki-ng/default.nix
 +++ /dev/null
-@@ -1,71 +0,0 @@
+@@ -1,123 +0,0 @@
 -{
 -  lib,
+-  fetchFromGitHub,
 -  stdenv,
--  fetchgit,
 -  cmake,
 -  pkg-config,
+-  protobuf,
+-  python3,
 -  ffmpeg,
 -  libopus,
--  mkDerivation,
+-  wrapQtAppsHook,
 -  qtbase,
 -  qtmultimedia,
 -  qtsvg,
+-  qtwayland,
+-  qtdeclarative,
+-  qtwebengine,
 -  SDL2,
 -  libevdev,
 -  udev,
--  qtmacextras,
+-  curlFull,
+-  hidapi,
+-  json_c,
+-  fftw,
+-  miniupnpc,
 -  nanopb,
+-  speexdsp,
+-  libplacebo,
+-  vulkan-loader,
+-  vulkan-headers,
+-  libunwind,
+-  shaderc,
+-  lcms2,
+-  libdovi,
+-  xxHash,
 -}:
 -
--mkDerivation rec {
--  pname = "chiaki";
--  version = "2.2.0";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "chiaki-ng";
+-  version = "1.9.9";
 -
--  src = fetchgit {
--    url = "https://git.sr.ht/~thestr4ng3r/chiaki";
--    rev = "v${version}";
+-  src = fetchFromGitHub {
+-    owner = "streetpea";
+-    repo = "chiaki-ng";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-7pDQnlElnBkW+Nr6R+NaylZbsGH8dB31nd7jxYD66yQ=";
 -    fetchSubmodules = true;
--    hash = "sha256-mLx2ygMlIuDJt9iT4nIj/dcLGjMvvmneKd49L7C3BQk=";
 -  };
 -
 -  nativeBuildInputs = [
 -    cmake
 -    pkg-config
+-    wrapQtAppsHook
+-    protobuf
+-    python3
+-    python3.pkgs.wrapPython
+-    python3.pkgs.protobuf
+-    python3.pkgs.setuptools
 -  ];
--
--  postPatch = ''
--    substituteInPlace CMakeLists.txt --replace-fail \
--    'cmake_minimum_required(VERSION 3.2)' \
--    'cmake_minimum_required(VERSION 3.5)'
--  '';
 -
 -  buildInputs = [
 -    ffmpeg
@@ -147,40 +215,73 @@ index 03e5c528ac2f..000000000000
 -    qtbase
 -    qtmultimedia
 -    qtsvg
+-    qtdeclarative
+-    qtwayland
+-    qtwebengine
+-    protobuf
 -    SDL2
+-    curlFull
+-    hidapi
+-    json_c
+-    fftw
+-    miniupnpc
 -    nanopb
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
 -    libevdev
 -    udev
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    qtmacextras
+-    speexdsp
+-    libplacebo
+-    vulkan-headers
+-    libunwind
+-    shaderc
+-    lcms2
+-    libdovi
+-    xxHash
 -  ];
 -
--  doCheck = true;
+-  cmakeFlags = [
+-    "-Wno-dev"
+-    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
+-  ];
 -
--  installCheckPhase = "$out/bin/chiaki --help";
+-  qtWrapperArgs = [
+-    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
+-  ];
+-
+-  pythonPath = [
+-    python3.pkgs.requests
+-  ];
+-
+-  postInstall = ''
+-    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
+-  '';
+-
+-  postFixup = ''
+-    wrapPythonPrograms
+-  '';
 -
 -  meta = with lib; {
--    homepage = "https://git.sr.ht/~thestr4ng3r/chiaki";
--    description = "Free and Open Source PlayStation Remote Play Client";
+-    homepage = "https://streetpea.github.io/chiaki-ng/";
+-    description = "Next-Generation of Chiaki (the open-source remote play client for PlayStation)";
+-    # Includes OpenSSL linking exception that we currently have no way
+-    # to represent.
+-    #
+-    # See also: <https://github.com/spdx/license-list-XML/issues/939>
 -    license = licenses.agpl3Only;
--    maintainers = [ ];
--    platforms = platforms.all;
+-    maintainers = with maintainers; [ devusb ];
+-    platforms = platforms.linux;
 -    mainProgram = "chiaki";
 -  };
--}
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 834c9c214811..413f0c04ceec 100644
+index 413f0c04ceec..30891541bbd1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -13078,8 +13078,6 @@ with pkgs;
  
    cataclysm-dda-git = cataclysmDDA.git.tiles;
  
--  chiaki = libsForQt5.callPackage ../games/chiaki { };
+-  chiaki-ng = kdePackages.callPackage ../games/chiaki-ng { };
 -
-   chiaki-ng = kdePackages.callPackage ../games/chiaki-ng { };
- 
    cockatrice = libsForQt5.callPackage ../games/cockatrice {
+     protobuf = protobuf_21;
+   };
