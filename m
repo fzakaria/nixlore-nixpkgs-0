@@ -1,17 +1,19 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpy{_1}: remove blas dependencies on darwin
-Date: Fri, 24 Oct 2025 13:43:37 +0000
-Message-ID: <455045.c3443234513@nixpkgs.nixlore.dev>
-In-Reply-To: <455045@nixpkgs.nixlore.dev>
-References: <455045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: 1.31.7 -> 1.32.0
+Date: Fri, 24 Oct 2025 13:44:30 +0000
+Message-ID: <454889.r3376857577@nixpkgs.nixlore.dev>
+In-Reply-To: <454889@nixpkgs.nixlore.dev>
+References: <454889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455045#issuecomment-3443234513
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454889#pullrequestreview-3376857577
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref: https://conda-forge.org/news/2025/07/31/new-accelerate-macos/
+Approved.
 
-My point: we can provide new blasProvider to blas using accelerate that eval blas=null on darwin. (like libGL), add extra hydra jobs that use accelerate as the blasProvider/lapackProvider. However, the default should be kept openblas for stability/compatibility.
+Approving for now :)
+
+Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
