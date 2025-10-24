@@ -1,15 +1,17 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lovely-injector: fix compilation with rustc 1.89.0
-Date: Tue, 21 Oct 2025 21:51:05 +0000
-Message-ID: <441266.closed.1761083465@nixpkgs.nixlore.dev>
-In-Reply-To: <441266@nixpkgs.nixlore.dev>
-References: <441266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: disable zerocallusedregs on loongarch64/riscv64
+Date: Fri, 24 Oct 2025 02:08:07 +0000
+Message-ID: <441249.r3373975595@nixpkgs.nixlore.dev>
+In-Reply-To: <441249@nixpkgs.nixlore.dev>
+References: <441249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441266
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441249#pullrequestreview-3373975595
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
