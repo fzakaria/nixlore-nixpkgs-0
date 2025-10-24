@@ -1,31 +1,40 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ocamlPackages.tls-eio: fix test on darwin
-Date: Fri, 24 Oct 2025 11:54:40 +0000
-Message-ID: <455216.patch.a3330d2d6c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] seppo: 0-unstable-2025-06-03 -> 0-unstable-2025-08-07
+Date: Fri, 24 Oct 2025 11:54:41 +0000
+Message-ID: <455216.patch.1692ed589f13@nixpkgs.nixlore.dev>
 In-Reply-To: <455216@nixpkgs.nixlore.dev>
 References: <455216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455216/commits/a3330d2d6c56cc18f68f961ffd543c0d0a887afa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455216/commits/1692ed589f13f01da84a148e25954a5febc336a0
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/tls/eio.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/se/seppo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/tls/eio.nix b/pkgs/development/ocaml-modules/tls/eio.nix
-index ef32131a26b1..f04129b6d26b 100644
---- a/pkgs/development/ocaml-modules/tls/eio.nix
-+++ b/pkgs/development/ocaml-modules/tls/eio.nix
-@@ -17,6 +17,8 @@ buildDunePackage {
+diff --git a/pkgs/by-name/se/seppo/package.nix b/pkgs/by-name/se/seppo/package.nix
+index 3121d2274cc9..0c5488c639ff 100644
+--- a/pkgs/by-name/se/seppo/package.nix
++++ b/pkgs/by-name/se/seppo/package.nix
+@@ -12,14 +12,14 @@ in
  
-   minimalOCamlVersion = "5.0";
+ ocamlPackages.buildDunePackage {
+   pname = "seppo";
+-  version = "0-unstable-2025-06-03";
++  version = "0-unstable-2025-08-07";
  
-+  __darwinAllowLocalNetworking = true;
-+
-   doCheck = true;
-   nativeCheckInputs = [
-     mdx.bin
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "seppo";
+     repo = "seppo";
+-    rev = "33ae3e9f61d596fb91d3ab1a91fc26ae80981a93";
+-    hash = "sha256-tOIIfYBLcZqQzoPxAVkE8RGX0sugUmDGpxIhIZ5Wy+w=";
++    rev = "d927311cae64883fe2b88f5a1c7e17c8cc525bad";
++    hash = "sha256-Lb2w0mRNNamCltAwdxOyAYh02wkN7yKJGBzqBIPKE8k=";
+   };
+ 
+   # Provide git sha to avoid git dependency
