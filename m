@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-nuke: 0.43.0 -> 0.44.0
-Date: Fri, 24 Oct 2025 06:40:33 +0000
-Message-ID: <455137.patch.976d0a3714c3@nixpkgs.nixlore.dev>
-In-Reply-To: <455137@nixpkgs.nixlore.dev>
-References: <455137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] top-level: group throwIfNot checks and simplify
+Date: Fri, 24 Oct 2025 06:44:25 +0000
+Message-ID: <455138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455137/commits/976d0a3714c360381baaafc18626529c8ef3fffd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455138
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloud-nuke/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR cleans up the `checked` implementation in `pkgs/top-level/default.nix` for clarity and to better preserve its intent.
 
-diff --git a/pkgs/by-name/cl/cloud-nuke/package.nix b/pkgs/by-name/cl/cloud-nuke/package.nix
-index ea1ad5cb8345..4c864981240e 100644
---- a/pkgs/by-name/cl/cloud-nuke/package.nix
-+++ b/pkgs/by-name/cl/cloud-nuke/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "cloud-nuke";
--  version = "0.43.0";
-+  version = "0.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "cloud-nuke";
-     tag = "v${version}";
--    hash = "sha256-TDZiX4Ik07Ysz3I7gdEF8SVJnt+EBPlH0RBIaE7+1KQ=";
-+    hash = "sha256-6lbEThaszG3yw1HKqtHWKRpcmb7933mAlU1fra+h19c=";
-   };
- 
-   vendorHash = "sha256-Qml8P9m8quUZAarsS7h3TGbcXBCJ2fRD3uyi8Do+lAw=";
+[Before the treewide nixfmt reformatting](https://github.com/NixOS/nixpkgs/blob/cf73196411928e1dfc6784a8a1c67a467533af4c/pkgs/top-level/default.nix#L54-L59), the implementation looked like this:
+```nix
+checked =
+  throwIfNot (lib.isList overlays) "The overlays argument to nixpkgs must be a list."
+  lib.foldr (x: throwIfNot (lib.isFunction x) "All overlays passed to nixpkgs must be functions.") (r: r) overlays
+  throwIfNot (lib.isList crossOverlays) "The crossOverlays argument to nixpkgs must be a list."
+  lib.foldr (x: throwIfNot (lib.isFunction x) "All crossOverlays passed to nixpkgs must be functions.") (r: r) crossOverlays
+  ;
+```
+The first commit restores a layout closer to the original, by grouping each `throwIfNot` application in parentheses. This helps nixfmt preserve the intended structure, instead of flattening it.
+
+The second commit simplifies the logic by replacing the `lib.foldr` usage with a more direct and readable `lib.all`.
+
+These changes are purely cosmetic to improve readability and better communicate intent.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455138
+base-commit: 898063709b434a493e7063e13226bce0f39d3912
