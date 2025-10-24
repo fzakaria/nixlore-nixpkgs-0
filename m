@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubetui: 1.9.1 -> 1.10.0
+Subject: Re: [PATCH 0/1] tinfoil-cli: 0.1.5 -> 0.10.1
 Date: Fri, 24 Oct 2025 20:51:22 +0000
-Message-ID: <454976.merged.1761339082@nixpkgs.nixlore.dev>
-In-Reply-To: <454976@nixpkgs.nixlore.dev>
-References: <454976@nixpkgs.nixlore.dev>
+Message-ID: <455044.merged.1761339082@nixpkgs.nixlore.dev>
+In-Reply-To: <455044@nixpkgs.nixlore.dev>
+References: <455044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455044
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2143c26129506236d05382c840c43ddaa307688f.
+Merged into master as 6b4776677f2d596548ad8b734771cf6458f4133b.
