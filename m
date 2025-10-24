@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 33.3.2 -> 33.3.3
-Date: Fri, 24 Oct 2025 20:29:00 +0000
-Message-ID: <455356.patch.8f5f8402cfd6@nixpkgs.nixlore.dev>
-In-Reply-To: <455356@nixpkgs.nixlore.dev>
-References: <455356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vkquake: fix build with glslang 16, move to by-name
+Date: Fri, 24 Oct 2025 20:29:05 +0000
+Message-ID: <455269.r3378731705@nixpkgs.nixlore.dev>
+In-Reply-To: <455269@nixpkgs.nixlore.dev>
+References: <455269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455356/commits/8f5f8402cfd679e59d691e955689ce65eced22f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455269#pullrequestreview-3378731705
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/io/iosevka/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/io/iosevka/package.nix b/pkgs/by-name/io/iosevka/package.nix
-index f41c80aa8e9a..36ad6f70487e 100644
---- a/pkgs/by-name/io/iosevka/package.nix
-+++ b/pkgs/by-name/io/iosevka/package.nix
-@@ -56,16 +56,16 @@ assert (extraParameters != null) -> set != null;
- 
- buildNpmPackage rec {
-   pname = "Iosevka${toString set}";
--  version = "33.3.2";
-+  version = "33.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
-     rev = "v${version}";
--    hash = "sha256-qJfywH5rwfgTy8k7Db3vC09Lx+UP50iWSsXnTIQWJQo=";
-+    hash = "sha256-/e65hFA8GabDrHjQ+9MthSTxUku9af0LT4W1ENI+LYc=";
-   };
- 
--  npmDepsHash = "sha256-MzeUHVJXmtLWNh2iNA0RiXw1fi5Cf/sWeCQG2YCMxvU=";
-+  npmDepsHash = "sha256-QJ3h8NdhCG+lkZ5392akKk+pVHiqmnt+DsC3imixNnw=";
- 
-   nativeBuildInputs = [
-     remarshal
+Reviewed-by: agvantibo-again <agvantibo-again@users.noreply.github.com>
