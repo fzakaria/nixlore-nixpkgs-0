@@ -1,54 +1,42 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/32] brave: 1.83.118 -> 1.83.120
-Date: Fri, 24 Oct 2025 11:00:09 +0000
-Message-ID: <455195.patch.8bda19030f38@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/32] yt-dlp: 2025.10.14 -> 2025.10.22
+Date: Fri, 24 Oct 2025 11:00:10 +0000
+Message-ID: <455195.patch.770f78bc1feb@nixpkgs.nixlore.dev>
 In-Reply-To: <455195@nixpkgs.nixlore.dev>
 References: <455195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455195/commits/8bda19030f38d5ea23f58d93eb060d247904995e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455195/commits/770f78bc1febc851f8a394850ceef359a44339b2
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.app/t/release-channel-1-83-120/644570
-(cherry picked from commit 391b77f792f0d237841c6cd2cba2f2da3d6c34fb)
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.10.22
+Diff: https://github.com/yt-dlp/yt-dlp/compare/2025.10.14...2025.10.22
+(cherry picked from commit e0ba8aa4123f5bf062a7308c07be5c8cdc9f9795)
 ---
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index ab0839301615..cb38c191c8a7 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index ae0b2733f6b9..a54f623a3b51 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -19,14 +19,14 @@ python3Packages.buildPythonApplication rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2025.10.14";
++  version = "2025.10.22";
+   pyproject = true;
  
- let
-   pname = "brave";
--  version = "1.83.118";
-+  version = "1.83.120";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-daHMBEGYJBLYu2HP2oY1wYLhVC61DNT6EFlK/PBzqcw=";
-+      hash = "sha256-DQX+HKNLakI6G7K53SmcmtmA+h7ZmvkcjUgd/k3C/cc=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-KjcRXDxXAkhgAXgALzCN828+ovp2HURKL+VWT2DIMVI=";
-+      hash = "sha256-E1IKc6ftBO88WVXa0RgjAFhtckBNm/hTQgxzMzK17PY=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-EnCEuLqYdV3gSwvcT19FUtRbPm79TdjUzL39sKpPTd8=";
-+      hash = "sha256-aMyTGhxnExd1kaoHHTZu7UU42/WSOkB9PAyc8M0B/xU=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-brj0EvOwX0i82ndPHBS9mqfliq/YnXyxGeiz4nA1qNw=";
-+      hash = "sha256-lTxFrmQzWWegmlyBc71fL81iTPqVLB3r8q2gqvrlM3o=";
-     };
+   src = fetchFromGitHub {
+     owner = "yt-dlp";
+     repo = "yt-dlp";
+     tag = version;
+-    hash = "sha256-x7vpuXUihlC4jONwjmWnPECFZ7xiVAOFSDUgBNvl+aA=";
++    hash = "sha256-jQaENEflaF9HzY/EiMXIHgUehAJ3nnDT9IbaN6bDcac=";
    };
  
+   postPatch = ''
