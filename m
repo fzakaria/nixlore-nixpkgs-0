@@ -1,23 +1,23 @@
-From: "dcunited001" <dcunited001@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fcitx5
-Date: Fri, 24 Oct 2025 12:08:54 +0000
-Message-ID: <454887.c3442800079@nixpkgs.nixlore.dev>
-In-Reply-To: <454887@nixpkgs.nixlore.dev>
-References: <454887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kaleido: remove sbcl dependency (!!!)
+Date: Fri, 24 Oct 2025 12:20:29 +0000
+Message-ID: <454818.c3442846419@nixpkgs.nixlore.dev>
+In-Reply-To: <454818@nixpkgs.nixlore.dev>
+References: <454818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454887#issuecomment-3442800079
-X-GitHub-Login: dcunited001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454818#issuecomment-3442846419
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did roll back to [nixos-unstable cb82756e](https://github.com/NixOS/nixpkgs/commit/cb82756ecc37fa623f8cf3e88854f9bf7f64af93), but I think that was after it was building. I'll check when I can
+> > 10.rebuild-linux: 101-500 
+> 
+> This was adding `sbcl` to _how_ many packages!?
 
-Fcitx5 needs to be be build as one environment. It's possible that there's some other Qt or Fcitx dependency in your system that's leaking through. 
+True madness...especially when the sbcl cache is broken or busted
+https://github.com/NixOS/nixpkgs/pull/444225#pullrequestreview-3372191316
+Spent a couple hours yesterday figuring out why I had to manually skip 200 (mostly pure) python packages in nixpkgs-review to avoid recompilation of sbcl!
 
-You can try building a Nixos container system or writing a minimal system. Or 
-
-- build with `nh os build -k -K $flakeUri` to save the failed build
-- get the store path (check `nix log $drv` or however) 
-- and `diff -r` the src directory with a clone of the project
+This PR should be merged ( once it works correctly, etc ).
