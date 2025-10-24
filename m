@@ -1,17 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.12.21 -> 1.12.25
-Date: Fri, 24 Oct 2025 04:14:17 +0000
-Message-ID: <455025.r3374388565@nixpkgs.nixlore.dev>
-In-Reply-To: <455025@nixpkgs.nixlore.dev>
-References: <455025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 3.12.0 -> 3.12.1
+Date: Fri, 24 Oct 2025 05:07:16 +0000
+Message-ID: <454899.c3441081208@nixpkgs.nixlore.dev>
+In-Reply-To: <454899@nixpkgs.nixlore.dev>
+References: <454899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455025#pullrequestreview-3374388565
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454899#issuecomment-3441081208
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
