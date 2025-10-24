@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.holidays: 0.82 -> 0.83
-Date: Fri, 24 Oct 2025 05:42:41 +0000
-Message-ID: <455130.patch.1c7be4ab1f07@nixpkgs.nixlore.dev>
-In-Reply-To: <455130@nixpkgs.nixlore.dev>
-References: <455130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rtkit: fix hardening
+Date: Fri, 24 Oct 2025 05:51:03 +0000
+Message-ID: <455128.merged.1761285063@nixpkgs.nixlore.dev>
+In-Reply-To: <455128@nixpkgs.nixlore.dev>
+References: <455128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455130/commits/1c7be4ab1f077cdf1bfddf1166d19ec36a7b2e30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455128
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/holidays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 10e386867eca..b83ebb22b8fc 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "holidays";
--  version = "0.82";
-+  version = "0.83";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "vacanza";
-     repo = "python-holidays";
-     tag = "v${version}";
--    hash = "sha256-H+qG9GqSPFODn0kWSIY/XJ1wAPI/iArCWR3yG+pFZXE=";
-+    hash = "sha256-GlOydhDSg03uZUxLXDoaT/Jq3DMk+HsSxBtPQE9DQ3U=";
-   };
- 
-   build-system = [
+Merged into master as 00af231dd09883b2b3e189a5ae4bc8fedd4e2b90.
