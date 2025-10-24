@@ -1,59 +1,67 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl-impersonate-ff: fix build with cmake 4
-Date: Fri, 24 Oct 2025 02:24:02 +0000
-Message-ID: <455108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl-impersonate-ff: fix build with cmake 4
+Date: Fri, 24 Oct 2025 02:24:03 +0000
+Message-ID: <455108.patch.0120f885c207@nixpkgs.nixlore.dev>
+In-Reply-To: <455108@nixpkgs.nixlore.dev>
+References: <455108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455108/commits/0120f885c207908633343e68c6b20ec15da002d2
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #445447
-
-Fixes #450649.
-
-cc @deliciouslytyped
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../curl-impersonate-0.6.1-apply-brotli-cmake.patch  | 12 ++++++++++++
+ pkgs/by-name/cu/curl-impersonate/firefox/default.nix | 11 ++++++++++-
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/cu/curl-impersonate/firefox/curl-impersonate-0.6.1-apply-brotli-cmake.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455108
-base-commit: 98e12f213d7702f1408a40eabf9851af110a9514
+diff --git a/pkgs/by-name/cu/curl-impersonate/firefox/curl-impersonate-0.6.1-apply-brotli-cmake.patch b/pkgs/by-name/cu/curl-impersonate/firefox/curl-impersonate-0.6.1-apply-brotli-cmake.patch
+new file mode 100644
+index 000000000000..c37fea55d284
+--- /dev/null
++++ b/pkgs/by-name/cu/curl-impersonate/firefox/curl-impersonate-0.6.1-apply-brotli-cmake.patch
+@@ -0,0 +1,12 @@
++diff --git a/Makefile.in b/Makefile.in
++index daed8c3..9a45245 100644
++--- a/Makefile.in
+++++ b/Makefile.in
++@@ -178,6 +178,7 @@ brotli-$(BROTLI_VERSION).tar.gz:
++ 
++ $(brotli_static_libs): brotli-$(BROTLI_VERSION).tar.gz
++ 	tar xf brotli-$(BROTLI_VERSION).tar.gz
+++	patch -d brotli-$(BROTLI_VERSION) -p1 < $(BROTLI_CMAKE_PATCH)
++ 	cd brotli-$(BROTLI_VERSION)
++ 	mkdir -p out
++ 	cd out
+diff --git a/pkgs/by-name/cu/curl-impersonate/firefox/default.nix b/pkgs/by-name/cu/curl-impersonate/firefox/default.nix
+index c82f81e4a4df..d8d888b51ef8 100644
+--- a/pkgs/by-name/cu/curl-impersonate/firefox/default.nix
++++ b/pkgs/by-name/cu/curl-impersonate/firefox/default.nix
+@@ -43,6 +43,9 @@ stdenv.mkDerivation rec {
+     # (can't just patchShebangs or substituteInPlace since makefile unpacks it)
+     ./curl-impersonate-0.6.1-fix-command-paths.patch
+ 
++    # Patch brotli to allow building with CMake 4
++    ./curl-impersonate-0.6.1-apply-brotli-cmake.patch
++
+     # SOCKS5 heap buffer overflow - https://curl.se/docs/CVE-2023-38545.html
+     (fetchpatch {
+       name = "curl-impersonate-patch-cve-2023-38545.patch";
+@@ -53,7 +56,13 @@ stdenv.mkDerivation rec {
+ 
+   # Disable blanket -Werror to fix build on `gcc-13` related to minor
+   # warnings on `boringssl`.
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error";
++  env = {
++    NIX_CFLAGS_COMPILE = "-Wno-error";
++    BROTLI_CMAKE_PATCH = fetchpatch {
++      url = "https://github.com/google/brotli/commit/81dc1c86c3cf5adc387941b5a47b5a937659c9e8.patch";
++      hash = "sha256-T1SVRlpDO/i828unNB9Ss4jJKenvxh6rJ4UR9brL1M0=";
++    };
++  };
+ 
+   strictDeps = true;
+ 
