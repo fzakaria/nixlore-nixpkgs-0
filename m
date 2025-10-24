@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] taskwarrior2: add Necior to maintainers
-Date: Fri, 24 Oct 2025 04:15:24 +0000
-Message-ID: <442743.r3374393066@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 04:59:15 +0000
+Message-ID: <442743.merged.1761281955@nixpkgs.nixlore.dev>
 In-Reply-To: <442743@nixpkgs.nixlore.dev>
 References: <442743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442743#pullrequestreview-3374393066
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442743
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Merged into master as e5156205d6f5d0d00920626011272ef49d9ff5e3.
