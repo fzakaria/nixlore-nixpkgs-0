@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.106 -> 0.9.108
-Date: Sat, 25 Oct 2025 11:34:10 +0000
-Message-ID: <455250.c3446576505@nixpkgs.nixlore.dev>
-In-Reply-To: <455250@nixpkgs.nixlore.dev>
-References: <455250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] [staging-next-25.05 backport] nodejs: disable failing test on darwin
+Date: Sat, 25 Oct 2025 11:35:21 +0000
+Message-ID: <455195.c3446577116@nixpkgs.nixlore.dev>
+In-Reply-To: <455195@nixpkgs.nixlore.dev>
+References: <455195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455250#issuecomment-3446576505
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455195#issuecomment-3446577116
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Uh, thanks.  I basically rebased this PR and pushed, with commit message modified for the merge.  86cccfb9e27553 + 65ddd7eb1d4e2
