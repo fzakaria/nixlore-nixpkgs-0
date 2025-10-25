@@ -1,15 +1,17 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt.lxqt-build-tools_0_13: fix build with cmake4
-Date: Sat, 25 Oct 2025 10:57:14 +0000
-Message-ID: <455306.merged.1761389834@nixpkgs.nixlore.dev>
-In-Reply-To: <455306@nixpkgs.nixlore.dev>
-References: <455306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtcurve: fix build with cmake 4
+Date: Sat, 25 Oct 2025 11:00:28 +0000
+Message-ID: <455246.r3379901963@nixpkgs.nixlore.dev>
+In-Reply-To: <455246@nixpkgs.nixlore.dev>
+References: <455246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455246#pullrequestreview-3379901963
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b732593e1e963c6455041101a19297e19cf09957.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
