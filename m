@@ -1,72 +1,67 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tests.overriding: rename local variable python-package-stub -> package-stub
-Date: Sat, 25 Oct 2025 06:01:50 +0000
-Message-ID: <455462.patch.db3a787f4dad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tests.overriding: test buildPythonPackage.override
+Date: Sat, 25 Oct 2025 06:01:51 +0000
+Message-ID: <455462.patch.dacf4930a900@nixpkgs.nixlore.dev>
 In-Reply-To: <455462@nixpkgs.nixlore.dev>
 References: <455462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455462/commits/db3a787f4dadf653005a9dfdd639fb0e0b6c05b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455462/commits/dacf4930a9000d4b00853125104db1006184edd1
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
 ---
- pkgs/test/overriding.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/test/overriding.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
 diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index a41400d0d6c1..57f260492358 100644
+index 57f260492358..de08808db385 100644
 --- a/pkgs/test/overriding.nix
 +++ b/pkgs/test/overriding.nix
-@@ -390,7 +390,7 @@ let
- 
-   tests-python =
-     let
--      python-package-stub = pkgs.python3Packages.callPackage (
-+      package-stub = pkgs.python3Packages.callPackage (
-         {
-           buildPythonPackage,
-           emptyDirectory,
-@@ -418,17 +418,17 @@ let
+@@ -402,6 +402,23 @@ let
+           src = emptyDirectory;
+         }
+       ) { };
++
++      package-stub-gcc = package-stub.override (previousArgs: {
++        buildPythonPackage = previousArgs.buildPythonPackage.override {
++          stdenv = pkgs.gccStdenv;
++        };
++      });
++      package-stub-clang = package-stub-gcc.override (previousArgs: {
++        buildPythonPackage = previousArgs.buildPythonPackage.override {
++          stdenv = pkgs.clangStdenv;
++        };
++      });
++      package-stub-libcxx = package-stub-clang.override (previousArgs: {
++        buildPythonPackage = previousArgs.buildPythonPackage.override {
++          stdenv = pkgs.libcxxStdenv;
++        };
++      });
++
+       applyOverridePythonAttrs =
+         p:
+         p.overridePythonAttrs (previousAttrs: {
+@@ -417,6 +434,19 @@ let
+         );
      in
      {
++      buildPythonPackage-override-gccStdenv = {
++        expr = package-stub-gcc.stdenv;
++        expected = pkgs.gccStdenv;
++      };
++      buildPythonPackage-override-clangStdenv = {
++        expr = package-stub-clang.stdenv;
++        expected = pkgs.clangStdenv;
++      };
++      buildPythonPackage-override-libcxxStdenv = {
++        expr = package-stub-libcxx.stdenv;
++        expected = pkgs.libcxxStdenv;
++      };
++
        overridePythonAttrs = {
--        expr = (applyOverridePythonAttrs python-package-stub).overridePythonAttrsFlag;
-+        expr = (applyOverridePythonAttrs package-stub).overridePythonAttrsFlag;
+         expr = (applyOverridePythonAttrs package-stub).overridePythonAttrsFlag;
          expected = 1;
-       };
-       overridePythonAttrs-nested = {
-         expr =
--          (applyOverridePythonAttrs (applyOverridePythonAttrs python-package-stub)).overridePythonAttrsFlag;
-+          (applyOverridePythonAttrs (applyOverridePythonAttrs package-stub)).overridePythonAttrsFlag;
-         expected = 2;
-       };
-       overrideAttrs-overridePythonAttrs-test-overrideAttrs = {
-         expr = {
--          inherit (applyOverridePythonAttrs (overrideAttrsFooBar python-package-stub))
-+          inherit (applyOverridePythonAttrs (overrideAttrsFooBar package-stub))
-             FOO
-             BAR
-             ;
-@@ -440,15 +440,15 @@ let
-       };
-       overrideAttrs-overridePythonAttrs-test-overridePythonAttrs = {
-         expr =
--          (applyOverridePythonAttrs (overrideAttrsFooBar python-package-stub)) ? overridePythonAttrsFlag;
-+          (applyOverridePythonAttrs (overrideAttrsFooBar package-stub)) ? overridePythonAttrsFlag;
-         expected = true;
-       };
-       overrideAttrs-overridePythonAttrs-test-commutation = {
--        expr = overrideAttrsFooBar (applyOverridePythonAttrs python-package-stub);
--        expected = applyOverridePythonAttrs (overrideAttrsFooBar python-package-stub);
-+        expr = overrideAttrsFooBar (applyOverridePythonAttrs package-stub);
-+        expected = applyOverridePythonAttrs (overrideAttrsFooBar package-stub);
-       };
-       chain-of-overrides = rec {
--        expr = lib.pipe python-package-stub [
-+        expr = lib.pipe package-stub [
-           (p: p.overrideAttrs { inherit (expected) a; })
-           (p: p.overridePythonAttrs { inherit (expected) b; })
-           (p: p.overrideAttrs { inherit (expected) c; })
