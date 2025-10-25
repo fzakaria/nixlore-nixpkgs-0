@@ -2,14 +2,14 @@ From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.hawkmoth: 0.21.0 -> 0.22.0
 Date: Sat, 25 Oct 2025 07:50:46 +0000
-Message-ID: <455301.c3446122199@nixpkgs.nixlore.dev>
+Message-ID: <455301.closed.1761378646@nixpkgs.nixlore.dev>
 In-Reply-To: <455301@nixpkgs.nixlore.dev>
 References: <455301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455301#issuecomment-3446122199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455301
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Included in #453856.
+Closed without merging.
