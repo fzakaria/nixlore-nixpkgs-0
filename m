@@ -1,55 +1,34 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.libqtxdg_3_12: fix build with cmake4
-Date: Sat, 25 Oct 2025 16:40:01 +0000
-Message-ID: <455582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.libqtxdg_3_12: fix build with cmake4
+Date: Sat, 25 Oct 2025 16:40:02 +0000
+Message-ID: <455582.patch.e2bc41caa23e@nixpkgs.nixlore.dev>
+In-Reply-To: <455582@nixpkgs.nixlore.dev>
+References: <455582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455582/commits/e2bc41caa23ef4feb337c063a5e71e1a0008ece7
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/desktops/lxqt/libqtxdg/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455582
-base-commit: a3ff6243fa676c941491296f035f1e7fc7654138
+diff --git a/pkgs/desktops/lxqt/libqtxdg/default.nix b/pkgs/desktops/lxqt/libqtxdg/default.nix
+index b5b23b1569a8..891ab5149f5a 100644
+--- a/pkgs/desktops/lxqt/libqtxdg/default.nix
++++ b/pkgs/desktops/lxqt/libqtxdg/default.nix
+@@ -57,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
+     )
+   '';
+ 
++  postPatch = lib.optionals (version == "3.12.0") ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "cmake_minimum_required(VERSION 3.1.0 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
++  '';
++
+   passthru.updateScript = gitUpdater { };
+ 
+   meta = {
