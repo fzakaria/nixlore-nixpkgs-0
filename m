@@ -1,30 +1,30 @@
-From: "mzonski" <mzonski@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol: 2.1.0 -> 3.0.1
-Date: Sat, 25 Oct 2025 11:02:43 +0000
-Message-ID: <455317.rc2462719611@nixpkgs.nixlore.dev>
-In-Reply-To: <455317.rc2462688511@nixpkgs.nixlore.dev>
-References: <455317@nixpkgs.nixlore.dev> <455317.rc2462688511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notion-client: 2.5.0 -> 2.6.0
+Date: Sat, 25 Oct 2025 11:03:37 +0000
+Message-ID: <455485.c3446559563@nixpkgs.nixlore.dev>
+In-Reply-To: <455485@nixpkgs.nixlore.dev>
+References: <455485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455317#discussion_r2462719611
-X-GitHub-Login: mzonski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455485#issuecomment-3446559563
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/coolercontrol/coolercontrol-liqctld.nix b/pkgs/applications/system/coolercontrol/coolercontrol-liqctld.nix
-> @@ -1,34 +0,0 @@
-> [...]
-> -  inherit version src;
-> -  sourceRoot = "${src.name}/coolercontrol-liqctld";
-> -  format = "pyproject";
-> -
-> -  nativeBuildInputs = with python3.pkgs; [ setuptools ];
-> -
-> -  propagatedBuildInputs = with python3.pkgs; [
-> -    liquidctl
+## `nixpkgs-review` result
 
-Thank you for catching that - you are, of course right.
-https://github.com/user-attachments/assets/2ffa76f8-9fac-4c05-a4df-d98da1b3bdcd
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I haven't seen this error because I am not monitoring my devices using liquidctl, but I will enable it, test, and make the update.
+Command: `nixpkgs-review pr 455485`
+Commit: `dadfbbb816a6fbd7764c2adb71ae5f167833588c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.notion-client
+- python312Packages.notion-client.dist
+- python313Packages.notion-client
+- python313Packages.notion-client.dist
