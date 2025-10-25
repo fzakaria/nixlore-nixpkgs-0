@@ -1,21 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] haskellPackages: stackage LTS 24.12 -> LTS 24.16
-Date: Fri, 24 Oct 2025 23:09:56 +0000
-Message-ID: <452254.c3445181233@nixpkgs.nixlore.dev>
-In-Reply-To: <452254@nixpkgs.nixlore.dev>
-References: <452254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: 20.2.1 -> 20.2.2
+Date: Sat, 25 Oct 2025 02:17:39 +0000
+Message-ID: <452449.r3379357183@nixpkgs.nixlore.dev>
+In-Reply-To: <452449@nixpkgs.nixlore.dev>
+References: <452449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452254#issuecomment-3445181233
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452449#pullrequestreview-3379357183
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone not following the related conversations (https://github.com/NixOS/nixpkgs/pull/366593#issuecomment-3445062723, https://github.com/NixOS/nixpkgs/pull/455362#issuecomment-3445108249, https://github.com/NixOS/nixpkgs/pull/455362#issuecomment-3445128651):
+Approved.
 
-An accidental fix was already on master (but not yet staging): c4e3b67afb2508d5e174ed2ea3c5e339cfd37e9b
+Now that I can actually run Resolve again, tested build and basic functionality.
 
-A "proper" fix by @sternenseemann has _also_ just been merged into master: https://github.com/NixOS/nixpkgs/pull/455362
-
-I guess staging will get these fixes next time master is merged into staging?
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
