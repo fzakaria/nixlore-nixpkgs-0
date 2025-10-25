@@ -1,27 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolved: add support for DNS-SD configuration files
-Date: Fri, 24 Oct 2025 21:55:37 +0000
-Message-ID: <450842.rc2462103062@nixpkgs.nixlore.dev>
-In-Reply-To: <450842.patch.b85b2a8ff206@nixpkgs.nixlore.dev>
-References: <450842@nixpkgs.nixlore.dev> <450842.patch.b85b2a8ff206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter335: 3.35.5 -> 3.35.7
+Date: Sat, 25 Oct 2025 03:26:28 +0000
+Message-ID: <450619.c3445584218@nixpkgs.nixlore.dev>
+In-Reply-To: <450619@nixpkgs.nixlore.dev>
+References: <450619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450842#discussion_r2462103062
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450619#issuecomment-3445584218
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-> @@ -12,6 +12,24 @@ let
-> [...]
-> +  escapeTo = [
-> +    "\\t"
-> +    "\\n"
-> +    "\\r"
-> +    "\\x20"
-> +    ''\\"''
-> +    "\\\\"
-> +  ];
+## `nixpkgs-review` result
 
-Maybe we could use an attrset together with or?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450619`
+Commit: `b9ae5776dbb01b1bcee11554cd4f32247da0d9a3`
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- flutterPackages-source.v3_35 (flutterPackages-source.stable)
+- wox
+
+  :white_check_mark: 32 packages built:
+
+- butterfly
+- butterfly.debug
+- butterfly.pubcache
+- firmware-updater
+- firmware-updater.debug
+- firmware-updater.pubcache
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
+- hover
+- interstellar
+- interstellar.debug
+- interstellar.pubcache
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+- onyx
+- onyx.debug
+- onyx.pubcache
+- piliplus
+- piliplus.debug
+- piliplus.pubcache
+- saber
+- saber.debug
+- saber.pubcache
+- server-box
+- server-box.debug
+- server-box.pubcache
+- venera
+- venera.debug
+- venera.pubcache
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache
