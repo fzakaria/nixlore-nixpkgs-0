@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblognorm: 2.0.6 -> 2.0.7
-Date: Sat, 25 Oct 2025 18:09:51 +0000
-Message-ID: <453083.merged.1761415791@nixpkgs.nixlore.dev>
-In-Reply-To: <453083@nixpkgs.nixlore.dev>
-References: <453083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limbo: rename to turso, 0.0.14 -> 0.3.2
+Date: Sat, 25 Oct 2025 18:23:22 +0000
+Message-ID: <453092.c3446999259@nixpkgs.nixlore.dev>
+In-Reply-To: <453092@nixpkgs.nixlore.dev>
+References: <453092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453083
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453092#issuecomment-3446999259
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eb318559b9bc8369af8aaa7c64f2fdf6b9dd12a.
+Naive question: have you considered naming the package `turso` instead of `tursodb`?
