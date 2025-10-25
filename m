@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxfs: 6.16.0 -> 6.17.0
-Date: Sat, 25 Oct 2025 10:35:18 +0000
-Message-ID: <454212.merged.1761388518@nixpkgs.nixlore.dev>
-In-Reply-To: <454212@nixpkgs.nixlore.dev>
-References: <454212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lobster: fix build with cmake4
+Date: Sat, 25 Oct 2025 13:06:36 +0000
+Message-ID: <454393.r3379971870@nixpkgs.nixlore.dev>
+In-Reply-To: <454393@nixpkgs.nixlore.dev>
+References: <454393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454212
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454393#pullrequestreview-3379971870
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cafeb9181d160d32bc44c12409b4ebfd4c2aa1fa.
+Changes requested.
+
+Please apply https://github.com/aardappel/lobster/commit/a5f46ed65cad43ea70c8a6af5ea2fd5a018c8941 instead (see "How to fix broken packages" in #445447)
