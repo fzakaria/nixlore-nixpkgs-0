@@ -1,17 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bindle: drop
-Date: Sat, 25 Oct 2025 16:29:07 +0000
-Message-ID: <455361.r3380122497@nixpkgs.nixlore.dev>
-In-Reply-To: <455361@nixpkgs.nixlore.dev>
-References: <455361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.209.5 -> 0.209.6
+Date: Sat, 25 Oct 2025 16:43:32 +0000
+Message-ID: <455539.c3446891431@nixpkgs.nixlore.dev>
+In-Reply-To: <455539@nixpkgs.nixlore.dev>
+References: <455539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455361#pullrequestreview-3380122497
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455539#issuecomment-3446891431
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+nix-build was successful! Marking this PR as ready for review.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/18796147556)
