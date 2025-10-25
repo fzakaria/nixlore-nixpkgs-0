@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2025-10-18 -> 0-unstable-2025-10-25
-Date: Sat, 25 Oct 2025 15:04:51 +0000
-Message-ID: <455556.merged.1761404691@nixpkgs.nixlore.dev>
-In-Reply-To: <455556@nixpkgs.nixlore.dev>
-References: <455556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brill: fix build
+Date: Sat, 25 Oct 2025 15:06:53 +0000
+Message-ID: <455565.c3446823956@nixpkgs.nixlore.dev>
+In-Reply-To: <455565@nixpkgs.nixlore.dev>
+References: <455565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455556
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455565#issuecomment-3446823956
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b73b607cb39ea173cfca239e4f23cb42bf01863.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455565`
+Commit: `93a3f4aa2e03259ac147a552d87333ab5ee3fc78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brill
