@@ -1,27 +1,25 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfsam-basic: fix
-Date: Sat, 25 Oct 2025 15:39:23 +0000
-Message-ID: <455540.c3446845313@nixpkgs.nixlore.dev>
-In-Reply-To: <455540@nixpkgs.nixlore.dev>
-References: <455540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t4kcommon: fix build with cmake4
+Date: Sat, 25 Oct 2025 15:41:20 +0000
+Message-ID: <455425.rc2462916742@nixpkgs.nixlore.dev>
+In-Reply-To: <455425.patch.838c1fde1598@nixpkgs.nixlore.dev>
+References: <455425@nixpkgs.nixlore.dev> <455425.patch.838c1fde1598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455540#issuecomment-3446845313
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455425#discussion_r2462916742
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for your investigation into the root cause. With this information, I can now reproduce the error locally by removing the files!
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review pr 455540` Commit: `3c6f6194be4686f4c3998e4e13507aa75cd94655`
-> ### `x86_64-linux`
-> ✅ 1 package built:
-> 
-> 
-> Since `emaryn` was working on this issue, I suggest we credit their contribution by keeping their work in a separate commit or adding them as a co-author. 🙏
+> diff --git a/pkgs/by-name/t4/t4kcommon/package.nix b/pkgs/by-name/t4/t4kcommon/package.nix
+> @@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+>        url = "https://salsa.debian.org/tux4kids-pkg-team/t4kcommon/raw/f7073fa384f5a725139f54844e59b57338b69dc7/debian/patches/libpng16.patch";
+>        hash = "sha256-auQ8VvOyvLE1PD2dfeHZJV+MzIt1OtUa7OcOqsXTAYI=";
+>      })
+> +    ./linebreak-fix.patch
 
-Oh I'd do that but it seems the account has been deleted :/. Moreover, I made some changes to the original commit (e.g. using openjfx23).
+```suggestion
+    # Fix "Cannot specify link libraries for target "linebreak" which is not built by this project."
+    ./linebreak-fix.patch
+```
