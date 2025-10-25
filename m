@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-10-07 -> 0-unstable-2025-10-23
-Date: Sat, 25 Oct 2025 08:07:55 +0000
-Message-ID: <455113.merged.1761379675@nixpkgs.nixlore.dev>
-In-Reply-To: <455113@nixpkgs.nixlore.dev>
-References: <455113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: 3.2.19-2025-09-04 -> 3.2.20-2025-10-23
+Date: Sat, 25 Oct 2025 08:08:00 +0000
+Message-ID: <455192.r3379827295@nixpkgs.nixlore.dev>
+In-Reply-To: <455192@nixpkgs.nixlore.dev>
+References: <455192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455113
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455192#pullrequestreview-3379827295
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd9ec79b89b4f710305aa26d6d4979e423b69866.
+Approved.
+
+I am using it on x86_64-linux.
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
