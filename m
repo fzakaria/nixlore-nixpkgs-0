@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: reindex VectorChord indices
-Date: Sat, 25 Oct 2025 03:23:53 +0000
-Message-ID: <454606.closed.1761362633@nixpkgs.nixlore.dev>
-In-Reply-To: <454606@nixpkgs.nixlore.dev>
-References: <454606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thin-provisioning-tools: 1.2.2 -> 1.3.0
+Date: Sat, 25 Oct 2025 05:53:04 +0000
+Message-ID: <454743.merged.1761371584@nixpkgs.nixlore.dev>
+In-Reply-To: <454743@nixpkgs.nixlore.dev>
+References: <454743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454606
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454743
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b059162914df7eff55f3815289284ffaff09763e.
