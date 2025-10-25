@@ -1,29 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccusage: init at 18.0.11
-Date: Sat, 25 Oct 2025 08:45:17 +0000
-Message-ID: <453892.rc2462670027@nixpkgs.nixlore.dev>
-In-Reply-To: <453892.patch.8ea8d55e476e@nixpkgs.nixlore.dev>
-References: <453892@nixpkgs.nixlore.dev> <453892.patch.8ea8d55e476e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchgha: init at 2.4.2
+Date: Sat, 25 Oct 2025 08:48:13 +0000
+Message-ID: <453872.rc2462670859@nixpkgs.nixlore.dev>
+In-Reply-To: <453872.patch.af9e231e168b@nixpkgs.nixlore.dev>
+References: <453872@nixpkgs.nixlore.dev> <453872.patch.af9e231e168b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453892#discussion_r2462670027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453872#discussion_r2462670859
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/ccusage/package.nix b/pkgs/by-name/cc/ccusage/package.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/by-name/wa/watchgha/package.nix b/pkgs/by-name/wa/watchgha/package.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "ccusage";
-> +  version = "17.1.3";
+> +    trio
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "ryoppippi";
-> +    repo = "ccusage";
-> +    rev = "v${finalAttrs.version}";
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  meta = with lib; {
 
 ```suggestion
-    tag = "v${finalAttrs.version}";
+  meta = {
 ```
