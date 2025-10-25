@@ -1,15 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowemu: init at 1.1.0
-Date: Fri, 24 Oct 2025 22:08:42 +0000
-Message-ID: <440511.merged.1761343722@nixpkgs.nixlore.dev>
-In-Reply-To: <440511@nixpkgs.nixlore.dev>
-References: <440511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.ron: init
+Date: Sat, 25 Oct 2025 10:27:29 +0000
+Message-ID: <440544.c3446535910@nixpkgs.nixlore.dev>
+In-Reply-To: <440544@nixpkgs.nixlore.dev>
+References: <440544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440511
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440544#issuecomment-3446535910
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edaeab300a27a50ecc4e0d199acaf63de70c48ff.
+Thanks for the effort to upstream this, @HeitorAugustoLN!
+
+I had a small request (can be done in a followup PR): Could this new generator also be added to [`pkgs.formats`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/pkgs-lib/formats.nix) as `pkgs.formats.ron`?
+
+---
+
+Is there anything pending on this PR? I'd like to use this feature soon.
