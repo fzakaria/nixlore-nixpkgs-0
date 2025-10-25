@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdk17: 17.0.17+8 -> 17.0.17+10
-Date: Sat, 25 Oct 2025 17:27:47 +0000
-Message-ID: <455588.patch.5dc74d8951a2@nixpkgs.nixlore.dev>
-In-Reply-To: <455588@nixpkgs.nixlore.dev>
-References: <455588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin: 12.2.1 -> 12.3.3
+Date: Sat, 25 Oct 2025 17:29:31 +0000
+Message-ID: <455560.merged.1761413371@nixpkgs.nixlore.dev>
+In-Reply-To: <455560@nixpkgs.nixlore.dev>
+References: <455560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455588/commits/5dc74d8951a2294aef6e2710edbfafdcf20b1ccf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455560
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/17/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/openjdk/17/source.json b/pkgs/development/compilers/openjdk/17/source.json
-index 2b5813a3fd68..110fdf3a2223 100644
---- a/pkgs/development/compilers/openjdk/17/source.json
-+++ b/pkgs/development/compilers/openjdk/17/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-xwi7Co0DiEx9IohwiQHpislv/50NdGuHVQINJcasBdY=",
-+  "hash": "sha256-U2/ZQ9m3fi2rni2RAXyr5laDvNq0T5M2wZX+FdmCwFc=",
-   "owner": "openjdk",
-   "repo": "jdk17u",
--  "rev": "refs/tags/jdk-17.0.17+8"
-+  "rev": "refs/tags/jdk-17.0.17+10"
- }
+Merged into master as 56cafe1b0aa72e32021f04719bd8795569fe16c7.
