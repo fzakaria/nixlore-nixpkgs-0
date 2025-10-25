@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_upower_1.90.6_=E2=86=92_1.90.10?=
-Date: Sat, 25 Oct 2025 10:00:45 +0000
-Message-ID: <438814.closed.1761386445@nixpkgs.nixlore.dev>
-In-Reply-To: <438814@nixpkgs.nixlore.dev>
-References: <438814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upower: 1.90.6 -> 1.90.10; remove old patches
+Date: Sat, 25 Oct 2025 12:03:29 +0000
+Message-ID: <438833.c3446618500@nixpkgs.nixlore.dev>
+In-Reply-To: <438833@nixpkgs.nixlore.dev>
+References: <438833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438814
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438833#issuecomment-3446618500
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> CC @OPNA2608 for lomiri
+
+Stale `nixpkgs-review` run. All of these have already been fixed by #450821, searching `lomiri` on the latest `trunk` run on Hydra gives nothing but green results.
