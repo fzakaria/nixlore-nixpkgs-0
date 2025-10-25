@@ -1,8 +1,8 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: kdePackages.fcitx5-qt
-Date: Sat, 25 Oct 2025 21:13:05 +0000
-Message-ID: <455577.closed.1761426785@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 21:13:38 +0000
+Message-ID: <455577.closed.1761426818@nixpkgs.nixlore.dev>
 In-Reply-To: <455577@nixpkgs.nixlore.dev>
 References: <455577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as a duplicate.
