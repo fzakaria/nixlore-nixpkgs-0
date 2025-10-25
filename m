@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackit-cli: 0.44.1 -> 0.45.0
-Date: Sat, 25 Oct 2025 10:23:05 +0000
-Message-ID: <455501.c3446523992@nixpkgs.nixlore.dev>
-In-Reply-To: <455501@nixpkgs.nixlore.dev>
-References: <455501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-wormhole: 0.20.0 -> 0.21.0
+Date: Sat, 25 Oct 2025 10:23:35 +0000
+Message-ID: <455476.merged.1761387815@nixpkgs.nixlore.dev>
+In-Reply-To: <455476@nixpkgs.nixlore.dev>
+References: <455476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455501#issuecomment-3446523992
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455476
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+Merged into master as 8dffa177be7544ec2d8ca492314a9e738c116352.
