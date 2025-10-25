@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-version: 4.0.1 -> 4.0.3
-Date: Sat, 25 Oct 2025 20:24:00 +0000
-Message-ID: <449628.merged.1761423840@nixpkgs.nixlore.dev>
-In-Reply-To: <449628@nixpkgs.nixlore.dev>
-References: <449628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-fork: init at 2.57.1
+Date: Sat, 25 Oct 2025 21:02:20 +0000
+Message-ID: <449687.r3380240765@nixpkgs.nixlore.dev>
+In-Reply-To: <449687@nixpkgs.nixlore.dev>
+References: <449687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449628
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449687#pullrequestreview-3380240765
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0fa22bc6d32af5b4e26bf7a807ed840390df7d2.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
