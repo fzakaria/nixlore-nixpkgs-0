@@ -1,23 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: remove broken run-program test
-Date: Sat, 25 Oct 2025 17:03:10 +0000
-Message-ID: <455569.rc2462950765@nixpkgs.nixlore.dev>
-In-Reply-To: <455569.rc2462950169@nixpkgs.nixlore.dev>
-References: <455569@nixpkgs.nixlore.dev> <455569.rc2462950169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] starship: 1.23.0 -> 1.24.0
+Date: Sat, 25 Oct 2025 17:03:21 +0000
+Message-ID: <455576.c3446903327@nixpkgs.nixlore.dev>
+In-Reply-To: <455576@nixpkgs.nixlore.dev>
+References: <455576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455569#discussion_r2462950765
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455576#issuecomment-3446903327
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-> @@ -152,6 +152,23 @@ stdenv.mkDerivation (self: {
->        # Fail intermittently
->        "gc.impure.lisp"
->        "threads.pure.lisp"
-> +    ]
-> +    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
-
-T_T thanks 😂
+Couldn't be built due to unsupported rustc.
