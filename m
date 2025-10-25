@@ -1,19 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Rust Tarmageddon (CVE-2025-62518)
-Date: Sat, 25 Oct 2025 09:42:36 +0000
-Message-ID: <455265.c3446423401@nixpkgs.nixlore.dev>
-In-Reply-To: <455265@nixpkgs.nixlore.dev>
-References: <455265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.26 -> 2.0.27
+Date: Sat, 25 Oct 2025 09:44:07 +0000
+Message-ID: <455484.rc2462694207@nixpkgs.nixlore.dev>
+In-Reply-To: <455484.patch.f91c5e3f4ff7@nixpkgs.nixlore.dev>
+References: <455484@nixpkgs.nixlore.dev> <455484.patch.f91c5e3f4ff7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455265#issuecomment-3446423401
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455484#discussion_r2462694207
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've manually derived the attribute paths for the majority of files under `Files outside by-name or python-modules where the package attribute wasn't detected because I don't know how` and re-ran the script on them. A few of them are still left where the lockfile could not be detected, but of the others, none is depending on async-tar/tokio-tar/astral-tokio-tar.
+> diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
+> @@ -1,12 +1,17 @@
+> [...]
+>      "": {
+> -      "name": "@anthropic-ai/claude-code",
+> -      "version": "2.0.26",
+> +      "dependencies": {
+> +        "@anthropic-ai/claude-code": "^2.0.27"
+> +      }
+> +    },
+> +    "node_modules/@anthropic-ai/claude-code": {
 
-Edit: manually checked all "other" packages where the lockfile could not be determined automatically, but the remaining packages mentioned for by-name and python still need to be checked
-
-Edit 2: Further reduced the list of packages to be checked manually by scanning `${package.cargoDeps}/Cargo.lock` where possible
+Why add this line？Please diff the lockfile changes
