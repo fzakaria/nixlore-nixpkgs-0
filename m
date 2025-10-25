@@ -1,17 +1,15 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mudlet: 4.17.2 -> 4.19.1
-Date: Sat, 25 Oct 2025 14:40:00 +0000
-Message-ID: <451846.r3380054241@nixpkgs.nixlore.dev>
-In-Reply-To: <451846@nixpkgs.nixlore.dev>
-References: <451846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: 1.8.1 -> 1.9.1
+Date: Sat, 25 Oct 2025 18:06:33 +0000
+Message-ID: <451818.c3446988982@nixpkgs.nixlore.dev>
+In-Reply-To: <451818@nixpkgs.nixlore.dev>
+References: <451818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451846#pullrequestreview-3380054241
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451818#issuecomment-3446988982
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cpu <cpu@users.noreply.github.com>
+I tried `patchFlags = [ "-Np1" ]` to mimic what's happening in https://github.com/vinegarhq/wine-builds/blob/6da7a84b1a8c089178ad875db7170debb57cad00/.github/workflows/wine.yml. But it still doesn't work. @ryand56, how does it work for them and their github workflows pipeline? Maybe settling a modified version of their patch in nixpkgs just to fix some unexplainable error is not the best solution...
