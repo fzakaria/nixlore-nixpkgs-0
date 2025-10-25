@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pixi-pack: 0.7.3 -> 0.7.4
-Date: Sat, 25 Oct 2025 17:43:09 +0000
-Message-ID: <455591.patch.3d54d92465ec@nixpkgs.nixlore.dev>
-In-Reply-To: <455591@nixpkgs.nixlore.dev>
-References: <455591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.qtermwidget_1_4: fix build with cmake4
+Date: Sat, 25 Oct 2025 17:50:33 +0000
+Message-ID: <455583.c3446963293@nixpkgs.nixlore.dev>
+In-Reply-To: <455583@nixpkgs.nixlore.dev>
+References: <455583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455591/commits/3d54d92465ec4ef99ee27147b7bc2a84eae941c9
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455583#issuecomment-3446963293
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 312201f83f1b8e378340e75318951090aab1f848)
----
- pkgs/by-name/pi/pixi-pack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
-index dd23927d52f8..bd9bd89dc63b 100644
---- a/pkgs/by-name/pi/pixi-pack/package.nix
-+++ b/pkgs/by-name/pi/pixi-pack/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPackages_1_88.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pixi-pack";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "Quantco";
-     repo = "pixi-pack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IYY5moAxZ+pDF6G6KxfuB6DI+Y5V8AseFUyWGs77+bQ=";
-+    hash = "sha256-R+JydhsYha4bQu7KBMEyV5IijnPtJZphbSib9JpchrI=";
-   };
- 
--  cargoHash = "sha256-EM1xCQGIXI2Q5OkfXcReGvPSLiVq98sleo0+rYa0bkw=";
-+  cargoHash = "sha256-U2Ty8ZzNkhDc2O3I3ceFcZRk3fu0aSzwsdIuo6Edcx0=";
- 
-   buildInputs = [ openssl ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455583`
+Commit: [`2a142c2c3103d8ebeeb96004fad862f3c2415a71`](https://github.com/NixOS/nixpkgs/commit/2a142c2c3103d8ebeeb96004fad862f3c2415a71) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a142c2c3103d8ebeeb96004fad862f3c2415a71..pull/455583/head))
+Merge: [`703c48d29790857dd20c6cd4079a2f20b51a2905`](https://github.com/NixOS/nixpkgs/commit/703c48d29790857dd20c6cd4079a2f20b51a2905)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18806348271
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- CuboCore.coreterminal
+- lxqt.qterminal
+- lxqt.qtermwidget
+- lxqt.qtermwidget_1_4
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- CuboCore.coreterminal
+- lxqt.qterminal
+- lxqt.qtermwidget
+- lxqt.qtermwidget_1_4
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
