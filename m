@@ -1,30 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bpavuk" <bpavuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corepack: init at 0.34.4
-Date: Sat, 25 Oct 2025 13:54:34 +0000
-Message-ID: <455502.rc2462818541@nixpkgs.nixlore.dev>
-In-Reply-To: <455502.patch.bd94b227ae29@nixpkgs.nixlore.dev>
-References: <455502@nixpkgs.nixlore.dev> <455502.patch.bd94b227ae29@nixpkgs.nixlore.dev>
+Subject: Re: Online installation?
+Date: Sat, 25 Oct 2025 13:54:57 +0000
+Message-ID: <455283.c3446729317@nixpkgs.nixlore.dev>
+In-Reply-To: <455283@nixpkgs.nixlore.dev>
+References: <455283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502#discussion_r2462818541
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455283#issuecomment-3446729317
+X-GitHub-Login: bpavuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/corepack/package.nix b/pkgs/by-name/co/corepack/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    inherit (finalAttrs) src missingHashes patches;
-> +    hash = "sha256-uboftr6iRQ3QSDIi3nf/p/hsjDXJxJ7DO/gp/8qYFGk=";
-> +  };
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    ${lib.getExe yarn-berry} build
+> so then why am i downloading an iso over 4GB?
 
-```suggestion
-    yarn-berry build
-```
-add it to nativeBuildInputs
+it includes both KDE Plasma and GNOME environments for installation process and lets you choose the environment on boot. you can achieve the same results as with graphic installation with a minimal installer as well.
