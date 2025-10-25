@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "b333z" <b333z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hawkmoth: 0.21.0 -> 0.22.0
-Date: Sat, 25 Oct 2025 07:54:15 +0000
-Message-ID: <453856.c3446131480@nixpkgs.nixlore.dev>
-In-Reply-To: <453856@nixpkgs.nixlore.dev>
-References: <453856@nixpkgs.nixlore.dev>
+Subject: Re: claude-code: Constant timeouts
+Date: Sat, 25 Oct 2025 08:04:45 +0000
+Message-ID: <453955.c3446160220@nixpkgs.nixlore.dev>
+In-Reply-To: <453955@nixpkgs.nixlore.dev>
+References: <453955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453856#issuecomment-3446131480
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453955#issuecomment-3446160220
+X-GitHub-Login: b333z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've seen these timeouts too, I tried the claude-code over at https://github.com/numtide/nix-ai-tools and it seems OK.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2610
+Not sure whats different, nix-ai-tools is a slightly newer version (currently 2.0.26), and it wraps in a few more env variables, not sure if any other differences in the derivations...
