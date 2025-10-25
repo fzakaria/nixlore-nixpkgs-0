@@ -1,27 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pkgs/development/compilers/llvm: use makeScopeWithSplicing
-Date: Sat, 25 Oct 2025 18:04:29 +0000
-Message-ID: <445668.rc2462974764@nixpkgs.nixlore.dev>
-In-Reply-To: <445668.rc2455464957@nixpkgs.nixlore.dev>
-References: <445668@nixpkgs.nixlore.dev> <445668.rc2455464957@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 18:04:45 +0000
+Message-ID: <445668.rc2462974833@nixpkgs.nixlore.dev>
+In-Reply-To: <445668.rc2455560268@nixpkgs.nixlore.dev>
+References: <445668@nixpkgs.nixlore.dev> <445668.rc2455560268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#discussion_r2462974764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#discussion_r2462974833
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/llvm/default.nix b/pkgs/development/rocm-modules/6/llvm/default.nix
-> @@ -258,13 +279,8 @@ let
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -466,87 +466,91 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
 > [...]
-> -  inherit (llvmPackagesRocm) libcxx;
-> -  inherit args;
-> -  # Pass through original attrs for debugging where non-overridden llvm/clang is getting used
-> -  # llvm-orig = llvmPackagesRocm.llvm; # nix why-depends --derivation .#rocmPackages.clr .#rocmPackages.llvm.llvm-orig
-> -  # clang-orig = llvmPackagesRocm.clang; # nix why-depends --derivation .#rocmPackages.clr .#rocmPackages.llvm.clang-orig
-> -  llvm = llvmPackagesRocm.llvm.overrideAttrs (old: {
-> +overrideLlvmPackagesRocm (s: {
-> +  libllvm = (s.prev.libllvm.override { }).overrideAttrs (old: {
+> +                  isFromBootstrapFiles = true;
+> +                };
+> +              };
+> +            }
+> +          ))
+> +          // {
+> +            inherit (super.llvmPackages) override;
+> +          };
 
-I’ve left it alone for now.
+I feel okay about this plan for now.
