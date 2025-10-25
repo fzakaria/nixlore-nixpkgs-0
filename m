@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: low-hanging fruits / cleanups
-Date: Fri, 24 Oct 2025 16:09:07 +0000
-Message-ID: <448835.c3443917881@nixpkgs.nixlore.dev>
-In-Reply-To: <448835@nixpkgs.nixlore.dev>
-References: <448835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] secretspec: init at 0.3.3
+Date: Sat, 25 Oct 2025 01:36:51 +0000
+Message-ID: <448664.r3379332825@nixpkgs.nixlore.dev>
+In-Reply-To: <448664@nixpkgs.nixlore.dev>
+References: <448664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448835#issuecomment-3443917881
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448664#pullrequestreview-3379332825
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now, with fixed formatting :)
+Approved.
+
+Nixpkgs-review and diff LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
