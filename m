@@ -1,19 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corepack: init at 0.34.4
-Date: Sat, 25 Oct 2025 19:31:41 +0000
-Message-ID: <455502.rc2463007423@nixpkgs.nixlore.dev>
-In-Reply-To: <455502.rc2462822746@nixpkgs.nixlore.dev>
-References: <455502@nixpkgs.nixlore.dev> <455502.rc2462822746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bindle: drop
+Date: Sat, 25 Oct 2025 19:40:44 +0000
+Message-ID: <455361.r3380215725@nixpkgs.nixlore.dev>
+In-Reply-To: <455361@nixpkgs.nixlore.dev>
+References: <455361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502#discussion_r2463007423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455361#pullrequestreview-3380215725
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/corepack/sqlite.patch b/pkgs/by-name/co/corepack/sqlite.patch
-> @@ -0,0 +1,585 @@
-> +Upstream uses better-sqlite3 for its tests as it needs to run the tests with
+Approved.
 
-What's the error message?
+You could first mark it vulnerable and then drop it, which would allow cherry-picking that first commit on 25.05.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
