@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: patch go version req in vendor/modules.txt and by regex
-Date: Sat, 25 Oct 2025 20:32:25 +0000
-Message-ID: <455475.c3447751194@nixpkgs.nixlore.dev>
-In-Reply-To: <455475@nixpkgs.nixlore.dev>
-References: <455475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glm: Add patch to fix on big-endian, mark broken on non-Linux big-endian
+Date: Sat, 25 Oct 2025 20:41:06 +0000
+Message-ID: <455168.c3447756406@nixpkgs.nixlore.dev>
+In-Reply-To: <455168@nixpkgs.nixlore.dev>
+References: <455168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455475#issuecomment-3447751194
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455168#issuecomment-3447756406
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> LGTM but I'd need help from someone else to run `nixpkgs-review` on Linux for `glm` and a few dependent packages at least.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-455475-to-release-25.05 origin/release-25.05
-cd .worktree/backport-455475-to-release-25.05
-git switch --create backport-455475-to-release-25.05
-git cherry-pick -x f1f26b85c0450aee7e7f4e61a9d93db7529f5465
-```
+Most of the actual changes only affect big-endian systems, and `htonl(0xff770033)` on a little-endian host should just result in the original `0x330077ff` again, so there should be no change in functionality on any common platform from this.
+
+Ran out of disk space trying to run a full `nixpkgs-review` on this, and I prolly won't have enough free space on my store drive to cover this anytime soon (>60GiB - *maybe* sounds right considering how many different corners are affected by this? or local evaluation is broken again. meh…).
+
+Some spot tests on impacted derivations: `blender`, `gamescope`, `kicad-small`, `libreoffice-unwrapped`, `mir`, `mir_2_15`, `nixosTests.miriway`, `texliveMedium` and `texliveFull` all build fine.
