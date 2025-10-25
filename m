@@ -1,55 +1,59 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/journald: migrate to rfc42-style config
-Date: Sat, 25 Oct 2025 10:01:06 +0000
-Message-ID: <455499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/{rsyslogd, syslog-ng}: explicitly enable journald ForwardToSyslog in module
+Date: Sat, 25 Oct 2025 10:01:07 +0000
+Message-ID: <455499.patch.68931c273fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <455499@nixpkgs.nixlore.dev>
+References: <455499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455499/commits/68931c273fd6b2d86260845962d6e36b70c42d9a
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This *should* be fully backwards-compatible with non-rfc42-configs. A warning will be emitted for `extraConfig`, but it is still being applied for now. I'll remove that one after freeze month.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/logging/rsyslogd.nix    | 2 ++
+ nixos/modules/services/logging/syslog-ng.nix   | 2 ++
+ nixos/modules/system/boot/systemd/journald.nix | 2 +-
+ 3 files changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455499
-base-commit: f94b735450b443a8b1f9bf7518e58e060bb8c1f3
+diff --git a/nixos/modules/services/logging/rsyslogd.nix b/nixos/modules/services/logging/rsyslogd.nix
+index 01a94c549dfc..0c8844c67a91 100644
+--- a/nixos/modules/services/logging/rsyslogd.nix
++++ b/nixos/modules/services/logging/rsyslogd.nix
+@@ -84,6 +84,8 @@ in
+ 
+   config = lib.mkIf cfg.enable {
+ 
++    services.journald.settings.Journal.ForwardToSyslog = lib.mkDefault true;
++
+     environment.systemPackages = [ pkgs.rsyslog ];
+ 
+     systemd.services.syslog = {
+diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
+index 4c04d1f1f5dd..eaed9315b118 100644
+--- a/nixos/modules/services/logging/syslog-ng.nix
++++ b/nixos/modules/services/logging/syslog-ng.nix
+@@ -77,6 +77,8 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    services.journald.settings.Journal.ForwardToSyslog = lib.mkDefault true;
++
+     systemd.services.syslog-ng = {
+       description = "syslog-ng daemon";
+       preStart = "mkdir -p /{var,run}/syslog-ng";
+diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
+index 279da8f47c0b..7f8ec13b5b7d 100644
+--- a/nixos/modules/system/boot/systemd/journald.nix
++++ b/nixos/modules/system/boot/systemd/journald.nix
+@@ -109,7 +109,7 @@ in
+     };
+ 
+     services.journald.forwardToSyslog = lib.mkOption {
+-      default = config.services.rsyslogd.enable || config.services.syslog-ng.enable;
++        default = false;
+       defaultText = lib.literalExpression "services.rsyslogd.enable || services.syslog-ng.enable";
+       type = lib.types.bool;
+       description = ''
