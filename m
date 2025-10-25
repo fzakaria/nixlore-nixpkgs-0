@@ -1,19 +1,27 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.4.5 -> 1.5.4
-Date: Sat, 25 Oct 2025 05:33:17 +0000
-Message-ID: <453649.r3379716946@nixpkgs.nixlore.dev>
-In-Reply-To: <453649@nixpkgs.nixlore.dev>
-References: <453649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icesprog: init 1.1b
+Date: Sat, 25 Oct 2025 08:58:13 +0000
+Message-ID: <453669.rc2462676445@nixpkgs.nixlore.dev>
+In-Reply-To: <453669.rc2443773714@nixpkgs.nixlore.dev>
+References: <453669@nixpkgs.nixlore.dev> <453669.rc2443773714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453649#pullrequestreview-3379716946
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453669#discussion_r2462676445
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ic/icesprog/package.nix b/pkgs/by-name/ic/icesprog/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  installShellFiles,
+> +  gnumake,
+> +  pkg-config,
+> +  libusb1,
+> +  hidapi,
 
-Tested it, it opens on my machine. LGTM
-
-Reviewed-by: Lyndeno <Lyndeno@users.noreply.github.com>
+There should be no such requirement. There is no documentation stating that it should be sorted in order of appearance or alphabetically. We must first have rules for how to sort.
