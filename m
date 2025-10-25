@@ -1,21 +1,29 @@
-From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sunshine_2025.628.4510_=E2=86=92_2025.924.1?= =?utf-8?q?54138?=
-Date: Sat, 25 Oct 2025 20:31:52 +0000
-Message-ID: <445607.c3447750923@nixpkgs.nixlore.dev>
-In-Reply-To: <445607@nixpkgs.nixlore.dev>
-References: <445607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/development/compilers/llvm: use makeScopeWithSplicing
+Date: Sat, 25 Oct 2025 20:36:34 +0000
+Message-ID: <445668.rc2463028010@nixpkgs.nixlore.dev>
+In-Reply-To: <445668.rc2455560268@nixpkgs.nixlore.dev>
+References: <445668@nixpkgs.nixlore.dev> <445668.rc2455560268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445607#issuecomment-3447750923
-X-GitHub-Login: BlastboomStrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#discussion_r2463028010
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I have rebooted like 8times since then haha, I had some extra progress in here https://github.com/LizardByte/Sunshine/issues/4354#issuecomment-3447721144
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -466,87 +466,91 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+> [...]
+> +                  isFromBootstrapFiles = true;
+> +                };
+> +              };
+> +            }
+> +          ))
+> +          // {
+> +            inherit (super.llvmPackages) override;
+> +          };
 
-But still havent managed to make it work properly. I'll make an issue tomorrow. My server works without a screen, so I thought it may have been that, but even selfhosting sunshine on my laptop didnt work.
+> although AIUI @Artturin says you should always use callPackage in overlays anyway for splicing reasons, so maybe it would actually be good??
 
-So far, launching sunshine with sudo works, which means somehow it doesnt get the proper permissions without it.
-
-Thanks for your interest and quick responses:)
+Is there discussion elsewhere about this to follow?
