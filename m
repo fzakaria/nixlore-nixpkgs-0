@@ -1,15 +1,93 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ducker: init at 0.5.4
-Date: Sat, 25 Oct 2025 14:37:46 +0000
-Message-ID: <455513.r3380050346@nixpkgs.nixlore.dev>
-In-Reply-To: <455513@nixpkgs.nixlore.dev>
-References: <455513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] djv: 2.0.8-unstable-2021-07-31 -> 3.1.1
+Date: Sat, 25 Oct 2025 14:41:32 +0000
+Message-ID: <455551.c3446790550@nixpkgs.nixlore.dev>
+In-Reply-To: <455551@nixpkgs.nixlore.dev>
+References: <455551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455513#pullrequestreview-3380050346
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455551#issuecomment-3446790550
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks pretty good apart from that
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455551`
+Commit: [`e38da2b7a7d35fb1d8e64894369808fbc790e6cf`](https://github.com/NixOS/nixpkgs/commit/e38da2b7a7d35fb1d8e64894369808fbc790e6cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e38da2b7a7d35fb1d8e64894369808fbc790e6cf..pull/455551/head))
+Merge: [`e6b31429698cbf549adab00c1e385cf031230f45`](https://github.com/NixOS/nixpkgs/commit/e6b31429698cbf549adab00c1e385cf031230f45)
+
+Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/18804358587
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- djv
+- feather-tk
+- nativefiledialog-extended
+- nativefiledialog-extended.dev
+- tlrender
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- djv
+- feather-tk
+- nativefiledialog-extended
+- nativefiledialog-extended.dev
+- tlrender
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 3 packages failed to build:
+
+- djv
+- feather-tk
+- tlrender
+
+  :white_check_mark: 2 packages built:
+
+- nativefiledialog-extended
+- nativefiledialog-extended.dev
+
+---
+
+Error logs: `x86_64-darwin`
+
+feather-tk
+<pre>  286 | FSFindFolder(
+      | ^
+/nix/build/nix-10454-987098220/source/lib/feather-tk/core/FileUnix.cpp:38:9: warning: &#x27;FSRefMakePath&#x27; is deprecated: first deprecated in macOS 10.8 [-Wdeprecated-declarations]
+   38 |         FSRefMakePath(&amp;ref, (UInt8*)&amp;path, PATH_MAX);
+      |         ^
+/nix/store/4mn3pvf8ahm21qjdh4r2w1lf90gcv9yq-apple-sdk-11.3/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreServices.framework/Frameworks/CarbonCore.framework/Headers/Files.h:4086:18: note: &#x27;FSRefMakePath&#x27; has been explicitly marked deprecated here
+ 4086 | extern OSStatus  FSRefMakePath(const FSRef *ref, UInt8 *path, UInt32 pathBufferSize)     __OSX_AVAILABLE_BUT_DEPRECATED(__MAC_10_0, __MAC_10_8, __IPHONE_NA, __IPHONE_NA);
+      |                  ^
+2 warnings generated.
+[ 60%] Linking CXX shared library libfeather-tk-core.dylib
+Undefined symbols for architecture x86_64:
+  &quot;_FSFindFolder&quot;, referenced from:
+      feather_tk::getUserPath(feather_tk::UserPath) in FileUnix.cpp.o
+  &quot;_FSRefMakePath&quot;, referenced from:
+      feather_tk::getUserPath(feather_tk::UserPath) in FileUnix.cpp.o
+ld: symbol(s) not found for architecture x86_64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+make[2]: *** [lib/feather-tk/core/CMakeFiles/feather-tk-core.dir/build.make:728: lib/feather-tk/core/libfeather-tk-core.dylib] Error 1
+make[1]: *** [CMakeFiles/Makefile2:304: lib/feather-tk/core/CMakeFiles/feather-tk-core.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- nativefiledialog-extended
+- nativefiledialog-extended.dev
