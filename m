@@ -1,48 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.moyopy: 0.6.0 -> 0.7.1
-Date: Sat, 25 Oct 2025 07:20:12 +0000
-Message-ID: <455471.patch.5c3d3aff7c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <455471@nixpkgs.nixlore.dev>
-References: <455471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/trivial: keep other attributes of `f` in `setFunctionArgs`
+Date: Sat, 25 Oct 2025 07:21:52 +0000
+Message-ID: <455340.c3446055813@nixpkgs.nixlore.dev>
+In-Reply-To: <455340@nixpkgs.nixlore.dev>
+References: <455340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455471/commits/5c3d3aff7c5a7ecf30a7877b94e56b0f7e27be88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455340#issuecomment-3446055813
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/moyopy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> 1. previously one could turn any attribute set into a functor after this change that wouldn't be possible anymore.
 
-diff --git a/pkgs/development/python-modules/moyopy/default.nix b/pkgs/development/python-modules/moyopy/default.nix
-index 60895d011a39..b27d6bb2066d 100644
---- a/pkgs/development/python-modules/moyopy/default.nix
-+++ b/pkgs/development/python-modules/moyopy/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "moyopy";
--  version = "0.6.0";
-+  version = "0.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "spglib";
-     repo = "moyo";
-     tag = "v${version}";
--    hash = "sha256-4Dete4rtkfs0Ytf0YSdyDNP51C8GlaxKdQlS1l8hj44=";
-+    hash = "sha256-XWOFYzDYCICVtaIpo9bH8P1YwV9QmR108DUb0GDMPM4=";
-   };
- 
-   sourceRoot = "${src.name}/moyopy";
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-       sourceRoot
-       cargoRoot
-       ;
--    hash = "sha256-z45jmkPKfX7kYefFaU/F6SopK0dI6xtgrkllaergtwI=";
-+    hash = "sha256-LfC0ptYH+wMq9yaS+vkLAoQJiuLONo3Ol1v7eS7gLeI=";
-   };
- 
-   build-system = [
+Yes, now this function will do exactly what is expected of it. After all, it's `setFunctionArgs`, not `createFunctionWithArgs`.
+
+> 2. previously it always wrapped the function f independend of its type.
+
+And I don't see any advantages in this.
+In my opinion, `__functor = self: { foo = 1; }` from your example doesn't make any sense, since attempting to call the parent of this functor would result in an error about trying to call an attrset `{ foo = 1; }` instead of a function.
+
+> plain attribute set <- we need to add __functor to preserve backwards compatibility
+
+I think you're right, and this would be more consistent with the current implementation of `lib.functionArgs`:
+```nix
+functionArgs =
+  f:
+  if f ? __functor then
+    f.__functionArgs or (functionArgs (f.__functor f))
+  else
+    builtins.functionArgs f;
+```
+Because it checks `f ? __functor` and not `f ? __functionArgs`, an attrset with `__functionArgs` but without `__functor__` is treated as a plain attrset, whereas the new `setFunctionArgs` already treats `f` being an "functor" attrset, not a plain attrset.
+
+I can suggest two solutions:
+1. Adapt `lib.functionArgs` to the new `lib.setFunctionArgs`:
+```nix
+functionArgs =
+  f:
+  if f ? __functionArgs then
+    f.__functionArgs
+  else if f ? __functor then
+    functionArgs (f.__functor f)
+  else
+    builtins.functionArgs f;
+```
+2. Adapt the new `lib.setFunctionArgs` to `lib.functionArgs`:
+```nix
+setFunctionArgs =
+  f: args:
+  if f ? __functor then
+    f
+    // {
+      __functionArgs = args;
+    }
+  else
+    {
+      __functor = self: f;
+      __functionArgs = args;
+    };
+```
+The choice basically comes down to whether `__functionArgs` in an attrset without `__functor` should be considered internal or not. Personally, I think it should be (the first solution). What do you think?
