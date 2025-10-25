@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vals: 0.42.2 -> 0.42.4
-Date: Sat, 25 Oct 2025 10:35:35 +0000
-Message-ID: <451119.merged.1761388535@nixpkgs.nixlore.dev>
-In-Reply-To: <451119@nixpkgs.nixlore.dev>
-References: <451119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goa: 3.21.5 -> 3.22.6
+Date: Sat, 25 Oct 2025 10:38:40 +0000
+Message-ID: <451107.merged.1761388720@nixpkgs.nixlore.dev>
+In-Reply-To: <451107@nixpkgs.nixlore.dev>
+References: <451107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451107
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 616c74a01c778c8b5edd576a789d9aa0f8206e35.
+Merged into master as 94b2a9cff02083d388289a2cf58c148ba5a294df.
