@@ -1,34 +1,27 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskserver: fix build with cmake4
-Date: Sat, 25 Oct 2025 10:46:49 +0000
-Message-ID: <455503.patch.6442144f0a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <455503@nixpkgs.nixlore.dev>
-References: <455503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: fix #455297 and 0.20.1 -> 0.21.2
+Date: Sat, 25 Oct 2025 10:46:52 +0000
+Message-ID: <455302.c3446551146@nixpkgs.nixlore.dev>
+In-Reply-To: <455302@nixpkgs.nixlore.dev>
+References: <455302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455503/commits/6442144f0a4c68fd3baa529a7d189464938b4d57
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455302#issuecomment-3446551146
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taskserver/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/taskserver/package.nix b/pkgs/by-name/ta/taskserver/package.nix
-index 7d424cc874c0..5112984aaf6a 100644
---- a/pkgs/by-name/ta/taskserver/package.nix
-+++ b/pkgs/by-name/ta/taskserver/package.nix
-@@ -35,6 +35,11 @@ stdenv.mkDerivation rec {
-       makeWrapper  $pkipath/$i $out/bin/taskd-pki-$i \
-         --prefix PATH : ${lib.makeBinPath [ gnutls ]}
-     done
-+
-+    substituteInPlace {doc/,src/,./}CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required (VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_policy(SET CMP0037 OLD)" ""
-   '';
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455302`
+Commit: `0fda0e38cfb6949fde8a0917fcd89f759b01de13`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- feishin
