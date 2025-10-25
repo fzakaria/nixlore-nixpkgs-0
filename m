@@ -1,12 +1,12 @@
 From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] monaspace: refactor variants into separate packages
-Date: Sat, 25 Oct 2025 05:48:27 +0000
-Message-ID: <452315.rc2462588839@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 05:54:50 +0000
+Message-ID: <452315.rc2462593204@nixpkgs.nixlore.dev>
 In-Reply-To: <452315.patch.8c5e02a568ec@nixpkgs.nixlore.dev>
 References: <452315@nixpkgs.nixlore.dev> <452315.patch.8c5e02a568ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452315#discussion_r2462588839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452315#discussion_r2462593204
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,42 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/mo/monaspace/package.nix b/pkgs/by-name/mo/monaspace/package.nix
 > @@ -58,4 +33,35 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 > [...]
-> +        inherit (font) hash;
-> +      };
-> +
-> +      installPhase = ''
-> +        runHook preInstall
-> +
-> +        # The result of unzipping the file is a folder containing a folder containing the font file/-s
-> +        install -Dm644 **/**/*.* -t $out/share/fonts/${font.destination}
+> +    };
+> +  makePackages = lib.pipe fonts.fonts [
+> +    (builtins.map (font: {
+> +      inherit (font) name;
+> +      value = makeFont font;
+> +    }))
+> +    lib.listToAttrs
+> +  ];
 
-The comment I made about removing `stripRoot = false` affects this.
+I have placed all of the `font` and `fonts` related variable extraction in one place here (with the exception of the last `symlinkJoin`) based on have a more verbose function signature for the `makeFont` function to make it clearer what the function depends on.
 
-Also, instead of installing everything at a certain level of the hierarchy, assuming that everything in the extracted archive are fonts, only install those files with the correct file extension.
+Instead of hard coding `fonts.fonts` in `makePackages`, I have made it a function that takes  a list of fonts to make packages for instead. This allows us to build subsets of the fonts in an easier way, in my opinion.
 
+Demonstrating that, I have added `allFonts`, `woffFonts` and `noWoffFonts`.
 ```suggestion
-        mkdir -p "$out/share/fonts/${destination}"
-        find . -type f \( -name "*.otf" -o -name "*.ttf" -o -name "*.woff" \) \
-          -exec install -Dm644 {} $out/share/fonts/${destination} \;
+  makePackages =
+    filteredFonts:
+    lib.listToAttrs (
+      map (
+        font:
+        let
+          fontAttrs = rec {
+            inherit (fonts) baseUrl fontFamily version;
+            inherit (font) variant hash destination;
+            inherit meta;
+            pname = fontFamily + "-" + variant;
+          };
+        in
+        {
+          name = fontAttrs.variant;
+          value = makeFont fontAttrs;
+        }
+      ) filteredFonts
+    );
+  allFonts = makePackages fonts.fonts;
+  woffFonts = makePackages (builtins.filter (f: f.destination == "woff") fonts.fonts);
+  noWoffFonts = lib.removeAttrs allFonts (builtins.attrNames woffFonts);
+  ];
 ```
