@@ -1,15 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gilknocker: 0.4.1.post6 -> 0.4.2
-Date: Sat, 25 Oct 2025 22:08:56 +0000
-Message-ID: <454160.merged.1761430136@nixpkgs.nixlore.dev>
-In-Reply-To: <454160@nixpkgs.nixlore.dev>
-References: <454160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazumi: 1.8.4 -> 1.8.6
+Date: Sat, 25 Oct 2025 22:15:04 +0000
+Message-ID: <454453.c3447816810@nixpkgs.nixlore.dev>
+In-Reply-To: <454453@nixpkgs.nixlore.dev>
+References: <454453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454160
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454453#issuecomment-3447816810
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b3c6c05c168b2f9bc7d5fa6476075a45e55284e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454453`
+Commit: `5fb74394795f2fb312d7b089873771e4a557b5be`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
