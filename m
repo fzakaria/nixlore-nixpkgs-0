@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages.rocblas: rocblaslt error: Cannot read TensileLibrary_lazy_gfx1100.dat: No such file or directory
-Date: Sat, 25 Oct 2025 17:30:27 +0000
-Message-ID: <434280.closed.1761413427@nixpkgs.nixlore.dev>
-In-Reply-To: <434280@nixpkgs.nixlore.dev>
-References: <434280@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: SoXt 1.3.2a (unstable as for 2019) -> 1.4.2
+Date: Sat, 25 Oct 2025 20:23:44 +0000
+Message-ID: <434123.closed.1761423824@nixpkgs.nixlore.dev>
+In-Reply-To: <434123@nixpkgs.nixlore.dev>
+References: <434123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434280
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434123
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
