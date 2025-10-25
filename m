@@ -1,22 +1,18 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.icalendar: build offline documentation
-Date: Sat, 25 Oct 2025 13:46:15 +0000
-Message-ID: <449545.rc2462813169@nixpkgs.nixlore.dev>
-In-Reply-To: <449545.rc2462785954@nixpkgs.nixlore.dev>
-References: <449545@nixpkgs.nixlore.dev> <449545.rc2462785954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] README: update NixOS logo
+Date: Sat, 25 Oct 2025 14:46:48 +0000
+Message-ID: <449344.c3446798126@nixpkgs.nixlore.dev>
+In-Reply-To: <449344@nixpkgs.nixlore.dev>
+References: <449344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449545#discussion_r2462813169
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449344#issuecomment-3446798126
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/icalendar/default.nix b/pkgs/development/python-modules/icalendar/default.nix
-> @@ -42,6 +49,9 @@ buildPythonPackage rec {
->    nativeCheckInputs = [
->      hypothesis
->      pytestCheckHook
-> +    sphinxHook
+The label "NixOS" adds up to the confusion. The repository is named "Nixpkgs". Which is a repository of packages.
+NixOS is a Linux distribution.
 
-Patched.
+IMHO it should have been "Nixpkgs". A repository of Nix packages. Since Nix packages can be used by Darwin, Home-Manager, other Linux distributions which is not NixOS. They won't be using NixOS. So why title Nixpkgs as NixOS?
