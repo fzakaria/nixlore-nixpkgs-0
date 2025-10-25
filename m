@@ -1,64 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.roadrecon: modernize
-Date: Sat, 25 Oct 2025 13:50:20 +0000
-Message-ID: <455552.patch.ed5a409899b3@nixpkgs.nixlore.dev>
-In-Reply-To: <455552@nixpkgs.nixlore.dev>
-References: <455552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wv2: fix build with cmake4
+Date: Sat, 25 Oct 2025 13:50:53 +0000
+Message-ID: <455520.c3446726037@nixpkgs.nixlore.dev>
+In-Reply-To: <455520@nixpkgs.nixlore.dev>
+References: <455520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455552/commits/ed5a409899b3f21a0d680892f306ef35ff8d9668
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455520#issuecomment-3446726037
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed pythonOlder dependency and updated build inputs.
----
- .../development/python-modules/roadrecon/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/roadrecon/default.nix b/pkgs/development/python-modules/roadrecon/default.nix
-index c7bf9a716579..81e137aae936 100644
---- a/pkgs/development/python-modules/roadrecon/default.nix
-+++ b/pkgs/development/python-modules/roadrecon/default.nix
-@@ -10,7 +10,6 @@
-   marshmallow,
-   marshmallow-sqlalchemy,
-   openpyxl,
--  pythonOlder,
-   roadlib,
-   setuptools,
-   sqlalchemy,
-@@ -21,8 +20,6 @@ buildPythonPackage rec {
-   version = "1.7.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-v8IUnJlREtKMnhJtdKtChcxM/IKNKRuHA79V38zxLGY=";
-@@ -30,11 +27,9 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [ "flask" ];
- 
--  nativeBuildInputs = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     flask
-     flask-cors
-@@ -47,6 +42,9 @@ buildPythonPackage rec {
-     sqlalchemy
-   ];
- 
-+  # Module has no tests
-+  doCheck = false;
-+
-   pythonImportsCheck = [ "roadtools.roadrecon" ];
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455520`
+Commit: [`761d6a8f08a9c8757fdf9b70987406849dd49a4a`](https://github.com/NixOS/nixpkgs/commit/761d6a8f08a9c8757fdf9b70987406849dd49a4a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/761d6a8f08a9c8757fdf9b70987406849dd49a4a..pull/455520/head))
+Merge: [`04c07d005003eba6011005bafa65c8371ee9aef6`](https://github.com/NixOS/nixpkgs/commit/04c07d005003eba6011005bafa65c8371ee9aef6)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18803875034
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wv2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wv2
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- wv2
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- wv2
