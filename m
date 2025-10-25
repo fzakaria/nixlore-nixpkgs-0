@@ -1,144 +1,129 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/go-csp-collector: init module
-Date: Sat, 25 Oct 2025 18:54:04 +0000
-Message-ID: <455610.patch.e30ee3561943@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/go-csp-collector: init test
+Date: Sat, 25 Oct 2025 18:54:05 +0000
+Message-ID: <455610.patch.53b7bada953d@nixpkgs.nixlore.dev>
 In-Reply-To: <455610@nixpkgs.nixlore.dev>
 References: <455610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455610/commits/e30ee35619434c64c699a5732589e141afebb8a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455610/commits/53b7bada953d64829e4c75fc3ebd3ffdad58ae74
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/monitoring/go-csp-collector.nix  | 106 ++++++++++++++++++
- 2 files changed, 107 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/go-csp-collector.nix
+ nixos/tests/all-tests.nix                    |  1 +
+ nixos/tests/go-csp-collector.nix             | 66 ++++++++++++++++++++
+ pkgs/by-name/go/go-csp-collector/package.nix |  6 +-
+ 3 files changed, 72 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/go-csp-collector.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 36ccab4792b2..5a1d97e6d296 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -990,6 +990,7 @@
-   ./services/monitoring/gitwatch.nix
-   ./services/monitoring/glances.nix
-   ./services/monitoring/glpi-agent.nix
-+  ./services/monitoring/go-csp-collector.nix
-   ./services/monitoring/goss.nix
-   ./services/monitoring/grafana-image-renderer.nix
-   ./services/monitoring/grafana-reporter.nix
-diff --git a/nixos/modules/services/monitoring/go-csp-collector.nix b/nixos/modules/services/monitoring/go-csp-collector.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 025c628344d8..099c37d27839 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -639,6 +639,7 @@ in
+   gns3-server = runTest ./gns3-server.nix;
+   gnupg = runTest ./gnupg.nix;
+   go-camo = runTest ./go-camo.nix;
++  go-csp-collector = runTest ./go-csp-collector.nix;
+   go-httpbin = runTest ./go-httpbin.nix;
+   go-neb = runTest ./go-neb.nix;
+   goatcounter = runTest ./goatcounter.nix;
+diff --git a/nixos/tests/go-csp-collector.nix b/nixos/tests/go-csp-collector.nix
 new file mode 100644
-index 000000000000..6fafbb840740
+index 000000000000..ec75b51506ff
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/go-csp-collector.nix
-@@ -0,0 +1,106 @@
++++ b/nixos/tests/go-csp-collector.nix
+@@ -0,0 +1,66 @@
++{ lib, ... }:
++
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.go-csp-collector;
++  name = "go-csp-collector";
++  meta.maintainers = with lib.maintainers; [ stepbrobd ];
 +
-+  inherit (lib)
-+    boolToString
-+    concatStringsSep
-+    getExe
-+    isBool
-+    literalExpression
-+    maintainers
-+    mapAttrsToList
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    types
-+    ;
-+
-+  settingsToArgs =
-+    settings:
-+    concatStringsSep " " (
-+      mapAttrsToList (
-+        name: value:
-+        let
-+          flag = "-${name}";
-+        in
-+        if isBool value then "${flag}=${boolToString value}" else "${flag} ${toString value}"
-+      ) settings
-+    );
-+in
-+{
-+  meta.maintainers = with maintainers; [ stepbrobd ];
-+
-+  options.services.go-csp-collector = {
-+    enable = mkEnableOption "go-csp-collector, a content security policy violation collector";
-+
-+    package = mkPackageOption pkgs "go-csp-collector" { };
-+
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType =
-+          with types;
-+          attrsOf (oneOf [
-+            bool
-+            path
-+            str
-+          ]);
-+
-+        options = {
-+          port = mkOption {
-+            type = types.port;
-+            description = "The port to listen on.";
-+            default = 8080;
-+            example = 8080;
-+          };
-+
-+          output-format = mkOption {
-+            type = types.enum [
-+              "text"
-+              "json"
-+            ];
-+            description = "Define how the violation reports are formatted for output.";
-+            default = "text";
-+            example = "text";
-+          };
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.go-csp-collector = {
++        enable = true;
++        settings = {
++          debug = true;
++          port = 9999;
++          health-check-path = "/health";
++          filter-file = pkgs.writeText "filter" "chrome-extension://";
 +        };
 +      };
++    };
 +
-+      description = ''
-+        Settings for go-csp-collector. See
-+        <https://github.com/jacobbednarz/go-csp-collector> for supported options.
-+      '';
++  testScript = ''
++    import json
 +
-+      default = { };
++    # health check
++    machine.wait_for_unit("go-csp-collector.service")
++    machine.wait_for_open_port(9999)
++    machine.succeed("curl -f http://localhost:9999/health")
 +
-+      example = literalExpression ''
-+        {
-+          debug = true;
-+          health-check-path = "/health";
++    # send valid csp report
++    machine.succeed(
++      "curl -f -X POST http://127.0.0.1:9999/ "
++      "-H 'Content-Type: application/csp-report' "
++      "-d '" + json.dumps({
++        "csp-report": {
++          "document-uri": "https://example.com/",
++          "referrer": "https://example.com/",
++          "violated-directive": "script-src",
++          "effective-directive": "script-src",
++          "original-policy": "script-src 'self'",
++          "blocked-uri": "https://example.org/malicious.js",
++          "status-code": 200
 +        }
-+      '';
-+    };
-+  };
++      }) + "'"
++    )
++    logs = machine.succeed("journalctl -u go-csp-collector.service")
++    assert "level=debug" in logs, "debug mode not enabled"
++    assert "blocked_uri" in logs, "csp report not logged"
++    assert "https://example.org/malicious.js" in logs, "blocked uri not in logs"
 +
-+  config = mkIf cfg.enable {
-+    systemd.packages = [ cfg.package ];
-+    systemd.services.go-csp-collector = {
-+      description = "CSP violation collector";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      serviceConfig = {
-+        ReadOnlyPaths = cfg.settings.filter-file or "";
-+        ExecStart = [
-+          ""
-+          "${getExe cfg.package} ${settingsToArgs cfg.settings}"
-+        ];
-+      };
-+    };
-+  };
++    # check rejection
++    machine.fail(
++      "curl -f -X POST http://[::1]:9999/ "
++      "-H 'Content-Type: application/csp-report' "
++      "-d '" + json.dumps({
++        "csp-report": {
++          "document-uri": "https://example.com/",
++          "blocked-uri": "chrome-extension://something",
++          "violated-directive": "script-src"
++        }
++      }) + "'"
++    )
++    logs = machine.succeed("journalctl -u go-csp-collector.service")
++    assert "invalid resource" in logs, "filter rejection not logged"
++    assert "chrome-extension://" in logs, "filtered uri pattern not in logs"
++  '';
 +}
+diff --git a/pkgs/by-name/go/go-csp-collector/package.nix b/pkgs/by-name/go/go-csp-collector/package.nix
+index 73046b614b05..c8437b2b122b 100644
+--- a/pkgs/by-name/go/go-csp-collector/package.nix
++++ b/pkgs/by-name/go/go-csp-collector/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
++  nixosTests,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -36,7 +37,10 @@ buildGoModule (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "-version";
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.service = nixosTests.go-csp-collector;
++  };
+ 
+   meta = {
+     description = "A content security policy violation collector written in Golang";
