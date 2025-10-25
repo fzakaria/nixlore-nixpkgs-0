@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 2.209.0 -> 2.211.0
-Date: Sat, 25 Oct 2025 20:34:59 +0000
-Message-ID: <455634.patch.e7da7318ae90@nixpkgs.nixlore.dev>
-In-Reply-To: <455634@nixpkgs.nixlore.dev>
-References: <455634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minify: 2.23.1 -> 2.24.5
+Date: Sat, 25 Oct 2025 20:35:56 +0000
+Message-ID: <455633.c3447753748@nixpkgs.nixlore.dev>
+In-Reply-To: <455633@nixpkgs.nixlore.dev>
+References: <455633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455634/commits/e7da7318ae901cc2890100cae9fdc854aec7d6e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455633#issuecomment-3447753748
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 1a2a7f5880a0..5e3d2437af2f 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -11,13 +11,13 @@
- 
- buildNpmPackage rec {
-   pname = "ghostfolio";
--  version = "2.209.0";
-+  version = "2.211.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = version;
--    hash = "sha256-2tXapVGZ3p+Fq/CD8XOcUMHRwQUiIZdm+Rl+xQL5HBI=";
-+    hash = "sha256-RoIOk0MIf1IAQLPO4MwemkXqQfJuDZtYYqn+OS6IUb0=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-     '';
-   };
- 
--  npmDepsHash = "sha256-WtvCSQzzokZ9tGMp7G7M1ZfoPxjQ5OiVNR4Wa4A7vTE=";
-+  npmDepsHash = "sha256-Isy32xdxWlsGflqtcDJ6/lNaCA+IRbEOP8Z/BI0uV0s=";
- 
-   nativeBuildInputs = [
-     prisma
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455633  --build-args='-L'`
+Commit: [`6583a4efcd4e326c619a7171091eadf0930c916c`](https://github.com/NixOS/nixpkgs/commit/6583a4efcd4e326c619a7171091eadf0930c916c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6583a4efcd4e326c619a7171091eadf0930c916c..pull/455633/head))
+Merge: [`01391d1eda2f21b0b403dacd8a2f57ea22f43424`](https://github.com/NixOS/nixpkgs/commit/01391d1eda2f21b0b403dacd8a2f57ea22f43424)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18808113168
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minify
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minify
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- minify
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- minify
