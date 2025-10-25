@@ -1,59 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trilinos: 12.12.1 -> 16.1.0
-Date: Sat, 25 Oct 2025 22:27:14 +0000
-Message-ID: <455656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trilinos: 12.12.1 -> 16.1.0
+Date: Sat, 25 Oct 2025 22:27:15 +0000
+Message-ID: <455656.patch.5d528a08e7f2@nixpkgs.nixlore.dev>
+In-Reply-To: <455656@nixpkgs.nixlore.dev>
+References: <455656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455656/commits/5d528a08e7f2e8b2079dfe7f6eb7cf3d4e75c57a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/trilinos/Trilinos/compare/trilinos-release-12-12-1...trilinos-release-16-1-0
-
-related: #445447, https://github.com/NixOS/nixpkgs/pull/451447#issuecomment-3429062122
-
-Note that xyce is still broken but at least trilinos builds.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tr/trilinos/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455656
-base-commit: d860bf58361aaa96e5bdcc1cbdf3c0384fec24f8
+diff --git a/pkgs/by-name/tr/trilinos/package.nix b/pkgs/by-name/tr/trilinos/package.nix
+index 45331a18cc98..062ed1ef2561 100644
+--- a/pkgs/by-name/tr/trilinos/package.nix
++++ b/pkgs/by-name/tr/trilinos/package.nix
+@@ -60,15 +60,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "trilinos";
+-  # Xyce 7.4 requires version 12.12.1
+-  # nixpkgs-update: no auto update
+-  version = "12.12.1";
++  version = "16.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "trilinos";
+     repo = "Trilinos";
+     tag = "trilinos-release-${lib.replaceStrings [ "." ] [ "-" ] version}";
+-    sha256 = "sha256-Nqjr7RAlUHm6vs87a1P84Y7BIZEL0Vs/A1Z6dykfv+o=";
++    hash = "sha256-9Yn79kt7JHS30lc+qImSbLOU3Cdb87S3xmlm3v9G1uo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -95,11 +93,6 @@ stdenv.mkDerivation rec {
+         cmakeFlagsArray+=(${flagsBase})
+       '';
+ 
+-  postInstall = ''
+-    # remove dangling symlink
+-    rm $out/lib/cmake/tribits/doc/developers_guide/TribitsBuildReference.html
+-  '';
+-
+   passthru = {
+     inherit withMPI;
+   };
