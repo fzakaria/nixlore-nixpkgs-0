@@ -1,48 +1,29 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau: 0.695 -> 0.697
-Date: Sat, 25 Oct 2025 12:14:27 +0000
-Message-ID: <453024.c3446630260@nixpkgs.nixlore.dev>
-In-Reply-To: <453024@nixpkgs.nixlore.dev>
-References: <453024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steel-language-server: init at 0-unstable-2026-01-15
+Date: Sat, 25 Oct 2025 12:25:30 +0000
+Message-ID: <452978.rc2462750905@nixpkgs.nixlore.dev>
+In-Reply-To: <452978.rc2441099722@nixpkgs.nixlore.dev>
+References: <452978@nixpkgs.nixlore.dev> <452978.rc2441099722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453024#issuecomment-3446630260
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452978#discussion_r2462750905
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/st/steel-language-server/package.nix b/pkgs/by-name/st/steel-language-server/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    "--package"
+> +    "steel-language-server"
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/steel-language-server --set-default STEEL_HOME "${steel}/lib/steel"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Apparently `cargo-stell-lib` does use this env var.
 
-Command: `nixpkgs-review pr 453024`
-Commit: `ecd665c034900dd5b112054eb8323016ff8f12c2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- luau
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- luau
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- luau
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- luau
+https://github.com/mattwparas/steel/blob/master/crates/cargo-steel-lib/src/lib.rs#L16
