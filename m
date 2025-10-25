@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i-pi: 3.1.6 -> 3.1.7
-Date: Sat, 25 Oct 2025 17:48:54 +0000
-Message-ID: <451111.merged.1761414534@nixpkgs.nixlore.dev>
-In-Reply-To: <451111@nixpkgs.nixlore.dev>
-References: <451111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: patch out Werror
+Date: Sat, 25 Oct 2025 17:59:16 +0000
+Message-ID: <451301.c3446975682@nixpkgs.nixlore.dev>
+In-Reply-To: <451301@nixpkgs.nixlore.dev>
+References: <451301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451111
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451301#issuecomment-3446975682
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cab7d90ba69c2c3b8021c33f709db7523b8c7e90.
+Thank you for taking the time to write such a thorough response! Until there is a different nixpkgs wide consensus, I will say that I as a package maintainer prefer to selectively disable warnings. So as the maintainer of this package, considering that the build issue itself was already fixed by the prior approach, I will close this PR.
