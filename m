@@ -1,53 +1,77 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tbls: 1.90.0 -> 1.91.1
-Date: Sat, 25 Oct 2025 21:27:29 +0000
-Message-ID: <455649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tbls: 1.90.0 -> 1.91.1
+Date: Sat, 25 Oct 2025 21:27:30 +0000
+Message-ID: <455649.patch.5a32e5f98235@nixpkgs.nixlore.dev>
+In-Reply-To: <455649@nixpkgs.nixlore.dev>
+References: <455649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455649/commits/5a32e5f9823586d8b6f14e2408b044da23fed048
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tb/tbls/package.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455649
-base-commit: c8810d739de38d1d0287b151b8075809b02a96d9
+diff --git a/pkgs/by-name/tb/tbls/package.nix b/pkgs/by-name/tb/tbls/package.nix
+index 588da1a82ca5..24daf0ce3d22 100644
+--- a/pkgs/by-name/tb/tbls/package.nix
++++ b/pkgs/by-name/tb/tbls/package.nix
+@@ -1,29 +1,31 @@
+ {
+-  lib,
+-  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+-  testers,
+-  tbls,
++  lib,
++  stdenv,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule rec {
+   pname = "tbls";
+-  version = "1.90.0";
++  version = "1.91.1";
+ 
+   src = fetchFromGitHub {
+     owner = "k1LoW";
+     repo = "tbls";
+     tag = "v${version}";
+-    hash = "sha256-1CiiRmooy1KG6WsdRyLkttiEGX0ObPyJ/s97DcQXwUU=";
++    hash = "sha256-H0gL8EDJLIUhW5zV57zmWs2VU21GmqyKNTqB6AiXrKk=";
+   };
+ 
+-  vendorHash = "sha256-hupOff2cJ+UrJFgMyDu3XYvEjyE/XvvyqiQq408wJsw=";
++  vendorHash = "sha256-HE3/h77APsNRitAAo4R/5tWrX36IPcJRAUFv6M6P6x4=";
+ 
+   excludedPackages = [ "scripts/jsonschema" ];
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++    versionCheckHook
++  ];
+ 
+   ldflags = [
+     "-s"
+@@ -46,11 +48,9 @@ buildGoModule rec {
+       --zsh <($out/bin/tbls completion zsh)
+   '';
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = tbls;
+-    command = "tbls version";
+-    inherit version;
+-  };
++  doInstallCheck = true;
++
++  versionCheckProgramArg = "version";
+ 
+   meta = {
+     description = "Tool to generate documentation based on a database structure";
