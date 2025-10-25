@@ -1,17 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengv: fix build with cmake4
-Date: Sat, 25 Oct 2025 11:55:53 +0000
-Message-ID: <455035.c3446590651@nixpkgs.nixlore.dev>
-In-Reply-To: <455035@nixpkgs.nixlore.dev>
-References: <455035@nixpkgs.nixlore.dev>
+Subject: Re: `readOnlyPkgs` Fails Due to lib.mkIf Definition in `hardware/facter/system.nix`
+Date: Sat, 25 Oct 2025 12:10:49 +0000
+Message-ID: <454884.c3446626614@nixpkgs.nixlore.dev>
+In-Reply-To: <454884@nixpkgs.nixlore.dev>
+References: <454884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455035#issuecomment-3446590651
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454884#issuecomment-3446626614
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@loco-choco merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+Ok readOnlyPkgs itself is broken. Mind updating the title to reflect that, which would hopefully get the right attention? I thought they were trying to use readOnlyPkgs with facter which...yeah wouldn't fit
+
+CC @Mic92
