@@ -1,22 +1,66 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.icalendar: build offline documentation
-Date: Sat, 25 Oct 2025 13:13:39 +0000
-Message-ID: <449545.rc2462785954@nixpkgs.nixlore.dev>
-In-Reply-To: <449545.patch.1bb0ec5adcf4@nixpkgs.nixlore.dev>
-References: <449545@nixpkgs.nixlore.dev> <449545.patch.1bb0ec5adcf4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: 3.9.3 -> 3.9.4
+Date: Sat, 25 Oct 2025 13:15:58 +0000
+Message-ID: <449364.c3446692836@nixpkgs.nixlore.dev>
+In-Reply-To: <449364@nixpkgs.nixlore.dev>
+References: <449364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449545#discussion_r2462785954
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449364#issuecomment-3446692836
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/icalendar/default.nix b/pkgs/development/python-modules/icalendar/default.nix
-> @@ -42,6 +49,9 @@ buildPythonPackage rec {
->    nativeCheckInputs = [
->      hypothesis
->      pytestCheckHook
-> +    sphinxHook
+## `nixpkgs-review` result
 
-Those should be in nativeBuildInputs, otherwise not running tests would stop building the documentation
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449364`
+Commit: [`d590b03970fd7fffb6824f690016d4e9966a9c0c`](https://github.com/NixOS/nixpkgs/commit/d590b03970fd7fffb6824f690016d4e9966a9c0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d590b03970fd7fffb6824f690016d4e9966a9c0c..pull/449364/head))
+Merge: [`8d37645f24d2fda7c6fb15b51965499f27c4e370`](https://github.com/NixOS/nixpkgs/commit/8d37645f24d2fda7c6fb15b51965499f27c4e370)
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/18801859283
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- flutterPackages-source.stable
+- flutterPackages-source.v3_32
+- multipass
+
+  :white_check_mark: 10 packages built:
+
+- cosmic-settings-daemon
+- discourse
+- discourseAllPlugins
+- hyprpanel
+- jsonnet
+- jsonnet.doc (jsonnet.doc.doc)
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- flutterPackages-source.stable
+- flutterPackages-source.v3_32
+
+  :white_check_mark: 10 packages built:
+
+- cosmic-settings-daemon
+- discourse
+- discourseAllPlugins
+- hyprpanel
+- jsonnet
+- jsonnet.doc (jsonnet.doc.doc)
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
