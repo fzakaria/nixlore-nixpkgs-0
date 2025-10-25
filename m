@@ -1,65 +1,25 @@
-From: "Chris Hodapp" <chris@hodapp.email>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Code review comments
-Date: Sat, 25 Oct 2025 22:31:49 +0000
-Message-ID: <455657.patch.f5193f22702c@nixpkgs.nixlore.dev>
-In-Reply-To: <455657@nixpkgs.nixlore.dev>
-References: <455657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/buffybox: 3.3.0 -> 3.4.2-unstable-2025-10-25
+Date: Sat, 25 Oct 2025 22:34:35 +0000
+Message-ID: <455593.r3380338699@nixpkgs.nixlore.dev>
+In-Reply-To: <455593@nixpkgs.nixlore.dev>
+References: <455593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455657/commits/f5193f22702ccb32c80a6541b9c5f149ae655440
-X-GitHub-Login: clhodapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455593#pullrequestreview-3380338699
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2511.section.md |  2 --
- pkgs/by-name/re/readpe/package.nix   | 12 ++++--------
- 2 files changed, 4 insertions(+), 10 deletions(-)
+Approved.
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 35400a3f44fb..c36007dad49f 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -359,8 +359,6 @@
- 
- - `dragonflydb` has been updated from version 0.1.0 to version 1.34.2.
- 
--- The `pev` package has been updated and renamed to `readpe` to align with the renaming of the upstream project. The names of binaries in the renamed package should be the same. A deprecated alias has been provided for compatibility.
--
- ## Nixpkgs Library {#sec-nixpkgs-release-25.11-lib}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/pkgs/by-name/re/readpe/package.nix b/pkgs/by-name/re/readpe/package.nix
-index 3fbf78810f29..7c123efb4776 100644
---- a/pkgs/by-name/re/readpe/package.nix
-+++ b/pkgs/by-name/re/readpe/package.nix
-@@ -4,19 +4,15 @@
-   openssl,
-   fetchFromGitHub,
- }:
--let
--  version = "0.85.1";
--in
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "readpe";
--  inherit version;
-+  version = "0.85.1";
- 
-   src = fetchFromGitHub {
-     owner = "mentebinaria";
-     repo = "readpe";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-e9omL/HSlzBkJSUnjw271hmXGhasZlWw9X8P8ohoRi0=";
--    fetchSubmodules = true;
-   };
- 
-   buildInputs = [ openssl ];
-@@ -34,4 +30,4 @@ stdenv.mkDerivation {
-     maintainers = with maintainers; [ jeschli ];
-     platforms = platforms.linux;
-   };
--}
-+})
+i made some minor changes to the PR:
+- `version = "3.4.2-unstable-2025-10-25"` instead of `"3.4.2-master-2025-10-25"`, to match nixpkgs conventions.
+- updated the buffyboard module:
+  - no `before = [ "getty.target"]`, as that conflicts with [new upstream defaults](https://gitlab.postmarketos.org/postmarketOS/buffybox/-/commit/c4b3729047b0539bfd40b1d3b44433186bea9a6a#e6ad8f6e4aa59d85a662c0a398b61c8aeab39046_3_3).
+  - added `options.quirks.ignore_unused_terminals`, documented [here](https://gitlab.postmarketos.org/postmarketOS/buffybox/-/commit/c4b3729047b0539bfd40b1d3b44433186bea9a6a#0a27ba95ddedf861907affb1bb138a0a158f5dbc_48_48).
+  
+with these changes, the new buffyboard is working well on my Pinephone, touchscreen laptop and desktop 👍
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
