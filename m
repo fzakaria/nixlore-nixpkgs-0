@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pointcloud: init at 1.2.5
-Date: Sat, 25 Oct 2025 09:13:43 +0000
-Message-ID: <454969.rc2462683410@nixpkgs.nixlore.dev>
-In-Reply-To: <454969.rc2457889541@nixpkgs.nixlore.dev>
-References: <454969@nixpkgs.nixlore.dev> <454969.rc2457889541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-tinymce: 4.1.0 -> 5.0.0
+Date: Sat, 25 Oct 2025 10:30:37 +0000
+Message-ID: <454813.c3446543488@nixpkgs.nixlore.dev>
+In-Reply-To: <454813@nixpkgs.nixlore.dev>
+References: <454813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454969#discussion_r2462683410
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454813#issuecomment-3446543488
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pointcloud/package.nix b/pkgs/servers/sql/postgresql/ext/pointcloud/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    autoconf
-> +    automake
-> +    installShellFiles
-> +    # for xml2-config
-> +    libxml2
+## `nixpkgs-review` result
 
-Did you try to cross-compile to darwin from linux? That's not supported.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454813 --package nixosTests.froide-govplan`
+Commit: `35bb67f856f0b9c7428263eef0eb5ee4c52298cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.froide-govplan
