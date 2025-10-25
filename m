@@ -1,27 +1,29 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "CrumblyLiquid" <CrumblyLiquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_github-copilot-cli:_fix_build_by_switching_from?= =?utf-8?q?_buildNpmPackage_to_st=E2=80=A6?=
-Date: Sat, 25 Oct 2025 18:36:16 +0000
-Message-ID: <455605.c3447056858@nixpkgs.nixlore.dev>
-In-Reply-To: <455605@nixpkgs.nixlore.dev>
-References: <455605@nixpkgs.nixlore.dev>
+Subject: Re: nixos/firefox-syncserver: Crashes with Access denied for user 'firefox-syncserver'@'localhost'
+Date: Sat, 25 Oct 2025 18:36:46 +0000
+Message-ID: <455602.c3447060669@nixpkgs.nixlore.dev>
+In-Reply-To: <455602@nixpkgs.nixlore.dev>
+References: <455602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455605#issuecomment-3447056858
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455602#issuecomment-3447060669
+X-GitHub-Login: CrumblyLiquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Just figured out that creating a new user in mariaDB with a normal password and manually setting `settings.storage.database_url` and `settings.tokenserver.database_url` will work correctly.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Configuration snippet:
+```
+    settings = {
+      storage = {
+        database_url = "mysql://ffsync:password@localhost/ffsyncdb";
+      };
+      tokenserver = {
+        database_url = "mysql://ffsync:password@localhost/ffsyncdb";
+      };
+    };
+```
 
-Command: `nixpkgs-review pr 455605`
-Commit: `efa7aea59fe20e44d3bfde42ecc1e397b99f5374`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- github-copilot-cli
+So it seems like it's an issue with the `unix_socket` authentication but I'm not well versed in either Nix or mysql/mariaDB to be able to actually debug the issue.
