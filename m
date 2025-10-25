@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-translate: 3.21.1 -> 3.22.0
-Date: Sat, 25 Oct 2025 09:08:08 +0000
-Message-ID: <455466.r3379858257@nixpkgs.nixlore.dev>
-In-Reply-To: <455466@nixpkgs.nixlore.dev>
-References: <455466@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python313Packages.rioxarray:_0.19.0_=E2=86=92_0?= =?utf-8?q?.20.0?=
+Date: Sat, 25 Oct 2025 09:09:06 +0000
+Message-ID: <455349.merged.1761383346@nixpkgs.nixlore.dev>
+In-Reply-To: <455349@nixpkgs.nixlore.dev>
+References: <455349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455466#pullrequestreview-3379858257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455349
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 5efdfd8ce19e17c0e94d017ff9d784b2465ce6ca.
