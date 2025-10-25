@@ -1,29 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.dedupe: init at 3.0.3
-Date: Sat, 25 Oct 2025 09:01:00 +0000
-Message-ID: <453792.rc2462677736@nixpkgs.nixlore.dev>
-In-Reply-To: <453792.patch.25b4acf2eacd@nixpkgs.nixlore.dev>
-References: <453792@nixpkgs.nixlore.dev> <453792.patch.25b4acf2eacd@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: v4l2loopback with testing kernel
+Date: Sat, 25 Oct 2025 09:58:00 +0000
+Message-ID: <453831.c3446462047@nixpkgs.nixlore.dev>
+In-Reply-To: <453831@nixpkgs.nixlore.dev>
+References: <453831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792#discussion_r2462677736
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453831#issuecomment-3446462047
+X-GitHub-Login: mhkarimi1383
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/affinegap/default.nix b/pkgs/development/python-modules/affinegap/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "affinegap";
-> +  version = "1.12";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.8";
+@eclairevoyant 
 
-```suggestion
-```
-No need, we only support 3.10 at the earliest
+Hi
+Any updates on this problem?
