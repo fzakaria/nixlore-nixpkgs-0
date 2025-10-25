@@ -1,57 +1,62 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] appflowy: 0.10.0 -> 0.10.3
-Date: Sat, 25 Oct 2025 08:40:45 +0000
-Message-ID: <455478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] appflowy: 0.10.0 -> 0.10.2
+Date: Sat, 25 Oct 2025 08:40:46 +0000
+Message-ID: <455478.patch.5c58342aa3d3@nixpkgs.nixlore.dev>
+In-Reply-To: <455478@nixpkgs.nixlore.dev>
+References: <455478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455478/commits/5c58342aa3d3a717c609f54a4bde804d67367b04
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update appflowy to the [latest version](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.10.3).
-
-Needs to target staging since `https://github.com/NixOS/nixpkgs/pull/449689` still hasn't reached the master branch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.10.2
 ---
+ pkgs/by-name/ap/appflowy/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455478
-base-commit: a5c765f735908be1ff2bac0c46fc28d17b2870c2
+diff --git a/pkgs/by-name/ap/appflowy/package.nix b/pkgs/by-name/ap/appflowy/package.nix
+index 3b64bf9d6577..fd4e0ed92fe0 100644
+--- a/pkgs/by-name/ap/appflowy/package.nix
++++ b/pkgs/by-name/ap/appflowy/package.nix
+@@ -10,7 +10,6 @@
+   xdg-user-dirs,
+   keybinder3,
+   libnotify,
+-  curl,
+ }:
+ 
+ let
+@@ -18,11 +17,11 @@ let
+     rec {
+       x86_64-linux = {
+         urlSuffix = "linux-x86_64.tar.gz";
+-        hash = "sha256-E0N07kvABMrjWyRNpLmYsJ+ZY8+1NcR3ND4wNxUvAEA=";
++        hash = "sha256-+4TKheTj/dYAxFJmz2in9LefytQmKGfGwvCID9fyy5k=";
+       };
+       x86_64-darwin = {
+         urlSuffix = "macos-universal.zip";
+-        hash = "sha256-wziZaxSmGnEZDeKi5kQvrQwfHZ/Uan5gRseIIqXYvsI=";
++        hash = "sha256-h+yczBW8jyOiEI6ExdMok7KmEWWpQt92cNhyZVLcyVs=";
+       };
+       aarch64-darwin = x86_64-darwin;
+     }
+@@ -31,7 +30,7 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "appflowy";
+-  version = "0.10.0";
++  version = "0.10.2";
+ 
+   src = fetchzip {
+     url = "https://github.com/AppFlowy-IO/appflowy/releases/download/${finalAttrs.version}/AppFlowy-${finalAttrs.version}-${dist.urlSuffix}";
+@@ -49,7 +48,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     gtk3
+     keybinder3
+     libnotify
+-    curl
+   ];
+ 
+   dontBuild = true;
