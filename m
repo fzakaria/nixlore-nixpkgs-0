@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jart-jsoncpp: init at 0-unstable-2025-10-25
-Date: Sat, 25 Oct 2025 16:02:00 +0000
-Message-ID: <454770.c3446865043@nixpkgs.nixlore.dev>
-In-Reply-To: <454770@nixpkgs.nixlore.dev>
-References: <454770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.75.1 -> 7.76.0
+Date: Sat, 25 Oct 2025 16:14:01 +0000
+Message-ID: <455018.merged.1761408841@nixpkgs.nixlore.dev>
+In-Reply-To: <455018@nixpkgs.nixlore.dev>
+References: <455018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454770#issuecomment-3446865043
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455018
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fzakaria can you `fetchpatch` the PR? I could be wrong, but I think that is still standard practice even for unmerged PRs that may yet be forced-pushed to before merging.
+Merged into release-25.05 as 972ebf2bede22a1e08772217ce241125dd5169f0.
