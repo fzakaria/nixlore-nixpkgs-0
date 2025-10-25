@@ -1,26 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/facter: add core library and system detection
-Date: Sat, 25 Oct 2025 19:57:48 +0000
-Message-ID: <454237.c3447731879@nixpkgs.nixlore.dev>
-In-Reply-To: <454237@nixpkgs.nixlore.dev>
-References: <454237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove deprecated lib functions that had warning for more than 2 years
+Date: Sat, 25 Oct 2025 20:39:27 +0000
+Message-ID: <454377.merged.1761424767@nixpkgs.nixlore.dev>
+In-Reply-To: <454377@nixpkgs.nixlore.dev>
+References: <454377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454237#issuecomment-3447731879
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454377
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes an eval error if you're using [nixos/nixpkgs/read-only](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/nixpkgs/read-only.nix) and use `config.nixpkgs.hostPlatform.system` somewhere, such as `boot.binfmt.emulatedSystems = lib.remove config.nixpkgs.hostPlatform.system [ … ];`
-```
-       error: The option `nixpkgs.hostPlatform' is read-only, but it's set multiple times. Definition values:
-       - In `<unknown-file>':
-           {
-             aesSupport = false;
-             androidNdkVersion = null;
-             androidSdkVersion = null;
-             avx2Support = false;
-           ...
-       - In `/nix/store/yrjd2r5qy9z23pc6xjkc7diy55r6ykcp-source/nixos/modules/hardware/facter/system.nix'
-```
+Merged into master as 8c222f2fc7c09aba91940c2edf2974b6ce99174b.
