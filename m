@@ -1,24 +1,27 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdfsam-basic: UncaughtExceptionLogger when Starting Application
-Date: Sat, 25 Oct 2025 13:13:36 +0000
-Message-ID: <453783.c3446690500@nixpkgs.nixlore.dev>
-In-Reply-To: <453783@nixpkgs.nixlore.dev>
-References: <453783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.dedupe: init at 3.0.3
+Date: Sat, 25 Oct 2025 13:29:56 +0000
+Message-ID: <453792.rc2462799584@nixpkgs.nixlore.dev>
+In-Reply-To: <453792.rc2462677736@nixpkgs.nixlore.dev>
+References: <453792@nixpkgs.nixlore.dev> <453792.rc2462677736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453783#issuecomment-3446690500
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792#discussion_r2462799584
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I finally found out what's going (dotfiles, duh) on and can replicate the issue.
+> diff --git a/pkgs/development/python-modules/affinegap/default.nix b/pkgs/development/python-modules/affinegap/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "affinegap";
+> +  version = "1.12";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.8";
 
-there is a local folder:
-`/home/<home>/.java/.userPrefs/org/pdfsam`
-
-which once populated effectively skips the `javafx.application.Platform$Preferences javafx.application.Platform.getPreferences()` method, so if it got populated successfully once, it will work even with the newer versions.
-
-Fresh installs will, however, fail, as is your case.
-
-Resolved by https://github.com/NixOS/nixpkgs/pull/455540.
+Thanks!
