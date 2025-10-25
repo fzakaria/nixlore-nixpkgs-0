@@ -1,29 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltspice: init at 24.1.10
-Date: Sat, 25 Oct 2025 09:07:27 +0000
-Message-ID: <453532.rc2462681189@nixpkgs.nixlore.dev>
-In-Reply-To: <453532.patch.7942113f43d0@nixpkgs.nixlore.dev>
-References: <453532@nixpkgs.nixlore.dev> <453532.patch.7942113f43d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adjustor: init at 3.11.8
+Date: Sat, 25 Oct 2025 09:08:08 +0000
+Message-ID: <453542.rc2462681469@nixpkgs.nixlore.dev>
+In-Reply-To: <453542.patch.0731872d157c@nixpkgs.nixlore.dev>
+References: <453542@nixpkgs.nixlore.dev> <453542.patch.0731872d157c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453532#discussion_r2462681189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453542#discussion_r2462681469
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lt/ltspice/package.nix b/pkgs/by-name/lt/ltspice/package.nix
-> @@ -0,0 +1,94 @@
+> diff --git a/pkgs/by-name/ad/adjustor/package.nix b/pkgs/by-name/ad/adjustor/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +  '';
+> +    dbus-python
+> +    kmod
+> +  ];
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out
-> +    install -Dm644 ltspice.png $out/share/pixmaps/${finalAttrs.name}.png
+> +  # This package doesn't have upstream tests.
+> +  doCheck = false;
 > +
-> +    install -m755 -d $out/libexec/
+> +  meta = with lib; {
 
 ```suggestion
-    install -m755 -d $out/libexec/ltspice/
+  meta = {
 ```
