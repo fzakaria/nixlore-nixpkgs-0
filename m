@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-25.05] python3Packages.ecdsa: mark insecure; python3Packages.python-jose: 3.4.0 -> 3.5.0
-Date: Sat, 25 Oct 2025 17:36:32 +0000
-Message-ID: <455572.c3446949260@nixpkgs.nixlore.dev>
-In-Reply-To: <455572@nixpkgs.nixlore.dev>
-References: <455572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wechat: 4.1.0.34-29721 -> 4.1.2.16-30516 for darwin
+Date: Sat, 25 Oct 2025 17:37:11 +0000
+Message-ID: <455589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455572#issuecomment-3446949260
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the python-jose change isn't really backwards compatible I'm still fine with merging this as long as we have a complete nixpkgs-review.
+Bot-based backport to `release-25.05`, triggered by a label in #455566.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455589
+base-commit: efa4a43ac10f07d4cad26145d870ba6c2393a4c7
