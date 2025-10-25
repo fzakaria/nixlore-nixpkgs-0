@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: 0.6.5 -> 0.6.6
-Date: Sat, 25 Oct 2025 12:29:54 +0000
-Message-ID: <451437.merged.1761395394@nixpkgs.nixlore.dev>
-In-Reply-To: <451437@nixpkgs.nixlore.dev>
-References: <451437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] iproute2: add patch for redefinition error musl
+Date: Sat, 25 Oct 2025 12:38:05 +0000
+Message-ID: <451397.c3446656137@nixpkgs.nixlore.dev>
+In-Reply-To: <451397@nixpkgs.nixlore.dev>
+References: <451397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451437
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451397#issuecomment-3446656137
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f90cde94a44a7645b66518f945c0087d45ab1bfe.
+Looks like this needs a squash?
