@@ -1,23 +1,22 @@
-From: "Sirius902" <Sirius902@users.noreply.github.com>
+From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw: fix build with Qt 6.10
-Date: Sat, 25 Oct 2025 23:12:30 +0000
-Message-ID: <455600.rc2463120738@nixpkgs.nixlore.dev>
-In-Reply-To: <455600.rc2463119833@nixpkgs.nixlore.dev>
-References: <455600@nixpkgs.nixlore.dev> <455600.rc2463119833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] github-copilot-cli: init at 0.0.328
+Date: Sat, 25 Oct 2025 23:16:59 +0000
+Message-ID: <455666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455600#discussion_r2463120738
-X-GitHub-Login: Sirius902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455666
+X-GitHub-Login: dbreyfogle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openmw/package.nix b/pkgs/by-name/op/openmw/package.nix
-> @@ -85,6 +85,12 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-Eyjn3jPpo0d7XENg0Ea/3MN60lZBSUAMkz1UtTiIP80=";
->    };
->  
-> +  patches = [
-> +    # https://gitlab.com/OpenMW/openmw/-/merge_requests/4941
+Bot didn't create a PR from the label in https://github.com/NixOS/nixpkgs/pull/446946 so added this manually.
 
-Nope, the patch does not apply cleanly to this version of OpenMW since they removed Qt 5 support upstream. I had to modify the patch a bit to backport it.
+CLOSES: #455655
+
+- [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  - Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455666
+base-commit: 08478b816182dc3cc208210b996294411690111d
