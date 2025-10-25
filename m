@@ -1,45 +1,155 @@
-From: "Colin" <colin@uninsane.org>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/buffyboard: document `quirks.ignore_unused_terminals` option
-Date: Sat, 25 Oct 2025 17:53:24 +0000
-Message-ID: <455593.patch.28e2ca30c4f6@nixpkgs.nixlore.dev>
-In-Reply-To: <455593@nixpkgs.nixlore.dev>
-References: <455593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.05] pixi-pack: 0.6.2 -> 0.7.4
+Date: Sat, 25 Oct 2025 17:53:56 +0000
+Message-ID: <455591.c3446970502@nixpkgs.nixlore.dev>
+In-Reply-To: <455591@nixpkgs.nixlore.dev>
+References: <455591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455593/commits/28e2ca30c4f6a20721c146a2930303903fb1fd1d
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455591#issuecomment-3446970502
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/buffyboard.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/hardware/buffyboard.nix b/nixos/modules/services/hardware/buffyboard.nix
-index 379fff07c71b..26b83882c12b 100644
---- a/nixos/modules/services/hardware/buffyboard.nix
-+++ b/nixos/modules/services/hardware/buffyboard.nix
-@@ -109,6 +109,22 @@ in
-               This has a negative performance impact.
-             '';
-           };
-+          options.quirks.ignore_unused_terminals = mkOption {
-+            type = types.nullOr types.bool;
-+            default = null;
-+            description = ''
-+              If true, buffyboard won't automatically update the layout of a new terminal and
-+              draw the keyboard, if the terminal is not opened by any process. In this case
-+              SIGUSR1 should be sent to buffyboard to update the layout. This quirk was introduced
-+              to resolve a race between buffyboard and systemd-logind according to the following scenario:
-+              - A user switches to a new virtual terminal
-+              - Buffyboard opens the terminal and changes the number of rows
-+              - systemd-logind sees that the terminal is opened by some other process and don't start getty@.service
-+
-+              The race is resolved by enabling this option and installing a drop-in file
-+              for getty@.service that sends SIGUSR1 to buffyboard.
-+            '';
-+          };
-         };
-         default = { };
-       };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455591  --build-args='-L'`
+Commit: [`7e7c3fd153baf67c3eca50b739f873cd309549c0`](https://github.com/NixOS/nixpkgs/commit/7e7c3fd153baf67c3eca50b739f873cd309549c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e7c3fd153baf67c3eca50b739f873cd309549c0..pull/455591/head))
+Merge: [`85309477532f28d446929a1b377906c381c3e921`](https://github.com/NixOS/nixpkgs/commit/85309477532f28d446929a1b377906c381c3e921)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18806417750
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pixi-pack
+
+---
+
+Error logs: `x86_64-linux`
+
+pixi-pack
+<pre>  uv-python@0.0.1 requires rustc 1.88
+  uv-python@0.0.1 requires rustc 1.88
+  uv-python@0.0.1 requires rustc 1.88
+  uv-redacted@0.0.1 requires rustc 1.88
+  uv-requirements-txt@0.0.1 requires rustc 1.88
+  uv-resolver@0.0.1 requires rustc 1.88
+  uv-small-str@0.0.1 requires rustc 1.88
+  uv-state@0.0.1 requires rustc 1.88
+  uv-static@0.0.1 requires rustc 1.88
+  uv-torch@0.1.0 requires rustc 1.88
+  uv-trampoline-builder@0.0.1 requires rustc 1.88
+  uv-types@0.0.1 requires rustc 1.88
+  uv-version@0.8.22 requires rustc 1.88
+  uv-virtualenv@0.0.4 requires rustc 1.88
+  uv-warnings@0.0.1 requires rustc 1.88
+  uv-workspace@0.0.1 requires rustc 1.88
+Either upgrade rustc or select compatible dependency versions with
+`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
+where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
+</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pixi-pack
+
+---
+
+Error logs: `aarch64-linux`
+
+pixi-pack
+<pre>  uv-python@0.0.1 requires rustc 1.88
+  uv-python@0.0.1 requires rustc 1.88
+  uv-python@0.0.1 requires rustc 1.88
+  uv-redacted@0.0.1 requires rustc 1.88
+  uv-requirements-txt@0.0.1 requires rustc 1.88
+  uv-resolver@0.0.1 requires rustc 1.88
+  uv-small-str@0.0.1 requires rustc 1.88
+  uv-state@0.0.1 requires rustc 1.88
+  uv-static@0.0.1 requires rustc 1.88
+  uv-torch@0.1.0 requires rustc 1.88
+  uv-trampoline-builder@0.0.1 requires rustc 1.88
+  uv-types@0.0.1 requires rustc 1.88
+  uv-version@0.8.22 requires rustc 1.88
+  uv-virtualenv@0.0.4 requires rustc 1.88
+  uv-warnings@0.0.1 requires rustc 1.88
+  uv-workspace@0.0.1 requires rustc 1.88
+Either upgrade rustc or select compatible dependency versions with
+`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
+where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
+</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- pixi-pack
+
+---
+
+Error logs: `x86_64-darwin`
+
+pixi-pack
+<pre>  uv-python@0.0.1 requires rustc 1.88
+  uv-python@0.0.1 requires rustc 1.88
+  uv-python@0.0.1 requires rustc 1.88
+  uv-redacted@0.0.1 requires rustc 1.88
+  uv-requirements-txt@0.0.1 requires rustc 1.88
+  uv-resolver@0.0.1 requires rustc 1.88
+  uv-small-str@0.0.1 requires rustc 1.88
+  uv-state@0.0.1 requires rustc 1.88
+  uv-static@0.0.1 requires rustc 1.88
+  uv-torch@0.1.0 requires rustc 1.88
+  uv-trampoline-builder@0.0.1 requires rustc 1.88
+  uv-types@0.0.1 requires rustc 1.88
+  uv-version@0.8.22 requires rustc 1.88
+  uv-virtualenv@0.0.4 requires rustc 1.88
+  uv-warnings@0.0.1 requires rustc 1.88
+  uv-workspace@0.0.1 requires rustc 1.88
+Either upgrade rustc or select compatible dependency versions with
+`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
+where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
+</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- pixi-pack
+
+---
+
+Error logs: `aarch64-darwin`
+
+pixi-pack
+<pre>  uv-python@0.0.1 requires rustc 1.88
+  uv-python@0.0.1 requires rustc 1.88
+  uv-python@0.0.1 requires rustc 1.88
+  uv-redacted@0.0.1 requires rustc 1.88
+  uv-requirements-txt@0.0.1 requires rustc 1.88
+  uv-resolver@0.0.1 requires rustc 1.88
+  uv-small-str@0.0.1 requires rustc 1.88
+  uv-state@0.0.1 requires rustc 1.88
+  uv-static@0.0.1 requires rustc 1.88
+  uv-torch@0.1.0 requires rustc 1.88
+  uv-trampoline-builder@0.0.1 requires rustc 1.88
+  uv-types@0.0.1 requires rustc 1.88
+  uv-version@0.8.22 requires rustc 1.88
+  uv-virtualenv@0.0.4 requires rustc 1.88
+  uv-warnings@0.0.1 requires rustc 1.88
+  uv-workspace@0.0.1 requires rustc 1.88
+Either upgrade rustc or select compatible dependency versions with
+`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
+where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
+</pre>
