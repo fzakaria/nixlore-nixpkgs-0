@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: skip crashing test
-Date: Sat, 25 Oct 2025 14:17:33 +0000
-Message-ID: <455351.c3446752877@nixpkgs.nixlore.dev>
-In-Reply-To: <455351@nixpkgs.nixlore.dev>
-References: <455351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 1.23.0 -> 1.24.0
+Date: Sat, 25 Oct 2025 14:17:41 +0000
+Message-ID: <455523.r3380030088@nixpkgs.nixlore.dev>
+In-Reply-To: <455523@nixpkgs.nixlore.dev>
+References: <455523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455351#issuecomment-3446752877
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455523#pullrequestreview-3380030088
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate. Please revert and review https://github.com/NixOS/nixpkgs/pull/455146 instead.
+Approved.
+
+Looks good to me. No breaking changes, so it should also be backported.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
