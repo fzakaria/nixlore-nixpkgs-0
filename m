@@ -1,40 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.prophet: 1.2.0 -> 1.2.1
-Date: Sat, 25 Oct 2025 20:52:46 +0000
-Message-ID: <455640.patch.34b1ef71a6d8@nixpkgs.nixlore.dev>
-In-Reply-To: <455640@nixpkgs.nixlore.dev>
-References: <455640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql13Packages.lantern: fix build with cmake4
+Date: Sat, 25 Oct 2025 20:53:42 +0000
+Message-ID: <455635.c3447762752@nixpkgs.nixlore.dev>
+In-Reply-To: <455635@nixpkgs.nixlore.dev>
+References: <455635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455640/commits/34b1ef71a6d8fc1c59c5f622c993998212bd4a6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455635#issuecomment-3447762752
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/prophet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/prophet/default.nix b/pkgs/development/python-modules/prophet/default.nix
-index 63b037e2c07a..e9fdf7136f6b 100644
---- a/pkgs/development/python-modules/prophet/default.nix
-+++ b/pkgs/development/python-modules/prophet/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "prophet";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "facebook";
-     repo = "prophet";
-     tag = "v${version}";
--    hash = "sha256-SCd/PhchLbkb63HEEmRlfX2VruLo2jpweRkidgqNzE8=";
-+    hash = "sha256-rG21Q4V0XQjReIHd7vV/aFOUvnLEw/dm8AobXRDUfuA=";
-   };
- 
-   sourceRoot = "${src.name}/python";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455635`
+Commit: [`ee94892bd8d6c32cbce6d366cef1bfdd4b573999`](https://github.com/NixOS/nixpkgs/commit/ee94892bd8d6c32cbce6d366cef1bfdd4b573999) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee94892bd8d6c32cbce6d366cef1bfdd4b573999..pull/455635/head))
+Merge: [`0322c10c358ebc27baf7a8212818fcf01f29c186`](https://github.com/NixOS/nixpkgs/commit/0322c10c358ebc27baf7a8212818fcf01f29c186)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18808282179
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.lantern
+- postgresql14Packages.lantern
+- postgresql15Packages.lantern
+- postgresql16Packages.lantern
+- postgresqlPackages.lantern (postgresql17Packages.lantern)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.lantern
+- postgresql14Packages.lantern
+- postgresql15Packages.lantern
+- postgresql16Packages.lantern
+- postgresqlPackages.lantern (postgresql17Packages.lantern)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.lantern
+- postgresql14Packages.lantern
+- postgresql15Packages.lantern
+- postgresql16Packages.lantern
+- postgresqlPackages.lantern (postgresql17Packages.lantern)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.lantern
+- postgresql14Packages.lantern
+- postgresql15Packages.lantern
+- postgresql16Packages.lantern
+- postgresqlPackages.lantern (postgresql17Packages.lantern)
