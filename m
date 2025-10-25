@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.notion-client: 2.5.0 -> 2.6.0
-Date: Sat, 25 Oct 2025 11:03:37 +0000
-Message-ID: <455485.c3446559563@nixpkgs.nixlore.dev>
-In-Reply-To: <455485@nixpkgs.nixlore.dev>
-References: <455485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: 0-unstable-2025-10-14 -> 0-unstable-2025-10-23
+Date: Sat, 25 Oct 2025 11:03:43 +0000
+Message-ID: <455344.merged.1761390223@nixpkgs.nixlore.dev>
+In-Reply-To: <455344@nixpkgs.nixlore.dev>
+References: <455344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455485#issuecomment-3446559563
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455344
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 455485`
-Commit: `dadfbbb816a6fbd7764c2adb71ae5f167833588c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.notion-client
-- python312Packages.notion-client.dist
-- python313Packages.notion-client
-- python313Packages.notion-client.dist
+Merged into master as 1b318d1164be3b51cd010810cb6e15e4061f4963.
