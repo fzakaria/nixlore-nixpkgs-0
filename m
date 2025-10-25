@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] etcd: move to pkgs/by-name, refactor tests, bump version
-Date: Sat, 25 Oct 2025 16:17:17 +0000
-Message-ID: <453537.c3446875037@nixpkgs.nixlore.dev>
-In-Reply-To: <453537@nixpkgs.nixlore.dev>
-References: <453537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogun: fix darwin build
+Date: Sat, 25 Oct 2025 18:55:00 +0000
+Message-ID: <453328.c3447255554@nixpkgs.nixlore.dev>
+In-Reply-To: <453328@nixpkgs.nixlore.dev>
+References: <453328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453537#issuecomment-3446875037
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453328#issuecomment-3447255554
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #455578
+- https://github.com/NixOS/nixpkgs/issues/445447
