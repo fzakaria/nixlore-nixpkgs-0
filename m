@@ -1,23 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: remove broken run-program test
-Date: Sat, 25 Oct 2025 17:08:51 +0000
-Message-ID: <455569.rc2462953088@nixpkgs.nixlore.dev>
-In-Reply-To: <455569.rc2462950169@nixpkgs.nixlore.dev>
-References: <455569@nixpkgs.nixlore.dev> <455569.rc2462950169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-assistant: fix build failure
+Date: Sat, 25 Oct 2025 17:09:09 +0000
+Message-ID: <455580.merged.1761412149@nixpkgs.nixlore.dev>
+In-Reply-To: <455580@nixpkgs.nixlore.dev>
+References: <455580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455569#discussion_r2462953088
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455580
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-> @@ -152,6 +152,23 @@ stdenv.mkDerivation (self: {
->        # Fail intermittently
->        "gc.impure.lisp"
->        "threads.pure.lisp"
-> +    ]
-> +    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
-
-I cherry-picked this fix from the original patch which fixed it on 24.05 , see https://github.com/NixOS/nixpkgs/pull/361072 .
+Merged into master as a3d8f14f392148d2ac3081a87ce87a2173b6a78c.
