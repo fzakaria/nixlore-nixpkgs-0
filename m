@@ -1,29 +1,25 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitfetch: init at 1.2.1
-Date: Sat, 25 Oct 2025 01:37:00 +0000
-Message-ID: <454978.rc2462335804@nixpkgs.nixlore.dev>
-In-Reply-To: <454978.patch.6c8c69dd58b7@nixpkgs.nixlore.dev>
-References: <454978@nixpkgs.nixlore.dev> <454978.patch.6c8c69dd58b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nebula-lighthouse-service: init at 2.0.0
+Date: Sat, 25 Oct 2025 01:38:51 +0000
+Message-ID: <454855.rc2462337088@nixpkgs.nixlore.dev>
+In-Reply-To: <454855.patch.d43a6891884c@nixpkgs.nixlore.dev>
+References: <454855@nixpkgs.nixlore.dev> <454855.patch.d43a6891884c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454978#discussion_r2462335804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454855#discussion_r2462337088
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitfetch/package.nix b/pkgs/by-name/gi/gitfetch/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +      ]
-> +    }"
-> +  ];
+> diff --git a/nixos/tests/nebula-lighthouse-service.nix b/nixos/tests/nebula-lighthouse-service.nix
+> @@ -0,0 +1,33 @@
+> +{ pkgs, lib, ... }:
+> +{
+> +  name = "nebula-lighthouse-service";
 > +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A neofetch-style CLI tool for git provider statistics";
+> +  meta.maintainers = with pkgs.lib.maintainers; [
 
 ```suggestion
-    description = "Neofetch-style CLI tool for git provider statistics";
+  meta.maintainers = with lib.maintainers; [
 ```
