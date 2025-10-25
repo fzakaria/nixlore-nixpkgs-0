@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tilequant: fix build, cleanup
-Date: Sat, 25 Oct 2025 21:51:20 +0000
-Message-ID: <455612.merged.1761429080@nixpkgs.nixlore.dev>
-In-Reply-To: <455612@nixpkgs.nixlore.dev>
-References: <455612@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_github-copilot-cli:_fix_build_by_switching_from?= =?utf-8?q?_buildNpmPackage_to_st=E2=80=A6?=
+Date: Sat, 25 Oct 2025 21:52:05 +0000
+Message-ID: <455605.r3380253251@nixpkgs.nixlore.dev>
+In-Reply-To: <455605@nixpkgs.nixlore.dev>
+References: <455605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455612
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455605#pullrequestreview-3380253251
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35eb5a6b5ce754d1a81a47a37a34f05f3c9236f0.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
