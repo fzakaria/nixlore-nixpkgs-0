@@ -1,17 +1,17 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol: 2.1.0 -> 3.0.1
-Date: Sat, 25 Oct 2025 14:00:31 +0000
-Message-ID: <455317.r3380013633@nixpkgs.nixlore.dev>
-In-Reply-To: <455317@nixpkgs.nixlore.dev>
-References: <455317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corepack: init at 0.34.4
+Date: Sat, 25 Oct 2025 14:00:38 +0000
+Message-ID: <455502.rc2462823696@nixpkgs.nixlore.dev>
+In-Reply-To: <455502.patch.bd94b227ae29@nixpkgs.nixlore.dev>
+References: <455502@nixpkgs.nixlore.dev> <455502.patch.bd94b227ae29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455317#pullrequestreview-3380013633
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502#discussion_r2462823696
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/corepack/package.nix b/pkgs/by-name/co/corepack/package.nix
 
-Reviewed-by: codifryed <codifryed@users.noreply.github.com>
+add `meta.mainProgram`
