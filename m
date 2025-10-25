@@ -1,17 +1,19 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: fix #455297 and 0.20.1 -> 0.21.2
-Date: Sat, 25 Oct 2025 08:02:43 +0000
-Message-ID: <455302.c3446155230@nixpkgs.nixlore.dev>
-In-Reply-To: <455302@nixpkgs.nixlore.dev>
-References: <455302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-10-07 -> 0-unstable-2025-10-23
+Date: Sat, 25 Oct 2025 08:04:03 +0000
+Message-ID: <455113.r3379824797@nixpkgs.nixlore.dev>
+In-Reply-To: <455113@nixpkgs.nixlore.dev>
+References: <455113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455302#issuecomment-3446155230
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455113#pullrequestreview-3379824797
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on x86_64-darwin. The app works well.
+Approved.
 
-Thanks for fixing this
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: mBornand <mBornand@users.noreply.github.com>
