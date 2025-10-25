@@ -1,29 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-assistant-custom-components.hass-scene_presets: init at 2.3.1
-Date: Sat, 25 Oct 2025 21:44:57 +0000
-Message-ID: <446956.rc2463047993@nixpkgs.nixlore.dev>
-In-Reply-To: <446956.patch.482a6f91c9ca@nixpkgs.nixlore.dev>
-References: <446956@nixpkgs.nixlore.dev> <446956.patch.482a6f91c9ca@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 21:45:33 +0000
+Message-ID: <446956.c3447787225@nixpkgs.nixlore.dev>
+In-Reply-To: <446956@nixpkgs.nixlore.dev>
+References: <446956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446956#discussion_r2463047993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446956#issuecomment-3447787225
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/hass-scene_presets/package.nix b/pkgs/servers/home-assistant/custom-components/hass-scene_presets/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  owner = "Hypfer";
-> +  domain = "scene_presets";
-> +  version = "2.3.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Hypfer";
-> +    repo = "hass-scene_presets";
-> +    tag = "${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = version;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446956`
+Commit: `7a96f13c5f5b876d58d12f49e0f25ca60a8615b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.hass-scene_presets
