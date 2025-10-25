@@ -1,17 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jart-jsoncpp: init at 0-unstable-2025-10-25
-Date: Sat, 25 Oct 2025 01:13:21 +0000
-Message-ID: <454770.r3379317433@nixpkgs.nixlore.dev>
-In-Reply-To: <454770@nixpkgs.nixlore.dev>
-References: <454770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.12.0 -> 0.14.0b2
+Date: Sat, 25 Oct 2025 01:25:29 +0000
+Message-ID: <454616.rc2462331846@nixpkgs.nixlore.dev>
+In-Reply-To: <454616.rc2462174363@nixpkgs.nixlore.dev>
+References: <454616@nixpkgs.nixlore.dev> <454616.rc2462174363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454770#pullrequestreview-3379317433
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454616#discussion_r2462331846
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/curl-cffi/default.nix b/pkgs/development/python-modules/curl-cffi/default.nix
+> @@ -81,6 +83,8 @@ buildPythonPackage rec {
+>    disabledTestPaths = [
+>      # test accesses network
+>      "tests/unittest/test_smoke.py::test_async"
+> +    # test expects curl-cffi to be in PATH
+> +    "tests/unittest/test_cli.py"
 
-oops I hit wrong button sorry
+TIL! Done.
