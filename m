@@ -1,19 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl_fm_streamer: fix build with cmake4
-Date: Sat, 25 Oct 2025 16:57:57 +0000
-Message-ID: <455429.r3380140016@nixpkgs.nixlore.dev>
-In-Reply-To: <455429@nixpkgs.nixlore.dev>
-References: <455429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: skip crashing test
+Date: Sat, 25 Oct 2025 17:01:16 +0000
+Message-ID: <455351.c3446901999@nixpkgs.nixlore.dev>
+In-Reply-To: <455351@nixpkgs.nixlore.dev>
+References: <455351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455429#pullrequestreview-3380140016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455351#issuecomment-3446901999
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tnx
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+I reverted this test disabling as part of the last commit of #455146 .
