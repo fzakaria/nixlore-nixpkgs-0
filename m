@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpifileutils: fix build with cmake4
-Date: Sat, 25 Oct 2025 12:29:06 +0000
-Message-ID: <454695.merged.1761395346@nixpkgs.nixlore.dev>
-In-Reply-To: <454695@nixpkgs.nixlore.dev>
-References: <454695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nextcloud updates
+Date: Sat, 25 Oct 2025 12:54:03 +0000
+Message-ID: <454991.r3379962039@nixpkgs.nixlore.dev>
+In-Reply-To: <454991@nixpkgs.nixlore.dev>
+References: <454991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454695
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454991#pullrequestreview-3379962039
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 974750809763849ec9f748e68187779604cef4da.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
