@@ -1,62 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] python3Packages.python-jose: always use cryptography backend
-Date: Sat, 25 Oct 2025 15:59:42 +0000
-Message-ID: <455572.patch.46239468b5f7@nixpkgs.nixlore.dev>
-In-Reply-To: <455572@nixpkgs.nixlore.dev>
-References: <455572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.pygls_2: init at 2.0.0
+Date: Sat, 25 Oct 2025 16:02:11 +0000
+Message-ID: <455573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455572/commits/46239468b5f72d1f765583bed90cc86c506adb5e
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455573
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 231961afaacc8736ab2b87b7869349f117f48835)
----
- .../python-modules/python-jose/default.nix         | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+The next major release of pygls (v2.0.0) is now available: https://github.com/openlawlibrary/pygls/releases/tag/v2.0.0
 
-diff --git a/pkgs/development/python-modules/python-jose/default.nix b/pkgs/development/python-modules/python-jose/default.nix
-index 13e7257d63b3..539d1e5644bb 100644
---- a/pkgs/development/python-modules/python-jose/default.nix
-+++ b/pkgs/development/python-modules/python-jose/default.nix
-@@ -2,14 +2,11 @@
-   lib,
-   buildPythonPackage,
-   cryptography,
--  ecdsa,
-   fetchFromGitHub,
-   fetchpatch,
--  pyasn1,
-   pycrypto,
-   pycryptodome,
-   pytestCheckHook,
--  rsa,
-   setuptools,
- }:
- 
-@@ -34,17 +31,18 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  pythonRelaxDeps = [
--    # https://github.com/mpdavis/python-jose/pull/376
-+  pythonRemoveDeps = [
-+    # These aren't needed if the cryptography backend is used:
-+    # https://github.com/mpdavis/python-jose/blob/3.5.0/README.rst#cryptographic-backends
-+    "ecdsa"
-     "pyasn1"
-+    "rsa"
-   ];
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    ecdsa
--    pyasn1
--    rsa
-+    cryptography
-   ];
- 
-   optional-dependencies = {
+It would break everything that depends on pygls if we updated the existing package, so I introduced it as a new attribute.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455573
+base-commit: c4deabee766d51729399762f06ae95ff858c5827
