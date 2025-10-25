@@ -1,69 +1,83 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python3Packages.sshpubkeys: modernize
-Date: Sat, 25 Oct 2025 15:59:37 +0000
-Message-ID: <455572.patch.2b33671e8097@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python3Packages.ecdsa: modernize
+Date: Sat, 25 Oct 2025 15:59:38 +0000
+Message-ID: <455572.patch.bb6cc5015bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <455572@nixpkgs.nixlore.dev>
 References: <455572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455572/commits/2b33671e80975ccce962ce7ff4368abf6f09c7c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455572/commits/bb6cc5015bfc683eceead6699d1c0fd0b27eb3f9
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da764037f9fb282020a3d5a67427244ce30f5632)
+(cherry picked from commit b7f314ae80b8061d12c9c906971427f910b7a922)
 ---
- .../python-modules/sshpubkeys/default.nix     | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ .../python-modules/ecdsa/default.nix          | 41 ++++++++++++++-----
+ 1 file changed, 30 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sshpubkeys/default.nix b/pkgs/development/python-modules/sshpubkeys/default.nix
-index 0f2fc24474a1..28480e772d2f 100644
---- a/pkgs/development/python-modules/sshpubkeys/default.nix
-+++ b/pkgs/development/python-modules/sshpubkeys/default.nix
-@@ -2,31 +2,36 @@
+diff --git a/pkgs/development/python-modules/ecdsa/default.nix b/pkgs/development/python-modules/ecdsa/default.nix
+index 62524edf4f01..8950bd0d9b71 100644
+--- a/pkgs/development/python-modules/ecdsa/default.nix
++++ b/pkgs/development/python-modules/ecdsa/default.nix
+@@ -1,29 +1,48 @@
+ {
    lib,
    buildPythonPackage,
-   fetchFromGitHub,
+-  fetchPypi,
+-  pkgs,
++  fetchFromGitHub,
++  gitUpdater,
++  hypothesis,
++  openssl,
++  pytestCheckHook,
 +  setuptools,
-   cryptography,
--  ecdsa,
+   six,
  }:
  
  buildPythonPackage rec {
-   version = "3.3.1";
+   pname = "ecdsa";
+   version = "0.19.1";
 -  format = "setuptools";
-   pname = "sshpubkeys";
 +  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "ojarva";
--    repo = "python-${pname}";
--    rev = version;
--    sha256 = "1qsixmqg97kyvg1naw76blq4314vaw4hl5f9wi0v111mcmdia1r4";
-+    repo = "python-sshpubkeys";
-+    # https://github.com/ojarva/python-sshpubkeys/issues/94
-+    tag = "v3.2.0";
-+    hash = "sha256-2OJatnQuCt9XQ797F5nEmgEZl5/tu9lrAry5yBGW61g=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-R4y6e2JVWGb8s7s/6YXgbey9to71VxPE5auYxX1QjmE=";
++  src = fetchFromGitHub {
++    owner = "tlsfuzzer";
++    repo = "python-ecdsa";
++    tag = "python-ecdsa-${version}";
++    hash = "sha256-PjOjHQziQ9ohXH82Ocaowj/AtsXHMHDhatFPQNccyC8=";
    };
  
--  propagatedBuildInputs = [
+-  propagatedBuildInputs = [ six ];
+-  # Only needed for tests
+-  nativeCheckInputs = [ pkgs.openssl ];
 +  build-system = [ setuptools ];
-+
-+  dependencies = [
-     cryptography
--    ecdsa
-   ];
  
 -  meta = with lib; {
-+  pythonImportsCheck = [ "sshpubkeys" ];
++  dependencies = [ six ];
++
++  pythonImportsCheck = [ "ecdsa" ];
++
++  nativeCheckInputs = [
++    hypothesis
++    openssl # Only needed for tests
++    pytestCheckHook
++  ];
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "python-ecdsa-";
++  };
 +
 +  meta = {
-+    changelog = "https://github.com/ojarva/python-sshpubkeys/releases/tag/${src.tag}";
-     description = "OpenSSH Public Key Parser for Python";
-     homepage = "https://github.com/ojarva/python-sshpubkeys";
--    license = licenses.bsd3;
-+    license = lib.licenses.bsd3;
-     maintainers = [ ];
-   };
- }
++    changelog = "https://github.com/tlsfuzzer/python-ecdsa/blob/${src.tag}/NEWS";
+     description = "ECDSA cryptographic signature library";
+     homepage = "https://github.com/warner/python-ecdsa";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     knownVulnerabilities = [
+       # "I don't want people to use this library in production environments.
+       # It's a teaching tool, it's a testing tool, it's absolutely not an
