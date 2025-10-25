@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxKernel.kernels.linux_zen: 6.17.2 -> 6.17.5
-Date: Sat, 25 Oct 2025 10:04:47 +0000
-Message-ID: <453868.c3446479603@nixpkgs.nixlore.dev>
-In-Reply-To: <453868@nixpkgs.nixlore.dev>
-References: <453868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-webhook: init at 0.2.0
+Date: Sat, 25 Oct 2025 10:06:41 +0000
+Message-ID: <454040.rc2462701474@nixpkgs.nixlore.dev>
+In-Reply-To: <454040.rc2462666583@nixpkgs.nixlore.dev>
+References: <454040@nixpkgs.nixlore.dev> <454040.rc2462666583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453868#issuecomment-3446479603
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454040#discussion_r2462701474
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good. Same question about commit email addresses as in the other PR.
+> diff --git a/pkgs/by-name/gh/gh-webhook/package.nix b/pkgs/by-name/gh/gh-webhook/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "gh-webhook";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cli";
+> +    repo = "gh-webhook";
+> +    rev = "v${finalAttrs.version}";
+
+thanks
