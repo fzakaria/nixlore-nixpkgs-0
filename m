@@ -1,51 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.clickclick: disable failing test
-Date: Sat, 25 Oct 2025 10:00:13 +0000
-Message-ID: <455486.c3446467319@nixpkgs.nixlore.dev>
-In-Reply-To: <455486@nixpkgs.nixlore.dev>
-References: <455486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/journald: migrate to rfc42-style config
+Date: Sat, 25 Oct 2025 10:01:06 +0000
+Message-ID: <455499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455486#issuecomment-3446467319
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455499
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This *should* be fully backwards-compatible with non-rfc42-configs. A warning will be emitted for `extraConfig`, but it is still being applied for now. I'll remove that one after freeze month.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 455486`
-Commit: `03c1349a2c0b71907abe4d57c84ae0afefc90aa2`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- apache-airflow
-- apache-airflow.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 20 packages built:
-
-- python312Packages.clickclick
-- python312Packages.clickclick.dist
-- python312Packages.kopf
-- python312Packages.kopf.dist
-- python312Packages.stups-cli-support
-- python312Packages.stups-cli-support.dist
-- python312Packages.stups-pierone
-- python312Packages.stups-pierone.dist
-- python312Packages.stups-zign
-- python312Packages.stups-zign.dist
-- python313Packages.clickclick
-- python313Packages.clickclick.dist
-- python313Packages.kopf
-- python313Packages.kopf.dist
-- python313Packages.stups-cli-support
-- python313Packages.stups-cli-support.dist
-- python313Packages.stups-pierone
-- python313Packages.stups-pierone.dist
-- python313Packages.stups-zign
-- python313Packages.stups-zign.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455499
+base-commit: f94b735450b443a8b1f9bf7518e58e060bb8c1f3
