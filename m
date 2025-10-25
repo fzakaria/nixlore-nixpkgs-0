@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toybox: 0.8.12 -> 0.8.13
-Date: Sat, 25 Oct 2025 18:25:33 +0000
-Message-ID: <452575.merged.1761416733@nixpkgs.nixlore.dev>
-In-Reply-To: <452575@nixpkgs.nixlore.dev>
-References: <452575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slumber: 4.1.0 -> 4.2.0
+Date: Sat, 25 Oct 2025 18:41:58 +0000
+Message-ID: <452607.r3380194534@nixpkgs.nixlore.dev>
+In-Reply-To: <452607@nixpkgs.nixlore.dev>
+References: <452607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452575
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452607#pullrequestreview-3380194534
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b45d92d07cf34c07c02db6b12a8e8d428eea142.
+Approved.
+
+Thanks!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
