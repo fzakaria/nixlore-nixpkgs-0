@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyperglot: init at 0.7.3
-Date: Thu, 23 Oct 2025 21:19:45 +0000
-Message-ID: <444808.merged.1761254385@nixpkgs.nixlore.dev>
-In-Reply-To: <444808@nixpkgs.nixlore.dev>
-References: <444808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] rocmPackages: clean up, reduce closure sizes
+Date: Sat, 25 Oct 2025 02:05:19 +0000
+Message-ID: <444860.c3445475861@nixpkgs.nixlore.dev>
+In-Reply-To: <444860@nixpkgs.nixlore.dev>
+References: <444860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860#issuecomment-3445475861
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2887987465784ca233fbfe6fad1f037694d0f424.
+Hi @LunNova! This PR unfortunately causes Davinci Resolve to hang loading projects when `hardware.amdgpu.opencl.enable = true;`. Reverting atop nixos-unstable resolves. See discussion, elaboration, and reproduction steps in https://github.com/NixOS/nixpkgs/issues/448456#issuecomment-3445474839.
