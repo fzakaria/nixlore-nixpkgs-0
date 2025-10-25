@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-vision: 3.10.2 -> 3.11.0
-Date: Sat, 25 Oct 2025 11:58:15 +0000
-Message-ID: <455515.patch.d3bd0b531a09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.google-cloud-vision: remove disabled
+Date: Sat, 25 Oct 2025 11:58:16 +0000
+Message-ID: <455515.patch.de7ce4e72432@nixpkgs.nixlore.dev>
 In-Reply-To: <455515@nixpkgs.nixlore.dev>
 References: <455515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455515/commits/d3bd0b531a09e185dc6f47089b1f5dce3b6c6ebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455515/commits/de7ce4e724324add70be97c02b0a4d77f666bd9a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-vision/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/google-cloud-vision/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-vision/default.nix b/pkgs/development/python-modules/google-cloud-vision/default.nix
-index f6aa2a3fae52..f7e2a5a66046 100644
+index f7e2a5a66046..5d232589127e 100644
 --- a/pkgs/development/python-modules/google-cloud-vision/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-vision/default.nix
-@@ -14,7 +14,7 @@
+@@ -8,7 +8,6 @@
+   protobuf,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "google-cloud-vision";
--  version = "3.10.2";
-+  version = "3.11.0";
+@@ -17,8 +16,6 @@ buildPythonPackage rec {
+   version = "3.11.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      pname = "google_cloud_vision";
      inherit version;
--    hash = "sha256-ZJOA+quJM0QLYyv4gHLAw4KgjUmrArwLT7qCGIKuF2U=";
-+    hash = "sha256-w8tX3yzxUuvmLrqumx1d7/Wiauxb1uHH9n5Ev29FGPQ=";
-   };
- 
-   build-system = [ setuptools ];
