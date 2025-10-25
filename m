@@ -1,258 +1,137 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fmpy: 0.3.23 -> 0.3.26
-Date: Sat, 25 Oct 2025 21:53:10 +0000
-Message-ID: <455651.patch.797fe1d3b683@nixpkgs.nixlore.dev>
-In-Reply-To: <455651@nixpkgs.nixlore.dev>
-References: <455651@nixpkgs.nixlore.dev>
+Subject: Build failure: mercantile
+Date: Sat, 25 Oct 2025 21:53:25 +0000
+Message-ID: <455652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455651/commits/797fe1d3b68319d838716cd605535864fc1c0d43
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455652
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/CATIA-Systems/FMPy/compare/v0.3.23...v0.3.26
----
- .../python-modules/fmpy/default.nix           | 149 +++++++++---------
- 1 file changed, 77 insertions(+), 72 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/fmpy/default.nix b/pkgs/development/python-modules/fmpy/default.nix
-index 9401238f13c6..e7e77cf891d3 100644
---- a/pkgs/development/python-modules/fmpy/default.nix
-+++ b/pkgs/development/python-modules/fmpy/default.nix
-@@ -1,45 +1,47 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-+
-+  # patches
-+  qt6,
-+  fmpy,
-+  replaceVars,
-+
-+  # nativeBuildInputs
-   cmake,
--  sundials,
--  lapack,
-+
-+  # build-system
-+  hatchling,
-+
-+  # dependencies
-   attrs,
-+  jinja2,
-   lark,
-   lxml,
--  rpclib,
-   msgpack,
-+  nbformat,
-   numpy,
--  scipy,
--  pytz,
--  dask,
--  requests,
--  matplotlib,
--  pyqtgraph,
--  notebook,
--  plotly,
--  hatchling,
-   pyside6,
--  jinja2,
--  flask,
--  dash,
--  dash-bootstrap-components,
--  qt6,
--  fmpy,
--  runCommand,
--  enableRemoting ? true,
-+
-+  # preBuild
-+  rpclib,
-+
-+  # tests
-   versionCheckHook,
-+
-+  # passthru
-+  sundials,
-+  lapack,
-+  runCommand,
-   fmi-reference-fmus,
--  replaceVars,
-+
-+  enableRemoting ? true,
- }:
- buildPythonPackage rec {
-   pname = "fmpy";
--  version = "0.3.23";
--  disabled = pythonOlder "3.10";
-+  version = "0.3.26";
-   pyproject = true;
- 
-   # Bumping version? Make sure to look through the commit history for
-@@ -47,47 +49,11 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "CATIA-Systems";
-     repo = "FMPy";
--    rev = "v${version}";
-+    tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-4jBYOymurGCbjT0WQjIRNsztwOXBYVTGLdc4kNSTOZw=";
-+    hash = "sha256-NAaROHrZ8OPmj/3lWFk9hNrrlqsDbscGdDn6G7xfFeQ=";
-   };
- 
--  nativeBuildInputs = [
--    cmake
--  ];
--
--  build-system = [
--    hatchling
--  ];
--
--  dependencies = [
--    pyqtgraph
--    pyside6
--    attrs
--    lark
--    lxml
--    msgpack
--    numpy
--    scipy
--    pytz
--    dask
--    requests
--    matplotlib
--    pyqtgraph
--    notebook
--    plotly
--    rpclib
--    fmpy.passthru.cvode
--    pyside6
--    jinja2
--    flask
--    dash
--    dash-bootstrap-components
--  ];
--
--  dontUseCmakeConfigure = true;
--  dontUseCmakeBuildDir = true;
--
-   patches = [
-     (replaceVars ./0001-gui-override-Qt6-libexec-path.patch {
-       qt6libexec = "${qt6.qtbase}/libexec/";
-@@ -106,9 +72,33 @@ buildPythonPackage rec {
-   # Make forced includes of other systems' artifacts optional in order
-   # to pass build (otherwise vendored upstream from CI)
-   postPatch = ''
--    sed --in-place 's/force-include/source/g' pyproject.toml
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "force-include" "source"
-   '';
- 
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    attrs
-+    cmake
-+    jinja2
-+    lark
-+    lxml
-+    msgpack
-+    nbformat
-+    numpy
-+    pyside6
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+  dontUseCmakeBuildDir = true;
-+
-   # Don't run upstream build scripts as they are too specialized.
-   # cvode is already built, so we only need to build native binaries.
-   # We run these cmake builds and then run the standard
-@@ -118,9 +108,10 @@ buildPythonPackage rec {
-     cmakeConfigurePhase
-     cmake --build native/src/build --config Release
-   ''
-+  # reimplementation of native/build_remoting.py
-+  # 2025-10-25: fix cmake 4 compatibility
-   + lib.optionalString (enableRemoting && stdenv.hostPlatform.isLinux) ''
--    # reimplementation of native/build_remoting.py
--    cmakeFlags="-S native/remoting -B remoting/linux64 -D RPCLIB=${rpclib}"
-+    cmakeFlags="-S native/remoting -B remoting/linux64 -D RPCLIB=${rpclib} -D CMAKE_POLICY_VERSION_MINIMUM=3.10"
-     cmakeConfigurePhase
-     cmake --build remoting/linux64 --config Release
-   ''
-@@ -147,22 +138,33 @@ buildPythonPackage rec {
-     "fmpy.sundials"
-   ];
- 
--  nativeInstallCheckInputs = [
-+  nativeCheckInputs = [
-     versionCheckHook
-   ];
-+  versionCheckProgramArg = "--version";
- 
-   passthru = {
-     # From sundials, build only the CVODE solver. C.f.
-     # src/native/build_cvode.py
-     cvode =
--      (sundials.overrideAttrs (prev: {
-+      (sundials.overrideAttrs (prev: rec {
-         # hash copied from native/build_cvode.py
-         version = "5.3.0";
--        src = fetchurl {
--          url = "https://github.com/LLNL/sundials/releases/download/v5.3.0/sundials-5.3.0.tar.gz";
--          sha256 = "88dff7e11a366853d8afd5de05bf197a8129a804d9d4461fb64297f1ef89bca7";
-+        src = fetchFromGitHub {
-+          owner = "LLNL";
-+          repo = "sundials";
-+          tag = "v${version}";
-+          hash = "sha256-8TvIGhrB9Rq9GgWqeyPTcYFrgn6Q79VkhkLuucNKlg0=";
-         };
- 
-+        # Fix CMake 4 compatibility
-+        postPatch = ''
-+          substituteInPlace config/SundialsPOSIXTimers.cmake \
-+            --replace-fail \
-+              "CMAKE_MINIMUM_REQUIRED(VERSION 3.0.2)" \
-+              "CMAKE_MINIMUM_REQUIRED(VERSION 3.10)"
-+        '';
-+
-         cmakeFlags =
-           prev.cmakeFlags
-           ++ lib.mapAttrsToList (option: enable: lib.cmakeBool option enable) {
-@@ -174,6 +176,8 @@ buildPythonPackage rec {
-             BUILD_IDA = false;
-             BUILD_IDAS = false;
-             BUILD_KINSOL = false;
-+
-+            BUILD_SHARED_LIBS = true;
-           };
- 
-         # FMPy searches for sundials without the "lib"-prefix; strip it
-@@ -205,7 +209,7 @@ buildPythonPackage rec {
-       for fmu in $(find ${fmi-reference-fmus}/*.fmu ! -name "Clocks.fmu"); do
-         name=$(basename $fmu)
-         echo "--- START $name ---"
--        ${fmpy}/bin/fmpy simulate $fmu \
-+        ${lib.getExe fmpy} simulate $fmu \
-           --fmi-logging \
-           --output-file $out/$name.csv \
-           | tee $out/$name.out
-@@ -227,5 +231,6 @@ buildPythonPackage rec {
-     # builds. C.f.
-     # <https://github.com/CATIA-Systems/FMPy/blob/v0.3.23/pyproject.toml?plain=1#L71-L112>
-     platforms = lib.platforms.x86_64 ++ [ "i686-windows" ];
-+    mainProgram = "fmpy";
-   };
- }
+- Unstable (25.11)
+
+### Steps to reproduce
+
+Building mercantile with python 3.12 has a lot of test failures:
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/311266343
+
+### Relevant log output
+```console
+tests/test_cli.py:371: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_cli_shapes_failure - assert 1 == 2
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_shapes - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_shapes_compact - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_shapes_indentation - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_shapes_collect - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_bad_bounds - assert 1 == 2
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_bounding_tile_bad_bounds - assert 1 == 2
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_no_bounds - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_multi_bounds - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_multi_bounds_seq - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_bounding_tile - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_bounding_tile_bbox - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_bounding_tile2 - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_multi_bounding_tile - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_multi_bounding_tile_seq - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_bounding_tiles_z0 - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_bounding_tiles_seq - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_implicit_stdin - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_geosjon - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_bounding_tile_geosjon - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_parent_failure - assert 1 == 2
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_parent - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_parent_depth - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_parent_multidepth - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_children - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_neighbors - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_strict_overlap_contain - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_seq - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_points - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_tiles_point_geojson - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_quadkey_from_tiles - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_quadkey_from_quadkeys - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+FAILED tests/test_cli.py::test_cli_quadkey_from_mixed - assert 1 == 0
+ +  where 1 = <Result SystemExit(1)>.exit_code
+======================== 33 failed, 103 passed in 2.38s ========================
+```
+### Additional context
+
+_No response_
+
+### System metadata
+```
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.15.10-asahi, NixOS, 25.11 (Xantusia), 25.11pre880095.5e2a59a5b1a8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/c1fa8wjqki6ki11wsqzjwwvl34mqgqkh-nixos/nixos`
+```
+### Notify maintainers
+
+@sikmir @GaetanLepage
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/455652
