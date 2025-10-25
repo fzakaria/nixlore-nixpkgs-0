@@ -1,103 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.fenics-dolfinx: 0.9.0.post1 -> 0.10.0.post1
-Date: Fri, 24 Oct 2025 23:59:33 +0000
-Message-ID: <454312.c3445275118@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 00:00:13 +0000
+Message-ID: <454312.r3379219357@nixpkgs.nixlore.dev>
 In-Reply-To: <454312@nixpkgs.nixlore.dev>
 References: <454312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454312#issuecomment-3445275118
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454312#pullrequestreview-3379219357
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 454312`
-Commit: [`e3c7cc511b82cf28447250c7606ec3eea90e3aa1`](https://github.com/NixOS/nixpkgs/commit/e3c7cc511b82cf28447250c7606ec3eea90e3aa1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3c7cc511b82cf28447250c7606ec3eea90e3aa1..pull/454312/head))
-Merge: [`f43e79726b275548a9a4ea501a46669c1e0ebbab`](https://github.com/NixOS/nixpkgs/commit/f43e79726b275548a9a4ea501a46669c1e0ebbab)
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/18794308759
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- dolfinx
-- python312Packages.fenics-basix
-- python312Packages.fenics-basix.dist
-- python312Packages.fenics-dolfinx
-- python312Packages.fenics-dolfinx.dist
-- python312Packages.fenics-ffcx
-- python312Packages.fenics-ffcx.dist
-- python312Packages.slepc4py
-- python313Packages.fenics-basix
-- python313Packages.fenics-basix.dist
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ffcx.dist
-- python313Packages.slepc4py
-- slepc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- dolfinx
-- python312Packages.fenics-basix
-- python312Packages.fenics-basix.dist
-- python312Packages.fenics-dolfinx
-- python312Packages.fenics-dolfinx.dist
-- python312Packages.fenics-ffcx
-- python312Packages.fenics-ffcx.dist
-- python312Packages.slepc4py
-- python313Packages.fenics-basix
-- python313Packages.fenics-basix.dist
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ffcx.dist
-- python313Packages.slepc4py
-- slepc
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.fenics-basix
-- python312Packages.fenics-basix.dist
-- python312Packages.fenics-ffcx
-- python312Packages.fenics-ffcx.dist
-- python313Packages.fenics-basix
-- python313Packages.fenics-basix.dist
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ffcx.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 16 packages built:
-
-- dolfinx
-- python312Packages.fenics-basix
-- python312Packages.fenics-basix.dist
-- python312Packages.fenics-dolfinx
-- python312Packages.fenics-dolfinx.dist
-- python312Packages.fenics-ffcx
-- python312Packages.fenics-ffcx.dist
-- python312Packages.slepc4py
-- python313Packages.fenics-basix
-- python313Packages.fenics-basix.dist
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ffcx.dist
-- python313Packages.slepc4py
-- slepc
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
