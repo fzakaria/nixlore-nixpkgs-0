@@ -1,51 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripes: fix build with cmake4
-Date: Sat, 25 Oct 2025 12:59:18 +0000
-Message-ID: <455527.c3446676153@nixpkgs.nixlore.dev>
-In-Reply-To: <455527@nixpkgs.nixlore.dev>
-References: <455527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2025.10.07-1 -> 2025.10.23-22
+Date: Sat, 25 Oct 2025 13:00:02 +0000
+Message-ID: <455426.r3379966790@nixpkgs.nixlore.dev>
+In-Reply-To: <455426@nixpkgs.nixlore.dev>
+References: <455426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455527#issuecomment-3446676153
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455426#pullrequestreview-3379966790
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Works
 
-Command: `nixpkgs-review pr 455527`
-Commit: [`a177cbb0457f77b305a8d62016dbabca5123d411`](https://github.com/NixOS/nixpkgs/commit/a177cbb0457f77b305a8d62016dbabca5123d411) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a177cbb0457f77b305a8d62016dbabca5123d411..pull/455527/head))
-Merge: [`b61b0ace6873b7251550f3a57d70bebc4729bc61`](https://github.com/NixOS/nixpkgs/commit/b61b0ace6873b7251550f3a57d70bebc4729bc61)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18803278764
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ripes
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ripes
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- ripes
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- ripes
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
