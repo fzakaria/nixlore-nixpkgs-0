@@ -1,76 +1,90 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.setuptools-dso: cleanup, skip failing test on darwin
-Date: Sat, 25 Oct 2025 19:14:38 +0000
-Message-ID: <455612.patch.93ed0a8ab3e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.tilequant: fix build, cleanup
+Date: Sat, 25 Oct 2025 19:14:39 +0000
+Message-ID: <455612.patch.ff7d6c7e4d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <455612@nixpkgs.nixlore.dev>
 References: <455612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455612/commits/93ed0a8ab3e79bf2b8ca3164614cfeb3b5221520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455612/commits/ff7d6c7e4d5cf68bd872a030942cc23514df6d05
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/setuptools-dso/default.nix | 30 +++++++++++++------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+ .../python-modules/tilequant/default.nix      | 35 +++++++++++--------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools-dso/default.nix b/pkgs/development/python-modules/setuptools-dso/default.nix
-index 62244825237e..5c33d1fd89b8 100644
---- a/pkgs/development/python-modules/setuptools-dso/default.nix
-+++ b/pkgs/development/python-modules/setuptools-dso/default.nix
-@@ -1,10 +1,15 @@
+diff --git a/pkgs/development/python-modules/tilequant/default.nix b/pkgs/development/python-modules/tilequant/default.nix
+index 0d5816150f96..15e879c0f5f4 100644
+--- a/pkgs/development/python-modules/tilequant/default.nix
++++ b/pkgs/development/python-modules/tilequant/default.nix
+@@ -1,13 +1,16 @@
  {
    lib,
-+  stdenv,
    buildPythonPackage,
--  fetchPypi,
 +  fetchFromGitHub,
 +
 +  # build-system
 +  setuptools,
++  setuptools-dso,
 +
-+  # tests
-   nose2,
-   pytestCheckHook,
++  # dependencies
+   click,
+-  fetchPypi,
+   ordered-set,
+   pillow,
+-  pythonOlder,
 -  setuptools,
+-  setuptools-dso,
+   sortedcollections,
  }:
  
- buildPythonPackage rec {
-@@ -12,10 +17,11 @@ buildPythonPackage rec {
-   version = "2.12.2";
+@@ -16,19 +19,23 @@ buildPythonPackage rec {
+   version = "1.2.0";
    pyproject = true;
  
+-  disabled = pythonOlder "3.9";
+-
 -  src = fetchPypi {
--    pname = "setuptools_dso";
--    inherit version;
--    hash = "sha256-evt2+T0Tzp2iRQJnbY8tTbw9o1xiRflfJ9+fp0RQeaQ=";
+-    inherit pname version;
+-    hash = "sha256-0i7brL/hn8SOj3q/rpOcOQ9QW/4Mew2fr0Y42k4K9UI=";
 +  src = fetchFromGitHub {
-+    owner = "epics-base";
-+    repo = "setuptools_dso";
++    owner = "SkyTemple";
++    repo = "tilequant";
 +    tag = version;
-+    hash = "sha256-YYm3mTA443vcD/4vHa7EgPzvDDzBic64NWWJDQYQHKs=";
++    # Fetch tilequant source files
++    fetchSubmodules = true;
++    hash = "sha256-MgyKLwVdL2DRR8J88q7Q57rQiX4FTOlQ5rTY3UuhaJM=";
    };
  
-   build-system = [ setuptools ];
-@@ -25,10 +31,16 @@ buildPythonPackage rec {
-     pytestCheckHook
+-  pythonRelaxDeps = [ "pillow" ];
+-
+   build-system = [
+     setuptools
++    setuptools-dso
    ];
  
--  meta = with lib; {
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # distutils.compilers.C.errors.CompileError: command '/nix/store/...-clang-wrapper-21.1.2/bin/clang' failed with exit code 1
-+    # fatal error: 'string' file not found
-+    "test_cxx"
++  pythonRelaxDeps = [
++    "click"
 +  ];
-+
+   dependencies = [
+     click
+     ordered-set
+@@ -41,12 +48,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "tilequant" ];
+ 
+-  meta = with lib; {
 +  meta = {
-     description = "Setuptools extension for building non-Python Dynamic Shared Objects";
-     homepage = "https://github.com/mdavidsaver/setuptools_dso";
--    license = licenses.bsd3;
+     description = "Tool for quantizing image colors using tile-based palette restrictions";
+     homepage = "https://github.com/SkyTemple/tilequant";
+     changelog = "https://github.com/SkyTemple/tilequant/releases/tag/${version}";
+-    license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ marius851000 ];
-+    license = lib.licenses.bsd3;
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ marius851000 ];
+     mainProgram = "tilequant";
    };
  }
