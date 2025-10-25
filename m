@@ -1,20 +1,15 @@
-From: "adeci" <adeci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit, fetchFromGitHub: preserve attributes through overrideAttrs
-Date: Sat, 25 Oct 2025 20:43:34 +0000
-Message-ID: <455637.c3447757708@nixpkgs.nixlore.dev>
-In-Reply-To: <455637@nixpkgs.nixlore.dev>
-References: <455637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: remove broken run-program test
+Date: Sat, 25 Oct 2025 20:45:04 +0000
+Message-ID: <455569.merged.1761425104@nixpkgs.nixlore.dev>
+In-Reply-To: <455569@nixpkgs.nixlore.dev>
+References: <455569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455637#issuecomment-3447757708
-X-GitHub-Login: adeci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455569
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 455637`
-Commit: `6c039d2d2d5a1c8aa25d216b968010aed17c7d0c`
+Merged into staging as 2f4afc6ca0d42aafb1942ddbae47a0a5a8d31918.
