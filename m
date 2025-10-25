@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sgt-puzzles: 20251011.d928126 -> 20251021.790f585
-Date: Sat, 25 Oct 2025 01:42:32 +0000
-Message-ID: <455420.patch.192864ec3e94@nixpkgs.nixlore.dev>
-In-Reply-To: <455420@nixpkgs.nixlore.dev>
-References: <455420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] opencolorio_1: fix build with cmake4, yaml-cpp_0_3: init at 0.3.0
+Date: Sat, 25 Oct 2025 01:43:20 +0000
+Message-ID: <455325.c3445447105@nixpkgs.nixlore.dev>
+In-Reply-To: <455325@nixpkgs.nixlore.dev>
+References: <455325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455420/commits/192864ec3e946e586c3f7e0830fb12e14538a25a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455325#issuecomment-3445447105
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sg/sgt-puzzles/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you! I just noticed that `opencolorio_1` is broken.
 
-diff --git a/pkgs/by-name/sg/sgt-puzzles/package.nix b/pkgs/by-name/sg/sgt-puzzles/package.nix
-index d4922c96a5b9..e4f2f026b5eb 100644
---- a/pkgs/by-name/sg/sgt-puzzles/package.nix
-+++ b/pkgs/by-name/sg/sgt-puzzles/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sgt-puzzles";
--  version = "20251011.d928126";
-+  version = "20251021.790f585";
- 
-   src = fetchurl {
-     url = "http://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-${finalAttrs.version}.tar.gz";
--    hash = "sha256-/Iazd5voyNRocz68qILv5NoytZehKFX40a2vr+7YKqE=";
-+    hash = "sha256-4EZgFswP0oqjS0OZbkyTHCs7dKm2PgUKpsJWssQAvQ4=";
-   };
- 
-   sgt-puzzles-menu = fetchurl {
+However, since `djv` is the only package depending on `opencolorio_1`, and it already [supports `opencolorio v2.4.2` in `v3.2.0`][1], would it make sense to bump `djv` and drop `opencolorio_1`?
+
+cc @blitz as the maintainer of `djv`
+
+[1]: https://github.com/darbyjohnston/DJV/blob/22efbdbbb43b2746b7c91b0d8d8354d1f55d14ea/ChangeLog.md?plain=1#L6
