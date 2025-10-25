@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melange: 0.31.6 -> 0.31.8
-Date: Fri, 24 Oct 2025 23:24:42 +0000
-Message-ID: <452040.merged.1761348282@nixpkgs.nixlore.dev>
-In-Reply-To: <452040@nixpkgs.nixlore.dev>
-References: <452040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_6: 6.1.2 -> 6.1.3; ffmpeg_7: 7.1.1 -> 7.1.2
+Date: Sat, 25 Oct 2025 04:33:07 +0000
+Message-ID: <452038.c3445790456@nixpkgs.nixlore.dev>
+In-Reply-To: <452038@nixpkgs.nixlore.dev>
+References: <452038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452040
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452038#issuecomment-3445790456
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 939f79160abeeb6e0f03c095b6d0712d7da50e81.
+These are security releases but we already backported most of the cve's from what i can tell will merge this now to get it into the next staging-next cycle.
