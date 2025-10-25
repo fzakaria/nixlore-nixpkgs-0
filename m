@@ -1,48 +1,48 @@
 From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] monaspace: refactor variants into separate packages
-Date: Sat, 25 Oct 2025 06:08:01 +0000
-Message-ID: <452315.rc2462599540@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 06:20:42 +0000
+Message-ID: <452315.rc2462605517@nixpkgs.nixlore.dev>
 In-Reply-To: <452315.patch.8c5e02a568ec@nixpkgs.nixlore.dev>
 References: <452315@nixpkgs.nixlore.dev> <452315.patch.8c5e02a568ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452315#discussion_r2462599540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452315#discussion_r2462605517
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monaspace/package.nix b/pkgs/by-name/mo/monaspace/package.nix
-> @@ -58,4 +33,35 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/mo/monaspace/fonts.toml b/pkgs/by-name/mo/monaspace/fonts.toml
+> @@ -0,0 +1,26 @@
 > [...]
-> +      value = makeFont font;
-> +    }))
-> +    lib.listToAttrs
-> +  ];
-> +in
-> +makePackages.static.overrideAttrs (old: {
-> +  passthru = makePackages;
->  })
+> +name = "variable"
+> +destination = "truetype"
+> +
+> +[[fonts]]
+> +hash = "sha256-okhtInxOcIjS3A2w2q6f4EloMF7I8nBuD5aSreQr9bI="
+> +pname = "monaspace-nerdfonts"
+> +name = "nerdfonts"
+> +destination = "opentype"
 
-`overrideAttrs` should not be used in upstream `nixpkgs`, see [the contributing guidance for the reason why](https://github.com/NixOS/nixpkgs/tree/master/pkgs#overrideattrs-and-overridepythonattrs).
-
-
-I was not aware that `pkgs/by-name` enforced a requirement that the output of `pkgs.${name}` be a single `mkDerivation` [noted here](https://github.com/NixOS/nixpkgs-vet/blob/main/README.md#nix-evaluation-checks), I think that this is why `makePackages` likely was flagged in the CI as it is a set of derivations.
-
-
-We can use `symlinkJoin` instead. In this implementation the default behaviour is that `pkgs.monaspace` installs the `frozen` `static` and `variable` fonts, `pkgs.monaspace.woff` installs the webfont variants and individual font variants are available as `pkgs.monaspace.variant`, for example `pkgs.monaspace.frozen`. I have set it up in this way as this is the behavior the package had before.
+I think that we can be a little more succinct by adding a `fontFamily` key in the TOML and then build the `pname` in the `nix` expression instead.
 ```suggestion
-symlinkJoin {
-  pname = "monaspace";
-  inherit (fonts) version;
-  paths = builtins.attrValues noWoffFonts;
-  passthru = allFonts // {
-    woff = symlinkJoin {
-      pname = "monaspace-webfonts";
-      inherit (fonts) version;
-      paths = builtins.attrValues woffFonts;
-    };
-  };
-  inherit meta;
-}
+[[fonts]]
+hash = "sha256-H6J4InGyXabZuslywuzNYqw14zymzF90JKxa7CikOIM="
+variant = "static"
+destination = "opentype"
+
+[[fonts]]
+hash = "sha256-76YGCy9dL3cu20hxK1lUb/WaLac5bc/yCqIT7e1Z1rM="
+variant = "frozen"
+destination = "truetype"
+
+[[fonts]]
+hash = "sha256-VjRZ/IWScYuAilPgVecmT6ZpLVGOKDT61H5EvolbG+w="
+variant = "variable"
+destination = "truetype"
+
+[[fonts]]
+hash = "sha256-okhtInxOcIjS3A2w2q6f4EloMF7I8nBuD5aSreQr9bI="
+variant = "nerdfonts"
+destination = "opentype"
 ```
