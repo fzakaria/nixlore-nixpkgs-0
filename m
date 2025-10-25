@@ -1,56 +1,129 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.trezor: 0.13.10 -> 0.20.0
-Date: Sat, 25 Oct 2025 20:12:58 +0000
-Message-ID: <455630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.trezor: 0.13.10 -> 0.20.0
+Date: Sat, 25 Oct 2025 20:12:59 +0000
+Message-ID: <455630.patch.05ae75ce8df7@nixpkgs.nixlore.dev>
+In-Reply-To: <455630@nixpkgs.nixlore.dev>
+References: <455630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455630/commits/05ae75ce8df7d3e7071c5f53b85028ad798b6203
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- version update
-- upstream is going to release 0.20.0 stable soon, but let's update to dev version which fixes the build failure with python3.13 - https://github.com/NixOS/nixpkgs/issues/455538
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/trezor/default.nix         | 46 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  8 +++-
+ 2 files changed, 40 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455630
-base-commit: e4c36d855b1142982f763490244c572f880b6b77
+diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+index daaf959139f8..6b124472de72 100644
+--- a/pkgs/development/python-modules/trezor/default.nix
++++ b/pkgs/development/python-modules/trezor/default.nix
+@@ -3,53 +3,73 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  hatchling,
++  pytestCheckHook,
++  pytest-random-order,
++  # dependencies
+   click,
+   construct,
+   construct-classes,
+   cryptography,
+-  ecdsa,
++  keyring,
+   libusb1,
+   mnemonic,
++  noiseprotocol,
++  platformdirs,
+   requests,
+-  setuptools,
+   shamir-mnemonic,
+   slip10,
+   typing-extensions,
+-  trezor-udev-rules,
+-  pytestCheckHook,
++  # optional-dependencies
++  bleak,
++  pillow,
++  hidapi,
++  web3,
++  pyqt5,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "trezor";
+-  version = "0.13.10";
++  version = "0.20.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-egtq5GKN0MMaXOtRJYkY2bvdOthROIg3IlgmsijuUE8=";
++    hash = "sha256-TAmOIDFbJxZnOr3vQCgi5xiRAVmMfAPyN0ndIBDuJQQ=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     click
+     construct
+     construct-classes
+     cryptography
+-    ecdsa
++    keyring
+     libusb1
+     mnemonic
++    noiseprotocol
++    platformdirs
+     requests
+     shamir-mnemonic
+     slip10
+     typing-extensions
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [ trezor-udev-rules ];
++  ];
+ 
+-  # fix "click<8.2,>=7 not satisfied by version 8.3.1"
+-  pythonRelaxDeps = [ "click" ];
++  optional-dependencies = {
++    ble = [ bleak ];
++    extra = [ pillow ];
++    hidapi = [ hidapi ];
++    ethereum = [ web3 ];
++    qt-widgets = [ pyqt5 ];
++    # stellar = [ stellar-sdk ]; # missing in nixpkgs
++    full = lib.flatten (lib.attrValues (lib.removeAttrs optional-dependencies [ "full" ]));
++  };
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-random-order
++  ];
+ 
+   disabledTestPaths = [
+     "tests/test_stellar.py" # requires stellar-sdk
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 02cfd9bc8bbc..29e3cd02d8ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3575,7 +3575,13 @@ with pkgs;
+ 
+   trackma-qt = trackma.override { withQT = true; };
+ 
+-  trezorctl = with python3Packages; toPythonApplication trezor;
++  trezorctl =
++    with python3Packages;
++    toPythonApplication (
++      trezor.overridePythonAttrs (oldAttrs: {
++        dependencies = oldAttrs.dependencies ++ oldAttrs.optional-dependencies.full;
++      })
++    );
+ 
+   trezor-agent = with python3Packages; toPythonApplication trezor-agent;
+ 
