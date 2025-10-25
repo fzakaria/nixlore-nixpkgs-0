@@ -1,39 +1,45 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wechat: 4.1.0.34-29721 -> 4.1.2.16-30516 for darwin
-Date: Sat, 25 Oct 2025 15:24:01 +0000
-Message-ID: <455566.patch.a862063c5db7@nixpkgs.nixlore.dev>
-In-Reply-To: <455566@nixpkgs.nixlore.dev>
-References: <455566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.compton-conf: fix build with cmake4
+Date: Sat, 25 Oct 2025 15:26:49 +0000
+Message-ID: <455557.c3446836620@nixpkgs.nixlore.dev>
+In-Reply-To: <455557@nixpkgs.nixlore.dev>
+References: <455557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455566/commits/a862063c5db7c0e506b883abc0bbc8776af1624c
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455557#issuecomment-3446836620
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wechat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index 2fce20ac0308..8caaf5591dc7 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -30,14 +30,14 @@ let
-       # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin =
-         let
--          version = "4.1.0.34-29721";
-+          version = "4.1.2.16-30516";
-           version' = lib.replaceString "-" "_" version;
-         in
-         {
-           inherit version;
-           src = fetchurl {
-             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-UwQrU4uVCKnAYXFSnlIfXQbBxyR3KNn6f1Mp4bCSAZI=";
-+            hash = "sha256-aMInN9sEOfEKXrRYTcHu69hzN9iO3hJ5jLvK9D0QKwU=";
-           };
-         };
-     in
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455557`
+Commit: [`8a88da361816391180f311512703972ca4c94bca`](https://github.com/NixOS/nixpkgs/commit/8a88da361816391180f311512703972ca4c94bca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a88da361816391180f311512703972ca4c94bca..pull/455557/head))
+Merge: [`348241ec329a0e83fa27f67de2de960ec84a376a`](https://github.com/NixOS/nixpkgs/commit/348241ec329a0e83fa27f67de2de960ec84a376a)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18804892525
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lxqt.compton-conf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lxqt.compton-conf
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
