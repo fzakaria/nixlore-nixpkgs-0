@@ -1,74 +1,144 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] go-csp-collector: init at 0.0.16-unstable-2025-10-10
-Date: Sat, 25 Oct 2025 18:54:03 +0000
-Message-ID: <455610.patch.9a4f7a19e46a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/go-csp-collector: init module
+Date: Sat, 25 Oct 2025 18:54:04 +0000
+Message-ID: <455610.patch.e30ee3561943@nixpkgs.nixlore.dev>
 In-Reply-To: <455610@nixpkgs.nixlore.dev>
 References: <455610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455610/commits/9a4f7a19e46a99d2a35c28ba3b929e4d7d03f3e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455610/commits/e30ee35619434c64c699a5732589e141afebb8a8
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/go-csp-collector/package.nix | 49 ++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/go/go-csp-collector/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/monitoring/go-csp-collector.nix  | 106 ++++++++++++++++++
+ 2 files changed, 107 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/go-csp-collector.nix
 
-diff --git a/pkgs/by-name/go/go-csp-collector/package.nix b/pkgs/by-name/go/go-csp-collector/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 36ccab4792b2..5a1d97e6d296 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -990,6 +990,7 @@
+   ./services/monitoring/gitwatch.nix
+   ./services/monitoring/glances.nix
+   ./services/monitoring/glpi-agent.nix
++  ./services/monitoring/go-csp-collector.nix
+   ./services/monitoring/goss.nix
+   ./services/monitoring/grafana-image-renderer.nix
+   ./services/monitoring/grafana-reporter.nix
+diff --git a/nixos/modules/services/monitoring/go-csp-collector.nix b/nixos/modules/services/monitoring/go-csp-collector.nix
 new file mode 100644
-index 000000000000..73046b614b05
+index 000000000000..6fafbb840740
 --- /dev/null
-+++ b/pkgs/by-name/go/go-csp-collector/package.nix
-@@ -0,0 +1,49 @@
++++ b/nixos/modules/services/monitoring/go-csp-collector.nix
+@@ -0,0 +1,106 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
++  pkgs,
++  ...
 +}:
++let
++  cfg = config.services.go-csp-collector;
 +
-+buildGoModule (finalAttrs: {
-+  pname = "go-csp-collector";
-+  version = "0.0.16-unstable-2025-10-10";
++  inherit (lib)
++    boolToString
++    concatStringsSep
++    getExe
++    isBool
++    literalExpression
++    maintainers
++    mapAttrsToList
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    types
++    ;
 +
-+  src = fetchFromGitHub {
-+    owner = "jacobbednarz";
-+    repo = "go-csp-collector";
-+    rev = "a0cf22ac6d1f5c8972bf53671ba174767d2adcd5";
-+    hash = "sha256-xFvO8ZuJQ5luCDOTPHtVeb1+3VvIKSwjt2TqkxBIY58=";
++  settingsToArgs =
++    settings:
++    concatStringsSep " " (
++      mapAttrsToList (
++        name: value:
++        let
++          flag = "-${name}";
++        in
++        if isBool value then "${flag}=${boolToString value}" else "${flag} ${toString value}"
++      ) settings
++    );
++in
++{
++  meta.maintainers = with maintainers; [ stepbrobd ];
++
++  options.services.go-csp-collector = {
++    enable = mkEnableOption "go-csp-collector, a content security policy violation collector";
++
++    package = mkPackageOption pkgs "go-csp-collector" { };
++
++    settings = mkOption {
++      type = types.submodule {
++        freeformType =
++          with types;
++          attrsOf (oneOf [
++            bool
++            path
++            str
++          ]);
++
++        options = {
++          port = mkOption {
++            type = types.port;
++            description = "The port to listen on.";
++            default = 8080;
++            example = 8080;
++          };
++
++          output-format = mkOption {
++            type = types.enum [
++              "text"
++              "json"
++            ];
++            description = "Define how the violation reports are formatted for output.";
++            default = "text";
++            example = "text";
++          };
++        };
++      };
++
++      description = ''
++        Settings for go-csp-collector. See
++        <https://github.com/jacobbednarz/go-csp-collector> for supported options.
++      '';
++
++      default = { };
++
++      example = literalExpression ''
++        {
++          debug = true;
++          health-check-path = "/health";
++        }
++      '';
++    };
 +  };
 +
-+  vendorHash = "sha256-SrQahSHO5ZIkcLR3BR5CR5BTStW1pH1Ij1Eql0b3tuU=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.Rev=${finalAttrs.version}"
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 init/go-csp-collector.service $out/lib/systemd/system/go-csp-collector.service
-+
-+    substituteInPlace $out/lib/systemd/system/go-csp-collector.service \
-+      --replace-fail "/usr/local/bin/go-csp-collector" "$out/bin/go-csp-collector"
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A content security policy violation collector written in Golang";
-+    homepage = "https://github.com/jacobbednarz/go-csp-collector";
-+    changelog = "https://github.com/jacobbednarz/go-csp-collector/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    mainProgram = "go-csp-collector";
-+    maintainers = with lib.maintainers; [ stepbrobd ];
++  config = mkIf cfg.enable {
++    systemd.packages = [ cfg.package ];
++    systemd.services.go-csp-collector = {
++      description = "CSP violation collector";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      serviceConfig = {
++        ReadOnlyPaths = cfg.settings.filter-file or "";
++        ExecStart = [
++          ""
++          "${getExe cfg.package} ${settingsToArgs cfg.settings}"
++        ];
++      };
++    };
 +  };
-+})
++}
