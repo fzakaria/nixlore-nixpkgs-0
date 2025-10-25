@@ -1,62 +1,42 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cmake: drop outdated flags from setupHook
-Date: Sat, 25 Oct 2025 17:51:13 +0000
-Message-ID: <455592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cmake.setupHook: drop no-longer-helpful FIND_FRAMEWORK flag
+Date: Sat, 25 Oct 2025 17:51:14 +0000
+Message-ID: <455592.patch.d0e837dde873@nixpkgs.nixlore.dev>
+In-Reply-To: <455592@nixpkgs.nixlore.dev>
+References: <455592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455592/commits/d0e837dde8735874974db6af21076b3c37572126
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop outdated CMake flags from the setup hook.
+This was introduced in https://github.com/NixOS/nixpkgs/pull/37015,
+before the migration of Apple SDK frameworks to be included by default.
 
-The first (`CMAKE_FIND_FRAMEWORK=LAST`) is actively wrong now that we include the SDK and all its component frameworks in the Darwin stdenv by default (see #455458, which this PR supersedes).
+More specifically, it breaks anything looking for `Network.framework`
+(such as qtbase 6.10) because it will prefer `libnetwork.tbd` over the
+framework.
 
-The second (`CMAKE_POLICY_DEFAULT_CMP0025=NEW`) is just irrelevant with a `cmake_minimum_required` of 3.0 or higher (the minimum version supported by the version of CMake in nixpkgs is above this), and the policy was entirely dropped in CMake 4.0, so it can no longer even be set to the `OLD` behavior. We probably wouldn't bother removing this on its own, but since I'm causing a world-rebuild anyway, here we are.
-
-Closes #455059.
+Fixes #455059.
 Supersedes #455458.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cm/cmake/setup-hook.sh | 4 ----
+ 1 file changed, 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455592
-base-commit: 7cd973a281b4b2cfe96f746f7316fba57c62d555
+diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
+index 5e84594934f4..fe10b117dd4d 100755
+--- a/pkgs/by-name/cm/cmake/setup-hook.sh
++++ b/pkgs/by-name/cm/cmake/setup-hook.sh
+@@ -39,10 +39,6 @@ cmakeConfigurePhase() {
+     prependToVar cmakeFlags "-DCMAKE_RANLIB=$(command -v $RANLIB)"
+     prependToVar cmakeFlags "-DCMAKE_STRIP=$(command -v $STRIP)"
+ 
+-    # on macOS we want to prefer Unix-style headers to Frameworks
+-    # because we usually do not package the framework
+-    prependToVar cmakeFlags "-DCMAKE_FIND_FRAMEWORK=LAST"
+-
+     # correctly detect our clang compiler
+     prependToVar cmakeFlags "-DCMAKE_POLICY_DEFAULT_CMP0025=NEW"
+ 
