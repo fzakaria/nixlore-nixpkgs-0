@@ -1,17 +1,29 @@
-From: "b333z" <b333z@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: claude-code: Constant timeouts
-Date: Sat, 25 Oct 2025 08:04:45 +0000
-Message-ID: <453955.c3446160220@nixpkgs.nixlore.dev>
-In-Reply-To: <453955@nixpkgs.nixlore.dev>
-References: <453955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-webhook: init at 0.2.0
+Date: Sat, 25 Oct 2025 08:36:22 +0000
+Message-ID: <454040.rc2462666583@nixpkgs.nixlore.dev>
+In-Reply-To: <454040.patch.bcfb9e6fadfb@nixpkgs.nixlore.dev>
+References: <454040@nixpkgs.nixlore.dev> <454040.patch.bcfb9e6fadfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453955#issuecomment-3446160220
-X-GitHub-Login: b333z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454040#discussion_r2462666583
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen these timeouts too, I tried the claude-code over at https://github.com/numtide/nix-ai-tools and it seems OK.
+> diff --git a/pkgs/by-name/gh/gh-webhook/package.nix b/pkgs/by-name/gh/gh-webhook/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "gh-webhook";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cli";
+> +    repo = "gh-webhook";
+> +    rev = "v${finalAttrs.version}";
 
-Not sure whats different, nix-ai-tools is a slightly newer version (currently 2.0.26), and it wraps in a few more env variables, not sure if any other differences in the derivations...
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
