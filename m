@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.showkeys: init at 2025-05-24
-Date: Sat, 25 Oct 2025 20:41:29 +0000
-Message-ID: <455623.r3380233387@nixpkgs.nixlore.dev>
-In-Reply-To: <455623@nixpkgs.nixlore.dev>
-References: <455623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: remove broken run-program test
+Date: Sat, 25 Oct 2025 20:42:28 +0000
+Message-ID: <455569.c3447757147@nixpkgs.nixlore.dev>
+In-Reply-To: <455569@nixpkgs.nixlore.dev>
+References: <455569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455623#pullrequestreview-3380233387
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455569#issuecomment-3447757147
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Maybe this happens if some locale initialisation is done (which is likely in SBCL and not needed for the minimal three-liner nor probably for `env`?)
