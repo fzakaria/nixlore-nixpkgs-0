@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.table-chinese: 1.8.12 -> 1.8.14
-Date: Sat, 25 Oct 2025 18:59:36 +0000
-Message-ID: <450514.merged.1761418776@nixpkgs.nixlore.dev>
-In-Reply-To: <450514@nixpkgs.nixlore.dev>
-References: <450514@nixpkgs.nixlore.dev>
+Subject: Re: Darwin build failure: dotnet-sdk
+Date: Sat, 25 Oct 2025 19:01:53 +0000
+Message-ID: <450126.c3447336671@nixpkgs.nixlore.dev>
+In-Reply-To: <450126@nixpkgs.nixlore.dev>
+References: <450126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450514
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450126#issuecomment-3447336671
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff923dd4e40b1b4256e08fe671f9c989e1c914de.
+Looks like this has been fixed by the linked PR? Please reopen it if you're still experiencing issues.
