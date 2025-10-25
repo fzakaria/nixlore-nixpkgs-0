@@ -1,55 +1,41 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.gmpy2: try to reenable tests
-Date: Sat, 25 Oct 2025 12:26:35 +0000
-Message-ID: <455524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.gmpy2: try to reenable tests
+Date: Sat, 25 Oct 2025 12:26:36 +0000
+Message-ID: <455524.patch.718351641873@nixpkgs.nixlore.dev>
+In-Reply-To: <455524@nixpkgs.nixlore.dev>
+References: <455524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455524/commits/7183516418735ee01119a7cb02d0df4d9fc451d1
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only have a x86_64 machine, so let's see what ofBorg thinks.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/gmpy2/default.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455524
-base-commit: e9e5f61a0c5c9819a6e9f86f23688e4776184911
+diff --git a/pkgs/development/python-modules/gmpy2/default.nix b/pkgs/development/python-modules/gmpy2/default.nix
+index ff9b834ca501..33712b519afc 100644
+--- a/pkgs/development/python-modules/gmpy2/default.nix
++++ b/pkgs/development/python-modules/gmpy2/default.nix
+@@ -59,18 +59,6 @@ buildPythonPackage rec {
+     mpmath
+   ];
+ 
+-  disabledTests =
+-    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+-      # issue with some overflow logic
+-      "test_mpz_to_bytes"
+-      "test_mpz_from_bytes"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # TypeError: mpq() requires numeric or string argument
+-      # not sure why it only fails on Darwin
+-      "test_mpq_from_Decimal"
+-    ];
+-
+   pythonImportsCheck = [ "gmpy2" ];
+ 
+   passthru.tests = {
