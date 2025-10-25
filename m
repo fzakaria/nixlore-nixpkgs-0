@@ -1,167 +1,246 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.choreographer: 1.2.1 -> 1.4.0
-Date: Sat, 25 Oct 2025 03:18:04 +0000
-Message-ID: <455432.patch.a2fd3e183c4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.kaleido: 0.2.1 -> 1.5.0; python3Packages.{plotly,kaleido}-bootstrap: init to resolve bootstrap paradox
+Date: Sat, 25 Oct 2025 03:18:05 +0000
+Message-ID: <455432.patch.7150940d6e41@nixpkgs.nixlore.dev>
 In-Reply-To: <455432@nixpkgs.nixlore.dev>
 References: <455432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455432/commits/a2fd3e183c4def3fd76a4d3ba2ccc970a4b75a20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455432/commits/7150940d6e41b8c54f082b495682fd0370a045a9
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use cefsimple as the browser, overridable via the browser argument.
-
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/choreographer/default.nix  | 78 +++++++++++++++++--
- .../choreographer/headless-ozone.patch        | 11 +++
- 2 files changed, 81 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/python-modules/choreographer/headless-ozone.patch
+ .../python-modules/kaleido/default.nix        | 144 ++++++++----------
+ .../python-modules/kaleido/tests.nix          |   6 +
+ pkgs/top-level/python-packages.nix            |  13 +-
+ 3 files changed, 82 insertions(+), 81 deletions(-)
 
-diff --git a/pkgs/development/python-modules/choreographer/default.nix b/pkgs/development/python-modules/choreographer/default.nix
-index 53ecaaf6fa2d..0a227e544c27 100644
---- a/pkgs/development/python-modules/choreographer/default.nix
-+++ b/pkgs/development/python-modules/choreographer/default.nix
-@@ -1,52 +1,114 @@
+diff --git a/pkgs/development/python-modules/kaleido/default.nix b/pkgs/development/python-modules/kaleido/default.nix
+index 5875c39af2ec..03b329be7e3d 100644
+--- a/pkgs/development/python-modules/kaleido/default.nix
++++ b/pkgs/development/python-modules/kaleido/default.nix
+@@ -1,104 +1,88 @@
  {
    lib,
-+  stdenv,
+   stdenv,
+-  python,
    buildPythonPackage,
-   fetchFromGitHub,
-+  makeWrapper,
- 
-   # build-system
-   setuptools,
+   callPackage,
+-  fetchurl,
+-  autoPatchelfHook,
+-  bash,
+-  dejavu_fonts,
+-  expat,
+-  fontconfig,
+-  lato,
+-  libGL,
+-  makeWrapper,
+-  nspr,
+-  nss,
+-  sqlite,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
 +  setuptools-git-versioning,
- 
-   # dependencies
-   logistro,
-+  platformdirs,
-   simplejson,
++
++  # dependencies
++  choreographer,
++  logistro,
++  packaging,
 +
 +  # tests
 +  async-timeout,
++  hypothesis,
 +  numpy,
++  pandas,
++  plotly,
 +  pytest-asyncio,
++  pytest-timeout,
 +  pytestCheckHook,
 +
-+  browser ? cefsimple,
-+  cefsimple,
++  # Circular dependency on plotly; needs bootstrapping
++  withPlotly ? true,
  }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "choreographer";
--  version = "1.2.1";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "plotly";
-     repo = "choreographer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WjAE3UlUCiXK5DxwmZvehQQaoJRkgEE8rNJQdAyOM4Q=";
-+    hash = "sha256-CGIH3tkRX9wheZeUXA+eW4yS8Lmee6W/R0pfJySpKHQ=";
-   };
- 
-+  patches = [ ./headless-ozone.patch ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "kaleido";
+-  version = "0.2.1";
+-  format = "wheel";
++  version = "1.5.0";
++  pyproject = true;
 +
-   postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail ', "setuptools-git-versioning"' "" \
--      --replace-fail 'dynamic = ["version"]' 'version = "${finalAttrs.version}"'
-+    substituteInPlace src/choreographer/browsers/chromium.py \
-+      --replace-fail '"""Find a chromium based browser."""' \
-+                     '"""Find a chromium based browser."""
-+            return os.environ.get("BROWSER_PATH", "${placeholder "out"}/libexec/choreographer/browser")'
-   '';
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   build-system = [
-     setuptools
-+    setuptools-git-versioning
-   ];
- 
-   dependencies = [
-     logistro
-+    platformdirs
-     simplejson
-   ];
- 
-+  postInstall = ''
-+    makeWrapper ${lib.getExe browser} $out/libexec/choreographer/browser \
-+      --add-flags "--url=about:blank"
-+  '';
-+
-+  nativeCheckInputs = [
-+    async-timeout
-+    numpy
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  # No display in the build sandbox, and builders may be slow
-+  preCheck = ''
-+    substituteInPlace tests/conftest.py \
-+      --replace-fail '@pytest.fixture(params=[True, False], ids=["headless", ""])' \
-+                     '@pytest.fixture(params=[True], ids=["headless"])' \
-+      --replace-fail 'pytest.default_timeout = 24' 'pytest.default_timeout = 120'
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # Chromium's sandbox can't load the store-symlinked CEF framework; test
-+    # only --no-sandbox on macOS (how kaleido drives it anyway).
-+    substituteInPlace tests/conftest.py \
-+      --replace-fail '@pytest.fixture(params=[True, False], ids=["enable_sandbox", ""])' \
-+                     '@pytest.fixture(params=[False], ids=[""])'
-+  '';
-+
-+  disabledTests = [
-+    # Assume the browser is found by searching PATH
-+    "test_internal"
-+    "test_canary"
-+    # Require network access
-+    "test_create_and_wait"
-+    "test_navigate_and_wait"
-+  ];
-+
-   pythonImportsCheck = [ "choreographer" ];
- 
--  # Tests require running chrome
--  doCheck = false;
-+  # Browser tests can't run in the macOS build sandbox: no headless backend
-+  # (no Ozone) and CEF aborts on the sandbox-denied system appearance,
-+  # WindowServer and IOKit. Gated so it is only set when those checks run.
-+  __noChroot = stdenv.hostPlatform.isDarwin && finalAttrs.doInstallCheck;
-+
-+  passthru = {
-+    inherit browser;
++  src = fetchFromGitHub {
++    owner = "plotly";
++    repo = "Kaleido";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BXZs+gSja9E327YqsutzutUaB1NwrMDOyB2LbW5y/lM=";
 +  };
  
-   meta = {
-     description = "Devtools Protocol implementation for chrome";
-     homepage = "https://github.com/plotly/choreographer";
--    changelog = "https://github.com/plotly/choreographer/blob/${finalAttrs.src.tag}/CHANGELOG.txt";
-+    changelog = "https://github.com/plotly/choreographer/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
+-  src =
+-    {
+-      # This library is so cursed that I have to use fetchurl instead of fetchPypi. I am not happy.
+-      x86_64-linux = fetchurl {
+-        url = "https://files.pythonhosted.org/packages/py2.py3/k/kaleido/kaleido-${version}-py2.py3-none-manylinux1_x86_64.whl";
+-        hash = "sha256-qiHPG/HHj4+lCp99ReEAPDh709b+CnZ8+780S5W9w6g=";
+-      };
+-      aarch64-linux = fetchurl {
+-        url = "https://files.pythonhosted.org/packages/py2.py3/k/kaleido/kaleido-${version}-py2.py3-none-manylinux2014_aarch64.whl";
+-        hash = "sha256-hFgZhEyAgslGnZwX5CYh+/hcKyN++KhuyKhSf5i2USo=";
+-      };
+-      aarch64-darwin = fetchurl {
+-        url = "https://files.pythonhosted.org/packages/py2.py3/k/kaleido/kaleido-${version}-py2.py3-none-macosx_11_0_arm64.whl";
+-        hash = "sha256-u5pdH3EDV9XUMu4kDvZlim0STD5hCTWBe0tC2px4fAU=";
+-      };
+-    }
+-    ."${stdenv.hostPlatform.system}"
+-      or (throw "Unsupported system for ${pname}: ${stdenv.hostPlatform.system}");
++  sourceRoot = "${finalAttrs.src.name}/src/py";
+ 
+-  nativeBuildInputs = (lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ]) ++ [
+-    makeWrapper
++  build-system = [
++    setuptools
++    setuptools-git-versioning
+   ];
+-  buildInputs = [
+-    bash
+-    dejavu_fonts
+-    expat
+-    fontconfig
+-    lato
+-    libGL
+-    nspr
+-    nss
+-    sqlite
++
++  dependencies = [
++    choreographer
++    logistro
++    packaging
+   ];
+ 
+-  pythonImportsCheck = [ "kaleido" ];
++  nativeCheckInputs = [
++    async-timeout
++    hypothesis
++    pytest-asyncio
++    pytest-timeout
++    pytestCheckHook
++  ]
++  ++ lib.optionals withPlotly [
++    numpy
++    pandas
++    plotly
++  ];
+ 
+-  postInstall = ''
+-    # Expose kaleido binary
+-    mkdir -p $out/bin
+-    ln -s $out/${python.sitePackages}/kaleido/executable/bin/kaleido $out/bin/kaleido
++  doCheck = withPlotly;
+ 
+-    # Relace bundled libraries with nixpkgs-packaged libraries
+-    rm -rf $out/${python.sitePackages}/kaleido/executable/lib
+-    mkdir -p $out/${python.sitePackages}/kaleido/executable/lib
+-    ln -s ${expat}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
+-    ln -s ${nspr}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
+-    ln -s ${nss}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
+-    ln -s ${sqlite}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
++  # Rendering launches a browser that can't run in the macOS build sandbox
++  # (see choreographer). Gated so it is only set when those checks run.
++  __noChroot = stdenv.hostPlatform.isDarwin && finalAttrs.doInstallCheck;
+ 
+-    # Replace bundled font configuration with nixpkgs-packaged font configuration
+-    rm -rf $out/${python.sitePackages}/kaleido/executable/etc/fonts
+-    mkdir -p $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d
+-    ln -s ${fontconfig.out}/etc/fonts/fonts.conf $out/${python.sitePackages}/kaleido/executable/etc/fonts/
+-    ln -s ${fontconfig.out}/etc/fonts/conf.d/* $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d/
+-  ''
+-  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    # Replace bundled swiftshader with libGL
+-    rm -rf $out/${python.sitePackages}/kaleido/executable/bin/swiftshader
+-    ln -s ${libGL}/lib $out/${python.sitePackages}/kaleido/executable/bin/swiftshader
+-  '';
++  pythonImportsCheck = [ "kaleido" ];
+ 
+-  passthru.tests = lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
+-    kaleido = callPackage ./tests.nix { };
++  passthru.tests = {
++    irisplot = callPackage ./tests.nix { };
    };
-diff --git a/pkgs/development/python-modules/choreographer/headless-ozone.patch b/pkgs/development/python-modules/choreographer/headless-ozone.patch
-new file mode 100644
-index 000000000000..c4c95957ff96
---- /dev/null
-+++ b/pkgs/development/python-modules/choreographer/headless-ozone.patch
-@@ -0,0 +1,11 @@
-+--- a/src/choreographer/browsers/chromium.py
-++++ b/src/choreographer/browsers/chromium.py
-+@@ -255,6 +255,8 @@
-+             cli.append("--disable-gpu")
-+         if self.headless:
-+             cli.append("--headless")
-++            if platform.system() == "Linux":
-++                cli.append("--ozone-platform=headless")
-+         if self.proxy_server:
-+             cli.append(f"--proxy-server={self.proxy_server}")
-+         if not self.sandbox_enabled:
+ 
+   meta = {
+-    description = "Fast static image export for web-based visualization libraries with zero dependencies";
++    description = "Fast static image export for web-based visualization libraries";
+     homepage = "https://github.com/plotly/Kaleido";
+-    changelog = "https://github.com/plotly/Kaleido/releases";
+-    platforms = [
+-      "x86_64-linux"
+-      "aarch64-linux"
+-      "aarch64-darwin"
+-    ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ]; # Trust me, I'm not happy. But after literal hours of trying to reverse-engineer their build system and getting nowhere, I'll use the stupid binaries >:(
++    changelog = "https://github.com/plotly/Kaleido/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ pandapip1 ];
+   };
+-}
++})
+diff --git a/pkgs/development/python-modules/kaleido/tests.nix b/pkgs/development/python-modules/kaleido/tests.nix
+index 1b68b2a68ee9..456c48345fe8 100644
+--- a/pkgs/development/python-modules/kaleido/tests.nix
++++ b/pkgs/development/python-modules/kaleido/tests.nix
+@@ -1,5 +1,8 @@
+ {
++  stdenv,
+   runCommand,
++  makeFontsConf,
++  dejavu_fonts,
+   python,
+   plotly,
+   pandas,
+@@ -13,4 +16,7 @@ runCommand "${kaleido.pname}-tests" {
+     pandas
+     kaleido
+   ];
++  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ dejavu_fonts ]; };
++  # Rendering launches a browser that can't run in the macOS sandbox.
++  __noChroot = stdenv.hostPlatform.isDarwin;
+ } "python3 ${./tests.py}"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b9ca0ab1d53c..fe28c05ddf7a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9190,7 +9190,14 @@ self: super: with self; {
+ 
+   kaldi-native-fbank = callPackage ../development/python-modules/kaldi-native-fbank { };
+ 
+-  kaleido = callPackage ../development/python-modules/kaleido { };
++  kaleido = callPackage ../development/python-modules/kaleido {
++    plotly = plotly-bootstrap;
++  };
++
++  kaleido-bootstrap = callPackage ../development/python-modules/kaleido {
++    plotly = null;
++    withPlotly = false;
++  };
+ 
+   kalshi-python = callPackage ../development/python-modules/kalshi-python { };
+ 
+@@ -13892,6 +13899,10 @@ self: super: with self; {
+ 
+   plotly = callPackage ../development/python-modules/plotly { };
+ 
++  plotly-bootstrap = callPackage ../development/python-modules/plotly {
++    kaleido = kaleido-bootstrap;
++  };
++
+   plotnine = callPackage ../development/python-modules/plotnine { };
+ 
+   plotpy = callPackage ../development/python-modules/plotpy { };
