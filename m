@@ -1,155 +1,82 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.05] pixi-pack: 0.6.2 -> 0.7.4
-Date: Sat, 25 Oct 2025 17:53:56 +0000
-Message-ID: <455591.c3446970502@nixpkgs.nixlore.dev>
-In-Reply-To: <455591@nixpkgs.nixlore.dev>
-References: <455591@nixpkgs.nixlore.dev>
+Subject: [kernel] 6.17.3: using kernel 6.17.3 makes my system gradually slowdown/freeze over time
+Date: Sat, 25 Oct 2025 17:56:14 +0000
+Message-ID: <455594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455591#issuecomment-3446970502
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455594
+X-GitHub-Login: cronyakatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 455591  --build-args='-L'`
-Commit: [`7e7c3fd153baf67c3eca50b739f873cd309549c0`](https://github.com/NixOS/nixpkgs/commit/7e7c3fd153baf67c3eca50b739f873cd309549c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e7c3fd153baf67c3eca50b739f873cd309549c0..pull/455591/head))
-Merge: [`85309477532f28d446929a1b377906c381c3e921`](https://github.com/NixOS/nixpkgs/commit/85309477532f28d446929a1b377906c381c3e921)
+### Describe the bug
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18806417750
+Using the kernel version 6.17.3 my system will slowly overtime start becoming unresponsive/freeze. Even while rebooting the reboot process would take much longer than before.
 
----
-### `x86_64-linux`
+Reverting to using the lts kernel the issue doesn't exist, this happens with both the linuxPackages_latest and cachy os kernel using chaotic-nyx flake.
 
-  :x: 1 package failed to build:
+### Steps to reproduce
 
-- pixi-pack
+- Use latest kernel package
+- Rebuilt your derivation with it and reboot
+- Try doing something cpu heavier like rebuilding a nixos derivation
+- Enjoy your system freezing, neovim taking ages to quit, ....
 
----
+### Expected behaviour
 
-Error logs: `x86_64-linux`
+System keeps running normally over time.
 
-pixi-pack
-<pre>  uv-python@0.0.1 requires rustc 1.88
-  uv-python@0.0.1 requires rustc 1.88
-  uv-python@0.0.1 requires rustc 1.88
-  uv-redacted@0.0.1 requires rustc 1.88
-  uv-requirements-txt@0.0.1 requires rustc 1.88
-  uv-resolver@0.0.1 requires rustc 1.88
-  uv-small-str@0.0.1 requires rustc 1.88
-  uv-state@0.0.1 requires rustc 1.88
-  uv-static@0.0.1 requires rustc 1.88
-  uv-torch@0.1.0 requires rustc 1.88
-  uv-trampoline-builder@0.0.1 requires rustc 1.88
-  uv-types@0.0.1 requires rustc 1.88
-  uv-version@0.8.22 requires rustc 1.88
-  uv-virtualenv@0.0.4 requires rustc 1.88
-  uv-warnings@0.0.1 requires rustc 1.88
-  uv-workspace@0.0.1 requires rustc 1.88
-Either upgrade rustc or select compatible dependency versions with
-`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
-where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
-</pre>
+### Screenshots
 
----
-### `aarch64-linux`
+_No response_
 
-  :x: 1 package failed to build:
+### Relevant log output
 
-- pixi-pack
+```console
 
----
+```
 
-Error logs: `aarch64-linux`
+### Additional context
 
-pixi-pack
-<pre>  uv-python@0.0.1 requires rustc 1.88
-  uv-python@0.0.1 requires rustc 1.88
-  uv-python@0.0.1 requires rustc 1.88
-  uv-redacted@0.0.1 requires rustc 1.88
-  uv-requirements-txt@0.0.1 requires rustc 1.88
-  uv-resolver@0.0.1 requires rustc 1.88
-  uv-small-str@0.0.1 requires rustc 1.88
-  uv-state@0.0.1 requires rustc 1.88
-  uv-static@0.0.1 requires rustc 1.88
-  uv-torch@0.1.0 requires rustc 1.88
-  uv-trampoline-builder@0.0.1 requires rustc 1.88
-  uv-types@0.0.1 requires rustc 1.88
-  uv-version@0.8.22 requires rustc 1.88
-  uv-virtualenv@0.0.4 requires rustc 1.88
-  uv-warnings@0.0.1 requires rustc 1.88
-  uv-workspace@0.0.1 requires rustc 1.88
-Either upgrade rustc or select compatible dependency versions with
-`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
-where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
-</pre>
+This started happening after updating my flake inputs yesterday.
 
----
-### `x86_64-darwin` (sandbox = true)
+My system specs are 32gb ddr4 ram, intel core i5 14400f and geforce rtx 5060ti 16gb.
 
-  :x: 1 package failed to build:
+### System metadata
 
-- pixi-pack
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.53, NixOS, 25.11 (Xantusia), 25.11.20251019.5e2a59a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/7agp54mgffm9m1wc1kgmkm37pvy18qhf-source`
+
+### Notify maintainers
+
+
 
 ---
 
-Error logs: `x86_64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-pixi-pack
-<pre>  uv-python@0.0.1 requires rustc 1.88
-  uv-python@0.0.1 requires rustc 1.88
-  uv-python@0.0.1 requires rustc 1.88
-  uv-redacted@0.0.1 requires rustc 1.88
-  uv-requirements-txt@0.0.1 requires rustc 1.88
-  uv-resolver@0.0.1 requires rustc 1.88
-  uv-small-str@0.0.1 requires rustc 1.88
-  uv-state@0.0.1 requires rustc 1.88
-  uv-static@0.0.1 requires rustc 1.88
-  uv-torch@0.1.0 requires rustc 1.88
-  uv-trampoline-builder@0.0.1 requires rustc 1.88
-  uv-types@0.0.1 requires rustc 1.88
-  uv-version@0.8.22 requires rustc 1.88
-  uv-virtualenv@0.0.4 requires rustc 1.88
-  uv-warnings@0.0.1 requires rustc 1.88
-  uv-workspace@0.0.1 requires rustc 1.88
-Either upgrade rustc or select compatible dependency versions with
-`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
-where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
-</pre>
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- pixi-pack
-
----
-
-Error logs: `aarch64-darwin`
-
-pixi-pack
-<pre>  uv-python@0.0.1 requires rustc 1.88
-  uv-python@0.0.1 requires rustc 1.88
-  uv-python@0.0.1 requires rustc 1.88
-  uv-redacted@0.0.1 requires rustc 1.88
-  uv-requirements-txt@0.0.1 requires rustc 1.88
-  uv-resolver@0.0.1 requires rustc 1.88
-  uv-small-str@0.0.1 requires rustc 1.88
-  uv-state@0.0.1 requires rustc 1.88
-  uv-static@0.0.1 requires rustc 1.88
-  uv-torch@0.1.0 requires rustc 1.88
-  uv-trampoline-builder@0.0.1 requires rustc 1.88
-  uv-types@0.0.1 requires rustc 1.88
-  uv-version@0.8.22 requires rustc 1.88
-  uv-virtualenv@0.0.4 requires rustc 1.88
-  uv-warnings@0.0.1 requires rustc 1.88
-  uv-workspace@0.0.1 requires rustc 1.88
-Either upgrade rustc or select compatible dependency versions with
-`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
-where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
-</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/455594
