@@ -1,46 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.minify-html: 0.16.4 -> 0.18.1
-Date: Sat, 25 Oct 2025 16:58:07 +0000
-Message-ID: <455585.patch.9d31862825b7@nixpkgs.nixlore.dev>
-In-Reply-To: <455585@nixpkgs.nixlore.dev>
-References: <455585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.libqtxdg_3_12: fix build with cmake4
+Date: Sat, 25 Oct 2025 17:01:04 +0000
+Message-ID: <455582.c3446901867@nixpkgs.nixlore.dev>
+In-Reply-To: <455582@nixpkgs.nixlore.dev>
+References: <455582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455585/commits/9d31862825b732352830289b467f59a22ce8df4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455582#issuecomment-3446901867
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/minify-html/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/minify-html/default.nix b/pkgs/development/python-modules/minify-html/default.nix
-index e5c1073ebc82..61f81813dc83 100644
---- a/pkgs/development/python-modules/minify-html/default.nix
-+++ b/pkgs/development/python-modules/minify-html/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "minify-html";
--  version = "0.16.4";
-+  version = "0.18.1";
- 
-   pyproject = true;
- 
-@@ -15,12 +15,12 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "minify_html";
--    hash = "sha256-3UjI/5ZhoQNHYkAqdBGzFohnqXP4/Hiwn2foGCC2TSI=";
-+    hash = "sha256-Q5mFMO9TdwHwA6jpCLdW147/MDyGsEGpWFXikFGLp5w=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-NLPei6ajR55mLyFhsjzUpXB/TsqqeDvP8yKE74t0ufk=";
-+    hash = "sha256-K0m+rM0dcosAOl5jYdh9CSRrL/Vuk1ATWHPQJbLxvRw=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455582`
+Commit: [`e2bc41caa23ef4feb337c063a5e71e1a0008ece7`](https://github.com/NixOS/nixpkgs/commit/e2bc41caa23ef4feb337c063a5e71e1a0008ece7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e2bc41caa23ef4feb337c063a5e71e1a0008ece7..pull/455582/head))
+Merge: [`7db9c00d1597f9898c2a29cdafc578cea885ba33`](https://github.com/NixOS/nixpkgs/commit/7db9c00d1597f9898c2a29cdafc578cea885ba33)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18805727565
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- lxqt.liblxqt
+- lxqt.libqtxdg
+- lxqt.libqtxdg_3_12
+- lxqt.lxqt-about
+- lxqt.lxqt-admin
+- lxqt.lxqt-config
+- lxqt.lxqt-globalkeys
+- lxqt.lxqt-notificationd
+- lxqt.lxqt-openssh-askpass
+- lxqt.lxqt-panel
+- lxqt.lxqt-policykit
+- lxqt.lxqt-powermanagement
+- lxqt.lxqt-qtplugin
+- lxqt.lxqt-runner
+- lxqt.lxqt-session
+- lxqt.lxqt-sudo
+- lxqt.lxqt-wayland-session
+- lxqt.qps
+- lxqt.qtxdg-tools
+- lxqt.screengrab
+- lxqt.xdg-desktop-portal-lxqt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- lxqt.liblxqt
+- lxqt.libqtxdg
+- lxqt.libqtxdg_3_12
+- lxqt.lxqt-about
+- lxqt.lxqt-admin
+- lxqt.lxqt-config
+- lxqt.lxqt-globalkeys
+- lxqt.lxqt-notificationd
+- lxqt.lxqt-openssh-askpass
+- lxqt.lxqt-panel
+- lxqt.lxqt-policykit
+- lxqt.lxqt-powermanagement
+- lxqt.lxqt-qtplugin
+- lxqt.lxqt-runner
+- lxqt.lxqt-session
+- lxqt.lxqt-sudo
+- lxqt.lxqt-wayland-session
+- lxqt.qps
+- lxqt.qtxdg-tools
+- lxqt.screengrab
+- lxqt.xdg-desktop-portal-lxqt
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
