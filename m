@@ -1,15 +1,22 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add warnings to Jellyfin warning in 25.11 release notes
-Date: Sat, 25 Oct 2025 16:02:52 +0000
-Message-ID: <455289.merged.1761408172@nixpkgs.nixlore.dev>
-In-Reply-To: <455289@nixpkgs.nixlore.dev>
-References: <455289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t4kcommon: fix build with cmake4
+Date: Sat, 25 Oct 2025 16:05:18 +0000
+Message-ID: <455425.rc2462924932@nixpkgs.nixlore.dev>
+In-Reply-To: <455425.rc2462916742@nixpkgs.nixlore.dev>
+References: <455425@nixpkgs.nixlore.dev> <455425.rc2462916742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455289
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455425#discussion_r2462924932
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09cdeb36ebf9f3c9235d336b406511217a23c419.
+> diff --git a/pkgs/by-name/t4/t4kcommon/package.nix b/pkgs/by-name/t4/t4kcommon/package.nix
+> @@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+>        url = "https://salsa.debian.org/tux4kids-pkg-team/t4kcommon/raw/f7073fa384f5a725139f54844e59b57338b69dc7/debian/patches/libpng16.patch";
+>        hash = "sha256-auQ8VvOyvLE1PD2dfeHZJV+MzIt1OtUa7OcOqsXTAYI=";
+>      })
+> +    ./linebreak-fix.patch
+
+Done, thank you!
