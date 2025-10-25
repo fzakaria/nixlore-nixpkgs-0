@@ -1,37 +1,18 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "mzonski" <mzonski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ducker: init at 0.5.4
-Date: Sat, 25 Oct 2025 22:23:42 +0000
-Message-ID: <455513.c3447828694@nixpkgs.nixlore.dev>
-In-Reply-To: <455513@nixpkgs.nixlore.dev>
-References: <455513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: 2.1.0 -> 3.0.1
+Date: Sat, 25 Oct 2025 22:36:46 +0000
+Message-ID: <455317.c3447834711@nixpkgs.nixlore.dev>
+In-Reply-To: <455317@nixpkgs.nixlore.dev>
+References: <455317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455513#issuecomment-3447828694
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455317#issuecomment-3447834711
+X-GitHub-Login: mzonski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Version tests now create an empty directory with the correct package version, and the program detects Python, liquidctl, and NVML at runtime.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 455513`
-Commit: [`511e389fc40083c517c5a199c4acf7fcf9a9b77f`](https://github.com/NixOS/nixpkgs/commit/511e389fc40083c517c5a199c4acf7fcf9a9b77f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/511e389fc40083c517c5a199c4acf7fcf9a9b77f..pull/455513/head))
-Merge: [`9719f17b4f8e9b6a9f216c0a41487ae444ded130`](https://github.com/NixOS/nixpkgs/commit/9719f17b4f8e9b6a9f216c0a41487ae444ded130)
-
-Logs: https://github.com/adamperkowski/nixpkgs-review-gha/actions/runs/18809172914
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ducker
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ducker
+https://github.com/user-attachments/assets/6d7e289b-3c3d-41f7-b3f3-ebe7031bda13
+https://github.com/user-attachments/assets/b85c31ba-e900-4950-a34e-f538900b73cb
