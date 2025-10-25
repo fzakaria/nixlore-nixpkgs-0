@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.subarulink: 0.7.14 -> 0.7.15
-Date: Sat, 25 Oct 2025 18:46:37 +0000
-Message-ID: <455357.closed.1761417997@nixpkgs.nixlore.dev>
-In-Reply-To: <455357@nixpkgs.nixlore.dev>
-References: <455357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-10-08 -> 0-unstable-2025-10-24
+Date: Sat, 25 Oct 2025 18:47:58 +0000
+Message-ID: <455544.merged.1761418078@nixpkgs.nixlore.dev>
+In-Reply-To: <455544@nixpkgs.nixlore.dev>
+References: <455544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455357
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455544
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7891f3dcd91bd871cc8216ba469310002c5e4368.
