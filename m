@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.flake8-bugbear: 24.12.12 -> 25.10.21
-Date: Sat, 25 Oct 2025 05:20:13 +0000
-Message-ID: <455456.patch.fc95927c0229@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.flake8-bugbear: modernize
+Date: Sat, 25 Oct 2025 05:20:14 +0000
+Message-ID: <455456.patch.cb915ed4ff6e@nixpkgs.nixlore.dev>
 In-Reply-To: <455456@nixpkgs.nixlore.dev>
 References: <455456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455456/commits/fc95927c022999f71e92f3c97114e4dee58af053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455456/commits/cb915ed4ff6e2d51fe133c912133373190b5188c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flake8-bugbear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/flake8-bugbear/default.nix       | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
-index 6f09f07af8f2..7322c6a0a3a3 100644
+index 7322c6a0a3a3..265a76820dc5 100644
 --- a/pkgs/development/python-modules/flake8-bugbear/default.nix
 +++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
-@@ -12,7 +12,7 @@
+@@ -8,14 +8,13 @@
+   pythonOlder,
+   hypothesis,
+   hypothesmith,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
    pname = "flake8-bugbear";
--  version = "24.12.12";
-+  version = "25.10.21";
-   format = "setuptools";
+   version = "25.10.21";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "PyCQA";
-     repo = "flake8-bugbear";
-     tag = version;
--    hash = "sha256-ZMIpQUF+aXiq2NG0v19UwhWszrW/l50aJmG4YDV0+Wg=";
-+    hash = "sha256-4ZTi1w+L0M6LCB4G+OxHBnUV0f6s/JPY6tKOt1zh7So=";
+@@ -24,7 +23,9 @@ buildPythonPackage rec {
+     hash = "sha256-4ZTi1w+L0M6LCB4G+OxHBnUV0f6s/JPY6tKOt1zh7So=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     attrs
+     flake8
+   ];
+@@ -36,10 +37,12 @@ buildPythonPackage rec {
+     hypothesmith
+   ];
+ 
++  pythonImportsCheck = [ "bugbear" ];
++
+   meta = with lib; {
+     description = "Plugin for Flake8 to find bugs and design problems";
+     homepage = "https://github.com/PyCQA/flake8-bugbear";
+-    changelog = "https://github.com/PyCQA/flake8-bugbear/blob/${version}/README.rst#change-log";
++    changelog = "https://github.com/PyCQA/flake8-bugbear/blob/${src.tag}/README.rst#change-log";
+     longDescription = ''
+       A plugin for flake8 finding likely bugs and design problems in your
+       program.
