@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos-rebuild-ng: support using nix-output-monitor
-Date: Sat, 25 Oct 2025 15:26:36 +0000
-Message-ID: <455383.r3380095038@nixpkgs.nixlore.dev>
-In-Reply-To: <455383@nixpkgs.nixlore.dev>
-References: <455383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kf5gpgmepp: fix build with cmake 4
+Date: Sat, 25 Oct 2025 15:35:40 +0000
+Message-ID: <455245.rc2462914448@nixpkgs.nixlore.dev>
+In-Reply-To: <455245@nixpkgs.nixlore.dev>
+References: <455245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455383#pullrequestreview-3380095038
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455245#discussion_r2462914448
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, does this support `--target-host` and `--build-host` ? I don't think it is necessarily a blocker to not support them, but if we don't support we need to at least document this somewhere.
+> diff --git a/pkgs/development/libraries/kf5gpgmepp/cmake-minimum-required.patch b/pkgs/development/libraries/kf5gpgmepp/cmake-minimum-required.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/CMakeLists.txt
+> ++++ b/CMakeLists.txt
+> +@@ -1,6 +1,6 @@
+> +-cmake_minimum_required(VERSION 2.8.12)
+> ++cmake_minimum_required(VERSION 3.10)
+> + 
+> +-project(Gpgmepp)
+> ++project(Gpgmepp VERSION 16.08.3)
+
+If the package is updated in the future without a cmake fix, will this cause an incorrect version to appear anywhere?
