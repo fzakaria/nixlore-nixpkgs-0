@@ -1,92 +1,51 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] m1n1: add option to build with chainloading support
-Date: Sat, 25 Oct 2025 17:18:38 +0000
-Message-ID: <455587.patch.9be1d6b9063f@nixpkgs.nixlore.dev>
-In-Reply-To: <455587@nixpkgs.nixlore.dev>
-References: <455587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mt32emu-smf2wav: fix build with cmake4
+Date: Sat, 25 Oct 2025 17:19:17 +0000
+Message-ID: <455586.c3446914194@nixpkgs.nixlore.dev>
+In-Reply-To: <455586@nixpkgs.nixlore.dev>
+References: <455586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455587/commits/9be1d6b9063f3821365c80cd20e9037d4c1ed230
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455586#issuecomment-3446914194
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jasi <normalcea@posteo.net>
----
- pkgs/by-name/m1/m1n1/package.nix | 37 +++++++++++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
-index 960f27cef605..052c7e694266 100644
---- a/pkgs/by-name/m1/m1n1/package.nix
-+++ b/pkgs/by-name/m1/m1n1/package.nix
-@@ -7,8 +7,30 @@
-   python3Packages,
-   nix-update-script,
-   nixos-icons,
-+  buildPackages,
-   customLogo ? "${nixos-icons}/share/icons/hicolor/256x256/apps/nix-snowflake.png",
-+  withChainloading ? false,
- }:
-+
-+let
-+  stdenvOpts = {
-+    targetPlatform.system = "aarch64-none-elf";
-+    targetPlatform.rust.rustcTarget = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-none-softfloat";
-+    targetPlatform.rust.rustcTargetSpec = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-none-softfloat";
-+  };
-+  rust = buildPackages.rust.override {
-+    stdenv = lib.recursiveUpdate buildPackages.stdenv stdenvOpts;
-+  };
-+  rustPackages = rust.packages.stable.overrideScope (
-+    f: p: {
-+      rustc-unwrapped = p.rustc-unwrapped.override {
-+        stdenv = lib.recursiveUpdate p.rustc-unwrapped.stdenv stdenvOpts;
-+      };
-+    }
-+  );
-+  rustPlatform = buildPackages.makeRustPlatform rustPackages;
-+
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "m1n1";
-   version = "1.5.2";
-@@ -17,9 +39,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "AsahiLinux";
-     repo = "m1n1";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/TQpR/3OUM4OIrfv6cBgZigyLR0VKw6Rd1v9465wy3o=";
-+    hash = "sha256-rxop5r+EVXnp1OVkGT6MUwcl6yNTJxJSJuruZiaou7g=";
-+    fetchSubmodules = true;
-   };
- 
-+  cargoVendorDir = ".";
-+
-   postPatch = lib.optionalString (customLogo != null) ''
-     magick ${customLogo} -resize 128x128 data/custom_128.png
-     magick ${customLogo} -resize 256x256 data/custom_256.png
-@@ -27,6 +52,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     imagemagick
-+  ]
-+  ++ lib.optionals withChainloading [
-+    rustPackages.rustc
-+    rustPackages.cargo
-+    rustPlatform.cargoSetupHook
-   ];
- 
-   postConfigure = ''
-@@ -40,8 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
-   makeFlags = [
-     "ARCH=${stdenv.cc.targetPrefix}"
-     "RELEASE=1"
--    (lib.optionalString (customLogo != null) "LOGO=custom")
--  ];
-+  ]
-+  ++ lib.optional (customLogo != null) "LOGO=custom"
-+  ++ lib.optional withChainloading "CHAINLOADING=1";
- 
-   enableParallelBuilding = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455586`
+Commit: [`11bc0ce89c63294555b44ab7f5a39d36954b48b4`](https://github.com/NixOS/nixpkgs/commit/11bc0ce89c63294555b44ab7f5a39d36954b48b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11bc0ce89c63294555b44ab7f5a39d36954b48b4..pull/455586/head))
+Merge: [`a294c22a855a19f4a048b519d40c1e180f6d5e45`](https://github.com/NixOS/nixpkgs/commit/a294c22a855a19f4a048b519d40c1e180f6d5e45)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18806015369
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mt32emu-smf2wav
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mt32emu-smf2wav
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mt32emu-smf2wav
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mt32emu-smf2wav
