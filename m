@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p3x-onenote: 2025.10.101 -> 2025.10.103
-Date: Sat, 25 Oct 2025 04:36:44 +0000
-Message-ID: <455446.patch.adc2205fb40f@nixpkgs.nixlore.dev>
-In-Reply-To: <455446@nixpkgs.nixlore.dev>
-References: <455446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] linux_xanmod: Sync config with upstream
+Date: Sat, 25 Oct 2025 04:39:10 +0000
+Message-ID: <455447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455446/commits/adc2205fb40fd8310c63d5b2be2fe7ea79ec52d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/p3/p3x-onenote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #453485.
 
-diff --git a/pkgs/by-name/p3/p3x-onenote/package.nix b/pkgs/by-name/p3/p3x-onenote/package.nix
-index f6db91c7c2cb..61277ca37b5b 100644
---- a/pkgs/by-name/p3/p3x-onenote/package.nix
-+++ b/pkgs/by-name/p3/p3x-onenote/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "p3x-onenote";
--  version = "2025.10.101";
-+  version = "2025.10.103";
- 
-   plat =
-     {
-@@ -22,7 +22,7 @@ let
-     {
-       aarch64-linux = "sha256-FB6+0Ze3d/6QETgtMtc6GztnPdSy5s7k67qsAtFdsyM=";
-       armv7l-linux = "sha256-Q45tfcGrNjd9wXt+VhXhaHrC4w68lRUIuB4cJSW5NDE=";
--      x86_64-linux = "sha256-h2U9EctjyM4FlVe/pPMWugCIe9tQ4Av4/HOcWWSUNEI=";
-+      x86_64-linux = "sha256-sDzwEhoPEfa21zBwD0IYoRdz4VHeTSUL0biHbbWE+Dc=";
-     }
-     .${stdenv.hostPlatform.system};
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455447
+base-commit: 810ffa7c371a24bdc286cdf322e1ebcf4b196b6b
