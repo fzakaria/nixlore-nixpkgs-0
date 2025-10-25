@@ -1,15 +1,34 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin: 12.2.1 -> 12.3.3
-Date: Sat, 25 Oct 2025 17:29:31 +0000
-Message-ID: <455560.merged.1761413371@nixpkgs.nixlore.dev>
-In-Reply-To: <455560@nixpkgs.nixlore.dev>
-References: <455560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pygls_2: init at 2.0.0
+Date: Sat, 25 Oct 2025 17:31:36 +0000
+Message-ID: <455573.c3446924771@nixpkgs.nixlore.dev>
+In-Reply-To: <455573@nixpkgs.nixlore.dev>
+References: <455573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455560
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455573#issuecomment-3446924771
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56cafe1b0aa72e32021f04719bd8795569fe16c7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455573`
+Commit: `f9d33109fe11e5c391669286b6c37c86e673a90f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pygls_1
+- python312Packages.pygls_1.dist
+- python312Packages.pygls_2
+- python312Packages.pygls_2.dist
+- python313Packages.pygls_1
+- python313Packages.pygls_1.dist
+- python313Packages.pygls_2
+- python313Packages.pygls_2.dist
