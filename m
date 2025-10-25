@@ -1,22 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/niri: add xwayland-satellite option
-Date: Sat, 25 Oct 2025 12:21:19 +0000
-Message-ID: <442948.r3379936867@nixpkgs.nixlore.dev>
-In-Reply-To: <442948@nixpkgs.nixlore.dev>
-References: <442948@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 12:48:28 +0000
+Message-ID: <442948.rc2462766692@nixpkgs.nixlore.dev>
+In-Reply-To: <442948.patch.71ba0309fafb@nixpkgs.nixlore.dev>
+References: <442948@nixpkgs.nixlore.dev> <442948.patch.71ba0309fafb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442948#pullrequestreview-3379936867
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442948#discussion_r2462766692
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 12 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 6b7b79b01de1a77e208fcb9994ddf01e1d981676 4ceb0f3396dd72295e6fbc3f07ab268d1658f969
-  git push --force-with-lease
-  ```
+> diff --git a/nixos/modules/programs/wayland/niri/xwayland-satellite.nix b/nixos/modules/programs/wayland/niri/xwayland-satellite.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +}:
+> +let
+> +  cfg = config.programs.niri.xwayland-satellite;
+> +in
+> +{
+> +  options.programs.niri.xwayland-satellite = {
+> +    enable = lib.mkEnableOption "xwayland-satellite for Niri" // {
+> +      default = true;
+
+Will this install `xwayland-satellite` for *everyone* even if they don't have niri enabled? 🤔
+
+or should it be `config.programs.niri.enable`
