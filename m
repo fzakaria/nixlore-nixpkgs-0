@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hyprfreeze: init at 1.2.0
-Date: Sat, 25 Oct 2025 10:15:05 +0000
-Message-ID: <454367.rc2462705413@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 10:22:54 +0000
+Message-ID: <454367.rc2462708067@nixpkgs.nixlore.dev>
 In-Reply-To: <454367.rc2462353263@nixpkgs.nixlore.dev>
 References: <454367@nixpkgs.nixlore.dev> <454367.rc2462353263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454367#discussion_r2462705413
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454367#discussion_r2462708067
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,5 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-no need to add it to all-packages.nix
+Note on this, all by-name packages are included by default.
+And there is no need for this parameter passed in, if you need a newer version of gcc, just use it in the package itself.
