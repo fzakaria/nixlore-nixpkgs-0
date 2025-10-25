@@ -1,27 +1,27 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steel-language-server: init at 0-unstable-2026-01-15
-Date: Sat, 25 Oct 2025 12:40:12 +0000
-Message-ID: <452978.rc2462760679@nixpkgs.nixlore.dev>
-In-Reply-To: <452978.rc2441099722@nixpkgs.nixlore.dev>
-References: <452978@nixpkgs.nixlore.dev> <452978.rc2441099722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dragonflydb: 0.1.0 -> 1.34.2
+Date: Sat, 25 Oct 2025 13:10:29 +0000
+Message-ID: <452792.rc2462783486@nixpkgs.nixlore.dev>
+In-Reply-To: <452792.patch.3974c53827d1@nixpkgs.nixlore.dev>
+References: <452792@nixpkgs.nixlore.dev> <452792.patch.3974c53827d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452978#discussion_r2462760679
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452792#discussion_r2462783486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/steel-language-server/package.nix b/pkgs/by-name/st/steel-language-server/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/by-name/cr/croncpp/package.nix b/pkgs/by-name/cr/croncpp/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    "--package"
-> +    "steel-language-server"
-> +  ];
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-SBjNzy54OGEMemBp+c1gaH90Dc7ySL915z4E64cBWTI=";
+> +  };
 > +
-> +  doCheck = false;
+> +  nativeBuildInputs = [ cmake ];
 > +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/steel-language-server --set-default STEEL_HOME "${steel}/lib/steel"
+> +  meta = with lib; {
+> +    description = "A C++11/14/17 header-only cross-platform library for handling CRON expressions";
 
-it is used by the installer itself, you can add it, but it probably can't be used in an non-fhs environment I think
+Description should not start with an A
