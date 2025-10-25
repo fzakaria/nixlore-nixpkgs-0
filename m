@@ -1,29 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.sws12500: init at 1.6.6
-Date: Sat, 25 Oct 2025 01:34:45 +0000
-Message-ID: <454998.rc2462335081@nixpkgs.nixlore.dev>
-In-Reply-To: <454998.patch.c7b369c0084b@nixpkgs.nixlore.dev>
-References: <454998@nixpkgs.nixlore.dev> <454998.patch.c7b369c0084b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitfetch: init at 1.2.1
+Date: Sat, 25 Oct 2025 01:37:00 +0000
+Message-ID: <454978.rc2462335804@nixpkgs.nixlore.dev>
+In-Reply-To: <454978.patch.6c8c69dd58b7@nixpkgs.nixlore.dev>
+References: <454978@nixpkgs.nixlore.dev> <454978.patch.6c8c69dd58b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454998#discussion_r2462335081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454978#discussion_r2462335804
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/sws12500/package.nix b/pkgs/servers/home-assistant/custom-components/sws12500/package.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/by-name/gi/gitfetch/package.nix b/pkgs/by-name/gi/gitfetch/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +  };
+> +      ]
+> +    }"
+> +  ];
 > +
-> +  meta = with lib; {
-> +    changelog = "https://github.com/schizza/sws-12500-custom-component/releases/tag${version}";
-> +    description = "Integrates your Sencor SWS 12500 or 16600, GARNI, BRESSER weather stations seamlessly into Home Assistant";
-> +    homepage = "https://github.com/schizza/sws-12500-custom-component";
-> +    maintainers = with maintainers; [ larsianer ];
-> +    license = licenses.mit;
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A neofetch-style CLI tool for git provider statistics";
 
 ```suggestion
-    license = lib.licenses.mit;
+    description = "Neofetch-style CLI tool for git provider statistics";
 ```
