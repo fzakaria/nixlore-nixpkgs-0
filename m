@@ -1,17 +1,33 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gamma-launcher: init at 2.5
-Date: Sat, 25 Oct 2025 17:38:54 +0000
-Message-ID: <430510.c3446952609@nixpkgs.nixlore.dev>
-In-Reply-To: <430510@nixpkgs.nixlore.dev>
-References: <430510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] ubootAppleM1: init at 2025.07
+Date: Sat, 25 Oct 2025 19:06:08 +0000
+Message-ID: <430267.c3447386548@nixpkgs.nixlore.dev>
+In-Reply-To: <430267@nixpkgs.nixlore.dev>
+References: <430267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430510#issuecomment-3446952609
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430267#issuecomment-3447386548
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How'd you execute it? I made a prefix in Bottles and all the G.A.M.M.A stuff is there. I reccomend using something like caffe as a runner
+No longer interested in continuing this PR, as it seems likely that uboot asahi should stay vendored downstream for the foreseeable future. 
 
-I was using Nero-umu with the proton-cachyos runner. I'll try it with Bottles. Thanks!
+To anyone interested in running upstream uboot on their own configurations, here is the derivation needed (do note that you'll also have to modify your n-a-s distribution since this removes the `"u-boot-nodtb.bin.gz"` output (or you can add it back into this derivation).
+
+```nix
+ ubootAppleM1 = buildUBoot {
+    defconfig = "apple_m1_defconfig";
+    # Enlarges font at boot screen
+    extraConfig = ''
+      CONFIG_VIDEO_FONT_4X6=n
+      CONFIG_VIDEO_FONT_8X16=n
+      CONFIG_VIDEO_FONT_SUN12X22=n
+      CONFIG_VIDEO_FONT_16X32=y
+    '';
+    extraMeta.platforms = [ "aarch64-linux" ];
+    filesToInstall = [ "u-boot-nodtb.bin" ];
+  };
+
+```
