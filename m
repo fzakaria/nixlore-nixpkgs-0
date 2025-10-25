@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskserver: fix build with cmake4
-Date: Sat, 25 Oct 2025 20:20:40 +0000
-Message-ID: <455503.merged.1761423640@nixpkgs.nixlore.dev>
-In-Reply-To: <455503@nixpkgs.nixlore.dev>
-References: <455503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-ce: 8.0.14 -> 8.0.15
+Date: Sat, 25 Oct 2025 20:21:15 +0000
+Message-ID: <455165.merged.1761423675@nixpkgs.nixlore.dev>
+In-Reply-To: <455165@nixpkgs.nixlore.dev>
+References: <455165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455503
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455165
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbaa6f0946712b11bba2d5af21acf67f1bd3aaaf.
+Merged into master as 5de0de1b3f8c0eda0ae3221dba9fe56bee5fed01.
