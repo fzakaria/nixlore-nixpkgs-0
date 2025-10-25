@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add maintainer info and descope: init at 1.7.11
-Date: Sat, 25 Oct 2025 01:55:53 +0000
-Message-ID: <454651.rc2462343746@nixpkgs.nixlore.dev>
-In-Reply-To: <454651.patch.6ec6dfd3ddb8@nixpkgs.nixlore.dev>
-References: <454651@nixpkgs.nixlore.dev> <454651.patch.6ec6dfd3ddb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.12.0 -> 0.14.0b2
+Date: Sat, 25 Oct 2025 01:58:24 +0000
+Message-ID: <454616.c3445465890@nixpkgs.nixlore.dev>
+In-Reply-To: <454616@nixpkgs.nixlore.dev>
+References: <454616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454651#discussion_r2462343746
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454616#issuecomment-3445465890
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/descope/default.nix b/pkgs/development/python-modules/descope/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "descope" ];
-> +
-> +  # Package does not include tests in distribution
-> +  doCheck = false;
-> +
-> +  # Skip runtime dependency check - liccheck is a dev dependency
-> +  dontCheckRuntimeDeps = true;
-
-use pythonRemoveDeps
+@NickCao I'm taking this back to a draft as the checkphase is still hanging on Darwin
