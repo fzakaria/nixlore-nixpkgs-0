@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bun: running a package with `bunx` throws error
-Date: Sat, 25 Oct 2025 09:04:52 +0000
-Message-ID: <437415.closed.1761383092@nixpkgs.nixlore.dev>
-In-Reply-To: <437415@nixpkgs.nixlore.dev>
-References: <437415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.breathe: 4.35.0-unstable-2025-01-16 -> 5.0.0a5
+Date: Sat, 25 Oct 2025 10:32:00 +0000
+Message-ID: <437335.c3446544113@nixpkgs.nixlore.dev>
+In-Reply-To: <437335@nixpkgs.nixlore.dev>
+References: <437335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437415
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437335#issuecomment-3446544113
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NickCao why did you mark it as draft?
+
+EDIT: hash didn't change :(
