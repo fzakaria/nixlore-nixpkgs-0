@@ -1,128 +1,40 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.sqlframe: 3.38.2 -> 3.43.7
-Date: Sat, 25 Oct 2025 11:58:50 +0000
-Message-ID: <455516.patch.868fc39bdd45@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.narwhals: 2.6.0 -> 2.9.0
+Date: Sat, 25 Oct 2025 11:58:51 +0000
+Message-ID: <455516.patch.58727a9bc1f4@nixpkgs.nixlore.dev>
 In-Reply-To: <455516@nixpkgs.nixlore.dev>
 References: <455516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455516/commits/868fc39bdd451e0052d96ec82ff521efe45740ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455516/commits/58727a9bc1f46d70517ec3aaf110880b307231cd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/eakmanrq/sqlframe/releases/tag/v3.43.7
+Changelog: https://github.com/narwhals-dev/narwhals/releases/tag/v2.9.0
 ---
- .../python-modules/sqlframe/default.nix       | 58 ++++++++++++++-----
- 1 file changed, 44 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/narwhals/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlframe/default.nix b/pkgs/development/python-modules/sqlframe/default.nix
-index e5d4dca2f152..07c5ae20ed3e 100644
---- a/pkgs/development/python-modules/sqlframe/default.nix
-+++ b/pkgs/development/python-modules/sqlframe/default.nix
-@@ -7,16 +7,30 @@
-   setuptools-scm,
- 
-   # dependencies
-+  more-itertools,
-   prettytable,
-   sqlglot,
-   typing-extensions,
- 
--  # tests
--  databricks-sql-connector,
--  duckdb,
--  findspark,
-+  # optional-dependencies
-+  # bigquery
-   google-cloud-bigquery,
-+  google-cloud-bigquery-storage,
-+  # duckdb
-+  duckdb,
-+  pandas,
-+  # openai
-+  openai,
-+  # postgres
-+  psycopg2,
-+  # spark
-   pyspark,
-+  # databricks-sql-connector
-+  databricks-sql-connector,
-+
-+  # tests
-+  findspark,
-+  pytest-forked,
-   pytest-postgresql,
-   pytest-xdist,
-   pytestCheckHook,
-@@ -24,43 +38,59 @@
+diff --git a/pkgs/development/python-modules/narwhals/default.nix b/pkgs/development/python-modules/narwhals/default.nix
+index abb7a87dac64..9f000c226bf3 100644
+--- a/pkgs/development/python-modules/narwhals/default.nix
++++ b/pkgs/development/python-modules/narwhals/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage rec {
-   pname = "sqlframe";
--  version = "3.38.2";
-+  version = "3.43.7";
+   pname = "narwhals";
+-  version = "2.6.0";
++  version = "2.9.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "eakmanrq";
-     repo = "sqlframe";
+     owner = "narwhals-dev";
+     repo = "narwhals";
      tag = "v${version}";
--    hash = "sha256-ekDt9vsHdHhUNaQghG3EaM82FRZYdw+gaxENcurSayk=";
-+    hash = "sha256-qrKNn13wFEqvMQYzHH8T1pga1EUaVIt701p0k4eXw9c=";
+-    hash = "sha256-peD5CLp5YCLPrOmXnoezT+gAJLf7zSb0xdhV+PhC/XI=";
++    hash = "sha256-b+Y6MAt0E4XIAO7Ctr+2UDnVTkhPoN/C3WWolEPh/es=";
    };
  
--  build-system = [
--    setuptools-scm
--  ];
-+  build-system = [ setuptools-scm ];
- 
-   dependencies = [
-+    more-itertools
-     prettytable
-     sqlglot
-     typing-extensions
-   ];
- 
-+  optional-dependencies = {
-+    bigquery = [
-+      google-cloud-bigquery
-+      google-cloud-bigquery-storage
-+    ]
-+    ++ google-cloud-bigquery.optional-dependencies.pandas;
-+    duckdb = [
-+      duckdb
-+      pandas
-+    ];
-+    openai = [ openai ];
-+    pandas = [ pandas ];
-+    postgres = [ psycopg2 ];
-+    spark = [ pyspark ];
-+    databricks = [ databricks-sql-connector ];
-+  };
-+
-   pythonImportsCheck = [ "sqlframe" ];
- 
-   nativeCheckInputs = [
--    databricks-sql-connector
--    duckdb
-     findspark
--    google-cloud-bigquery
--    pyspark
-+    pytest-forked
-     pytest-postgresql
-     pytest-xdist
-     pytestCheckHook
--  ];
-+  ]
-+  ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   disabledTests = [
-     # Requires google-cloud credentials
-     # google.auth.exceptions.DefaultCredentialsErro
-     "test_activate_bigquery_default_dataset"
-+    # AttributeError: module 'sqlglot.expressions' has no attribute 'Acos'
-+    "test_unquoted_identifiers"
-   ];
- 
-   disabledTestPaths = [
+   build-system = [ hatchling ];
