@@ -1,29 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dedoc: init at 0.2.8
-Date: Sat, 25 Oct 2025 09:12:00 +0000
-Message-ID: <453352.rc2462682843@nixpkgs.nixlore.dev>
-In-Reply-To: <453352.patch.7729ef2cb3f7@nixpkgs.nixlore.dev>
-References: <453352@nixpkgs.nixlore.dev> <453352.patch.7729ef2cb3f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltspice: init at 24.1.10
+Date: Sat, 25 Oct 2025 09:18:00 +0000
+Message-ID: <453532.rc2462684657@nixpkgs.nixlore.dev>
+In-Reply-To: <453532.rc2462680627@nixpkgs.nixlore.dev>
+References: <453532@nixpkgs.nixlore.dev> <453532.rc2462680627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453352#discussion_r2462682843
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453532#discussion_r2462684657
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/dedoc/package.nix b/pkgs/by-name/de/dedoc/package.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/by-name/lt/ltspice/package.nix b/pkgs/by-name/lt/ltspice/package.nix
+> @@ -0,0 +1,94 @@
 > [...]
-> +  };
+> +    msitools
+> +    icoutils
+> +    imagemagick
+> +    copyDesktopItems
+> +  ];
 > +
-> +  cargoHash = "sha256-NrHWr+uaCxXBUy+DWO9XlAESchXuArLIbpvlua8rB+g=";
-> +
-> +  meta = {
-> +    description = "Terminal based viewer for DevDocs";
-> +    homepage = "https://github.com/toiletbril/dedoc";
-> +    license = lib.licenses.gpl3;
+> +  wine = lib.getExe wine64;
+> +  __structuredAttrs = true;
 
-```suggestion
-    license = lib.licenses.gpl3Only;
-```
+mostly because i somehow forgot i can just do a nix string interpolation directly
