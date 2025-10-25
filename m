@@ -1,41 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diesel-cli: 2.3.2 -> 2.3.3
-Date: Sat, 25 Oct 2025 22:05:49 +0000
-Message-ID: <455654.patch.86c2c5fe6855@nixpkgs.nixlore.dev>
-In-Reply-To: <455654@nixpkgs.nixlore.dev>
-References: <455654@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mercantile
+Date: Sat, 25 Oct 2025 22:10:16 +0000
+Message-ID: <455652.c3447810273@nixpkgs.nixlore.dev>
+In-Reply-To: <455652@nixpkgs.nixlore.dev>
+References: <455652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455654/commits/86c2c5fe685563e15e2d8a8f03d11dc8824981c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455652#issuecomment-3447810273
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diesel-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/di/diesel-cli/package.nix b/pkgs/by-name/di/diesel-cli/package.nix
-index 164b69372ccc..909dd6d31e9c 100644
---- a/pkgs/by-name/di/diesel-cli/package.nix
-+++ b/pkgs/by-name/di/diesel-cli/package.nix
-@@ -27,15 +27,15 @@ assert lib.assertMsg (lib.elem true [
- 
- rustPlatform.buildRustPackage rec {
-   pname = "diesel-cli";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "diesel_cli";
--    hash = "sha256-JNDFXBNmwCWpk+Lub453wS+7lVMZcdiJBmPoVAedpug=";
-+    hash = "sha256-AgPESgFLnL3jiYBP8DiWb0hLzsx5tJA+gcO/fdV5Cvo=";
-   };
- 
--  cargoHash = "sha256-qfXa6DuuhKbXCdOvhuPNx6xlDIouoDVJUMob9Fc5XgI=";
-+  cargoHash = "sha256-yco4l/4UiYnqnZZLYm3EkHmYiQJhMC2xloFg0brDfsg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Can you try to build this package from `nixpkgs-unstable`?
+Those failures have been fixed in #454113, but this PR [has not yet propagated to `nixos-unstable`](https://nixpkgs-tracker.ocfox.me/?pr=454113).
