@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubelogin-oidc: 1.34.1 -> 1.34.2
-Date: Sat, 25 Oct 2025 03:57:45 +0000
-Message-ID: <455439.patch.d21ba13bc49f@nixpkgs.nixlore.dev>
-In-Reply-To: <455439@nixpkgs.nixlore.dev>
-References: <455439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicorn-angr: fix build with cmake4
+Date: Sat, 25 Oct 2025 03:57:55 +0000
+Message-ID: <455436.c3445689548@nixpkgs.nixlore.dev>
+In-Reply-To: <455436@nixpkgs.nixlore.dev>
+References: <455436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455439/commits/d21ba13bc49f2c1eebaf5d9b9088ae5df8b9d4f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455436#issuecomment-3445689548
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubelogin-oidc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubelogin-oidc/package.nix b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-index b2ffae8d0c14..d8c4cd110a3b 100644
---- a/pkgs/by-name/ku/kubelogin-oidc/package.nix
-+++ b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubelogin";
--  version = "1.34.1";
-+  version = "1.34.2";
- 
-   src = fetchFromGitHub {
-     owner = "int128";
-     repo = "kubelogin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zAIiNpzYr4aVR4O93y9S9aiGUgeg9xlj7wFn4vh43zY=";
-+    hash = "sha256-Uk8zsOrX1mrOofl6pUCTPUye463fyCKDcK09IA6uwtw=";
-   };
- 
-   subPackages = [ "." ];
-@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
-     "-X main.version=v${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-LF6Esggl7ygC/t9lCZGzZIZtukCbMFCAo2RFLbvEnoU=";
-+  vendorHash = "sha256-WZ7tJufvgclC6xKQNXmVcf0HAmqBH9bKSu3TFzWSYdI=";
- 
-   # test all packages
-   preCheck = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455436`
+Commit: [`eeb97d3469811ac4f474544b095a7e9c6b1430bc`](https://github.com/NixOS/nixpkgs/commit/eeb97d3469811ac4f474544b095a7e9c6b1430bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eeb97d3469811ac4f474544b095a7e9c6b1430bc..pull/455436/head))
+Merge: [`06925eb42b7dd774554f7462d43629ecf202cd37`](https://github.com/NixOS/nixpkgs/commit/06925eb42b7dd774554f7462d43629ecf202cd37)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18797751465
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.unicorn-angr
+- python312Packages.unicorn-angr.dist
+- python313Packages.unicorn-angr
+- python313Packages.unicorn-angr.dist
+- unicorn-angr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.unicorn-angr
+- python312Packages.unicorn-angr.dist
+- python313Packages.unicorn-angr
+- python313Packages.unicorn-angr.dist
+- unicorn-angr
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
