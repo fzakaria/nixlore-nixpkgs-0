@@ -1,57 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud-notify_push: make extraApps.notify_push overridable
-Date: Sat, 25 Oct 2025 03:44:11 +0000
-Message-ID: <455437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud-notify_push: make extraApps.notify_push overridable
+Date: Sat, 25 Oct 2025 03:44:12 +0000
+Message-ID: <455437.patch.e1e3b04081ad@nixpkgs.nixlore.dev>
+In-Reply-To: <455437@nixpkgs.nixlore.dev>
+References: <455437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455437/commits/e1e3b04081ad109bc7075a502efd7507b8380a69
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/451501#issuecomment-3442990184
-
-closes https://github.com/NixOS/nixpkgs/pull/455371
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/nextcloud-notify_push.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455437
-base-commit: dd53d07829373e8097ab457fa2b73cc7741163c5
+diff --git a/nixos/modules/services/web-apps/nextcloud-notify_push.nix b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+index 66ad1fdc25ac..75329e9c6a4a 100644
+--- a/nixos/modules/services/web-apps/nextcloud-notify_push.nix
++++ b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+@@ -173,9 +173,7 @@ in
+       };
+       nextcloud = {
+         extraApps = {
+-          inherit (config.services.nextcloud.package.packages.apps)
+-            notify_push
+-            ;
++          notify_push = lib.mkDefault config.services.nextcloud.package.packages.apps.notify_push;
+         };
+         settings.trusted_proxies = lib.mkIf cfg.bendDomainToLocalhost [
+           "127.0.0.1"
