@@ -1,15 +1,15 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "spiwocoal" <spiwocoal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocover-cobertura: 1.3.0 -> 1.4.0
-Date: Mon, 20 Oct 2025 09:14:48 +0000
-Message-ID: <433638.closed.1760951688@nixpkgs.nixlore.dev>
-In-Reply-To: <433638@nixpkgs.nixlore.dev>
-References: <433638@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libgda5
+Date: Sat, 25 Oct 2025 19:28:25 +0000
+Message-ID: <433945.c3447651129@nixpkgs.nixlore.dev>
+In-Reply-To: <433945@nixpkgs.nixlore.dev>
+References: <433945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433638
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433945#issuecomment-3447651129
+X-GitHub-Login: spiwocoal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Why was this closed as not planned? I am experiencing the same issue.
