@@ -1,30 +1,27 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sunshine_2025.628.4510_=E2=86=92_2025.924.1?= =?utf-8?q?54138?=
-Date: Sat, 25 Oct 2025 17:43:29 +0000
-Message-ID: <445607.c3446955414@nixpkgs.nixlore.dev>
-In-Reply-To: <445607@nixpkgs.nixlore.dev>
-References: <445607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/development/compilers/llvm: use makeScopeWithSplicing
+Date: Sat, 25 Oct 2025 18:00:00 +0000
+Message-ID: <445668.rc2462973409@nixpkgs.nixlore.dev>
+In-Reply-To: <445668.rc2455293943@nixpkgs.nixlore.dev>
+References: <445668@nixpkgs.nixlore.dev> <445668.rc2455293943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445607#issuecomment-3446955414
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#discussion_r2462973409
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
-> specialisation = {
->     vfio.configuration = {
->       imports = [
->         ./vfio.nix
->       ];
->       services.ollama.enable = lib.mkForce false;
->       services.sunshine.enable = lib.mkForce false;
->     };
->   };
-> }
-> ```
-> 
-> does that interfere with sunshine?
+> diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+> @@ -59,19 +60,19 @@ let
+> [...]
+>                version
+>                patchesFn
+> +              bootBintools
+> +              bootBintoolsNoLibc
+>                ;
+> +
+> +            buildLlvmPackages = buildPackages."llvmPackages_${attrName}";
+> +            targetLlvmPackages = targetPackages."llvmPackages_${attrName}" or llvmPackages."${attrName}";
 
-that's just a [specialisation](https://wiki.nixos.org/wiki/Specialisation), basically a separate NixOS configuration for another purpose slightly different from the base one. you can ignore that for the purposes of this -- separate and not relevant.
+I’ve adjusted this. I of course forgot that `.overrideScope` does not override the spliced versions at all, which is tragic, but means that we don’t have to worry about rebuilds here. I also didn’t realize that we don’t get `__spliced` in `self`, which is tragic. But this is still slightly cleaner and simpler.
