@@ -1,34 +1,37 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] servo: use unwrapped compiler
-Date: Sun, 26 Oct 2025 08:52:41 +0000
-Message-ID: <455758.patch.334f61e9961f@nixpkgs.nixlore.dev>
-In-Reply-To: <455758@nixpkgs.nixlore.dev>
-References: <455758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmidinet: 0.9.4 -> 1.0.1
+Date: Sun, 26 Oct 2025 08:55:13 +0000
+Message-ID: <455697.c3448225699@nixpkgs.nixlore.dev>
+In-Reply-To: <455697@nixpkgs.nixlore.dev>
+References: <455697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455758/commits/334f61e9961fa3aca1c0b1af389df04d979c440f
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455697#issuecomment-3448225699
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/servo/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index c7801c7f0867..38053d55c02d 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -167,6 +167,11 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } {
-   );
-   env.NIX_LDFLAGS = lib.optionalString clangStdenv.hostPlatform.isDarwin "-L${lib.getLib clangStdenv.cc.libcxx}/lib";
- 
-+  makeFlags = lib.optionals clangStdenv.hostPlatform.isDarwin [
-+    # use unwrapped compiler
-+    "CC=${lib.getExe clangStdenv.cc.cc}"
-+  ];
-+
-   # copy resources into `$out` to be used during runtime
-   # link runtime libraries
-   postFixup = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455697`
+Commit: [`e5a05993d58bf02e4026151c0d10f49473f4182d`](https://github.com/NixOS/nixpkgs/commit/e5a05993d58bf02e4026151c0d10f49473f4182d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5a05993d58bf02e4026151c0d10f49473f4182d..pull/455697/head))
+Merge: [`93a694dba28de24f23a6b9641e69dc83103158f3`](https://github.com/NixOS/nixpkgs/commit/93a694dba28de24f23a6b9641e69dc83103158f3)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/18815635131
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qmidinet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qmidinet
