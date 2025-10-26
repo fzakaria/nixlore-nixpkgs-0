@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lune: 0.10.3 -> 0.10.4
-Date: Sat, 25 Oct 2025 21:26:12 +0000
-Message-ID: <451942.c3447778614@nixpkgs.nixlore.dev>
-In-Reply-To: <451942@nixpkgs.nixlore.dev>
-References: <451942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csdevkit: 1.50.51 -> 1.70.3
+Date: Sun, 26 Oct 2025 00:06:27 +0000
+Message-ID: <451685.r3380364296@nixpkgs.nixlore.dev>
+In-Reply-To: <451685@nixpkgs.nixlore.dev>
+References: <451685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451942#issuecomment-3447778614
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451685#pullrequestreview-3380364296
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 451942`
-Commit: `292b7d39d95d43fa80886884fd4126b0687a0aa4`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lune
+Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
