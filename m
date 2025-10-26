@@ -1,41 +1,42 @@
 From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cfn-changeset-viewer: switch to nix-update-script
-Date: Sun, 26 Oct 2025 22:37:57 +0000
-Message-ID: <456022.patch.d0066b97841d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cfn-changeset-viewer: 0.2.1 -> 0.3.6
+Date: Sun, 26 Oct 2025 22:37:58 +0000
+Message-ID: <456022.patch.48bce7652441@nixpkgs.nixlore.dev>
 In-Reply-To: <456022@nixpkgs.nixlore.dev>
 References: <456022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456022/commits/d0066b97841d06dfb24d7d22464580e5c4ef80ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456022/commits/48bce76524412f509cbe4f6d96ac9384d9c424b7
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cf/cfn-changeset-viewer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cf/cfn-changeset-viewer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/cf/cfn-changeset-viewer/package.nix b/pkgs/by-name/cf/cfn-changeset-viewer/package.nix
-index ca55f2accb1f..8a4af1eb04b1 100644
+index 8a4af1eb04b1..ec2f8037ad5c 100644
 --- a/pkgs/by-name/cf/cfn-changeset-viewer/package.nix
 +++ b/pkgs/by-name/cf/cfn-changeset-viewer/package.nix
-@@ -1,8 +1,8 @@
- {
-   buildNpmPackage,
-   fetchFromGitHub,
--  gitUpdater,
-   lib,
-+  nix-update-script,
-   versionCheckHook,
- }:
+@@ -8,16 +8,16 @@
  
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
+ buildNpmPackage rec {
+   pname = "cfn-changeset-viewer";
+-  version = "0.2.1";
++  version = "0.3.6";
  
--  passthru.updateScript = gitUpdater { };
-+  passthru.updateScript = nix-update-script { };
+   src = fetchFromGitHub {
+     owner = "trek10inc";
+     repo = "cfn-changeset-viewer";
+     tag = version;
+-    hash = "sha256-PPMmU5GMxxzBiTNAv/Rbtvkl5QK1BZjW4TJLT7xlpw4=";
++    hash = "sha256-hz1woGmJYOVGuu52DPPwkfbA49F/0hsxoAU6tiTvJx0=";
+   };
  
-   meta = {
-     description = "CLI to view the changes calculated in a CloudFormation ChangeSet in a more human-friendly way";
+-  npmDepsHash = "sha256-ICaGtofENMaAjk/KGRn8RgpMAICSttx4AIcbi1HsW8Q=";
++  npmDepsHash = "sha256-NyWZ+8ArlUCsuBN5wZA9vnuX/3HFtuI42/V1+RIKom0=";
+ 
+   dontNpmBuild = true;
+ 
