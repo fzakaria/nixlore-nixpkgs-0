@@ -1,53 +1,99 @@
-From: "Amronos" <Amronos@users.noreply.github.com>
+From: "Aarav Gupta" <aarav@spikonado.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.colcon-bash: init at 0.5.0
-Date: Sun, 26 Oct 2025 13:18:44 +0000
-Message-ID: <455850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.colcon-bash: init at 0.5.0
+Date: Sun, 26 Oct 2025 13:18:45 +0000
+Message-ID: <455850.patch.f132042c47d6@nixpkgs.nixlore.dev>
+In-Reply-To: <455850@nixpkgs.nixlore.dev>
+References: <455850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455850/commits/f132042c47d68c51d5317a8411adb590fd27c18b
 X-GitHub-Login: Amronos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix               |  6 +++
+ .../python-modules/colcon-bash/default.nix    | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colcon-bash/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455850
-base-commit: a4ebeb1064f1c397a26d4750234f832566e7c228
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bb777bcd9e45..eb49614c76f9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1466,6 +1466,12 @@
+     githubId = 37040543;
+     name = "Wroclaw";
+   };
++  amronos = {
++    email = "aarav@spikonado.com";
++    github = "Amronos";
++    githubId = 134804732;
++    name = "Aarav Gupta";
++  };
+   amuckstot30 = {
+     github = "amuckstot30";
+     githubId = 157274630;
+diff --git a/pkgs/development/python-modules/colcon-bash/default.nix b/pkgs/development/python-modules/colcon-bash/default.nix
+new file mode 100644
+index 000000000000..d90c549fc9a5
+--- /dev/null
++++ b/pkgs/development/python-modules/colcon-bash/default.nix
+@@ -0,0 +1,42 @@
++{
++  buildPythonPackage,
++  colcon,
++  fetchFromGitHub,
++  lib,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "colcon-bash";
++  version = "0.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "colcon";
++    repo = "colcon-bash";
++    tag = "${version}";
++    hash = "sha256-rdUo+aLnCkQBPwBVosPYhVZqBPXeJCKKWAv+0mQBJ8Q=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ colcon ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTestPaths = [
++    # Skip the linter tests that require additional dependencies
++    "test/test_flake8.py"
++    "test/test_spell_check.py"
++  ];
++
++  pythonImportCheck = [ "colcon_bash" ];
++
++  meta = {
++    description = "An extension for colcon-core to provide Bash scripts.";
++    homepage = "https://github.com/colcon/colcon-bash";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ amronos ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 71da13207798..6b542f1600b0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2809,6 +2809,8 @@ self: super: with self; {
+ 
+   colcon-argcomplete = callPackage ../development/python-modules/colcon-argcomplete { };
+ 
++  colcon-bash = callPackage ../development/python-modules/colcon-bash { };
++
+   colcon-cargo = callPackage ../development/python-modules/colcon-cargo { };
+ 
+   colcon-defaults = callPackage ../development/python-modules/colcon-defaults { };
