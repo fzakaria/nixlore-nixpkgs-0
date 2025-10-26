@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] wechat: 4.1.0.34-29721 -> 4.1.2.16-30516 for darwin
-Date: Sun, 26 Oct 2025 03:49:37 +0000
-Message-ID: <455589.merged.1761450577@nixpkgs.nixlore.dev>
-In-Reply-To: <455589@nixpkgs.nixlore.dev>
-References: <455589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stasis: 0.5.0 -> 0.5.1
+Date: Sun, 26 Oct 2025 03:51:54 +0000
+Message-ID: <455696.merged.1761450714@nixpkgs.nixlore.dev>
+In-Reply-To: <455696@nixpkgs.nixlore.dev>
+References: <455696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455589
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455696
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3eb3cd2ac44697add003b14d6ff598cfee28e9dd.
+Merged into master as 9515b3aa06f7c0cee66afe4210c269c9095600c2.
