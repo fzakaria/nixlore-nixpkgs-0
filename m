@@ -1,22 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghci-dap: unbreak
-Date: Sun, 26 Oct 2025 19:48:03 +0000
-Message-ID: <455973.r3381383257@nixpkgs.nixlore.dev>
-In-Reply-To: <455973@nixpkgs.nixlore.dev>
-References: <455973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: tolerate nixpkgs being read-only
+Date: Sun, 26 Oct 2025 19:50:23 +0000
+Message-ID: <455985.rc2464063177@nixpkgs.nixlore.dev>
+In-Reply-To: <455985.patch.d48bf98bcf41@nixpkgs.nixlore.dev>
+References: <455985@nixpkgs.nixlore.dev> <455985.patch.d48bf98bcf41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455973#pullrequestreview-3381383257
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455985#discussion_r2464063177
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 162 commits from the `haskell-updates` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `haskell-updates` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/haskell-updates HEAD)
-  git rebase --onto e32661f795c4a156189fe911082cc1892ea04091 a45b220940deacfd7b532342b10b7d72cfe89b99
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+> @@ -372,4 +373,5 @@ def write_version_suffix(build_flags: Args) -> None:
+>      nixpkgs_path = nix.find_file("nixpkgs", build_flags)
+>      rev = nix.get_nixpkgs_rev(nixpkgs_path)
+>      if nixpkgs_path and rev:
+> -        (nixpkgs_path / ".version-suffix").write_text(rev)
+> +        with contextlib.suppress(OSError):
+
+I would much prefer that we `logger.debug` here at least, so we have at least something in the `--debug` to understand what is happening here.
