@@ -1,27 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "rszyma" <rszyma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubyz: init at 0.4.2
-Date: Sun, 26 Oct 2025 21:09:47 +0000
-Message-ID: <455683.rc2464112537@nixpkgs.nixlore.dev>
-In-Reply-To: <455683.patch.d339134533ab@nixpkgs.nixlore.dev>
-References: <455683@nixpkgs.nixlore.dev> <455683.patch.d339134533ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pomatez: init at 1.9.0
+Date: Sun, 26 Oct 2025 21:11:07 +0000
+Message-ID: <455880.rc2464113024@nixpkgs.nixlore.dev>
+In-Reply-To: <455880.patch.5ce85efeb2c4@nixpkgs.nixlore.dev>
+References: <455880@nixpkgs.nixlore.dev> <455880.patch.5ce85efeb2c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455683#discussion_r2464112537
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455880#discussion_r2464113024
+X-GitHub-Login: rszyma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cubyz/package.nix b/pkgs/by-name/cu/cubyz/package.nix
-> @@ -0,0 +1,121 @@
+> diff --git a/pkgs/by-name/po/pomatez/package.nix b/pkgs/by-name/po/pomatez/package.nix
+> @@ -0,0 +1,124 @@
 > [...]
-> +    printf "
-> +      [Desktop Entry]
-> +      Name=Cubyz
-> +      Exec=$out/bin/Cubyz
-> +      Icon=$out/assets/cubyz/logo.png
-> +      Type=Application
-> +      Categories=Game;
-> +    " > $out/cubyz.desktop
+> +      ./0001-disable-auto-update.patch
+> +      # The current lockfile doesn't work with yarn "--offline" flag.
+> +      # The patch is just the diff after running `yarn install` on clean repo.
+> +      ./0002-fixup-yarn-offline.patch
+> +      # XXX: This enables nodeIntegration which is insecure, as it disables sandboxing.
+> +      # Pomatez upstream pins archaic electron version v18, where node integration is still allowed by default.
+> +      # Without this patch, latest electron (which we use) fails loading @pomatez/shareables node module, completely breaking rendering.
+> +      ./0003-insecure-enable-node-integration.patch
 
-You can use `copyDesktopItems` and `makeDesktopItem` to do this.
+FWIW, Pomatez is fully offline app (besides the version check that we anyway remove in the other patch). So I think it's okay to leave it like that for now?
