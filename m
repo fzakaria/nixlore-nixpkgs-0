@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_google: 7.7.0 -> 7.8.0
-Date: Sun, 26 Oct 2025 13:14:22 +0000
-Message-ID: <455848.patch.8905c2b03c9f@nixpkgs.nixlore.dev>
-In-Reply-To: <455848@nixpkgs.nixlore.dev>
-References: <455848@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_LAStools:_2.0.3_=E2=86=92_2.0.4?=
+Date: Sun, 26 Oct 2025 13:14:48 +0000
+Message-ID: <455750.r3381087947@nixpkgs.nixlore.dev>
+In-Reply-To: <455750@nixpkgs.nixlore.dev>
+References: <455750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455848/commits/8905c2b03c9fbcf58cd9911969406547de85c153
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455750#pullrequestreview-3381087947
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a9c2baab64d6..417aa366ac21 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -561,13 +561,13 @@
-     "vendorHash": "sha256-xIagZvWtlNpz5SQfxbA7r9ojAeS3CW2pwV337ObKOwU="
-   },
-   "hashicorp_google": {
--    "hash": "sha256-9PhfOOqtJWMy65aoQ1TuCpIBNYmIglHPxq2dfWvzVGM=",
-+    "hash": "sha256-ozIqR6M7E6Y6Zvw7ymdVeW49v5a2jt9axacM/0TvXc8=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-google",
--    "rev": "v7.7.0",
-+    "rev": "v7.8.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-vRvBFktCOlp8oIr3hYj5x5v6FrG6OrEbWq/mMUjLGAc="
-+    "vendorHash": "sha256-kSFeWcuoym3FJP/E/diWuafEv1sffYinAzCjZ6z7B84="
-   },
-   "hashicorp_google-beta": {
-     "hash": "sha256-S6Q1hxH67pCgB1f+bgW8tOyo5L9t8pcnhWmyMZPE/0A=",
+Upstream changelog looks good.
+
+Builds for me on `x86_64-linux`.
+
+Since it's `unfree`, will `ofborg` test it?
+
+I also built its only consumer in nixpkgs `python3Packages.cgal`:
+```
+NIXPKGS_ALLOW_UNFREE=1 NIX_PATH=nixpkgs=. nix-build --no-out-link --expr "(import <nixpkgs> {}).python3Packages.cgal.override { withLAS = true; }"
+```
+That builds and also its tests pass.
+
+I'm clicking "Merge when ready".
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
