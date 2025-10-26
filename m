@@ -1,68 +1,88 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typstfmt: drop
-Date: Sun, 26 Oct 2025 01:36:23 +0000
-Message-ID: <455686.patch.4eec07e67d7e@nixpkgs.nixlore.dev>
-In-Reply-To: <455686@nixpkgs.nixlore.dev>
-References: <455686@nixpkgs.nixlore.dev>
+Subject: homepage-dashboard: dir for images is missing
+Date: Sun, 26 Oct 2025 01:45:14 +0000
+Message-ID: <455687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455686/commits/4eec07e67d7e11c751f63686b5ecbd5f9540eb5e
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455687
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typstfmt/package.nix | 30 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 30 deletions(-)
- delete mode 100644 pkgs/by-name/ty/typstfmt/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ty/typstfmt/package.nix b/pkgs/by-name/ty/typstfmt/package.nix
-deleted file mode 100644
-index 022ca537797c..000000000000
---- a/pkgs/by-name/ty/typstfmt/package.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{
--  lib,
--  rustPlatform,
--  fetchFromGitHub,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "typstfmt";
--  version = "0.2.10";
--
--  src = fetchFromGitHub {
--    owner = "astrale-sharp";
--    repo = "typstfmt";
--    rev = version;
--    hash = "sha256-JsNaHeFYr92VdruE87dLj2kPGc9M+ww7AGiGO4Gbbr0=";
--  };
--
--  cargoHash = "sha256-sY2LLBsyRt7Zc84//WZWNq6e7Vx/TtPC/zoDF2Ug7yQ=";
--
--  meta = {
--    changelog = "https://github.com/astrale-sharp/typstfmt/blob/${src.rev}/CHANGELOG.md";
--    description = "Formatter for the Typst language";
--    homepage = "https://github.com/astrale-sharp/typstfmt";
--    license = lib.licenses.mit;
--    mainProgram = "typstfmt";
--    maintainers = with lib.maintainers; [
--      geri1701
--    ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8e4071c5bcc9..a98d9f97a0af 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1522,6 +1522,7 @@ mapAliases {
-   tt-rss-plugin-freshapi = throw "'tt-rss-plugin-freshapi' has been removed, as tt-rss was discontinued and removed"; # Added 2025-10-03
-   tvbrowser-bin = throw "'tvbrowser-bin' has been renamed to/replaced by 'tvbrowser'"; # Converted to throw 2025-10-27
-   typst-fmt = throw "'typst-fmt' has been renamed to/replaced by 'typstfmt'"; # Converted to throw 2025-10-27
-+  typstfmt = throw "'typstfmt' has been removed due to lack of upstream maintenance, consider using 'typstyle' instead"; # Added 2025-10-26
-   uade123 = throw "'uade123' has been renamed to/replaced by 'uade'"; # Converted to throw 2025-10-27
-   uae = throw "'uae' has been removed due to lack of upstream maintenance. Consider using 'fsuae' instead."; # Added 2025-06-11
-   ubuntu_font_family = throw "'ubuntu_font_family' has been renamed to/replaced by 'ubuntu-classic'"; # Converted to throw 2025-10-27
+- Unstable (25.11)
+
+### Describe the bug
+
+I want to use a [background image](https://gethomepage.dev/configs/settings/#background-image). I tried this dirs without luck:
+
+- /var/lib/homepage-dashboard
+- /etc/homepage-dashboard
+
+In all cases I can see a 404 on the web console.
+I also looked in the .nix files for homepage-dashboard and can't see other relevant dirs.
+Where must I place the image to be displayed? Is this option considered?
+
+### Steps to reproduce
+
+Put something like this:
+```
+background:
+  image: /bg.jpg
+```
+in the settings.
+
+### Expected behaviour
+
+The image is displayed
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.11-2-pve, NixOS, 25.11 (Xantusia), 25.11.20250921.554be64`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos"`
+ - nixpkgs: `not found`
+
+### Notify maintainers
+
+@parthiv-krishna 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/455687
