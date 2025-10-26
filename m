@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylint-odoo: 9.3.21 -> 9.3.22
-Date: Sun, 26 Oct 2025 23:53:51 +0000
-Message-ID: <456039.patch.3d1883b693f4@nixpkgs.nixlore.dev>
-In-Reply-To: <456039@nixpkgs.nixlore.dev>
-References: <456039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] superTuxKart: 1.4 -> 1.5
+Date: Sun, 26 Oct 2025 23:56:09 +0000
+Message-ID: <455861.rc2464176769@nixpkgs.nixlore.dev>
+In-Reply-To: <455861.rc2464110130@nixpkgs.nixlore.dev>
+References: <455861@nixpkgs.nixlore.dev> <455861.rc2464110130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456039/commits/3d1883b693f41fcc02f2bc85460399c503e5bc38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455861#discussion_r2464176769
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint-odoo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/su/superTuxKart/package.nix b/pkgs/by-name/su/superTuxKart/package.nix
+> @@ -162,17 +147,19 @@ stdenv.mkDerivation rec {
+> [...]
+> -      Kart.
+> +      Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer
+> +      with a variety of characters, tracks, and modes to play.
+> +      Our aim is to create a game that is more fun than realistic,
+> +      and provide an enjoyable experience for all ages.
+>      '';
+>      homepage = "https://supertuxkart.net/";
+>      license = lib.licenses.gpl2Plus;
 
-diff --git a/pkgs/development/python-modules/pylint-odoo/default.nix b/pkgs/development/python-modules/pylint-odoo/default.nix
-index c9a6d80ed969..6e67fa12b5ea 100644
---- a/pkgs/development/python-modules/pylint-odoo/default.nix
-+++ b/pkgs/development/python-modules/pylint-odoo/default.nix
-@@ -8,14 +8,14 @@
- }:
- buildPythonPackage rec {
-   pname = "pylint-odoo";
--  version = "9.3.21";
-+  version = "9.3.22";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "OCA";
-     repo = "pylint-odoo";
-     tag = "v${version}";
--    hash = "sha256-qNZHk8bl1mxaLzS55oV29iKGDfIKumQgME1V9PIx4vQ=";
-+    hash = "sha256-qSeDnfZCdEtXAXeAJ+mEbDH5Fbxj9ghiucwlz1mIMnI=";
-   };
- 
-   pythonRelaxDeps = [
+Oh, you're right. I think it was the case for many years. Why was it still noted as gpl2Plus?
