@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.43-hardened1 -> v6.12.50-hardened1
-Date: Sun, 26 Oct 2025 11:32:05 +0000
-Message-ID: <455563.merged.1761478325@nixpkgs.nixlore.dev>
-In-Reply-To: <455563@nixpkgs.nixlore.dev>
-References: <455563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: fix build with qt 6.10
+Date: Sun, 26 Oct 2025 11:34:29 +0000
+Message-ID: <455682.r3381019986@nixpkgs.nixlore.dev>
+In-Reply-To: <455682@nixpkgs.nixlore.dev>
+References: <455682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455563
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455682#pullrequestreview-3381019986
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 397c93784d419c96a2eba8f7b5d9c77fbc710e47.
+Approved.
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
