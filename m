@@ -1,31 +1,65 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] nixos/uwsgi: lib.filter -> lib.elem
-Date: Sun, 26 Oct 2025 11:13:22 +0000
-Message-ID: <455794.patch.17fd7f8a317b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] pomerium{,-cli}: concatMap id -> concatLists
+Date: Sun, 26 Oct 2025 11:13:23 +0000
+Message-ID: <455794.patch.c764f859060f@nixpkgs.nixlore.dev>
 In-Reply-To: <455794@nixpkgs.nixlore.dev>
 References: <455794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455794/commits/17fd7f8a317bc9c1990fd04b924ebbdc26c4b39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455794/commits/c764f859060f5672abe0a8929025e39e9aace735
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/uwsgi.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/po/pomerium-cli/package.nix | 5 ++---
+ pkgs/by-name/po/pomerium/package.nix     | 5 ++---
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/uwsgi.nix b/nixos/modules/services/web-servers/uwsgi.nix
-index 9708e769e2c0..bbcaaf874948 100644
---- a/nixos/modules/services/web-servers/uwsgi.nix
-+++ b/nixos/modules/services/web-servers/uwsgi.nix
-@@ -33,7 +33,7 @@ let
-           c.plugins or cfg.plugins;
-       plugins = unique plugins';
- 
--      hasPython3 = filter (n: n == "python3") plugins != [ ];
-+      hasPython3 = elem "python3" plugins;
-       python = if hasPython3 then cfg.package.python3 else null;
- 
-       pythonEnv = python.withPackages (c.pythonPackages or (self: [ ]));
+diff --git a/pkgs/by-name/po/pomerium-cli/package.nix b/pkgs/by-name/po/pomerium-cli/package.nix
+index f5ffc12be062..b6f83075e1c1 100644
+--- a/pkgs/by-name/po/pomerium-cli/package.nix
++++ b/pkgs/by-name/po/pomerium-cli/package.nix
+@@ -7,8 +7,7 @@
+ let
+   inherit (lib)
+     concatStringsSep
+-    concatMap
+-    id
++    concatLists
+     mapAttrsToList
+     ;
+ in
+@@ -41,7 +40,7 @@ buildGoModule rec {
+         };
+       };
+       concatStringsSpace = list: concatStringsSep " " list;
+-      mapAttrsToFlatList = fn: list: concatMap id (mapAttrsToList fn list);
++      mapAttrsToFlatList = fn: list: concatLists (mapAttrsToList fn list);
+       varFlags = concatStringsSpace (
+         mapAttrsToFlatList (
+           package: packageVars:
+diff --git a/pkgs/by-name/po/pomerium/package.nix b/pkgs/by-name/po/pomerium/package.nix
+index 29cdd4ffb67c..ac9a1a409aa9 100644
+--- a/pkgs/by-name/po/pomerium/package.nix
++++ b/pkgs/by-name/po/pomerium/package.nix
+@@ -12,8 +12,7 @@
+ let
+   inherit (lib)
+     concatStringsSep
+-    concatMap
+-    id
++    concatLists
+     mapAttrsToList
+     ;
+ in
+@@ -78,7 +77,7 @@ buildGoModule rec {
+         };
+       };
+       concatStringsSpace = list: concatStringsSep " " list;
+-      mapAttrsToFlatList = fn: list: concatMap id (mapAttrsToList fn list);
++      mapAttrsToFlatList = fn: list: concatLists (mapAttrsToList fn list);
+       varFlags = concatStringsSpace (
+         mapAttrsToFlatList (
+           package: packageVars:
