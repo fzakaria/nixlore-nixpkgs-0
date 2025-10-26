@@ -1,55 +1,162 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] murmure: init at 1.9.0
-Date: Sun, 26 Oct 2025 14:32:03 +0000
-Message-ID: <455882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] murmure: init at 1.9.0
+Date: Sun, 26 Oct 2025 14:32:04 +0000
+Message-ID: <455882.patch.e75ba88607ee@nixpkgs.nixlore.dev>
+In-Reply-To: <455882@nixpkgs.nixlore.dev>
+References: <455882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455882/commits/e75ba88607ee0181d20b2a15e72e5fec3c051abd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [Murmure](https://github.com/Kieirra/murmure), a privacy-first and free Speech-to-Text.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mu/murmure/package.nix | 137 ++++++++++++++++++++++++++++
+ 1 file changed, 137 insertions(+)
+ create mode 100644 pkgs/by-name/mu/murmure/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455882
-base-commit: 4911739d603f282332f10383f19decdb29b8d08e
+diff --git a/pkgs/by-name/mu/murmure/package.nix b/pkgs/by-name/mu/murmure/package.nix
+new file mode 100644
+index 000000000000..f45f9f8ea825
+--- /dev/null
++++ b/pkgs/by-name/mu/murmure/package.nix
+@@ -0,0 +1,137 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++
++  # patches
++  libayatana-appindicator,
++
++  # nativeBuildInputs
++  cargo-tauri,
++  nodejs,
++  pkg-config,
++  pnpm,
++  pnpmConfigHook,
++
++  # buildInputs
++  atk,
++  glib,
++  libsoup_3,
++  onnxruntime,
++  openssl,
++  pango,
++  # linux-only:
++  alsa-lib,
++  libappindicator-gtk3,
++  libx11,
++  libxi,
++  libxkbcommon,
++  libxtst,
++  webkitgtk_4_1,
++  xdotool,
++
++  # passthru
++  nix-update-script,
++}:
++
++let
++  parakeet-model = fetchzip {
++    url = "https://github.com/Kieirra/murmure-model/releases/download/1.0.0/parakeet-tdt-0.6b-v3-int8.zip";
++    hash = "sha256-rlV7mi5Y6qu/9jRWRPNBlABW8GxsvVAMCM6Ye2tVb2s=";
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "murmure";
++  version = "1.9.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Kieirra";
++    repo = "murmure";
++    tag = finalAttrs.version;
++    hash = "sha256-Yh1XWpwTKrYIPhbOqi0XGfqV+kVB/QVXX4y7Hb+iqrM=";
++  };
++
++  # The libappindicator_sys crate loads these libraries at runtime
++  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
++    substituteInPlace $cargoDepsCopy/source-registry-0/libappindicator-sys-*/src/lib.rs \
++      --replace-fail \
++        "libayatana-appindicator3.so.1" \
++        "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1" \
++  '';
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      ;
++    fetcherVersion = 3;
++    hash = "sha256-Jtd+sxpievLyNozMJW6JAHQEKA6UVPvgLEB/3Q2Pl/s=";
++  };
++
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  cargoHash = "sha256-PRp04YHkifhFY9W03IQDu9Dd8y05zd4d9o8CDySf+Nw=";
++
++  env.OPENSSL_NO_VENDOR = true;
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    nodejs
++    pkg-config
++    pnpm
++    pnpmConfigHook
++  ];
++
++  buildInputs = [
++    atk
++    glib
++    libsoup_3
++    onnxruntime
++    openssl
++    pango
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
++    libappindicator-gtk3
++    libx11
++    libxi
++    libxkbcommon
++    libxtst
++    webkitgtk_4_1
++    xdotool
++  ];
++
++  checkFlags = [
++    # Couldn't compile the test.
++    # error[E0433]: failed to resolve: use of unresolved module or unlinked crate `transcribe_rs`
++    "--skip=engine::engine::ParakeetEngine"
++    "--skip=engine::engine::ParakeetEngine::new"
++    "--skip=engine::engine::ParakeetModelParams::int8"
++    "--skip=engine::transcription_engine::TranscriptionEngine"
++    "--skip=engine::transcription_engine::TranscriptionEngine"
++  ];
++
++  postInstall = ''
++    mkdir -p $out/lib/murmure/resources
++    ln -s ${parakeet-model} $out/lib/murmure/resources/parakeet-tdt-0.6b-v3-int8
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Privacy-first and free Speech-to-Text";
++    homepage = "https://murmure.al1x-ai.com";
++    downloadPage = "https://github.com/Kieirra/murmure";
++    changelog = "https://github.com/Kieirra/murmure/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++    mainProgram = "murmure";
++  };
++})
