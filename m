@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: 2025-10-19 -> 2025-10-25
-Date: Sun, 26 Oct 2025 17:26:34 +0000
-Message-ID: <455808.r3381230583@nixpkgs.nixlore.dev>
-In-Reply-To: <455808@nixpkgs.nixlore.dev>
-References: <455808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.6.0 -> 3.6.1
+Date: Sun, 26 Oct 2025 17:27:47 +0000
+Message-ID: <455937.c3448715223@nixpkgs.nixlore.dev>
+In-Reply-To: <455937@nixpkgs.nixlore.dev>
+References: <455937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455808#pullrequestreview-3381230583
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455937#issuecomment-3448715223
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Downgrade, same as #453826. Please don't close, otherwise it will be created again.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Looks like we should fix updateScript.
