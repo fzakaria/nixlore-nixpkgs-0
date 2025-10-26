@@ -1,15 +1,16 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lact: 0.8.1 -> 0.8.2
-Date: Sun, 26 Oct 2025 09:35:36 +0000
-Message-ID: <455545.merged.1761471336@nixpkgs.nixlore.dev>
-In-Reply-To: <455545@nixpkgs.nixlore.dev>
-References: <455545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.4.1 -> 26.4.2
+Date: Sun, 26 Oct 2025 09:39:08 +0000
+Message-ID: <455287.c3448273693@nixpkgs.nixlore.dev>
+In-Reply-To: <455287@nixpkgs.nixlore.dev>
+References: <455287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455545
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455287#issuecomment-3448273693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21c4f04d6558b5c8e69411347bf543c01e0dd3f5.
+Successfully created backport PR for `release-25.05`:
+- #455767
