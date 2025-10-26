@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mattermostLatest: 10.12.0 -> 10.12.1
-Date: Sun, 26 Oct 2025 17:46:12 +0000
-Message-ID: <454806.merged.1761500772@nixpkgs.nixlore.dev>
-In-Reply-To: <454806@nixpkgs.nixlore.dev>
-References: <454806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgv: init at 0.1.0
+Date: Sun, 26 Oct 2025 18:32:30 +0000
+Message-ID: <454925.r3381259112@nixpkgs.nixlore.dev>
+In-Reply-To: <454925@nixpkgs.nixlore.dev>
+References: <454925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454806
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454925#pullrequestreview-3381259112
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as c086cdbbd8b2f191ad867ac7e743558d4a03ae5e.
+Approved.
+
+Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
