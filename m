@@ -1,46 +1,45 @@
 From: "Jakob Getz" <jakob@getz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vscode-extensions.mkxml.vscode-filesize: init at 3.2.2
-Date: Sun, 26 Oct 2025 10:44:03 +0000
-Message-ID: <455781.patch.f144c4f59533@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vscode-extensions.lixquid.calculator: init at 0.2.0
+Date: Sun, 26 Oct 2025 10:44:04 +0000
+Message-ID: <455781.patch.75addd3609f4@nixpkgs.nixlore.dev>
 In-Reply-To: <455781@nixpkgs.nixlore.dev>
 References: <455781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455781/commits/f144c4f59533485c981d9463932ed7b1d63befc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455781/commits/75addd3609f440bef398b0898b08e90ca41715d8
 X-GitHub-Login: jakobgetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 714e019143db..db5283886ba8 100644
+index db5283886ba8..6f234f0ae5c2 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3105,6 +3105,23 @@ let
+@@ -2832,6 +2832,22 @@ let
+         };
+       };
  
-       mkhl.shfmt = callPackage ./mkhl.shfmt { };
- 
-+      mkxml.vscode-filesize = buildVscodeMarketplaceExtension {
++      lixquid.calculator = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "vscode-filesize";
-+          publisher = "mkxml";
-+          version = "3.2.2";
-+          sha256 = "sha256-RVhgCt/zY155oeL7EbVBokNFFBB9xvGL3j3zySdjGRg=";
++          name = "calculator";
++          publisher = "lixquid";
++          version = "0.2.0";
++          sha256 = "sha256-q2/IDcHs7oQlGNMdxZKzgHphyCMnhhCQGe8YSrZXrr4=";
 +        };
 +        meta = {
-+          description = "filesize package for Visual Studio Code";
-+          license = lib.licenses.mit;
-+          homepage = "https://github.com/mkxml/vscode-filesize";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=mkxml.vscode-filesize";
-+          changelog = "https://marketplace.visualstudio.com/items?itemName=mkxml.vscode-filesize&ssr=false#version-history";
++          description = "Calculation commands and tools for VS Code.";
++          downdoaldPage = "https://marketplace.visualstudio.com/items?itemName=lixquid.calculator";
++          homepage = "https://github.com/lixquid/vscode-calculator";
++          license = lib.licenses.gpl3;
 +          maintainers = [ ];
 +        };
 +      };
 +
-       mongodb.mongodb-vscode = callPackage ./mongodb.mongodb-vscode { };
+       llvm-org.lldb-vscode = llvmPackages.lldb;
  
-       moshfeu.compare-folders = buildVscodeMarketplaceExtension {
+       llvm-vs-code-extensions.lldb-dap = callPackage ./llvm-vs-code-extensions.lldb-dap { };
