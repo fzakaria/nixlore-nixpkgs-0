@@ -1,19 +1,36 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 1.13.1 -> 1.14.0
-Date: Sun, 26 Oct 2025 10:19:38 +0000
-Message-ID: <455744.r3380924569@nixpkgs.nixlore.dev>
-In-Reply-To: <455744@nixpkgs.nixlore.dev>
-References: <455744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: skip crashing test on aarch64-linux
+Date: Sun, 26 Oct 2025 10:23:22 +0000
+Message-ID: <455774.c3448359648@nixpkgs.nixlore.dev>
+In-Reply-To: <455774@nixpkgs.nixlore.dev>
+References: <455774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455744#pullrequestreview-3380924569
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455774#issuecomment-3448359648
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested briefly, changes look good
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Command: `nixpkgs-review pr 455774`
+Commit: `59c8a1e672b7eb4b151adc15f41906d89b900bc1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook
