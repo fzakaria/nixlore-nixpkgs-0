@@ -1,31 +1,39 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/25] nixos/ifstate: builtins.any -> builtins.elem
+Subject: [PATCH 05/13] build-support/rust: lib.foldl -> lib.concatStringsSep
 Date: Sun, 26 Oct 2025 11:13:03 +0000
-Message-ID: <455789.patch.428342cce1a1@nixpkgs.nixlore.dev>
-In-Reply-To: <455789@nixpkgs.nixlore.dev>
-References: <455789@nixpkgs.nixlore.dev>
+Message-ID: <455792.patch.a9a4351db34a@nixpkgs.nixlore.dev>
+In-Reply-To: <455792@nixpkgs.nixlore.dev>
+References: <455792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/428342cce1a1726ba6555d1d76885e516733dcf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455792/commits/a9a4351db34a11343b2180a5e2d6ddf005ada742
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ifstate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../rust/build-rust-crate/configure-crate.nix          | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ifstate.nix b/nixos/modules/services/networking/ifstate.nix
-index ddd95d33d131..41997a039ec0 100644
---- a/nixos/modules/services/networking/ifstate.nix
-+++ b/nixos/modules/services/networking/ifstate.nix
-@@ -198,7 +198,7 @@ in
-         {
-           assertion =
-             initrdCfg.package.passthru.features.withWireguard
--            || !(builtins.any (kind: kind == "wireguard") initrdInterfaceTypes);
-+            || !(builtins.elem "wireguard" initrdInterfaceTypes);
-           message = "IfState initrd package is configured without the `wireguard` feature, but wireguard interfaces are configured. Please see the `boot.initrd.network.ifstate.package` option.";
-         }
-         {
+diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+index 872c0296c115..f4d4cd02c63b 100644
+--- a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+@@ -39,9 +39,13 @@ let
+   version_ = lib.splitString "-" crateVersion;
+   versionPre = lib.optionalString (lib.tail version_ != [ ]) (lib.elemAt version_ 1);
+   version = lib.splitVersion (lib.head version_);
+-  rustcOpts = lib.foldl' (opts: opt: opts + " " + opt) (
+-    if release then "-C opt-level=3" else "-C debuginfo=2"
+-  ) ([ "-C codegen-units=${toString codegenUnits}" ] ++ extraRustcOptsForBuildRs);
++  rustcOpts = lib.concatStringsSep " " (
++    [
++      (if release then "-C opt-level=3" else "-C debuginfo=2")
++      "-C codegen-units=${toString codegenUnits}"
++    ]
++    ++ extraRustcOptsForBuildRs
++  );
+   buildDeps = mkRustcDepArgs buildDependencies crateRenames;
+   authors = lib.concatStringsSep ":" crateAuthors;
+   optLevel = if release then 3 else 0;
