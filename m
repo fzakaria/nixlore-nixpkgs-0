@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] grub: lib.any -> lib.hasAttr
-Date: Sun, 26 Oct 2025 11:13:12 +0000
-Message-ID: <455794.patch.e49d973ccf97@nixpkgs.nixlore.dev>
-In-Reply-To: <455794@nixpkgs.nixlore.dev>
-References: <455794@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] systemd: lib.flatten map -> lib.concatMap
+Date: Sun, 26 Oct 2025 11:13:13 +0000
+Message-ID: <455788.patch.b03fd3658e4c@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455794/commits/e49d973ccf97c990dbb75ea33094a2225f867758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/b03fd3658e4c8701aeda3cbf1d05b30a4a72ca0c
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/grub/default.nix | 2 +-
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
-index 66f7c981fff4..67bb18b52806 100644
---- a/pkgs/tools/misc/grub/default.nix
-+++ b/pkgs/tools/misc/grub/default.nix
-@@ -71,7 +71,7 @@ let
-     x86_64-linux.target = "i386"; # Xen PVH is only i386 on x86.
-   };
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 964ebdf07d2b..4c443cf28479 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -754,7 +754,7 @@ stdenv.mkDerivation (finalAttrs: {
+       mesonFlagsArray+=(-Dntp-servers="0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org")
+       export LC_ALL="en_US.UTF-8";
  
--  inPCSystems = lib.any (system: stdenv.hostPlatform.system == system) (lib.attrNames pcSystems);
-+  inPCSystems = lib.hasAttr stdenv.hostPlatform.system pcSystems;
+-      ${lib.concatStringsSep "\n" (lib.flatten (map mkSubstitute binaryReplacements))}
++      ${lib.concatStringsSep "\n" (lib.concatMap mkSubstitute binaryReplacements)}
+       ${lib.concatMapStringsSep "\n" mkEnsureSubstituted binaryReplacements}
  
-   gnulib = fetchgit {
-     url = "https://https.git.savannah.gnu.org/git/gnulib.git";
+       substituteInPlace src/libsystemd/sd-journal/catalog.c \
