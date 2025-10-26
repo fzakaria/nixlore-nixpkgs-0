@@ -1,15 +1,23 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilinos: 12.12.1 -> 16.1.0
-Date: Sun, 26 Oct 2025 12:59:57 +0000
-Message-ID: <455656.c3448497934@nixpkgs.nixlore.dev>
-In-Reply-To: <455656@nixpkgs.nixlore.dev>
-References: <455656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.13.10 -> 0.20.0
+Date: Sun, 26 Oct 2025 13:01:01 +0000
+Message-ID: <455630.rc2463789373@nixpkgs.nixlore.dev>
+In-Reply-To: <455630.rc2463110098@nixpkgs.nixlore.dev>
+References: <455630@nixpkgs.nixlore.dev> <455630.rc2463110098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455656#issuecomment-3448497934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455630#discussion_r2463789373
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qbisi Feel free to open your own PR. I don't use this package. The only motivation was fixing the build.
+> diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+> @@ -39,12 +42,17 @@ buildPythonPackage rec {
+>      ecdsa
+>      libusb1
+>      mnemonic
+> +    noiseprotocol
+> +    pillow
+
+But that's not how we do `python3Packages`. You can add a top-level attribute that includes them.
