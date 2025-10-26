@@ -1,26 +1,21 @@
-From: "gfriloux" <gfriloux@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make-single-disk-zfs-image.nix: Unable to build image - Kernel module 9p missing
-Date: Sun, 26 Oct 2025 09:39:19 +0000
-Message-ID: <455144.c3448274099@nixpkgs.nixlore.dev>
-In-Reply-To: <455144@nixpkgs.nixlore.dev>
-References: <455144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.26 -> 2.0.27
+Date: Sun, 26 Oct 2025 09:44:28 +0000
+Message-ID: <455484.rc2463561060@nixpkgs.nixlore.dev>
+In-Reply-To: <455484.patch.f91c5e3f4ff7@nixpkgs.nixlore.dev>
+References: <455484@nixpkgs.nixlore.dev> <455484.patch.f91c5e3f4ff7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455144#issuecomment-3448274099
-X-GitHub-Login: gfriloux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455484#discussion_r2463561060
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @spiage,
+> diff --git a/pkgs/by-name/cl/claude-code/update.sh b/pkgs/by-name/cl/claude-code/update.sh
+> @@ -1,5 +1,5 @@
+>  #!/usr/bin/env nix-shell
+> -#!nix-shell --pure --keep NIX_PATH -i bash --packages nodejs nix-update git
+> +#!nix-shell --pure --keep NIX_PATH -i bash --packages nodejs nix-update git cacert
 
-Thx for helping on my issue!
-
-I did actually read this wiki page, I also have my PC installed with ZFS on root actually.
-I may be wrong but I don't see anywhere something about this `9p` module, which is unrelated with `ZFS`, but would be used in this case to transfert files between host and generated VM file.
-
-It seems to me that provided kernels does not build with this module enabled, which leads me to the point:
-1/ Either `make-single-disk-zfs-image.nix` should not declare `9p` as a needed kernel module.
-2/ Either `make-single-disk-zfs-image.nix` should declare everything needed to end up with a kernel having `9p`.
-
-I tried various versions of the kernel without any success.
+I needed `cacert`, otherwise `npm` was suddenly hanging completely or failing with certificate errors
