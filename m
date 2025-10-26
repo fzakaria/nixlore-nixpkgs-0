@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uclibc-ng: 1.0.54 -> 1.0.55
-Date: Sat, 25 Oct 2025 21:36:28 +0000
-Message-ID: <445169.merged.1761428188@nixpkgs.nixlore.dev>
-In-Reply-To: <445169@nixpkgs.nixlore.dev>
-References: <445169@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.openssh ( libredirect is not available on static builds.)
+Date: Sun, 26 Oct 2025 08:00:19 +0000
+Message-ID: <445548.closed.1761465619@nixpkgs.nixlore.dev>
+In-Reply-To: <445548@nixpkgs.nixlore.dev>
+References: <445548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445169
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445548
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13403d56f008a7be90e595d1641e78a8fd2eadae.
+Closed.
