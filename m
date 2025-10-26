@@ -1,27 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit, fetchFromGitHub: preserve attributes through overrideAttrs
-Date: Sun, 26 Oct 2025 22:39:41 +0000
-Message-ID: <455637.rc2464144766@nixpkgs.nixlore.dev>
-In-Reply-To: <455637.rc2463133971@nixpkgs.nixlore.dev>
-References: <455637@nixpkgs.nixlore.dev> <455637.rc2463133971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.codespaces: 1.17.4 -> 1.17.5
+Date: Sun, 26 Oct 2025 22:39:48 +0000
+Message-ID: <455897.r3381470631@nixpkgs.nixlore.dev>
+In-Reply-To: <455897@nixpkgs.nixlore.dev>
+References: <455897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455637#discussion_r2464144766
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455897#pullrequestreview-3381470631
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -68,7 +68,11 @@ lib.makeOverridable (
-> [...]
->        # GIT_CONFIG_GLOBAL (as a file)
->        gitConfigFile ? config.gitConfigFile,
-> -    }:
-> +      # Passthrough attributes
-> +      passthru ? { },
-> +      # Allow other attributes to pass through
-> +      ...
-> +    }@args:
+Approved.
 
-Why adding ellipsis? Functions with ellipsis are prone to misspelled/unsupported argument names.
+Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>
