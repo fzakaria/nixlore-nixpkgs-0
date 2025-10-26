@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakumule" <jakumule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-resource-manager: 1.14.2 -> 1.15.0
-Date: Sun, 26 Oct 2025 18:16:48 +0000
-Message-ID: <455960.patch.d50acd3cff0f@nixpkgs.nixlore.dev>
-In-Reply-To: <455960@nixpkgs.nixlore.dev>
-References: <455960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains: 2025.2 -> 2025.2.4
+Date: Sun, 26 Oct 2025 18:17:25 +0000
+Message-ID: <455961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455960/commits/d50acd3cff0f16ea687cde7ab9b48ad193d8befc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455961
+X-GitHub-Login: jakumule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-resource-manager/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-index 8bc1b805b8f8..c30401c91f67 100644
---- a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-resource-manager";
--  version = "1.14.2";
-+  version = "1.15.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_resource_manager";
-     inherit version;
--    hash = "sha256-li4tkExVDXusSDcmB5BP97syd+O7SjbYDMmjfijm63Q=";
-+    hash = "sha256-PQt4w9qnE/lW0k5SWzXp6adtWXxDiDcXEwTUMQhM7a8=";
-   };
- 
-   build-system = [ setuptools ];
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+jetbrains.dataspell: 2025.2.1 -> 2025.2.2
+jetbrains.gateway: 2025.2.3 -> 2025.2.4
+jetbrains.goland: 2025.2.3 -> 2025.2.4
+jetbrains.idea-community: 2025.2.3 -> 2025.2.4
+jetbrains.idea-ultimate: 2025.2.3 -> 2025.2.4
+jetbrains.mps: 2025.2 -> 2025.2.1
+jetbrains.phpstorm: 2025.2.3 -> 2025.2.4
+jetbrains.pycharm-community: 2025.2.3 -> 2025.2.4
+jetbrains.pycharm-professional: 2025.2.3 -> 2025.2.4
+jetbrains.ruby-mine: 2025.2.3 -> 2025.2.4
+jetbrains.webstorm: 2025.2.3 -> 2025.2.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455961
+base-commit: dd27ec5838745c94afda13e6e88f80fc260bee6f
