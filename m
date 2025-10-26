@@ -1,12 +1,12 @@
 From: "marcel" <47798787+Supermarcel10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] - Bump Grayjay 10 -> 12
-Date: Sun, 26 Oct 2025 18:27:23 +0000
-Message-ID: <455964.patch.379f168b784e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Grayjay: 10 -> 12
+Date: Sun, 26 Oct 2025 18:27:24 +0000
+Message-ID: <455964.patch.09e0c6d44d4c@nixpkgs.nixlore.dev>
 In-Reply-To: <455964@nixpkgs.nixlore.dev>
 References: <455964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455964/commits/379f168b784e71476d1e6ee5d1b2d14bf8f60bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455964/commits/09e0c6d44d4c37427ec1c33c7467400821887695
 X-GitHub-Login: Supermarcel10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
