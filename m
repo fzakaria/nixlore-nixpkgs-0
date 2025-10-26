@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.integrations_github: 6.6.0 -> 6.7.0
-Date: Sun, 26 Oct 2025 10:57:11 +0000
-Message-ID: <455784.patch.7ab424fff560@nixpkgs.nixlore.dev>
-In-Reply-To: <455784@nixpkgs.nixlore.dev>
-References: <455784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.13.10 -> 0.20.0
+Date: Sun, 26 Oct 2025 10:58:21 +0000
+Message-ID: <455630.rc2463731446@nixpkgs.nixlore.dev>
+In-Reply-To: <455630.rc2463110098@nixpkgs.nixlore.dev>
+References: <455630@nixpkgs.nixlore.dev> <455630.rc2463110098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455784/commits/7ab424fff56010da6f1ffd891e0500a1e170bd1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455630#discussion_r2463731446
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+> @@ -39,12 +42,17 @@ buildPythonPackage rec {
+>      ecdsa
+>      libusb1
+>      mnemonic
+> +    noiseprotocol
+> +    pillow
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a9c2baab64d6..a0c4d261d8aa 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -741,11 +741,11 @@
-     "vendorHash": null
-   },
-   "integrations_github": {
--    "hash": "sha256-rmIoyGlkw2f56UwD0mfI5MiHPDFDuhtsoPmerIrJcGs=",
-+    "hash": "sha256-OexDIuEHRSOeHq0lRZcaaezdQpm5tgINGcka6jk+bK0=",
-     "homepage": "https://registry.terraform.io/providers/integrations/github",
-     "owner": "integrations",
-     "repo": "terraform-provider-github",
--    "rev": "v6.6.0",
-+    "rev": "v6.7.0",
-     "spdx": "MIT",
-     "vendorHash": null
-   },
+These are needed to support the new Trezor Safe 7 model. I prefer to have this functionality in nixpkgs by default.
