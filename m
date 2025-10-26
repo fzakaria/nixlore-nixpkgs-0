@@ -1,31 +1,17 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.cabal2nix-unstable: 2025-10-19 -> 2025-10-25
-Date: Sun, 26 Oct 2025 11:59:35 +0000
-Message-ID: <455808.patch.87ec3830bfed@nixpkgs.nixlore.dev>
-In-Reply-To: <455808@nixpkgs.nixlore.dev>
-References: <455808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] various: lib usage improvements - prefer `elem` over `any` for list inclusion conditions
+Date: Sun, 26 Oct 2025 12:00:53 +0000
+Message-ID: <455789.c3448457920@nixpkgs.nixlore.dev>
+In-Reply-To: <455789@nixpkgs.nixlore.dev>
+References: <455789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455808/commits/87ec3830bfed1297850ab78faacb4103a50de499
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789#issuecomment-3448457920
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cabal2nix-unstable/cabal2nix.nix          |    6 +-
- .../distribution-nixpkgs.nix                  |    6 +-
- .../cabal2nix-unstable/hackage-db.nix         |    6 +-
- .../cabal2nix-unstable/language-nix.nix       |    6 +-
- .../haskell-modules/hackage-packages.nix      | 7130 ++++++++---------
- 5 files changed, 3577 insertions(+), 3577 deletions(-)
+I would reject this as a nit if it was requested on a PR. This change, and some of the others in the linked tracking ticket, are personal taste not meaningful improvements. I don’t even agree with your preference in all cases!
 
-[nixlore: this patch is 970643 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/87ec3830bfed1297850ab78faacb4103a50de499.patch
+This doesn’t move any needles and I’m not sure why we’re attempting to do a one time standardization.
