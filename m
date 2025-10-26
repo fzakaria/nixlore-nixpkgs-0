@@ -1,68 +1,70 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] fetchurl: move curlOpts warnings down to its value
-Date: Sun, 26 Oct 2025 20:09:48 +0000
-Message-ID: <455994.patch.089fab12e3e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] fetchurl: restructure with lib.extendMkDerivation (not formatted)
+Date: Sun, 26 Oct 2025 20:09:49 +0000
+Message-ID: <455994.patch.bf3e7097f36b@nixpkgs.nixlore.dev>
 In-Reply-To: <455994@nixpkgs.nixlore.dev>
 References: <455994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994/commits/089fab12e3e6d83524f73709ef2be687bef54366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994/commits/bf3e7097f36b4c184622cfa2eda7b003333b35ab
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 31 +++++++++++++++----------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ pkgs/build-support/fetchurl/default.nix | 30 ++++++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index d524c760c1a3..8e26d02fe8b0 100644
+index 8e26d02fe8b0..189b22413d93 100644
 --- a/pkgs/build-support/fetchurl/default.nix
 +++ b/pkgs/build-support/fetchurl/default.nix
-@@ -212,17 +212,6 @@ let
+@@ -53,6 +53,28 @@ let
+ 
+ in
+ 
++lib.extendMkDerivation {
++  constructDrv = stdenvNoCC.mkDerivation;
++
++  excludeDrvArgNames = [
++    # Passed via passthru
++    "url"
++
++    # Name-related attributes
++    # TODO(@ShamrockLee): Pass them.
++    "name"
++    "pname"
++    "version"
++
++    # Hash attributes will be map to the corresponding outputHash*
++    "hash"
++    "sha1"
++    "sha256"
++    "sha512"
++  ];
++
++  extendDrvArgs =
++    finalAttrs:
+ {
+   # URL to fetch.
+   url ? "",
+@@ -212,7 +234,6 @@ let
        "${lib.head mirrorList}${lib.elemAt mirrorSplit 1}";
  in
  
--assert
--  (lib.isList curlOpts)
--  -> lib.warn ''
--    fetchurl for ${toString (builtins.head urls_)}: curlOpts is a list (${
--      lib.generators.toPretty { multiline = false; } curlOpts
--    }), which is not supported anymore.
--    - If you wish to get the same effect as before, for elements with spaces (even if escaped) to expand to multiple curl arguments, use a string argument instead:
--      curlOpts = ${lib.strings.escapeNixString (toString curlOpts)};
--    - If you wish for each list element to be passed as a separate curl argument, allowing arguments to contain spaces, use curlOptsList instead:
--      curlOptsList = [ ${lib.concatMapStringsSep " " lib.strings.escapeNixString curlOpts} ];'' true;
--
- stdenvNoCC.mkDerivation (
+-stdenvNoCC.mkDerivation (
    (
      if (pname != "" && version != "") then
-@@ -270,8 +259,26 @@ stdenvNoCC.mkDerivation (
- 
-     outputHashMode = if (recursiveHash || executable) then "recursive" else "flat";
- 
--    inherit curlOpts;
-+    curlOpts = lib.warnIf (lib.isList curlOpts) (
-+      let
-+        url = toString (builtins.head urls_);
-+        curlOptsRepresentation = lib.generators.toPretty { multiline = false; } curlOpts;
-+        curlOptsAsStringRepresentation = lib.strings.escapeNixString (toString curlOpts);
-+        curlOptsListElementsRepresentation =
-+          lib.concatMapStringsSep " " lib.strings.escapeNixString
-+            curlOpts;
-+      in
-+      ''
-+        fetchurl for ${url}: curlOpts is a list (${curlOptsRepresentation}), which is not supported anymore.
-+        - If you wish to get the same effect as before, for elements with spaces (even if escaped) to expand to multiple curl arguments, use a string argument instead:
-+          curlOpts = ${curlOptsAsStringRepresentation};
-+        - If you wish for each list element to be passed as a separate curl argument, allowing arguments to contain spaces, use curlOptsList instead:
-+          curlOptsList = [ ${curlOptsListElementsRepresentation} ];
-+      ''
-+    ) curlOpts;
+       { inherit pname version; }
+@@ -307,5 +328,8 @@ stdenvNoCC.mkDerivation (
+       inherit url resolvedUrl;
+     }
+     // passthru;
+-  }
+-)
++  };
 +
-     curlOptsList = lib.escapeShellArgs curlOptsList;
-+
-     inherit
-       showURLs
-       mirrorsFile
++  # No ellipsis
++  inheritFunctionArgs = false;
++}
