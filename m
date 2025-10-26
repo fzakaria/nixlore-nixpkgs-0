@@ -1,139 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pdfmixtool: move to pkgs/by-name
-Date: Sun, 26 Oct 2025 06:10:53 +0000
-Message-ID: <455724.patch.7131f8ceac55@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] qpdf: 11.10.1 -> 12.2.0
+Date: Sun, 26 Oct 2025 06:10:54 +0000
+Message-ID: <455724.patch.5021ffab07a7@nixpkgs.nixlore.dev>
 In-Reply-To: <455724@nixpkgs.nixlore.dev>
 References: <455724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455724/commits/7131f8ceac5513e5470ec4f669d217ebd39bfce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455724/commits/5021ffab07a7d9491f2c366cfc65efe097dd3347
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../office/pdfmixtool/default.nix             | 46 -------------------
- pkgs/by-name/pd/pdfmixtool/package.nix        | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 46 insertions(+), 48 deletions(-)
- delete mode 100644 pkgs/applications/office/pdfmixtool/default.nix
- create mode 100644 pkgs/by-name/pd/pdfmixtool/package.nix
+Diff: https://github.com/qpdf/qpdf/compare/v11.10.1...v12.2.0
 
-diff --git a/pkgs/applications/office/pdfmixtool/default.nix b/pkgs/applications/office/pdfmixtool/default.nix
-deleted file mode 100644
-index 59c43ddb578f..000000000000
---- a/pkgs/applications/office/pdfmixtool/default.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitLab,
--  cmake,
--  pkg-config,
--  qt6Packages,
--  qpdf,
--  podofo,
--  imagemagick,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "pdfmixtool";
--  version = "1.2.1";
--
--  src = fetchFromGitLab {
--    owner = "scarpetta";
--    repo = "pdfmixtool";
--    rev = "v${version}";
--    hash = "sha256-UuRTMLlUIyo2RF+XjI229kkE67ybmllIy98p97PjWCE=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    qt6Packages.wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    imagemagick
--    qt6Packages.poppler
--    qt6Packages.qtbase
--    qt6Packages.qttools
--    qpdf
--    podofo
--  ];
--
--  meta = with lib; {
--    description = "Application to split, merge, rotate and mix PDF files";
--    mainProgram = "pdfmixtool";
--    homepage = "https://gitlab.com/scarpetta/pdfmixtool";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ onny ];
--  };
--}
-diff --git a/pkgs/by-name/pd/pdfmixtool/package.nix b/pkgs/by-name/pd/pdfmixtool/package.nix
-new file mode 100644
-index 000000000000..59c43ddb578f
---- /dev/null
-+++ b/pkgs/by-name/pd/pdfmixtool/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  cmake,
-+  pkg-config,
-+  qt6Packages,
-+  qpdf,
-+  podofo,
-+  imagemagick,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pdfmixtool";
-+  version = "1.2.1";
-+
-+  src = fetchFromGitLab {
-+    owner = "scarpetta";
-+    repo = "pdfmixtool";
-+    rev = "v${version}";
-+    hash = "sha256-UuRTMLlUIyo2RF+XjI229kkE67ybmllIy98p97PjWCE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt6Packages.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    imagemagick
-+    qt6Packages.poppler
-+    qt6Packages.qtbase
-+    qt6Packages.qttools
-+    qpdf
-+    podofo
-+  ];
-+
-+  meta = with lib; {
-+    description = "Application to split, merge, rotate and mix PDF files";
-+    mainProgram = "pdfmixtool";
-+    homepage = "https://gitlab.com/scarpetta/pdfmixtool";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ onny ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8be8163c8b92..2059b990523f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11865,8 +11865,6 @@ with pkgs;
+Changelog: https://qpdf.readthedocs.io/en/12.2/release-notes.html
+---
+ pkgs/by-name/qp/qpdf/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/qp/qpdf/package.nix b/pkgs/by-name/qp/qpdf/package.nix
+index 82c7ded43f25..039da8e282b6 100644
+--- a/pkgs/by-name/qp/qpdf/package.nix
++++ b/pkgs/by-name/qp/qpdf/package.nix
+@@ -19,13 +19,13 @@
  
-   pcmanfm-qt = lxqt.pcmanfm-qt;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qpdf";
+-  version = "11.10.1";
++  version = "12.2.0";
  
--  pdfmixtool = callPackage ../applications/office/pdfmixtool { };
--
-   pijuice = with python3Packages; toPythonApplication pijuice;
+   src = fetchFromGitHub {
+     owner = "qpdf";
+     repo = "qpdf";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-MkJpbAIoPZmsYupOjQKOwZomh/rUF+r/kKTdHfT5Dc8=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tzOZVQ/XO2mWNtz3mFTdrpdD2PvvCwje5nbEyiIkcZw=";
+   };
  
-   pinegrow6 = callPackage ../applications/editors/pinegrow { pinegrowVersion = "6"; };
+   outputs = [
+@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ ];
+     mainProgram = "qpdf";
+     platforms = lib.platforms.all;
+-    changelog = "https://github.com/qpdf/qpdf/blob/v${finalAttrs.version}/ChangeLog";
++    changelog = "https://qpdf.readthedocs.io/en/${lib.versions.majorMinor finalAttrs.version}/release-notes.html";
+     pkgConfigModules = [ "libqpdf" ];
+   };
+ })
