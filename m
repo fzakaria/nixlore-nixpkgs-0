@@ -1,17 +1,20 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: homepage-dashboard: dir for images is missing
-Date: Sun, 26 Oct 2025 21:49:04 +0000
-Message-ID: <455687.c3448948734@nixpkgs.nixlore.dev>
-In-Reply-To: <455687@nixpkgs.nixlore.dev>
-References: <455687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/build: re-expose `config` with its helper functions
+Date: Sun, 26 Oct 2025 21:49:50 +0000
+Message-ID: <455832.c3448949142@nixpkgs.nixlore.dev>
+In-Reply-To: <455832@nixpkgs.nixlore.dev>
+References: <455832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455687#issuecomment-3448948734
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455832#issuecomment-3448949142
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, the second one is definitly missing. I will update first.
-What you are meaning with link, a url or `ln -s` (like above)? I think you mean a url like in the example from homepage. Yeah, thats pretty easy, correct. I will use this.
-But the option to refer a local image where also nice.
+I think this broke eval on staging:
+
+> evaluation warning: The 'pie' hardening flag has been removed in favor of enabling PIE by default in compilers and should no longer be used. PIE can be disabled with the -no-pie compiler flag, but this is usually not necessary as most build systems pass this if needed. Usage of the 'pie' hardening flag will become an error in future.
+
+see https://github.com/NixOS/nixpkgs/pull/449771
+cc @LunNova
