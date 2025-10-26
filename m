@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yamlfmt: 0.19.0 -> 0.20.0
-Date: Sun, 26 Oct 2025 21:06:30 +0000
-Message-ID: <456002.patch.ce4921c4dcd9@nixpkgs.nixlore.dev>
-In-Reply-To: <456002@nixpkgs.nixlore.dev>
-References: <456002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wivrn: fix build against Qt 6.10
+Date: Sun, 26 Oct 2025 21:07:04 +0000
+Message-ID: <455963.c3448925076@nixpkgs.nixlore.dev>
+In-Reply-To: <455963@nixpkgs.nixlore.dev>
+References: <455963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456002/commits/ce4921c4dcd9a05f5f0a22f107ad6009362786ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455963#issuecomment-3448925076
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yamlfmt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yamlfmt/package.nix b/pkgs/by-name/ya/yamlfmt/package.nix
-index d94724591543..fce075e3f7aa 100644
---- a/pkgs/by-name/ya/yamlfmt/package.nix
-+++ b/pkgs/by-name/ya/yamlfmt/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "yamlfmt";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "yamlfmt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SIjWBXhi5uy34KySxMCTrTDdXXvtVCWWj4LhYcXq5MU=";
-+    hash = "sha256-KMIkll7seKslvb4ErelpKxWg/T2P9FLYKfTyAEWlbWk=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > "$out/.git_head"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455963`
+Commit: [`42060c40fd43c114af7010980168f8dcba734d3b`](https://github.com/NixOS/nixpkgs/commit/42060c40fd43c114af7010980168f8dcba734d3b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42060c40fd43c114af7010980168f8dcba734d3b..pull/455963/head))
+Merge: [`7a3868d71a96ee11e12385a0b44f071a3145b93a`](https://github.com/NixOS/nixpkgs/commit/7a3868d71a96ee11e12385a0b44f071a3145b93a)
+
+Logs: https://github.com/Scrumplex/nixpkgs-review-gha/actions/runs/18823613710
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wivrn
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wivrn
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
