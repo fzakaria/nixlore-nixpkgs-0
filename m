@@ -1,26 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rszyma" <rszyma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.submitit: fix build; 1.5.2 -> 1.5.3
-Date: Sun, 26 Oct 2025 16:42:02 +0000
-Message-ID: <455829.rc2463913935@nixpkgs.nixlore.dev>
-In-Reply-To: <455829.patch.822c35fadb7c@nixpkgs.nixlore.dev>
-References: <455829@nixpkgs.nixlore.dev> <455829.patch.822c35fadb7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pomatez: init at 1.9.0
+Date: Sun, 26 Oct 2025 16:42:04 +0000
+Message-ID: <455880.rc2463913947@nixpkgs.nixlore.dev>
+In-Reply-To: <455880.patch.5ce85efeb2c4@nixpkgs.nixlore.dev>
+References: <455880@nixpkgs.nixlore.dev> <455880.patch.5ce85efeb2c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455829#discussion_r2463913935
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455880#discussion_r2463913947
+X-GitHub-Login: rszyma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/submitit/default.nix b/pkgs/development/python-modules/submitit/default.nix
-> @@ -50,6 +50,9 @@ buildPythonPackage rec {
->      "test_nested_pickling"
->      "test_setup"
->      "test_requeuing"
-> +    # event_loop is removed after pytest-asyncio 1.x
-> +    "test_result"
-> +    "test_result_single"
+> diff --git a/pkgs/by-name/po/pomatez/package.nix b/pkgs/by-name/po/pomatez/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    nodejs
+> +    yarnConfigHook
+> +    yarnBuildHook
+> +    makeWrapper
+> +  ];
+> +
+> +  # FIXME: These scripts unnecessarily build 2 systems at once (x86_64 and aarch64).
 
-```suggestion
-```
-Use `pytest-asyncio_0` instead.
+I'd leave it like that. `electron-build` for a single target takes like 3 seconds to complete.
