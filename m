@@ -1,45 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] zfs: lib.any -> lib.elem
+Subject: [PATCH 11/13] build-rust-crate/test: lib.foldl -> lib.genAttrs
 Date: Sun, 26 Oct 2025 11:13:09 +0000
-Message-ID: <455789.patch.6c05d7bb1728@nixpkgs.nixlore.dev>
-In-Reply-To: <455789@nixpkgs.nixlore.dev>
-References: <455789@nixpkgs.nixlore.dev>
+Message-ID: <455792.patch.a4af6e5b38df@nixpkgs.nixlore.dev>
+In-Reply-To: <455792@nixpkgs.nixlore.dev>
+References: <455792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/6c05d7bb17283232f4ff6c99fd796017e0c76ac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455792/commits/a4af6e5b38df53ec89a0446904f2da75d66d5dbd
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/zfs/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/rust/build-rust-crate/test/rcgen-crates.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index 457d4cb144e6..9513e3e7a85d 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -57,7 +57,7 @@ let
- 
-     let
-       inherit (lib)
--        any
-+        elem
-         optionalString
-         optionals
-         optional
-@@ -66,11 +66,11 @@ let
- 
-       smartmon = smartmontools.override { inherit enableMail; };
- 
--      buildKernel = any (n: n == configFile) [
-+      buildKernel = elem configFile [
-         "kernel"
-         "all"
-       ];
--      buildUser = any (n: n == configFile) [
-+      buildUser = elem configFile [
-         "user"
-         "all"
-       ];
+diff --git a/pkgs/build-support/rust/build-rust-crate/test/rcgen-crates.nix b/pkgs/build-support/rust/build-rust-crate/test/rcgen-crates.nix
+index bca7163fdeea..1493ef4618c7 100644
+--- a/pkgs/build-support/rust/build-rust-crate/test/rcgen-crates.nix
++++ b/pkgs/build-support/rust/build-rust-crate/test/rcgen-crates.nix
+@@ -4994,7 +4994,7 @@ rec {
+       assert (builtins.isList features);
+       assert (builtins.all builtins.isString features);
+       let
+-        outFeaturesSet = lib.foldl (set: feature: set // { "${feature}" = 1; }) { } features;
++        outFeaturesSet = lib.genAttrs features (_: 1);
+         outFeaturesUnique = builtins.attrNames outFeaturesSet;
+       in
+       builtins.sort (a: b: a < b) outFeaturesUnique;
