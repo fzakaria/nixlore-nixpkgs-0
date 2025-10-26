@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/34] nixos/doas: lib.lists.flatten map -> lib.lists.concatMap
+Subject: [PATCH 14/25] distrho-ports: lib.any -> lib.elem
 Date: Sun, 26 Oct 2025 11:12:59 +0000
-Message-ID: <455788.patch.7af2f647a279@nixpkgs.nixlore.dev>
-In-Reply-To: <455788@nixpkgs.nixlore.dev>
-References: <455788@nixpkgs.nixlore.dev>
+Message-ID: <455789.patch.401361270243@nixpkgs.nixlore.dev>
+In-Reply-To: <455789@nixpkgs.nixlore.dev>
+References: <455789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/7af2f647a27992778a5d859796003d7888a24691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/40136127024391e92d9b0a0eeca32b7b87a639fb
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/doas.nix | 2 +-
+ pkgs/by-name/di/distrho-ports/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
-index 659499a24258..32d976297859 100644
---- a/nixos/modules/security/doas.nix
-+++ b/nixos/modules/security/doas.nix
-@@ -279,7 +279,7 @@ in
-               # `environment.etc."doas.conf"`.
+diff --git a/pkgs/by-name/di/distrho-ports/package.nix b/pkgs/by-name/di/distrho-ports/package.nix
+index f0271b3555ad..366b6960f415 100644
+--- a/pkgs/by-name/di/distrho-ports/package.nix
++++ b/pkgs/by-name/di/distrho-ports/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation {
  
-               # extraRules
--              ${lib.concatStringsSep "\n" (lib.lists.flatten (map mkRule cfg.extraRules))}
-+              ${lib.concatStringsSep "\n" (lib.lists.concatMap mkRule cfg.extraRules)}
+   env.NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
  
-               # extraConfig
-               ${cfg.extraConfig}
+-  postFixup = lib.optionalString (lib.any (x: x == "vitalium") plugins || plugins == [ ]) ''
++  postFixup = lib.optionalString (lib.elem "vitalium" plugins || plugins == [ ]) ''
+     for file in \
+       $out/lib/lv2/vitalium.lv2/vitalium.so \
+       $out/lib/vst/vitalium.so \
