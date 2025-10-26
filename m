@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docfx: 2.78.3 -> 2.78.4
-Date: Sun, 26 Oct 2025 17:29:04 +0000
-Message-ID: <455941.patch.111f1c9f7fa8@nixpkgs.nixlore.dev>
-In-Reply-To: <455941@nixpkgs.nixlore.dev>
-References: <455941@nixpkgs.nixlore.dev>
+Subject: Re: [kernel] 6.17.3: using kernel 6.17.3 makes my system gradually slowdown/freeze over time
+Date: Sun, 26 Oct 2025 17:29:09 +0000
+Message-ID: <455594.c3448716082@nixpkgs.nixlore.dev>
+In-Reply-To: <455594@nixpkgs.nixlore.dev>
+References: <455594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455941/commits/111f1c9f7fa86bf23b5379f767dc593c70f4e86a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455594#issuecomment-3448716082
+X-GitHub-Login: cronyakatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docfx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The issue has come back, this time after couple hours of using the system and running I don't know which `nh os switch` and suddenly the moment it started applying new derivation the system started heavily lagging, and programs started begin slow while opening/closing  or just generally using them, especially when it comes to doing anything that reads or writes to disk.
 
-diff --git a/pkgs/by-name/do/docfx/package.nix b/pkgs/by-name/do/docfx/package.nix
-index e1d14f4f4f61..c54ab12aabf3 100644
---- a/pkgs/by-name/do/docfx/package.nix
-+++ b/pkgs/by-name/do/docfx/package.nix
-@@ -6,12 +6,12 @@
- 
- buildDotnetGlobalTool {
-   pname = "docfx";
--  version = "2.78.3";
-+  version = "2.78.4";
- 
-   dotnet-sdk = dotnetCorePackages.sdk_8_0;
-   dotnet-runtime = dotnetCorePackages.runtime_8_0;
- 
--  nugetHash = "sha256-hLb6OmxqXOOxFaq/N+aZ0sAzEYjU0giX3c1SWQtKDbs=";
-+  nugetHash = "sha256-VvrKQjOnQ7RGp1hP+Bldi7CaM6qpfp4InB5rESISqEg=";
- 
-   meta = {
-     description = "Build your technical documentation site with docfx, with landing pages, markdown, API reference docs for .NET, REST API and more";
+Here are the logs of the system while running uploaded to 0x0.st : https://0x0.st/K2If.txt
+
+I will get the shutdown logs also after I reboot the system in a minute or two when it manages to reboot.
+
+NOTE: I updated the system to cachyos kernel version 6.17.4, can try out the 6.17.4 in nixpkgs if it is there.
