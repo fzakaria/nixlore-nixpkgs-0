@@ -1,41 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-7 -> 7.1.2-8
-Date: Sun, 26 Oct 2025 19:38:46 +0000
-Message-ID: <455984.patch.e7e429d2b86c@nixpkgs.nixlore.dev>
-In-Reply-To: <455984@nixpkgs.nixlore.dev>
-References: <455984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl-language-server: bump to 68b4062 to fix build with Rust 1.89
+Date: Sun, 26 Oct 2025 19:39:02 +0000
+Message-ID: <455776.r3381354972@nixpkgs.nixlore.dev>
+In-Reply-To: <455776@nixpkgs.nixlore.dev>
+References: <455776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455984/commits/e7e429d2b86ccd2e3dfbadcfc66c663126306213
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455776#pullrequestreview-3381354972
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-7...7.1.2-8
+Approved.
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+lgtm!
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 5d294fc73a28..47ac7b7b66d6 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -85,13 +85,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-7";
-+  version = "7.1.2-8";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-9ARCYftoXiilpJoj+Y+aLCEqLmhHFYSrHfgA5DQHbGo=";
-+    hash = "sha256-2jSQ59Wi6/1dbS/AgM1DfW6WlwoYuJlnTLoM8Mc6Ji8=";
-   };
- 
-   outputs = [
+Reviewed-by: selfuryon <selfuryon@users.noreply.github.com>
