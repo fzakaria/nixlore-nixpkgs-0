@@ -1,23 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: add ROCm support
-Date: Sun, 26 Oct 2025 04:45:00 +0000
-Message-ID: <454399.rc2463193498@nixpkgs.nixlore.dev>
-In-Reply-To: <454399.rc2463168444@nixpkgs.nixlore.dev>
-References: <454399@nixpkgs.nixlore.dev> <454399.rc2463168444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] http-getter: fix build with cmake4
+Date: Sun, 26 Oct 2025 04:59:13 +0000
+Message-ID: <454200.rc2463196684@nixpkgs.nixlore.dev>
+In-Reply-To: <454200.rc2463139689@nixpkgs.nixlore.dev>
+References: <454200@nixpkgs.nixlore.dev> <454200.rc2463139689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454399#discussion_r2463193498
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454200#discussion_r2463196684
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-> @@ -283,6 +283,11 @@ let
->      else
->        "cairo-gtk3${lib.optionalString waylandSupport "-wayland"}";
+> diff --git a/pkgs/by-name/ht/http-getter/package.nix b/pkgs/by-name/ht/http-getter/package.nix
+> @@ -18,6 +19,14 @@ stdenv.mkDerivation {
+>      sha256 = "0plyqqwfm9bysichda0w3akbdxf6279wd4mx8mda0c4mxd4xy9nl";
+>    };
 >  
-> +  onnxruntime' = onnxruntime.override {
-> +    # Disable ROCm GPU support for onnxruntime in firefox due to security concerns
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "cmake4-fix";
+> +      url = "https://github.com/tohojo/http-getter/commit/a3646c4cd5f4558f942c2323bbeb83d82a6ce8c1.patch?full_index=1";
+> +      sha256 = "sha256-/fQP0AlEKm/hDj9POGjdAPoW4Z+UExaNnk9PbvW22uE=";
 
-I'll ask and look around.
+Done, thank you for noticing that!
