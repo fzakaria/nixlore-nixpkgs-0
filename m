@@ -1,61 +1,80 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/build: re-expose `config` with its helper functions
-Date: Sun, 26 Oct 2025 12:37:37 +0000
-Message-ID: <455832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/build: re-expose `config` with its helper functions
+Date: Sun, 26 Oct 2025 12:37:38 +0000
+Message-ID: <455832.patch.09e80b0b768f@nixpkgs.nixlore.dev>
+In-Reply-To: <455832@nixpkgs.nixlore.dev>
+References: <455832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455832/commits/09e80b0b768fe937ace0e58b2c97caa47a697a30
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #448835 I renamed `config` to `configHelpers` to save a `config_ = config;`, however `config` having the `is*` helpers is kinda public API (as proven by NixOS modules failing to evaluate).
+In #448835 I renamed `config` to `configHelpers` to save a
+`config_ = config;`, however `config` having the `is*` helpers is kinda
+public API (as proven by NixOS modules failing to evaluate).
 
-As a result, this commit adds the helpers back to `config` that is exposed by the kernel derivation.
+As a result, this commit adds the helpers back to `config` that is
+exposed by the kernel derivation.
 
-Apologies, I'm pretty sure I fixed that before locally and it just got lost during a rebase :(
-
-cc @magneticflux-
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Apologies, I'm pretty sure I fixed that before locally and it just got
+lost during a rebase :(
 ---
+ pkgs/os-specific/linux/kernel/build.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455832
-base-commit: 6a5703bdd37ec407733775f654f3eb19b2377216
+diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
+index 0839eaa9fdd9..da50861fb459 100644
+--- a/pkgs/os-specific/linux/kernel/build.nix
++++ b/pkgs/os-specific/linux/kernel/build.nix
+@@ -90,6 +90,8 @@ lib.makeOverridable (
+     # Provide defaults. Note that we support `null` so that callers don't need to use optionalAttrs,
+     # which can lead to unnecessary strictness and infinite recursions.
+     modDirVersion_ = if modDirVersion == null then lib.versions.pad 3 version else modDirVersion;
++
++    config_ = config;
+   in
+   let
+     # Shadow the un-defaulted parameter; don't want null.
+@@ -139,29 +141,29 @@ lib.makeOverridable (
+     ];
+     needsUbootTools = lib.elem stdenv.hostPlatform.linuxArch linuxPlatformsUsingUImage;
+ 
+-    configHelpers =
++    config =
+       let
+         attrName = attr: "CONFIG_" + attr;
+       in
+       {
+         isSet = attr: hasAttr (attrName attr) config;
+ 
+-        getValue = attr: if configHelpers.isSet attr then getAttr (attrName attr) config else null;
++        getValue = attr: if config.isSet attr then getAttr (attrName attr) config else null;
+ 
+-        isYes = attr: (configHelpers.getValue attr) == "y";
++        isYes = attr: (config.getValue attr) == "y";
+ 
+-        isNo = attr: (configHelpers.getValue attr) == "n";
++        isNo = attr: (config.getValue attr) == "n";
+ 
+-        isModule = attr: (configHelpers.getValue attr) == "m";
++        isModule = attr: (config.getValue attr) == "m";
+ 
+-        isEnabled = attr: (configHelpers.isModule attr) || (configHelpers.isYes attr);
++        isEnabled = attr: (config.isModule attr) || (config.isYes attr);
+ 
+-        isDisabled = attr: (!(configHelpers.isSet attr)) || (configHelpers.isNo attr);
++        isDisabled = attr: (!(config.isSet attr)) || (config.isNo attr);
+       }
+-      // config;
++      // config_;
+ 
+-    isModular = configHelpers.isYes "MODULES";
+-    withRust = configHelpers.isYes "RUST";
++    isModular = config.isYes "MODULES";
++    withRust = config.isYes "RUST";
+ 
+     target = stdenv.hostPlatform.linux-kernel.target or "vmlinux";
+ 
