@@ -1,38 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/34] sage: lib.concatLists map -> lib.concatMap
+Subject: [PATCH 07/25] jupyter: lib.any -> lib.elem
 Date: Sun, 26 Oct 2025 11:12:52 +0000
-Message-ID: <455788.patch.24121d0705fc@nixpkgs.nixlore.dev>
-In-Reply-To: <455788@nixpkgs.nixlore.dev>
-References: <455788@nixpkgs.nixlore.dev>
+Message-ID: <455789.patch.ae61c38e7b66@nixpkgs.nixlore.dev>
+In-Reply-To: <455789@nixpkgs.nixlore.dev>
+References: <455789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/24121d0705fcb38d23833b31dbbc20af4a8901d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/ae61c38e7b662d51bca294f03a30f764da284d39
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sa/sage/sage-with-env.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/jupyter/kernel.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sa/sage/sage-with-env.nix b/pkgs/by-name/sa/sage/sage-with-env.nix
-index 44d2c62c4426..a3da5d5cd9cd 100644
---- a/pkgs/by-name/sa/sage/sage-with-env.nix
-+++ b/pkgs/by-name/sa/sage/sage-with-env.nix
-@@ -70,13 +70,13 @@ let
-       [ dep ]
-       ++ (
-         if builtins.hasAttr "propagatedBuildInputs" dep then
--          lib.unique (builtins.concatLists (map transitiveClosure dep.propagatedBuildInputs))
-+          lib.unique (builtins.concatMap transitiveClosure dep.propagatedBuildInputs)
-         else
-           [ ]
-       );
- 
-   allInputs = lib.remove null (nativeBuildInputs ++ buildInputs ++ pythonEnv.extraLibs);
--  transitiveDeps = lib.unique (builtins.concatLists (map transitiveClosure allInputs));
-+  transitiveDeps = lib.unique (builtins.concatMap transitiveClosure allInputs);
-   # fix differences between spkg and sage names
-   # (could patch sage instead, but this is more lightweight and also works for packages depending on sage)
-   patch_names =
+diff --git a/pkgs/applications/editors/jupyter/kernel.nix b/pkgs/applications/editors/jupyter/kernel.nix
+index 4496b943997b..2a72d84c47f7 100644
+--- a/pkgs/applications/editors/jupyter/kernel.nix
++++ b/pkgs/applications/editors/jupyter/kernel.nix
+@@ -62,7 +62,7 @@ in
+                 "logo64"
+                 "extraPaths"
+               ];
+-              kernel = lib.filterAttrs (n: v: (lib.any (x: x == n) allowedKernelKeys)) unfilteredKernel;
++              kernel = lib.filterAttrs (n: v: (lib.elem n allowedKernelKeys)) unfilteredKernel;
+               config = builtins.toJSON (
+                 kernel
+                 // {
