@@ -1,58 +1,82 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] solfege: build HTML help
-Date: Sun, 26 Oct 2025 06:11:09 +0000
-Message-ID: <455725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] solfege: add missing build inputs
+Date: Sun, 26 Oct 2025 06:11:10 +0000
+Message-ID: <455725.patch.2b10fe9ea905@nixpkgs.nixlore.dev>
+In-Reply-To: <455725@nixpkgs.nixlore.dev>
+References: <455725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455725/commits/2b10fe9ea90568f97d570bbb2a7e54e0d2a30e9f
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Fixes these ./configure messages:
 
-- **solfege: add missing build inputs**
-- **solfege: build HTML help**
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/455659
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+  $ nix-build -A solfege | grep " no$"
+  [... checking whether we are cross compiling... no ...]
+  checking for swig... no
+  checking for lilypond... no
+  checking for gs... no
+  checking for xml2po... no
+  checking for xsltproc... no
+  checking for /usr/share/sgml/docbook/stylesheet/xsl/nwalsh/html/chunk.xsl... no
 ---
+ pkgs/by-name/so/solfege/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455725
-base-commit: d8cc1036c65d3c9468a91443a75b51276279ac61
+diff --git a/pkgs/by-name/so/solfege/package.nix b/pkgs/by-name/so/solfege/package.nix
+index d3c8d113f75c..6c202d51f075 100644
+--- a/pkgs/by-name/so/solfege/package.nix
++++ b/pkgs/by-name/so/solfege/package.nix
+@@ -4,16 +4,21 @@
+   autoconf,
+   automake,
+   csound,
++  docbook-xsl-ns,
+   fetchurl,
+   gdk-pixbuf,
+   gettext,
++  ghostscript,
++  gnome-doc-utils,
+   gobject-introspection,
+   gtk3,
+   librsvg,
++  libxslt,
+   lilypond,
+   mpg123,
+   pkg-config,
+   python3Packages,
++  swig,
+   texinfo,
+   timidity,
+   txt2man,
+@@ -46,10 +51,16 @@ python3Packages.buildPythonApplication rec {
+   nativeBuildInputs = [
+     autoconf
+     automake
++    docbook-xsl-ns
+     gdk-pixbuf
+     gettext
++    ghostscript
++    gnome-doc-utils
+     gobject-introspection
++    libxslt
++    lilypond
+     pkg-config
++    swig
+     texinfo
+     txt2man
+     wrapGAppsHook3
+@@ -65,6 +76,10 @@ python3Packages.buildPythonApplication rec {
+     pygobject3
+   ];
+ 
++  configureFlags = [
++    "--enable-docbook-stylesheet=${docbook-xsl-ns}/share/xml/docbook-xsl-ns/html/chunk.xsl"
++  ];
++
+   preBuild = ''
+     sed -i -e 's|wav_player=.*|wav_player=${alsa-utils}/bin/aplay|' \
+            -e 's|midi_player=.*|midi_player=${timidity}/bin/timidity|' \
