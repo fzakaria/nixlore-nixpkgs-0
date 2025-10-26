@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/34] fcitx5: lib.flatten map -> lib.concatMap
+Subject: [PATCH 05/15] nixos/frigate: elem x [null] -> != null
 Date: Sun, 26 Oct 2025 11:13:14 +0000
-Message-ID: <455788.patch.88bb48bf6bc5@nixpkgs.nixlore.dev>
-In-Reply-To: <455788@nixpkgs.nixlore.dev>
-References: <455788@nixpkgs.nixlore.dev>
+Message-ID: <455794.patch.727003c895e5@nixpkgs.nixlore.dev>
+In-Reply-To: <455794@nixpkgs.nixlore.dev>
+References: <455794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/88bb48bf6bc59e5cb2ddf23df3b1444704b79834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455794/commits/727003c895e57221b281c8a69328dd9bee551ad6
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/with-addons.nix | 2 +-
+ nixos/modules/services/video/frigate.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-index b8063ec9e452..ca9e8f67b65a 100644
---- a/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-@@ -33,7 +33,7 @@ symlinkJoin {
-       --suffix XDG_DATA_DIRS : "$out/share" \
-       --suffix PATH : "$out/bin" \
-       --suffix LD_LIBRARY_PATH : "${
--        lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or [ ]) addons))
-+        lib.makeLibraryPath (lib.concatMap (x: x.extraLdLibraries or [ ]) addons)
-       }"
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index 5d8d92b5cae8..757da6784d27 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -29,7 +29,7 @@ let
  
-     ${lib.optionalString withConfigtool ''
+   format = pkgs.formats.yaml { };
+ 
+-  filteredConfig = converge (filterAttrsRecursive (_: v: !elem v [ null ])) cfg.settings;
++  filteredConfig = converge (filterAttrsRecursive (_: v: v != null)) cfg.settings;
+ 
+   configFileUnchecked = format.generate "frigate.yaml" filteredConfig;
+   configFileChecked =
