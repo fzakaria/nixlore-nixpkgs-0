@@ -1,15 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.kaleido: 0.2.1 -> 1.1.0
-Date: Sun, 26 Oct 2025 01:13:46 +0000
-Message-ID: <455432.c3447914351@nixpkgs.nixlore.dev>
-In-Reply-To: <455432@nixpkgs.nixlore.dev>
-References: <455432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests.overriding: buildPythonPackage: test `stdenv` customisation via `buildPythonPackage.override`
+Date: Sun, 26 Oct 2025 01:47:54 +0000
+Message-ID: <455462.r3380382904@nixpkgs.nixlore.dev>
+In-Reply-To: <455462@nixpkgs.nixlore.dev>
+References: <455462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455432#issuecomment-3447914351
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455462#pullrequestreview-3380382904
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It shouldn’t be too hard to get the Chromium source package to build on Darwin – we build Qt WebEngine, which is a Chromium. It would just require someone to put in the work (and more critically to step up to keep it maintained, since I doubt Chromium maintainers would be willing to hold back updates for Darwin issues).
+Approved.
+
+Thanks for adding tests!
+
+It'd be good if we also had tests covering the deprecated way of overriding `stdenv` (to avoid it breaking prematurely).
+
+Now that you've added tests, are we ready to backport (minus release notes)?
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
