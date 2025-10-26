@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] necesse-server: 1.0.1-20495154 -> 1.0.1-20510020
-Date: Sun, 26 Oct 2025 14:42:08 +0000
-Message-ID: <455763.merged.1761489728@nixpkgs.nixlore.dev>
-In-Reply-To: <455763@nixpkgs.nixlore.dev>
-References: <455763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] necesse-server: 1.0.1-20495154 -> 1.0.1-20510020
+Date: Sun, 26 Oct 2025 14:43:05 +0000
+Message-ID: <455886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455763
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455886
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71c03710970654978cad8b4ca0270d52998e4217.
+Bot-based backport to `release-25.05`, triggered by a label in #455763.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455886
+base-commit: 81f9638b990e2c5b75505f558a25a514b36a3d9b
