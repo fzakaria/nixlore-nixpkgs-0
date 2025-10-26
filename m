@@ -1,32 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] nixos/rspamd: remove lib.flatten noop
-Date: Sun, 26 Oct 2025 11:13:16 +0000
-Message-ID: <455794.patch.ec12a0b2f9f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] nixos/sanoid: remove lib.mapAttrs noop
+Date: Sun, 26 Oct 2025 11:13:17 +0000
+Message-ID: <455794.patch.5089b6ba5866@nixpkgs.nixlore.dev>
 In-Reply-To: <455794@nixpkgs.nixlore.dev>
 References: <455794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455794/commits/ec12a0b2f9f7fdaec4eb821fdce8b942369446eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455794/commits/5089b6ba5866bb8b4e07aeb3bc343eaf9b075c9e
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/rspamd.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/backup/sanoid.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-index 715376e24f88..45a0ce61aaac 100644
---- a/nixos/modules/services/mail/rspamd.nix
-+++ b/nixos/modules/services/mail/rspamd.nix
-@@ -181,8 +181,7 @@ let
-   isUnixSocket = socket: hasPrefix "/" (if (isString socket) then socket else socket.socket);
+diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+index b8b64075b1d5..be8235d6cc9f 100644
+--- a/nixos/modules/services/backup/sanoid.nix
++++ b/nixos/modules/services/backup/sanoid.nix
+@@ -250,7 +250,7 @@ in
+   config = lib.mkIf cfg.enable {
+     services.sanoid.settings = lib.mkMerge [
+       (lib.mapAttrs' (d: v: lib.nameValuePair ("template_" + d) v) cfg.templates)
+-      (lib.mapAttrs (d: v: v) cfg.datasets)
++      cfg.datasets
+     ];
  
-   mkBindSockets =
--    enabled: socks:
--    concatStringsSep "\n  " (flatten (map (each: "bind_socket = \"${each.rawEntry}\";") socks));
-+    enabled: socks: concatMapStringsSep "\n  " (each: "bind_socket = \"${each.rawEntry}\";") socks;
- 
-   rspamdConfFile = pkgs.writeText "rspamd.conf" ''
-     .include "$CONFDIR/common.conf"
+     systemd.services.sanoid = {
