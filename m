@@ -1,66 +1,23 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] by-name-overlay.nix: support sibling specificaton
-Date: Sun, 26 Oct 2025 11:52:53 +0000
-Message-ID: <455805.patch.c4814d48fcc3@nixpkgs.nixlore.dev>
-In-Reply-To: <455805@nixpkgs.nixlore.dev>
-References: <455805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilinos: 12.12.1 -> 16.1.0
+Date: Sun, 26 Oct 2025 11:57:53 +0000
+Message-ID: <455656.c3448455700@nixpkgs.nixlore.dev>
+In-Reply-To: <455656@nixpkgs.nixlore.dev>
+References: <455656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455805/commits/c4814d48fcc3d1d79d5350ffce176236e79978d4
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455656#issuecomment-3448455700
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/by-name-overlay.nix | 31 ++++++++++++++++++++++++------
- 1 file changed, 25 insertions(+), 6 deletions(-)
+I think xyce should switch to cmake build system in align.
 
-diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
-index 205304768587..df2f7bfaffeb 100644
---- a/pkgs/top-level/by-name-overlay.nix
-+++ b/pkgs/top-level/by-name-overlay.nix
-@@ -15,6 +15,7 @@ let
-     ;
- 
-   inherit (lib.attrsets)
-+    getAttrFromPath
-     mapAttrs
-     mapAttrsToList
-     mergeAttrsList
-@@ -57,11 +58,29 @@ self: super:
-   # Because at that point the code in ./stage.nix can be changed to not allow definitions in `all-packages.nix` to override ones from `pkgs/by-name` anymore and throw an error if that happens instead.
-   _internalCallByNamePackageFile =
-     file:
--    makeCallPackageWithArgSelectors self.callPackage file (
--      let
--        argSelectorsFile = "${toString (dirOf file)}/arg-selectors.nix";
--      in
--      optionalAttrs (pathExists argSelectorsFile) (import argSelectorsFile)
--    );
-+    let
-+      fArg = import file;
-+      isSibling = fArg.type or null == "sibling";
-+      fArg' =
-+        if isSibling then
-+          (
-+            if fArg ? package then
-+              self.${fArg.package}
-+            else if fArg ? packagePath then
-+              getAttrFromPath fArg.packagePath self
-+            else
-+              throw "${baseNameOf (dirOf file)}: expect `package' or `packagePath' in sibling metadata."
-+          ).override
-+        else
-+          fArg;
-+      transform = if isSibling && (fArg ? transform) then fArg.transform else { package, ... }: package;
-+      package = makeCallPackageWithArgSelectors self.callPackage fArg' (
-+        let
-+          argSelectorsFile = "${toString (dirOf file)}/arg-selectors.nix";
-+        in
-+        optionalAttrs (pathExists argSelectorsFile) (import argSelectorsFile)
-+      );
-+    in
-+    transform { inherit lib package; };
- }
- // mapAttrs (name: self._internalCallByNamePackageFile) packageFiles
+trilinos has ref to stdenv.cc and binutils, which make the final closure lagre, we should nuk-ref them.
+trilinos has so many component that might be silently enabled/disabled, we should find a generic way decide which components are commonly needed. Also, it has many tpl (third party libraries) dependencies that might optionally affect it's components functionality.
+
+Ref: 
+1. debian: https://sources.debian.org/src/trilinos/16.1.0-2/debian/rules#L89-L190
+2. petsc: https://gitlab.com/petsc/petsc/-/blob/main/config/BuildSystem/config/packages/Trilinos.py?ref_type=heads
+3. spack: https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/trilinos/package.py
