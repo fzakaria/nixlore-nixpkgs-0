@@ -1,25 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: add ROCm support
-Date: Sun, 26 Oct 2025 04:07:23 +0000
-Message-ID: <454399.rc2463185843@nixpkgs.nixlore.dev>
-In-Reply-To: <454399.rc2463168444@nixpkgs.nixlore.dev>
-References: <454399@nixpkgs.nixlore.dev> <454399.rc2463168444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptcpdump: init at 0.36.0
+Date: Sun, 26 Oct 2025 04:08:20 +0000
+Message-ID: <454547.c3447995857@nixpkgs.nixlore.dev>
+In-Reply-To: <454547@nixpkgs.nixlore.dev>
+References: <454547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454399#discussion_r2463185843
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454547#issuecomment-3447995857
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-> @@ -283,6 +283,11 @@ let
->      else
->        "cairo-gtk3${lib.optionalString waylandSupport "-wayland"}";
->  
-> +  onnxruntime' = onnxruntime.override {
-> +    # Disable ROCm GPU support for onnxruntime in firefox due to security concerns
-
-I didn't want to push on this, but I think something actionable here would be great.
-
-Shipping with more acceleration support would be quite nice.
+I see that there are multiple go run cases here so I suggest this. You can check #437003. There are many problems with bash statement writing. There are many if/echo abuses, covering up the original error message, not using ready-made hooks but writing complex and imperfect processes.
