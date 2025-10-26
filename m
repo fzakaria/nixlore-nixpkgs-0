@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/34] cantata: lib.flatten map -> lib.concatMap
+Subject: [PATCH 25/25] make-derivation: lib.any -> builtins.elem
 Date: Sun, 26 Oct 2025 11:13:10 +0000
-Message-ID: <455788.patch.d18a4cf83fc7@nixpkgs.nixlore.dev>
-In-Reply-To: <455788@nixpkgs.nixlore.dev>
-References: <455788@nixpkgs.nixlore.dev>
+Message-ID: <455789.patch.021192c0bfd9@nixpkgs.nixlore.dev>
+In-Reply-To: <455789@nixpkgs.nixlore.dev>
+References: <455789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/d18a4cf83fc7e7ae2739d8b7a1052b04c2323683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/021192c0bfd963766c0a6548a8f23fdf7c3605a5
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cantata/package.nix | 2 +-
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/cantata/package.nix b/pkgs/by-name/ca/cantata/package.nix
-index 35482d168b9d..7ca091630c7a 100644
---- a/pkgs/by-name/ca/cantata/package.nix
-+++ b/pkgs/by-name/ca/cantata/package.nix
-@@ -210,7 +210,7 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.wrapQtAppsHook
-   ];
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index b27e59860e39..d00df6ff4139 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -426,7 +426,7 @@ let
  
--  cmakeFlags = lib.flatten (map (e: map (f: fstat e.enable f) e.names) options);
-+  cmakeFlags = lib.concatMap (e: map (f: fstat e.enable f) e.names) options;
+       concretizeFlagImplications =
+         flag: impliesFlags: list:
+-        if any (x: x == flag) list then (list ++ impliesFlags) else list;
++        if builtins.elem flag list then (list ++ impliesFlags) else list;
  
-   qtWrapperArgs = lib.optionals (withHttpStream && !withLibVlc) [
-     "--prefix GST_PLUGIN_PATH : ${lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gst}"
+       hardeningDisable' = unique (
+         pipe hardeningDisable [
