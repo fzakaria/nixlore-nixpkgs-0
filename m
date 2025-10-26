@@ -1,15 +1,23 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.fcitx5-qt: fix build for Qt 6.10
-Date: Sun, 26 Oct 2025 02:10:23 +0000
-Message-ID: <454184.c3447938668@nixpkgs.nixlore.dev>
-In-Reply-To: <454184@nixpkgs.nixlore.dev>
-References: <454184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: add ROCm support
+Date: Sun, 26 Oct 2025 02:48:42 +0000
+Message-ID: <454399.rc2463168444@nixpkgs.nixlore.dev>
+In-Reply-To: <454399@nixpkgs.nixlore.dev>
+References: <454399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454184#issuecomment-3447938668
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454399#discussion_r2463168444
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new fcitx5 has been released and a pr is open, #455690. And these patches are removed.
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+> @@ -283,6 +283,11 @@ let
+>      else
+>        "cairo-gtk3${lib.optionalString waylandSupport "-wayland"}";
+>  
+> +  onnxruntime' = onnxruntime.override {
+> +    # Disable ROCm GPU support for onnxruntime in firefox due to security concerns
+
+I think these concerns should be spelled out or at least a link added.
