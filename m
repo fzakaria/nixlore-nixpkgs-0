@@ -1,43 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] nixos/cassandra: foldl map -> lib.concatMapStringsSep
-Date: Sun, 26 Oct 2025 11:13:08 +0000
-Message-ID: <455792.patch.5842e3a0c188@nixpkgs.nixlore.dev>
-In-Reply-To: <455792@nixpkgs.nixlore.dev>
-References: <455792@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/34] vdr: lib.flatten map -> lib.concatMap
+Date: Sun, 26 Oct 2025 11:13:09 +0000
+Message-ID: <455788.patch.ad1375f3e7d6@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455792/commits/5842e3a0c18845f1beedba5578fb8305a8e67498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/ad1375f3e7d65f1c8c22f6498022415be83969ba
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/cassandra.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/video/vdr/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
-index 2161fc13ea59..4d880e27d93e 100644
---- a/nixos/modules/services/databases/cassandra.nix
-+++ b/nixos/modules/services/databases/cassandra.nix
-@@ -7,6 +7,7 @@
+diff --git a/pkgs/applications/video/vdr/wrapper.nix b/pkgs/applications/video/vdr/wrapper.nix
+index 9680d4ad3c2e..65e4d328e916 100644
+--- a/pkgs/applications/video/vdr/wrapper.nix
++++ b/pkgs/applications/video/vdr/wrapper.nix
+@@ -9,7 +9,7 @@ let
  
- let
-   inherit (lib)
-+    concatMapStringsSep
-     concatStringsSep
-     flip
-     literalMD
-@@ -95,9 +96,9 @@ let
-     '';
-   };
+   makeXinePluginPath = l: lib.concatStringsSep ":" (map (p: "${p}/lib/xine/plugins") l);
  
--  defaultJmxRolesFile = builtins.foldl' (left: right: left + right) "" (
--    map (role: "${role.username} ${role.password}") cfg.jmxRoles
--  );
-+  defaultJmxRolesFile = concatMapStringsSep "" (
-+    role: "${role.username} ${role.password}"
-+  ) cfg.jmxRoles;
+-  requiredXinePlugins = lib.flatten (map (p: p.passthru.requiredXinePlugins or [ ]) plugins);
++  requiredXinePlugins = lib.concatMap (p: p.passthru.requiredXinePlugins or [ ]) plugins;
  
-   fullJvmOptions =
-     cfg.jvmOpts
+ in
+ symlinkJoin {
