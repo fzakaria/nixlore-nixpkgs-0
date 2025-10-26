@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _86Box-with-roms: 5.1 -> 5.2
-Date: Sun, 26 Oct 2025 06:33:26 +0000
-Message-ID: <455728.patch.ed0701411f34@nixpkgs.nixlore.dev>
-In-Reply-To: <455728@nixpkgs.nixlore.dev>
-References: <455728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.47.1 -> 1.48.0
+Date: Sun, 26 Oct 2025 06:38:00 +0000
+Message-ID: <455727.c3448062152@nixpkgs.nixlore.dev>
+In-Reply-To: <455727@nixpkgs.nixlore.dev>
+References: <455727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455728/commits/ed0701411f348c2a947b7ca26e752efe606961b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455727#issuecomment-3448062152
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_8/_86Box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/_8/_86Box/package.nix b/pkgs/by-name/_8/_86Box/package.nix
-index ba0c7f5e5871..00d56eba252d 100644
---- a/pkgs/by-name/_8/_86Box/package.nix
-+++ b/pkgs/by-name/_8/_86Box/package.nix
-@@ -40,13 +40,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "86Box";
--  version = "5.1";
-+  version = "5.2";
- 
-   src = fetchFromGitHub {
-     owner = "86Box";
-     repo = "86Box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EkKqDkVK0QpGC/1F5DDHzlD05/JVnMZ6rSLuT2OPoHo=";
-+    hash = "sha256-JcKLtREGSNA0IOGM5kqFjAya155KeYV/nqynG4dVv4w=";
-   };
- 
-   patches = [ ./darwin.patch ];
-@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-       owner = "86Box";
-       repo = "roms";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-ek/TbQJfrYXmpAmYeL8uSehsKxh1oDil7ebW4oFr7Cs=";
-+      hash = "sha256-DmOxQ+E7bHF5St70YqPbIzMoADS8dtp2nDXvrhcAVw4=";
-     };
-     updateScript = ./update.sh;
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455727`
+Commit: [`8b89613267e6c5e18a15030436197ecbda0ef24e`](https://github.com/NixOS/nixpkgs/commit/8b89613267e6c5e18a15030436197ecbda0ef24e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b89613267e6c5e18a15030436197ecbda0ef24e..pull/455727/head))
+Merge: [`cc8b50e157bfbff4921c2606b64fab141ca54d33`](https://github.com/NixOS/nixpkgs/commit/cc8b50e157bfbff4921c2606b64fab141ca54d33)
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/18814173935
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-compass
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mongodb-compass
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mongodb-compass
