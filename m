@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymobiledevice3: 4.27.6 -> 5.0.0
-Date: Sun, 26 Oct 2025 19:09:55 +0000
-Message-ID: <455962.merged.1761505795@nixpkgs.nixlore.dev>
-In-Reply-To: <455962@nixpkgs.nixlore.dev>
-References: <455962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] lockbook: 25.10.13 -> 25.10.23
+Date: Sun, 26 Oct 2025 19:16:00 +0000
+Message-ID: <455949.r3381331782@nixpkgs.nixlore.dev>
+In-Reply-To: <455949@nixpkgs.nixlore.dev>
+References: <455949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455962
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455949#pullrequestreview-3381331782
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e31ce37385069f8b8c8c05453efc517eeec02810.
+Approved.
+
+Reviewed-by: Parth <Parth@users.noreply.github.com>
