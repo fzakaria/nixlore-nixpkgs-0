@@ -1,15 +1,19 @@
-From: "madebydamo" <madebydamo@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grok-cli: init at 0.0.33
-Date: Sun, 26 Oct 2025 14:14:09 +0000
-Message-ID: <455196.c3448579384@nixpkgs.nixlore.dev>
-In-Reply-To: <455196@nixpkgs.nixlore.dev>
-References: <455196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orogene: drop
+Date: Sun, 26 Oct 2025 14:15:05 +0000
+Message-ID: <455328.r3381138510@nixpkgs.nixlore.dev>
+In-Reply-To: <455328@nixpkgs.nixlore.dev>
+References: <455328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455196#issuecomment-3448579384
-X-GitHub-Login: madebydamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455328#pullrequestreview-3381138510
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback @Iamanaws. Commits are updated, let me know if anything else pops up :-)
+Approved.
+
+I don't expect a timely review by figsoda who's last review on nixpkgs was in February 2024, so I'll go ahead and merge this
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
