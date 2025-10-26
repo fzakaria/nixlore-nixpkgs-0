@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "S0PEX" <S0PEX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beancount: disable broken encryption tests on Darwin
-Date: Sun, 26 Oct 2025 20:33:31 +0000
-Message-ID: <454388.merged.1761510811@nixpkgs.nixlore.dev>
-In-Reply-To: <454388@nixpkgs.nixlore.dev>
-References: <454388@nixpkgs.nixlore.dev>
+Subject: Re: citrix_workspace: installation not wokring anymore due to removed 'webkitgtk_4_0' dependency
+Date: Sun, 26 Oct 2025 20:36:55 +0000
+Message-ID: <454151.c3448908157@nixpkgs.nixlore.dev>
+In-Reply-To: <454151@nixpkgs.nixlore.dev>
+References: <454151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454388
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454151#issuecomment-3448908157
+X-GitHub-Login: S0PEX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b7a9390fe4e47a903444d6e5f25b71a0326a7b8.
+Thanks for posting the fixes! Got Ctrix working again. Any plans to fix this, @flacks?
