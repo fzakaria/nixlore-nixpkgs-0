@@ -1,15 +1,16 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt-dlp: will be broken soon
-Date: Sun, 26 Oct 2025 05:36:58 +0000
-Message-ID: <455290.c3448033918@nixpkgs.nixlore.dev>
-In-Reply-To: <455290@nixpkgs.nixlore.dev>
-References: <455290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfsam-basic: fix
+Date: Sun, 26 Oct 2025 06:04:12 +0000
+Message-ID: <455540.c3448045577@nixpkgs.nixlore.dev>
+In-Reply-To: <455540@nixpkgs.nixlore.dev>
+References: <455540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455290#issuecomment-3448033918
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455540#issuecomment-3448045577
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a stopgap: could we transpile the TS to include the dependencies with our Node tooling, and then run it with Deno?
+Thank you for your consideration.
+I have also assigned other reviewers who have commit bits and have reviewed this package in related PRs.
