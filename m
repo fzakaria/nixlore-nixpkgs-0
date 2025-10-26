@@ -1,26 +1,29 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-getter: fix build with cmake4
-Date: Sun, 26 Oct 2025 04:59:13 +0000
-Message-ID: <454200.rc2463196684@nixpkgs.nixlore.dev>
-In-Reply-To: <454200.rc2463139689@nixpkgs.nixlore.dev>
-References: <454200@nixpkgs.nixlore.dev> <454200.rc2463139689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcp: fix build with cmake4
+Date: Sun, 26 Oct 2025 05:28:52 +0000
+Message-ID: <454250.rc2463203175@nixpkgs.nixlore.dev>
+In-Reply-To: <454250.rc2463140308@nixpkgs.nixlore.dev>
+References: <454250@nixpkgs.nixlore.dev> <454250.rc2463140308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454200#discussion_r2463196684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454250#discussion_r2463203175
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/http-getter/package.nix b/pkgs/by-name/ht/http-getter/package.nix
-> @@ -18,6 +19,14 @@ stdenv.mkDerivation {
->      sha256 = "0plyqqwfm9bysichda0w3akbdxf6279wd4mx8mda0c4mxd4xy9nl";
->    };
+> diff --git a/pkgs/by-name/kc/kcp/package.nix b/pkgs/by-name/kc/kcp/package.nix
+> @@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
 >  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "cmake4-fix";
-> +      url = "https://github.com/tohojo/http-getter/commit/a3646c4cd5f4558f942c2323bbeb83d82a6ce8c1.patch?full_index=1";
-> +      sha256 = "sha256-/fQP0AlEKm/hDj9POGjdAPoW4Z+UExaNnk9PbvW22uE=";
+>    nativeBuildInputs = [ cmake ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.6)" "cmake_minimum_required(VERSION 3.10)"
+> +  '';
 
-Done, thank you for noticing that!
+That commit is bumping minimum from 2.8.12, while the package version is at 2.6 though. 
+This previous commit bumps from 2.6, but it have other changes in it https://github.com/skywind3000/kcp/commit/6900c9128e4c27251e3025b91094b07cfc7d2239
+I gave it a try but it failed.
+
+Any suggestions?
