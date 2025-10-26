@@ -1,55 +1,54 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uefisettings: 0-unstable-2024-11-28 -> 0-unstable-2025-07-29
-Date: Sun, 26 Oct 2025 22:25:58 +0000
-Message-ID: <456014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uefisettings: 0-unstable-2024-11-28 -> 0-unstable-2025-07-29, fix updateScript
+Date: Sun, 26 Oct 2025 22:25:59 +0000
+Message-ID: <456014.patch.5ef9cad89bff@nixpkgs.nixlore.dev>
+In-Reply-To: <456014@nixpkgs.nixlore.dev>
+References: <456014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456014/commits/5ef9cad89bffae0849d4a5d02fb704229c046a9e
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also fixes updateScript, for some reason I expected it to update cargoHash back then.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ue/uefisettings/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456014
-base-commit: 9d32d3e9e05bd8c482bcfd7a790ea3b2519e452d
+diff --git a/pkgs/by-name/ue/uefisettings/package.nix b/pkgs/by-name/ue/uefisettings/package.nix
+index 8461b065bead..873239cfbb22 100644
+--- a/pkgs/by-name/ue/uefisettings/package.nix
++++ b/pkgs/by-name/ue/uefisettings/package.nix
+@@ -1,24 +1,24 @@
+ {
+   fetchFromGitHub,
+   lib,
++  nix-update-script,
+   rustPlatform,
+-  unstableGitUpdater,
+ }:
+ 
+ rustPlatform.buildRustPackage {
+-  name = "uefisettings";
+-  version = "0-unstable-2024-11-28";
++  pname = "uefisettings";
++  version = "0-unstable-2025-07-29";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxboot";
+     repo = "uefisettings";
+-    rev = "f4d12fbdb32d1bc355dd37d5077add0a0a049be4";
+-    hash = "sha256-f6CTmnY/BzIP/nfHa3Q4HWd1Ee+b7C767FB/8A4DUUM=";
++    rev = "149bc92970949d44be641ae1e3e942220d7390e7";
++    hash = "sha256-n6RWqNKkfighoGpQkCWB7TEQ0lLo6cwGUBLN7lv3TrA=";
+   };
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
+ 
+-  cargoHash = "sha256-adCC5o17j6tuffymiLUn2SEPlrjMzYn6a74/4a9HI/w=";
++  cargoHash = "sha256-CQn5esC31hCwEqZYX8OKeyJrwIKuo7x3aAZExBEcdB4=";
+ 
+   checkFlags = [
+     # Expects filesystem access to /proc and rootfs
