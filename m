@@ -1,10 +1,10 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_quicktype_23.0.105_=E2=86=92_23.2.6?=
-Date: Sun, 26 Oct 2025 01:00:46 +0000
-Message-ID: <455677@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_quick-webapps_1.0.2_=E2=86=92_2.0.1?=
+Date: Sun, 26 Oct 2025 01:05:43 +0000
+Message-ID: <455678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455678
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-quicktype
+quick-webapps
 
 ### Upstream version
 
-23.2.6
+2.0.1
 
 ### Nixpkgs version
 
-23.0.105
+1.0.2
 
 ### Changelog
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-
+@pluiedev
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/455677
+GitHub: https://github.com/NixOS/nixpkgs/issues/455678
