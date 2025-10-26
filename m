@@ -1,47 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/24] python3Packages.zope-filerepresentation: 6.1 -> 7.0
-Date: Sun, 26 Oct 2025 01:34:31 +0000
-Message-ID: <455685.patch.ae5242001a61@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/24] python3Packages.zope-hookable: 7.0 -> 8.0
+Date: Sun, 26 Oct 2025 01:34:32 +0000
+Message-ID: <455685.patch.93e4eb445f3d@nixpkgs.nixlore.dev>
 In-Reply-To: <455685@nixpkgs.nixlore.dev>
 References: <455685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455685/commits/ae5242001a61246c212a1542ec924b85d0e7a523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455685/commits/93e4eb445f3d2ad859d77ec508b99b9812c64c26
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.filerepresentation/compare/6.1...7.0
+Diff: https://github.com/zopefoundation/zope.hookable/compare/7.0...8.0
 
-Changelog: https://github.com/zopefoundation/zope.filerepresentation/blob/7.0/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.hookable/blob/8.0/CHANGES.rst
 ---
- .../python-modules/zope-filerepresentation/default.nix      | 6 +++---
+ pkgs/development/python-modules/zope-hookable/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-filerepresentation/default.nix b/pkgs/development/python-modules/zope-filerepresentation/default.nix
-index bd5fcb23d63e..72757227cd69 100644
---- a/pkgs/development/python-modules/zope-filerepresentation/default.nix
-+++ b/pkgs/development/python-modules/zope-filerepresentation/default.nix
-@@ -10,19 +10,19 @@
+diff --git a/pkgs/development/python-modules/zope-hookable/default.nix b/pkgs/development/python-modules/zope-hookable/default.nix
+index 66f599332f22..a4d5d5abd531 100644
+--- a/pkgs/development/python-modules/zope-hookable/default.nix
++++ b/pkgs/development/python-modules/zope-hookable/default.nix
+@@ -8,19 +8,19 @@
  
  buildPythonPackage rec {
-   pname = "zope-filerepresentation";
--  version = "6.1";
-+  version = "7.0";
+   pname = "zope-hookable";
+-  version = "7.0";
++  version = "8.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.filerepresentation";
+     repo = "zope.hookable";
      tag = version;
--    hash = "sha256-6J4munk2yyZ6e9rpU2Op+Gbf0OXGI6GpHjmpUZVRjsY=";
-+    hash = "sha256-VWi00b7m+aKwkg/Gfzo5fJWMqdMqgowBpkqsYcEO2gY=";
+-    hash = "sha256-qJJc646VSdNKors6Au4UAGvm7seFbvjEfpdqf//vJNE=";
++    hash = "sha256-5ps/H9bL2oN9IHxXzpWw/9uMLhwV+OpQ26kXlsP4hgw=";
    };
  
    postPatch = ''
      substituteInPlace pyproject.toml \
--      --replace-fail "setuptools <= 75.6.0" setuptools
+-      --replace-fail "setuptools<74" "setuptools"
 +      --replace-fail "setuptools ==" "setuptools >="
    '';
  
