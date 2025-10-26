@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qpdf: 11.10.1 -> 12.2.0
-Date: Sun, 26 Oct 2025 20:02:33 +0000
-Message-ID: <455724.c3448887710@nixpkgs.nixlore.dev>
-In-Reply-To: <455724@nixpkgs.nixlore.dev>
-References: <455724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xgrammar: update dependencies
+Date: Sun, 26 Oct 2025 20:04:57 +0000
+Message-ID: <455955.r3381422497@nixpkgs.nixlore.dev>
+In-Reply-To: <455955@nixpkgs.nixlore.dev>
+References: <455955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455724#issuecomment-3448887710
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455955#pullrequestreview-3381422497
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I manually built all packages mentioning qpdf or pikepdf.
+Approved.
+
+Thanks!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
