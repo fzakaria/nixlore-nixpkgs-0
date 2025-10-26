@@ -1,42 +1,27 @@
-From: "nat" <nat@nekopon.pl>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cfn-changeset-viewer: 0.2.1 -> 0.3.6
-Date: Sun, 26 Oct 2025 22:37:58 +0000
-Message-ID: <456022.patch.48bce7652441@nixpkgs.nixlore.dev>
-In-Reply-To: <456022@nixpkgs.nixlore.dev>
-References: <456022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit, fetchFromGitHub: preserve attributes through overrideAttrs
+Date: Sun, 26 Oct 2025 22:39:41 +0000
+Message-ID: <455637.rc2464144766@nixpkgs.nixlore.dev>
+In-Reply-To: <455637.rc2463133971@nixpkgs.nixlore.dev>
+References: <455637@nixpkgs.nixlore.dev> <455637.rc2463133971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456022/commits/48bce76524412f509cbe4f6d96ac9384d9c424b7
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455637#discussion_r2464144766
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cfn-changeset-viewer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -68,7 +68,11 @@ lib.makeOverridable (
+> [...]
+>        # GIT_CONFIG_GLOBAL (as a file)
+>        gitConfigFile ? config.gitConfigFile,
+> -    }:
+> +      # Passthrough attributes
+> +      passthru ? { },
+> +      # Allow other attributes to pass through
+> +      ...
+> +    }@args:
 
-diff --git a/pkgs/by-name/cf/cfn-changeset-viewer/package.nix b/pkgs/by-name/cf/cfn-changeset-viewer/package.nix
-index 8a4af1eb04b1..ec2f8037ad5c 100644
---- a/pkgs/by-name/cf/cfn-changeset-viewer/package.nix
-+++ b/pkgs/by-name/cf/cfn-changeset-viewer/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "cfn-changeset-viewer";
--  version = "0.2.1";
-+  version = "0.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "trek10inc";
-     repo = "cfn-changeset-viewer";
-     tag = version;
--    hash = "sha256-PPMmU5GMxxzBiTNAv/Rbtvkl5QK1BZjW4TJLT7xlpw4=";
-+    hash = "sha256-hz1woGmJYOVGuu52DPPwkfbA49F/0hsxoAU6tiTvJx0=";
-   };
- 
--  npmDepsHash = "sha256-ICaGtofENMaAjk/KGRn8RgpMAICSttx4AIcbi1HsW8Q=";
-+  npmDepsHash = "sha256-NyWZ+8ArlUCsuBN5wZA9vnuX/3HFtuI42/V1+RIKom0=";
- 
-   dontNpmBuild = true;
- 
+Why adding ellipsis? Functions with ellipsis are prone to misspelled/unsupported argument names.
