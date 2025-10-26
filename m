@@ -1,45 +1,20 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] edgetx: fix build with CMake 4, 2.11.2 -> 2.11.3
-Date: Sun, 26 Oct 2025 15:02:11 +0000
-Message-ID: <455664.c3448611327@nixpkgs.nixlore.dev>
-In-Reply-To: <455664@nixpkgs.nixlore.dev>
-References: <455664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] pods: 2.1.2 -> 2.2.0, fix CVE-2025-62518, add versionCheckHook
+Date: Sun, 26 Oct 2025 15:03:52 +0000
+Message-ID: <455899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455664#issuecomment-3448611327
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455899
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #455333.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 455664`
-Commit: [`b0a9ff0c0bb217a1c4c5efad3cfe302094f7e2fe`](https://github.com/NixOS/nixpkgs/commit/b0a9ff0c0bb217a1c4c5efad3cfe302094f7e2fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0a9ff0c0bb217a1c4c5efad3cfe302094f7e2fe..pull/455664/head))
-Merge: [`e3c8a904016842408ab9be32d0ea852ff8dea3ae`](https://github.com/NixOS/nixpkgs/commit/e3c8a904016842408ab9be32d0ea852ff8dea3ae)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18818842831
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- edgetx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- edgetx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/455899
+base-commit: 4dc3f3940be5d042380ef710467b75cca4c9b1e8
