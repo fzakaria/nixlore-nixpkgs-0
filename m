@@ -1,37 +1,64 @@
 From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] memos: fix update script
-Date: Sun, 26 Oct 2025 23:00:31 +0000
-Message-ID: <456029.patch.c462b28b8c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] memos: 0.25.1 -> 0.25.2
+Date: Sun, 26 Oct 2025 23:00:32 +0000
+Message-ID: <456029.patch.d314657d1195@nixpkgs.nixlore.dev>
 In-Reply-To: <456029@nixpkgs.nixlore.dev>
 References: <456029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456029/commits/c462b28b8c9ff045b9faa0beebd768e65868ab2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456029/commits/d314657d1195d6dd43a2fcbdacb77e06156c5f7c
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-update now requires the pname to match
-
-Co-Authored-By: eljamm <fedi.jamoussi@protonmail.ch>
-Co-Authored-By: Redlonghead <git@beardit.net>
 ---
- pkgs/by-name/me/memos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/memos/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
-index dfd9ea5bce99..e03386ab3af7 100644
+index e03386ab3af7..e7bf782eb759 100644
 --- a/pkgs/by-name/me/memos/package.nix
 +++ b/pkgs/by-name/me/memos/package.nix
-@@ -23,8 +23,8 @@ let
+@@ -14,12 +14,12 @@
+   protoc-gen-validate,
+ }:
+ let
+-  version = "0.25.1";
++  version = "0.25.2";
+   src = fetchFromGitHub {
+     owner = "usememos";
+     repo = "memos";
+     rev = "v${version}";
+-    hash = "sha256-5CeeOpdXs+6Vus4er8JVhJM0a7BKtGsF4SPdOoX5xQk=";
++    hash = "sha256-Yag+OxhlWEhWumnB620QREm4G99osKzQNlGN+1YBMTQ=";
    };
  
    memos-protobuf-gen = stdenvNoCC.mkDerivation {
--    name = "memos-protobuf-gen";
--    inherit src;
-+    pname = "memos-protobuf-gen";
-+    inherit version src;
+@@ -52,7 +52,7 @@ let
  
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-BOBnNcBp/vjTaS7N1z5kRWZoKokJXEMNs5rS32ZBtKU=";
++    outputHash = "sha256-j9jBxhDi1COowOh5sDjOuVJdHf2/RSwZ0cQUD/j2jt0=";
+   };
+ 
+   memos-web = stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -62,7 +62,7 @@ let
+       inherit (finalAttrs) pname version src;
+       sourceRoot = "${finalAttrs.src.name}/web";
+       fetcherVersion = 1;
+-      hash = "sha256-qY3jPbdEy+lWoBV/xKNTGQ58xvcoBoG0vPwN5f9+wj4=";
++      hash = "sha256-qvxOY7ASAlYbT5Ju/8b3qiE9KgXkDIj1MZuVH0hmCOA=";
+     };
+     pnpmRoot = "web";
      nativeBuildInputs = [
-       buf
+@@ -93,7 +93,7 @@ buildGoModule {
+     memos-protobuf-gen
+     ;
+ 
+-  vendorHash = "sha256-+v2OElo2ZC0OEhNsNe23J0PR0y1opm/HckW+vUmJ8e4=";
++  vendorHash = "sha256-Eihp7Kcu8AiPL2VEypxx8+8JwjHI8htoOv69xGrp560=";
+ 
+   preBuild = ''
+     rm -rf server/router/frontend/dist
