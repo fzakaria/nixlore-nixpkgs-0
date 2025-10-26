@@ -1,72 +1,55 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ovito: 3.12.2 -> 3.14.1; modernize
-Date: Sun, 26 Oct 2025 15:30:25 +0000
-Message-ID: <455907.patch.b1d5f1162433@nixpkgs.nixlore.dev>
-In-Reply-To: <455907@nixpkgs.nixlore.dev>
-References: <455907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncdu: 2.9.1 -> 2.9.2
+Date: Sun, 26 Oct 2025 15:32:39 +0000
+Message-ID: <455908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455907/commits/b1d5f11624333110ca40a83e479506a12b0c46d2
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455908
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/ovito/package.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Changes: https://dev.yorhel.nl/ncdu/changes2
 
-diff --git a/pkgs/by-name/ov/ovito/package.nix b/pkgs/by-name/ov/ovito/package.nix
-index dd2378ce1b75..ab4eaaa8e06b 100644
---- a/pkgs/by-name/ov/ovito/package.nix
-+++ b/pkgs/by-name/ov/ovito/package.nix
-@@ -16,17 +16,18 @@
-   python3,
-   qt6Packages,
-   copyDesktopItems,
-+  nix-update-script,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ovito";
--  version = "3.12.2";
-+  version = "3.14.1";
- 
-   src = fetchFromGitLab {
-     owner = "stuko";
-     repo = "ovito";
--    rev = "v${version}";
--    hash = "sha256-qpKQAO2f1TfspqjbCLA/3ERWdMeknKe0a54yd9PZbsA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-SKE07bk/8cZ2etQtLrGZyp2DrNiyVk6mrgxlvJmG+Xk=";
-     fetchSubmodules = true;
-   };
-   patches = [ ./zstd.patch ];
-@@ -81,18 +82,22 @@ stdenv.mkDerivation rec {
-       install -Dm644 ${icon} $out/share/pixmaps/ovito.png
-     '';
- 
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     description = "Scientific visualization and analysis software for atomistic and particle simulation data";
-     mainProgram = "ovito";
-     homepage = "https://ovito.org";
--    license = with licenses; [
-+    changelog = "https://docs.ovito.org/new_features.html";
-+    license = with lib.licenses; [
-       gpl3Only
-       mit
-     ];
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       twhitehead
-       chn
-+      chillcicada
-     ];
-     broken = stdenv.hostPlatform.isDarwin; # clang-11: error: no such file or directory: '$-DOVITO_COPYRIGHT_NOTICE=...
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455908
+base-commit: cb558837ac087901e81ea8921c5ae9c94f6621d2
