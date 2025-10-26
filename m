@@ -1,31 +1,48 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] python3Packages.planetary-computer: lib.filterAttrs -> lib.removeAttrs
+Subject: [PATCH 13/34] maintainers/find-tarball: lib.concatLists map -> lib.concatMap
 Date: Sun, 26 Oct 2025 11:12:54 +0000
-Message-ID: <455787.patch.1d546cf36857@nixpkgs.nixlore.dev>
-In-Reply-To: <455787@nixpkgs.nixlore.dev>
-References: <455787@nixpkgs.nixlore.dev>
+Message-ID: <455788.patch.4e4c8cf9575b@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787/commits/1d546cf368572db8c87cc8f0f57ac87162e151ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/4e4c8cf9575bd03ead4b2e87e48a2898690f413d
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/planetary-computer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/scripts/find-tarballs.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/planetary-computer/default.nix b/pkgs/development/python-modules/planetary-computer/default.nix
-index 7014512b6e4c..7bc6d0d61641 100644
---- a/pkgs/development/python-modules/planetary-computer/default.nix
-+++ b/pkgs/development/python-modules/planetary-computer/default.nix
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-   optional-dependencies = {
-     adlfs = [ adlfs ];
-     azure = [ azure-storage-blob ];
--    all = lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") optional-dependencies));
-+    all = lib.flatten (lib.attrValues (lib.removeAttrs optional-dependencies [ "all" ]));
-   };
+diff --git a/maintainers/scripts/find-tarballs.nix b/maintainers/scripts/find-tarballs.nix
+index 2de3cd1a093b..ba45565e71f8 100644
+--- a/maintainers/scripts/find-tarballs.nix
++++ b/maintainers/scripts/find-tarballs.nix
+@@ -10,6 +10,7 @@ let
+     addErrorContext
+     attrNames
+     concatLists
++    concatMap
+     const
+     filter
+     genericClosure
+@@ -56,7 +57,7 @@ let
+     else if isDerivation x then
+       optional (canEval x.drvPath) x
+     else if isList x then
+-      concatLists (map derivationsIn' x)
++      concatMap derivationsIn' x
+     else if isAttrs x then
+       concatLists (
+         mapAttrsToList (n: v: addErrorContext "while finding tarballs in '${n}':" (derivationsIn' v)) x
+@@ -95,7 +96,7 @@ let
+     else if isDerivation x then
+       optional (canEval x.drvPath) x
+     else if isList x then
+-      concatLists (map derivationsIn x)
++      concatMap derivationsIn x
+     else
+       [ ];
  
-   pythonImportsCheck = [
