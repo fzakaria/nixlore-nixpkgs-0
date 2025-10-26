@@ -1,40 +1,58 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stage-1: fix nix parsing error
-Date: Sun, 26 Oct 2025 08:59:01 +0000
-Message-ID: <455759.patch.471e2931e83a@nixpkgs.nixlore.dev>
-In-Reply-To: <455759@nixpkgs.nixlore.dev>
-References: <455759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] macvim: 181 -> 182
+Date: Sun, 26 Oct 2025 09:00:01 +0000
+Message-ID: <455760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455759/commits/471e2931e83a2102d6392c36b2d48ff6ada2a83b
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455760
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: A definition for option `boot.initrd.systemd.extraBin.mount' is not of type `absolute path'. Definition values:
-       - In `/nix/store/h259dzilgbvpfsnlcyims14jrcdnx8fk-source/nixos/modules/tasks/filesystems/zfs.nix':
-           {
-             zfs = "/nix/store/hxg3s5l92y9n9m48p872i62dn5ck33hx-zfs-user-2.4.0-rc3/sbin/mount.zfs";
-           }
+This updates MacVim to r182, and also switches it over to building with the nixpkgs SDK. This allows us to get rid of a lot of the build hacks. This also allows users to override the Xcode location if desired (this is intended to let users pick a `darwin.xcode_*` derivation as the Xcode to use). This also switches the lua/perl/python/ruby/tcl support away from dynamic loading since Vim isn't dynamically finding the libraries anymore for some reason.
 
-```
-Fixes https://github.com/NixOS/nixpkgs/pull/414391#issuecomment-3448084329
+Changelogs:
+- [Macvim r182](https://github.com/macvim-dev/macvim/releases/tag/release-182)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/tasks/filesystems/zfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 7b39d58248c4..a65e0c00feba 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -798,7 +798,7 @@ in
-           extraBin = {
-             zpool = "${cfgZfs.package}/sbin/zpool";
-             zfs = "${cfgZfs.package}/sbin/zfs";
--            mount.zfs = "${cfgZfs.package}/sbin/mount.zfs";
-+            "mount.zfs" = "${cfgZfs.package}/sbin/mount.zfs";
-             awk = "${pkgs.gawk}/bin/awk";
-           };
-           storePaths = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455760
+base-commit: a98968acb43d11fc7e79bfa7bcbf480f752193db
