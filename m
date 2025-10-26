@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openambit: fix build with cmake-4
-Date: Sun, 26 Oct 2025 00:06:33 +0000
-Message-ID: <453154.merged.1761437193@nixpkgs.nixlore.dev>
-In-Reply-To: <453154@nixpkgs.nixlore.dev>
-References: <453154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grayjay: 10 -> 12
+Date: Sun, 26 Oct 2025 01:14:51 +0000
+Message-ID: <453129.c3447914760@nixpkgs.nixlore.dev>
+In-Reply-To: <453129@nixpkgs.nixlore.dev>
+References: <453129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453154
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453129#issuecomment-3447914760
+X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b676b311642d48ae3c4994f6103ff86f7498442.
+v12 was released! Will update to that instead!
