@@ -1,50 +1,55 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lib.customisation.callPackagesWith: support optional f.argSelectors
-Date: Sun, 26 Oct 2025 11:52:49 +0000
-Message-ID: <455805.patch.8daf2c7456fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lib.customisation.makeCallPackageWithArgSelectors: init
+Date: Sun, 26 Oct 2025 11:52:50 +0000
+Message-ID: <455805.patch.f9e2c1958a84@nixpkgs.nixlore.dev>
 In-Reply-To: <455805@nixpkgs.nixlore.dev>
 References: <455805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455805/commits/8daf2c7456fea4679f8945541656425274bff27a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455805/commits/f9e2c1958a8477bbd0d769487eda4fbf1a94fb6a
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/customisation.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ lib/customisation.nix | 13 +++++++++++++
+ lib/default.nix       |  1 +
+ 2 files changed, 14 insertions(+)
 
 diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 7277bba955ae..c7c1c8d3f79d 100644
+index c7c1c8d3f79d..302cc48b8882 100644
 --- a/lib/customisation.nix
 +++ b/lib/customisation.nix
-@@ -369,9 +369,25 @@ rec {
-       f = if isFunction fn then fn else import fn;
-       auto = intersectAttrs (functionArgs f) autoArgs;
-       mirrorArgs = mirrorFunctionArgs f;
--      origArgs = auto // args;
+@@ -398,6 +398,19 @@ rec {
+     else
+       mapAttrs mkAttrOverridable pkgs;
+ 
++  makeCallPackageWithArgSelectors =
++    callPackage: fn: extraArgSelectors:
++    let
++      f = if isFunction fn then fn else import fn;
++      f' = if isAttrs f then f else mirrorFunctionArgs f f;
++    in
++    callPackage (
++      f'
++      // {
++        argSelectors = f.argSelectors or { } // extraArgSelectors;
++      }
++    ) { };
 +
-+      argSelectors = f.argSelectors or { };
-+      selectedArgs = mapAttrs (_: select: select autoArgs) argSelectors;
-+
-+      customArgs = selectedArgs // args;
-+      origArgs = auto // customArgs;
-       pkgs = f origArgs;
--      mkAttrOverridable = name: _: makeOverridable (mirrorArgs (newArgs: (f newArgs).${name})) origArgs;
-+      mkAttrOverridable =
-+        name: _:
-+        let
-+          result = makeOverridable (mirrorArgs (newArgs: (f newArgs).${name})) origArgs;
-+        in
-+        if isAttrs result then
-+          result
-+          // {
-+            override = result.override // optionalAttrs (args == { }) { inherit argSelectors; };
-+          }
-+        else
-+          result;
-     in
-     if isDerivation pkgs then
-       throw (
+   /**
+     Add attributes to each output of a derivation without changing
+     the derivation itself and check a given condition when evaluating.
+diff --git a/lib/default.nix b/lib/default.nix
+index e10332ca58dd..57e690c62a93 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -391,6 +391,7 @@ let
+         makeOverridable
+         callPackageWith
+         callPackagesWith
++        makeCallPackageWithArgSelectors
+         extendDerivation
+         hydraJob
+         makeScope
