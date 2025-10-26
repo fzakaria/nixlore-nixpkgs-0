@@ -1,31 +1,32 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] nixos/stalwart-mail: builtins.foldl -> lib.last
-Date: Sun, 26 Oct 2025 11:13:06 +0000
-Message-ID: <455792.patch.a4dcf287905d@nixpkgs.nixlore.dev>
-In-Reply-To: <455792@nixpkgs.nixlore.dev>
-References: <455792@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/34] nixos/systemd: lib.concatLists map -> lib.concatMap
+Date: Sun, 26 Oct 2025 11:13:07 +0000
+Message-ID: <455788.patch.9406b411edee@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455792/commits/a4dcf287905dd8eaab0fc6470130538585c5bc30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/9406b411edeec98c790ef1d619763f94823b618e
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/stalwart-mail.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/system/boot/systemd.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-index ed7edefac66f..48ebf219002e 100644
---- a/nixos/modules/services/mail/stalwart-mail.nix
-+++ b/nixos/modules/services/mail/stalwart-mail.nix
-@@ -15,7 +15,7 @@ let
-     let
-       parseAddresses = listeners: lib.flatten (lib.mapAttrsToList (name: value: value.bind) listeners);
-       splitAddress = addr: lib.splitString ":" addr;
--      extractPort = addr: lib.toInt (builtins.foldl' (a: b: b) "" (splitAddress addr));
-+      extractPort = addr: lib.toInt (lib.last (splitAddress addr));
-     in
-     map (address: extractPort address) (parseAddresses listeners);
- 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index c7e81bb44335..cd9bd4824c25 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -488,8 +488,7 @@ in
+           ) "${name}.${typeStr} is ordered after 'network-online.target' but doesn't depend on it";
+         mkNetOnlineWarns =
+           typeStr: defs: lib.concatLists (lib.mapAttrsToList (mkOneNetOnlineWarn typeStr) defs);
+-        mkMountNetOnlineWarns =
+-          typeStr: defs: lib.concatLists (map (m: mkOneNetOnlineWarn typeStr m.what m) defs);
++        mkMountNetOnlineWarns = typeStr: defs: lib.concatMap (m: mkOneNetOnlineWarn typeStr m.what m) defs;
+       in
+       concatLists (
+         mapAttrsToList (
