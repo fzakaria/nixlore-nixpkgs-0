@@ -1,29 +1,27 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
-Date: Sun, 26 Oct 2025 19:46:09 +0000
-Message-ID: <454427.rc2464053384@nixpkgs.nixlore.dev>
-In-Reply-To: <454427.rc2463958780@nixpkgs.nixlore.dev>
-References: <454427@nixpkgs.nixlore.dev> <454427.rc2463958780@nixpkgs.nixlore.dev>
+Date: Sun, 26 Oct 2025 19:49:34 +0000
+Message-ID: <454427.c3448868474@nixpkgs.nixlore.dev>
+In-Reply-To: <454427@nixpkgs.nixlore.dev>
+References: <454427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#discussion_r2464053384
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#issuecomment-3448868474
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
-> @@ -42,34 +34,31 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      indilib
->      libnova
->      exiv2
->      md4c
->      nlopt
-> -  ]
-> -  ++ lib.optionals stdenv.hostPlatform.isLinux [
-> -    qtwayland
+> > @magicquark, it seems that your last batch of commits have still some mix of the `by/name` migration and the update to `qt6` (both on the same commit).
+> 
+> @panchoh By this, do you mean how `qtbase` has became `qt6.base`, and similar changes?
+> 
+> If so, I have not updated it to 'qt6' as `all-packages.nix` used `stellarium = qt6Packages.callPackage ../applications/science/astronomy/stellarium { };`. The rename is required when migrating to the best of my understanding.
+> 
+Ah, thanks for the clarification. TIL. :pray: 
 
-I have added that line back in.
-
-I removed it as the [`qt6.wrapQtAppsHook`](https://github.com/NixOS/nixpkgs/blob/f3d874fb9d2240ecacdfd6e2ce75cd442243a04e/pkgs/development/libraries/qt-6/default.nix#L125-L141) includes `qtWayland`.
+> > Also, I’d suggest to put the fix first and the path migration second, since it it is preferrable to migrate something that actually builds.
+> 
+> I will make this change.
+>
+:+1:
