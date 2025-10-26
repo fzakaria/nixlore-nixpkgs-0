@@ -1,31 +1,51 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] firefox: lib.foldr -> map
-Date: Sun, 26 Oct 2025 11:13:07 +0000
-Message-ID: <455792.patch.4844c72423cb@nixpkgs.nixlore.dev>
-In-Reply-To: <455792@nixpkgs.nixlore.dev>
-References: <455792@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/34] nixos/network-interfaces-scripted: concatLists map -> concatMap
+Date: Sun, 26 Oct 2025 11:13:08 +0000
+Message-ID: <455788.patch.9cd7dc591028@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455792/commits/4844c72423cb7d76cb5d50deec27daa4b13b6ca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/9cd7dc5910286142fdf58a6b04794c47b7ff6837
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/tasks/network-interfaces-scripted.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 59652d36bad0..65eac4b2c701 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -183,7 +183,7 @@ let
-           ) { } extensions;
- 
-           Extensions = {
--            Install = lib.foldr (e: ret: ret ++ [ "${e.outPath}/${e.extid}.xpi" ]) [ ] extensions;
-+            Install = map (e: "${e.outPath}/${e.extid}.xpi") extensions;
-           };
-         }
-         // lib.optionalAttrs smartcardSupport {
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index 9e6529e487b4..6be9c5986aed 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -333,7 +333,7 @@ let
+           n: v:
+           nameValuePair "${n}-netdev" (
+             let
+-              deps = concatLists (map deviceDependency v.interfaces);
++              deps = concatMap deviceDependency v.interfaces;
+             in
+             {
+               description = "Bridge Interface ${n}";
+@@ -432,8 +432,8 @@ let
+           n: v:
+           nameValuePair "${n}-netdev" (
+             let
+-              deps = concatLists (
+-                map deviceDependency (attrNames (filterAttrs (_: config: config.type != "internal") v.interfaces))
++              deps = concatMap deviceDependency (
++                attrNames (filterAttrs (_: config: config.type != "internal") v.interfaces)
+               );
+               internalConfigs = map (i: "network-addresses-${i}.service") (
+                 attrNames (filterAttrs (_: config: config.type == "internal") v.interfaces)
+@@ -511,7 +511,7 @@ let
+           n: v:
+           nameValuePair "${n}-netdev" (
+             let
+-              deps = concatLists (map deviceDependency v.interfaces);
++              deps = concatMap deviceDependency v.interfaces;
+             in
+             {
+               description = "Bond Interface ${n}";
