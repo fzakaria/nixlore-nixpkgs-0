@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uiua-unstable: 0.17.3 -> 0.18.0-dev.2
-Date: Sun, 26 Oct 2025 22:30:52 +0000
-Message-ID: <456017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uiua-unstable: 0.17.3 -> 0.18.0-dev.2
+Date: Sun, 26 Oct 2025 22:30:53 +0000
+Message-ID: <456017.patch.116ef35d542b@nixpkgs.nixlore.dev>
+In-Reply-To: <456017@nixpkgs.nixlore.dev>
+References: <456017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456017/commits/116ef35d542bc5665bfa8aeeac6a1d4fcd122423
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/uiua-lang/uiua/blob/refs/tags/0.18.0-dev.2/changelog.md
 Diff: https://github.com/uiua-lang/uiua/compare/0.17.3...0.18.0-dev.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ui/uiua/package.nix  | 4 ++--
+ pkgs/by-name/ui/uiua/unstable.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456017
-base-commit: 999a7ab99f13621d8acb852022ce7b0b64d3571a
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index 1c40d2b0e89a..dfc61152edf7 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -80,8 +80,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   passthru.tests.run =
+     runCommand "uiua-test-run" { nativeBuildInputs = [ finalAttrs.finalPackage ]; }
+       ''
+-        uiua init
+-        diff -U3 --color=auto <(uiua run main.ua 2>&1) <(echo '"Hello, World!"')
++        echo '&p "Hello, World!"' > test.ua
++        diff -U3 --color=auto <(uiua run test.ua) <(echo 'Hello, World!')
+         touch $out
+       '';
+ 
+diff --git a/pkgs/by-name/ui/uiua/unstable.nix b/pkgs/by-name/ui/uiua/unstable.nix
+index a9a37051bd47..a8d2084b76c0 100644
+--- a/pkgs/by-name/ui/uiua/unstable.nix
++++ b/pkgs/by-name/ui/uiua/unstable.nix
+@@ -1,7 +1,7 @@
+ rec {
+-  version = "0.17.3";
++  version = "0.18.0-dev.2";
+   tag = version;
+-  hash = "sha256-TiJAj+wBVb8Z9pnoscF65tB7flbk/XWW+7XrHlvIHeo=";
+-  cargoHash = "sha256-smonKftOpGXy0WxI8Qqr0rTeI/pW6f+G4TxzoaEMsuc=";
++  hash = "sha256-coa+jE83EAIJDHrSdLMG/zDXxRYx6/uivTbNNufz17Q=";
++  cargoHash = "sha256-i8YFLkV2T9Cx/shRTbeYrNlccCzCO8w2zoa5ZuEuLSM=";
+   updateScript = ./update-unstable.sh;
+ }
