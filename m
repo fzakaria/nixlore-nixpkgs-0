@@ -1,31 +1,59 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/20] python3Packages.pulsar-client: lib.filterAttrs -> lib.removeAttrs
+Subject: [PATCH 08/34] ruby-modules/testing: lib.concatLists map -> lib.concatMap
 Date: Sun, 26 Oct 2025 11:12:49 +0000
-Message-ID: <455787.patch.e029ab783d81@nixpkgs.nixlore.dev>
-In-Reply-To: <455787@nixpkgs.nixlore.dev>
-References: <455787@nixpkgs.nixlore.dev>
+Message-ID: <455788.patch.00d35fcc219d@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787/commits/e029ab783d8151b12b2b7ec58c0001966b276774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/00d35fcc219dca543f0b11dd97a65e6ebdb58740
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pulsar-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/ruby-modules/testing/driver.nix |  2 +-
+ .../development/ruby-modules/testing/testing.nix | 16 +++++++---------
+ 2 files changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
-index 3c9b5303ad7d..2919a84f8e79 100644
---- a/pkgs/development/python-modules/pulsar-client/default.nix
-+++ b/pkgs/development/python-modules/pulsar-client/default.nix
-@@ -67,7 +67,7 @@ buildPythonPackage rec {
-       ratelimit
-     ];
-     avro = [ fastavro ];
--    all = lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") optional-dependencies));
-+    all = lib.flatten (lib.attrValues (lib.removeAttrs optional-dependencies [ "all" ]));
-   };
+diff --git a/pkgs/development/ruby-modules/testing/driver.nix b/pkgs/development/ruby-modules/testing/driver.nix
+index 6ca12ee4b64f..e549ed1b5a2b 100644
+--- a/pkgs/development/ruby-modules/testing/driver.nix
++++ b/pkgs/development/ruby-modules/testing/driver.nix
+@@ -21,6 +21,6 @@ let
  
-   nativeCheckInputs = [
+   tap = import ./tap-support.nix;
+ 
+-  results = builtins.concatLists (map (file: callPackage file testTools) testFiles);
++  results = builtins.concatMap (file: callPackage file testTools) testFiles;
+ in
+ writeText "test-results.tap" (tap.output results)
+diff --git a/pkgs/development/ruby-modules/testing/testing.nix b/pkgs/development/ruby-modules/testing/testing.nix
+index ef19506e7c3c..dc42d1e4b332 100644
+--- a/pkgs/development/ruby-modules/testing/testing.nix
++++ b/pkgs/development/ruby-modules/testing/testing.nix
+@@ -42,16 +42,14 @@ let
+   run =
+     name: under: tests:
+     if isList tests then
+-      (concatLists (map (run name under) tests))
++      (concatMap (run name under) tests)
+     else if isAttrs tests then
+-      (concatLists (
+-        map (
+-          subName:
+-          run (name + "." + subName) (if hasAttr subName under then getAttr subName under else "<MISSING!>") (
+-            getAttr subName tests
+-          )
+-        ) (attrNames tests)
+-      ))
++      (concatMap (
++        subName:
++        run (name + "." + subName) (if hasAttr subName under then getAttr subName under else "<MISSING!>") (
++          getAttr subName tests
++        )
++      ) (attrNames tests))
+     else if isFunction tests then
+       let
+         res = tests under;
