@@ -1,68 +1,109 @@
-From: "Reylak" <ANGULO18112008@gmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] packaged sgnotes
-Date: Sun, 26 Oct 2025 22:55:44 +0000
-Message-ID: <456028.patch.4a6caba3f930@nixpkgs.nixlore.dev>
-In-Reply-To: <456028@nixpkgs.nixlore.dev>
-References: <456028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua-unstable: 0.17.3 -> 0.18.0-dev.2
+Date: Sun, 26 Oct 2025 22:55:45 +0000
+Message-ID: <456017.c3448988151@nixpkgs.nixlore.dev>
+In-Reply-To: <456017@nixpkgs.nixlore.dev>
+References: <456017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456028/commits/4a6caba3f930ce15c84be4e1fd310d4fe447b0ef
-X-GitHub-Login: Reylak-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456017#issuecomment-3448988151
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sg/sgnotes/package.nix | 43 +++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/sg/sgnotes/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sg/sgnotes/package.nix b/pkgs/by-name/sg/sgnotes/package.nix
-new file mode 100644
-index 000000000000..3433793837fe
---- /dev/null
-+++ b/pkgs/by-name/sg/sgnotes/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  stdenv,
-+  fetchFromGitea,
-+  lib,
-+  pkgs,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sgnotes";
-+  version = "1.1";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "ItsZariep";
-+    repo = "SGNotes";
-+    rev = finalAttrs.version;
-+    hash = "sha256-WpQOtjPICbVB3TLSKXLa/7uw8rsWhBz4pljhTxWxLkw=";
-+  };
-+
-+  nativeBuildInputs = [ pkgs.pkg-config ];
-+  buildInputs = [
-+    pkgs.gtk3
-+    pkgs.gtksourceview4
-+  ];
-+
-+  buildPhase = ''
-+    cd src
-+    ${pkgs.gnumake}/bin/make SHELL=${pkgs.bash}/bin/bash
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp sgnotes $out/bin
-+  '';
-+
-+  meta = {
-+    description = "Simple GTK Notes App";
-+    homepage = "https://codeberg.org/ItsZariep/SGNotes";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ reylak ];
-+    mainProgram = "sgnotes";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456017 -a uiua-unstable.tests`
+Commit: [`49ce005c9808e04137d6240dff853bdfd4127ac7`](https://github.com/NixOS/nixpkgs/commit/49ce005c9808e04137d6240dff853bdfd4127ac7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49ce005c9808e04137d6240dff853bdfd4127ac7..pull/456017/head))
+Merge: [`9aca3e021f1b0f8323d262b7ad678a2a2add5f3e`](https://github.com/NixOS/nixpkgs/commit/9aca3e021f1b0f8323d262b7ad678a2a2add5f3e)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/18824670540
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-456017-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/bnqphwnyc6lbcm0sqwvh62yl54lq405x-uiua-0.18.0-dev.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-456017-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/p40qsy6ppsa7n6rgd7j29w2mna5mv72h-uiua-0.18.0-dev.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-456017-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/z2bysrad3svf3if6bbv04m1yx0n9vlnc-uiua-0.18.0-dev.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-456017-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/p57wd8nf6zyy7c6lbk2692ljf83dj872-uiua-0.18.0-dev.1
+```
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- uiua-unstable.tests.run
+
+  :white_check_mark: 1 package built:
+
+- uiua-unstable
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- uiua-unstable.tests.run
+
+  :white_check_mark: 1 package built:
+
+- uiua-unstable
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- uiua-unstable.tests.run
+
+  :white_check_mark: 1 package built:
+
+- uiua-unstable
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- uiua-unstable.tests.run
+
+  :white_check_mark: 1 package built:
+
+- uiua-unstable
