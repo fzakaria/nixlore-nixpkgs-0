@@ -1,19 +1,15 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "dcunited001" <dcunited001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon-tweaks: 2.4.0 -> 2.5.0
-Date: Sun, 26 Oct 2025 06:30:21 +0000
-Message-ID: <455700.r3380441051@nixpkgs.nixlore.dev>
-In-Reply-To: <455700@nixpkgs.nixlore.dev>
-References: <455700@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs.gnupg: doesn't add pinentry-qt to environment.systemPackages
+Date: Sun, 26 Oct 2025 06:31:44 +0000
+Message-ID: <455719.c3448059081@nixpkgs.nixlore.dev>
+In-Reply-To: <455719@nixpkgs.nixlore.dev>
+References: <455719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455700#pullrequestreview-3380441051
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455719#issuecomment-3448059081
+X-GitHub-Login: dcunited001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: amz-x <amz-x@users.noreply.github.com>
+Sorry about that. i hit `C-w` and had closed the original title. I rewrote it in emacs & forgot to add the title
