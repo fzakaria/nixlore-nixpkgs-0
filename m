@@ -1,28 +1,22 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.0.26 -> 2.0.27
-Date: Sun, 26 Oct 2025 10:00:53 +0000
-Message-ID: <455484.c3448314955@nixpkgs.nixlore.dev>
-In-Reply-To: <455484@nixpkgs.nixlore.dev>
-References: <455484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/release-notes/rl-2511.section.md: Add note about changed powerpc64-linux glibc ELF ABI default
+Date: Sun, 26 Oct 2025 10:11:18 +0000
+Message-ID: <455549.rc2463640815@nixpkgs.nixlore.dev>
+In-Reply-To: <455549.rc2463590311@nixpkgs.nixlore.dev>
+References: <455549@nixpkgs.nixlore.dev> <455549.rc2463590311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455484#issuecomment-3448314955
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455549#discussion_r2463640815
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -68,6 +68,9 @@
+>  
+>  - `base16-builder` node package has been removed due to lack of upstream maintenance.
+>  
+> +- The default glibc ELF ABI for the powerpc64-linux platform has been changed from ELFv2 back to ELFv1, due to the latter having less remaining issues when bootstrapping & building Nxipkgs packages on hardware.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 455484`
-Commit: `f91c5e3f4ff75f0d78450fcae8563ae548e8142b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Oops, thanks!
