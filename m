@@ -1,55 +1,31 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] lib.customisation.makeCallPackageWithArgSelectors: init
-Date: Sun, 26 Oct 2025 11:52:50 +0000
-Message-ID: <455805.patch.f9e2c1958a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] splice.nix: add pkgs.callPackageWithArgSelectors
+Date: Sun, 26 Oct 2025 11:52:51 +0000
+Message-ID: <455805.patch.4251cffa049c@nixpkgs.nixlore.dev>
 In-Reply-To: <455805@nixpkgs.nixlore.dev>
 References: <455805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455805/commits/f9e2c1958a8477bbd0d769487eda4fbf1a94fb6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455805/commits/4251cffa049c4a7c5a799a6f648dac101b9d1e1f
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/customisation.nix | 13 +++++++++++++
- lib/default.nix       |  1 +
- 2 files changed, 14 insertions(+)
+ pkgs/top-level/splice.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index c7c1c8d3f79d..302cc48b8882 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -398,6 +398,19 @@ rec {
-     else
-       mapAttrs mkAttrOverridable pkgs;
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index 66721e3bee56..0ba3adda9572 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -138,6 +138,8 @@ in
  
-+  makeCallPackageWithArgSelectors =
-+    callPackage: fn: extraArgSelectors:
-+    let
-+      f = if isFunction fn then fn else import fn;
-+      f' = if isAttrs f then f else mirrorFunctionArgs f f;
-+    in
-+    callPackage (
-+      f'
-+      // {
-+        argSelectors = f.argSelectors or { } // extraArgSelectors;
-+      }
-+    ) { };
+   callPackages = lib.callPackagesWith pkgsForCall;
+ 
++  callPackageWithArgSelectors = lib.makeCallPackageWithArgSelectors pkgs.callPackage;
 +
-   /**
-     Add attributes to each output of a derivation without changing
-     the derivation itself and check a given condition when evaluating.
-diff --git a/lib/default.nix b/lib/default.nix
-index e10332ca58dd..57e690c62a93 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -391,6 +391,7 @@ let
-         makeOverridable
-         callPackageWith
-         callPackagesWith
-+        makeCallPackageWithArgSelectors
-         extendDerivation
-         hydraJob
-         makeScope
+   newScope = extra: lib.callPackageWith (pkgsForCall // extra);
+ 
+   pkgs = if actuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
