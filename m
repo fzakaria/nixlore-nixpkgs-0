@@ -1,15 +1,44 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0.0.1-unstable-2025-10-22 -> 0.0.1-unstable-2025-10-26
+Subject: [PATCH 2/4] buildPython*: switch overrideStdenvCompat to mirrorFunctionArgs
 Date: Sun, 26 Oct 2025 09:25:30 +0000
-Message-ID: <455732.c3448257981@nixpkgs.nixlore.dev>
-In-Reply-To: <455732@nixpkgs.nixlore.dev>
-References: <455732@nixpkgs.nixlore.dev>
+Message-ID: <455764.patch.9d87f178edb7@nixpkgs.nixlore.dev>
+In-Reply-To: <455764@nixpkgs.nixlore.dev>
+References: <455764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455732#issuecomment-3448257981
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455764/commits/9d87f178edb75e42633703a4cb7cfc351bea897a
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to fix Darwin (which has been [broken for a while](https://hydra.nixos.org/job/nixpkgs/trunk/servo.aarch64-darwin)) in https://github.com/NixOS/nixpkgs/pull/455758 by building with clang, ~~which [seems to be working](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18815645542/job/53683554060#step:6:3383), so far.~~
+The underlying `mk-python-derivation.nix` functions do not have `stdenv`
+in their functionArgs, so it was redundant to explicitly remove it.
+---
+ .../interpreters/python/python-packages-base.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index ff0699365ef3..61cf3f2b941b 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -45,16 +45,16 @@ let
+ 
+   overrideStdenvCompat =
+     f:
+-    lib.setFunctionArgs (
++    lib.mirrorFunctionArgs f (
+       args:
+       if !(lib.isFunction args) && (args ? stdenv) then
+         lib.warnIf (lib.oldestSupportedReleaseIsAtLeast 2511) ''
+           Passing `stdenv` directly to `buildPythonPackage` or `buildPythonApplication` is deprecated. You should use their `.override` function instead, e.g:
+             buildPythonPackage.override { stdenv = customStdenv; } { }
+-        '' (f.override { stdenv = args.stdenv; } args)
++        '' (f.override { inherit (args) stdenv; } args)
+       else
+         f args
+-    ) (removeAttrs (lib.functionArgs f) [ "stdenv" ])
++    )
+     // {
+       # Intentionally drop the effect of overrideStdenvCompat when calling `buildPython*.override`.
+       inherit (f) override;
