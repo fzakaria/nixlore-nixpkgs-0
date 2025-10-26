@@ -1,15 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clickclick: disable broken test that depends on quoting style of output
-Date: Sun, 26 Oct 2025 22:39:04 +0000
-Message-ID: <454395.c3448978586@nixpkgs.nixlore.dev>
-In-Reply-To: <454395@nixpkgs.nixlore.dev>
-References: <454395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
+Date: Sun, 26 Oct 2025 23:04:00 +0000
+Message-ID: <454427.rc2464154305@nixpkgs.nixlore.dev>
+In-Reply-To: <454427.rc2463959386@nixpkgs.nixlore.dev>
+References: <454427@nixpkgs.nixlore.dev> <454427.rc2463959386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454395#issuecomment-3448978586
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#discussion_r2464154305
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR only removes `with lib;` in `meta`. I'm fine with that, but you need to change the PR/commit descs.
+> diff --git a/pkgs/by-name/st/stellarium/package.nix b/pkgs/by-name/st/stellarium/package.nix
+> @@ -29,6 +29,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-9uQ6u1+dSszmKG8eY6kSXhqsCPRGw6tulCTCrLByIxc=";
+>    };
+>  
+> +  patches = [
+> +    ./01-fix-qxlsx-import-qt610.patch
+
+Implemented.
