@@ -1,19 +1,75 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] superTuxKart: 1.4 -> 1.5
-Date: Sun, 26 Oct 2025 21:02:38 +0000
-Message-ID: <455861.r3381439437@nixpkgs.nixlore.dev>
-In-Reply-To: <455861@nixpkgs.nixlore.dev>
-References: <455861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fetch{url,zip,git}: restructure with `lib.extendMkDerivation`
+Date: Sun, 26 Oct 2025 21:05:14 +0000
+Message-ID: <455994.c3448923760@nixpkgs.nixlore.dev>
+In-Reply-To: <455994@nixpkgs.nixlore.dev>
+References: <455994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455861#pullrequestreview-3381439437
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994#issuecomment-3448923760
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Builds and runs on `aarch64-linux`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Command: `nixpkgs-review pr 455994`
+Commit: `b76d5e818c47fe616d5ca5049d375e09914c0652`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 49 packages built:
+
+- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
+- tests.fetchFromBitbucket.withEncodedWhitespace
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromBitbucket.withoutWhitespace
+- tests.fetchFromGitHub.dumb-http-signed-tag
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.simple
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchPypiLegacy.fetchSimple
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchpatch2.decode
+- tests.fetchpatch2.fileWithApostrophe
+- tests.fetchpatch2.fileWithSpace
+- tests.fetchpatch2.full
+- tests.fetchpatch2.hunks
+- tests.fetchpatch2.relative
+- tests.fetchpatch2.simple
+- tests.fetchtorrent.http-link (tests.fetchtorrent.http-link-transmission)
+- tests.fetchtorrent.http-link-rqbit (tests.fetchtorrent.http-link-rqbit-flattened)
+- tests.fetchtorrent.http-link-rqbit-unflattened
+- tests.fetchtorrent.magnet-link (tests.fetchtorrent.magnet-link-transmission)
+- tests.fetchtorrent.magnet-link-rqbit (tests.fetchtorrent.magnet-link-rqbit-flattened)
+- tests.fetchtorrent.magnet-link-rqbit-unflattened
+- tests.fetchurl.header
+- tests.fetchzip.hiddenDir
+- tests.fetchzip.postFetch
+- tests.fetchzip.simple
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.testers.runCommand.bork
