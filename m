@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clickhouse: tests: Add basic Selenium test
-Date: Sun, 26 Oct 2025 09:27:54 +0000
-Message-ID: <455553.c3448260625@nixpkgs.nixlore.dev>
-In-Reply-To: <455553@nixpkgs.nixlore.dev>
-References: <455553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lact: 0.8.1 -> 0.8.2
+Date: Sun, 26 Oct 2025 09:35:36 +0000
+Message-ID: <455545.merged.1761471336@nixpkgs.nixlore.dev>
+In-Reply-To: <455545@nixpkgs.nixlore.dev>
+References: <455545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455553#issuecomment-3448260625
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455545
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The LTS test for this particular one fails as a different version number is shown to the user.
-
-IMO this is a cosmetic issue that doesn't really matter. Web ui has terrible user experience anyway, it's likely not even maintained.
+Merged into master as 21c4f04d6558b5c8e69411347bf543c01e0dd3f5.
