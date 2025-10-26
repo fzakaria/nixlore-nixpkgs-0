@@ -1,73 +1,82 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opencloud-desktop: unable to start client
-Date: Sun, 26 Oct 2025 19:28:36 +0000
-Message-ID: <455981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit, fetchFromGitHub: preserve attributes through overrideAttrs
+Date: Sun, 26 Oct 2025 19:31:52 +0000
+Message-ID: <455637.c3448846178@nixpkgs.nixlore.dev>
+In-Reply-To: <455637@nixpkgs.nixlore.dev>
+References: <455637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455981
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455637#issuecomment-3448846178
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> I think we'd have to modify both `fetchzip` AND `fetchgit` to use `lib.extendMkDerivation` which would be a much larger refactor than this, which is just a fix for attr preservation in existing builders.
 
-- Unstable (25.11)
+Your proposal inspires me to reconsider its possibility.
 
-### Describe the bug
+As both `fetchzip` and `fetchurl` is based on `stdenvNoCC.mkDerivation` and can be reconstrtucted with use `lib.extendMkDerivation`, we could keep the `fetchgithub`'s automatical power if we could dynamically decide on the *path* to `stdenvNoCC.mkDerivaton` *after* receiving the fixed-point argument, and it turns out to be mathematically possible.
 
-When I install the tool and start it I receive the following error
+Considering that
 
-https://github.com/user-attachments/assets/ec579991-c69c-4a13-8954-c84e39b89765
+- `extendMkDerivation` composition:
+  For all `fArg`, `constructDrv0`, `excludeDrvArgNames1`, `excludeDrvArgNames0`, `extendDrvArgs1`, `extendDrvArgs0`, `transform1`, `transform0`,
 
-### Steps to reproduce
+  Where `${"constructDrv${i + 1}"}` is defined as
+  ```nix
+  extendMkDerivation {
+    constructDrv = ${"constructDrv${i}"};
+    excludeDrvArgNames = ${"excludeDrvArgNames${i}"};
+    extendDrvArgs = ${"extrendDrvArgs${i}"};
+    transform = ${"transform${i}"};
+  }
+  ```
+  `constructDrv2` is equivalent to:
+  ```nix
+  extendMkDerivation {
+    constructDrv = constructDrv0;
+    excludeDrvArgNames = excludeDrvArgNames1 ++ excludeDrvArgNames0;
+    extendDrvArgs =
+      finalAttrs: args:
+      lib.flip removeAttrs excludeDrvArgNames0 (extendDrvArgs1 finalAttrs args)
+      // extendDrvArgs0 finalAttrs (
+        removeAttrs args excludeDrvArgNames1
+        // extendDrvArgs1 finalAttrs args
+      );
+    transform = result: transform1 (transform0 result);
+  }
+  ```
+We can formulate both `fetchzip` and `fetchgit` as an `extendMkDerivation`-based expression where `constructDrv` is `stdenvNoCC.mkDerivation`. Let the components be `<name>0a` and `<name>0b`.
 
-Install the package and start it
+Given that `transform0a == transform0b == id`, we only need to resolve `excludeDrvArgNames` and `extendDrvArgs`.
 
-### Expected behaviour
+The `extendDrvArgs` part is easy, as `finalAttrs` and `args` are given as function arguments. The trick is to make `excludeDrvArgNames` the union of `excludeDrvArgNames1a`, `1b`, `0a`, and `0b`, and add back the mis-excluded portion of `args` in `extendDrvArgs`.
 
-The binary shall start
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.17.4, NixOS, 25.11 (Xantusia), 25.11.20251023.d5faa84`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `""`
- - nixpkgs: `/nix/store/zrfsqn9i68kwvb6idjdfk5nhdbdcf6xk-source`
-
-### Notify maintainers
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/455981
+Update:
+- I fixed the `extendMkDerivation` composition part to include filtered `args` when passing down `extendDrvArgs0`.
+- Here is the function to formulate a `extendMkDerivation`-based contsructor to base on the ancestor constructor (in this case, `stdenvNoCC.mkDerivation`):
+  ```nix
+  {
+    accumulateConstructorMetadata =
+      constructDrv:
+      if constructDrv ? constructDrv.constructDrv then
+        let
+          constructDrvM1 = accumulateConstructorMetadata constructDrv.constructDrv;
+        in
+        constructDrv
+        // {
+          constructDrv = constructDrvM1.constructDrv;
+          excludeDrvArgNames = constructDrv.excludeDrvArgNames ++ constructDrvM1.excludeDrvArgNames;
+          extendDrvArgs =
+            finalAttrs: args:
+            removeAttrs (constructDrv.extendDrvArgs finalAttrs args) constructDrvM1.excludeDrvArgNames
+            // (constructDrvM1.extendDrvArgs finalAttrs (
+              removeAttrs args constructDrv.excludeDrvArgNames // constructDrv.extendDrvArgs finalAttrs args
+            ));
+          transformDrv = result: constructDrv.transformDrv (constructDrvM1.transformDrv result);
+        }
+    else
+      constructDrv;
+  }
+  ```
