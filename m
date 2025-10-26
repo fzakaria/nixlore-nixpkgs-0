@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] way-displays: 1.14.1 -> 1.15.0
-Date: Sun, 26 Oct 2025 10:41:34 +0000
-Message-ID: <447427.merged.1761475294@nixpkgs.nixlore.dev>
-In-Reply-To: <447427@nixpkgs.nixlore.dev>
-References: <447427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpl-gpu-rt: 25.3.4 -> 25.4.1
+Date: Sun, 26 Oct 2025 13:12:35 +0000
+Message-ID: <447261.merged.1761484355@nixpkgs.nixlore.dev>
+In-Reply-To: <447261@nixpkgs.nixlore.dev>
+References: <447261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447261
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abc227df6788f14103ec660927143d2fe074f7f0.
+Merged into master as 79882c96348c65ff62d3eacffdacf4eeb88cb249.
