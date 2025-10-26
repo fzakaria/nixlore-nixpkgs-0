@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.opsgenie_opsgenie: 0.6.37 -> 0.6.38
-Date: Sun, 26 Oct 2025 13:01:56 +0000
-Message-ID: <455843.patch.9a908d45752c@nixpkgs.nixlore.dev>
-In-Reply-To: <455843@nixpkgs.nixlore.dev>
-References: <455843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.rospkg: init at 1.6.0
+Date: Sun, 26 Oct 2025 13:02:11 +0000
+Message-ID: <455755.c3448500514@nixpkgs.nixlore.dev>
+In-Reply-To: <455755@nixpkgs.nixlore.dev>
+References: <455755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455843/commits/9a908d45752c854c6b0e07b47d01c86f9c84fecb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455755#issuecomment-3448500514
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a9c2baab64d6..d19b8d29eeab 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1039,11 +1039,11 @@
-     "vendorHash": "sha256-SWWB8WX/cSaLPfr6XxsKnW5ufmuGrU3nx8neGvphvJg="
-   },
-   "opsgenie_opsgenie": {
--    "hash": "sha256-+msy9kPAryR0Ll5jKOd47DMjeMxEdSIfKZZKVHohQGY=",
-+    "hash": "sha256-Mhpqi/9qgkRXZ/b2u2VFsJQBYwVgrJ5boqszvUKFu7A=",
-     "homepage": "https://registry.terraform.io/providers/opsgenie/opsgenie",
-     "owner": "opsgenie",
-     "repo": "terraform-provider-opsgenie",
--    "rev": "v0.6.37",
-+    "rev": "v0.6.38",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+I've already packaged rospkg, as you can see here: https://github.com/NixOS/nixpkgs/pull/401730 I'll simply block this request here.
