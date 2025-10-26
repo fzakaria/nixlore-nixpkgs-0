@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-binstall: 1.15.7 -> 1.15.9, fix CVE-2025-62518, add versionCheckHook
-Date: Sun, 26 Oct 2025 15:13:09 +0000
-Message-ID: <455310.c3448619846@nixpkgs.nixlore.dev>
-In-Reply-To: <455310@nixpkgs.nixlore.dev>
-References: <455310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuios: init at 0.3.4
+Date: Sun, 26 Oct 2025 15:23:48 +0000
+Message-ID: <455541.c3448627192@nixpkgs.nixlore.dev>
+In-Reply-To: <455541@nixpkgs.nixlore.dev>
+References: <455541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455310#issuecomment-3448619846
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455541#issuecomment-3448627192
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-455310-to-release-25.05 origin/release-25.05
-cd .worktree/backport-455310-to-release-25.05
-git switch --create backport-455310-to-release-25.05
-git cherry-pick -x 72a85b5e53dd19778145610cc54c23b51f3e2b67 b3c050b9c8de02a7e5e791081b4ee7e92450e264
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455541`
+Commit: [`b7ccf49b97984292f3b26006bc07e7ec89909d92`](https://github.com/NixOS/nixpkgs/commit/b7ccf49b97984292f3b26006bc07e7ec89909d92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7ccf49b97984292f3b26006bc07e7ec89909d92..pull/455541/head))
+Merge: [`17ff1762c759a6971329c17cafae360d5bc9ff34`](https://github.com/NixOS/nixpkgs/commit/17ff1762c759a6971329c17cafae360d5bc9ff34)
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/18819798233
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuios
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuios
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tuios
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tuios
