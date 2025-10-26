@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "szympajka" <szympajka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highlight: 4.16 -> 4.17
-Date: Sun, 26 Oct 2025 15:38:20 +0000
-Message-ID: <447171.merged.1761493100@nixpkgs.nixlore.dev>
-In-Reply-To: <447171@nixpkgs.nixlore.dev>
-References: <447171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smithy: init at 1.62.0
+Date: Sun, 26 Oct 2025 17:30:36 +0000
+Message-ID: <447158.c3448717012@nixpkgs.nixlore.dev>
+In-Reply-To: <447158@nixpkgs.nixlore.dev>
+References: <447158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447171
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447158#issuecomment-3448717012
+X-GitHub-Login: szympajka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 063a32ea9f383ce5d624f0aa05f3b44d205bfadd.
+Closed to open refreshed PR https://github.com/NixOS/nixpkgs/pull/455938
