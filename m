@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alacritty-graphics: 0.16.0 -> 0.16.1; add afh as maintainer
-Date: Sun, 26 Oct 2025 12:50:29 +0000
-Message-ID: <455603.c3448490761@nixpkgs.nixlore.dev>
-In-Reply-To: <455603@nixpkgs.nixlore.dev>
-References: <455603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 1.13.1 -> 1.14.0
+Date: Sun, 26 Oct 2025 12:51:09 +0000
+Message-ID: <455744.merged.1761483069@nixpkgs.nixlore.dev>
+In-Reply-To: <455744@nixpkgs.nixlore.dev>
+References: <455744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455603#issuecomment-3448490761
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455744
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review and approval, @r-vdp, much appreciated! I did test the `alacritty-graphics` locally on `arch64-darwin` successfully.
+Merged into master as 0524d91a9bae6f2887fe97b95ea110f7de9f20f1.
