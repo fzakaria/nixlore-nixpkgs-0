@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vecstore: init at 0.1.0-unstable-2026-09-01
-Date: Sat, 25 Oct 2025 08:42:08 +0000
-Message-ID: <454087.rc2462668382@nixpkgs.nixlore.dev>
-In-Reply-To: <454087.patch.d3a89ecd8ef7@nixpkgs.nixlore.dev>
-References: <454087@nixpkgs.nixlore.dev> <454087.patch.d3a89ecd8ef7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rtkit: harden systemd service
+Date: Sun, 26 Oct 2025 02:53:15 +0000
+Message-ID: <454127.c3447961890@nixpkgs.nixlore.dev>
+In-Reply-To: <454127@nixpkgs.nixlore.dev>
+References: <454127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454087#discussion_r2462668382
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454127#issuecomment-3447961890
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vecstore/package.nix b/pkgs/by-name/ve/vecstore/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "vecstore";
-> +  version = "1.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "PhilipJohnBasile";
-> +    repo = "vecstore";
-> +    rev = "v${version}";
-
-```suggestion
-    tag = "v${version}";
-```
+Thanks @h7x4, I understand now. Good work. :+1:
