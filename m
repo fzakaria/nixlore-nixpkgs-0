@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] make-derivation: lib.any -> builtins.elem
+Subject: [PATCH 12/13] typst: lib.foldl' -> lib.concatMap
 Date: Sun, 26 Oct 2025 11:13:10 +0000
-Message-ID: <455789.patch.021192c0bfd9@nixpkgs.nixlore.dev>
-In-Reply-To: <455789@nixpkgs.nixlore.dev>
-References: <455789@nixpkgs.nixlore.dev>
+Message-ID: <455792.patch.c6a1ed400e17@nixpkgs.nixlore.dev>
+In-Reply-To: <455792@nixpkgs.nixlore.dev>
+References: <455792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/021192c0bfd963766c0a6548a8f23fdf7c3605a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455792/commits/c6a1ed400e178351120836b74eb9c5594e36414f
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ pkgs/by-name/ty/typst/with-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index b27e59860e39..d00df6ff4139 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -426,7 +426,7 @@ let
+diff --git a/pkgs/by-name/ty/typst/with-packages.nix b/pkgs/by-name/ty/typst/with-packages.nix
+index f2eac5743969..78b44f666f9b 100644
+--- a/pkgs/by-name/ty/typst/with-packages.nix
++++ b/pkgs/by-name/ty/typst/with-packages.nix
+@@ -13,7 +13,7 @@ lib.makeOverridable (
+     inherit (typst) meta;
+     name = "${typst.name}-env";
  
-       concretizeFlagImplications =
-         flag: impliesFlags: list:
--        if any (x: x == flag) list then (list ++ impliesFlags) else list;
-+        if builtins.elem flag list then (list ++ impliesFlags) else list;
+-    paths = lib.foldl' (acc: p: acc ++ lib.singleton p ++ p.propagatedBuildInputs) [ ] (f typstPkgs);
++    paths = (f typstPkgs) ++ (lib.concatMap (pkg: pkg.propagatedBuildInputs) (f typstPkgs));
  
-       hardeningDisable' = unique (
-         pipe hardeningDisable [
+     pathsToLink = [ "/lib/typst-packages" ];
+ 
