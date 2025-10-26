@@ -1,60 +1,83 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] hyperscan: cleanup, fix CMake 4 compatibility
-Date: Sun, 26 Oct 2025 19:59:58 +0000
-Message-ID: <455992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] hyperscan: cleanup
+Date: Sun, 26 Oct 2025 19:59:59 +0000
+Message-ID: <455992.patch.e907ff51949d@nixpkgs.nixlore.dev>
+In-Reply-To: <455992@nixpkgs.nixlore.dev>
+References: <455992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455992/commits/e907ff51949d9c5f935bbf05c8e15873276e4092
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **hyperscan: cleanup**
-- **hyperscan: fix CMake 4 compatibility**
-- **python3Packages.hyperscan: cleanup**
-- **hyperscan: fix build with withStatic enabled**
-
-cc @avnik
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hy/hyperscan/package.nix | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455992
-base-commit: be2c4356cf8961f3070836df3ee1f9f05787382f
+diff --git a/pkgs/by-name/hy/hyperscan/package.nix b/pkgs/by-name/hy/hyperscan/package.nix
+index faf7de95740b..b0e738faac9c 100644
+--- a/pkgs/by-name/hy/hyperscan/package.nix
++++ b/pkgs/by-name/hy/hyperscan/package.nix
+@@ -19,8 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "hyperscan";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-tzmVc6kJPzkFQLUM1MttQRLpgs0uckbV6rCxEZwk1yk=";
+-    rev = "v${finalAttrs.version}";
+   };
+ 
+   outputs = [
+@@ -38,16 +38,22 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    "-DBUILD_AVX512=ON"
++    (lib.cmakeBool "BUILD_AVX512" true)
+   ]
+-  ++ lib.optional (!stdenv.hostPlatform.isDarwin) "-DFAT_RUNTIME=ON"
+-  ++ lib.optional withStatic "-DBUILD_STATIC_AND_SHARED=ON"
+-  ++ lib.optional (!withStatic) "-DBUILD_SHARED_LIBS=ON";
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    (lib.cmakeBool "FAT_RUNTIME" true)
++  ]
++  ++ lib.optionals withStatic [
++    (lib.cmakeBool "BUILD_STATIC_AND_SHARED" true)
++  ]
++  ++ lib.optionals (!withStatic) [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
++  ];
+ 
+   # hyperscan CMake is completely broken for chimera builds when pcre is compiled
+   # the only option to make it build - building from source
+   # In case pcre is built from source, chimera build is turned on by default
+-  preConfigure = lib.optional withStatic ''
++  preConfigure = lib.optionalString withStatic ''
+     mkdir -p pcre
+     tar xvf ${pcre.src} --strip-components 1 -C pcre
+   '';
+@@ -75,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postCheck
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "High-performance multiple regex matching library";
+     longDescription = ''
+       Hyperscan is a high-performance multiple regex matching library.
+@@ -91,11 +97,11 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+     homepage = "https://www.hyperscan.io/";
+-    maintainers = with maintainers; [ avnik ];
++    maintainers = with lib.maintainers; [ avnik ];
+     platforms = [
+       "x86_64-linux"
+       "x86_64-darwin"
+     ];
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
+   };
+ })
