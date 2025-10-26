@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
-Date: Sun, 26 Oct 2025 11:35:19 +0000
-Message-ID: <450864.c3448442731@nixpkgs.nixlore.dev>
-In-Reply-To: <450864@nixpkgs.nixlore.dev>
-References: <450864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy: 2.0.43 -> 2.0.44
+Date: Sun, 26 Oct 2025 15:36:29 +0000
+Message-ID: <450696.merged.1761492989@nixpkgs.nixlore.dev>
+In-Reply-To: <450696@nixpkgs.nixlore.dev>
+References: <450696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#issuecomment-3448442731
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450696
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix conflicts. Unless somebody does before me, I'll merge this tomorrow
+Merged into master as 2e032bde991c99ee3115bb4cbde10ba56ddd7855.
