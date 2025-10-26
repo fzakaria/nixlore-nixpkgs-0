@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: remove gtk2
-Date: Sat, 25 Oct 2025 17:14:17 +0000
-Message-ID: <448751.r3380150288@nixpkgs.nixlore.dev>
-In-Reply-To: <448751@nixpkgs.nixlore.dev>
-References: <448751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: low-hanging fruits / cleanups
+Date: Sun, 26 Oct 2025 10:32:04 +0000
+Message-ID: <448835.merged.1761474724@nixpkgs.nixlore.dev>
+In-Reply-To: <448835@nixpkgs.nixlore.dev>
+References: <448835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448751#pullrequestreview-3380150288
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448835
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 4404f983616f7477a08e811ed7876b31b0684732.
