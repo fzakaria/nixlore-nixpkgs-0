@@ -1,19 +1,48 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xgrammar: update dependencies
-Date: Sun, 26 Oct 2025 20:04:57 +0000
-Message-ID: <455955.r3381422497@nixpkgs.nixlore.dev>
-In-Reply-To: <455955@nixpkgs.nixlore.dev>
-References: <455955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.dart-nvim: init at 2025-10-23
+Date: Sun, 26 Oct 2025 20:05:05 +0000
+Message-ID: <455987.c3448889446@nixpkgs.nixlore.dev>
+In-Reply-To: <455987@nixpkgs.nixlore.dev>
+References: <455987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455955#pullrequestreview-3381422497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455987#issuecomment-3448889446
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 455987 --package vimPlugins.dart-nvim`
+Commit: `4a8996ada854acdbb15d5dfbbcdedb8311064818`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.dart-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.dart-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.dart-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.dart-nvim
