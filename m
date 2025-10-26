@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabause: fix build with cmake4
-Date: Sun, 26 Oct 2025 21:31:25 +0000
-Message-ID: <456003.c3448939161@nixpkgs.nixlore.dev>
-In-Reply-To: <456003@nixpkgs.nixlore.dev>
-References: <456003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnpdf: fix build with cmake4
+Date: Sun, 26 Oct 2025 21:33:33 +0000
+Message-ID: <455983.c3448940383@nixpkgs.nixlore.dev>
+In-Reply-To: <455983@nixpkgs.nixlore.dev>
+References: <455983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456003#issuecomment-3448939161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455983#issuecomment-3448940383
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 456003`
-Commit: [`31b39c8b9412c424f74f3134f1a763ce43e4c8bd`](https://github.com/NixOS/nixpkgs/commit/31b39c8b9412c424f74f3134f1a763ce43e4c8bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31b39c8b9412c424f74f3134f1a763ce43e4c8bd..pull/456003/head))
-Merge: [`7e51468e964b4f5a92949ee0b5306f595545b02a`](https://github.com/NixOS/nixpkgs/commit/7e51468e964b4f5a92949ee0b5306f595545b02a)
+Command: `nixpkgs-review pr 455983`
+Commit: [`83316e2faa6130208351bf0194ecc6ef41127fda`](https://github.com/NixOS/nixpkgs/commit/83316e2faa6130208351bf0194ecc6ef41127fda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83316e2faa6130208351bf0194ecc6ef41127fda..pull/455983/head))
+Merge: [`90c21dcf20168e088b2e4ee2c62cc8c34110b3e7`](https://github.com/NixOS/nixpkgs/commit/90c21dcf20168e088b2e4ee2c62cc8c34110b3e7)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18823927980
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18823932620
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- yabause
+- nnpdf (python313Packages.nnpdf)
+- python312Packages.nnpdf
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- yabause
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- nnpdf (python313Packages.nnpdf)
+- python312Packages.nnpdf
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- nnpdf (python313Packages.nnpdf)
+- python312Packages.nnpdf
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- nnpdf (python313Packages.nnpdf)
+- python312Packages.nnpdf
