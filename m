@@ -1,44 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "dcunited001" <dcunited001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.47.1 -> 1.48.0
-Date: Sun, 26 Oct 2025 06:38:00 +0000
-Message-ID: <455727.c3448062152@nixpkgs.nixlore.dev>
-In-Reply-To: <455727@nixpkgs.nixlore.dev>
-References: <455727@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs.gnupg: doesn't add pinentry-qt to environment.systemPackages
+Date: Sun, 26 Oct 2025 06:38:22 +0000
+Message-ID: <455719.c3448062346@nixpkgs.nixlore.dev>
+In-Reply-To: <455719@nixpkgs.nixlore.dev>
+References: <455719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455727#issuecomment-3448062152
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455719#issuecomment-3448062346
+X-GitHub-Login: dcunited001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Now that I've restarted, `gpg-agent` is able access `pinentry-qt` via `scdaemon`. I suspect it was because the `gpg-agent` couldn't access that binary, but i'm not sure. 
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 455727`
-Commit: [`8b89613267e6c5e18a15030436197ecbda0ef24e`](https://github.com/NixOS/nixpkgs/commit/8b89613267e6c5e18a15030436197ecbda0ef24e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b89613267e6c5e18a15030436197ecbda0ef24e..pull/455727/head))
-Merge: [`cc8b50e157bfbff4921c2606b64fab141ca54d33`](https://github.com/NixOS/nixpkgs/commit/cc8b50e157bfbff4921c2606b64fab141ca54d33)
-
-Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/18814173935
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mongodb-compass
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mongodb-compass
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mongodb-compass
+I think the core of the issue is that a `pinentry` should be included when `programs.gnupg` is enabled, whether one is set for `programs.gnupg.agent.pinentry-program` or not
