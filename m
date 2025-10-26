@@ -1,15 +1,23 @@
-From: "umbrageodotus" <umbrageodotus@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.graalvm-oracle: hash mismatch
-Date: Sun, 26 Oct 2025 11:50:01 +0000
-Message-ID: <455740.c3448451114@nixpkgs.nixlore.dev>
-In-Reply-To: <455740@nixpkgs.nixlore.dev>
-References: <455740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alacritty-graphics: 0.16.0 -> 0.16.1; add afh as maintainer
+Date: Sun, 26 Oct 2025 11:50:18 +0000
+Message-ID: <455603.rc2463754220@nixpkgs.nixlore.dev>
+In-Reply-To: <455603.rc2463175730@nixpkgs.nixlore.dev>
+References: <455603@nixpkgs.nixlore.dev> <455603.rc2463175730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455740#issuecomment-3448451114
-X-GitHub-Login: umbrageodotus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455603#discussion_r2463754220
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is!
+> diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
+> @@ -44,7 +44,7 @@ let
+>  in
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "alacritty";
+> -  version = if !withGraphics then "0.16.1" else "0.16.0-graphics";
+> +  version = if !withGraphics then "0.16.1" else "0.16.1-graphics";
+
+Thanks for pointing this out, @JohnRTitor, I'll check
