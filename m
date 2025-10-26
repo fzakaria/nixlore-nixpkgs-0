@@ -1,26 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] sourcegit: added missing link category entry 'Development'
-Date: Sun, 26 Oct 2025 13:35:13 +0000
-Message-ID: <455855.rc2463819307@nixpkgs.nixlore.dev>
-In-Reply-To: <455855@nixpkgs.nixlore.dev>
-References: <455855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: 2025-10-19 -> 2025-10-25
+Date: Sun, 26 Oct 2025 13:37:52 +0000
+Message-ID: <455808.r3381106622@nixpkgs.nixlore.dev>
+In-Reply-To: <455808@nixpkgs.nixlore.dev>
+References: <455808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455855#discussion_r2463819307
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455808#pullrequestreview-3381106622
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sourcegit/package.nix b/pkgs/by-name/so/sourcegit/package.nix
-> @@ -79,6 +79,7 @@ buildDotnetModule (finalAttrs: {
->        name = "SourceGit";
->        exec = "SourceGit";
->        icon = "SourceGit";
-> +	  categories = ["Development"];
+Approved.
 
-```suggestion
-      categories = [ "Development" ];
-```
+Nice that this change is in, removing some of the stringy licenses.
 
-https://github.com/NixOS/nixpkgs/actions/runs/18818604731/job/53690593723?pr=455855
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
