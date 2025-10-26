@@ -1,31 +1,39 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] haskell-language-server: lib.filterAttrs -> lib.removeAttrs
+Subject: [PATCH 05/34] retroarch: lib.flatten map -> lib.concatMap
 Date: Sun, 26 Oct 2025 11:12:46 +0000
-Message-ID: <455787.patch.82f8caefa346@nixpkgs.nixlore.dev>
-In-Reply-To: <455787@nixpkgs.nixlore.dev>
-References: <455787@nixpkgs.nixlore.dev>
+Message-ID: <455788.patch.64f550da3881@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787/commits/82f8caefa346c463f3196fb0cfc6744b4bba0a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/64f550da3881eac035f4c3d131f5e40f0b531431
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/haskell/haskell-language-server/withWrapper.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/re/retroarch-bare/wrapper.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-index 2beaa3ed8e45..600a1acd6de6 100644
---- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-+++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-@@ -99,7 +99,7 @@ let
-     let
-       # only formatters that were not requested
-       unwanted = lib.pipe knownFormatters [
--        (lib.filterAttrs (fmt: _: !(lib.elem fmt supportedFormatters)))
-+        (fmts: lib.removeAttrs fmts supportedFormatters)
-         lib.attrsToList
-       ];
-       # all flags to disable
+diff --git a/pkgs/by-name/re/retroarch-bare/wrapper.nix b/pkgs/by-name/re/retroarch-bare/wrapper.nix
+index 04aacb962e86..222cbc65ef27 100644
+--- a/pkgs/by-name/re/retroarch-bare/wrapper.nix
++++ b/pkgs/by-name/re/retroarch-bare/wrapper.nix
+@@ -24,12 +24,10 @@ let
+   # but let's be safe here
+   coresPath = lib.lists.unique (map (c: c.libretroCore) cores);
+   wrapperArgs = lib.strings.escapeShellArgs (
+-    (lib.lists.flatten (
+-      map (p: [
+-        "--add-flags"
+-        "-L ${placeholder "out" + p}"
+-      ]) coresPath
+-    ))
++    (lib.concatMap (p: [
++      "--add-flags"
++      "-L ${placeholder "out" + p}"
++    ]) coresPath)
+     ++ [
+       "--add-flags"
+       "--appendconfig=${settingsPath}"
