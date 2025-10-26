@@ -1,36 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.exoscale_exoscale: 0.65.1 -> 0.66.0
-Date: Sun, 26 Oct 2025 12:30:40 +0000
-Message-ID: <455825.patch.46e6c8845fb1@nixpkgs.nixlore.dev>
-In-Reply-To: <455825@nixpkgs.nixlore.dev>
-References: <455825@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_languagetool-rust_2.1.5_=E2=86=92_3.0.0?=
+Date: Sun, 26 Oct 2025 12:31:48 +0000
+Message-ID: <455826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455825/commits/46e6c8845fb16b658dce4109c77d7933d14353d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455826
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a9c2baab64d6..9dd4069658b2 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -372,11 +372,11 @@
-     "vendorHash": "sha256-BzlSPZ11K9wZXd66jh3CAL+5qco6m0Hb/QiVtAi1Ub8="
-   },
-   "exoscale_exoscale": {
--    "hash": "sha256-tTFGYzDwx7VXzS287eNUUjsAuwY/Rh2zuOsGwLT6BRU=",
-+    "hash": "sha256-w7OI4cieF5RtClKUrlnOTE0HSmI1lZ8X+hqMJpzQENo=",
-     "homepage": "https://registry.terraform.io/providers/exoscale/exoscale",
-     "owner": "exoscale",
-     "repo": "terraform-provider-exoscale",
--    "rev": "v0.65.1",
-+    "rev": "v0.66.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+- Stable (25.05)
+
+### Package name
+
+languagetool-rust
+
+### Upstream version
+
+3.0.0
+
+### Nixpkgs version
+
+2.1.5
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@name-snrl 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/455826
