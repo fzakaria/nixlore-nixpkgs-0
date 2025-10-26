@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Kirottu" <Kirottu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Rust Tarmageddon (CVE-2025-62518)
-Date: Sun, 26 Oct 2025 11:25:47 +0000
-Message-ID: <455265.c3448437362@nixpkgs.nixlore.dev>
-In-Reply-To: <455265@nixpkgs.nixlore.dev>
-References: <455265@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wivrn
+Date: Sun, 26 Oct 2025 11:27:44 +0000
+Message-ID: <455162.c3448438379@nixpkgs.nixlore.dev>
+In-Reply-To: <455162@nixpkgs.nixlore.dev>
+References: <455162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455265#issuecomment-3448437362
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455162#issuecomment-3448438379
+X-GitHub-Login: Kirottu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've clarified which of the packages that haven't been updated yet only make use of this in their tests (all of them through testcontainers), also to emphasize which of the remaining packages need more urgent attention.
+The CMake 4 update was a while ago though, and WiVRn has built successfully many times since the CMake 4 update.
+
+Edit: It seems that after a bit of looking at the issue tracker, a recent update of [QT to QT 6.10](https://github.com/NixOS/nixpkgs/pull/449572) has broken a lot of packages with similar problems to this one.
