@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cljfmt: 0.14.0 -> 0.15.3
-Date: Sun, 26 Oct 2025 06:48:41 +0000
-Message-ID: <455733.patch.0c5642c8c35f@nixpkgs.nixlore.dev>
-In-Reply-To: <455733@nixpkgs.nixlore.dev>
-References: <455733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.49.0 -> 1.50.0
+Date: Sun, 26 Oct 2025 06:57:26 +0000
+Message-ID: <455731.c3448071100@nixpkgs.nixlore.dev>
+In-Reply-To: <455731@nixpkgs.nixlore.dev>
+References: <455731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455733/commits/0c5642c8c35faadbae14382c1f4b5b3035395bd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455731#issuecomment-3448071100
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cljfmt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/cljfmt/package.nix b/pkgs/by-name/cl/cljfmt/package.nix
-index 0cf64938e770..81f7d56faaf0 100644
---- a/pkgs/by-name/cl/cljfmt/package.nix
-+++ b/pkgs/by-name/cl/cljfmt/package.nix
-@@ -8,11 +8,11 @@
- 
- buildGraalvmNativeImage (finalAttrs: {
-   pname = "cljfmt";
--  version = "0.14.0";
-+  version = "0.15.3";
- 
-   src = fetchurl {
-     url = "https://github.com/weavejester/cljfmt/releases/download/${finalAttrs.version}/cljfmt-${finalAttrs.version}-standalone.jar";
--    hash = "sha256-A12co+7Ux9rGCcBMRMqwTH7s4hllfs0Ku/+HFQJ4XGE=";
-+    hash = "sha256-DlPnni5p0zdauAtBEoCrh6S/STT8nvZJAJ90VjXlZLA=";
-   };
- 
-   extraNativeImageBuildArgs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455731`
+Commit: [`d3c814cf8d509b5912f1a22069e6fbc2f1de82be`](https://github.com/NixOS/nixpkgs/commit/d3c814cf8d509b5912f1a22069e6fbc2f1de82be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3c814cf8d509b5912f1a22069e6fbc2f1de82be..pull/455731/head))
+Merge: [`c0477d12621687455d6ef73417b07faac03e2381`](https://github.com/NixOS/nixpkgs/commit/c0477d12621687455d6ef73417b07faac03e2381)
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/18814305480
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
