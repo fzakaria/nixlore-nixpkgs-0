@@ -1,69 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] python3Packages.zope-component: 6.0 -> 7.0
-Date: Sun, 26 Oct 2025 01:34:24 +0000
-Message-ID: <455685.patch.bab482a3aa2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] python3Packages.zope-configuration: 6.0 -> 7.0
+Date: Sun, 26 Oct 2025 01:34:25 +0000
+Message-ID: <455685.patch.f0537b4bc469@nixpkgs.nixlore.dev>
 In-Reply-To: <455685@nixpkgs.nixlore.dev>
 References: <455685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455685/commits/bab482a3aa2bce0e918424e32942ea3552b7164e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455685/commits/f0537b4bc4699b408f3fb9b8775ebeac7f1dc82a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.component/compare/6.0...7.0
+Diff: https://github.com/zopefoundation/zope.configuration/compare/6.0...7.0
 
-Changelog: https://github.com/zopefoundation/zope.component/blob/7.0/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.configuration/blob/7.0/CHANGES.rst
 ---
- .../python-modules/zope-component/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ .../python-modules/zope-configuration/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-component/default.nix b/pkgs/development/python-modules/zope-component/default.nix
-index 81f90593b528..4db532448b8c 100644
---- a/pkgs/development/python-modules/zope-component/default.nix
-+++ b/pkgs/development/python-modules/zope-component/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   setuptools,
-   zope-event,
-   zope-hookable,
-@@ -17,15 +17,21 @@
+diff --git a/pkgs/development/python-modules/zope-configuration/default.nix b/pkgs/development/python-modules/zope-configuration/default.nix
+index bd10c096a65e..99cf1f2e4ea7 100644
+--- a/pkgs/development/python-modules/zope-configuration/default.nix
++++ b/pkgs/development/python-modules/zope-configuration/default.nix
+@@ -12,19 +12,19 @@
  
  buildPythonPackage rec {
-   pname = "zope-component";
+   pname = "zope-configuration";
 -  version = "6.0";
 +  version = "7.0";
    pyproject = true;
  
--  src = fetchPypi {
--    pname = "zope.component";
--    inherit version;
--    hash = "sha256-mgoEcq0gG5S0/mdBzprCwwuLsixRYHe/A2kt7E37aQY=";
-+  src = fetchFromGitHub {
-+    owner = "zopefoundation";
-+    repo = "zope.component";
-+    tag = version;
-+    hash = "sha256-3Hl2sm2M0we+fpdt4GSjAStLSAJ1c4Za1vfm9Bj8z8s=";
+   src = fetchFromGitHub {
+     owner = "zopefoundation";
+     repo = "zope.configuration";
+     tag = version;
+-    hash = "sha256-dkEVIHaXk/oP4uYYzI1hgSnPZXBMDjDu97zmOXnj9NA=";
++    hash = "sha256-G87VAEqMxF5Y3LuDJnDcOox5+ngJuRhUGSj9K8c3mYY=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools < 74" "setuptools"
 +      --replace-fail "setuptools ==" "setuptools >="
-+  '';
-+
+   '';
+ 
    build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -35,6 +41,7 @@ buildPythonPackage rec {
-   ];
- 
-   optional-dependencies = {
-+    hook = [ ];
-     persistentregistry = [ persistent ];
-     security = [
-       zope-location
