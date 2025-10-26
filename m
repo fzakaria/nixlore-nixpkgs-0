@@ -1,22 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/release-notes/rl-2511.section.md: Add note about changed powerpc64-linux glibc ELF ABI default
-Date: Sun, 26 Oct 2025 10:11:18 +0000
-Message-ID: <455549.rc2463640815@nixpkgs.nixlore.dev>
-In-Reply-To: <455549.rc2463590311@nixpkgs.nixlore.dev>
-References: <455549@nixpkgs.nixlore.dev> <455549.rc2463590311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 1.115.3 -> 1.116.2
+Date: Sun, 26 Oct 2025 10:20:19 +0000
+Message-ID: <455493.r3380926351@nixpkgs.nixlore.dev>
+In-Reply-To: <455493@nixpkgs.nixlore.dev>
+References: <455493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455549#discussion_r2463640815
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455493#pullrequestreview-3380926351
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -68,6 +68,9 @@
->  
->  - `base16-builder` node package has been removed due to lack of upstream maintenance.
->  
-> +- The default glibc ELF ABI for the powerpc64-linux platform has been changed from ELFv2 back to ELFv1, due to the latter having less remaining issues when bootstrapping & building Nxipkgs packages on hardware.
+Approved.
 
-Oops, thanks!
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
