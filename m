@@ -1,31 +1,37 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/34] flutter: lib.flatten map -> lib.concatMap
+Subject: [PATCH 11/25] nixos/i18n: lib.any -> lib.elem
 Date: Sun, 26 Oct 2025 11:12:56 +0000
-Message-ID: <455788.patch.6044396c241e@nixpkgs.nixlore.dev>
-In-Reply-To: <455788@nixpkgs.nixlore.dev>
-References: <455788@nixpkgs.nixlore.dev>
+Message-ID: <455789.patch.36baa254b473@nixpkgs.nixlore.dev>
+In-Reply-To: <455789@nixpkgs.nixlore.dev>
+References: <455789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/6044396c241e321b2b858b93ad877e3b9d8a6f19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/36baa254b473f3038640f27180ef0aeb26bf57e3
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/flutter/engine/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/config/i18n.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/flutter/engine/package.nix b/pkgs/development/compilers/flutter/engine/package.nix
-index 53438ed9794e..d7ac6b0f6e10 100644
---- a/pkgs/development/compilers/flutter/engine/package.nix
-+++ b/pkgs/development/compilers/flutter/engine/package.nix
-@@ -52,7 +52,7 @@ let
-   expandSingleDep =
-     dep: lib.optionals (lib.isDerivation dep) ([ dep ] ++ map (output: dep.${output}) dep.outputs);
- 
--  expandDeps = deps: lib.flatten (map expandSingleDep deps);
-+  expandDeps = deps: lib.concatMap expandSingleDep deps;
- 
-   constants = callPackage ./constants.nix { platform = stdenv.targetPlatform; };
- 
+diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+index 1e6c35a4ea31..4a022b3aaa6f 100644
+--- a/nixos/modules/config/i18n.nix
++++ b/nixos/modules/config/i18n.nix
+@@ -30,12 +30,12 @@ in
+       glibcLocales = lib.mkOption {
+         type = lib.types.path;
+         default = pkgs.glibcLocales.override {
+-          allLocales = lib.any (x: x == "all") config.i18n.supportedLocales;
++          allLocales = lib.elem "all" config.i18n.supportedLocales;
+           locales = config.i18n.supportedLocales;
+         };
+         defaultText = lib.literalExpression ''
+           pkgs.glibcLocales.override {
+-            allLocales = lib.any (x: x == "all") config.i18n.supportedLocales;
++            allLocales = lib.elem "all" config.i18n.supportedLocales;
+             locales = config.i18n.supportedLocales;
+           }
+         '';
