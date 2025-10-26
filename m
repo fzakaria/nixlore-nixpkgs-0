@@ -1,82 +1,158 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kismet: 2023-07-R2 -> 2025-09-R1
-Date: Sun, 26 Oct 2025 00:33:20 +0000
-Message-ID: <455673.patch.1acaf6b89b35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/kismet: fix module typechecking
+Date: Sun, 26 Oct 2025 00:33:21 +0000
+Message-ID: <455673.patch.6b87a0569a15@nixpkgs.nixlore.dev>
 In-Reply-To: <455673@nixpkgs.nixlore.dev>
 References: <455673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673/commits/1acaf6b89b3579e30061d9da1820d3cc4bc87665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673/commits/6b87a0569a151d38f692664aa22b63f8222a95a1
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+70ab11c2f2ed1c8375da40d891f428139146a05d added the new v2 merge, which
+performs typechecking at the same time as merging. We need to opt out of
+this optimization, as it changes the behavior of the module and results
+in eval errors.
 ---
- pkgs/by-name/ki/kismet/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/kismet.nix | 87 +++++++++++++++-----
+ 1 file changed, 68 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kismet/package.nix b/pkgs/by-name/ki/kismet/package.nix
-index deba8d723e87..43677310ba31 100644
---- a/pkgs/by-name/ki/kismet/package.nix
-+++ b/pkgs/by-name/ki/kismet/package.nix
-@@ -6,6 +6,7 @@
-   elfutils,
-   fetchFromGitHub,
-   glib,
-+  libbtbb,
-   libcap,
-   libmicrohttpd,
-   libnl,
-@@ -13,6 +14,7 @@
-   libusb1,
-   libwebsockets,
-   lm_sensors,
-+  mosquitto,
-   networkmanager,
-   nix-update-script,
-   nixosTests,
-@@ -22,6 +24,7 @@
-   protobuf,
-   protobufc,
-   python3,
-+  rtl-sdr-librtlsdr,
-   sqlite,
-   withNetworkManager ? false,
-   withPython ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-@@ -31,13 +34,13 @@
+diff --git a/nixos/modules/services/networking/kismet.nix b/nixos/modules/services/networking/kismet.nix
+index 4e14e9fd51d4..c7d44846b178 100644
+--- a/nixos/modules/services/networking/kismet.nix
++++ b/nixos/modules/services/networking/kismet.nix
+@@ -28,7 +28,14 @@ let
+     typeOf
+     match
+     ;
+-  inherit (lib.lists) all isList flatten;
++  inherit (lib.lists)
++    all
++    isList
++    head
++    tail
++    flatten
++    foldl'
++    ;
+   inherit (lib.attrsets)
+     attrsToList
+     filterAttrs
+@@ -48,19 +55,60 @@ let
+     in
+     prev
+     // {
+-      check = value: prev.check value && (override type value);
++      check =
++        value:
++        let
++          prevResult = builtins.tryEval (prev.check value);
++          nextResult = builtins.tryEval (override type value);
++        in
++        prevResult.success && prevResult.value && nextResult.success && nextResult.value;
++
++      # We need to typecheck prior to merging, so deoptimize in case prev.merge is a functor.
++      merge = opts: prev.merge opts;
+     };
  
- stdenv.mkDerivation (finalPackage: {
-   pname = "kismet";
--  version = "2023-07-R2";
-+  version = "2025-09-R1";
+   # Deep listOf.
+-  listOf' = deep types.listOf (type: value: all type.check value);
++  inherit (types) listOf;
++  listOf' = deep listOf (type: value: all type.check value);
  
-   src = fetchFromGitHub {
-     owner = "kismetwireless";
-     repo = "kismet";
-     tag = "kismet-${finalPackage.version}";
--    hash = "sha256-QwTjjZHnrlATFvHK9PLDTt76UjfZdzCmV6uXVgIMIYg=";
-+    hash = "sha256-bwgeBIa5P1he0azWBu1YTXS9EGlHdJK8hS6A5Rj9XU4=";
-   };
+   # Deep attrsOf.
+-  attrsOf' = deep types.attrsOf (type: value: all (item: type.check item.value) (attrsToList value));
++  inherit (types) attrsOf;
++  attrsOf' = deep attrsOf (type: value: all (item: type.check item.value) (attrsToList value));
++
++  # Deep either and oneOf that performs typecheck prior to merging.
++  inherit (types) either;
++  either' =
++    first: second:
++    let
++      prev = either first second;
++    in
++    prev
++    // {
++      check =
++        value:
++        let
++          firstResult = builtins.tryEval (first.check value);
++          secondResult = builtins.tryEval (second.check value);
++        in
++        firstResult.success && firstResult.value || secondResult.success && secondResult.value;
++
++      # We need to typecheck prior to merging, so deoptimize in case prev.merge is a functor.
++      merge = opts: prev.merge opts;
++    };
++
++  oneOf' =
++    ts:
++    let
++      head' =
++        if ts == [ ] then throw "types.oneOf needs to get at least one type in its argument" else head ts;
++      tail' = tail ts;
++    in
++    foldl' either' head' tail';
  
-   postPatch = ''
-@@ -76,6 +79,7 @@ stdenv.mkDerivation (finalPackage: {
-   buildInputs = [
-     binutils
-     elfutils
-+    libbtbb
-     libcap
-     libmicrohttpd
-     libnl
-@@ -83,9 +87,11 @@ stdenv.mkDerivation (finalPackage: {
-     openssl
-     libusb1
-     libwebsockets
-+    mosquitto
-     pcre2
-     protobuf
-     protobufc
-+    rtl-sdr-librtlsdr
-     sqlite
-     zlib
-   ]
+   # Kismet config atoms.
+   atom =
+     with types;
+-    oneOf [
++    oneOf' [
+       number
+       bool
+       str
+@@ -68,7 +116,10 @@ let
+ 
+   # Composite types.
+   listOfAtom = listOf' atom;
+-  atomOrList = with types; either atom listOfAtom;
++  atomOrList = oneOf' [
++    atom
++    listOfAtom
++  ];
+   lists = listOf' atomOrList;
+   kvPair = attrsOf' atomOrList;
+   kvPairs = listOf' kvPair;
+@@ -80,19 +131,17 @@ let
+   # Toplevel config type.
+   topLevel =
+     let
+-      topLevel' =
+-        with types;
+-        oneOf [
+-          headerKvPairs
+-          headerKvPair
+-          kvPairs
+-          kvPair
+-          listOfAtom
+-          lists
+-          atom
+-        ];
++      topLevel' = oneOf' [
++        headerKvPairs
++        headerKvPair
++        kvPairs
++        kvPair
++        listOfAtom
++        lists
++        atom
++      ];
+     in
+-    topLevel'
++    attrsOf' topLevel'
+     // {
+       description = "Kismet config stanza";
+     };
+@@ -239,7 +288,7 @@ in
+         https://www.kismetwireless.net/docs/readme/configuring/configfiles/
+       '';
+       default = { };
+-      type = with types; attrsOf topLevel;
++      type = topLevel;
+       example = literalExpression ''
+         {
+           /* Examples for atoms */
