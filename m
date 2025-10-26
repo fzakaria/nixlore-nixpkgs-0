@@ -1,33 +1,43 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/25] nixos/tests/kubernetes: lib.any -> lib.elem
+Subject: [PATCH 10/13] nixos/cassandra: foldl map -> lib.concatMapStringsSep
 Date: Sun, 26 Oct 2025 11:13:08 +0000
-Message-ID: <455789.patch.a0546493c149@nixpkgs.nixlore.dev>
-In-Reply-To: <455789@nixpkgs.nixlore.dev>
-References: <455789@nixpkgs.nixlore.dev>
+Message-ID: <455792.patch.5842e3a0c188@nixpkgs.nixlore.dev>
+In-Reply-To: <455792@nixpkgs.nixlore.dev>
+References: <455792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/a0546493c1497a1b53489bdb382ff7869b8e2267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455792/commits/5842e3a0c18845f1beedba5578fb8305a8e67498
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/kubernetes/base.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ nixos/modules/services/databases/cassandra.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/kubernetes/base.nix b/nixos/tests/kubernetes/base.nix
-index ff943ef17763..8a6756b8f9e5 100644
---- a/nixos/tests/kubernetes/base.nix
-+++ b/nixos/tests/kubernetes/base.nix
-@@ -18,9 +18,7 @@ let
-     }:
-     let
-       masterName = head (
--        filter (machineName: any (role: role == "master") machines.${machineName}.roles) (
--          attrNames machines
--        )
-+        filter (machineName: lib.elem "master" machines.${machineName}.roles) (attrNames machines)
-       );
-       master = machines.${masterName};
-       extraHosts = ''
+diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
+index 2161fc13ea59..4d880e27d93e 100644
+--- a/nixos/modules/services/databases/cassandra.nix
++++ b/nixos/modules/services/databases/cassandra.nix
+@@ -7,6 +7,7 @@
+ 
+ let
+   inherit (lib)
++    concatMapStringsSep
+     concatStringsSep
+     flip
+     literalMD
+@@ -95,9 +96,9 @@ let
+     '';
+   };
+ 
+-  defaultJmxRolesFile = builtins.foldl' (left: right: left + right) "" (
+-    map (role: "${role.username} ${role.password}") cfg.jmxRoles
+-  );
++  defaultJmxRolesFile = concatMapStringsSep "" (
++    role: "${role.username} ${role.password}"
++  ) cfg.jmxRoles;
+ 
+   fullJvmOptions =
+     cfg.jvmOpts
