@@ -1,48 +1,69 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-notification-daemon: 1.28.3 -> 1.28.5
-Date: Sun, 26 Oct 2025 10:01:18 +0000
-Message-ID: <455773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-notification-daemon: 1.28.3 -> 1.28.5
+Date: Sun, 26 Oct 2025 10:01:19 +0000
+Message-ID: <455773.patch.06a27e2fca7b@nixpkgs.nixlore.dev>
+In-Reply-To: <455773@nixpkgs.nixlore.dev>
+References: <455773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455773/commits/06a27e2fca7bf1d4a913392a2b9d8d4aab35199f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mate-desktop/mate-notification-daemon/compare/v1.28.3...v1.28.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/455773
-base-commit: 38b542ebd879e5e1300aa6cc8f6d5f553e7f1f74
+ .../mate/mate-notification-daemon/default.nix  | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-notification-daemon/default.nix b/pkgs/desktops/mate/mate-notification-daemon/default.nix
+index 2d71ec226d46..027faa67898f 100644
+--- a/pkgs/desktops/mate/mate-notification-daemon/default.nix
++++ b/pkgs/desktops/mate/mate-notification-daemon/default.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  autoconf-archive,
++  autoreconfHook,
+   pkg-config,
+   gettext,
+   glib,
+@@ -11,6 +13,7 @@
+   gtk-layer-shell,
+   gtk3,
+   libxml2,
++  mate-common,
+   mate-desktop,
+   mate-panel,
+   wrapGAppsHook3,
+@@ -19,17 +22,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mate-notification-daemon";
+-  version = "1.28.3";
++  version = "1.28.5";
+ 
+-  src = fetchurl {
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-4Azssf+fdbnMwmRFWORDQ7gJQe20A3fdgQDtOSKt9BM=";
++  src = fetchFromGitHub {
++    owner = "mate-desktop";
++    repo = "mate-notification-daemon";
++    tag = "v${version}";
++    hash = "sha256-6N6lD63JL9xAtALn9URjYiCEhMZBC9TfIsrdalyY3YY=";
+   };
+ 
+   nativeBuildInputs = [
++    autoconf-archive
++    autoreconfHook
+     pkg-config
+     gettext
+     libxml2 # for xmllint
++    mate-common # mate-common.m4 macros
+     wrapGAppsHook3
+   ];
+ 
