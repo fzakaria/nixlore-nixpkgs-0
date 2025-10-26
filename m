@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.scene_presets: Build frontend asset
-Date: Sun, 26 Oct 2025 21:43:54 +0000
-Message-ID: <455757.rc2464124169@nixpkgs.nixlore.dev>
-In-Reply-To: <455757.patch.a390a7ff298d@nixpkgs.nixlore.dev>
-References: <455757@nixpkgs.nixlore.dev> <455757.patch.a390a7ff298d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleepwatcher: init at 2.2.1
+Date: Sun, 26 Oct 2025 21:44:00 +0000
+Message-ID: <455927.c3448946051@nixpkgs.nixlore.dev>
+In-Reply-To: <455927@nixpkgs.nixlore.dev>
+References: <455927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455757#discussion_r2464124169
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455927#issuecomment-3448946051
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/hass-scene_presets/package.nix b/pkgs/servers/home-assistant/custom-components/hass-scene_presets/package.nix
-> @@ -17,8 +20,30 @@ buildHomeAssistantComponent rec {
-> [...]
-> +    nodejs
-> +    npmHooks.npmConfigHook
-> +  ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    npm run build
-
-Isn't this exactly what `npmBuildHook` does?
+I can't comment on how to build things for macos but note that the commit message is wrong, it should be:
+`sleepwatcher: init at 2.2.1`
+ref: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
