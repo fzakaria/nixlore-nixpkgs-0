@@ -1,62 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xgrammar: update dependencies
-Date: Sun, 26 Oct 2025 21:30:55 +0000
-Message-ID: <455955.c3448938850@nixpkgs.nixlore.dev>
-In-Reply-To: <455955@nixpkgs.nixlore.dev>
-References: <455955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] malt: fix build with cmake4
+Date: Sun, 26 Oct 2025 21:31:10 +0000
+Message-ID: <455989.c3448939021@nixpkgs.nixlore.dev>
+In-Reply-To: <455989@nixpkgs.nixlore.dev>
+References: <455989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455955#issuecomment-3448938850
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455989#issuecomment-3448939021
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 455955`
-Commit: `ceaf71d96530764ca4be909a8a5c0ea78eb72314`
+Command: `nixpkgs-review pr 455989`
+Commit: [`dc4935dcd962b5a993ef4eec7207d6026d0532d8`](https://github.com/NixOS/nixpkgs/commit/dc4935dcd962b5a993ef4eec7207d6026d0532d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc4935dcd962b5a993ef4eec7207d6026d0532d8..pull/455989/head))
+Merge: [`4549d3486240a4cb3f9bc0b60af84d8854407b37`](https://github.com/NixOS/nixpkgs/commit/4549d3486240a4cb3f9bc0b60af84d8854407b37)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18823930382
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
-- python312Packages.xgrammar
-- python312Packages.xgrammar.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
-- python313Packages.xgrammar
-- python313Packages.xgrammar.dist
+- malt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- malt
 
 ---
 ### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.xgrammar
-- python312Packages.xgrammar.dist
-- python313Packages.xgrammar
-- python313Packages.xgrammar.dist
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.xgrammar
-- python312Packages.xgrammar.dist
-- python313Packages.xgrammar
-- python313Packages.xgrammar.dist
+:white_check_mark: *No rebuilds*
