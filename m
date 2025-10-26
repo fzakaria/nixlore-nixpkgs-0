@@ -1,15 +1,15 @@
-From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: homepage-dashboard: dir for images is missing
-Date: Sun, 26 Oct 2025 21:26:34 +0000
-Message-ID: <455687.c3448936500@nixpkgs.nixlore.dev>
-In-Reply-To: <455687@nixpkgs.nixlore.dev>
-References: <455687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.smolagents: temporary fix for transformers compat"
+Date: Sun, 26 Oct 2025 21:28:46 +0000
+Message-ID: <455676.c3448937631@nixpkgs.nixlore.dev>
+In-Reply-To: <455676@nixpkgs.nixlore.dev>
+References: <455676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455687#issuecomment-3448936500
-X-GitHub-Login: parthiv-krishna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455676#issuecomment-3448937631
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should also add, the other (easier) solution is to just use a link to an image rather than a local image file.
+x86_64-darwin failure is pre-existing: https://hydra.nixos.org/build/311284644
