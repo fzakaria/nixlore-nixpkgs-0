@@ -1,53 +1,82 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kismet: 2023-07-R2 -> 2025-09-R1 (+test fix)
-Date: Sun, 26 Oct 2025 00:33:19 +0000
-Message-ID: <455673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kismet: 2023-07-R2 -> 2025-09-R1
+Date: Sun, 26 Oct 2025 00:33:20 +0000
+Message-ID: <455673.patch.1acaf6b89b35@nixpkgs.nixlore.dev>
+In-Reply-To: <455673@nixpkgs.nixlore.dev>
+References: <455673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673/commits/1acaf6b89b3579e30061d9da1820d3cc4bc87665
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ki/kismet/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455673
-base-commit: 99187c7501b81366270251d9d3e59023669cf98a
+diff --git a/pkgs/by-name/ki/kismet/package.nix b/pkgs/by-name/ki/kismet/package.nix
+index deba8d723e87..43677310ba31 100644
+--- a/pkgs/by-name/ki/kismet/package.nix
++++ b/pkgs/by-name/ki/kismet/package.nix
+@@ -6,6 +6,7 @@
+   elfutils,
+   fetchFromGitHub,
+   glib,
++  libbtbb,
+   libcap,
+   libmicrohttpd,
+   libnl,
+@@ -13,6 +14,7 @@
+   libusb1,
+   libwebsockets,
+   lm_sensors,
++  mosquitto,
+   networkmanager,
+   nix-update-script,
+   nixosTests,
+@@ -22,6 +24,7 @@
+   protobuf,
+   protobufc,
+   python3,
++  rtl-sdr-librtlsdr,
+   sqlite,
+   withNetworkManager ? false,
+   withPython ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+@@ -31,13 +34,13 @@
+ 
+ stdenv.mkDerivation (finalPackage: {
+   pname = "kismet";
+-  version = "2023-07-R2";
++  version = "2025-09-R1";
+ 
+   src = fetchFromGitHub {
+     owner = "kismetwireless";
+     repo = "kismet";
+     tag = "kismet-${finalPackage.version}";
+-    hash = "sha256-QwTjjZHnrlATFvHK9PLDTt76UjfZdzCmV6uXVgIMIYg=";
++    hash = "sha256-bwgeBIa5P1he0azWBu1YTXS9EGlHdJK8hS6A5Rj9XU4=";
+   };
+ 
+   postPatch = ''
+@@ -76,6 +79,7 @@ stdenv.mkDerivation (finalPackage: {
+   buildInputs = [
+     binutils
+     elfutils
++    libbtbb
+     libcap
+     libmicrohttpd
+     libnl
+@@ -83,9 +87,11 @@ stdenv.mkDerivation (finalPackage: {
+     openssl
+     libusb1
+     libwebsockets
++    mosquitto
+     pcre2
+     protobuf
+     protobufc
++    rtl-sdr-librtlsdr
+     sqlite
+     zlib
+   ]
