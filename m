@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unicode-rbnf: 2.3.0 -> 2.4.0
-Date: Sun, 26 Oct 2025 15:38:20 +0000
-Message-ID: <450112.merged.1761493100@nixpkgs.nixlore.dev>
-In-Reply-To: <450112@nixpkgs.nixlore.dev>
-References: <450112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Add /run/wrappers/bin to the script PATH. Some commands (e.g. smart) rely on being able to run sudo
+Date: Sun, 26 Oct 2025 21:02:36 +0000
+Message-ID: <450151.c3448922087@nixpkgs.nixlore.dev>
+In-Reply-To: <450151@nixpkgs.nixlore.dev>
+References: <450151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450112
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450151#issuecomment-3448922087
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17536557a97e5b01847b6102b5b77eaaba4cd8da.
+Hi @adamcstephens , sorry for prodding again, but would really like to get it merged at some stage.
