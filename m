@@ -1,91 +1,50 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hyperscan: fix CMake 4 compatibility
-Date: Sun, 26 Oct 2025 20:00:00 +0000
-Message-ID: <455992.patch.f1f83023b394@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.hyperscan: cleanup
+Date: Sun, 26 Oct 2025 20:00:01 +0000
+Message-ID: <455992.patch.bc84b2e65e59@nixpkgs.nixlore.dev>
 In-Reply-To: <455992@nixpkgs.nixlore.dev>
 References: <455992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455992/commits/f1f83023b394c31f7d624c920409a7b6452eb6c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455992/commits/bc84b2e65e59d4981eb174852d440399f8f066f4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/445447
 ---
- pkgs/by-name/hy/hyperscan/package.nix | 54 ++++++++++++++++++---------
- 1 file changed, 37 insertions(+), 17 deletions(-)
+ pkgs/development/python-modules/hyperscan/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyperscan/package.nix b/pkgs/by-name/hy/hyperscan/package.nix
-index b0e738faac9c..9ae6121fc8f7 100644
---- a/pkgs/by-name/hy/hyperscan/package.nix
-+++ b/pkgs/by-name/hy/hyperscan/package.nix
-@@ -28,6 +28,28 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
+diff --git a/pkgs/development/python-modules/hyperscan/default.nix b/pkgs/development/python-modules/hyperscan/default.nix
+index 5a38fe5c58ca..3622fa465f1b 100644
+--- a/pkgs/development/python-modules/hyperscan/default.nix
++++ b/pkgs/development/python-modules/hyperscan/default.nix
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+ 
+   dontUseCmakeConfigure = true;
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cmake
+     pathspec
+     ninja
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     pytest-mock
    ];
  
-+  postPatch = ''
-+    sed -i '/examples/d' CMakeLists.txt
-+    substituteInPlace libhs.pc.in \
-+      --replace-fail "libdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@" "libdir=@CMAKE_INSTALL_LIBDIR@" \
-+      --replace-fail "includedir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_INCLUDEDIR@" "includedir=@CMAKE_INSTALL_INCLUDEDIR@"
-+
-+    substituteInPlace cmake/pcre.cmake --replace-fail 'CHECK_C_SOURCE_COMPILES("#include <pcre.h.generic>
-+        #if PCRE_MAJOR != ''${PCRE_REQUIRED_MAJOR_VERSION} || PCRE_MINOR < ''${PCRE_REQUIRED_MINOR_VERSION}
-+        #error Incorrect pcre version
-+        #endif
-+        main() {}" CORRECT_PCRE_VERSION)' 'set(CORRECT_PCRE_VERSION TRUE)'
-+  ''
-+  # CMake 4 dropped support of versions lower than 3.5,
-+  # versions lower than 3.10 are deprecated.
-+  # https://github.com/NixOS/nixpkgs/issues/445447
-+  + ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        "cmake_minimum_required (VERSION 2.8.11)" \
-+        "cmake_minimum_required (VERSION 3.10)" \
-+  '';
-+
-   buildInputs = [ boost ];
-   nativeBuildInputs = [
-     cmake
-@@ -53,23 +75,21 @@ stdenv.mkDerivation (finalAttrs: {
-   # hyperscan CMake is completely broken for chimera builds when pcre is compiled
-   # the only option to make it build - building from source
-   # In case pcre is built from source, chimera build is turned on by default
--  preConfigure = lib.optionalString withStatic ''
--    mkdir -p pcre
--    tar xvf ${pcre.src} --strip-components 1 -C pcre
--  '';
--
--  postPatch = ''
--    sed -i '/examples/d' CMakeLists.txt
--    substituteInPlace libhs.pc.in \
--      --replace-fail "libdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@" "libdir=@CMAKE_INSTALL_LIBDIR@" \
--      --replace-fail "includedir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_INCLUDEDIR@" "includedir=@CMAKE_INSTALL_INCLUDEDIR@"
--
--    substituteInPlace cmake/pcre.cmake --replace-fail 'CHECK_C_SOURCE_COMPILES("#include <pcre.h.generic>
--        #if PCRE_MAJOR != ''${PCRE_REQUIRED_MAJOR_VERSION} || PCRE_MINOR < ''${PCRE_REQUIRED_MINOR_VERSION}
--        #error Incorrect pcre version
--        #endif
--        main() {}" CORRECT_PCRE_VERSION)' 'set(CORRECT_PCRE_VERSION TRUE)'
--  '';
-+  preConfigure = lib.optionalString withStatic (
-+    ''
-+      mkdir -p pcre
-+      tar xvf ${pcre.src} --strip-components 1 -C pcre
-+    ''
-+    # CMake 4 dropped support of versions lower than 3.5,
-+    # versions lower than 3.10 are deprecated.
-+    # https://github.com/NixOS/nixpkgs/issues/445447
-+    + ''
-+      substituteInPlace pcre/CMakeLists.txt \
-+        --replace-fail \
-+          "CMAKE_MINIMUM_REQUIRED(VERSION 2.8.5)" \
-+          "CMAKE_MINIMUM_REQUIRED(VERSION 3.10)" \
-+    ''
-+  );
- 
-   doCheck = true;
-   checkPhase = ''
+-  meta = with lib; {
++  meta = {
+     description = "CPython extension for the Hyperscan regular expression matching library";
+     homepage = "https://github.com/darvid/python-hyperscan";
+     changelog = "https://github.com/darvid/python-hyperscan/blob/${src.tag}/CHANGELOG.md";
+@@ -61,7 +61,7 @@ buildPythonPackage rec {
+       "x86_64-linux"
+       "x86_64-darwin"
+     ];
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mbalatsko ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mbalatsko ];
+   };
+ }
