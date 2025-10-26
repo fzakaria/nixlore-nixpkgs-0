@@ -1,19 +1,17 @@
-From: "MrSom3body" <MrSom3body@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass: 1.32.6 -> 1.32.10
-Date: Sun, 26 Oct 2025 10:50:03 +0000
-Message-ID: <453068.r3380998171@nixpkgs.nixlore.dev>
-In-Reply-To: <453068@nixpkgs.nixlore.dev>
-References: <453068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limbo: rename to turso, 0.0.14 -> 0.3.2
+Date: Sun, 26 Oct 2025 21:09:05 +0000
+Message-ID: <453092.c3448926521@nixpkgs.nixlore.dev>
+In-Reply-To: <453092@nixpkgs.nixlore.dev>
+References: <453092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453068#pullrequestreview-3380998171
-X-GitHub-Login: MrSom3body
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453092#issuecomment-3448926521
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Naive question: have you considered naming the package `turso` instead of `tursodb`?
 
-LGTM
-
-Reviewed-by: MrSom3body <MrSom3body@users.noreply.github.com>
+The AUR package is named `turso`: https://aur.archlinux.org/packages/turso.
