@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.maestral, maestral-qt: 1.9.4 -> 1.9.5
-Date: Sun, 26 Oct 2025 08:00:18 +0000
-Message-ID: <454245.merged.1761465618@nixpkgs.nixlore.dev>
-In-Reply-To: <454245@nixpkgs.nixlore.dev>
-References: <454245@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fcitx5-qt6-5.1.10
+Date: Sun, 26 Oct 2025 09:34:08 +0000
+Message-ID: <454439.c3448267208@nixpkgs.nixlore.dev>
+In-Reply-To: <454439@nixpkgs.nixlore.dev>
+References: <454439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454245
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454439#issuecomment-3448267208
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01de563e4ad4efcff2416be236a5f6407a263e91.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-create-an-overlay-for-a-package-in-a-package-set/71355/1
