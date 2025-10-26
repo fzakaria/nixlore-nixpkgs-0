@@ -1,31 +1,32 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] python3Packages.markdown2: lib.filterAttrs -> lib.removeAttrs
+Subject: [PATCH 10/34] vim/vim-utils: lib.concatLists map -> lib.concatMap
 Date: Sun, 26 Oct 2025 11:12:51 +0000
-Message-ID: <455787.patch.38190d2687fd@nixpkgs.nixlore.dev>
-In-Reply-To: <455787@nixpkgs.nixlore.dev>
-References: <455787@nixpkgs.nixlore.dev>
+Message-ID: <455788.patch.999f6e3062b0@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787/commits/38190d2687fd7c80c9d5351cdcb89c27ab10d00b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/999f6e3062b03f0ef28ba605a8d4752bd88e58a5
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/markdown2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/editors/vim/plugins/utils/vim-utils.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/markdown2/default.nix b/pkgs/development/python-modules/markdown2/default.nix
-index d417fb25ca10..e4a6cfd497a0 100644
---- a/pkgs/development/python-modules/markdown2/default.nix
-+++ b/pkgs/development/python-modules/markdown2/default.nix
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     code_syntax_highlighting = [ pygments ];
-     wavedrom = [ wavedrom ];
-     latex = [ latex2mathml ];
--    all = lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") optional-dependencies));
-+    all = lib.flatten (lib.attrValues (lib.removeAttrs optional-dependencies [ "all" ]));
-   };
+diff --git a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
+index 071becad5129..46545d77c7f1 100644
+--- a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
++++ b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
+@@ -158,8 +158,7 @@ let
+   # transitive closure of plugin dependencies (plugin needs to be a derivation)
+   transitiveClosure =
+     plugin:
+-    [ plugin ]
+-    ++ (lib.unique (builtins.concatLists (map transitiveClosure plugin.dependencies or [ ])));
++    [ plugin ] ++ (lib.unique (builtins.concatMap transitiveClosure (plugin.dependencies or [ ])));
  
-   meta = {
+   findDependenciesRecursively = plugins: lib.concatMap transitiveClosure plugins;
+ 
