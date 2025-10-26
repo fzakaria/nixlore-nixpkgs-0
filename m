@@ -1,70 +1,45 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] fetchurl: restructure with lib.extendMkDerivation (not formatted)
-Date: Sun, 26 Oct 2025 20:09:49 +0000
-Message-ID: <455994.patch.bf3e7097f36b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] fetchzip: move extraPostFetch warning down where it is referenced
+Date: Sun, 26 Oct 2025 20:09:50 +0000
+Message-ID: <455994.patch.0a7fa9fe0a90@nixpkgs.nixlore.dev>
 In-Reply-To: <455994@nixpkgs.nixlore.dev>
 References: <455994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994/commits/bf3e7097f36b4c184622cfa2eda7b003333b35ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994/commits/0a7fa9fe0a90d6709855ae61548a285f69779565
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 30 ++++++++++++++++++++++---
- 1 file changed, 27 insertions(+), 3 deletions(-)
+ pkgs/build-support/fetchzip/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 8e26d02fe8b0..189b22413d93 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -53,6 +53,28 @@ let
+diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+index 7e1452ae54a2..246ab3ea155b 100644
+--- a/pkgs/build-support/fetchzip/default.nix
++++ b/pkgs/build-support/fetchzip/default.nix
+@@ -33,10 +33,6 @@
+   ...
+ }@args:
  
- in
- 
-+lib.extendMkDerivation {
-+  constructDrv = stdenvNoCC.mkDerivation;
-+
-+  excludeDrvArgNames = [
-+    # Passed via passthru
-+    "url"
-+
-+    # Name-related attributes
-+    # TODO(@ShamrockLee): Pass them.
-+    "name"
-+    "pname"
-+    "version"
-+
-+    # Hash attributes will be map to the corresponding outputHash*
-+    "hash"
-+    "sha1"
-+    "sha256"
-+    "sha512"
-+  ];
-+
-+  extendDrvArgs =
-+    finalAttrs:
- {
-   # URL to fetch.
-   url ? "",
-@@ -212,7 +234,6 @@ let
-       "${lib.head mirrorList}${lib.elemAt mirrorSplit 1}";
- in
- 
--stdenvNoCC.mkDerivation (
-   (
-     if (pname != "" && version != "") then
-       { inherit pname version; }
-@@ -307,5 +328,8 @@ stdenvNoCC.mkDerivation (
-       inherit url resolvedUrl;
-     }
-     // passthru;
--  }
--)
-+  };
-+
-+  # No ellipsis
-+  inheritFunctionArgs = false;
-+}
+-assert
+-  (extraPostFetch != "")
+-  -> lib.warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." true;
+-
+ let
+   tmpFilename =
+     if extension != null then
+@@ -93,7 +89,10 @@ fetchurl (
+     )
+     + ''
+       ${postFetch}
+-      ${extraPostFetch}
++      ${lib.warnIf (extraPostFetch != "")
++        "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'."
++        extraPostFetch
++      }
+       chmod 755 "$out"
+     '';
+     # ^ Remove non-owner write permissions
