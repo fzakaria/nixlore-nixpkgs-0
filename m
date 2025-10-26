@@ -1,74 +1,45 @@
 From: "Jakob Getz" <jakob@getz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Add cs50
-Date: Sun, 26 Oct 2025 10:44:01 +0000
-Message-ID: <455781.patch.8332e0b520a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vscode-extensions.patbenatar.advanced-new-file: init at 1.2.2
+Date: Sun, 26 Oct 2025 10:44:02 +0000
+Message-ID: <455781.patch.b7264f3bf4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <455781@nixpkgs.nixlore.dev>
 References: <455781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455781/commits/8332e0b520a7fbbb6340b1328ddbb3fc2b14bc81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455781/commits/b7264f3bf4fe03eaca8ce15f7243b4380dfff70b
 X-GitHub-Login: jakobgetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cs50/default.nix           | 49 +++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/cs50/default.nix
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cs50/default.nix b/pkgs/development/python-modules/cs50/default.nix
-new file mode 100644
-index 000000000000..61be2c9a0f3e
---- /dev/null
-+++ b/pkgs/development/python-modules/cs50/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  mysqlclient,
-+  psycopg2-binary,
-+  pgloader,
-+  pkg-config,
-+  postgresql,
-+  setuptools,
-+  flask,
-+  sqlalchemy,
-+  sqlparse,
-+  termcolor
-+}:
-+buildPythonPackage rec {
-+  pname = "cs50";
-+  version = "9.4.0";
-+  pyproject = true;
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index b40c510b6bbd..714e019143db 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3698,6 +3698,22 @@ let
+ 
+       oops418.nix-env-picker = callPackage ./oops418.nix-env-picker { };
+ 
++      patbenatar.advanced-new-file = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "advanced-new-file";
++          publisher = "patbenatar";
++          version = "1.2.2";
++          hash = "sha256-z1QYlYn0RSy2FWCZBYYHbN5BTWp4cp/sOy19tRr1RiU=";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/patbenatar.advanced-new-file/changelog";
++          description = "Create files anywhere in your workspace from the keyboard";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=patbenatar.advanced-new-file";
++          license = lib.licenses.mit;
++          maintainers = [ ];
++        };
++      };
 +
-+  src = fetchFromGitHub {
-+    owner = "cs50";
-+    repo = "python-cs50";
-+    tag = "v${version}";
-+    hash = "sha256-g7ws5ikzLt2ciS0QTPTJDRAqePyYPDCYIpJuwnWHJNQ=";
-+  };
-+
-+  build-system = [setuptools];
-+
-+  dependencies = [
-+    mysqlclient
-+    psycopg2-binary
-+    pgloader
-+    pkg-config
-+    postgresql
-+    flask
-+    sqlalchemy
-+    sqlparse
-+    termcolor
-+  ];
-+
-+  meta = {
-+    description = "This is CS50's library for Python.";
-+    homepage = "https://github.com/cs50/python-cs50";
-+    changelog = "https://github.com/cs50/python-cs50/releases/tag/v${version}";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [jakobgetz];
-+  };
-+}
+       ph-hawkins.arc-plus = callPackage ./ph-hawkins.arc-plus { };
+ 
+       phind.phind = buildVscodeMarketplaceExtension {
