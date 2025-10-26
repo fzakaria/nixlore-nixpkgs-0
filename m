@@ -1,30 +1,45 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] boxfort: add sigmanificient to maintainers
-Date: Sun, 26 Oct 2025 03:43:53 +0000
-Message-ID: <455711.patch.4aa1aa86e234@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] boxfort: use finalAttrs, remove with lib
+Date: Sun, 26 Oct 2025 03:43:54 +0000
+Message-ID: <455711.patch.1bc779beced7@nixpkgs.nixlore.dev>
 In-Reply-To: <455711@nixpkgs.nixlore.dev>
 References: <455711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455711/commits/4aa1aa86e2348b28608e831bf0d41fb620cab311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455711/commits/1bc779beced7b4bd488b9ae86aaaac72734fe2fd
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/boxfort/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/bo/boxfort/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bo/boxfort/package.nix b/pkgs/by-name/bo/boxfort/package.nix
-index b9a3e9cee548..3a3a3edf6e6b 100644
+index 3a3a3edf6e6b..7e6a73695eb7 100644
 --- a/pkgs/by-name/bo/boxfort/package.nix
 +++ b/pkgs/by-name/bo/boxfort/package.nix
-@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/Snaipe/BoxFort";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-+      sigmanificient
-       thesola10
-       Yumasi
+@@ -9,14 +9,14 @@
+   gitMinimal,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "boxfort";
+   version = "0.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Snaipe";
+     repo = "BoxFort";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-fgX2Ilb01qa9myuz6yiC67WKeai2m/csncS6u5and3o=";
+   };
+ 
+@@ -51,4 +51,4 @@ stdenv.mkDerivation rec {
      ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
