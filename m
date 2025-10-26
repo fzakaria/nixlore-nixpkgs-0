@@ -1,46 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlflow: unpin cryptography
-Date: Sun, 26 Oct 2025 18:44:51 +0000
-Message-ID: <455703.c3448767651@nixpkgs.nixlore.dev>
-In-Reply-To: <455703@nixpkgs.nixlore.dev>
-References: <455703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orthanc-plugin-dicomweb: fix build with cmake4
+Date: Sun, 26 Oct 2025 18:45:03 +0000
+Message-ID: <455671.merged.1761504303@nixpkgs.nixlore.dev>
+In-Reply-To: <455671@nixpkgs.nixlore.dev>
+References: <455671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455703#issuecomment-3448767651
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455671
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 455703`
-Commit: `ceb53c2180c0dea8a0313548a87c7305d39c9d92`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- dbx
-- dbx.dist
-- mlflow-server
-- mlflow-server.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
+Merged into master as d9710bba0c6fce2c1aaa83c7a301c7dcb5926d93.
