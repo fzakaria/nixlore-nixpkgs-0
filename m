@@ -1,41 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iofq" <iofq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cef-binary: 142.0.10 -> 146.0.9
-Date: Sun, 26 Oct 2025 19:25:26 +0000
-Message-ID: <455980.patch.c250e36c5688@nixpkgs.nixlore.dev>
-In-Reply-To: <455980@nixpkgs.nixlore.dev>
-References: <455980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jj-fzf: 0.33.0 -> 0.34.0
+Date: Sun, 26 Oct 2025 19:26:08 +0000
+Message-ID: <455933.c3448842795@nixpkgs.nixlore.dev>
+In-Reply-To: <455933@nixpkgs.nixlore.dev>
+References: <455933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455980/commits/c250e36c5688468acf596e95c3e90959350b0734
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455933#issuecomment-3448842795
+X-GitHub-Login: iofq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/cef-binary/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+# nixpkgs-review results
 
-diff --git a/pkgs/by-name/ce/cef-binary/package.nix b/pkgs/by-name/ce/cef-binary/package.nix
-index 4a0872d16a22..74256eb247f9 100644
---- a/pkgs/by-name/ce/cef-binary/package.nix
-+++ b/pkgs/by-name/ce/cef-binary/package.nix
-@@ -29,13 +29,13 @@
-   libx11,
-   libxshmfence,
-   libxcb,
--  version ? "142.0.10",
--  gitRevision ? "29548e2",
--  chromiumVersion ? "142.0.7444.135",
-+  version ? "146.0.9",
-+  gitRevision ? "3ca6a87",
-+  chromiumVersion ? "146.0.7680.165",
-   buildType ? "Release",
-   srcHashes ? {
--    aarch64-linux = "sha256-wUCXk5Nqgzu0q0PvV8a2AKF3h4YxxTeaP2yVecrf0j8=";
--    x86_64-linux = "sha256-pFMHjj4MktjnX3g03sgLqgai4X/lF29Phmduf7a+KfM=";
-+    aarch64-linux = "sha256-Yc3XuesuQKbcoOqK+Dy6yAMFeoOMCv+yyp4j6rGcodI=";
-+    x86_64-linux = "sha256-vwr7dg6jw/1bn0D+r0a34+5f7iRhLbi5RjUt8Mj6oBs=";
-   },
- }:
- 
+```
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/455933
+--------- Report for 'x86_64-linux' ---------
+2 packages built:
+jj-fzf nixpkgs-manual
+```
+
+## logs
+```
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/xxdicz6gw0dmgrrn8a96zgc466j32rja-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: installPhase
+@nix { "action": "setPhase", "phase": "installPhase" }
+Running phase: fixupPhase
+@nix { "action": "setPhase", "phase": "fixupPhase" }
+shrinking RPATHs of ELF executables and libraries in /nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0
+checking for references to /build/ in /nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0...
+gzipping man pages under /nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/share/man/
+patching script interpreter paths in /nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/bookmarks.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/draft.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/editor.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/evolog.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/exectool.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/gen-message.py: interpreter directive changed from "#!/usr/bin/env -S python3 -B" to "/nix/store/xs8scz9w9jp4hpqycx3n3bah5y07ymgj-coreutils-9.8/bin/env -S  -B"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/oplog.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/popfile.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/preview.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/rebase.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib/reparent.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/preflight.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/sfx.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+/nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/version.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash"
+stripping (with command strip and flags -S -p) in  /nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/lib /nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/bin
+rewriting symlink /nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0/bin/jj-fzf to be relative to /nix/store/06mqab84p97gvqlm6iflnk851j3231gv-jj-fzf-0.34.0
+```
