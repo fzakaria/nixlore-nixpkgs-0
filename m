@@ -1,27 +1,15 @@
-From: "lenianiva" <lenianiva@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] concourse: init at 7.14.2
-Date: Sat, 25 Oct 2025 07:11:03 +0000
-Message-ID: <440052.rc2462629717@nixpkgs.nixlore.dev>
-In-Reply-To: <440052.rc2456995392@nixpkgs.nixlore.dev>
-References: <440052@nixpkgs.nixlore.dev> <440052.rc2456995392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 3.1.1 -> 3.2.2
+Date: Sun, 26 Oct 2025 14:02:40 +0000
+Message-ID: <439667.merged.1761487360@nixpkgs.nixlore.dev>
+In-Reply-To: <439667@nixpkgs.nixlore.dev>
+References: <439667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440052#discussion_r2462629717
-X-GitHub-Login: lenianiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439667
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/concourse/elm-srcs.nix b/pkgs/by-name/co/concourse/elm-srcs.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +    version = "1.0.3";
-> +  };
-> +
-> +  "elm-community/graph" = {
-> +    sha256 = "1rwsq2126q0rb4vmy95ajxfm3m063d6lw0p90d510nzcrbm9bxbc";
-> +    version = "6.0.0";
-> +  };
-> +
-
-Also, the update script uses `elm2nix`, which generate sthe newlines in between each entry. Next time this package is updated, these newlines will show up again.
+Merged into master as dc10265c69820ba36c06854a8e3dbbfa796a9677.
