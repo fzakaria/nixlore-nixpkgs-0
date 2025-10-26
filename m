@@ -1,15 +1,42 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/n8n: use env vars instead of config file
-Date: Sun, 26 Oct 2025 10:40:47 +0000
-Message-ID: <445176.merged.1761475247@nixpkgs.nixlore.dev>
-In-Reply-To: <445176@nixpkgs.nixlore.dev>
-References: <445176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flclash: 0.8.87 -> 0.8.90
+Date: Sun, 26 Oct 2025 12:12:40 +0000
+Message-ID: <445455.r3381035868@nixpkgs.nixlore.dev>
+In-Reply-To: <445455@nixpkgs.nixlore.dev>
+References: <445455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445176
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445455#pullrequestreview-3381035868
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7dd8ff3192ece85f1480cd7d65f3bf0c8b43990.
+Approved.
+
+Thanks, diff looks good!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445455`
+Commit: `4349f1b9a90c3f37f46f27494bec4f2988b24c6e`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- multipass
+
+  :white_check_mark: 4 packages built:
+
+- flclash
+- flclash.debug
+- flclash.pubcache
+- wox
+
+`multipass` is also failing on master.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
