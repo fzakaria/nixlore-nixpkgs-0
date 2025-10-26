@@ -1,27 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuios: init at 0.3.4
-Date: Sun, 26 Oct 2025 06:51:58 +0000
-Message-ID: <455541.rc2463223159@nixpkgs.nixlore.dev>
-In-Reply-To: <455541.patch.a330b01dc558@nixpkgs.nixlore.dev>
-References: <455541@nixpkgs.nixlore.dev> <455541.patch.a330b01dc558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: make extraApps.notify_push overridable
+Date: Sun, 26 Oct 2025 06:57:41 +0000
+Message-ID: <455437.c3448071205@nixpkgs.nixlore.dev>
+In-Reply-To: <455437@nixpkgs.nixlore.dev>
+References: <455437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455541#discussion_r2463223159
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455437#issuecomment-3448071205
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuios/package.nix b/pkgs/by-name/tu/tuios/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +  versionCheckHook,
-> +}:
-> +
-> +buildGoModule (finalAttrs: {
-> +  pname = "tuios";
-> +  version = "0.0.22";
+> What if I want to patch the app to try out some new feature I implement for notify_push? Uncommon use case but possible.
 
-0.0.23 just go out, would be nice if you could update
+Isn't this what you usually do `mkForce` for, then?
