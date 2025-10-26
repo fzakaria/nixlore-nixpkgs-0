@@ -1,39 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/34] retroarch: lib.flatten map -> lib.concatMap
+Subject: [PATCH 01/25] maubot/plugins: builtins.any -> builtins.elem
 Date: Sun, 26 Oct 2025 11:12:46 +0000
-Message-ID: <455788.patch.64f550da3881@nixpkgs.nixlore.dev>
-In-Reply-To: <455788@nixpkgs.nixlore.dev>
-References: <455788@nixpkgs.nixlore.dev>
+Message-ID: <455789.patch.b9daf908d9a0@nixpkgs.nixlore.dev>
+In-Reply-To: <455789@nixpkgs.nixlore.dev>
+References: <455789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/64f550da3881eac035f4c3d131f5e40f0b531431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/b9daf908d9a0b38ff35fdebe2c29f0b7199450ec
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/retroarch-bare/wrapper.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/maubot/plugins/generated.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/re/retroarch-bare/wrapper.nix b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-index 04aacb962e86..222cbc65ef27 100644
---- a/pkgs/by-name/re/retroarch-bare/wrapper.nix
-+++ b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-@@ -24,12 +24,10 @@ let
-   # but let's be safe here
-   coresPath = lib.lists.unique (map (c: c.libretroCore) cores);
-   wrapperArgs = lib.strings.escapeShellArgs (
--    (lib.lists.flatten (
--      map (p: [
--        "--add-flags"
--        "-L ${placeholder "out" + p}"
--      ]) coresPath
--    ))
-+    (lib.concatMap (p: [
-+      "--add-flags"
-+      "-L ${placeholder "out" + p}"
-+    ]) coresPath)
-     ++ [
-       "--add-flags"
-       "--appendconfig=${settingsPath}"
+diff --git a/pkgs/tools/networking/maubot/plugins/generated.nix b/pkgs/tools/networking/maubot/plugins/generated.nix
+index dbaee26f8853..9e7bf10ac8c3 100644
+--- a/pkgs/tools/networking/maubot/plugins/generated.nix
++++ b/pkgs/tools/networking/maubot/plugins/generated.nix
+@@ -69,7 +69,7 @@ lib.flip builtins.mapAttrs json (
+             );
+           in
+           spdxLicenses.${spdx};
+-        broken = builtins.any (x: x == null) reqDeps;
++        broken = builtins.elem null reqDeps;
+       };
+     }
+     // lib.optionalAttrs (entry.isPoetry or false) {
