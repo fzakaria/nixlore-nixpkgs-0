@@ -1,55 +1,105 @@
-From: "mochienya" <mochienya@users.noreply.github.com>
+From: "mochie~!" <187453775+mochienya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godsvg: init at 1.0-alpha14
-Date: Sun, 26 Oct 2025 03:15:30 +0000
-Message-ID: <455707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godsvg: init at 1.0-alpha14
+Date: Sun, 26 Oct 2025 03:15:31 +0000
+Message-ID: <455707.patch.7472c4fcf6f3@nixpkgs.nixlore.dev>
+In-Reply-To: <455707@nixpkgs.nixlore.dev>
+References: <455707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455707/commits/7472c4fcf6f35ad0eaf86b00ad83793df096211b
 X-GitHub-Login: mochienya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm uncertain about what to do with the maintainer list commit, because I already have [an open PR to add myself](https://github.com/NixOS/nixpkgs/pull/451372).
-
-MacOS support is likely possible due to [GodSVG's existing build preset](https://github.com/MewPurPur/GodSVG/blob/e79391aeb21a0b4b067c7162c6da8a46ed72b6af/export_presets.cfg#L120), but I do not have hardware to test it with.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/go/godsvg/package.nix | 80 ++++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/go/godsvg/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455707
-base-commit: a9e12ec00707ee697654a7fe2bd81d6d032d3174
+diff --git a/pkgs/by-name/go/godsvg/package.nix b/pkgs/by-name/go/godsvg/package.nix
+new file mode 100644
+index 000000000000..9a1be11e540c
+--- /dev/null
++++ b/pkgs/by-name/go/godsvg/package.nix
+@@ -0,0 +1,80 @@
++{
++  godot_4_6,
++  makeWrapper,
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "godsvg";
++  version = "1.0-alpha14";
++  src = fetchFromGitHub {
++    owner = "MewPurPur";
++    repo = "GodSVG";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Bo45Zu13RRPxf5tZhCxAulTe61o9kwqX1nEFJDaeBng=";
++  };
++
++  nativeBuildInputs = [
++    godot_4_6
++    makeWrapper
++  ];
++
++  buildPhase =
++    let
++      # https://github.com/MewPurPur/GodSVG/blob/main/export_presets.cfg
++      preset =
++        {
++          "x86_64-linux" = "Linux";
++          "aarch64-darwin" = "macOS";
++        }
++        .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++    in
++    ''
++      runHook preBuild
++
++      # Cannot create file `/homeless-shelter/.config/godot_4_5/projects/...`
++      export HOME=$TMPDIR
++      # Link the export-templates to the expected location. The `--export` option expects the templates in the home directory.
++      mkdir -p $HOME/.local/share/godot_4_5
++      ln -s ${godot_4_6}/share/godot_4_5/templates $HOME/.local/share/godot_4_5
++
++      godot4 --headless --export-pack ${preset} godsvg.pck
++
++      runHook postBuild
++    '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm444 godsvg.pck $out/share/godsvg/godsvg.pck
++
++    makeWrapper ${godot_4_6}/bin/godot4 $out/bin/godsvg \
++    --add-flag "--main-pack" \
++    --add-flag "$out/share/godsvg/godsvg.pck"
++
++    install -Dm444 ./assets/logos/icon.svg $out/share/icons/hicolor/scalable/apps/godsvg.svg
++    install -Dm444 ./assets/logos/icon.png $out/share/icons/hicolor/256x256/apps/godsvg.png
++    install -Dm444 ./assets/GodSVG.desktop $out/share/applications/GodSVG.desktop
++
++    runHook postInstall
++  '';
++
++  # currently, all tags are marked as pre-release
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
++
++  meta = {
++    homepage = "https://www.godsvg.com/";
++    description = "A vector graphics application for structured SVG editing";
++    changelog = "https://www.godsvg.com/article/${lib.replaceString "." "-" finalAttrs.version}";
++    license = lib.licenses.mit;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-darwin"
++    ];
++    mainProgram = "godsvg";
++    maintainers = [ lib.maintainers.mochienya ];
++  };
++})
