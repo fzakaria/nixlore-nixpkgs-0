@@ -1,40 +1,39 @@
-From: "Hoang Nguyen" <folliekazetani@protonmail.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] kraft: run all tests
-Date: Sun, 26 Oct 2025 09:18:35 +0000
-Message-ID: <455762.patch.8cced8cab1e4@nixpkgs.nixlore.dev>
-In-Reply-To: <455762@nixpkgs.nixlore.dev>
-References: <455762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slepc: use slepcPackages scope
+Date: Sun, 26 Oct 2025 09:18:44 +0000
+Message-ID: <455718.c3448251198@nixpkgs.nixlore.dev>
+In-Reply-To: <455718@nixpkgs.nixlore.dev>
+References: <455718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455762/commits/8cced8cab1e46ea2059b58c4573a9e5e94b77e0a
-X-GitHub-Login: folliehiyuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455718#issuecomment-3448251198
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/kraft/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kr/kraft/package.nix b/pkgs/by-name/kr/kraft/package.nix
-index 4b9908787a3f..4f0633489e03 100644
---- a/pkgs/by-name/kr/kraft/package.nix
-+++ b/pkgs/by-name/kr/kraft/package.nix
-@@ -65,6 +65,17 @@ buildGoModule rec {
-   ]
-   ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [ "tools/genman" ];
- 
-+  excludedPackages = [
-+    "test/e2e"
-+    "initrd"
-+    "tools"
-+  ];
-+
-+  preCheck = ''
-+    # Run all tests.
-+    unset subPackages
-+  '';
-+
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     $out/bin/genman generate ./docs/man/
-     rm $out/bin/genman
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 455718 -p python313Packages.fenics-dolfinx.tests.mpich`
+Commit: [`5fcd91e377ffb9b1c929808bd56ef7d4b8317809`](https://github.com/NixOS/nixpkgs/commit/5fcd91e377ffb9b1c929808bd56ef7d4b8317809) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5fcd91e377ffb9b1c929808bd56ef7d4b8317809..pull/455718/head))
+Merge: [`6698a7b926e9d3c7a4261c244ce866c1e4c0cfc8`](https://github.com/NixOS/nixpkgs/commit/6698a7b926e9d3c7a4261c244ce866c1e4c0cfc8)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/18814801156
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.fenics-dolfinx.tests.mpich
+- python313Packages.fenics-dolfinx.tests.mpich.dist (python313Packages.fenics-dolfinx.tests.mpich.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.fenics-dolfinx.tests.mpich
+- python313Packages.fenics-dolfinx.tests.mpich.dist (python313Packages.fenics-dolfinx.tests.mpich.dist.dist)
