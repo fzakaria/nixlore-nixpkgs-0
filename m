@@ -1,15 +1,15 @@
-From: "steven-michaud" <steven-michaud@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: 144.0 crashes on page load in `nsPNGEncoder::ConvertHostARGBRow` when favicons are enabled when official Homebrew builds unaffected on macOS 26 aarch64-darwin
-Date: Sat, 25 Oct 2025 23:19:34 +0000
-Message-ID: <453372.c3447858927@nixpkgs.nixlore.dev>
-In-Reply-To: <453372@nixpkgs.nixlore.dev>
-References: <453372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plotinus: fix build with cmake4
+Date: Sun, 26 Oct 2025 00:07:47 +0000
+Message-ID: <453363.merged.1761437267@nixpkgs.nixlore.dev>
+In-Reply-To: <453363@nixpkgs.nixlore.dev>
+References: <453363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453372#issuecomment-3447858927
-X-GitHub-Login: steven-michaud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453363
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mozilla's Bugzilla has an open issue entitled ["Firefox Build Compatibility Issues with LLVM 21.1.0-rc1"](https://bugzilla.mozilla.org/show_bug.cgi?id=1979820).
+Merged into master as dd53d07829373e8097ab457fa2b73cc7741163c5.
