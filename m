@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openmw
-Date: Sun, 26 Oct 2025 02:50:21 +0000
-Message-ID: <455160.closed.1761447021@nixpkgs.nixlore.dev>
-In-Reply-To: <455160@nixpkgs.nixlore.dev>
-References: <455160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: make extraApps.notify_push overridable
+Date: Sun, 26 Oct 2025 03:11:04 +0000
+Message-ID: <455437.c3447970426@nixpkgs.nixlore.dev>
+In-Reply-To: <455437@nixpkgs.nixlore.dev>
+References: <455437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455160
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455437#issuecomment-3447970426
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+There is no good reason to use mkDefault here. If the daemon and the app don't match, the setup command just fails.
