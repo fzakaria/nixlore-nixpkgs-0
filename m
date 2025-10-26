@@ -1,15 +1,30 @@
-From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
+From: "HONB-hexagon" <HONB-hexagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [kernel] 6.17.3: using kernel 6.17.3 makes my system gradually slowdown/freeze over time
-Date: Sun, 26 Oct 2025 17:29:09 +0000
-Message-ID: <455594.reopened.1761499749@nixpkgs.nixlore.dev>
-In-Reply-To: <455594@nixpkgs.nixlore.dev>
-References: <455594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1: convert to scope
+Date: Sun, 26 Oct 2025 17:29:22 +0000
+Message-ID: <455935.c3448716214@nixpkgs.nixlore.dev>
+In-Reply-To: <455935@nixpkgs.nixlore.dev>
+References: <455935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455594
-X-GitHub-Login: cronyakatsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455935#issuecomment-3448716214
+X-GitHub-Login: HONB-hexagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455935`
+Commit: `e5f3eea0345dc78d32dde4f8f4ee3fa2143f40e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gst_all_1.icamerasrc-ipu6ep (gst_all_1.icamerasrc-ipu6epmtl)
+
+---
+### `aarch64-linux`
