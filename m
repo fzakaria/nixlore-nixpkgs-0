@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: 20250512 -> 20251025
-Date: Sun, 26 Oct 2025 12:52:52 +0000
-Message-ID: <455834.c3448492499@nixpkgs.nixlore.dev>
-In-Reply-To: <455834@nixpkgs.nixlore.dev>
-References: <455834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] meshcentral: 1.1.51 -> 1.1.53
+Date: Sun, 26 Oct 2025 12:53:30 +0000
+Message-ID: <455840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455834#issuecomment-3448492499
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #455260.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455840
+base-commit: 989ca3326f52a18db846916f3760aa30cc93ed1a
