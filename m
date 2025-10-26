@@ -1,15 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ayugram-desktpo: build failure
-Date: Sun, 26 Oct 2025 10:52:09 +0000
-Message-ID: <455741.c3448415618@nixpkgs.nixlore.dev>
-In-Reply-To: <455741@nixpkgs.nixlore.dev>
-References: <455741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_lqx: 6.17.4 -> 6.17.5
+Date: Sun, 26 Oct 2025 10:52:12 +0000
+Message-ID: <455782.merged.1761475932@nixpkgs.nixlore.dev>
+In-Reply-To: <455782@nixpkgs.nixlore.dev>
+References: <455782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455741#issuecomment-3448415618
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455782
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-unstable` branch was updated just an hour ago
+Merged into release-25.05 as 989ca3326f52a18db846916f3760aa30cc93ed1a.
