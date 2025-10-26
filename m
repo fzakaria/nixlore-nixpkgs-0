@@ -1,59 +1,102 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] qpdf: 11.10.1 -> 12.2.0
-Date: Sun, 26 Oct 2025 06:10:51 +0000
-Message-ID: <455724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pdfmixtool: 1.1.1 -> 1.2.1
+Date: Sun, 26 Oct 2025 06:10:52 +0000
+Message-ID: <455724.patch.84133ae0b764@nixpkgs.nixlore.dev>
+In-Reply-To: <455724@nixpkgs.nixlore.dev>
+References: <455724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455724/commits/84133ae0b76419e4d97b9fa6d004ecf28d92deb2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/qpdf/qpdf/compare/v11.10.1...v12.2.0
-
-Changelog: https://qpdf.readthedocs.io/en/12.2/release-notes.html
-
-closes https://github.com/NixOS/nixpkgs/pull/405477
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://gitlab.com/scarpetta/pdfmixtool/-/compare/v1.1.1...1.2.1
 ---
+ .../office/pdfmixtool/default.nix             | 32 ++++++-------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 10 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/455724
-base-commit: 08a6a4240a4efe83537a6776c48d7202bd99bbab
+diff --git a/pkgs/applications/office/pdfmixtool/default.nix b/pkgs/applications/office/pdfmixtool/default.nix
+index f19bd4dadf93..59c43ddb578f 100644
+--- a/pkgs/applications/office/pdfmixtool/default.nix
++++ b/pkgs/applications/office/pdfmixtool/default.nix
+@@ -1,55 +1,41 @@
+ {
+   lib,
+-  mkDerivation,
++  stdenv,
+   fetchFromGitLab,
+-  fetchpatch,
+-  fetchpatch2,
+   cmake,
+   pkg-config,
+-  qtbase,
+-  qttools,
++  qt6Packages,
+   qpdf,
+   podofo,
+   imagemagick,
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "pdfmixtool";
+-  version = "1.1.1";
++  version = "1.2.1";
+ 
+   src = fetchFromGitLab {
+     owner = "scarpetta";
+     repo = "pdfmixtool";
+     rev = "v${version}";
+-    hash = "sha256-fgtRKUG6J/CM6cXUTHWAPemqL8loWZT3wZmGdRHldq8=";
++    hash = "sha256-UuRTMLlUIyo2RF+XjI229kkE67ybmllIy98p97PjWCE=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    qt6Packages.wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+     imagemagick
+-    qtbase
+-    qttools
++    qt6Packages.poppler
++    qt6Packages.qtbase
++    qt6Packages.qttools
+     qpdf
+     podofo
+   ];
+ 
+-  patches = [
+-    # fix incompatibility with qpdf11.3.0 usage of c++17 - delete this patch when we reach pdfmixtool version > v1.1.1
+-    (fetchpatch {
+-      url = "https://gitlab.com/scarpetta/pdfmixtool/-/commit/bd5f78c3a4d977d9b0c74302ce2521c737189b43.diff";
+-      hash = "sha256-h2g5toFqgEEnObd2TYQms1a1WFTgN7VsIHyy0Uyq4/I=";
+-    })
+-    # https://gitlab.com/scarpetta/pdfmixtool/-/merge_requests/14
+-    (fetchpatch2 {
+-      url = "https://gitlab.com/scarpetta/pdfmixtool/-/commit/268291317ccd1805dc1c801ff88641ba06c6a7f0.patch";
+-      hash = "sha256-56bDoFtE+IOQHcV9xPfyrgYYFvTfB0QiLIfRl91irb0=";
+-    })
+-  ];
+-
+   meta = with lib; {
+     description = "Application to split, merge, rotate and mix PDF files";
+     mainProgram = "pdfmixtool";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 911fdc7cdb23..8be8163c8b92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11865,7 +11865,7 @@ with pkgs;
+ 
+   pcmanfm-qt = lxqt.pcmanfm-qt;
+ 
+-  pdfmixtool = libsForQt5.callPackage ../applications/office/pdfmixtool { };
++  pdfmixtool = callPackage ../applications/office/pdfmixtool { };
+ 
+   pijuice = with python3Packages; toPythonApplication pijuice;
+ 
