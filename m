@@ -1,45 +1,20 @@
-From: "Jakob Getz" <jakob@getz.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vscode-extensions.lixquid.calculator: init at 0.2.0
-Date: Sun, 26 Oct 2025 10:44:04 +0000
-Message-ID: <455781.patch.75addd3609f4@nixpkgs.nixlore.dev>
-In-Reply-To: <455781@nixpkgs.nixlore.dev>
-References: <455781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_lqx: 6.17.4 -> 6.17.5
+Date: Sun, 26 Oct 2025 10:44:17 +0000
+Message-ID: <455782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455781/commits/75addd3609f440bef398b0898b08e90ca41715d8
-X-GitHub-Login: jakobgetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455782
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #455745.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index db5283886ba8..6f234f0ae5c2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2832,6 +2832,22 @@ let
-         };
-       };
- 
-+      lixquid.calculator = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "calculator";
-+          publisher = "lixquid";
-+          version = "0.2.0";
-+          sha256 = "sha256-q2/IDcHs7oQlGNMdxZKzgHphyCMnhhCQGe8YSrZXrr4=";
-+        };
-+        meta = {
-+          description = "Calculation commands and tools for VS Code.";
-+          downdoaldPage = "https://marketplace.visualstudio.com/items?itemName=lixquid.calculator";
-+          homepage = "https://github.com/lixquid/vscode-calculator";
-+          license = lib.licenses.gpl3;
-+          maintainers = [ ];
-+        };
-+      };
-+
-       llvm-org.lldb-vscode = llvmPackages.lldb;
- 
-       llvm-vs-code-extensions.lldb-dap = callPackage ./llvm-vs-code-extensions.lldb-dap { };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455782
+base-commit: 010cc93e06c2ef3ef8382844f192eb5c4f271e8c
