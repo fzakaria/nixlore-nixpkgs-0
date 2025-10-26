@@ -1,41 +1,60 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "python3Packages.smolagents: temporary fix for transformers compat"
-Date: Sun, 26 Oct 2025 00:56:09 +0000
-Message-ID: <455676.patch.8f64809f5615@nixpkgs.nixlore.dev>
-In-Reply-To: <455676@nixpkgs.nixlore.dev>
-References: <455676@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_quicktype_23.0.105_=E2=86=92_23.2.6?=
+Date: Sun, 26 Oct 2025 01:00:46 +0000
+Message-ID: <455677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455676/commits/8f64809f5615b2f914c4cf768447512b0567dfbe
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455677
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer needed.
+### Nixpkgs version
 
-This reverts commit e362bff9a3541b66413594874135d3cb720f0e59.
+- Unstable (25.11)
+
+### Package name
+
+quicktype
+
+### Upstream version
+
+23.2.6
+
+### Nixpkgs version
+
+23.0.105
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
 ---
- pkgs/development/python-modules/smolagents/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
-index 86e6a46ea26a..651f53a55a50 100644
---- a/pkgs/development/python-modules/smolagents/default.nix
-+++ b/pkgs/development/python-modules/smolagents/default.nix
-@@ -62,15 +62,6 @@ buildPythonPackage rec {
-     hash = "sha256-X9tJfNxF2icULyma0dWIQEllY9oKaCB+MQ4JJTdzhz4=";
-   };
- 
--  # TODO: remove at the next release
--  # ImportError: cannot import name 'require_soundfile' from 'transformers.testing_utils'
--  # Caused by: https://github.com/huggingface/transformers/commit/1ecd52e50a31e7c344c32564e0484d7e9a0f2256
--  # Fixed in: https://github.com/huggingface/smolagents/pull/1625
--  postPatch = ''
--    substituteInPlace tests/test_types.py \
--      --replace-fail "require_soundfile" "require_torchcodec"
--  '';
--
-   build-system = [ setuptools ];
- 
-   dependencies = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/455677
