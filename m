@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quba: 1.4.2 -> 1.5.0
-Date: Sun, 26 Oct 2025 07:54:59 +0000
-Message-ID: <455684.c3448124699@nixpkgs.nixlore.dev>
-In-Reply-To: <455684@nixpkgs.nixlore.dev>
-References: <455684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.59.0 -> 0.60.3
+Date: Sun, 26 Oct 2025 07:57:26 +0000
+Message-ID: <455734.c3448130012@nixpkgs.nixlore.dev>
+In-Reply-To: <455734@nixpkgs.nixlore.dev>
+References: <455734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455684#issuecomment-3448124699
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455734#issuecomment-3448130012
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Fixes the build on Darwin.
