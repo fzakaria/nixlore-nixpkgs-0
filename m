@@ -1,23 +1,61 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bicpl: unstable-2024-05-14 -> 0-unstable-2025-10-24
-Date: Sun, 26 Oct 2025 23:30:25 +0000
-Message-ID: <453316.rc2464165584@nixpkgs.nixlore.dev>
-In-Reply-To: <453316.rc2464164344@nixpkgs.nixlore.dev>
-References: <453316@nixpkgs.nixlore.dev> <453316.rc2464164344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cppcodec, nitrokey-app: fix build failure with cmake 4
+Date: Sun, 26 Oct 2025 23:53:32 +0000
+Message-ID: <453359.c3449026496@nixpkgs.nixlore.dev>
+In-Reply-To: <453359@nixpkgs.nixlore.dev>
+References: <453359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453316#discussion_r2464165584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453359#issuecomment-3449026496
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bicpl/package.nix b/pkgs/by-name/bi/bicpl/package.nix
-> @@ -9,14 +9,14 @@
->  
->  stdenv.mkDerivation {
->    pname = "bicpl";
-> -  version = "unstable-2024-05-14";
-> +  version = "unstable-2024-10-24";
+## `nixpkgs-review` result
 
-Since this PR is a version bump, maybe the title should be `bicpl: unstable-2024-10-24 -> 0-unstable-2025-10-24`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453359`
+Commit: [`c5c6917336ff7830b708ac52b67a04b494a7aeca`](https://github.com/NixOS/nixpkgs/commit/c5c6917336ff7830b708ac52b67a04b494a7aeca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5c6917336ff7830b708ac52b67a04b494a7aeca..pull/453359/head))
+Merge: [`4a417da13352593b27ab0abb25d6668db558ee26`](https://github.com/NixOS/nixpkgs/commit/4a417da13352593b27ab0abb25d6668db558ee26)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18825487186
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cppcodec
+- nitrokey-app
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cppcodec
+- nitrokey-app
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- nitrokey-app
+
+  :white_check_mark: 1 package built:
+
+- cppcodec
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- nitrokey-app
+
+  :white_check_mark: 1 package built:
+
+- cppcodec
