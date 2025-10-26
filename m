@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beancount: disable broken encryption tests on Darwin
-Date: Sun, 26 Oct 2025 20:02:38 +0000
-Message-ID: <454388.r3381421808@nixpkgs.nixlore.dev>
-In-Reply-To: <454388@nixpkgs.nixlore.dev>
-References: <454388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
+Date: Sun, 26 Oct 2025 20:09:00 +0000
+Message-ID: <454427.c3448892327@nixpkgs.nixlore.dev>
+In-Reply-To: <454427@nixpkgs.nixlore.dev>
+References: <454427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454388#pullrequestreview-3381421808
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#issuecomment-3448892327
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Also, I’d suggest to put the fix first and the path migration second, since it it is preferrable to migrate something that actually builds.
 
-Other than this, LGTM.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Change made.
