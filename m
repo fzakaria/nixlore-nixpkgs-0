@@ -1,51 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] genemichaels: add updateScript, switch to `fetchCrate`, 0.5.13 -> 0.8.5
-Date: Sun, 26 Oct 2025 17:50:34 +0000
-Message-ID: <455944.c3448729717@nixpkgs.nixlore.dev>
-In-Reply-To: <455944@nixpkgs.nixlore.dev>
-References: <455944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lockbook-desktop: 25.10.13 -> 25.10.23
+Date: Sun, 26 Oct 2025 17:50:39 +0000
+Message-ID: <455950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455944#issuecomment-3448729717
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #455622.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 455944`
-Commit: [`6209ddbf2661af9e9968ee7a47b62258a1ce36e6`](https://github.com/NixOS/nixpkgs/commit/6209ddbf2661af9e9968ee7a47b62258a1ce36e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6209ddbf2661af9e9968ee7a47b62258a1ce36e6..pull/455944/head))
-Merge: [`f86687688b00bc9693d9de88277bbceb18484005`](https://github.com/NixOS/nixpkgs/commit/f86687688b00bc9693d9de88277bbceb18484005)
-
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/18821450749
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- genemichaels
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- genemichaels
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- genemichaels
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- genemichaels
+GitHub: https://github.com/NixOS/nixpkgs/pull/455950
+base-commit: c086cdbbd8b2f191ad867ac7e743558d4a03ae5e
