@@ -1,117 +1,55 @@
-From: "Aarav Gupta" <aarav@spikonado.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.rospkg: init at 1.6.0
-Date: Sun, 26 Oct 2025 08:48:32 +0000
-Message-ID: <455755.patch.a4ad1a16ab36@nixpkgs.nixlore.dev>
-In-Reply-To: <455755@nixpkgs.nixlore.dev>
-References: <455755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lixPackageSets.lix_2_94: init at 2.94.0, lixPackageSets.git: 2.94.0-pre-20251018_6e2edbff930d -> 2.95.0-pre-20251121_b707403a3080
+Date: Sun, 26 Oct 2025 08:48:38 +0000
+Message-ID: <455756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455755/commits/a4ad1a16ab36b5c58a46bfaf95edad27d3ae4d8d
-X-GitHub-Login: Amronos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455756
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  6 +++
- .../python-modules/rospkg/default.nix         | 51 +++++++++++++++++++
- .../python-modules/rospkg/setup-hook.sh       |  1 +
- pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/rospkg/default.nix
- create mode 100644 pkgs/development/python-modules/rospkg/setup-hook.sh
+Closes #464222
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1a80919715aa..c8a283ccc80e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1466,6 +1466,12 @@
-     githubId = 37040543;
-     name = "Wroclaw";
-   };
-+  amronos = {
-+    email = "aarav@spikonado.com";
-+    github = "Amronos";
-+    githubId = 134804732;
-+    name = "Aarav Gupta";
-+  };
-   amuckstot30 = {
-     github = "amuckstot30";
-     githubId = 157274630;
-diff --git a/pkgs/development/python-modules/rospkg/default.nix b/pkgs/development/python-modules/rospkg/default.nix
-new file mode 100644
-index 000000000000..9c49710559ca
---- /dev/null
-+++ b/pkgs/development/python-modules/rospkg/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  buildPythonPackage,
-+  catkin-pkg,
-+  distro,
-+  distutils,
-+  fetchFromGitHub,
-+  lib,
-+  setuptools,
-+  setuptools-scm,
-+  pytestCheckHook,
-+  pyyaml,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "rospkg";
-+  version = "1.6.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ros-infrastructure";
-+    repo = "rospkg";
-+    tag = "${version}";
-+    hash = "sha256-6nfdY+p3P3iGuj+7Lo7ybsZ+1x104m7WzGgxr8dDDuw=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    catkin-pkg
-+    distro
-+    distutils # Not mentioned in setup.py but still used by the package
-+    pyyaml
-+  ];
-+
-+  setupHook = ./setup-hook.sh;
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportCheck = [ "rospkg" ];
-+
-+  meta = {
-+    description = "Standalone Python library for the ROS package system.";
-+    homepage = "https://github.com/ros-infrastructure/rospkg";
-+    changelog = "https://github.com/ros-infrastructure/rospkg/blob/${version}/CHANGELOG.rst";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ amronos ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/rospkg/setup-hook.sh b/pkgs/development/python-modules/rospkg/setup-hook.sh
-new file mode 100644
-index 000000000000..cb4a79899a71
---- /dev/null
-+++ b/pkgs/development/python-modules/rospkg/setup-hook.sh
-@@ -0,0 +1 @@
-+export ROS_OS_OVERRIDE=nixos
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71da13207798..2378512f6376 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16212,6 +16212,8 @@ self: super: with self; {
- 
-   rosbags = callPackage ../development/python-modules/rosbags { };
- 
-+  rospkg = callPackage ../development/python-modules/rospkg { };
-+
-   rotary-embedding-torch = callPackage ../development/python-modules/rotary-embedding-torch { };
- 
-   rouge-score = callPackage ../development/python-modules/rouge-score { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455756
+base-commit: 49118fdfb658807eb6d0daee0ac3bd02e189a228
