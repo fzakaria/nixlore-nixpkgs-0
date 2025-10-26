@@ -1,27 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jart-jsoncpp: init at 0-unstable-2025-10-25
-Date: Sat, 25 Oct 2025 22:05:34 +0000
-Message-ID: <454770.rc2463070127@nixpkgs.nixlore.dev>
-In-Reply-To: <454770.patch.ed6551c9e74f@nixpkgs.nixlore.dev>
-References: <454770@nixpkgs.nixlore.dev> <454770.patch.ed6551c9e74f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpw: fix cmake 4 compatibility
+Date: Sun, 26 Oct 2025 01:01:01 +0000
+Message-ID: <454631.r3380374757@nixpkgs.nixlore.dev>
+In-Reply-To: <454631@nixpkgs.nixlore.dev>
+References: <454631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454770#discussion_r2463070127
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454631#pullrequestreview-3380374757
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jart-jsoncpp/package.nix b/pkgs/by-name/ja/jart-jsoncpp/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +        "-L${variables.libdir}"
-> +        "-ljson"
-> +      ];
-> +      libsPrivate = [
-> +        # nixpkgs double-conversion does not support pkg-config
-> +        # as of yet.
-> +        "-ldouble-conversion"
-> +      ];
+Changes requested.
 
-Maybe I'll contribute this next to nixpkgs... kind of surprising. this is a popular library
+Hmm i think this need a bit of an investigation. the site redirect to https://spectre.app
