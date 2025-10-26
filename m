@@ -1,19 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 2.9.1 -> 2.9.2
-Date: Sun, 26 Oct 2025 18:41:45 +0000
-Message-ID: <455908.r3381262421@nixpkgs.nixlore.dev>
-In-Reply-To: <455908@nixpkgs.nixlore.dev>
-References: <455908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] genemichaels: add updateScript, switch to `fetchCrate`, 0.5.13 -> 0.8.5
+Date: Sun, 26 Oct 2025 18:42:50 +0000
+Message-ID: <455944.c3448766484@nixpkgs.nixlore.dev>
+In-Reply-To: <455944@nixpkgs.nixlore.dev>
+References: <455944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455908#pullrequestreview-3381262421
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455944#issuecomment-3448766484
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested on `x86_64-linux`
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Hey thanks for the updates! I'll review in a couple hours when I'm back home.
