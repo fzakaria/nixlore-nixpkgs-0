@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlflow: unpin cryptography
-Date: Sun, 26 Oct 2025 18:49:08 +0000
-Message-ID: <455703.merged.1761504548@nixpkgs.nixlore.dev>
-In-Reply-To: <455703@nixpkgs.nixlore.dev>
-References: <455703@nixpkgs.nixlore.dev>
+Subject: Re: [kernel] 6.17.3: using kernel 6.17.3 makes my system gradually slowdown/freeze over time
+Date: Sun, 26 Oct 2025 18:49:23 +0000
+Message-ID: <455594.c3448775669@nixpkgs.nixlore.dev>
+In-Reply-To: <455594@nixpkgs.nixlore.dev>
+References: <455594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455703
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455594#issuecomment-3448775669
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 138e4c06ad92ad0f2d0c9ac15b3cba28d0cdd38b.
+Nothing here looks bad. Try running `perf top` when you're observing the slowdowns, it should tell you where CPU time is being spent.
