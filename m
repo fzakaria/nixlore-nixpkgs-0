@@ -1,568 +1,323 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] treewide: fix typos, except pkgs and nixos directories
-Date: Sun, 26 Oct 2025 16:21:40 +0000
-Message-ID: <455924.patch.3768e9fb93e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] various: fix typos in nixos directory (incomplete)
+Date: Sun, 26 Oct 2025 16:21:41 +0000
+Message-ID: <455924.patch.fd14d0951e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <455924@nixpkgs.nixlore.dev>
 References: <455924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455924/commits/3768e9fb93e9e439edbce0406bdd0ffba970639e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455924/commits/fd14d0951e5c5f9d125b725f52fc254e9d267dcc
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../08_documentation_request.yml              |  2 +-
- ci/eval/compare/maintainers.nix               |  2 +-
- ci/github-script/merge.js                     |  2 +-
- doc/doc-support/package.nix                   |  1 +
- doc/languages-frameworks/ios.section.md       |  4 +--
- lib/modules.nix                               |  2 +-
- lib/strings.nix                               |  6 ++--
- lib/systems/parse.nix                         |  2 ++
- lib/tests/checkAndMergeCompat.nix             |  4 +--
- lib/tests/misc.nix                            |  4 ++-
- lib/tests/modules.sh                          | 36 +++++++++----------
- .../modules/error-typo-deeply-nested.nix      |  3 +-
- .../modules/error-typo-large-attrset.nix      |  3 +-
- .../freeform-deprecated-malicious-wrong.nix   | 18 ++++++++++
- .../freeform-deprecated-malicious-wrong2.nix  | 19 ++++++++++
- .../modules/freeform-deprecated-malicious.nix | 34 ++++++++++++++++++
- .../freeform-deprecated-malicous-wrong.nix    | 18 ----------
- .../freeform-deprecated-malicous-wrong2.nix   | 19 ----------
- .../modules/freeform-deprecated-malicous.nix  | 34 ------------------
- lib/tests/modules/name-merge-attrsWith-1.nix  |  2 +-
- lib/tests/modules/name-merge-attrsWith-2.nix  |  2 +-
- maintainers/scripts/dep-licenses.sh           |  2 +-
- maintainers/scripts/haskell/hydra-report.hs   |  2 +-
- .../scripts/haskell/update-stackage.sh        |  2 +-
- maintainers/scripts/sha-to-sri.py             |  2 +-
- maintainers/scripts/update-octave-packages    |  2 +-
- 26 files changed, 117 insertions(+), 110 deletions(-)
- create mode 100644 lib/tests/modules/freeform-deprecated-malicious-wrong.nix
- create mode 100644 lib/tests/modules/freeform-deprecated-malicious-wrong2.nix
- create mode 100644 lib/tests/modules/freeform-deprecated-malicious.nix
- delete mode 100644 lib/tests/modules/freeform-deprecated-malicous-wrong.nix
- delete mode 100644 lib/tests/modules/freeform-deprecated-malicous-wrong2.nix
- delete mode 100644 lib/tests/modules/freeform-deprecated-malicous.nix
+ nixos/doc/manual/default.nix                          | 1 +
+ nixos/doc/manual/release-notes/rl-2111.section.md     | 2 +-
+ nixos/doc/manual/release-notes/rl-2311.section.md     | 6 +++---
+ nixos/doc/manual/release-notes/rl-2505.section.md     | 2 +-
+ nixos/doc/manual/release-notes/rl-2511.section.md     | 6 +++---
+ nixos/maintainers/option-usages.nix                   | 2 +-
+ nixos/modules/hardware/all-firmware.nix               | 2 +-
+ nixos/modules/hardware/tuxedo-drivers.nix             | 2 +-
+ nixos/modules/hardware/video/capture/mwprocapture.nix | 2 +-
+ nixos/modules/image/amend-repart-definitions.py       | 4 ++--
+ nixos/modules/image/repart.nix                        | 4 ++--
+ nixos/modules/installer/sd-card/sd-image.nix          | 4 ++--
+ nixos/modules/misc/label.nix                          | 2 +-
+ nixos/modules/programs/dconf.nix                      | 2 +-
+ nixos/modules/programs/firefox.nix                    | 4 ++--
+ nixos/modules/programs/nh.nix                         | 2 +-
+ nixos/modules/programs/nncp.nix                       | 2 +-
+ 17 files changed, 25 insertions(+), 24 deletions(-)
 
-diff --git a/.github/ISSUE_TEMPLATE/08_documentation_request.yml b/.github/ISSUE_TEMPLATE/08_documentation_request.yml
-index 0fc240e64cd5..7b02ee97f38e 100644
---- a/.github/ISSUE_TEMPLATE/08_documentation_request.yml
-+++ b/.github/ISSUE_TEMPLATE/08_documentation_request.yml
-@@ -74,7 +74,7 @@ body:
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index b552986f526b..e0a9664b789a 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -205,6 +205,7 @@ rec {
+           ./manual.md \
+           $dst/${common.indexPath}
  
-         ---
-   - type: "textarea"
--    id: "priorisation"
-+    id: "prioritisation"
-     attributes:
-       label: "Is this issue important to you?"
-       description: |
-diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index a0180e10f193..daecc1c154da 100644
---- a/ci/eval/compare/maintainers.nix
-+++ b/ci/eval/compare/maintainers.nix
-@@ -56,7 +56,7 @@ let
-       }
-     ))
-     # No need to match up packages without maintainers with their files.
--    # This also filters out attributes where `packge = null`, which is the
-+    # This also filters out attributes where `package = null`, which is the
-     # case for libintl, for example.
-     (lib.filter (pkg: pkg.users != [ ] || pkg.teams != [ ]))
-   ];
-diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-index d4b5e4a0b826..c229713b47c0 100644
---- a/ci/github-script/merge.js
-+++ b/ci/github-script/merge.js
-@@ -195,7 +195,7 @@ async function handleMerge({
-         `:heavy_check_mark: [Queued](${resp.enqueuePullRequest.mergeQueueEntry.mergeQueue.url}) for merge (#306934)`,
-       ]
-     } catch (e) {
--      log('Enqueing failed', e.response.errors[0].message)
-+      log('Enqueuing failed', e.response.errors[0].message)
-     }
++        # typos: ignore-next-line
+         cp ${pkgs.roboto.src}/web/Roboto\[ital\,wdth\,wght\].ttf "$dst/Roboto.ttf"
  
-     // If required status checks are not satisfied, yet, the above will fail. In this case
-diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
-index 4ea169118542..cdea4d5b6c7a 100644
---- a/doc/doc-support/package.nix
-+++ b/doc/doc-support/package.nix
-@@ -132,6 +132,7 @@ stdenvNoCC.mkDerivation (
-       mv out "$dest"
-       cp "$dest/index.html" "$dest/manual.html"
- 
-+      # typos: ignore-next-line
-       cp ${roboto.src}/web/Roboto\[ital\,wdth\,wght\].ttf "$dest/Roboto.ttf"
- 
-       cp ${epub} "$dest/nixpkgs-manual.epub"
-diff --git a/doc/languages-frameworks/ios.section.md b/doc/languages-frameworks/ios.section.md
-index 62305dcd3c0f..b500b8eafb76 100644
---- a/doc/languages-frameworks/ios.section.md
-+++ b/doc/languages-frameworks/ios.section.md
-@@ -174,8 +174,8 @@ provided Xcode installation. The script can be started as follows:
- ./result/bin/run-test-simulator
- ```
- 
--By default, the script will show an overview of UDID for all available simulator
--instances and asks you to pick one. You can also provide a UDID as a
-+By default, the script will show an overview of UUID for all available simulator
-+instances and asks you to pick one. You can also provide a UUID as a
- command-line parameter to launch an instance automatically:
- 
- ```bash
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 6d430effcc89..adf25fced8ce 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -256,7 +256,7 @@ let
- 
-       # This function takes an empty attrset as an argument.
-       # It could theoretically be replaced with its body,
--      # but such a binding is avoided to allow for earlier grabage collection.
-+      # but such a binding is avoided to allow for earlier garbage collection.
-       doCollect =
-         { }:
-         collectModules class (specialArgs.modulesPath or "") (regularModules ++ [ internalModule ]) (
-diff --git a/lib/strings.nix b/lib/strings.nix
-index 3e7f16b48af0..24fcaa2775f4 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -961,7 +961,7 @@ rec {
-     ## `lib.strings.stringAsChars` usage example
- 
-     ```nix
--    stringAsChars (x: if x == "a" then "i" else x) "nax"
-+    stringAsChars (x: if x == "h" then "n" else x) "hix"
-     => "nix"
-     ```
- 
-@@ -3074,9 +3074,9 @@ rec {
-     => false
-     levenshteinAtMost 2 "foo" "boa"
-     => true
--    levenshteinAtMost 2 "This is a sentence" "this is a sentense."
-+    levenshteinAtMost 2 "This is a sentence" "this is a sentence."
-     => false
--    levenshteinAtMost 3 "This is a sentence" "this is a sentense."
-+    levenshteinAtMost 3 "This is a sentence" "this is a sentence."
-     => true
-     ```
- 
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index 86f8c169d901..f51d582ad40b 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -414,6 +414,7 @@ rec {
-       || (cpu.family == "m68k" && cpu.bits == 32)
-       || (cpu.family == "x86" && cpu.bits == 32)
-     then
-+      # typos: ignore-next-line
-       execFormats.aout
-     else
-       execFormats.elf;
-@@ -522,6 +523,7 @@ rec {
-   types.execFormat = enum (attrValues execFormats);
- 
-   execFormats = setTypes types.openExecFormat {
-+    # typos: ignore-next-line
-     aout = { }; # a.out
-     elf = { };
-     macho = { };
-diff --git a/lib/tests/checkAndMergeCompat.nix b/lib/tests/checkAndMergeCompat.nix
-index 422853dfe34e..2f67436debd5 100644
---- a/lib/tests/checkAndMergeCompat.nix
-+++ b/lib/tests/checkAndMergeCompat.nix
-@@ -307,7 +307,7 @@ in
-       };
+         mkdir -p $out/nix-support
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 40a1a37483d7..6b56b0ce6c32 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -196,7 +196,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+       # Provide languages as ISO 639-2 codes
+       # separated by a plus (+) sign.
+       # https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes
+-      PAPERLESS_OCR_LANGUAGE = "deu+eng+jpn"; # German & English & Japanse
++      PAPERLESS_OCR_LANGUAGE = "deu+eng+jpn"; # German & English & Japanese
      };
-   };
--  coerce_attrsOf_str_to_listOf_err_coercer_ouput = getMatrix {
-+  coerce_attrsOf_str_to_listOf_err_coercer_output = getMatrix {
-     outerTypeName = "coercedTo";
-     innerTypeName = "attrsOf_str->listOf_str";
-     getType = a: b: a.coercedTo (b.attrsOf b.str) builtins.attrValues (b.listOf b.str);
-@@ -323,7 +323,7 @@ in
-       };
+   }
+   ```
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 3083141e77f6..22fc8f173733 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -293,7 +293,7 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
+ 
+ - `odoo` defaults to v16 now, updated from v15.
+ 
+-- `varnish` was upgraded from v7.2.x to v7.4.x. Refer to upgrade guides vor
++- `varnish` was upgraded from v7.2.x to v7.4.x. Refer to upgrade guides for
+   [v7.3](https://varnish-cache.org/docs/7.3/whats-new/upgrading-7.3.html) and
+   [v7.4](https://varnish-cache.org/docs/7.4/whats-new/upgrading-7.4.html). The
+   current LTS version is still offered as `varnish60`.
+@@ -511,7 +511,7 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
+ - Package `cloud-sql-proxy` was renamed to `google-cloud-sql-proxy` as it
+   cannot be used with other cloud providers.
+ 
+-- Package `pash` was removed due to being archived upstream. Use `powershell`
++- Package `hash` was removed due to being archived upstream. Use `powershell`
+   as an alternative.
+ 
+ - The option `services.plausible.releaseCookiePath` has been removed. Plausible
+@@ -692,7 +692,7 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
+   NixOS configuration.
+ 
+ - GNOME, Pantheon, Cinnamon modules no longer force Qt applications to use
+-  Adwaita style. This implemantion  was buggy and is no longer maintained
++  Adwaita style. This implementation  was buggy and is no longer maintained
+   upstream. Specifically, Cinnamon defaults to the gtk2 style instead now,
+   following the default in Linux Mint). If you still want Adwaita used, you may
+   add the following options to your configuration. Please be aware, that it
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 3b8575bff47e..8bea08ecd164 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -283,7 +283,7 @@ Alongside many enhancements to NixOS modules and general system improvements, th
+ 
+ - The `virtualisation.hypervGuest.videoMode` option has been removed. Standard tooling can now be used to configure display modes for Hyper-V VMs.
+ 
+-- Nextcloud's default FPM pool settings have been increased according to upstream recommentations. It's advised
++- Nextcloud's default FPM pool settings have been increased according to upstream recommendations. It's advised
+   to review the new defaults and description of
+   [](#opt-services.nextcloud.poolSettings).
+ 
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 6de36567a228..dcf99a83b7b4 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -367,13 +367,13 @@
+   - `boot.isNspawnContainer` being `true` implies [](#opt-boot.isContainer) being `true`.
+ 
+ - `amdgpu` kernel driver overdrive mode can now be enabled by setting [hardware.amdgpu.overdrive.enable](#opt-hardware.amdgpu.overdrive.enable) and customized through [hardware.amdgpu.overdrive.ppfeaturemask](#opt-hardware.amdgpu.overdrive.ppfeaturemask).
+-  This allows for fine-grained control over the GPU's performance and maybe required by overclocking softwares like Corectrl and Lact. These new options replace old options such as {option}`programs.corectrl.gpuOverclock.enable` and {option}`programs.tuxclocker.enableAMD`.
++  This allows for fine-grained control over the GPU's performance and maybe required by overclocking software like Corectrl and Lact. These new options replace old options such as {option}`programs.corectrl.gpuOverclock.enable` and {option}`programs.tuxclocker.enableAMD`.
+ 
+ - `bcachefs` file systems will now use the out-of-tree module for supported kernels. The in-tree module has been removed, and users will need to switch to kernels that support the out-of-tree module.
+ 
+ - `boot.plymouth` now has a [`package`](#opt-boot.plymouth.package) option to specify the package used in the module.
+ 
+-- Drivers and utlities for [Tenstorrent](https://tenstorrent.com) have been added. Available as [hardware.tenstorrent](#opt-hardware.tenstorrent.enable).
++- Drivers and utilities for [Tenstorrent](https://tenstorrent.com) have been added. Available as [hardware.tenstorrent](#opt-hardware.tenstorrent.enable).
+ 
+ - Due to [deprecation of gnome-session X11 support](https://blogs.gnome.org/alatiera/2025/06/08/the-x11-session-removal/), `services.desktopManager.pantheon` now defaults to pantheon-wayland session. The X11 session has been removed, see [this issue](https://github.com/elementary/session-settings/issues/91) for details.
+ 
+@@ -468,7 +468,7 @@
+ 
+ - `services.postsrsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.postsrsd.configurePostfix](#opt-services.postsrsd.configurePostfix) option.
+ 
+-- `services.varnish.http_address` has been superseeded by `services.varnish.listen` which is now
++- `services.varnish.http_address` has been superseded by `services.varnish.listen` which is now
+   structured config for all of varnish's `-a` variations.
+ 
+ - `services.xserver.desktopManager.deepin` and associated packages have been removed due to being unmaintained. See issue [#422090](https://github.com/NixOS/nixpkgs/issues/422090) for more details.
+diff --git a/nixos/maintainers/option-usages.nix b/nixos/maintainers/option-usages.nix
+index f876fd3523e7..4fb4152ed04a 100644
+--- a/nixos/maintainers/option-usages.nix
++++ b/nixos/maintainers/option-usages.nix
+@@ -109,7 +109,7 @@ let
+     in
+     keepNames (filterChanges (zipLists (tryCollectOptions old) (tryCollectOptions new)));
+ 
+-  # Create a list of modules where each module contains only one failling
++  # Create a list of modules where each module contains only one failing
+   # options.
+   introspectionModules =
+     let
+diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+index 35e34c305a05..2c70423e01b2 100644
+--- a/nixos/modules/hardware/all-firmware.nix
++++ b/nixos/modules/hardware/all-firmware.nix
+@@ -41,7 +41,7 @@ in
+       example = true;
+ 
+       description = ''
+-        Whether to enable all firmware, including [unfree packages that must be explictly allowed](https://nixos.org/manual/nixpkgs/unstable/#sec-allow-unfree).
++        Whether to enable all firmware, including [unfree packages that must be explicitly allowed](https://nixos.org/manual/nixpkgs/unstable/#sec-allow-unfree).
+ 
+         Alternatively, use the {option}`hardware.enableRedistributableFirmware` option.
+       '';
+diff --git a/nixos/modules/hardware/tuxedo-drivers.nix b/nixos/modules/hardware/tuxedo-drivers.nix
+index 07b9f2b7e6d5..fb619956ce23 100644
+--- a/nixos/modules/hardware/tuxedo-drivers.nix
++++ b/nixos/modules/hardware/tuxedo-drivers.nix
+@@ -42,7 +42,7 @@ in
+       - SysFS control of brightness/color/mode for most TUXEDO keyboards
+       - Hardware I/O driver for TUXEDO Control Center
+ 
+-      For more inforation it is best to check at the source code description: <https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers>
++      For more information it is best to check at the source code description: <https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers>
+     '';
+     settings = {
+       charging-profile = lib.mkOption {
+diff --git a/nixos/modules/hardware/video/capture/mwprocapture.nix b/nixos/modules/hardware/video/capture/mwprocapture.nix
+index 6ec23249f5c9..3cd5a5931070 100644
+--- a/nixos/modules/hardware/video/capture/mwprocapture.nix
++++ b/nixos/modules/hardware/video/capture/mwprocapture.nix
+@@ -26,7 +26,7 @@ in
+       # Set the png picture to be displayed when an unsupported input signal is detected.
+       options ProCapture unsupported_file=${kernelPackages.mwprocapture}/res/Unsupported.png
+ 
+-      # Set the png picture to be displayed when an loking input signal is detected.
++      # Set the png picture to be displayed when an looking input signal is detected.
+       options ProCapture locking_file=${kernelPackages.mwprocapture}/res/Locking.png
+ 
+       # Message signaled interrupts switch
+diff --git a/nixos/modules/image/amend-repart-definitions.py b/nixos/modules/image/amend-repart-definitions.py
+index 4ca8c3156f8a..939340266ab7 100644
+--- a/nixos/modules/image/amend-repart-definitions.py
++++ b/nixos/modules/image/amend-repart-definitions.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python
+ 
+-"""Amend systemd-repart definiton files.
++"""Amend systemd-repart definition files.
+ 
+ In order to avoid Import-From-Derivation (IFD) when building images with
+ systemd-repart, the definition files created by Nix need to be amended with the
+@@ -67,7 +67,7 @@ def main() -> None:
+     """Amend the provided repart definitions by adding CopyFiles= instructions.
+ 
+     For each file specified in the `contents` field of a partition in the
+-    partiton config file, a `CopyFiles=` instruction is added to the
++    partition config file, a `CopyFiles=` instruction is added to the
+     corresponding definition file.
+ 
+     The same is done for every store path of the `closure` field.
+diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+index 7f53c62fecbe..54f07eb8c48a 100644
+--- a/nixos/modules/image/repart.nix
++++ b/nixos/modules/image/repart.nix
+@@ -81,7 +81,7 @@ let
+             SizeMaxBytes = "2G";
+           };
+           description = ''
+-            Specify the repart options for a partiton as a structural setting.
++            Specify the repart options for a partition as a structural setting.
+             See {manpage}`repart.d(5)`
+             for all available options.
+           '';
+@@ -385,7 +385,7 @@ in
+               defined for '${fileName}' is ${toString labelLength} characters long.
+               The suggested maximum label length is ${toString suggestedMaxLabelLength}.
+ 
+-              If you use sytemd-sysupdate style A/B updates, this might
++              If you use systemd-sysupdate style A/B updates, this might
+               not leave enough space to increment the version number included in
+               the label in a future release. For example, if your label is
+               ${toString GPTMaxLabelLength} characters long (the maximum enforced by UEFI) and
+diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+index b3251f9c6e1d..faec6ed48d10 100644
+--- a/nixos/modules/installer/sd-card/sd-image.nix
++++ b/nixos/modules/installer/sd-card/sd-image.nix
+@@ -124,7 +124,7 @@ in
+       description = ''
+         Label for the NixOS root volume.
+         Usually used when creating a recovery NixOS media installation
+-        that avoids conflicting with previous instalation label.
++        that avoids conflicting with previous installation label.
+       '';
      };
-   };
--  coerce_str_to_int_coercer_ouput = getMatrix {
-+  coerce_str_to_int_coercer_output = getMatrix {
-     outerTypeName = "coercedTo";
-     innerTypeName = "int->str";
-     getType = a: b: a.coercedTo b.int toString a.str;
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index d4bdc344deb9..fb65d009e82e 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -2528,6 +2528,7 @@ runTests {
-       let
-         vals = {
-           int = 42;
-+          # typos: ignore-next-line
-           string = ''fo"o'';
-           bool = true;
-           bool2 = false;
-@@ -2538,6 +2539,7 @@ runTests {
-       mapAttrs (const (generators.mkValueStringDefault { })) vals;
-     expected = {
-       int = "42";
-+      # typos: ignore-next-line
-       string = ''fo"o'';
-       bool = "true";
-       bool2 = "false";
-@@ -3393,7 +3395,7 @@ runTests {
-     ];
-   };
  
--  testDocOptionVisiblity = {
-+  testDocOptionVisibility = {
-     expr =
-       let
-         submodule =
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index aa9d3443fb6a..23ece28cc8f8 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -597,24 +597,24 @@ checkConfigOutput '/freeform-submodules.nix"$' config.fooDeclarations.0 ./freefo
- checkConfigOutput '^10$' config.free.xxx.foo ./freeform-submodules.nix
- checkConfigOutput '^10$' config.free.yyy.bar ./freeform-submodules.nix
- 
--# Regression of either, due to freeform not beeing checked previously
--checkConfigOutput '^"foo"$' config.either.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong.nix
--ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.either.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong.nix
--checkConfigOutput '^"foo"$' config.eitherBehindNullor.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong.nix
--ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.eitherBehindNullor.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong.nix
--checkConfigOutput '^"foo"$' config.oneOf.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong.nix
--ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.oneOf.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong.nix
--checkConfigOutput '^"foo"$' config.number.str ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong.nix
--ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.number.str ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong.nix
--
--checkConfigOutput '^42$' config.either.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong2.nix
--ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.either.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong2.nix
--checkConfigOutput '^42$' config.eitherBehindNullor.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong2.nix
--ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.eitherBehindNullor.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong2.nix
--checkConfigOutput '^42$' config.oneOf.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong2.nix
--ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.oneOf.int ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong2.nix
--checkConfigOutput '^42$' config.number.str ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong2.nix
--ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.number.str ./freeform-deprecated-malicous.nix ./freeform-deprecated-malicous-wrong2.nix
-+# Regression of either, due to freeform not being checked previously
-+checkConfigOutput '^"foo"$' config.either.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong.nix
-+ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.either.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong.nix
-+checkConfigOutput '^"foo"$' config.eitherBehindNullor.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong.nix
-+ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.eitherBehindNullor.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong.nix
-+checkConfigOutput '^"foo"$' config.oneOf.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong.nix
-+ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.oneOf.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong.nix
-+checkConfigOutput '^"foo"$' config.number.str ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong.nix
-+ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.number.str ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong.nix
-+
-+checkConfigOutput '^42$' config.either.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong2.nix
-+ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.either.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong2.nix
-+checkConfigOutput '^42$' config.eitherBehindNullor.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong2.nix
-+ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.eitherBehindNullor.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong2.nix
-+checkConfigOutput '^42$' config.oneOf.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong2.nix
-+ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.oneOf.int ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong2.nix
-+checkConfigOutput '^42$' config.number.str ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong2.nix
-+ABORT_ON_WARN=1 checkConfigError "One or more definitions did not pass the type-check of the \'either\' type" config.number.str ./freeform-deprecated-malicious.nix ./freeform-deprecated-malicious-wrong2.nix
- # Value OK: Fail if a warning is emitted
- ABORT_ON_WARN=1 checkConfigOutput "^42$" config.number.int ./freeform-attrsof-either.nix
- 
-diff --git a/lib/tests/modules/error-typo-deeply-nested.nix b/lib/tests/modules/error-typo-deeply-nested.nix
-index 978bd088494d..cd143f268eba 100644
---- a/lib/tests/modules/error-typo-deeply-nested.nix
-+++ b/lib/tests/modules/error-typo-deeply-nested.nix
-@@ -35,7 +35,8 @@
- 
-   config = {
-     services.nginx.virtualHosts."example.com" = {
--      # Typo: "certficate" instead of "certificate" (nested within submodule)
-+      # typos: ignore: "certficate" instead of "certificate" (nested within submodule)
-+      # typos: ignore-next-line
-       ssl.certficate = "/path/to/cert";
+@@ -146,7 +146,7 @@ in
+       type = types.package;
+       default = rootfsImage;
+       description = ''
+-        The finished root partition image with all custom fileystem modifications.
++        The finished root partition image with all custom filesystem modifications.
+         Used to override the filesystem creator itself.
+       '';
      };
-   };
-diff --git a/lib/tests/modules/error-typo-large-attrset.nix b/lib/tests/modules/error-typo-large-attrset.nix
-index 0991f9a2c9e2..83a045ed2f8f 100644
---- a/lib/tests/modules/error-typo-large-attrset.nix
-+++ b/lib/tests/modules/error-typo-large-attrset.nix
-@@ -50,7 +50,8 @@ in
-   options = generatedOptions // sensibleOptions;
+diff --git a/nixos/modules/misc/label.nix b/nixos/modules/misc/label.nix
+index 251b77c20f98..1b2b790c642c 100644
+--- a/nixos/modules/misc/label.nix
++++ b/nixos/modules/misc/label.nix
+@@ -26,7 +26,7 @@ in
  
-   config = {
--    # Typo: "enble" is distance 1 from "enable"
-+    # typos: ignore: "enble" is distance 1 from "enable"
-+    # typos: ignore-next-line
-     enble = true;
-   };
- }
-diff --git a/lib/tests/modules/freeform-deprecated-malicious-wrong.nix b/lib/tests/modules/freeform-deprecated-malicious-wrong.nix
-new file mode 100644
-index 000000000000..4d1e86cf5ae1
---- /dev/null
-+++ b/lib/tests/modules/freeform-deprecated-malicious-wrong.nix
-@@ -0,0 +1,18 @@
-+# Obviously wrong typed
-+{
-+  config.either = {
-+    int = "foo";
-+  };
-+
-+  config.eitherBehindNullor = {
-+    int = "foo";
-+  };
-+
-+  config.oneOf = {
-+    int = "foo";
-+  };
-+
-+  config.number = {
-+    str = "foo";
-+  };
-+}
-diff --git a/lib/tests/modules/freeform-deprecated-malicious-wrong2.nix b/lib/tests/modules/freeform-deprecated-malicious-wrong2.nix
-new file mode 100644
-index 000000000000..62c2a7befeb5
---- /dev/null
-+++ b/lib/tests/modules/freeform-deprecated-malicious-wrong2.nix
-@@ -0,0 +1,19 @@
-+# freeeformType should have been (attrsOf either)
-+# This should also print the warning
-+{
-+  config.either = {
-+    int = 42;
-+  };
-+
-+  config.eitherBehindNullor = {
-+    int = 42;
-+  };
-+
-+  config.oneOf = {
-+    int = 42;
-+  };
-+
-+  config.number = {
-+    str = 42;
-+  };
-+}
-diff --git a/lib/tests/modules/freeform-deprecated-malicious.nix b/lib/tests/modules/freeform-deprecated-malicious.nix
-new file mode 100644
-index 000000000000..8d9bbdf06f82
---- /dev/null
-+++ b/lib/tests/modules/freeform-deprecated-malicious.nix
-@@ -0,0 +1,34 @@
-+{ lib, ... }:
-+let
-+  inherit (lib) types mkOption;
-+in
-+{
-+  options.either = mkOption {
-+    type = types.submodule {
-+      freeformType = (types.either types.int types.int);
-+    };
-+  };
-+
-+  options.eitherBehindNullor = mkOption {
-+    type = types.submodule {
-+      freeformType = types.nullOr (types.either types.int types.int);
-+    };
-+  };
-+
-+  options.oneOf = mkOption {
-+    type = types.submodule {
-+      freeformType = (
-+        types.oneOf [
-+          types.int
-+          types.int
-+        ]
-+      );
-+    };
-+  };
-+
-+  options.number = mkOption {
-+    type = types.submodule {
-+      freeformType = (types.number); # either int float
-+    };
-+  };
-+}
-diff --git a/lib/tests/modules/freeform-deprecated-malicous-wrong.nix b/lib/tests/modules/freeform-deprecated-malicous-wrong.nix
-deleted file mode 100644
-index 4d1e86cf5ae1..000000000000
---- a/lib/tests/modules/freeform-deprecated-malicous-wrong.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--# Obviously wrong typed
--{
--  config.either = {
--    int = "foo";
--  };
--
--  config.eitherBehindNullor = {
--    int = "foo";
--  };
--
--  config.oneOf = {
--    int = "foo";
--  };
--
--  config.number = {
--    str = "foo";
--  };
--}
-diff --git a/lib/tests/modules/freeform-deprecated-malicous-wrong2.nix b/lib/tests/modules/freeform-deprecated-malicous-wrong2.nix
-deleted file mode 100644
-index 62c2a7befeb5..000000000000
---- a/lib/tests/modules/freeform-deprecated-malicous-wrong2.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--# freeeformType should have been (attrsOf either)
--# This should also print the warning
--{
--  config.either = {
--    int = 42;
--  };
--
--  config.eitherBehindNullor = {
--    int = 42;
--  };
--
--  config.oneOf = {
--    int = 42;
--  };
--
--  config.number = {
--    str = 42;
--  };
--}
-diff --git a/lib/tests/modules/freeform-deprecated-malicous.nix b/lib/tests/modules/freeform-deprecated-malicous.nix
-deleted file mode 100644
-index 8d9bbdf06f82..000000000000
---- a/lib/tests/modules/freeform-deprecated-malicous.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, ... }:
--let
--  inherit (lib) types mkOption;
--in
--{
--  options.either = mkOption {
--    type = types.submodule {
--      freeformType = (types.either types.int types.int);
--    };
--  };
--
--  options.eitherBehindNullor = mkOption {
--    type = types.submodule {
--      freeformType = types.nullOr (types.either types.int types.int);
--    };
--  };
--
--  options.oneOf = mkOption {
--    type = types.submodule {
--      freeformType = (
--        types.oneOf [
--          types.int
--          types.int
--        ]
--      );
--    };
--  };
--
--  options.number = mkOption {
--    type = types.submodule {
--      freeformType = (types.number); # either int float
--    };
--  };
--}
-diff --git a/lib/tests/modules/name-merge-attrsWith-1.nix b/lib/tests/modules/name-merge-attrsWith-1.nix
-index bbfd5fe0bdde..b2dc8c498354 100644
---- a/lib/tests/modules/name-merge-attrsWith-1.nix
-+++ b/lib/tests/modules/name-merge-attrsWith-1.nix
-@@ -11,7 +11,7 @@ in
-         options.mergedName = mkOption {
-           default = { };
-           type = types.attrsWith {
--            placeholder = "id"; # <- This is beeing tested
-+            placeholder = "id"; # <- This is being tested
-             elemType = types.submodule {
-               options.nested = mkOption {
-                 type = types.int;
-diff --git a/lib/tests/modules/name-merge-attrsWith-2.nix b/lib/tests/modules/name-merge-attrsWith-2.nix
-index 6c6a91ce3850..fd68431710ad 100644
---- a/lib/tests/modules/name-merge-attrsWith-2.nix
-+++ b/lib/tests/modules/name-merge-attrsWith-2.nix
-@@ -11,7 +11,7 @@ in
-         options.mergedName = mkOption {
-           default = { };
-           type = types.attrsWith {
--            placeholder = "id"; # <- this is beeing tested
-+            placeholder = "id"; # <- this is being tested
-             elemType = types.submodule {
-               options.nested = mkOption {
-                 type = types.int;
-diff --git a/maintainers/scripts/dep-licenses.sh b/maintainers/scripts/dep-licenses.sh
-index 816dcf6d7f76..aeaff532a830 100755
---- a/maintainers/scripts/dep-licenses.sh
-+++ b/maintainers/scripts/dep-licenses.sh
-@@ -36,7 +36,7 @@ sed '
+         Can be overridden by setting {env}`NIXOS_LABEL`.
  
- if test $(wc -l "$tmp/filter.sed" | sed 's/ .*//') == 0; then
-   echo 1>&2 "
--No derivation mentionned in the stack trace.  Either your derivation does
-+No derivation mentioned in the stack trace.  Either your derivation does
- not use stdenv.mkDerivation or you forgot to use the stdenv adapter named
- traceDrvLicenses.
+-        Useful for not loosing track of configurations built from different
++        Useful for not losing track of configurations built from different
+         nixos branches/revisions, e.g.:
  
-diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-index 263d0aa50e6e..4f6050ab6a74 100755
---- a/maintainers/scripts/haskell/hydra-report.hs
-+++ b/maintainers/scripts/haskell/hydra-report.hs
-@@ -330,7 +330,7 @@ calculateReverseDependencies depMap =
- getMaintainerMap :: IO MaintainerMap
- getMaintainerMap =
-   readJSONLinesProcess nixEvalJobsCommand nixEvalJobsParams
--  -- we ignore unparseable lines since fromJSON will fail on { "attr": …, "error": … }
-+  -- we ignore unparsable lines since fromJSON will fail on { "attr": …, "error": … }
-   -- entries since they don't have a @meta@ attribute.
-   <&> rights
-   <&> map (\(JobMaintainers name maintainers) -> (,) name <$> nonEmpty maintainers)
-diff --git a/maintainers/scripts/haskell/update-stackage.sh b/maintainers/scripts/haskell/update-stackage.sh
-index e049064c7564..4eec559456d2 100755
---- a/maintainers/scripts/haskell/update-stackage.sh
-+++ b/maintainers/scripts/haskell/update-stackage.sh
-@@ -34,7 +34,7 @@ fi
- # Stackage solver to use, LTS or Nightly
- # (should be capitalized like the display name)
- SOLVER=LTS
--# Stackage solver verson, if any. Use latest if empty
-+# Stackage solver version, if any. Use latest if empty
- VERSION=
- TMP_TEMPLATE=update-stackage.XXXXXXX
- readonly SOLVER
-diff --git a/maintainers/scripts/sha-to-sri.py b/maintainers/scripts/sha-to-sri.py
-index bb02a84e7cac..9f8b1f3d3d48 100755
---- a/maintainers/scripts/sha-to-sri.py
-+++ b/maintainers/scripts/sha-to-sri.py
-@@ -166,7 +166,7 @@ def atomicFileUpdate(target: Path):
+         ```
+diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+index 767a0bf9632f..42ec0571ef59 100644
+--- a/nixos/modules/programs/dconf.nix
++++ b/nixos/modules/programs/dconf.nix
+@@ -127,7 +127,7 @@ let
+             {
+               "com/raggesilver/BlackBox" = {
+                 scrollback-lines = mkUint32 10000;
+-                theme-dark = "Tommorow Night";
++                theme-dark = "Tomorrow Night";
+               };
+             }
+           '';
+diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+index 2012fe157e18..b83284c79477 100644
+--- a/nixos/modules/programs/firefox.nix
++++ b/nixos/modules/programs/firefox.nix
+@@ -254,7 +254,7 @@ in
+       description = ''
+         AutoConfig files can be used to set and lock preferences that are not covered
+         by the policies.json for Mac and Linux. This method can be used to automatically
+-        change user preferences or prevent the end user from modifiying specific
++        change user preferences or prevent the end user from modifying specific
+         preferences by locking them. More info can be found in <https://support.mozilla.org/en-US/kb/customizing-firefox-using-autoconfig>.
+       '';
+     };
+@@ -265,7 +265,7 @@ in
+       description = ''
+         AutoConfig files can be used to set and lock preferences that are not covered
+         by the policies.json for Mac and Linux. This method can be used to automatically
+-        change user preferences or prevent the end user from modifiying specific
++        change user preferences or prevent the end user from modifying specific
+         preferences by locking them. More info can be found in <https://support.mozilla.org/en-US/kb/customizing-firefox-using-autoconfig>.
  
-     Yields a pair `(original, new)` of open files.
-     `original` is the pre-existing file at `target`, open for reading;
--    `new` is an empty, temporary file in the same filder, open for writing.
-+    `new` is an empty, temporary file in the same folder, open for writing.
+         Files are concated and autoConfig is appended.
+diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
+index d40c445b2f6b..6bcb0d01b9a7 100644
+--- a/nixos/modules/programs/nh.nix
++++ b/nixos/modules/programs/nh.nix
+@@ -26,7 +26,7 @@ in
+         The string that will be used for the `NH_FLAKE` environment variable.
  
-     Upon exiting the context, the files are closed; if no exception was
-     raised, `new` (atomically) replaces the `target`, otherwise it is deleted.
-diff --git a/maintainers/scripts/update-octave-packages b/maintainers/scripts/update-octave-packages
-index 49ff2ef71e6b..43b1b3ef58a8 100755
---- a/maintainers/scripts/update-octave-packages
-+++ b/maintainers/scripts/update-octave-packages
-@@ -30,7 +30,7 @@ INDEX = "https://raw.githubusercontent.com/gnu-octave/packages/main/packages"
- """url of Octave packages' source on GitHub"""
+         `NH_FLAKE` is used by nh as the default flake for performing actions, such as
+-        `nh os switch`. This behaviour can be overriden per-command with environment
++        `nh os switch`. This behaviour can be overridden per-command with environment
+         variables that will take priority.
  
- EXTENSIONS = ['tar.gz', 'tar.bz2', 'tar', 'zip']
--"""Permitted file extensions. These are evaluated from left to right and the first occurance is returned."""
-+"""Permitted file extensions. These are evaluated from left to right and the first occurrence is returned."""
- 
- PRERELEASES = False
- 
+         - `NH_OS_FLAKE`: will take priority for `nh os` commands.
+diff --git a/nixos/modules/programs/nncp.nix b/nixos/modules/programs/nncp.nix
+index 1e8a345aaa1e..8ca668b1c8df 100644
+--- a/nixos/modules/programs/nncp.nix
++++ b/nixos/modules/programs/nncp.nix
+@@ -44,7 +44,7 @@ in
+       description = ''
+         NNCP configuration, see
+         <http://www.nncpgo.org/Configuration.html>.
+-        At runtime these settings will be overlayed by the contents of
++        At runtime these settings will be overlaid by the contents of
+         [](#opt-programs.nncp.secrets) into the file
+         `${nncpCfgFile}`. Node keypairs go in
+         `secrets`, do not specify them in
