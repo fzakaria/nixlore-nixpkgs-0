@@ -1,45 +1,53 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stasis: 0.5.0 -> 0.5.1
-Date: Sun, 26 Oct 2025 03:13:22 +0000
-Message-ID: <455696.c3447971419@nixpkgs.nixlore.dev>
-In-Reply-To: <455696@nixpkgs.nixlore.dev>
-References: <455696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.monotonic-alignment-search: run tests
+Date: Sun, 26 Oct 2025 03:13:37 +0000
+Message-ID: <455706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455696#issuecomment-3447971419
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455706
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 455696`
-Commit: [`0b8b18cd2b74852ad0a00a9aa4c41d76ecd84dd3`](https://github.com/NixOS/nixpkgs/commit/0b8b18cd2b74852ad0a00a9aa4c41d76ecd84dd3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b8b18cd2b74852ad0a00a9aa4c41d76ecd84dd3..pull/455696/head))
-Merge: [`50e632ed01a36cc6bca2effc4d3b3e8066955056`](https://github.com/NixOS/nixpkgs/commit/50e632ed01a36cc6bca2effc4d3b3e8066955056)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/18812086723
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- stasis
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stasis
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/455706
+base-commit: 355ba791d564f86e8a7a5c54731e90386a5260ad
