@@ -1,17 +1,25 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
-Date: Sun, 26 Oct 2025 20:09:00 +0000
-Message-ID: <454427.c3448892327@nixpkgs.nixlore.dev>
-In-Reply-To: <454427@nixpkgs.nixlore.dev>
-References: <454427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beancount: disable broken encryption tests on Darwin
+Date: Sun, 26 Oct 2025 20:21:32 +0000
+Message-ID: <454388.rc2464095109@nixpkgs.nixlore.dev>
+In-Reply-To: <454388.rc2464088499@nixpkgs.nixlore.dev>
+References: <454388@nixpkgs.nixlore.dev> <454388.rc2464088499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#issuecomment-3448892327
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454388#discussion_r2464095109
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, I’d suggest to put the fix first and the path migration second, since it it is preferrable to migrate something that actually builds.
+> diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
+> @@ -51,6 +52,12 @@ buildPythonPackage rec {
+>      mv beancount tests
+>    '';
+>  
+> +  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # Cannot run the gpg-agent. If needed, implement as passthru tests.
+> +    "tests/utils/encryption_test.py::TestEncryptedFiles::test_read_encrypted_file"
+> +    "tests/utils/encryption_test.py::TestLoadIncludesEncrypted::test_include_encrypted"
 
-Change made.
+Sounds good. I just confirmed these test names only happen in one place. Done.
