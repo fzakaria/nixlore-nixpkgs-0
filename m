@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.datadog_datadog: 3.76.0 -> 3.77.0
-Date: Sun, 26 Oct 2025 11:13:11 +0000
-Message-ID: <455795.patch.79318f5c434d@nixpkgs.nixlore.dev>
-In-Reply-To: <455795@nixpkgs.nixlore.dev>
-References: <455795@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/34] factor-lang: lib.flatten map -> lib.concatMap
+Date: Sun, 26 Oct 2025 11:13:12 +0000
+Message-ID: <455788.patch.10f956d35abf@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455795/commits/79318f5c434d63adc64421b2131461dab31ecbe8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/10f956d35abf3c02fd2cc45c4d7bf87c29e93f31
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/factor-lang/wrapper.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a9c2baab64d6..614a50428d6d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -264,13 +264,13 @@
-     "vendorHash": "sha256-3o6YRDrq4rQhNAFyqiGJrAoxuAykWw85OExRGSE3kGI="
-   },
-   "datadog_datadog": {
--    "hash": "sha256-NJjU+x4AWXuBKdszE4AmebodhPLEoX70DjvYXTBrolY=",
-+    "hash": "sha256-6TWsoB6v7mqln4qcq1Dhk8GnkNVUFGyZhR9sJ1Ri/yU=",
-     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
-     "owner": "DataDog",
-     "repo": "terraform-provider-datadog",
--    "rev": "v3.76.0",
-+    "rev": "v3.77.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-3RqIhSu7C770Zl7QngqKMNdo40DGDoZSQpuABQxajK8="
-+    "vendorHash": "sha256-9Xl32qeUvpvID4+REuQZlCFarz8cEdtOzROU4jrordw="
-   },
-   "datadrivers_nexus": {
-     "hash": "sha256-Lm5CZ+eBDUNIL2KuK/iKc5dTif7P+E9II714vwvYuyU=",
+diff --git a/pkgs/development/compilers/factor-lang/wrapper.nix b/pkgs/development/compilers/factor-lang/wrapper.nix
+index 4b6e32fddd9d..de3ccb34ac9f 100644
+--- a/pkgs/development/compilers/factor-lang/wrapper.nix
++++ b/pkgs/development/compilers/factor-lang/wrapper.nix
+@@ -53,7 +53,7 @@ let
+     defaultLibs
+     ++ extraLibs
+     ++ binPackages
+-    ++ (lib.flatten (map (v: v.extraLibs or [ ]) extraVocabs))
++    ++ (lib.concatMap (v: v.extraLibs or [ ]) extraVocabs)
+     ++ optionals guiSupport [
+       cairo
+       freealut
+@@ -65,7 +65,7 @@ let
+       libGLU
+       pango
+     ];
+-  bins = binPackages ++ defaultBins ++ (lib.flatten (map (v: v.extraPaths or [ ]) extraVocabs));
++  bins = binPackages ++ defaultBins ++ (lib.concatMap (v: v.extraPaths or [ ]) extraVocabs);
+   vocabTree = buildEnv {
+     name = "${factor-unwrapped.pname}-vocabs";
+     ignoreCollisions = true;
