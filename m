@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] maubot/plugins: builtins.any -> builtins.elem
-Date: Sun, 26 Oct 2025 11:12:46 +0000
-Message-ID: <455789.patch.b9daf908d9a0@nixpkgs.nixlore.dev>
-In-Reply-To: <455789@nixpkgs.nixlore.dev>
-References: <455789@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] linux: lib.filterAttrs -> lib.removeAttrs
+Date: Sun, 26 Oct 2025 11:12:47 +0000
+Message-ID: <455787.patch.467464e0cd66@nixpkgs.nixlore.dev>
+In-Reply-To: <455787@nixpkgs.nixlore.dev>
+References: <455787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/b9daf908d9a0b38ff35fdebe2c29f0b7199450ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787/commits/467464e0cd66e2ef4b37ede14cec56bd360712c7
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/maubot/plugins/generated.nix | 2 +-
+ pkgs/os-specific/linux/kernel/patches.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/maubot/plugins/generated.nix b/pkgs/tools/networking/maubot/plugins/generated.nix
-index dbaee26f8853..9e7bf10ac8c3 100644
---- a/pkgs/tools/networking/maubot/plugins/generated.nix
-+++ b/pkgs/tools/networking/maubot/plugins/generated.nix
-@@ -69,7 +69,7 @@ lib.flip builtins.mapAttrs json (
-             );
-           in
-           spdxLicenses.${spdx};
--        broken = builtins.any (x: x == null) reqDeps;
-+        broken = builtins.elem null reqDeps;
-       };
-     }
-     // lib.optionalAttrs (entry.isPoetry or false) {
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index ddda525e70b0..6719de2e3468 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -57,7 +57,7 @@
+         in
+         {
+           name = lib.removeSuffix ".patch" src.name;
+-          patch = fetchurl (lib.filterAttrs (k: v: k != "extra") src);
++          patch = fetchurl (lib.removeAttrs src [ "extra" ]);
+           extra = src.extra;
+           inherit version sha256;
+         };
