@@ -1,52 +1,33 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] uptime-kuma: use finalAttrs pattern
-Date: Sun, 26 Oct 2025 16:32:47 +0000
-Message-ID: <455928.patch.c1ba4d6b4d4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc: add uptime-kuma v2 update to 26.05 release notes
+Date: Sun, 26 Oct 2025 16:32:48 +0000
+Message-ID: <455928.patch.a2e2f0b0efd7@nixpkgs.nixlore.dev>
 In-Reply-To: <455928@nixpkgs.nixlore.dev>
 References: <455928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455928/commits/c1ba4d6b4d4d705b2682d30ff0be6ffc4648fdef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455928/commits/a2e2f0b0efd7f3e32bb4a674702971d945a6440e
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/up/uptime-kuma/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ doc/release-notes/rl-2605.section.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index 31a04a706a73..64fed0f6eed2 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -7,14 +7,14 @@
-   nixosTests,
- }:
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index 2f228659cd19..5712e725d0d2 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -17,7 +17,9 @@
  
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "uptime-kuma";
-   version = "2.0.2";
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-   src = fetchFromGitHub {
-     owner = "louislam";
-     repo = "uptime-kuma";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-zW5sl1g96PvDK3S6XhJ6F369/NSnvU9uSQORCQugfvs=";
-   };
+-- Create the first release note entry in this section!
++- `uptime-kuma` has been updated to v2, which requires an automated migration that can take a few hours. **A backup is highly recommended.**
++  If your SQLite database is corrupted, the migration might fail and require [manual intervention](https://github.com/louislam/uptime-kuma/issues/5281).
++  See the [migration guide](https://github.com/louislam/uptime-kuma/wiki/Migration-From-v1-To-v2) for more information.
  
-@@ -45,10 +45,10 @@ buildNpmPackage rec {
-     description = "Fancy self-hosted monitoring tool";
-     mainProgram = "uptime-kuma-server";
-     homepage = "https://github.com/louislam/uptime-kuma";
--    changelog = "https://github.com/louislam/uptime-kuma/releases/tag/${version}";
-+    changelog = "https://github.com/louislam/uptime-kuma/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ julienmalka ];
-     # FileNotFoundError: [Errno 2] No such file or directory: 'xcrun'
-     broken = stdenv.hostPlatform.isDarwin;
-   };
--}
-+})
+ ## Nixpkgs Library {#sec-nixpkgs-release-26.05-lib}
+ 
