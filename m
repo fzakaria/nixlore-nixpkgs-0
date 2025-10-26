@@ -1,17 +1,20 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: PURL fetcher introduction
-Date: Sun, 26 Oct 2025 15:07:48 +0000
-Message-ID: <454333.c3448615709@nixpkgs.nixlore.dev>
-In-Reply-To: <454333@nixpkgs.nixlore.dev>
-References: <454333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
+Date: Sun, 26 Oct 2025 17:14:21 +0000
+Message-ID: <454427.c3448706643@nixpkgs.nixlore.dev>
+In-Reply-To: <454427@nixpkgs.nixlore.dev>
+References: <454427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#issuecomment-3448615709
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#issuecomment-3448706643
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm overall fine with this approach, but have a couple of suggestions below.
+>  stellarium: migrate to pkgs/by-name
+>
+> - Added a patch so that `Qt6.GuiPrivate` is available when using
+>  `qxlsx` when Qt6.10 is used, else the build fails.
 
-@YorikSar kind reminder, your changes are incorporated and I think you need to approve as well. thx!
+IMHO, that really should be _two_ commits. (pkgs/by-name commits should be non-functional changes.)
