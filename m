@@ -1,50 +1,49 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.hyperscan: cleanup
-Date: Sun, 26 Oct 2025 20:00:01 +0000
-Message-ID: <455992.patch.bc84b2e65e59@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] hyperscan: fix build with withStatic enabled
+Date: Sun, 26 Oct 2025 20:00:02 +0000
+Message-ID: <455992.patch.5e6d48156f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <455992@nixpkgs.nixlore.dev>
 References: <455992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455992/commits/bc84b2e65e59d4981eb174852d440399f8f066f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455992/commits/5e6d48156f1de18709d1903b33d9f4c74b9ddc66
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hyperscan/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/hy/hyperscan/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hyperscan/default.nix b/pkgs/development/python-modules/hyperscan/default.nix
-index 5a38fe5c58ca..3622fa465f1b 100644
---- a/pkgs/development/python-modules/hyperscan/default.nix
-+++ b/pkgs/development/python-modules/hyperscan/default.nix
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/hy/hyperscan/package.nix b/pkgs/by-name/hy/hyperscan/package.nix
+index 9ae6121fc8f7..730cd4c4c459 100644
+--- a/pkgs/by-name/hy/hyperscan/package.nix
++++ b/pkgs/by-name/hy/hyperscan/package.nix
+@@ -80,14 +80,23 @@ stdenv.mkDerivation (finalAttrs: {
+       mkdir -p pcre
+       tar xvf ${pcre.src} --strip-components 1 -C pcre
+     ''
+-    # CMake 4 dropped support of versions lower than 3.5,
+-    # versions lower than 3.10 are deprecated.
+-    # https://github.com/NixOS/nixpkgs/issues/445447
++    # - CMake 4 dropped support of versions lower than 3.5, versions lower than 3.10 are deprecated.
++    #   https://github.com/NixOS/nixpkgs/issues/445447
++    # - CMake Error at pcre/CMakeLists.txt:843 (GET_TARGET_PROPERTY):
++    #   The LOCATION property may not be read from target "pcretest".  Use the
++    #   target name directly with add_custom_command, or use the generator
++    #   expression $<TARGET_FILE>, as appropriate.
+     + ''
+       substituteInPlace pcre/CMakeLists.txt \
+         --replace-fail \
+           "CMAKE_MINIMUM_REQUIRED(VERSION 2.8.5)" \
+           "CMAKE_MINIMUM_REQUIRED(VERSION 3.10)" \
++        --replace-fail \
++          "CMAKE_POLICY(SET CMP0026 OLD)" \
++          "CMAKE_POLICY(SET CMP0026 NEW)" \
++        --replace-fail \
++          "GET_TARGET_PROPERTY(PCRETEST_EXE pcretest DEBUG_LOCATION)" \
++          "set(PCRETEST_EXE $<TARGET_FILE:pcretest>)"
+     ''
+   );
  
-   dontUseCmakeConfigure = true;
- 
--  nativeBuildInputs = [
-+  build-system = [
-     cmake
-     pathspec
-     ninja
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-     pytest-mock
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "CPython extension for the Hyperscan regular expression matching library";
-     homepage = "https://github.com/darvid/python-hyperscan";
-     changelog = "https://github.com/darvid/python-hyperscan/blob/${src.tag}/CHANGELOG.md";
-@@ -61,7 +61,7 @@ buildPythonPackage rec {
-       "x86_64-linux"
-       "x86_64-darwin"
-     ];
--    license = licenses.mit;
--    maintainers = with maintainers; [ mbalatsko ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mbalatsko ];
-   };
- }
