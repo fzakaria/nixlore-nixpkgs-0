@@ -1,13 +1,13 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vicinae: init at 0.15.5
-Date: Sun, 26 Oct 2025 16:08:43 +0000
-Message-ID: <451675.rc2463897244@nixpkgs.nixlore.dev>
+Date: Sun, 26 Oct 2025 16:24:32 +0000
+Message-ID: <451675.rc2463904748@nixpkgs.nixlore.dev>
 In-Reply-To: <451675.rc2463865924@nixpkgs.nixlore.dev>
 References: <451675@nixpkgs.nixlore.dev> <451675.rc2463865924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451675#discussion_r2463897244
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451675#discussion_r2463904748
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.gpl3Plus;
 > +    maintainers = with lib.maintainers; [ zstg ];
 
-Ah okay. I was under the impression that `with` was generally being phased out (I'm not particularly involved in nixpkgs things), but if that's the norm, sounds good to me.
+`with lib` is being phased out for meta and other attrs. Using `with` in a smaller scope like meta.maintainers in fine, using it for the whole meta attr isn't.
