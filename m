@@ -1,40 +1,27 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] solfege: build HTML help
-Date: Sun, 26 Oct 2025 07:49:35 +0000
-Message-ID: <455743.patch.4656593ed355@nixpkgs.nixlore.dev>
-In-Reply-To: <455743@nixpkgs.nixlore.dev>
-References: <455743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quba: 1.4.2 -> 1.5.0
+Date: Sun, 26 Oct 2025 07:54:46 +0000
+Message-ID: <455684.c3448124599@nixpkgs.nixlore.dev>
+In-Reply-To: <455684@nixpkgs.nixlore.dev>
+References: <455684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455743/commits/4656593ed3551c52f5894d8bc5d60a06bf0c0775
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455684#issuecomment-3448124599
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting the HTML help files requires explicit building. Instructions
-found in <solfege_src>/help/README.
+## `nixpkgs-review` result
 
-With this change we can now successfully open "Help -> User manual".
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/455659
-(cherry picked from commit 6f4c0c8c0521e09a12e50a3952d8f32d36db0fc1)
+Command: `nixpkgs-review pr 455684`
+Commit: `e7eb129bbf6122c1556f69f4178e0374338b9d93`
+
 ---
- pkgs/by-name/so/solfege/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/so/solfege/package.nix b/pkgs/by-name/so/solfege/package.nix
-index 6c202d51f075..6098a00ac197 100644
---- a/pkgs/by-name/so/solfege/package.nix
-+++ b/pkgs/by-name/so/solfege/package.nix
-@@ -90,6 +90,10 @@ python3Packages.buildPythonApplication rec {
-            default.config
-   '';
- 
-+  postBuild = ''
-+    make help/C/index.html
-+  '';
-+
-   dontWrapGApps = true;
- 
-   preFixup = ''
+  :white_check_mark: 1 package built:
+
+- quba
