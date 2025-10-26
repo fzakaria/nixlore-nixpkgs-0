@@ -1,39 +1,39 @@
 From: "Vonfry" <dev@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] libime: 1.1.11 -> 1.1.12
-Date: Sun, 26 Oct 2025 01:57:05 +0000
-Message-ID: <455690.patch.e2af53526799@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] fcitx5: 5.1.14 -> 5.1.15
+Date: Sun, 26 Oct 2025 01:57:06 +0000
+Message-ID: <455690.patch.99cf3535d90a@nixpkgs.nixlore.dev>
 In-Reply-To: <455690@nixpkgs.nixlore.dev>
 References: <455690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455690/commits/e2af535267998163855eb86f43fba7704477c610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455690/commits/99cf3535d90a5e24a0857ad1c2e66d7b0d0d25c1
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/libime/compare/1.1.11...1.1.12
+Diff: https://github.com/fcitx/fcitx5/compare/5.1.14...5.1.15
 ---
- pkgs/by-name/li/libime/package.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libime/package.nix b/pkgs/by-name/li/libime/package.nix
-index 83c0aa518c91..e343ffe2b0fa 100644
---- a/pkgs/by-name/li/libime/package.nix
-+++ b/pkgs/by-name/li/libime/package.nix
-@@ -30,13 +30,13 @@ let
+diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+index 2430a7eb7f68..e2f98fb417cc 100644
+--- a/pkgs/tools/inputmethods/fcitx5/default.nix
++++ b/pkgs/tools/inputmethods/fcitx5/default.nix
+@@ -45,13 +45,13 @@ let
  in
  stdenv.mkDerivation rec {
-   pname = "libime";
--  version = "1.1.11";
-+  version = "1.1.12";
+   pname = "fcitx5";
+-  version = "5.1.14";
++  version = "5.1.15";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = "libime";
-     tag = version;
--    hash = "sha256-C9l7VBSUdSpnt+8ghdmLljZXHFswTyi/ItqeeYTjF4Y=";
-+    hash = "sha256-LqbwXpmqUCbaKHaaE9pOrHb1Qdp20/S3QEf9F4/3oiE=";
-     fetchSubmodules = true;
+     repo = pname;
+     rev = version;
+-    hash = "sha256-wLJZyoWjf02+m8Kw+IcfbZY2NnjMGtCWur2+w141eS4=";
++    hash = "sha256-g9qDdDx+y/Vmky3pjlG77wsVERWB7ZpnDw+edhYw9Ss=";
    };
  
+   prePatch = ''
