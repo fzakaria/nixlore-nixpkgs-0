@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odhcp6c: 0-unstable-2025-10-17 -> 0-unstable-2025-10-21
-Date: Sun, 26 Oct 2025 09:04:04 +0000
-Message-ID: <455518.c3448235081@nixpkgs.nixlore.dev>
-In-Reply-To: <455518@nixpkgs.nixlore.dev>
-References: <455518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kide: init at 1.0.40
+Date: Sun, 26 Oct 2025 09:05:17 +0000
+Message-ID: <455469.r3380655852@nixpkgs.nixlore.dev>
+In-Reply-To: <455469@nixpkgs.nixlore.dev>
+References: <455469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455518#issuecomment-3448235081
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455469#pullrequestreview-3380655852
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Approved.
+
+Works fine on my system!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
