@@ -1,37 +1,83 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "Dave Nicponski" <dave.nicponski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sleepwatcher: init at 2.2.1
-Date: Sun, 26 Oct 2025 16:32:37 +0000
-Message-ID: <455927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sleepwatcher: init at 2.2.1
+Date: Sun, 26 Oct 2025 16:32:38 +0000
+Message-ID: <455927.patch.c582770baaae@nixpkgs.nixlore.dev>
+In-Reply-To: <455927@nixpkgs.nixlore.dev>
+References: <455927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455927/commits/c582770baaae537be727b63378ae25e9ce2a5e63
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New package `sleepwalker` from https://www.bernhard-baehr.de/ (sources available/mirrored here: https://github.com/fishman/sleepwatcher)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/455927
-base-commit: bf69298d52f9705b96282b520f7c6cb270e68984
+ pkgs/by-name/sl/sleepwatcher/package.nix | 58 ++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/sl/sleepwatcher/package.nix
+
+diff --git a/pkgs/by-name/sl/sleepwatcher/package.nix b/pkgs/by-name/sl/sleepwatcher/package.nix
+new file mode 100644
+index 000000000000..b65116a04406
+--- /dev/null
++++ b/pkgs/by-name/sl/sleepwatcher/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sleepwatcher";
++  version = "2.2.1";
++
++  src = fetchurl {
++    url = "https://www.bernhard-baehr.de/sleepwatcher_${finalAttrs.version}.tgz";
++    sha256 = "0gk4x4x04wz7y0kp19p1jjcxhqqk9n29l4dw3wa72y0n09knbwab";
++  };
++
++  sourceRoot = "sleepwatcher_${finalAttrs.version}/sources";
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Build for modern architectures only (skip obsolete i386)
++    $CC -O3 \
++      -arch ${if stdenv.hostPlatform.isAarch64 then "arm64" else "x86_64"} \
++      -o sleepwatcher sleepwatcher.c \
++      -framework IOKit -framework CoreFoundation
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mkdir -p $out/share/man/man8
++    install -m 0755 sleepwatcher $out/bin/sleepwatcher
++    install -m 0444 ../sleepwatcher.8 $out/share/man/man8/sleepwatcher.8
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Monitors sleep, wakeup and idleness of a Mac";
++    longDescription = ''
++      SleepWatcher is a command line tool (daemon) for macOS that monitors
++      sleep, wakeup and idleness of a Mac. It can be used to execute a Unix
++      command when the Mac or the display of the Mac goes to sleep mode or wakes
++      up, after a given time without user interaction or when the user resumes
++      activity after a break or when the power supply of a Mac notebook is attached
++      or detached. It also can send the Mac to sleep mode or retrieve the time since
++      last user activity.
++    '';
++    homepage = "https://www.bernhard-baehr.de/";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "sleepwatcher";
++    maintainers = with lib.maintainers; [ virusdave ];
++    platforms = lib.platforms.darwin;
++  };
++})
