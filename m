@@ -1,17 +1,27 @@
-From: "haku" <haku@users.noreply.github.com>
+From: "backtail" <backtail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lutris (mbedtls_2 dependency)
-Date: Sun, 26 Oct 2025 10:14:16 +0000
-Message-ID: <454995.c3448343318@nixpkgs.nixlore.dev>
-In-Reply-To: <454995@nixpkgs.nixlore.dev>
-References: <454995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knobkraft-orm: init at 2.7.1
+Date: Sun, 26 Oct 2025 10:17:54 +0000
+Message-ID: <454672.rc2463655269@nixpkgs.nixlore.dev>
+In-Reply-To: <454672.rc2462339800@nixpkgs.nixlore.dev>
+References: <454672@nixpkgs.nixlore.dev> <454672.rc2462339800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454995#issuecomment-3448343318
-X-GitHub-Login: haku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454672#discussion_r2463655269
+X-GitHub-Login: backtail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same error also happens for linphone package in nixos-25.05, which depends: linphone-desktop-5.1.2 --> bctoolbox-5.2.109 --> mbedtls-2.28.10
+> diff --git a/pkgs/by-name/kn/knobkraft-orm/package.nix b/pkgs/by-name/kn/knobkraft-orm/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    libwebp
+> +  ];
+> +
+> +  # Issue has been raised and should be resolved with next release.
+> +  # CMakeLists.txt needs three more lines to properly build.
+> +  patches = [ ./temporary.patch ];
+> +
+> +  cmakeFlags = [
 
-https://github.com/NixOS/nixpkgs/blob/c8aa8cc00a5cb57fada0851a038d35c08a36a2bb/pkgs/by-name/bc/bctoolbox/package.nix#L6
+The patches don't consist of simple build flag changes, but rather deeper CMake build options. A patch in the original source code has been submitted and should be added with the next version release.
