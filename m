@@ -1,47 +1,63 @@
 From: "Hoang Nguyen" <folliekazetani@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kraft: 0.11.6 -> 0.12.5
-Date: Sun, 26 Oct 2025 09:18:32 +0000
-Message-ID: <455762.patch.319a471daddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] kraft: install shell completions and man pages
+Date: Sun, 26 Oct 2025 09:18:33 +0000
+Message-ID: <455762.patch.fdb4505c14f3@nixpkgs.nixlore.dev>
 In-Reply-To: <455762@nixpkgs.nixlore.dev>
 References: <455762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455762/commits/319a471daddf9eff2ed16b26c54fab6aaa07f903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455762/commits/fdb4505c14f3bc392e92a74c503823a284712afc
 X-GitHub-Login: folliehiyuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kr/kraft/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/kr/kraft/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/kr/kraft/package.nix b/pkgs/by-name/kr/kraft/package.nix
-index da51742bc073..c7880f500a8a 100644
+index c7880f500a8a..c1407861969f 100644
 --- a/pkgs/by-name/kr/kraft/package.nix
 +++ b/pkgs/by-name/kr/kraft/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "kraftkit";
--  version = "0.11.6";
-+  version = "0.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "unikraft";
-     repo = "kraftkit";
-     rev = "v${version}";
--    hash = "sha256-a6c7g2cxrawE7BRpcrsefCQ7xQ56wVOGjFexdkOKnv0=";
-+    hash = "sha256-/ReHXxvn/6dDJVxk5BOvxSZrlkDkZEfr+qM5raf2a3A=";
-   };
+@@ -3,6 +3,8 @@
+   stdenv,
+   buildGoModule,
+   fetchFromGitHub,
++  installShellFiles,
++  writableTmpDirAsHomeHook,
+   pkg-config,
+   btrfs-progs,
+   gpgme,
+@@ -22,6 +24,8 @@ buildGoModule rec {
  
    nativeBuildInputs = [
-@@ -31,7 +31,7 @@ buildGoModule rec {
-     btrfs-progs
+     pkg-config
++    installShellFiles
++    writableTmpDirAsHomeHook
    ];
  
--  vendorHash = "sha256-lwgxedKLcuV6RucbU26sDO+9j+8uWkignJDomFHaSXU=";
-+  vendorHash = "sha256-1rdpyOJVeyzYT0WHJbeqO3aH15FN1/9iQ9bEsjWwn4c=";
+   buildInputs = [
+@@ -39,7 +43,21 @@ buildGoModule rec {
+     "-X kraftkit.sh/internal/version.version=${version}"
+   ];
  
-   ldflags = [
-     "-s"
+-  subPackages = [ "cmd/kraft" ];
++  subPackages = [
++    "cmd/kraft"
++  ]
++  ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [ "tools/genman" ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    $out/bin/genman generate ./docs/man/
++    rm $out/bin/genman
++    installManPage ./docs/man/*
++
++    installShellCompletion --cmd kraft \
++      --bash <($out/bin/kraft completion bash) \
++      --fish <($out/bin/kraft completion fish) \
++      --zsh <($out/bin/kraft completion zsh)
++  '';
+ 
+   passthru = {
+     updateScript = nix-update-script {
