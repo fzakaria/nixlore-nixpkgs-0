@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfal2-util: 1.9.0 -> 1.9.1
-Date: Sun, 26 Oct 2025 18:44:15 +0000
-Message-ID: <455971.patch.d10f042142e3@nixpkgs.nixlore.dev>
-In-Reply-To: <455971@nixpkgs.nixlore.dev>
-References: <455971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: unpin cryptography
+Date: Sun, 26 Oct 2025 18:44:51 +0000
+Message-ID: <455703.c3448767651@nixpkgs.nixlore.dev>
+In-Reply-To: <455703@nixpkgs.nixlore.dev>
+References: <455703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455971/commits/d10f042142e30aa9c04a7259c804eef8ef455840
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455703#issuecomment-3448767651
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gfal2-util/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gfal2-util/default.nix b/pkgs/development/python-modules/gfal2-util/default.nix
-index 1813d3bd285e..7485f05c4dc9 100644
---- a/pkgs/development/python-modules/gfal2-util/default.nix
-+++ b/pkgs/development/python-modules/gfal2-util/default.nix
-@@ -11,13 +11,13 @@
- }:
- (buildPythonPackage rec {
-   pname = "gfal2-util";
--  version = "1.9.0";
-+  version = "1.9.1";
-   format = "setuptools";
-   src = fetchFromGitHub {
-     owner = "cern-fts";
-     repo = "gfal2-util";
-     rev = "v${version}";
--    hash = "sha256-BJR2fPj9nDXYU0X1HO2k3PiGMM2s8lU7+5SLadxw55Y=";
-+    hash = "sha256-KKtbxr64FsMUIGXPk3yz66dbQVNCWoGbq3/+q47tS6Q=";
-   };
- 
-   # Replace the ad-hoc python executable finding
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455703`
+Commit: `ceb53c2180c0dea8a0313548a87c7305d39c9d92`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
