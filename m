@@ -1,34 +1,30 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] stdenv/darwin: lib.filterAttrs -> lib.removeAttrs
+Subject: [PATCH 07/34] wine: lib.concatLists map -> lib.concatMap
 Date: Sun, 26 Oct 2025 11:12:48 +0000
-Message-ID: <455787.patch.b6625b9f0107@nixpkgs.nixlore.dev>
-In-Reply-To: <455787@nixpkgs.nixlore.dev>
-References: <455787@nixpkgs.nixlore.dev>
+Message-ID: <455788.patch.481c1947c924@nixpkgs.nixlore.dev>
+In-Reply-To: <455788@nixpkgs.nixlore.dev>
+References: <455788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787/commits/b6625b9f0107efbb2a7f5b030556c5e1c4594ceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/481c1947c9248cf58467bb02c30af7b09fff423f
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/darwin/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/emulators/wine/util.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 4fa9b5454aed..d7eb0c453ec4 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -737,7 +737,10 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-           (disallowedPackages prevStage)
-           # Only cctools and ld64 are rebuilt from `bintoolsPackages` to avoid rebuilding their dependencies
-           # again in this stage after building them in stage 1.
--          (lib.filterAttrs (name: _: name != "ld64" && name != "cctools") (bintoolsPackages prevStage))
-+          (lib.removeAttrs (bintoolsPackages prevStage) [
-+            "ld64"
-+            "cctools"
-+          ])
-           (llvmToolsDeps prevStage)
-           (sdkPackages prevStage)
-           (sdkPackagesNoCC prevStage)
+diff --git a/pkgs/applications/emulators/wine/util.nix b/pkgs/applications/emulators/wine/util.nix
+index 5eb27588f653..729af9ba1eac 100644
+--- a/pkgs/applications/emulators/wine/util.nix
++++ b/pkgs/applications/emulators/wine/util.nix
+@@ -1,6 +1,6 @@
+ { lib }:
+ rec {
+   toPackages = pkgNames: pkgs: map (pn: lib.getAttr pn pkgs) pkgNames;
+-  toBuildInputs = pkgArches: archPkgs: lib.concatLists (map archPkgs pkgArches);
++  toBuildInputs = pkgArches: archPkgs: lib.concatMap archPkgs pkgArches;
+   mkBuildInputs = pkgArches: pkgNames: toBuildInputs pkgArches (toPackages pkgNames);
+ }
