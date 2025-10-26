@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
-Date: Sun, 26 Oct 2025 21:47:28 +0000
-Message-ID: <454427.rc2464125371@nixpkgs.nixlore.dev>
+Date: Sun, 26 Oct 2025 21:53:45 +0000
+Message-ID: <454427.rc2464127678@nixpkgs.nixlore.dev>
 In-Reply-To: <454427.rc2453835259@nixpkgs.nixlore.dev>
 References: <454427@nixpkgs.nixlore.dev> <454427.rc2453835259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#discussion_r2464125371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#discussion_r2464127678
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/QtExcel/QXlsx/commit/90d762625750c6b2c73f6cd96b633e9158aed72e.patch";
 
-fetchpatch doesn't need the `full_index=1` parameter, because it strips away the line that normally changes depending on the number of commits in the repo (which full_index=1 can prevent).
+I had to look it up -- it's `filterdiff` from patchutils that filters/normalizes/removes metadata from the patch before it gets hashed. So the `full_index=1` will have no effect on fetchpatch, AFAICT. (fetchpatch2 on the other hand benefits from `full_index=1`.)
