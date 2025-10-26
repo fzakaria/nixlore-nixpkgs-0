@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxigraph: 0.5.1 -> 0.5.2
-Date: Sun, 26 Oct 2025 11:21:49 +0000
-Message-ID: <455618.merged.1761477709@nixpkgs.nixlore.dev>
-In-Reply-To: <455618@nixpkgs.nixlore.dev>
-References: <455618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.43-hardened1 -> v6.12.50-hardened1
+Date: Sun, 26 Oct 2025 11:32:05 +0000
+Message-ID: <455563.merged.1761478325@nixpkgs.nixlore.dev>
+In-Reply-To: <455563@nixpkgs.nixlore.dev>
+References: <455563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455618
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455563
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73db14ff5c08ac7b16f0fb4cf685df0baa1f3fcc.
+Merged into master as 397c93784d419c96a2eba8f7b5d9c77fbc710e47.
