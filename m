@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vicinae: init at 0.15.5
-Date: Sun, 26 Oct 2025 06:59:19 +0000
-Message-ID: <451675.c3448071919@nixpkgs.nixlore.dev>
-In-Reply-To: <451675@nixpkgs.nixlore.dev>
-References: <451675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: Fix RiscV cross-compilation
+Date: Sun, 26 Oct 2025 07:45:35 +0000
+Message-ID: <451651.closed.1761464735@nixpkgs.nixlore.dev>
+In-Reply-To: <451651@nixpkgs.nixlore.dev>
+References: <451651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451675#issuecomment-3448071919
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451651
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @schromp @dawnofmidnight for review
+Closed without merging.
