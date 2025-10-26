@@ -1,10 +1,10 @@
 From: "umbrageodotus" <umbrageodotus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs.graalvm-oracle: hash mismatch
-Date: Sun, 26 Oct 2025 07:42:26 +0000
-Message-ID: <455740@nixpkgs.nixlore.dev>
+Subject: ayugram-desktpo: build failure
+Date: Sun, 26 Oct 2025 07:47:23 +0000
+Message-ID: <455741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455741
 X-GitHub-Login: umbrageodotus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Content-Transfer-Encoding: 8bit
 
 Hey!
 
-There's a hash mismatch for graalvm-oracle:
-error: hash mismatch in fixed-output derivation '/nix/store/n6qa4ydyn4gahmcwv2j6szsy0bpy89vw-graalvm-jdk-25_linux-x64_bin.tar.gz.drv':
-         specified: sha256-BNuoXdzg33UtbWngR2Z2/a0JmLfaXToPmq0f5uP/ocU=
-            got:    sha256-1KsCuhAp5jnwM3T9+RwkLh0NSQeYgOGvGTLqe3xDGDc=
+`ayugram-desktop` isn't building anymore.
+
+Thanks,
+Alex <3
 
 ### Steps to reproduce
 
-Just use it...?
+...try to build it?
 
 ### Expected behaviour
 
-Package installing successfully
+Builds sucessfully and installs
 
 ### Screenshots
 
@@ -37,35 +37,142 @@ _No response_
 
 ### Relevant log output
 ```console
-error: hash mismatch in fixed-output derivation '/nix/store/n6qa4ydyn4gahmcwv2j6szsy0bpy89vw-graalvm-jdk-25_linux-x64_bin.tar.gz.drv':
-         specified: sha256-BNuoXdzg33UtbWngR2Z2/a0JmLfaXToPmq0f5uP/ocU=
-            got:    sha256-1KsCuhAp5jnwM3T9+RwkLh0NSQeYgOGvGTLqe3xDGDc=
-error: Cannot build '/nix/store/d8p193fgfgyz8gs37mdp4r7iiybsi64c-graalvm-oracle-25.drv'.
+ayugram-desktop-unwrapped> -- Found Python3: /nix/store/cfapjd2rvqrpry4grb0kljnp8bvnvfxz-python3-3.13.8/bin/python3.13 (found version "3.13.8") found components: Interpreter
+ayugram-desktop-unwrapped> -- Configuring done (45.7s)
+ayugram-desktop-unwrapped> CMake Error at cmake/external/qt/CMakeLists.txt:13 (target_link_libraries):
+ayugram-desktop-unwrapped>   The link interface of target "external_qt" contains:
+ayugram-desktop-unwrapped>
+ayugram-desktop-unwrapped>     Qt::CorePrivate
+ayugram-desktop-unwrapped>
+ayugram-desktop-unwrapped>   but the target was not found.  Possible reasons include:
+ayugram-desktop-unwrapped>
+ayugram-desktop-unwrapped>     * There is a typo in the target name.
+ayugram-desktop-unwrapped>     * A find_package call is missing for an IMPORTED target.
+ayugram-desktop-unwrapped>     * An ALIAS target is missing.
+ayugram-desktop-unwrapped>
+ayugram-desktop-unwrapped>
+ayugram-desktop-unwrapped>
+ayugram-desktop-unwrapped> -- Generating done (0.7s)
+ayugram-desktop-unwrapped> CMake Warning:
+ayugram-desktop-unwrapped>   Manually-specified variables were not used by the project:
+ayugram-desktop-unwrapped>
+ayugram-desktop-unwrapped>     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+ayugram-desktop-unwrapped>     CMAKE_POLICY_DEFAULT_CMP0025
+ayugram-desktop-unwrapped>     KDE_INSTALL_APPDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_AUTOSTARTDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_BINDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_CMAKEPACKAGEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_CONFDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_DATADIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_DATAROOTDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_DBUSDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_DBUSINTERFACEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_DBUSSERVICEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_DBUSSYSTEMSERVICEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_DESKTOPDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_DOCBUNDLEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_EXECROOTDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_ICONDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_INCLUDEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_INFODIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_KAPPTEMPLATESDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_KCFGDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_KCONFUPDATEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_KFILETEMPLATESDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_KNOTIFYRCDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_KXMLGUIDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_LIBDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_LIBEXECDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_LOCALEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_LOCALSTATEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_LOGGINGCATEGORIESDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_MANDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_METAINFODIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_MIMEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_PLUGINDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_QCHDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_QMLDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_QTPLUGINDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_QTQCHDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_SBINDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_SHAREDSTATEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_SOUNDDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_SYSCONFDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_SYSTEMDUNITDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_SYSTEMDUSERUNITDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_TEMPLATEDIR
+ayugram-desktop-unwrapped>     KDE_INSTALL_WALLPAPERDIR
+ayugram-desktop-unwrapped>     PROTOC_EXE
+ayugram-desktop-unwrapped>     Protobuf_PROTOC_EXE
+ayugram-desktop-unwrapped>     Protobuf_PROTOC_EXECUTABLE
+ayugram-desktop-unwrapped>
+ayugram-desktop-unwrapped>
+ayugram-desktop-unwrapped> CMake Generate step failed.  Build files cannot be regenerated correctly.
+error: Cannot build '/nix/store/ghw1xp4nl0h3b24p1p7z61784dfy68hn-ayugram-desktop-unwrapped-5.16.3.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/c44w8lb2ybyaifjqpvvpdz8rnr3fyvz9-ayugram-desktop-unwrapped-5.16.3
+       Last 25 log lines:
+       >     KDE_INSTALL_LOCALEDIR
+       >     KDE_INSTALL_LOCALSTATEDIR
+       >     KDE_INSTALL_LOGGINGCATEGORIESDIR
+       >     KDE_INSTALL_MANDIR
+       >     KDE_INSTALL_METAINFODIR
+       >     KDE_INSTALL_MIMEDIR
+       >     KDE_INSTALL_PLUGINDIR
+       >     KDE_INSTALL_QCHDIR
+       >     KDE_INSTALL_QMLDIR
+       >     KDE_INSTALL_QTPLUGINDIR
+       >     KDE_INSTALL_QTQCHDIR
+       >     KDE_INSTALL_SBINDIR
+       >     KDE_INSTALL_SHAREDSTATEDIR
+       >     KDE_INSTALL_SOUNDDIR
+       >     KDE_INSTALL_SYSCONFDIR
+       >     KDE_INSTALL_SYSTEMDUNITDIR
+       >     KDE_INSTALL_SYSTEMDUSERUNITDIR
+       >     KDE_INSTALL_TEMPLATEDIR
+       >     KDE_INSTALL_WALLPAPERDIR
+       >     PROTOC_EXE
+       >     Protobuf_PROTOC_EXE
+       >     Protobuf_PROTOC_EXECUTABLE
+       >
+       >
+       > CMake Generate step failed.  Build files cannot be regenerated correctly.
+       For full logs, run:
+         nix log /nix/store/ghw1xp4nl0h3b24p1p7z61784dfy68hn-ayugram-desktop-unwrapped-5.16.3.drv
+error: Cannot build '/nix/store/2qrdqr8ai97sgnhkq18r8ggqa6f3fhl0-ayugram-desktop-5.16.3.drv'.
        Reason: 1 dependency failed.
        Output paths:
-         /nix/store/mp5m50rq316jlhwppzba3waf5b7gbmq4-graalvm-oracle-25
-copying path '/nix/store/fwwbh73vpsk3skzj15bafnhd136ywx9m-python3.13-tomli-2.2.1' from 'https://cache.nixos.org'
-error: Cannot build '/nix/store/f6fmwbjxp90ss2cb2q5cyfa62bcmll6q-etc-profile.drv'.
+         /nix/store/a335vjqxnv2zlsbz4ya8ndnahl2cxr38-ayugram-desktop-5.16.3
+error: Cannot build '/nix/store/p9ddlb9iixfxzkvbm6kf9n6a003xvx23-ayugram-desktop-5.16.3-fish-completions.drv'.
        Reason: 1 dependency failed.
        Output paths:
-         /nix/store/jrrc6galqiglikml56l86aam44b3a81l-etc-profile
-error: Cannot build '/nix/store/i18v1fg4licscyac0iziz1hqw7l19v02-graalvm-oracle-25_fish-completions.drv'.
+         /nix/store/bbpjwqykj67z2s2xgnkg34bllc47mayx-ayugram-desktop-5.16.3-fish-completions
+error: Cannot build '/nix/store/p90xz4g2knhpvai4hpb7qhz0rlibfzqn-home-manager-path.drv'.
        Reason: 1 dependency failed.
        Output paths:
-         /nix/store/0yvkv56zhcny91fdxl7i359v6sxa35cy-graalvm-oracle-25_fish-completions
-error: Cannot build '/nix/store/31qbzl2h5l12lxcf3ny12haxjyxf2x3x-man-paths.drv'.
+         /nix/store/rj2v59l9bdvsh9ca8dafh5mi7yw0zghs-home-manager-path
+error: Cannot build '/nix/store/0b9cm71bi49xvrs2y1bcmxd8l7hclvbi-man-paths.drv'.
        Reason: 1 dependency failed.
        Output paths:
-         /nix/store/liisnsi1j926jn8zcpf8b2aqkv9q0sjr-man-paths
-error: Cannot build '/nix/store/269hh0sipfn90g1ap08pgran7p104zxw-system-path.drv'.
+         /nix/store/izmp1p8d3hgi8cds21hrrpns6aabi7rg-man-paths
+error: Cannot build '/nix/store/q00b8xjsqjvvndjh8lmrzdxnnvhkzjpp-home-manager-generation.drv'.
        Reason: 1 dependency failed.
        Output paths:
-         /nix/store/nfy6y91s08y5qgr116pkqq1i325jx92f-system-path
-error: Cannot build '/nix/store/8jfgymxihnwpyk13bldjprkfpmmihm6h-nixos-system-nixie-25.11.20251022.01f116e.drv'.
+         /nix/store/vgls5g0bswd01p7hdcc6jxckk6s2qkd7-home-manager-generation
+error: Cannot build '/nix/store/2a76f288q38lyfg96izfgy4b1zl6ara9-user-environment.drv'.
        Reason: 1 dependency failed.
        Output paths:
-         /nix/store/yq9j5di1s14zq1vqwmk4fckw4fbrmv9s-nixos-system-nixie-25.11.20251022.01f116e
-┏━ 7 Errors:
+         /nix/store/wbz58px3vb7r71k9j45mzdpib308d7ml-user-environment
+error: Cannot build '/nix/store/r0j3j2nrqcgnhq4b6gv6qsh0p7qcq7i1-etc.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/8jg3r2lkxgp0y6imr5jgsv8klpxm99rl-etc
+error: Cannot build '/nix/store/4swldgwyav2cr0wxasd7b2fs32lq3v91-nixos-system-nixie-25.11.20251022.01f116e.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/9zbr9a8pb2rfkj4gnjg1f0ivpd1qcsv7-nixos-system-nixie-25.11.20251022.01f116e
+┏━ 9 Errors:
  ⋮
 Error:
    0: Failed to build configuration
@@ -130,4 +237,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/455740
+GitHub: https://github.com/NixOS/nixpkgs/issues/455741
