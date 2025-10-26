@@ -1,59 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/34] ruby-modules/testing: lib.concatLists map -> lib.concatMap
+Subject: [PATCH 04/25] otb: builtins.any -> builtins.elem
 Date: Sun, 26 Oct 2025 11:12:49 +0000
-Message-ID: <455788.patch.00d35fcc219d@nixpkgs.nixlore.dev>
-In-Reply-To: <455788@nixpkgs.nixlore.dev>
-References: <455788@nixpkgs.nixlore.dev>
+Message-ID: <455789.patch.b0196cc429d3@nixpkgs.nixlore.dev>
+In-Reply-To: <455789@nixpkgs.nixlore.dev>
+References: <455789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455788/commits/00d35fcc219dca543f0b11dd97a65e6ebdb58740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455789/commits/b0196cc429d3efe4c2248523a0cd520ed69aa719
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ruby-modules/testing/driver.nix |  2 +-
- .../development/ruby-modules/testing/testing.nix | 16 +++++++---------
- 2 files changed, 8 insertions(+), 10 deletions(-)
+ pkgs/by-name/ot/otb/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ruby-modules/testing/driver.nix b/pkgs/development/ruby-modules/testing/driver.nix
-index 6ca12ee4b64f..e549ed1b5a2b 100644
---- a/pkgs/development/ruby-modules/testing/driver.nix
-+++ b/pkgs/development/ruby-modules/testing/driver.nix
-@@ -21,6 +21,6 @@ let
+diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
+index 4de37605c62c..5febf925ebfc 100644
+--- a/pkgs/by-name/ot/otb/package.nix
++++ b/pkgs/by-name/ot/otb/package.nix
+@@ -59,7 +59,7 @@ let
+     # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/issues/2454#note_112821
+     "fftw"
+   ];
+-  itkIsInDepsToRemove = dep: builtins.any (d: d == dep.name) itkDepsToRemove;
++  itkIsInDepsToRemove = dep: builtins.elem dep.name itkDepsToRemove;
  
-   tap = import ./tap-support.nix;
- 
--  results = builtins.concatLists (map (file: callPackage file testTools) testFiles);
-+  results = builtins.concatMap (file: callPackage file testTools) testFiles;
- in
- writeText "test-results.tap" (tap.output results)
-diff --git a/pkgs/development/ruby-modules/testing/testing.nix b/pkgs/development/ruby-modules/testing/testing.nix
-index ef19506e7c3c..dc42d1e4b332 100644
---- a/pkgs/development/ruby-modules/testing/testing.nix
-+++ b/pkgs/development/ruby-modules/testing/testing.nix
-@@ -42,16 +42,14 @@ let
-   run =
-     name: under: tests:
-     if isList tests then
--      (concatLists (map (run name under) tests))
-+      (concatMap (run name under) tests)
-     else if isAttrs tests then
--      (concatLists (
--        map (
--          subName:
--          run (name + "." + subName) (if hasAttr subName under then getAttr subName under else "<MISSING!>") (
--            getAttr subName tests
--          )
--        ) (attrNames tests)
--      ))
-+      (concatMap (
-+        subName:
-+        run (name + "." + subName) (if hasAttr subName under then getAttr subName under else "<MISSING!>") (
-+          getAttr subName tests
-+        )
-+      ) (attrNames tests))
-     else if isFunction tests then
-       let
-         res = tests under;
+   # remove after https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/issues/2451
+   otbSwig = swig.overrideAttrs (oldArgs: {
