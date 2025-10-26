@@ -1,35 +1,15 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] buildPython*: rename override param in makeOverridablePythonPackage
-Date: Sun, 26 Oct 2025 09:25:29 +0000
-Message-ID: <455764.patch.37655d3b3646@nixpkgs.nixlore.dev>
-In-Reply-To: <455764@nixpkgs.nixlore.dev>
-References: <455764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0.0.1-unstable-2025-10-22 -> 0.0.1-unstable-2025-10-26
+Date: Sun, 26 Oct 2025 09:25:30 +0000
+Message-ID: <455732.c3448257981@nixpkgs.nixlore.dev>
+In-Reply-To: <455732@nixpkgs.nixlore.dev>
+References: <455732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455764/commits/37655d3b3646c5f4357b643a232c8217fa587ac0
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455732#issuecomment-3448257981
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fdrv` → `newArgs`; the parameter is not a derivation, so fdrv is
-confusing.
----
- pkgs/development/interpreters/python/python-packages-base.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-index 97ec3f5076f2..ff0699365ef3 100644
---- a/pkgs/development/interpreters/python/python-packages-base.nix
-+++ b/pkgs/development/interpreters/python/python-packages-base.nix
-@@ -38,7 +38,9 @@ let
-     // {
-       # Support overriding `f` itself, e.g. `buildPythonPackage.override { }`.
-       # Ensure `makeOverridablePythonPackage` is applied to the result.
--      override = lib.mirrorFunctionArgs f.override (fdrv: makeOverridablePythonPackage (f.override fdrv));
-+      override = lib.mirrorFunctionArgs f.override (
-+        newArgs: makeOverridablePythonPackage (f.override newArgs)
-+      );
-     };
- 
-   overrideStdenvCompat =
+Trying to fix Darwin (which has been [broken for a while](https://hydra.nixos.org/job/nixpkgs/trunk/servo.aarch64-darwin)) in https://github.com/NixOS/nixpkgs/pull/455758 by building with clang, ~~which [seems to be working](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18815645542/job/53683554060#step:6:3383), so far.~~
