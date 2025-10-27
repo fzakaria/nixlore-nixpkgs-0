@@ -1,22 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vrcx: 2025.10.11 -> 2025.10.27
-Date: Mon, 27 Oct 2025 17:31:19 +0000
-Message-ID: <456168.rc2466502297@nixpkgs.nixlore.dev>
-In-Reply-To: <456168.rc2466260641@nixpkgs.nixlore.dev>
-References: <456168@nixpkgs.nixlore.dev> <456168.rc2466260641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: Avoid usdt on macos entirely
+Date: Mon, 27 Oct 2025 17:32:10 +0000
+Message-ID: <456256.c3452515819@nixpkgs.nixlore.dev>
+In-Reply-To: <456256@nixpkgs.nixlore.dev>
+References: <456256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456168#discussion_r2466502297
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456256#issuecomment-3452515819
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -23877,6 +23877,7 @@
->      githubId = 49711232;
->      github = "ShyAssassin";
->      email = "ShyAssassin@assassin.dev";
-> +    keys = [ { fingerprint = "370E 8296 12AF D0E1 9A1A  88F6 AA81 2447 4716 E56D"; } ];
-
-most of these are merge commits, which ofc combine changes. individual commits are always separate
+its specifically a nixpkgs on darwin on aarch64 difference compared to upstream that is using the default macos environment. My patch is only required because the macros opting-in to usdt are too coarse grained, don't take into account nixpkgs vs normal macos. Not sure how to best fix it upstream so figured patching it out is the best option for now.
