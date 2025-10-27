@@ -1,27 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sscg: 3.0.8 -> 4.0.0
-Date: Mon, 27 Oct 2025 12:03:32 +0000
-Message-ID: <456031.c3450930998@nixpkgs.nixlore.dev>
-In-Reply-To: <456031@nixpkgs.nixlore.dev>
-References: <456031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapserver: migrate options per snapcast 0.33 changes
+Date: Mon, 27 Oct 2025 12:05:22 +0000
+Message-ID: <456004.rc2465405935@nixpkgs.nixlore.dev>
+In-Reply-To: <456004.rc2465386235@nixpkgs.nixlore.dev>
+References: <456004@nixpkgs.nixlore.dev> <456004.rc2465386235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456031#issuecomment-3450930998
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456004#discussion_r2465405935
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
+> @@ -29,51 +29,50 @@ let
+> [...]
+>        [ "services" "snapserver" "listenAddress" ]
+> -      [ "services" "snapserver" "settings" "stream" "bind_to_address" ]
+> +      [ "services" "snapserver" "settings" "tcp-streaming" "bind_to_address" ]
+>      )
+>      (mkRenamedOptionModule
+>        [ "services" "snapserver" "port" ]
+> -      [ "services" "snapserver" "settings" "stream" "port" ]
+> +      [ "services" "snapserver" "settings" "tcp-streaming" "port" ]
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Oh, you mean from `settings.stream.bind_to_address` to `settings.tcp-streaming.bind_to_address`.
 
-Command: `nixpkgs-review pr 456031 --package nixosTests.cockpit`
-Commit: `c2dc892cbd568d5b1ec9b329295cc7a3f59c8e1d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.cockpit
+Unfortunately that doesn't work in submodules, see https://github.com/NixOS/nixpkgs/issues/96006.
