@@ -1,57 +1,36 @@
-From: "colmmurphyxyz" <colmmurphyxyz@users.noreply.github.com>
+From: "Colm Murphy" <colmmurphy016@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.rokoroku.vscode-theme-darcula: init at 1.2.3
-Date: Mon, 27 Oct 2025 11:04:17 +0000
-Message-ID: <456157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add colm
+Date: Mon, 27 Oct 2025 11:04:18 +0000
+Message-ID: <456157.patch.3f9ee4dcf47a@nixpkgs.nixlore.dev>
+In-Reply-To: <456157@nixpkgs.nixlore.dev>
+References: <456157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456157/commits/3f9ee4dcf47a9c7882258ca1000828b89b607e80
 X-GitHub-Login: colmmurphyxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Add new Vscode extension 'Darcula Theme' from author rokoroku at version 1.2.3 (latest)
-  - Defined in `vscode/extensions/default.nix` as this is a basic color theme with no additional configuration needed.
-- Create new entry 'colm' in maintainer-list.nix
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456157
-base-commit: d1983f34ae047e6137bb8125c585d4364efdd99c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 22b41192bc54..38a920dbd73d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5108,6 +5108,13 @@
+     githubId = 244239;
+     name = "Mauricio Collares";
+   };
++  colm = {
++    email = "colmmurphy016@gmail.com";
++    github = "colmmurphyxyz";
++    githubId = 65133392;
++    name = "Colm Murphy";
++    keys = [ { fingerprint = "F644 8CF5 DE55 10D3 8885 8B26 C9C3 B039 526E 280C"; } ];
++  };
+   coloquinte = {
+     email = "gabriel.gouvine_nix@m4x.org";
+     github = "Coloquinte";
