@@ -1,17 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: lib usage improvements - remove arg-skipping uses of lib.const
-Date: Mon, 27 Oct 2025 09:50:59 +0000
-Message-ID: <455790.c3450402786@nixpkgs.nixlore.dev>
-In-Reply-To: <455790@nixpkgs.nixlore.dev>
-References: <455790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-bigtable: 2.33.0 -> 2.34.0
+Date: Mon, 27 Oct 2025 09:51:08 +0000
+Message-ID: <456053.r3382645743@nixpkgs.nixlore.dev>
+In-Reply-To: <456053@nixpkgs.nixlore.dev>
+References: <456053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455790#issuecomment-3450402786
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456053#pullrequestreview-3382645743
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this really matter?
+Approved.
 
-I'm sorry for the mass pings. There is some more context for this and the other related PRs at #445357 and #455789
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
