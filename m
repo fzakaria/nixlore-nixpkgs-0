@@ -1,17 +1,51 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gfal2-python: 1.13.0 -> 1.13.1
-Date: Mon, 27 Oct 2025 16:57:30 +0000
-Message-ID: <456184.c3452373879@nixpkgs.nixlore.dev>
-In-Reply-To: <456184@nixpkgs.nixlore.dev>
-References: <456184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fritzing: 1.0.5 -> 1.0.6, move to by-name
+Date: Mon, 27 Oct 2025 16:58:24 +0000
+Message-ID: <456202.c3452377603@nixpkgs.nixlore.dev>
+In-Reply-To: <456202@nixpkgs.nixlore.dev>
+References: <456202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456184#issuecomment-3452373879
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456202#issuecomment-3452377603
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.gfal2-util.tests
-@ofborg build python313Packages.gfal2-util.tests
-@ofborg build python314Packages.gfal2-util.tests
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456202`
+Commit: [`5a137b91eb39f95fbbf996391645ae9e9a2fef91`](https://github.com/NixOS/nixpkgs/commit/5a137b91eb39f95fbbf996391645ae9e9a2fef91) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a137b91eb39f95fbbf996391645ae9e9a2fef91..pull/456202/head))
+Merge: [`c1c61fd012f52047b52bfbbcb910759ba8cda8cf`](https://github.com/NixOS/nixpkgs/commit/c1c61fd012f52047b52bfbbcb910759ba8cda8cf)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18842786599
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fritzing
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fritzing
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fritzing
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fritzing
