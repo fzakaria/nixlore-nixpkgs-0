@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebuff: 1.0.502 -> 1.0.506
-Date: Mon, 27 Oct 2025 20:19:00 +0000
-Message-ID: <455391.merged.1761596340@nixpkgs.nixlore.dev>
-In-Reply-To: <455391@nixpkgs.nixlore.dev>
-References: <455391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-caps-viewer: 4.02 -> 4.03
+Date: Mon, 27 Oct 2025 20:19:30 +0000
+Message-ID: <455525.merged.1761596370@nixpkgs.nixlore.dev>
+In-Reply-To: <455525@nixpkgs.nixlore.dev>
+References: <455525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455391
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455525
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1420d3282322171f722aedde4bfa59428b780b85.
+Merged into master as 37dd11b4c7d8be0cdb3c84f13630f81c0f96ce86.
