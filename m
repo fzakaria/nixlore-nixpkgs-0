@@ -1,27 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eid-mw: 5.1.23 -> 5.1.25
-Date: Mon, 27 Oct 2025 22:17:50 +0000
-Message-ID: <456283.rc2467214118@nixpkgs.nixlore.dev>
-In-Reply-To: <456283.rc2467146096@nixpkgs.nixlore.dev>
-References: <456283@nixpkgs.nixlore.dev> <456283.rc2467146096@nixpkgs.nixlore.dev>
+Subject: Re: nanovna-saver: doesn't install .desktop file
+Date: Mon, 27 Oct 2025 22:18:55 +0000
+Message-ID: <456245.c3453544593@nixpkgs.nixlore.dev>
+In-Reply-To: <456245@nixpkgs.nixlore.dev>
+References: <456245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456283#discussion_r2467214118
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456245#issuecomment-3453544593
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ei/eid-mw/package.nix b/pkgs/by-name/ei/eid-mw/package.nix
-> @@ -23,13 +23,13 @@
-> [...]
->    # NOTE: Don't just blindly update to the latest version/tag. Releases are always for a specific OS.
-> -  version = "5.1.23";
-> +  version = "5.1.25";
->  
->    src = fetchFromGitHub {
->      owner = "Fedict";
->      repo = "eid-mw";
->      rev = "v${version}";
-
-fixed in https://github.com/NixOS/nixpkgs/pull/456307
+You could use this as a temporary fix
+```nix
+pkgs.nanovna-saver.overrideAttrs {
+  postInstall = ''
+    install -Dm444 NanoVNASaver.desktop $out/share/applications/NanoVNASaver.desktop
+  '';
+};
+```
