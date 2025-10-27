@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portmidi: 2.0.6 -> 2.0.7
-Date: Mon, 27 Oct 2025 06:22:38 +0000
-Message-ID: <455906.c3449694362@nixpkgs.nixlore.dev>
-In-Reply-To: <455906@nixpkgs.nixlore.dev>
-References: <455906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procfd: 1.1.0 -> 1.2.0
+Date: Mon, 27 Oct 2025 06:23:24 +0000
+Message-ID: <455614.merged.1761546204@nixpkgs.nixlore.dev>
+In-Reply-To: <455614@nixpkgs.nixlore.dev>
+References: <455614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455906#issuecomment-3449694362
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455614
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed `amiberry` fix as:
-
-- https://github.com/NixOS/nixpkgs/pull/456096
+Merged into master as 91f5c08a8d0710cafb569262771a74878894de8a.
