@@ -1,55 +1,142 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pkgs/stdenv/darwin: llvmPackages overrideScope rebuild avoidance cleanup
-Date: Mon, 27 Oct 2025 05:04:55 +0000
-Message-ID: <456086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pkgs/stdenv/darwin: make llvmPackages.override compose with overrideScope usage
+Date: Mon, 27 Oct 2025 05:04:56 +0000
+Message-ID: <456086.patch.ddae1c5f2384@nixpkgs.nixlore.dev>
+In-Reply-To: <456086@nixpkgs.nixlore.dev>
+References: <456086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456086/commits/ddae1c5f2384c7acdaa3af5d0803318744d61506
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WIP
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/stdenv/darwin/default.nix | 57 ++++++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456086
-base-commit: cd7c6b09fc470be8a780bb2d966146e69cf1a1ec
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index f7c5262acc98..672b2692e27d 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -44,6 +44,19 @@ let
+   # Dependencies in dependency sets should be mutually exclusive.
+   mergeDisjointAttrs = lib.foldl' lib.attrsets.unionOfDisjoint { };
+ 
++  # Temporary way to overrideScope llvmPackages while preserving a .override that composes
++  # TODO: Remove after https://github.com/NixOS/nixpkgs/issues/447012 is resolved
++  overrideLlvmPackages =
++    self: super: override:
++    let
++      base = super.llvmPackages;
++      overridden = base.overrideScope override;
++      newOverride = lib.mirrorFunctionArgs base.override (
++        args: (base.override args).overrideScope override
++      );
++    in
++    overridden // { override = newOverride; };
++
+   commonPreHook = ''
+     export NIX_ENFORCE_NO_NATIVE=''${NIX_ENFORCE_NO_NATIVE-1}
+     export NIX_ENFORCE_PURITY=''${NIX_ENFORCE_PURITY-1}
+@@ -466,8 +479,8 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+           }
+         );
+ 
+-        llvmPackages =
+-          (super.llvmPackages.overrideScope (
++        llvmPackages = (
++          overrideLlvmPackages self super (
+             selfLlvmPackages: _: {
+               libclang = self.stdenv.mkDerivation {
+                 name = "bootstrap-stage0-clang";
+@@ -547,10 +560,8 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+                 };
+               };
+             }
+-          ))
+-          // {
+-            inherit (super.llvmPackages) override;
+-          };
++          )
++        );
+       };
+ 
+       extraPreHook = ''
+@@ -675,13 +686,11 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+           }
+         );
+ 
+-        llvmPackages =
+-          (super.llvmPackages.overrideScope (
++        llvmPackages = (
++          overrideLlvmPackages self super (
+             _: _: llvmToolsPackages prevStage // llvmLibrariesPackages prevStage
+-          ))
+-          // {
+-            inherit (super.llvmPackages) override;
+-          };
++          )
++        );
+       };
+ 
+       extraNativeBuildInputs = lib.optionals localSystem.isAarch64 [
+@@ -827,18 +836,16 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               }
+             );
+ 
+-            llvmPackages =
+-              (super.llvmPackages.overrideScope (
++            llvmPackages = (
++              overrideLlvmPackages self super (
+                 _: _:
+                 llvmToolsPackages prevStage
+                 // llvmLibrariesPackages prevStage
+                 // {
+                   inherit (prevStage.llvmPackages) clangNoCompilerRtWithLibc;
+                 }
+-              ))
+-              // {
+-                inherit (super.llvmPackages) override;
+-              };
++              )
++            );
+           }
+         ];
+ 
+@@ -913,9 +920,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               }
+             );
+ 
+-            llvmPackages = (super.llvmPackages.overrideScope (_: _: llvmLibrariesPackages prevStage)) // {
+-              inherit (super.llvmPackages) override;
+-            };
++            llvmPackages = (overrideLlvmPackages self super (_: _: llvmLibrariesPackages prevStage));
+           }
+         ];
+ 
+@@ -985,8 +990,8 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               }
+             );
+ 
+-            llvmPackages =
+-              (super.llvmPackages.overrideScope (
++            llvmPackages = (
++              overrideLlvmPackages self super (
+                 _: _:
+                 llvmToolsPackages prevStage
+                 // llvmLibrariesPackages prevStage
+@@ -1024,10 +1029,8 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+                       ;
+                   };
+                 }
+-              ))
+-              // {
+-                inherit (super.llvmPackages) override;
+-              };
++              )
++            );
+           }
+         ];
+ 
