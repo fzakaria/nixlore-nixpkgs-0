@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail.webadmin: Fix RiscV cross-compilation
-Date: Mon, 27 Oct 2025 20:44:35 +0000
-Message-ID: <456150.r3385398786@nixpkgs.nixlore.dev>
-In-Reply-To: <456150@nixpkgs.nixlore.dev>
-References: <456150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reapply "splice.nix: make pkgs splicedPackages"
+Date: Mon, 27 Oct 2025 20:46:03 +0000
+Message-ID: <456138.c3453240628@nixpkgs.nixlore.dev>
+In-Reply-To: <456138@nixpkgs.nixlore.dev>
+References: <456138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456150#pullrequestreview-3385398786
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138#issuecomment-3453240628
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Makes sense to me
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+I tested again: The reapply itself works in all my basic tests. It's the `lib.customisation: make self spliced in scopes` commit that causes `stdenv.cc.nativeTools` infrec for `pkgsLLVM` now, which makes the commit to drop stdenv/native required here.
