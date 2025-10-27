@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] aliases: clean up
-Date: Mon, 27 Oct 2025 12:10:57 +0000
-Message-ID: <456065.r3383137685@nixpkgs.nixlore.dev>
-In-Reply-To: <456065@nixpkgs.nixlore.dev>
-References: <456065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badvpn: fix build (w.r.t. CMake version)
+Date: Mon, 27 Oct 2025 12:12:42 +0000
+Message-ID: <456176.merged.1761567162@nixpkgs.nixlore.dev>
+In-Reply-To: <456176@nixpkgs.nixlore.dev>
+References: <456176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#pullrequestreview-3383137685
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456176
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Obviously, I did not check every single change - but I went through every commit and I approve the intent / approach.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Merged into master as a514f73bd0f3d396780f158ca436a8b3367364f0.
