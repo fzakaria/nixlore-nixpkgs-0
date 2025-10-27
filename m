@@ -1,15 +1,47 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchFromGitHub: take `passthru` and avoid arbitrary arguments overwriting
-Date: Mon, 27 Oct 2025 22:29:11 +0000
-Message-ID: <456219.merged.1761604151@nixpkgs.nixlore.dev>
-In-Reply-To: <456219@nixpkgs.nixlore.dev>
-References: <456219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.1 -> 2.32.2
+Date: Mon, 27 Oct 2025 22:31:14 +0000
+Message-ID: <456306.c3453580540@nixpkgs.nixlore.dev>
+In-Reply-To: <456306@nixpkgs.nixlore.dev>
+References: <456306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456219
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456306#issuecomment-3453580540
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf468dffe856afaf83e755de82d20e72ccf183c2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456306 --additional-package nixVersions.latest.tests`
+Commit: `b85e84075341fbff7f043ca8f10bbe8d1b9573f3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- colmena
+- hydra
+- hydra.doc
+- nix-eval-jobs
+- nix-eval-jobs.dev
+- nix-fast-build
+- nix-fast-build.dist
+- nixVersions.latest (nixVersions.nix_2_32)
+- nixVersions.latest.dev (nixVersions.nix_2_32.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_32.doc)
+- nixVersions.latest.man (nixVersions.nix_2_32.man)
+- nixVersions.latest.tests.misc
+- nixVersions.latest.tests.nixi686
+- nixVersions.latest.tests.nixi686.dev
+- nixVersions.latest.tests.nixi686.doc
+- nixVersions.latest.tests.nixi686.man
+- nixVersions.latest.tests.nixpkgs-lib
+- nixVersions.latest.tests.pkg-config
+- nixVersions.latest.tests.simpleUefiSystemdBoot
+- nixVersions.latest.tests.srcVersion
+- nixVersions.latest.tests.upgrade
