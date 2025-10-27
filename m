@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blint: 3.0.2 -> 3.0.4
-Date: Mon, 27 Oct 2025 16:40:47 +0000
-Message-ID: <456242.patch.1250b8c5ace8@nixpkgs.nixlore.dev>
-In-Reply-To: <456242@nixpkgs.nixlore.dev>
-References: <456242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcx: 2025.10.11 -> 2025.10.27
+Date: Mon, 27 Oct 2025 16:40:51 +0000
+Message-ID: <456168.rc2466353519@nixpkgs.nixlore.dev>
+In-Reply-To: <456168.rc2466260641@nixpkgs.nixlore.dev>
+References: <456168@nixpkgs.nixlore.dev> <456168.rc2466260641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456242/commits/1250b8c5ace8282dbd5d53bc8ac85485283aad18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456168#discussion_r2466353519
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -23877,6 +23877,7 @@
+>      githubId = 49711232;
+>      github = "ShyAssassin";
+>      email = "ShyAssassin@assassin.dev";
+> +    keys = [ { fingerprint = "370E 8296 12AF D0E1 9A1A  88F6 AA81 2447 4716 E56D"; } ];
 
-diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
-index a3b163760a5d..d8a975996666 100644
---- a/pkgs/by-name/bl/blint/package.nix
-+++ b/pkgs/by-name/bl/blint/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "blint";
--  version = "3.0.2";
-+  version = "3.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "owasp-dep-scan";
-     repo = "blint";
-     tag = "v${version}";
--    hash = "sha256-ell0/opQso7/qD6d6i18vU55TfTgdcZwVFXD+yZg9/g=";
-+    hash = "sha256-6dBNzBjhcBMX+PQ4NbjM18APqFuURH9/MYxHFZ/x7J8=";
-   };
- 
-   build-system = [
+looking through the [git history](https://github.com/NixOS/nixpkgs/commits/master/maintainers/maintainer-list.nix) for `maintainer-list.nix` i saw that it is fairly common for maintainer-list updates to be bundled together with other things, but if needed i can split this into two PRs.
