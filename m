@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: 2.53.5 -> 2.54.8
-Date: Mon, 27 Oct 2025 07:24:13 +0000
-Message-ID: <456105.patch.e8a255e6ae8f@nixpkgs.nixlore.dev>
-In-Reply-To: <456105@nixpkgs.nixlore.dev>
-References: <456105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {libtransmission_3,transmission_3{,-gtk,-qt,_noSystemd},torrential}: drop
+Date: Mon, 27 Oct 2025 07:24:22 +0000
+Message-ID: <456060.c3449851165@nixpkgs.nixlore.dev>
+In-Reply-To: <456060@nixpkgs.nixlore.dev>
+References: <456060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456105/commits/e8a255e6ae8f91621dc3ffd51c7208a8437fbadf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456060#issuecomment-3449851165
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supabase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+treefmt CI error:
 
-diff --git a/pkgs/by-name/su/supabase-cli/package.nix b/pkgs/by-name/su/supabase-cli/package.nix
-index 4554d70990a3..67bd8b05d94c 100644
---- a/pkgs/by-name/su/supabase-cli/package.nix
-+++ b/pkgs/by-name/su/supabase-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "supabase-cli";
--  version = "2.53.5";
-+  version = "2.54.8";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-U91G/5eWj+ZHCq9GU9R+gSYhwez99xi6t4VWsnYpjtI=";
-+    hash = "sha256-iU2NFb97458ouDYuTwgCIYtBpM11MXPWS4hV/Q4IDMs=";
-   };
- 
--  vendorHash = "sha256-ST1j+UXGs3mBf5NYe+sp+QXjHsey9ATOFdriIEBJpKM=";
-+  vendorHash = "sha256-JhPKfSFQxFwH5nIYIO3mACdDfURIhuISs1tANiCfWSk=";
- 
-   ldflags = [
-     "-s"
+```diff
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6c71d14ee..f93ea0570 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2549,7 +2549,6 @@ mapAliases {
+   tkimg = tclPackages.tkimg; # Added 2024-10-02
+   tlaplusToolbox = tlaplus-toolbox; # Added 2025-08-21
+   todiff = throw "'todiff' was removed due to lack of known users"; # Added 2025-01-25
+-  torrential = throw "torrential was removed, as it requires Transmission 3 which was removed"; # Added 2025-10-27
+   toil = throw "toil was removed as it was broken and requires obsolete versions of libraries"; # Added 2024-09-22
+   tokyo-night-gtk = tokyonight-gtk-theme; # Added 2024-01-28
+   tomcat_connectors = apacheHttpdPackages.mod_jk; # Added 2024-06-07
+@@ -2557,6 +2556,7 @@ mapAliases {
+   tooling-language-server = deputy; # Added 2025-06-22
+   tor-browser-bundle-bin = tor-browser; # Added 2023-09-23
+   torq = throw "torq has been removed because the project went closed source"; # Added 2024-11-24
++  torrential = throw "torrential was removed, as it requires Transmission 3 which was removed"; # Added 2025-10-27
+   torrenttools = throw "torrenttools has been removed due to lack of maintanance upstream"; # Added 2025-04-06
+   torzu = throw "torzu has been removed from nixpkgs, as it is subject to a DMCA takedown"; # Added 2025-05-12
+   tracker = lib.warnOnInstantiate "tracker has been renamed to tinysparql" tinysparql; # Added 2024-09-30
+```
