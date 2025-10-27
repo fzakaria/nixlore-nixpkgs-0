@@ -1,39 +1,51 @@
-From: "Sergei Zimmerman" <sergei@zimmerman.foo>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.nix_2_32: 2.32.1 -> 2.32.2
-Date: Mon, 27 Oct 2025 22:02:06 +0000
-Message-ID: <456305.patch.958fe9fd302a@nixpkgs.nixlore.dev>
-In-Reply-To: <456305@nixpkgs.nixlore.dev>
-References: <456305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reapply "splice.nix: make pkgs splicedPackages"
+Date: Mon, 27 Oct 2025 22:04:18 +0000
+Message-ID: <456138.rc2467192150@nixpkgs.nixlore.dev>
+In-Reply-To: <456138.rc2465223588@nixpkgs.nixlore.dev>
+References: <456138@nixpkgs.nixlore.dev> <456138.rc2465223588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456305/commits/958fe9fd302adac0b1819cd957072137f9c10e73
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138#discussion_r2467192150
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -726,7 +726,7 @@ rec {
+>          pkgsTargetTarget = otherSplices.selfTargetTarget;
+>        };
+>        spliced = extra spliced0 // spliced0 // keep self;
+> -      self = f self // {
+> +      self = f spliced0 // {
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 201c83f142dd..edcc45090f72 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -180,14 +180,14 @@ lib.makeExtensible (
-       nix_2_31 = addTests "nix_2_31" self.nixComponents_2_31.nix-everything;
- 
-       nixComponents_2_32 = nixDependencies.callPackage ./modular/packages.nix rec {
--        version = "2.32.1";
-+        version = "2.32.2";
-         inherit (self.nix_2_31.meta) maintainers teams;
-         otherSplices = generateSplicesForNixComponents "nixComponents_2_32";
-         src = fetchFromGitHub {
-           owner = "NixOS";
-           repo = "nix";
-           tag = version;
--          hash = "sha256-pApD0gpaklYkgZ9oZCtuAcAcYeUxR9FUOAlOtflZr+Q=";
-+          hash = "sha256-zO5A57NT5WtSJ73O3uIQdkPoxW+qQfMPhMMPI1UHRjA=";
-         };
-       };
- 
+Right, what I mean is that if you do this:
+
+```nix
+makeScopeWithSplicing' {
+  …
+  f = self: {
+    foo = self.callPackage … { };
+    bar = self.callPackage ({ foo }: …) { };
+  };
+}
+```
+
+then `bar`’s `foo` dependency already has `.__spliced` today, because `callPackage` is defined in terms of `spliced`. Most packages are defined with `callPackage` already. (The return values of `callPackage` don’t have it, though; that’s added in later.)
+
+What would change is that `self.bar` would gain `.__spliced` where it doesn’t currently have it – to me, this is less confusing than the status quo. OTOH, it does have the effect that:
+
+```nix
+makeScopeWithSplicing' {
+  …
+  f = self: {
+    foo = self.callPackage … { };
+    bar = self.foo;
+  };
+}
+```
+
+…would put `bar.__spliced` in the unspliced versions of the scope used to splice together the scope. That could be a problem; I’d assume it’s what’s happening with https://github.com/NixOS/nixpkgs/pull/456138#issuecomment-3453240628.
+
+(Maybe that is what you meant, but just making sure.)
