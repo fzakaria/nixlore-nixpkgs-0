@@ -1,15 +1,18 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ionic-cli: init at 7.2.1
-Date: Sun, 26 Oct 2025 16:36:40 +0000
-Message-ID: <445463.merged.1761496600@nixpkgs.nixlore.dev>
-In-Reply-To: <445463@nixpkgs.nixlore.dev>
-References: <445463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/75] various: lib usage improvements
+Date: Mon, 27 Oct 2025 09:38:49 +0000
+Message-ID: <445357.c3450342834@nixpkgs.nixlore.dev>
+In-Reply-To: <445357@nixpkgs.nixlore.dev>
+References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445463
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357#issuecomment-3450342834
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 122141d3bb780d17da2c24cae8c92a27eab83840.
+@h7x4 . Big thanks for splitting this up :heart: i see @infinisil  already merged one of it.
+I'll try to review some more of them. Really impressive cleanup :+1: 
+
+Out of curiosity. Did you use some kind of static linter?
