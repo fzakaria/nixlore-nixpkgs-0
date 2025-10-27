@@ -1,38 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.home-assistant-chip-wheels: don't depend on pylint
-Date: Mon, 27 Oct 2025 17:11:50 +0000
-Message-ID: <456254.patch.5a4a7625a580@nixpkgs.nixlore.dev>
-In-Reply-To: <456254@nixpkgs.nixlore.dev>
-References: <456254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] imagemagick: 7.1.2-7 -> 7.1.2-8
+Date: Mon, 27 Oct 2025 17:15:20 +0000
+Message-ID: <456255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456254/commits/5a4a7625a580d8821f0240f76cd577c653444465
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456255
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/home-assistant-chip-wheels/default.nix       | 2 --
- 1 file changed, 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #455984.
 
-diff --git a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
-index a856179eee7a..58168c0a329c 100644
---- a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
-@@ -45,7 +45,6 @@
-   pyfakefs,
-   pygments,
-   pykwalify,
--  pylint,
-   pyperclip,
-   pyserial,
-   python,
-@@ -245,7 +244,6 @@ stdenv.mkDerivation rec {
-         pyelftools
-         pygments
-         pykwalify
--        pylint
-         pyperclip
-         pyserial
-         python-daemon
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456255
+base-commit: 3f7b9ebeb529aa66eacd81f8ffe11036dfa61ad9
