@@ -1,17 +1,20 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] malt: 1.2.6 -> 1.4.1
-Date: Mon, 27 Oct 2025 17:57:42 +0000
-Message-ID: <456259.rc2466578101@nixpkgs.nixlore.dev>
-In-Reply-To: <456259.patch.94efa73d58b9@nixpkgs.nixlore.dev>
-References: <456259@nixpkgs.nixlore.dev> <456259.patch.94efa73d58b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGitHub: take `passthru` and avoid arbitrary arguments overwriting
+Date: Mon, 27 Oct 2025 17:58:42 +0000
+Message-ID: <456219.c3452618576@nixpkgs.nixlore.dev>
+In-Reply-To: <456219@nixpkgs.nixlore.dev>
+References: <456219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456259#discussion_r2466578101
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456219#issuecomment-3452618576
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/malt/package.nix b/pkgs/by-name/ma/malt/package.nix
+## `nixpkgs-review` result
 
-Why not use this opportunity to adopt a package? :-) Just a suggestion though, do not feel like you have to. I just noticed you only maintain 1 package at the moment so you might have the time to care for one more orphaned package. Thank you for the PR!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456219`
+Commit: `456dd7cece1e3977712d0c2af01a207514f8c05c`
