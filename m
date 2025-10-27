@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moor: 2.6.1 -> 2.7.1
-Date: Mon, 27 Oct 2025 08:45:37 +0000
-Message-ID: <456135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moor: 2.6.1 -> 2.7.1
+Date: Mon, 27 Oct 2025 08:45:38 +0000
+Message-ID: <456135.patch.2e888e26dd9e@nixpkgs.nixlore.dev>
+In-Reply-To: <456135@nixpkgs.nixlore.dev>
+References: <456135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456135/commits/2e888e26dd9e05a38c3ca975035c3aecddb243c2
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/walles/moor/compare/v2.6.1...v2.7.1
 Changelog: https://github.com/walles/moor/releases/tag/v2.7.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mo/moor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456135
-base-commit: 5db46f31401cca4b415ea44debc2429dd510aa6f
+diff --git a/pkgs/by-name/mo/moor/package.nix b/pkgs/by-name/mo/moor/package.nix
+index 15300c423454..292b5fb6b05b 100644
+--- a/pkgs/by-name/mo/moor/package.nix
++++ b/pkgs/by-name/mo/moor/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "moor";
+-  version = "2.6.1";
++  version = "2.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "walles";
+     repo = "moor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5MiTxspdNTFfLnif5C3gcQ0suxRrjerlZl2+kPAjiBM=";
++    hash = "sha256-Q3e3Sd71vIQOHiNrb6Js1fRoJFQkn6aq3iB3xSBdPEE=";
+   };
+ 
+   vendorHash = "sha256-ve8QT2dIUZGTFYESt9vIllGTan22ciZr8SQzfqtqQfw=";
