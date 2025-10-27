@@ -1,12 +1,12 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.wfuzz: don't make legacy-cgi optional
-Date: Mon, 27 Oct 2025 16:28:47 +0000
-Message-ID: <456237.patch.96f19043304b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.pydal: don't make legacy-cgi optional
+Date: Mon, 27 Oct 2025 16:28:48 +0000
+Message-ID: <456237.patch.3fd87331eeee@nixpkgs.nixlore.dev>
 In-Reply-To: <456237@nixpkgs.nixlore.dev>
 References: <456237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456237/commits/96f19043304b1141a8778e5685918e0a045029c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456237/commits/3fd87331eeee862c27d98552e2495086b8df54a0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 It's null anyway on Python 3.12 and below.
 ---
- pkgs/development/python-modules/wfuzz/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pydal/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wfuzz/default.nix b/pkgs/development/python-modules/wfuzz/default.nix
-index 2277341460be..9d00d2a3a5c0 100644
---- a/pkgs/development/python-modules/wfuzz/default.nix
-+++ b/pkgs/development/python-modules/wfuzz/default.nix
-@@ -14,7 +14,6 @@
-   setuptools,
-   six,
-   fetchpatch2,
+diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
+index 04db786876f1..fe850650f330 100644
+--- a/pkgs/development/python-modules/pydal/default.nix
++++ b/pkgs/development/python-modules/pydal/default.nix
+@@ -4,7 +4,6 @@
+   buildPythonPackage,
+   fetchPypi,
+   pytestCheckHook,
 -  pythonAtLeast,
+   pythonOlder,
+   setuptools,
    legacy-cgi,
- }:
+@@ -26,7 +25,7 @@ buildPythonPackage rec {
  
-@@ -51,13 +50,13 @@ buildPythonPackage rec {
-   dependencies = [
-     chardet
-     distutils # src/wfuzz/plugin_api/base.py
-+    legacy-cgi
-     pycurl
-     six
-     setuptools
-     pyparsing
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isWindows [ colorama ]
--  ++ lib.optionals (pythonAtLeast "3.13") [ legacy-cgi ];
-+  ++ lib.optionals stdenv.hostPlatform.isWindows [ colorama ];
+   nativeCheckInputs = [ pytestCheckHook ];
  
-   nativeCheckInputs = [
-     netaddr
+-  checkInputs = lib.optionals (pythonAtLeast "3.13") [ legacy-cgi ];
++  checkInputs = [ legacy-cgi ];
+ 
+   enabledTestPaths = [
+     "tests/*.py"
