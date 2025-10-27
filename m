@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mangojuice: 0.8.6 -> 0.8.8
-Date: Mon, 27 Oct 2025 08:43:31 +0000
-Message-ID: <456134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mangojuice: 0.8.6 -> 0.8.8
+Date: Mon, 27 Oct 2025 08:43:32 +0000
+Message-ID: <456134.patch.b4634379d335@nixpkgs.nixlore.dev>
+In-Reply-To: <456134@nixpkgs.nixlore.dev>
+References: <456134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456134/commits/b4634379d3350b8c59dade2fa8e0f984a1651092
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/radiolamp/mangojuice/compare/0.8.6...0.8.8
 Changelog: https://github.com/radiolamp/mangojuice/releases/tag/0.8.8
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch | 2 +-
+ pkgs/by-name/ma/mangojuice/package.nix             | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456134
-base-commit: 5db46f31401cca4b415ea44debc2429dd510aa6f
+diff --git a/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch b/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch
+index 194574d7f86f..8581d992b133 100644
+--- a/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch
++++ b/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch
+@@ -6,7 +6,7 @@ index 8c2cbef..46e7f73 100644
+      }
+  
+      async bool check_vkbasalt_installed_async () {
+--        string[] paths = { "/usr/lib/libvkbasalt.so", "/usr/lib/x86_64-linux-gnu/libvkbasalt.so", "/usr/local/lib/libvkbasalt.so" };
++-        string[] paths = { "/usr/lib/libvkbasalt.so", "/usr/lib/x86_64-linux-gnu/libvkbasalt.so", "/usr/local/lib/libvkbasalt.so", "/usr/lib64/vkbasalt/libvkbasalt.so" };
+ +        string[] paths = { "@vkbasalt@" };
+          foreach (var path in paths) {
+              if (FileUtils.test (path, FileTest.EXISTS)) {
+diff --git a/pkgs/by-name/ma/mangojuice/package.nix b/pkgs/by-name/ma/mangojuice/package.nix
+index 4f98f7961fff..5372ee5cf470 100644
+--- a/pkgs/by-name/ma/mangojuice/package.nix
++++ b/pkgs/by-name/ma/mangojuice/package.nix
+@@ -25,13 +25,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mangojuice";
+-  version = "0.8.6";
++  version = "0.8.8";
+ 
+   src = fetchFromGitHub {
+     owner = "radiolamp";
+     repo = "mangojuice";
+     tag = finalAttrs.version;
+-    hash = "sha256-EVjKO+03o8es2t2/K1QuUIhXey7+2VNF37yXiMrv4o4=";
++    hash = "sha256-M8aKS360AsgoSKCyZXdtD7SbMDvK6OgAuNoGa68NZRQ=";
+   };
+ 
+   patches = [
