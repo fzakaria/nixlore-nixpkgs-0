@@ -1,23 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: tolerate nixpkgs being read-only
-Date: Mon, 27 Oct 2025 18:21:50 +0000
-Message-ID: <455985.rc2466639727@nixpkgs.nixlore.dev>
-In-Reply-To: <455985.rc2464063177@nixpkgs.nixlore.dev>
-References: <455985@nixpkgs.nixlore.dev> <455985.rc2464063177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] double-conversion: add pkg-config and testing
+Date: Mon, 27 Oct 2025 18:29:05 +0000
+Message-ID: <456027.r3384882700@nixpkgs.nixlore.dev>
+In-Reply-To: <456027@nixpkgs.nixlore.dev>
+References: <456027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455985#discussion_r2466639727
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456027#pullrequestreview-3384882700
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-> @@ -372,4 +373,5 @@ def write_version_suffix(build_flags: Args) -> None:
->      nixpkgs_path = nix.find_file("nixpkgs", build_flags)
->      rev = nix.get_nixpkgs_rev(nixpkgs_path)
->      if nixpkgs_path and rev:
-> -        (nixpkgs_path / ".version-suffix").write_text(rev)
-> +        with contextlib.suppress(OSError):
+Approved.
 
-Huh... Interesting, will take a look. It may be the case to just set the log level earlier during the calls.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
