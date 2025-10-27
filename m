@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop ttuegel
-Date: Mon, 27 Oct 2025 15:22:00 +0000
-Message-ID: <454605.closed.1761578520@nixpkgs.nixlore.dev>
-In-Reply-To: <454605@nixpkgs.nixlore.dev>
-References: <454605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teamspeak6-client: 6.0.0-beta3.1 -> 6.0.0-beta3.2
+Date: Mon, 27 Oct 2025 15:31:29 +0000
+Message-ID: <454985.c3451914112@nixpkgs.nixlore.dev>
+In-Reply-To: <454985@nixpkgs.nixlore.dev>
+References: <454985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454605
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454985#issuecomment-3451914112
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+cc @drupol for merging
