@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procfd: 1.1.0 -> 1.2.0
-Date: Mon, 27 Oct 2025 06:23:24 +0000
-Message-ID: <455614.merged.1761546204@nixpkgs.nixlore.dev>
-In-Reply-To: <455614@nixpkgs.nixlore.dev>
-References: <455614@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_harper_0.34.1_=E2=86=92_0.70.0?=
+Date: Mon, 27 Oct 2025 06:34:14 +0000
+Message-ID: <455830.c3449724191@nixpkgs.nixlore.dev>
+In-Reply-To: <455830@nixpkgs.nixlore.dev>
+References: <455830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455614
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455830#issuecomment-3449724191
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91f5c08a8d0710cafb569262771a74878894de8a.
+Thank you @kilianar :) I hope it will be merged before 25.11 release 🤞
