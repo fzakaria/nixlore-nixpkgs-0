@@ -1,17 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyipv8: 3.0.2197-unstable-2025-07-29 -> 3.1; tribler: 8.2.3 -> 8.2.3-unstable-2025-10-14
-Date: Mon, 27 Oct 2025 07:59:23 +0000
-Message-ID: <444792.r3382205593@nixpkgs.nixlore.dev>
-In-Reply-To: <444792@nixpkgs.nixlore.dev>
-References: <444792@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 27 Oct 2025 14:47:40 +0000
+Message-ID: <444721.c3451670402@nixpkgs.nixlore.dev>
+In-Reply-To: <444721@nixpkgs.nixlore.dev>
+References: <444721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444792#pullrequestreview-3382205593
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3451670402
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
+would be nice to get a fix for this openssh bug:
+https://gitlab.archlinux.org/archlinux/packaging/packages/openssh/-/issues/20
+It's an upstream bug that only affects people using `ControlPersist`, but still anything breaking ssh is quite annoying
