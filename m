@@ -1,33 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.legacy-cgi: set to null on Python < 3.13
-Date: Mon, 27 Oct 2025 16:28:42 +0000
-Message-ID: <456237.patch.396ec023210e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3Packages.servefile: don't make legacy-cgi optional
+Date: Mon, 27 Oct 2025 16:28:43 +0000
+Message-ID: <456237.patch.814ebb5d7127@nixpkgs.nixlore.dev>
 In-Reply-To: <456237@nixpkgs.nixlore.dev>
 References: <456237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456237/commits/396ec023210e289f16cb696aaf903d7b7452fb11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456237/commits/814ebb5d7127c03d58880ff86e3216b946700004
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cgi module is part of the standard library up to Python 3.12.
+It's null anyway on Python 3.12 and below.
 ---
- pkgs/top-level/python-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/servefile/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a65855a2a2aa..3352b2841d10 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8143,7 +8143,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/servefile/default.nix b/pkgs/development/python-modules/servefile/default.nix
+index 1d1c0c175bac..67cd43a9094e 100644
+--- a/pkgs/development/python-modules/servefile/default.nix
++++ b/pkgs/development/python-modules/servefile/default.nix
+@@ -5,7 +5,6 @@
+   lib,
+   pyopenssl,
+   pytestCheckHook,
+-  pythonAtLeast,
+   requests,
+ }:
  
-   legacy-api-wrap = callPackage ../development/python-modules/legacy-api-wrap { };
+@@ -22,9 +21,9 @@ buildPythonPackage rec {
+   };
  
--  legacy-cgi = callPackage ../development/python-modules/legacy-cgi { };
-+  legacy-cgi =
-+    if pythonOlder "3.13" then null else callPackage ../development/python-modules/legacy-cgi { };
+   dependencies = [
++    legacy-cgi
+     pyopenssl
+-  ]
+-  ++ lib.optionals (pythonAtLeast "3.13") [ legacy-cgi ];
++  ];
  
-   leidenalg = callPackage ../development/python-modules/leidenalg { igraph-c = pkgs.igraph; };
- 
+   nativeCheckInputs = [
+     pytestCheckHook
