@@ -1,41 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/backport: persist credentials
-Date: Mon, 27 Oct 2025 08:01:55 +0000
-Message-ID: <456114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/backport: persist credentials
+Date: Mon, 27 Oct 2025 08:01:56 +0000
+Message-ID: <456114.patch.623b33839a5d@nixpkgs.nixlore.dev>
+In-Reply-To: <456114@nixpkgs.nixlore.dev>
+References: <456114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456114/commits/623b33839a5d5f43491ce25a20c30f92cc7549d9
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added when introducing zizmor. It appears that the backport action actually needs these credentials to persist, to be able to push the branch.
-
-Fixes https://github.com/NixOS/nixpkgs/pull/396451#issuecomment-3449822357
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This was added when introducing zizmor. It appears that the backport
+action actually needs these credentials to persist, to be able to push
+the branch.
 ---
+ .github/workflows/backport.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456114
-base-commit: c8635a8849ddc94bc642aa0029fc78a9898528bb
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 17a103c4ca7d..1826675c7501 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -40,7 +40,7 @@ jobs:
+         with:
+           ref: ${{ github.event.pull_request.head.sha }}
+           token: ${{ steps.app-token.outputs.token }}
+-          persist-credentials: false
++          persist-credentials: true
+ 
+       - name: Log current API rate limits
+         env:
