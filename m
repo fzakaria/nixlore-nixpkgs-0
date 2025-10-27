@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nwjsmith" <nwjsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/facter: add networking configuration
-Date: Mon, 27 Oct 2025 14:42:12 +0000
-Message-ID: <455151.merged.1761576132@nixpkgs.nixlore.dev>
-In-Reply-To: <455151@nixpkgs.nixlore.dev>
-References: <455151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.61 -> 0.16.62
+Date: Mon, 27 Oct 2025 14:42:32 +0000
+Message-ID: <455277.r3383883407@nixpkgs.nixlore.dev>
+In-Reply-To: <455277@nixpkgs.nixlore.dev>
+References: <455277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455151
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455277#pullrequestreview-3383883407
+X-GitHub-Login: nwjsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6316f6c89d0edf4379b833b3debaa2d2ff9ef960.
+Approved.
+
+Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>
