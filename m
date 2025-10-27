@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: work around bcachefs mount failures
-Date: Mon, 27 Oct 2025 11:05:00 +0000
-Message-ID: <451444.c3450724572@nixpkgs.nixlore.dev>
-In-Reply-To: <451444@nixpkgs.nixlore.dev>
-References: <451444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windows: fix eval of some packages on linux
+Date: Mon, 27 Oct 2025 12:30:31 +0000
+Message-ID: <451244.c3451041019@nixpkgs.nixlore.dev>
+In-Reply-To: <451244@nixpkgs.nixlore.dev>
+References: <451244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451444#issuecomment-3450724572
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451244#issuecomment-3451041019
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We (Kent, me and Will) discussed this on the #bcache channel on IRC, and as far as I remember it was decided that it was better to have an upstream fix. Perhaps @ElvishJerricco can explain here as well.
+> This makes those packages appear in search, not sure if this is the correct way to fix it.
+
+After staring at `wrapCCWith` the last couple of days for quite a while, I believe this is fine to fix eval.
