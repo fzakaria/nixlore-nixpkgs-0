@@ -1,47 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.1 -> 2.32.2
-Date: Mon, 27 Oct 2025 22:31:14 +0000
-Message-ID: <456306.c3453580540@nixpkgs.nixlore.dev>
-In-Reply-To: <456306@nixpkgs.nixlore.dev>
-References: <456306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswanNM: 6.0.2 -> 6.0.3
+Date: Mon, 27 Oct 2025 22:36:51 +0000
+Message-ID: <456281.c3453596140@nixpkgs.nixlore.dev>
+In-Reply-To: <456281@nixpkgs.nixlore.dev>
+References: <456281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456306#issuecomment-3453580540
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456281#issuecomment-3453596140
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456306 --additional-package nixVersions.latest.tests`
-Commit: `b85e84075341fbff7f043ca8f10bbe8d1b9573f3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- colmena
-- hydra
-- hydra.doc
-- nix-eval-jobs
-- nix-eval-jobs.dev
-- nix-fast-build
-- nix-fast-build.dist
-- nixVersions.latest (nixVersions.nix_2_32)
-- nixVersions.latest.dev (nixVersions.nix_2_32.dev)
-- nixVersions.latest.doc (nixVersions.nix_2_32.doc)
-- nixVersions.latest.man (nixVersions.nix_2_32.man)
-- nixVersions.latest.tests.misc
-- nixVersions.latest.tests.nixi686
-- nixVersions.latest.tests.nixi686.dev
-- nixVersions.latest.tests.nixi686.doc
-- nixVersions.latest.tests.nixi686.man
-- nixVersions.latest.tests.nixpkgs-lib
-- nixVersions.latest.tests.pkg-config
-- nixVersions.latest.tests.simpleUefiSystemdBoot
-- nixVersions.latest.tests.srcVersion
-- nixVersions.latest.tests.upgrade
+https://github.com/NixOS/nixpkgs/pull/456279
