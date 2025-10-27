@@ -1,31 +1,28 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zoom-us: add missing library `libGLU`
-Date: Mon, 27 Oct 2025 11:19:06 +0000
-Message-ID: <456163.patch.2ba5fb105938@nixpkgs.nixlore.dev>
-In-Reply-To: <456163@nixpkgs.nixlore.dev>
-References: <456163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update highs to 1.12.0
+Date: Mon, 27 Oct 2025 11:22:26 +0000
+Message-ID: <456159.rc2465296428@nixpkgs.nixlore.dev>
+In-Reply-To: <456159.patch.8725d57c2533@nixpkgs.nixlore.dev>
+References: <456159@nixpkgs.nixlore.dev> <456159.patch.8725d57c2533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456163/commits/2ba5fb1059386a08bd0df348518f92ee6ba5ebe9
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456159#discussion_r2465296428
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...reported missing in `libdvf.so` by `autoPatchelfHook`.
----
- pkgs/by-name/zo/zoom-us/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/hi/highs/package.nix b/pkgs/by-name/hi/highs/package.nix
+> @@ -48,6 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      license = licenses.mit;
+>      platforms = platforms.all;
+>      mainProgram = "highs";
+> -    maintainers = with maintainers; [ silky ];
+> +    maintainers = with maintainers; [ galabovaa silky ];
 
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index a2c41fd90d4a..b61742fa0849 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -175,6 +175,7 @@ let
-       pkgs.glib.dev
-       pkgs.gtk3
-       pkgs.libGL
-+      pkgs.libGLU
-       pkgs.libdrm
-       pkgs.libgbm
-       pkgs.libkrb5
+```suggestion
+    maintainers = with maintainers; [
+      galabovaa
+      silky
+    ];
+```
