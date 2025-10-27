@@ -1,53 +1,54 @@
 From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.optype: 0.13.1 -> 0.14.0, switch to uv_build
-Date: Mon, 27 Oct 2025 20:25:59 +0000
-Message-ID: <456289.patch.28150f6d2bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.scipy-stubs: 1.16.1.0 -> 1.16.2.4, switch to uv_build
+Date: Mon, 27 Oct 2025 20:26:00 +0000
+Message-ID: <456289.patch.d980389d2c55@nixpkgs.nixlore.dev>
 In-Reply-To: <456289@nixpkgs.nixlore.dev>
 References: <456289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456289/commits/28150f6d2bfab4f830afa4a1a7cb914f5ae578e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456289/commits/d980389d2c550f8b8cb6c4666aecc645fcb3a8a1
 X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/optype/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../python-modules/scipy-stubs/default.nix          | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/optype/default.nix b/pkgs/development/python-modules/optype/default.nix
-index e810b2744f41..acf01ae469ba 100644
---- a/pkgs/development/python-modules/optype/default.nix
-+++ b/pkgs/development/python-modules/optype/default.nix
-@@ -2,9 +2,10 @@
-   lib,
+diff --git a/pkgs/development/python-modules/scipy-stubs/default.nix b/pkgs/development/python-modules/scipy-stubs/default.nix
+index 984c29e674e4..20f5438df541 100644
+--- a/pkgs/development/python-modules/scipy-stubs/default.nix
++++ b/pkgs/development/python-modules/scipy-stubs/default.nix
+@@ -3,27 +3,32 @@
    buildPythonPackage,
    fetchFromGitHub,
+   pythonOlder,
 -  hatchling,
 +  uv-build,
-   typing-extensions,
-   numpy,
-+  numpy-typing-compat,
-   beartype,
-   pytestCheckHook,
-   pythonOlder,
-@@ -12,20 +13,20 @@
+   optype,
+   scipy,
+ }:
  
  buildPythonPackage rec {
-   pname = "optype";
--  version = "0.13.1";
-+  version = "0.14.0";
+   pname = "scipy-stubs";
+-  version = "1.16.1.0";
++  version = "1.16.2.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jorenham";
-     repo = "optype";
+     owner = "scipy";
+     repo = "scipy-stubs";
      tag = "v${version}";
--    hash = "sha256-GhG2TR5FJgEXBXLyGTNQKFYtR2iZ0tLgZ9B0YL8SXu8=";
-+    hash = "sha256-0CE6dU4Vt3UP8ZfNcmP2Th7ixceCa0ItYUmNcEU7mgw=";
+-    hash = "sha256-KRwFQG1Nb+Kh9OpQCGtvUzQA0MHNEZnRlzSkpZCNxuw=";
++    hash = "sha256-cmX9uS055kHvmCmsILEyTxW0p9C8xfD3N7HPBVCmIVI=";
    };
  
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.9.0,<0.10.0" "uv_build"
++  '';
++
    disabled = pythonOlder "3.11";
  
    build-system = [
@@ -56,19 +57,3 @@ index e810b2744f41..acf01ae469ba 100644
    ];
  
    dependencies = [
-@@ -35,6 +36,7 @@ buildPythonPackage rec {
-   optional-dependencies = {
-     numpy = [
-       numpy
-+      numpy-typing-compat
-     ];
-   };
- 
-@@ -45,6 +47,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-     numpy
-+    numpy-typing-compat
-     beartype
-   ];
- 
