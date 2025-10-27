@@ -1,15 +1,27 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sage: Sagemath is failed to build
-Date: Mon, 27 Oct 2025 19:22:52 +0000
-Message-ID: <455853.closed.1761592972@nixpkgs.nixlore.dev>
-In-Reply-To: <455853@nixpkgs.nixlore.dev>
-References: <455853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] macvim: 181 -> 182
+Date: Mon, 27 Oct 2025 19:23:18 +0000
+Message-ID: <455760.rc2466825149@nixpkgs.nixlore.dev>
+In-Reply-To: <455760.patch.7076369fd7e9@nixpkgs.nixlore.dev>
+References: <455760@nixpkgs.nixlore.dev> <455760.patch.7076369fd7e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455853
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455760#discussion_r2466825149
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+> @@ -64,10 +61,35 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  patches = [
+> +    ./macvim.patch
+> +    # Xcode 26.0 sets *_DEPLOYMENT_TARGET env vars for all platforms in shell script build phases.
+> +    # This breaks invocations of clang in those phases, as they target the wrong platform.
+> +    # Note: The shell script build phase in question uses /bin/zsh.
+> +    # This also adds --jobs=1 to the shell script build phase invocation of `make` as running in
+> +    # parallel is causing the gvim.1 manpage to go missing.
+> +    ./macvim-xcode26.patch
+
+Is this upstreamable?
