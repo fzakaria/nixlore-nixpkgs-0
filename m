@@ -1,27 +1,56 @@
-From: "bingbongboink" <bingbongboink@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onscripter-en: reinit at 2025-06-08
-Date: Mon, 27 Oct 2025 17:41:59 +0000
-Message-ID: <456025.rc2466538157@nixpkgs.nixlore.dev>
-In-Reply-To: <456025.rc2466360520@nixpkgs.nixlore.dev>
-References: <456025@nixpkgs.nixlore.dev> <456025.rc2466360520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: Build with Python 3.12
+Date: Mon, 27 Oct 2025 17:42:10 +0000
+Message-ID: <455889.c3452560721@nixpkgs.nixlore.dev>
+In-Reply-To: <455889@nixpkgs.nixlore.dev>
+References: <455889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456025#discussion_r2466538157
-X-GitHub-Login: bingbongboink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#issuecomment-3452560721
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onscripter-en/package.nix b/pkgs/by-name/on/onscripter-en/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +  meta = {
-> +    homepage = "https://github.com/Galladite27/ONScripter-EN";
-> +    description = "Visual novel scripting engine, with support for English and Japanese.";
-> +    license = lib.licenses.gpl2;
-> +    mainProgram = "onscripter-en";
-> +    maintainers = with lib.maintainers; [
-> +      Freikugel
+## `nixpkgs-review` result
 
-Added commit to change maintainers list
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455889`
+Commit: `e73414dce1b45db6119eb6c25ab4760734f6e0fe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- ceph (ceph-dev)
+- ceph-client (ceph-client.client, ceph-client.dev, ceph-client.doc, ceph-client.lib, ceph-client.man, ceph-dev.client, ceph.client)
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib, libceph.client, libceph.dev, libceph.doc, libceph.lib, libceph.man)
+- ceph.man (ceph-dev.man)
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- ceph (ceph-dev)
+- ceph-client (ceph-client.client, ceph-client.dev, ceph-client.doc, ceph-client.lib, ceph-client.man, ceph-dev.client, ceph.client)
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib, libceph.client, libceph.dev, libceph.doc, libceph.lib, libceph.man)
+- ceph.man (ceph-dev.man)
+- qemu_full
+- qemu_full.doc
+- qemu_full.ga
