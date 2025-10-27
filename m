@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tclPackages: define tcl8Packages and tcl9Packages
-Date: Mon, 27 Oct 2025 11:45:57 +0000
-Message-ID: <433414.rc2465353050@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 13:10:59 +0000
+Message-ID: <433414.rc2465616599@nixpkgs.nixlore.dev>
 In-Reply-To: <433414.rc2433166112@nixpkgs.nixlore.dev>
 References: <433414@nixpkgs.nixlore.dev> <433414.rc2433166112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433414#discussion_r2465353050
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433414#discussion_r2465616599
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,12 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  tclPackages = recurseIntoAttrs (callPackage ./tcl-packages.nix { });
 > +  tclPackages = tcl8Packages;
 
-I agree, but how should `callPackage` select a set for "applications"?
-
-How about this?
-```nix
-{ lib
-, tclPackages ? tcl9Packages,
-, tcl9Packages
-}: null
-```
+I'm not sure I understand your question. [`recurseIntoAttrs`](https://noogle.dev/f/lib/recurseIntoAttrs)/[`dontRecurseIntoAttrs`](https://noogle.dev/f/lib/dontRecurseIntoAttrs) is just a hint for `nix search` / https://search.nixos.org / other tools. The package set is still available for use in nix code, it's just hidden from display in some places.
