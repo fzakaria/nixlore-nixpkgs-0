@@ -1,46 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6Packages.maplibre-native-qt: fix build with Qt 6.10
-Date: Mon, 27 Oct 2025 18:40:38 +0000
-Message-ID: <456271.patch.ad185452bcea@nixpkgs.nixlore.dev>
-In-Reply-To: <456271@nixpkgs.nixlore.dev>
-References: <456271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] aliases: clean up
+Date: Mon, 27 Oct 2025 18:45:21 +0000
+Message-ID: <456065.c3452796157@nixpkgs.nixlore.dev>
+In-Reply-To: <456065@nixpkgs.nixlore.dev>
+References: <456065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456271/commits/ad185452bceae94fbaf356cda44f462aaef33685
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#issuecomment-3452796157
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: aware70 <7832566+aware70@users.noreply.github.com>
----
- .../libraries/maplibre-native-qt/default.nix         | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+I’ve dropped the commit to add warnings to aliases that are new in 25.11, since that has the usual awkwardness relating to the overlapping support periods of unstable, stable, and oldstable.
 
-diff --git a/pkgs/development/libraries/maplibre-native-qt/default.nix b/pkgs/development/libraries/maplibre-native-qt/default.nix
-index 89230500a68f..3784356e6a2a 100644
---- a/pkgs/development/libraries/maplibre-native-qt/default.nix
-+++ b/pkgs/development/libraries/maplibre-native-qt/default.nix
-@@ -18,10 +18,22 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
-   };
- 
-+  postPatch = lib.optionals (lib.versionAtLeast qtlocation.version "6.10") ''
-+    # fix build with Qt 6.10
-+    # included in https://github.com/maplibre/maplibre-native-qt/pull/216
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'find_package(Qt''${QT_VERSION_MAJOR} COMPONENTS Location REQUIRED)' \
-+                     'find_package(Qt''${QT_VERSION_MAJOR} COMPONENTS Location LocationPrivate REQUIRED)'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-   ];
- 
-+  env.CXXFLAGS = toString [
-+    "-DQT_NO_USE_NODISCARD_FILE_OPEN"
-+  ];
-+
-   buildInputs = [
-     qtlocation
-   ];
+The only remaining decision is whether we want to go through a warning period for the long history of aliases from 25.05 and prior, or whether we’re okay making them throw immediately. I favour going straight to throws, because the replacements are already available in all supported versions, and it will result in much less churn when migrating things to structured aliases. We do already often add similar renames as throws from the get go. With structured aliases we’ll get an automatic transition through silent, warning, throw, and removal, so we won’t build up as big a backlog over time.
