@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.2.6 -> 1.52.0
-Date: Mon, 27 Oct 2025 09:48:36 +0000
-Message-ID: <455694.merged.1761558516@nixpkgs.nixlore.dev>
-In-Reply-To: <455694@nixpkgs.nixlore.dev>
-References: <455694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] various: lib usage improvements - prefer `removeAttrs` over `filterAttrs`
+Date: Mon, 27 Oct 2025 09:48:48 +0000
+Message-ID: <455787.rc2465030843@nixpkgs.nixlore.dev>
+In-Reply-To: <455787.r3382634142@nixpkgs.nixlore.dev>
+References: <455787@nixpkgs.nixlore.dev> <455787.r3382634142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455694
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787#discussion_r2465030843
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 153762f0567088ac90d6b6a0f8afa5ce4ec091a7.
+> diff --git a/nixos/modules/config/nix-flakes.nix b/nixos/modules/config/nix-flakes.nix
+> @@ -98,7 +98,11 @@ in
+>                        type = "path";
+>                        path = config.flake.outPath;
+>                      }
+> -                    // filterAttrs (n: _: n == "lastModified" || n == "rev" || n == "narHash") config.flake
+> +                    // removeAttrs config.flake [
+
+This is wrong. Logic inverted
