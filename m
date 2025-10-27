@@ -1,23 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] various: lib usage improvements - prefer `removeAttrs` over `filterAttrs`
-Date: Mon, 27 Oct 2025 10:08:12 +0000
-Message-ID: <455787.rc2465088314@nixpkgs.nixlore.dev>
-In-Reply-To: <455787.rc2465040512@nixpkgs.nixlore.dev>
-References: <455787@nixpkgs.nixlore.dev> <455787.rc2465040512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilinos: 12.12.1 -> 16.1.0
+Date: Mon, 27 Oct 2025 10:14:57 +0000
+Message-ID: <455656.c3450506977@nixpkgs.nixlore.dev>
+In-Reply-To: <455656@nixpkgs.nixlore.dev>
+References: <455656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787#discussion_r2465088314
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455656#issuecomment-3450506977
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -1246,7 +1246,7 @@ in
->  
->      boot.initrd.systemd.services =
->        let
-> -        devicesWithClevis = filterAttrs (device: _: (hasAttr device clevis.devices)) luks.devices;
-> +        devicesWithClevis = removeAttrs luks.devices (attrNames clevis.devices);
-
-Dropping for now
+As I said above, trilinos and xyce were both broken before this PR. So this is a strict improvement.
