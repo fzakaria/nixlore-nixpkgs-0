@@ -1,27 +1,75 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceph: Build with Python 3.12
-Date: Mon, 27 Oct 2025 23:27:37 +0000
-Message-ID: <455889.rc2467430523@nixpkgs.nixlore.dev>
-In-Reply-To: <455889.rc2465484458@nixpkgs.nixlore.dev>
-References: <455889@nixpkgs.nixlore.dev> <455889.rc2465484458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fetch{url,zip,git}: restructure with `lib.extendMkDerivation`
+Date: Mon, 27 Oct 2025 23:58:16 +0000
+Message-ID: <455994.c3453865171@nixpkgs.nixlore.dev>
+In-Reply-To: <455994@nixpkgs.nixlore.dev>
+References: <455994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#discussion_r2467430523
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994#issuecomment-3453865171
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/package.nix b/pkgs/by-name/ce/ceph/package.nix
-> @@ -205,12 +195,33 @@ let
-> [...]
-> +  # * The pinned RocksDB version commit, see comment on `rocksdb` in this file.
-> +  version = "19.2.3";
-> +
-> +  src = fetchurl {
-> +    url = "https://download.ceph.com/tarballs/ceph-${version}.tar.gz";
-> +    hash = "sha256-zlgp28C81SZbaFJ4yvQk4ZgYz4K/aZqtcISTO8LscSU=";
-> +  };
-> +
+## `nixpkgs-review` result
 
-Completely forgot, of course *patches* should be inherited too in exactly the same way, otherwise we won't be able to apply patches to the Python parts via *overrideAttrs* for testing either.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455994`
+Commit: `1ec0227cc062251c36140ef1e7c37b1cd1b370f1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 49 packages built:
+
+- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
+- tests.fetchFromBitbucket.withEncodedWhitespace
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromBitbucket.withoutWhitespace
+- tests.fetchFromGitHub.dumb-http-signed-tag
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.simple
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchPypiLegacy.fetchSimple
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchpatch2.decode
+- tests.fetchpatch2.fileWithApostrophe
+- tests.fetchpatch2.fileWithSpace
+- tests.fetchpatch2.full
+- tests.fetchpatch2.hunks
+- tests.fetchpatch2.relative
+- tests.fetchpatch2.simple
+- tests.fetchtorrent.http-link (tests.fetchtorrent.http-link-transmission)
+- tests.fetchtorrent.http-link-rqbit (tests.fetchtorrent.http-link-rqbit-flattened)
+- tests.fetchtorrent.http-link-rqbit-unflattened
+- tests.fetchtorrent.magnet-link (tests.fetchtorrent.magnet-link-transmission)
+- tests.fetchtorrent.magnet-link-rqbit (tests.fetchtorrent.magnet-link-rqbit-flattened)
+- tests.fetchtorrent.magnet-link-rqbit-unflattened
+- tests.fetchurl.header
+- tests.fetchzip.hiddenDir
+- tests.fetchzip.postFetch
+- tests.fetchzip.simple
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.testers.runCommand.bork
