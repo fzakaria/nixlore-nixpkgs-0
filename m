@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] limbo: rename to turso, 0.0.14 -> 0.3.2
-Date: Sun, 26 Oct 2025 21:09:05 +0000
-Message-ID: <453092.c3448926521@nixpkgs.nixlore.dev>
-In-Reply-To: <453092@nixpkgs.nixlore.dev>
-References: <453092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: patch trigger paths
+Date: Mon, 27 Oct 2025 08:36:59 +0000
+Message-ID: <453115.c3450069068@nixpkgs.nixlore.dev>
+In-Reply-To: <453115@nixpkgs.nixlore.dev>
+References: <453115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453092#issuecomment-3448926521
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453115#issuecomment-3450069068
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Naive question: have you considered naming the package `turso` instead of `tursodb`?
+`xdg-desktop-portal` build fails just by patching trigger paths? 
 
-The AUR package is named `turso`: https://aur.archlinux.org/packages/turso.
+CC @jtojnar
