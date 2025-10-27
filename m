@@ -1,37 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onionprobe: 1.4.0 -> 1.4.1
-Date: Mon, 27 Oct 2025 15:35:18 +0000
-Message-ID: <456229.patch.7a1ace52251e@nixpkgs.nixlore.dev>
-In-Reply-To: <456229@nixpkgs.nixlore.dev>
-References: <456229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kgraphviewer: fix build with CMake 4
+Date: Mon, 27 Oct 2025 15:36:25 +0000
+Message-ID: <456230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456229/commits/7a1ace52251ed62c153d5998c050ea5afd4ff0f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456230
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onionprobe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR is strongly based on https://github.com/NixOS/nixpkgs/pull/455240:
 
-diff --git a/pkgs/by-name/on/onionprobe/package.nix b/pkgs/by-name/on/onionprobe/package.nix
-index 9481ac247586..11a71b62bd4f 100644
---- a/pkgs/by-name/on/onionprobe/package.nix
-+++ b/pkgs/by-name/on/onionprobe/package.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "onionprobe";
--  version = "1.4.0";
-+  version = "1.4.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-rjExMm1mkoeRiv+aNuC6Ieo0/X5sbsjuSiAHcnQxjFo=";
-+    sha256 = "sha256-RcEsiYKeNEQil0qp1WzGU9HiCi8iXnPuGK65lcpHor4=";
-   };
- 
-   build-system = with python3Packages; [
+- https://github.com/NixOS/nixpkgs/issues/445447
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+    - Ensure `nix run .#kgraphviewer` is not complete nonsense.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456230
+base-commit: ccbc00e14d0959a18b4063972c3a07df94c272f9
