@@ -1,8 +1,8 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.1 -> 2.32.2
-Date: Mon, 27 Oct 2025 23:00:58 +0000
-Message-ID: <456306.closed.1761606058@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 23:01:04 +0000
+Message-ID: <456306.reopened.1761606064@nixpkgs.nixlore.dev>
 In-Reply-To: <456306@nixpkgs.nixlore.dev>
 References: <456306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
