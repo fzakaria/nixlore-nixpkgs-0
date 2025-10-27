@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vgmtools: 0.1-unstable-2025-08-20 -> 0.1-unstable-2025-10-22
-Date: Mon, 27 Oct 2025 20:28:59 +0000
-Message-ID: <455399.r3385348972@nixpkgs.nixlore.dev>
-In-Reply-To: <455399@nixpkgs.nixlore.dev>
-References: <455399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 4.137 -> 4.151
+Date: Mon, 27 Oct 2025 20:29:36 +0000
+Message-ID: <455411.r3385351241@nixpkgs.nixlore.dev>
+In-Reply-To: <455411@nixpkgs.nixlore.dev>
+References: <455411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455399#pullrequestreview-3385348972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455411#pullrequestreview-3385351241
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
