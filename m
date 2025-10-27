@@ -1,55 +1,78 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scion: 0.12.0 -> 0.12.0-unstable-2025-10-13
-Date: Mon, 27 Oct 2025 19:07:29 +0000
-Message-ID: <456277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scion: 0.12.0 -> 0.12.0-unstable-2025-10-13
+Date: Mon, 27 Oct 2025 19:07:30 +0000
+Message-ID: <456277.patch.e2a3a60636ee@nixpkgs.nixlore.dev>
+In-Reply-To: <456277@nixpkgs.nixlore.dev>
+References: <456277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456277/commits/e2a3a60636eece5837e1cb84e9f98dfb9b2a267c
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest tag is pretty old (from 2024), but upstream is being regularly updated.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sc/scion/package.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456277
-base-commit: f563fb5254c62e2486e6ead16d0e4af026496799
+diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+index cad28b77aa4f..f8017959b3c5 100644
+--- a/pkgs/by-name/sc/scion/package.nix
++++ b/pkgs/by-name/sc/scion/package.nix
+@@ -7,23 +7,23 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "scion";
+-
+-  version = "0.12.0";
++  version = "0.12.0-unstable-2025-10-13";
+ 
+   src = fetchFromGitHub {
+     owner = "scionproto";
+     repo = "scion";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-J51GIQQhS623wFUU5dI/TwT2rkDH69518lpdCLZ/iM0=";
++    rev = "6787965828cd69474da8b8da0473ffe975846bde";
++    hash = "sha256-d9pfTIO/7lN6A6UN4zR8uX4kNjDRc4MMzXJKv82d584=";
+   };
+ 
+-  vendorHash = "sha256-Ew/hQM8uhaM89sCcPKUBbiGukDq3h5x+KID3w/8BDHg=";
++  vendorHash = "sha256-vD06FX1H2PyjzJ+2WydPiVSXKlP8ylWE4z1DMoiW8SY=";
+ 
+   excludedPackages = [
+     "acceptance"
+     "demo"
+     "tools"
+     "pkg/private/xtest/graphupdater"
++    "private/underlay/ebpf"
+   ];
+ 
+   postInstall = ''
+@@ -36,15 +36,25 @@ buildGoModule (finalAttrs: {
+     set -e
+   '';
+ 
++  preCheck = ''
++    # Otherwise checks fail with `panic: open /etc/protocols: operation not permitted` when sandboxing is enabled on Darwin
++    # https://github.com/NixOS/nixpkgs/pull/381645#issuecomment-2656211797
++    substituteInPlace vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go \
++      --replace-fail '!os.IsNotExist(err)' '!os.IsNotExist(err) && !os.IsPermission(err)'
++  '';
++
+   doCheck = true;
+ 
++  # Allow network access during tests on Darwin/macOS
++  __darwinAllowLocalNetworking = true;
++
+   tags = [ "sqlite_mattn" ];
+ 
+   passthru = {
+     tests = {
+       inherit (nixosTests) scion-freestanding-deployment;
+     };
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+   };
+ 
+   meta = {
