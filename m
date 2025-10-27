@@ -1,31 +1,52 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixosTests.bittorrent: drop redundant `environment.systemPackages`
-Date: Mon, 27 Oct 2025 02:00:42 +0000
-Message-ID: <456060.patch.548659bd0605@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] fetchtorrent: use Transmission 4
+Date: Mon, 27 Oct 2025 02:00:43 +0000
+Message-ID: <456060.patch.f8b2fc54c895@nixpkgs.nixlore.dev>
 In-Reply-To: <456060@nixpkgs.nixlore.dev>
 References: <456060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456060/commits/548659bd060582b4c8365477ae124468329e3643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456060/commits/f8b2fc54c895eb878816e7cb27bdbf3512fd3a87
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Transmission module adds the package automatically.
+I don’t know why setting `--config-dir` breaks the finish script
+with Transmission 4, but I don’t really feel like spending more
+time investigating than I already did. It does still respect the
+passed settings, since we were passing the default location anyway.
 ---
- nixos/tests/bittorrent.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/build-support/fetchtorrent/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/bittorrent.nix b/nixos/tests/bittorrent.nix
-index cf7b977223d4..11758605a4eb 100644
---- a/nixos/tests/bittorrent.nix
-+++ b/nixos/tests/bittorrent.nix
-@@ -23,7 +23,6 @@ let
-   transmissionConfig =
-     { pkgs, ... }:
-     {
--      environment.systemPackages = [ pkgs.transmission_3 ];
-       services.transmission = {
-         enable = true;
-         settings = {
+diff --git a/pkgs/build-support/fetchtorrent/default.nix b/pkgs/build-support/fetchtorrent/default.nix
+index 5848c3e25f00..d3828602594e 100644
+--- a/pkgs/build-support/fetchtorrent/default.nix
++++ b/pkgs/build-support/fetchtorrent/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   runCommand,
+-  transmission_3_noSystemd,
++  transmission_4,
+   rqbit,
+   writeShellScript,
+   formats,
+@@ -97,7 +97,7 @@ runCommand name
+     ]
+     ++ (
+       if (backend == "transmission") then
+-        [ transmission_3_noSystemd ]
++        [ transmission_4 ]
+       else if (backend == "rqbit") then
+         [ rqbit ]
+       else
+@@ -132,7 +132,6 @@ runCommand name
+             --portmap \
+             --finish ${transmissionFinishScript} \
+             --download-dir "$downloadedDirectory" \
+-            --config-dir "$HOME"/.config/transmission \
+             "$url"
+       ''
+     else
