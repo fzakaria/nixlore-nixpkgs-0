@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchFromGitHub: take `passthru` and avoid arbitrary arguments overwriting
-Date: Mon, 27 Oct 2025 16:18:59 +0000
-Message-ID: <456219.c3452159405@nixpkgs.nixlore.dev>
-In-Reply-To: <456219@nixpkgs.nixlore.dev>
-References: <456219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.328 -> 0.0.351
+Date: Mon, 27 Oct 2025 16:20:57 +0000
+Message-ID: <456208.r3384380699@nixpkgs.nixlore.dev>
+In-Reply-To: <456208@nixpkgs.nixlore.dev>
+References: <456208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456219#issuecomment-3452159405
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456208#pullrequestreview-3384380699
+X-GitHub-Login: dbreyfogle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~The CI seems to count the rebuilds according to `<pkg>.drvPath`. Since they are FOD, the `<pkg>.outPath` won't get changed.~
+Approved.
 
-Update: I checked out the wrong branch, and will look again.
+Reviewed-by: dbreyfogle <dbreyfogle@users.noreply.github.com>
