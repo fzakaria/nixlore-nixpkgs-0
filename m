@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starlark: 0-unstable-2025-09-06 -> 0-unstable-2025-10-24
-Date: Mon, 27 Oct 2025 21:01:46 +0000
-Message-ID: <456038.merged.1761598906@nixpkgs.nixlore.dev>
-In-Reply-To: <456038@nixpkgs.nixlore.dev>
-References: <456038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] superTuxKart: 1.4 -> 1.5
+Date: Mon, 27 Oct 2025 21:02:21 +0000
+Message-ID: <455861.c3453327153@nixpkgs.nixlore.dev>
+In-Reply-To: <455861@nixpkgs.nixlore.dev>
+References: <455861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456038
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455861#issuecomment-3453327153
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 405463fa5001a3ed680d0ed5dcf74edc9c5d0b3a.
+Thank you @Yarny0 and @peterhoeg for your reviews!
+
+- I will put the license change to the beginning with an appropriate commit message.
+- The author name is inconsistent because I did one commit via the GitHub website. It's fine for me, when the names differ, but can avoid it in the future to avoid confusion.
+- Regarding the description: I copied it from the official [website](https://supertuxkart.net/Discover). I also thought that the "our aim" part wouldn't really fit here. I will redescribe it. I thought that the descriptions should come from upstream when possible.
