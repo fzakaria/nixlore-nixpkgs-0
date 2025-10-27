@@ -1,19 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bicpl: unstable-2024-05-14 -> 0-unstable-2025-10-24
-Date: Mon, 27 Oct 2025 08:05:45 +0000
-Message-ID: <453316.r3382224220@nixpkgs.nixlore.dev>
-In-Reply-To: <453316@nixpkgs.nixlore.dev>
-References: <453316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: fix broken features by extracting details from upstream build
+Date: Mon, 27 Oct 2025 08:08:16 +0000
+Message-ID: <453530.c3449980744@nixpkgs.nixlore.dev>
+In-Reply-To: <453530@nixpkgs.nixlore.dev>
+References: <453530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453316#pullrequestreview-3382224220
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453530#issuecomment-3449980744
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Unfortunately, (likely after seeing this), the next version has made the upstream binaries very non-free, see https://github.com/jixxed/ed-odyssey-materials-helper/releases/tag/3.0.8 and https://github.com/jixxed/ed-odyssey-materials-helper/blob/3.0.8/EULA.MD which prohibits extracting data from the binaries.
 
-LGTM
+That means this package will always be slightly broken, unless we switch to just using the binary releases (which also has problems, e.g. https://github.com/NixOS/nixpkgs/pull/389035#issuecomment-2752432416)
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+I'm closing this PR.
