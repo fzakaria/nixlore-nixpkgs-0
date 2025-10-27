@@ -1,56 +1,124 @@
 From: "Ivet Galabova" <galabovaa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] update highs to 1.12.0
-Date: Mon, 27 Oct 2025 11:09:24 +0000
-Message-ID: <456159.patch.e3c360ecfa7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] added galabovaa to maintainer list
+Date: Mon, 27 Oct 2025 11:09:25 +0000
+Message-ID: <456159.patch.8725d57c2533@nixpkgs.nixlore.dev>
 In-Reply-To: <456159@nixpkgs.nixlore.dev>
 References: <456159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456159/commits/e3c360ecfa7c6c4d3b095ce47d84d35996ce68ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456159/commits/8725d57c2533f7aa99d1867fe820cb558739b926
 X-GitHub-Login: galabovaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hi/highs/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ maintainers/maintainer-list.nix   |  6 +++
+ nixpkgs.sln                       | 65 +++++++++++++++++++++++++++++++
+ pkgs/by-name/hi/highs/package.nix |  5 ++-
+ 3 files changed, 75 insertions(+), 1 deletion(-)
+ create mode 100644 nixpkgs.sln
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 22b41192bc54..3b9a47c508b6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9092,6 +9092,12 @@
+     githubId = 7047019;
+     name = "Florent Becker";
+   };
++  galabovaa = {
++    name = "Ivet Galabova";
++    email = "galabovaa@gmail.com";
++    github = "galabovaa";
++    githubId = 4016566;
++  };
+   galagora = {
+     email = "lightningstrikeiv@gmail.com";
+     github = "Galagora";
+diff --git a/nixpkgs.sln b/nixpkgs.sln
+new file mode 100644
+index 000000000000..bc9035d25659
+--- /dev/null
++++ b/nixpkgs.sln
+@@ -0,0 +1,65 @@
++Microsoft Visual Studio Solution File, Format Version 12.00
++# Visual Studio Version 17
++VisualStudioVersion = 17.5.2.0
++MinimumVisualStudioVersion = 10.0.40219.1
++Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pkgs", "pkgs", "{9D04EDA7-9286-9C38-2C42-87A0303CF8B9}"
++EndProject
++Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{DDF7983D-6D5A-660E-1A27-8AC4F9FD99ED}"
++EndProject
++Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "dotnet", "dotnet", "{53ADB790-70B0-C00D-1F85-9B5DF724B58A}"
++EndProject
++Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "use-dotnet-from-env", "use-dotnet-from-env", "{ADD217BA-2010-4CC1-9B8C-89D070A70937}"
++EndProject
++Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "pkgs\test\dotnet\use-dotnet-from-env\src\Application.csproj", "{62F5FF4E-030E-8F02-BFDB-AB5687521543}"
++EndProject
++Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "structured-attrs", "structured-attrs", "{AF5C291F-FD37-A03D-E7F3-2CABE29DF678}"
++EndProject
++Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "pkgs\test\dotnet\structured-attrs\src\Application.csproj", "{5488811D-DD35-36B0-7CC5-8CE2DD25837C}"
++EndProject
++Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "project-references", "project-references", "{64563709-CE38-C13A-9BB5-B1654223B22C}"
++EndProject
++Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "pkgs\test\dotnet\project-references\application\Application.csproj", "{568C8186-3212-08EB-5F57-83955DDC6DAC}"
++EndProject
++Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Library", "pkgs\test\dotnet\project-references\library\Library.csproj", "{6817B29B-0C3D-D32B-5591-FD54DD6B9CB6}"
++EndProject
++Global
++	GlobalSection(SolutionConfigurationPlatforms) = preSolution
++		Debug|Any CPU = Debug|Any CPU
++		Release|Any CPU = Release|Any CPU
++	EndGlobalSection
++	GlobalSection(ProjectConfigurationPlatforms) = postSolution
++		{62F5FF4E-030E-8F02-BFDB-AB5687521543}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
++		{62F5FF4E-030E-8F02-BFDB-AB5687521543}.Debug|Any CPU.Build.0 = Debug|Any CPU
++		{62F5FF4E-030E-8F02-BFDB-AB5687521543}.Release|Any CPU.ActiveCfg = Release|Any CPU
++		{62F5FF4E-030E-8F02-BFDB-AB5687521543}.Release|Any CPU.Build.0 = Release|Any CPU
++		{5488811D-DD35-36B0-7CC5-8CE2DD25837C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
++		{5488811D-DD35-36B0-7CC5-8CE2DD25837C}.Debug|Any CPU.Build.0 = Debug|Any CPU
++		{5488811D-DD35-36B0-7CC5-8CE2DD25837C}.Release|Any CPU.ActiveCfg = Release|Any CPU
++		{5488811D-DD35-36B0-7CC5-8CE2DD25837C}.Release|Any CPU.Build.0 = Release|Any CPU
++		{568C8186-3212-08EB-5F57-83955DDC6DAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
++		{568C8186-3212-08EB-5F57-83955DDC6DAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
++		{568C8186-3212-08EB-5F57-83955DDC6DAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
++		{568C8186-3212-08EB-5F57-83955DDC6DAC}.Release|Any CPU.Build.0 = Release|Any CPU
++		{6817B29B-0C3D-D32B-5591-FD54DD6B9CB6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
++		{6817B29B-0C3D-D32B-5591-FD54DD6B9CB6}.Debug|Any CPU.Build.0 = Debug|Any CPU
++		{6817B29B-0C3D-D32B-5591-FD54DD6B9CB6}.Release|Any CPU.ActiveCfg = Release|Any CPU
++		{6817B29B-0C3D-D32B-5591-FD54DD6B9CB6}.Release|Any CPU.Build.0 = Release|Any CPU
++	EndGlobalSection
++	GlobalSection(SolutionProperties) = preSolution
++		HideSolutionNode = FALSE
++	EndGlobalSection
++	GlobalSection(NestedProjects) = preSolution
++		{DDF7983D-6D5A-660E-1A27-8AC4F9FD99ED} = {9D04EDA7-9286-9C38-2C42-87A0303CF8B9}
++		{53ADB790-70B0-C00D-1F85-9B5DF724B58A} = {DDF7983D-6D5A-660E-1A27-8AC4F9FD99ED}
++		{ADD217BA-2010-4CC1-9B8C-89D070A70937} = {53ADB790-70B0-C00D-1F85-9B5DF724B58A}
++		{62F5FF4E-030E-8F02-BFDB-AB5687521543} = {ADD217BA-2010-4CC1-9B8C-89D070A70937}
++		{AF5C291F-FD37-A03D-E7F3-2CABE29DF678} = {53ADB790-70B0-C00D-1F85-9B5DF724B58A}
++		{5488811D-DD35-36B0-7CC5-8CE2DD25837C} = {AF5C291F-FD37-A03D-E7F3-2CABE29DF678}
++		{64563709-CE38-C13A-9BB5-B1654223B22C} = {53ADB790-70B0-C00D-1F85-9B5DF724B58A}
++		{568C8186-3212-08EB-5F57-83955DDC6DAC} = {64563709-CE38-C13A-9BB5-B1654223B22C}
++		{6817B29B-0C3D-D32B-5591-FD54DD6B9CB6} = {64563709-CE38-C13A-9BB5-B1654223B22C}
++	EndGlobalSection
++	GlobalSection(ExtensibilityGlobals) = postSolution
++		SolutionGuid = {0F8D8478-1441-4B1B-A80E-EE977F5E4B6B}
++	EndGlobalSection
++EndGlobal
 diff --git a/pkgs/by-name/hi/highs/package.nix b/pkgs/by-name/hi/highs/package.nix
-index 60bdf77d2e81..4f0172171aa5 100644
+index 4f0172171aa5..de05d314776b 100644
 --- a/pkgs/by-name/hi/highs/package.nix
 +++ b/pkgs/by-name/hi/highs/package.nix
-@@ -8,23 +8,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "highs";
--  version = "1.10.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "ERGO-Code";
-     repo = "HiGHS";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-CzHE2d0CtScexdIw95zHKY1Ao8xFodtfSNNkM6dNCac=";
-+    hash = "sha256-FRiYtbl1kWEkHHEIIOpefC9UdusmJKl6UmP3dKRkAXA=";
-   };
- 
--  # CMake Error in CMakeLists.txt:
--  #   Imported target "highs::highs" includes non-existent path
--  #     "/include"
--  #   in its INTERFACE_INCLUDE_DIRECTORIES.
--  postPatch = ''
--    sed -i "/CMAKE_CUDA_PATH/d" src/CMakeLists.txt
--  '';
--
-   strictDeps = true;
- 
-   outputs = [ "out" ];
-@@ -48,6 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -40,6 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
      license = licenses.mit;
      platforms = platforms.all;
      mainProgram = "highs";
--    maintainers = with maintainers; [ silky ];
-+    maintainers = with maintainers; [ galabovaa silky ];
+-    maintainers = with maintainers; [ galabovaa silky ];
++    maintainers = with maintainers; [
++      galabovaa
++      silky
++    ];
    };
  })
