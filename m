@@ -1,39 +1,32 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: improve docs for 'lib.attrsets.recursiveUpdateUntil'
-Date: Mon, 27 Oct 2025 12:39:07 +0000
-Message-ID: <454140.rc2465499711@nixpkgs.nixlore.dev>
-In-Reply-To: <454140.rc2448727843@nixpkgs.nixlore.dev>
-References: <454140@nixpkgs.nixlore.dev> <454140.rc2448727843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: add ROCm support
+Date: Mon, 27 Oct 2025 13:20:49 +0000
+Message-ID: <454399.rc2465650728@nixpkgs.nixlore.dev>
+In-Reply-To: <454399.rc2463168444@nixpkgs.nixlore.dev>
+References: <454399@nixpkgs.nixlore.dev> <454399.rc2463168444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454140#discussion_r2465499711
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454399#discussion_r2465650728
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1628,26 +1628,29 @@ rec {
-> [...]
->      # Inputs
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+> @@ -283,6 +283,11 @@ let
+>      else
+>        "cairo-gtk3${lib.optionalString waylandSupport "-wayland"}";
 >  
->      `pred`
->  
-> -    : Predicate, taking the path to the current attribute as a list of strings for attribute names, and the two values at that path from the original arguments.
-> +    : Predicate function (`path -> lhs -> rhs -> Bool`)
-> +
-> +      taking the path to the current attribute as a list of strings for attribute names, and the two values at that path from the original arguments.
+> +  onnxruntime' = onnxruntime.override {
+> +    # Disable ROCm GPU support for onnxruntime in firefox due to security concerns
 
-Hm your suggestion is quite formal and mathematical, which might not fit the style of nixpkgs documentation or be accessible to all users.
+Firefox uses a dedicated [inference content process](https://firefox-source-docs.mozilla.org/dom/ipc/process_model.html#inference-content), so that it can crash all by itself (e.g. due to oom), if need be.
 
-I would leave some formals out. for example:
+The current inference process only uses CPU/SIMD features. This will change with the upcoming [speech recognition](https://bugzilla.mozilla.org/show_bug.cgi?id=1940906) feature. There will likely be a (separate?) [`HWInference` process](https://phabricator.services.mozilla.com/D268417) with access to the GPU and other accelerators.
 
-```
-      lib.lists.hasPrefix subpath path && subpath != path ->
-        !pred subpath (getAttrFromPath subpath lhs) (getAttrFromPath subpath rhs)
-```
+> This process will also be used for tasks unrelated to speech recognition:
+ONNX Runtime (for non-LLM type inference) and `llama.cpp` (for LLM-type
+inference) will be taught to run inside the `HWInference` process, to be able to
+use hardware acceleration.
 
-users can usually infer this from the examples. The same for  "same as `getAttrFromPath path lhs`"?
-I appreciate the depth; but i also try to strike a balance between docs accessibility and formal correctness.
-
-What do you think about keeping the core explanation but omitting these specifics?
+I think shipping onnxruntime with accelerator support is therefore only a question of when, not if, so we might as well ship it now.
