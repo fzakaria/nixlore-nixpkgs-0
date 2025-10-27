@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.fcitx5-unikey: 5.1.7 -> 5.1.8
-Date: Mon, 27 Oct 2025 12:36:38 +0000
-Message-ID: <456188.patch.c2d40211ed60@nixpkgs.nixlore.dev>
-In-Reply-To: <456188@nixpkgs.nixlore.dev>
-References: <456188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trzsz-ssh: 0.1.22 -> 0.1.23
+Date: Mon, 27 Oct 2025 12:37:42 +0000
+Message-ID: <456170.merged.1761568662@nixpkgs.nixlore.dev>
+In-Reply-To: <456170@nixpkgs.nixlore.dev>
+References: <456170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456188/commits/c2d40211ed60d21f25688317116fa379a5171b78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456170
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-index f1d4f6523e43..991536fe2146 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-unikey";
--  version = "5.1.7";
-+  version = "5.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-unikey";
-     rev = version;
--    hash = "sha256-ve+vu/bK3GYgjn9KxuOsFZFi9eymi1TFlzUHu4fJAkk=";
-+    hash = "sha256-Yeyk6c4bjsxTi8DvRBGip/gayKaOvO6R5PGYkc0uUdk=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as de8ea5f9875910ba7f560212768461c16a5fbde3.
