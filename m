@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retool: 2.4.3 -> 2.4.4
-Date: Mon, 27 Oct 2025 12:03:43 +0000
-Message-ID: <456087.merged.1761566623@nixpkgs.nixlore.dev>
-In-Reply-To: <456087@nixpkgs.nixlore.dev>
-References: <456087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] aliases: clean up
+Date: Mon, 27 Oct 2025 12:03:54 +0000
+Message-ID: <456065.rc2465400967@nixpkgs.nixlore.dev>
+In-Reply-To: <456065.patch.fbf01f54b175@nixpkgs.nixlore.dev>
+References: <456065@nixpkgs.nixlore.dev> <456065.patch.fbf01f54b175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456087
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#discussion_r2465400967
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b48fdaf267b0231e1a601c8f2e596ed110c1fce5.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -207,6 +207,9 @@ let
+>        itinerary # added 2025-07-04
+>        libquotient # added 2025-07-04
+>        ;
+> +
+> +    kalendar = throw ""; # Added 2023-08-24
+> +    kexi = throw ""; # Added 2025-08-21
+
+I'm confused about these - why empty throws?
