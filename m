@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vendion" <vendion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mat2: 0.13.5 -> 0.14.0
-Date: Mon, 27 Oct 2025 17:48:20 +0000
-Message-ID: <455074.merged.1761587300@nixpkgs.nixlore.dev>
-In-Reply-To: <455074@nixpkgs.nixlore.dev>
-References: <455074@nixpkgs.nixlore.dev>
+Subject: Re: systemd bootloop bug which could brick some devices
+Date: Mon, 27 Oct 2025 19:14:44 +0000
+Message-ID: <455398.c3452902151@nixpkgs.nixlore.dev>
+In-Reply-To: <455398@nixpkgs.nixlore.dev>
+References: <455398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455074
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455398#issuecomment-3452902151
+X-GitHub-Login: vendion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97718d275b0aa1b2e7a1e4f4c181c2f46aa07e7d.
+@jzw2 That sounds exactly like what I experienced. I'm running a Lenovo ThinkPad P50 in UEFI mode and systemd-boot so it definitely falls under the "older UEFI" category.
