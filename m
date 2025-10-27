@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] oidentd: add h7x4 to meta.maintainers
-Date: Mon, 27 Oct 2025 08:27:25 +0000
-Message-ID: <456126.patch.7d4b55271a3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] oidentd: add meta.changelog
+Date: Mon, 27 Oct 2025 08:27:26 +0000
+Message-ID: <456126.patch.189a8db6fd7b@nixpkgs.nixlore.dev>
 In-Reply-To: <456126@nixpkgs.nixlore.dev>
 References: <456126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456126/commits/7d4b55271a3eb15ff2a9eb3cece2236ef8f5b87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456126/commits/189a8db6fd7b8ff1a261abd6569662694abc4532
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/oi/oidentd/package.nix b/pkgs/by-name/oi/oidentd/package.nix
-index 4f3745e2851a..5cb76dfb1516 100644
+index 5cb76dfb1516..554e8e90826a 100644
 --- a/pkgs/by-name/oi/oidentd/package.nix
 +++ b/pkgs/by-name/oi/oidentd/package.nix
-@@ -25,5 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Configurable Ident protocol server";
+     mainProgram = "oidentd";
      homepage = "https://oidentd.janikrabe.com/";
++    changelog = "https://github.com/janikrabe/oidentd/blob/${finalAttrs.version}/NEWS";
      license = lib.licenses.gpl2Only;
      platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ h7x4 ];
-   };
- })
+     maintainers = with lib.maintainers; [ h7x4 ];
