@@ -1,15 +1,15 @@
-From: "THS-on" <THS-on@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdk: enable crypto support
-Date: Mon, 27 Oct 2025 07:46:56 +0000
-Message-ID: <455199.c3449914765@nixpkgs.nixlore.dev>
-In-Reply-To: <455199@nixpkgs.nixlore.dev>
-References: <455199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: fix build on Darwin by preferring frameworks
+Date: Mon, 27 Oct 2025 07:57:56 +0000
+Message-ID: <455458.merged.1761551876@nixpkgs.nixlore.dev>
+In-Reply-To: <455458@nixpkgs.nixlore.dev>
+References: <455458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455199#issuecomment-3449914765
-X-GitHub-Login: THS-on
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455458
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 can you have a look at this PR?
+Merged into master as 6ee182fb2f33734b12465312edf795e75dadc901.
