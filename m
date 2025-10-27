@@ -1,19 +1,17 @@
-From: "ParsaNobahari" <ParsaNobahari@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2rayn: 7.14.4 -> 7.15.7
-Date: Sun, 26 Oct 2025 17:09:19 +0000
-Message-ID: <442807.r3381224973@nixpkgs.nixlore.dev>
-In-Reply-To: <442807@nixpkgs.nixlore.dev>
-References: <442807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ghidra-extensions.findcrypt: 3.0.5 -> 3.1.2
+Date: Mon, 27 Oct 2025 14:40:13 +0000
+Message-ID: <442699.r3383872070@nixpkgs.nixlore.dev>
+In-Reply-To: <442699@nixpkgs.nixlore.dev>
+References: <442699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442807#pullrequestreview-3381224973
-X-GitHub-Login: ParsaNobahari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442699#pullrequestreview-3383872070
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I checked it with nixpkgs-review so you can check that box too.
-works fine.
-just do what I mentioned in the comment I left  and it's good to go!
+Reviewed-by: vringar <vringar@users.noreply.github.com>
