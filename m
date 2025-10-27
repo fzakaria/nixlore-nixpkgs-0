@@ -1,72 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.26.1 -> 0.26.2
-Date: Mon, 27 Oct 2025 20:59:19 +0000
-Message-ID: <456213.c3453309754@nixpkgs.nixlore.dev>
-In-Reply-To: <456213@nixpkgs.nixlore.dev>
-References: <456213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghc: provide JavaScript CPP command for ghcjs build
+Date: Mon, 27 Oct 2025 21:01:52 +0000
+Message-ID: <456260.rc2467081698@nixpkgs.nixlore.dev>
+In-Reply-To: <456260.patch.44f1db823f47@nixpkgs.nixlore.dev>
+References: <456260@nixpkgs.nixlore.dev> <456260.patch.44f1db823f47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456213#issuecomment-3453309754
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456260#discussion_r2467081698
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -859,6 +859,12 @@ stdenv.mkDerivation (
+>        ghc-settings-edit "$settingsFile" \
+>        "windres command" "${toolPath "windres" installCC}"
+>      ''
+> +    + lib.optionalString stdenv.targetPlatform.isGhcjs ''
+> +      ghc-settings-edit "$settingsFile" \
+> +        "JavaScript CPP command" "${toolPath "cc" installCC}"
+> +      ghc-settings-edit "$settingsFile" \
+> +        "JavaScript CPP flags" "-E"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+        "JavaScript CPP flags" "-E"
+```
 
-Command: `nixpkgs-review pr 456213`
-Commit: `c4b3c6439e556847a764a23d08ed673b9efde18c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python312Packages.rerun-sdk
-- python312Packages.rerun-sdk.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- rerun
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python312Packages.rerun-sdk
-- python312Packages.rerun-sdk.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- rerun
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- python312Packages.rerun-sdk
-- python312Packages.rerun-sdk.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- rerun
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- python312Packages.rerun-sdk
-- python312Packages.rerun-sdk.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- rerun
+treefmt rightly complains about trailing whitespace here
