@@ -1,16 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
-Date: Sun, 26 Oct 2025 21:49:56 +0000
-Message-ID: <451447.c3448949206@nixpkgs.nixlore.dev>
-In-Reply-To: <451447@nixpkgs.nixlore.dev>
-References: <451447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.virtualboxGuestAdditions: Add depmod config
+Date: Mon, 27 Oct 2025 08:03:47 +0000
+Message-ID: <451212.merged.1761552227@nixpkgs.nixlore.dev>
+In-Reply-To: <451212@nixpkgs.nixlore.dev>
+References: <451212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#issuecomment-3448949206
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451212
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cloudcompare was fixed by https://github.com/NixOS/nixpkgs/pull/454578
-python3Packages.uqbar was fixed by https://github.com/NixOS/nixpkgs/pull/451495
+Merged into master as c4fe9d3548fb62920383f5425f5c1a7348ede8e0.
