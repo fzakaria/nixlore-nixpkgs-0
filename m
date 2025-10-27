@@ -1,19 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Reapply "splice.nix: make pkgs splicedPackages"
-Date: Mon, 27 Oct 2025 19:52:20 +0000
-Message-ID: <456138.c3453053086@nixpkgs.nixlore.dev>
-In-Reply-To: <456138@nixpkgs.nixlore.dev>
-References: <456138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic: disable libcosmicAppHook includeSettings by default
+Date: Mon, 27 Oct 2025 19:52:57 +0000
+Message-ID: <456211.c3453055097@nixpkgs.nixlore.dev>
+In-Reply-To: <456211@nixpkgs.nixlore.dev>
+References: <456211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138#issuecomment-3453053086
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456211#issuecomment-3453055097
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Dropping `stdenv/native` along the way, which was broken right now anyway - and causes infinite recursions through these `nativeTools` & co. arguments.
-> 
-> The changes here wouldn’t cause that without the `__splicedPackages` in `all-packages.nix`, right?
+## `nixpkgs-review` result
 
-That's what I thought at first, but it doesn't seem to be the case, no, at least when I tried this morning. OTOH, I had received confusingly different results from time to time, so I'm not really trusting myself to always hold this correctly. I will test and confirm it again, but my current idea is that this is indeed already required for the actual reapply.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456211`
+Commit: `0ccbbb55dfdf3a77fea5145c3c5633df45f1ed1a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cosmic-applibrary
+- nixpkgs-manual
