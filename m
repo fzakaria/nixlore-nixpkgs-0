@@ -1,48 +1,32 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] jdk8: 8u442-b06 -> 8u472-b08
-Date: Mon, 27 Oct 2025 12:17:56 +0000
-Message-ID: <456181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jdk8: 8u442-b06 -> 8u462-b08
+Date: Mon, 27 Oct 2025 12:17:57 +0000
+Message-ID: <456181.patch.efe628c0970a@nixpkgs.nixlore.dev>
+In-Reply-To: <456181@nixpkgs.nixlore.dev>
+References: <456181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456181/commits/efe628c0970ab7c95951e3063592a6715f7460fe
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #406572 and #455435
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit a4624b1d1ad7ef909484b09638dac837a03d6c99)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/456181
-base-commit: c9c58326ed2e9a913d3e53bbb25e1c01303109a8
+ pkgs/development/compilers/openjdk/8/source.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/8/source.json b/pkgs/development/compilers/openjdk/8/source.json
+index 70986db98119..ba66b2d05b20 100644
+--- a/pkgs/development/compilers/openjdk/8/source.json
++++ b/pkgs/development/compilers/openjdk/8/source.json
+@@ -1,6 +1,6 @@
+ {
+-  "hash": "sha256-y+YFPDSkPopIi0++rTwf2fsehzBdW1eR3tEWGGV5Yqk=",
++  "hash": "sha256-CQZKhDojo+a4vZsIzRM/KoUfR17LedQYBWCRJxDFJUM=",
+   "owner": "openjdk",
+   "repo": "jdk8u",
+-  "rev": "refs/tags/jdk8u442-b06"
++  "rev": "refs/tags/jdk8u462-b08"
+ }
