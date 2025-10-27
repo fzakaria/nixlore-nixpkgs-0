@@ -1,24 +1,23 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmymoney: fix build for Qt 6.10
-Date: Mon, 27 Oct 2025 10:01:51 +0000
-Message-ID: <456023.rc2465069679@nixpkgs.nixlore.dev>
-In-Reply-To: <456023.rc2464774291@nixpkgs.nixlore.dev>
-References: <456023@nixpkgs.nixlore.dev> <456023.rc2464774291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] various: lib usage improvements - prefer `removeAttrs` over `filterAttrs`
+Date: Mon, 27 Oct 2025 10:07:55 +0000
+Message-ID: <455787.rc2465087615@nixpkgs.nixlore.dev>
+In-Reply-To: <455787.rc2465030843@nixpkgs.nixlore.dev>
+References: <455787@nixpkgs.nixlore.dev> <455787.rc2465030843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456023#discussion_r2465069679
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787#discussion_r2465087615
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/km/kmymoney/package.nix b/pkgs/by-name/km/kmymoney/package.nix
-> @@ -77,6 +77,10 @@ stdenv.mkDerivation (finalAttrs: {
->      python3.pkgs.woob
->    ];
->  
-> +  patches = [
-> +    ./kmymoney-fix-build-against-qt-6-10.patch
-> +  ];
+> diff --git a/nixos/modules/config/nix-flakes.nix b/nixos/modules/config/nix-flakes.nix
+> @@ -98,7 +98,11 @@ in
+>                        type = "path";
+>                        path = config.flake.outPath;
+>                      }
+> -                    // filterAttrs (n: _: n == "lastModified" || n == "rev" || n == "narHash") config.flake
+> +                    // removeAttrs config.flake [
 
-Changed to `fetchpatch` with https://github.com/NixOS/nixpkgs/compare/4ea4f4a28cf453f11d50d04dcdde05518baa3664..e9560c0661aa8d635ced15d30cfda3b13bfc41ed
+Dropped
