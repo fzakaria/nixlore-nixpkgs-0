@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-caps-viewer: 4.02 -> 4.03
-Date: Mon, 27 Oct 2025 20:15:14 +0000
-Message-ID: <455525.r3385301581@nixpkgs.nixlore.dev>
-In-Reply-To: <455525@nixpkgs.nixlore.dev>
-References: <455525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages.libquotient: 0.9.1 -> 0.9.5; fix use by library consumers
+Date: Mon, 27 Oct 2025 20:16:31 +0000
+Message-ID: <455083.c3453133843@nixpkgs.nixlore.dev>
+In-Reply-To: <455083@nixpkgs.nixlore.dev>
+References: <455083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455525#pullrequestreview-3385301581
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455083#issuecomment-3453133843
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I just build this without the patch and it worked with 0.9.5. It looks like they already added support in https://github.com/quotient-im/libQuotient/pull/883. Updating to 0.9.5 will therefore be enough.
