@@ -1,40 +1,132 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] uclibc: bring back alias
-Date: Mon, 27 Oct 2025 08:49:48 +0000
-Message-ID: <456138.patch.1d4ca026bcc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] splice.nix: make `pkgs` `splicedPackages` when required
+Date: Mon, 27 Oct 2025 08:49:49 +0000
+Message-ID: <456138.patch.2494e3664fee@nixpkgs.nixlore.dev>
 In-Reply-To: <456138@nixpkgs.nixlore.dev>
 References: <456138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138/commits/1d4ca026bcc5f191527c21ff90e3fcf913fe70b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138/commits/2494e3664feeb1ff80dcc50e2ebb5a31e5a95609
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was removed recently when cleaning up aliases, but it breaks
-`pkgsCross.ben_nanonote`.
----
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This will make `pkgs` used in `callPackage`, and `pkgsCross.X.pkgs` have
+packages with `__spliced`.
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b4128ecc1422..22a2b2447996 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -254,6 +254,7 @@ mapAliases {
-   elasticsearch7Plugins = elasticsearchPlugins; # preserve, reason: until v8
-   fetchFromGithub = throw "You meant fetchFromGitHub, with a capital H"; # preserve, reason: common typo
-   fuse2fs = if stdenv.hostPlatform.isLinux then e2fsprogs.fuse2fs else null; # Added 2022-03-27 preserve, reason: convenience, arch has a package named fuse2fs too.
-+  uclibc = uclibc-ng; # preserve, because uclibc-ng can't be used in config string
-   wlroots = wlroots_0_19; # preserve, reason: wlroots is unstable, we must keep depending on 'wlroots_0_*', convert to package after a stable(1.x) release
-   wormhole-rs = magic-wormhole-rs; # Added 2022-05-30. preserve, reason: Arch package name, main binary name
+https://www.github.com/NixOS/nixpkgs/blob/3029741718f4c765fbc5ebf76bea3d6c8ff15fe5/pkgs/development/interpreters/python/passthrufun.nix#L37
+
+https://www.github.com/NixOS/nixpkgs/blob/d2bd9a39dec88eddd5c192abee69939e67f43d12/pkgs/top-level/python-packages.nix#L10720
+
+```
+nix-repl>
+pkgsCross.aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced
+error:
+       … while evaluating the attribute
+'aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced'
+         at
+/home/artturin/nixgits/my-nixpkgs/.worktree/1/pkgs/development/python-modules/protobuf/4.nix:119:13:
+          118|   passthru = {
+          119|     inherit protobuf;
+             |             ^
+          120|   };
+
+       error: attribute '__spliced' missing
+       at «string»:1:1:
+            1|
+pkgsCross.aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced
+             | ^
+```
+
+to
+
+```
+nix-repl>
+pkgsCross.aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced
+{
+  buildBuild = «derivation
+/nix/store/s7da5mfvx4h1n86j78knaj9cprglxqz6-protobuf-25.4.drv»;
+  buildHost = «derivation
+/nix/store/s7da5mfvx4h1n86j78knaj9cprglxqz6-protobuf-25.4.drv»;
+  buildTarget = «repeated»;
+  hostHost = «derivation
+/nix/store/mszvybzs4zxh43awyrjnybsfcb265n9r-protobuf-aarch64-unknown-linux-gnu-25.4.drv»;
+  hostTarget = «repeated»;
+}
+```
+
+Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
+---
+ pkgs/development/compilers/gcc/all.nix | 4 +++-
+ pkgs/os-specific/windows/default.nix   | 4 ++--
+ pkgs/top-level/all-packages.nix        | 2 +-
+ pkgs/top-level/splice.nix              | 2 ++
+ 4 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/all.nix b/pkgs/development/compilers/gcc/all.nix
+index 1aba286411bd..8deba6c6f07c 100644
+--- a/pkgs/development/compilers/gcc/all.nix
++++ b/pkgs/development/compilers/gcc/all.nix
+@@ -2,6 +2,8 @@
+   lib,
+   stdenv,
+   pkgs,
++  overrideCC,
++  buildPackages,
+   targetPackages,
+   callPackage,
+   isl_0_20,
+@@ -62,7 +64,7 @@ let
+                 )
+                 && stdenv.cc.isGNU
+               then
+-                pkgs."gcc${majorVersion}Stdenv"
++                overrideCC stdenv buildPackages."gcc${majorVersion}"
+               else
+                 stdenv;
+           }
+diff --git a/pkgs/os-specific/windows/default.nix b/pkgs/os-specific/windows/default.nix
+index 137a948960b7..e0f7e5b5f79e 100644
+--- a/pkgs/os-specific/windows/default.nix
++++ b/pkgs/os-specific/windows/default.nix
+@@ -27,11 +27,11 @@ lib.makeScope newScope (
+       else
+         buildPackages.gccWithoutTargetLibc.override (old: {
+           bintools = old.bintools.override {
+-            libc = pkgs.libc;
++            libc = pkgs.pkgsHostTarget.libc;
+             noLibc = pkgs.libc == null;
+             nativeLibc = false;
+           };
+-          libc = pkgs.libc;
++          libc = pkgs.pkgsHostTarget.libc;
+           noLibc = pkgs.libc == null;
+           nativeLibc = false;
+         })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf6fce27ce61..7cfde09d7f0e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6320,7 +6320,7 @@ with pkgs;
+       null;
+   bintoolsNoLibc = wrapBintoolsWith {
+     bintools = bintools-unwrapped;
+-    libc = targetPackages.preLibcHeaders;
++    libc = targetPackages.preLibcHeaders or preLibcHeaders;
+   };
+   bintools = wrapBintoolsWith {
+     bintools = bintools-unwrapped;
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index fe4566bb175e..afbf3b12991a 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -173,6 +173,8 @@ in
  
-@@ -1507,7 +1508,6 @@ mapAliases {
-   uade123 = throw "'uade123' has been renamed to/replaced by 'uade'"; # Converted to throw 2025-10-27
-   uae = throw "'uae' has been removed due to lack of upstream maintenance. Consider using 'fsuae' instead."; # Added 2025-06-11
-   ubuntu_font_family = throw "'ubuntu_font_family' has been renamed to/replaced by 'ubuntu-classic'"; # Converted to throw 2025-10-27
--  uclibc = throw "'uclibc' has been renamed to/replaced by 'uclibc-ng'"; # Converted to throw 2025-10-27
-   unicap = throw "'unicap' has been removed because it is unmaintained"; # Added 2025-05-17
-   unifi-poller = throw "'unifi-poller' has been renamed to/replaced by 'unpoller'"; # Converted to throw 2025-10-27
-   unzoo = throw "'unzoo' has been removed since it is unmaintained upstream and doesn't compile with newer versions of GCC anymore"; # Removed 2025-05-24
+   newScope = extra: lib.callPackageWith (pkgsForCall // extra);
+ 
++  pkgs = if actuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
++
+   # prefill 2 fields of the function for convenience
+   makeScopeWithSplicing = lib.makeScopeWithSplicing splicePackages pkgs.newScope;
+   makeScopeWithSplicing' = lib.makeScopeWithSplicing' {
