@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-q-cli: 1.17.1 -> 1.18.1
-Date: Mon, 27 Oct 2025 04:47:53 +0000
-Message-ID: <454355.c3449502865@nixpkgs.nixlore.dev>
-In-Reply-To: <454355@nixpkgs.nixlore.dev>
-References: <454355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
+Date: Mon, 27 Oct 2025 07:05:27 +0000
+Message-ID: <454427.c3449801033@nixpkgs.nixlore.dev>
+In-Reply-To: <454427@nixpkgs.nixlore.dev>
+References: <454427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454355#issuecomment-3449502865
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#issuecomment-3449801033
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-454355-to-release-25.05 origin/release-25.05
-cd .worktree/backport-454355-to-release-25.05
-git switch --create backport-454355-to-release-25.05
-git cherry-pick -x e2a14b9697ba960be0ae8a08693bfa460ddcb999
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454427`
+Commit: `ce0937bc1d8da74461df0c27e6bae698fa69c547`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kdePackages.qxlsx
+- libsForQt5.qxlsx
+- stellarium
