@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nmap-formatter: 3.0.5 -> 3.1.0
-Date: Mon, 27 Oct 2025 11:47:01 +0000
-Message-ID: <456172.patch.f86a8345138e@nixpkgs.nixlore.dev>
-In-Reply-To: <456172@nixpkgs.nixlore.dev>
-References: <456172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {libtransmission_3,transmission_3{,-gtk,-qt,_noSystemd},torrential}: drop
+Date: Mon, 27 Oct 2025 11:54:47 +0000
+Message-ID: <456060.rc2465376195@nixpkgs.nixlore.dev>
+In-Reply-To: <456060.rc2464661340@nixpkgs.nixlore.dev>
+References: <456060@nixpkgs.nixlore.dev> <456060.rc2464661340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456172/commits/f86a8345138e17ba0db22710dff8900627c824a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456060#discussion_r2465376195
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nm/nmap-formatter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2576,13 +2563,13 @@ mapAliases {
+> [...]
+> -    suffix = "-qt";
+> -  }) transmission_3-qt; # Added 2024-06-10
+> +  transmission = throw "transmission_3 has been removed in favour of transmission_4. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Converted to throw 2025-10-26
+> +  transmission-gtk = throw "transmission_3-gtk has been removed in favour of transmission_4-gtk. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Converted to throw 2025-10-26
+> +  transmission-qt = throw "transmission_3-qt has been removed in favour of transmission_4-qt. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Converted to throw 2025-10-26
+> +  transmission_3 = throw "transmission_3 has been removed in favour of transmission_4. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Added 2025-10-26
+> +  transmission_3-gtk = throw "transmission_3-gtk has been removed in favour of transmission_4-gtk. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Added 2025-10-26
+> +  transmission_3-qt = throw "transmission_3-qt has been removed in favour of transmission_4-qt. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Added 2025-10-26
 
-diff --git a/pkgs/by-name/nm/nmap-formatter/package.nix b/pkgs/by-name/nm/nmap-formatter/package.nix
-index 7a5cc79679f9..bbd6254f474d 100644
---- a/pkgs/by-name/nm/nmap-formatter/package.nix
-+++ b/pkgs/by-name/nm/nmap-formatter/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "nmap-formatter";
--  version = "3.0.5";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "vdjagilev";
-     repo = "nmap-formatter";
-     rev = "v${version}";
--    hash = "sha256-jpgAcnDDVVboZEMkLIE9ei0oT91Y9yp8KUJkH6LQSY4=";
-+    hash = "sha256-qai8HbVJJLFH5cNiG24fBjq5++6mvlhpT+4hlvx+gGI=";
-   };
- 
--  vendorHash = "sha256-xOS59co6FE2lJae2VtsBKcGjvmMRiGlmZKbqH++mEYk=";
-+  vendorHash = "sha256-q94ET4oMYvF3eCJ358EznwL++vwdCeEAu5UquGChCc0=";
- 
-   meta = {
-     description = "Tool that allows you to convert nmap output";
+american vs british english
