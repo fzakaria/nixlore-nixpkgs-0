@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.fellow: 0-unstable-2025-10-06 -> 0-unstable-2025-10-21
-Date: Mon, 27 Oct 2025 11:57:13 +0000
-Message-ID: <456069.merged.1761566233@nixpkgs.nixlore.dev>
-In-Reply-To: <456069@nixpkgs.nixlore.dev>
-References: <456069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] aliases: clean up
+Date: Mon, 27 Oct 2025 11:57:22 +0000
+Message-ID: <456065.c3450909439@nixpkgs.nixlore.dev>
+In-Reply-To: <456065@nixpkgs.nixlore.dev>
+References: <456065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456069
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#issuecomment-3450909439
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f522068c7795a7dd3e5ffcb0d710a602b6c25c5.
+Rebased this after merging https://github.com/NixOS/nixpkgs/pull/427017, solving a merge conflict that had already appeared along the way.
