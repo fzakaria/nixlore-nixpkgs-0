@@ -1,27 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/development/compilers/llvm: use makeScopeWithSplicing
-Date: Sun, 26 Oct 2025 14:29:18 +0000
-Message-ID: <445668.rc2463852151@nixpkgs.nixlore.dev>
-In-Reply-To: <445668.rc2455560268@nixpkgs.nixlore.dev>
-References: <445668@nixpkgs.nixlore.dev> <445668.rc2455560268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
+Date: Mon, 27 Oct 2025 15:43:36 +0000
+Message-ID: <445841.c3451991686@nixpkgs.nixlore.dev>
+In-Reply-To: <445841@nixpkgs.nixlore.dev>
+References: <445841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#discussion_r2463852151
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#issuecomment-3451991686
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -466,87 +466,91 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-> [...]
-> +                  isFromBootstrapFiles = true;
-> +                };
-> +              };
-> +            }
-> +          ))
-> +          // {
-> +            inherit (super.llvmPackages) override;
-> +          };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I forget where I read @Artturin saying this, I’m afraid. But it’s because of `final.callPackage` having access to the spliced packages but `final` not.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5986
