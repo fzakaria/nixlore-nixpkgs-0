@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: protobuf_27
-Date: Mon, 27 Oct 2025 09:22:23 +0000
-Message-ID: <455929.closed.1761556943@nixpkgs.nixlore.dev>
-In-Reply-To: <455929@nixpkgs.nixlore.dev>
-References: <455929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanban: init at 0.1.16
+Date: Mon, 27 Oct 2025 09:23:50 +0000
+Message-ID: <456042.c3450263647@nixpkgs.nixlore.dev>
+In-Reply-To: <456042@nixpkgs.nixlore.dev>
+References: <456042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455929
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456042#issuecomment-3450263647
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is more than just a concern, adding these kinds of apps to nixpkgs is a disservice to the project/community/users.
