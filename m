@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/facter: fix conflict with `readOnlyPkgs`
-Date: Mon, 27 Oct 2025 14:43:43 +0000
-Message-ID: <456076.rc2465961105@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 14:44:22 +0000
+Message-ID: <456076.rc2465963338@nixpkgs.nixlore.dev>
 In-Reply-To: <456076.rc2465958016@nixpkgs.nixlore.dev>
 References: <456076@nixpkgs.nixlore.dev> <456076.rc2465958016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456076#discussion_r2465961105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456076#discussion_r2465963338
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        && config.hardware.facter.report.system or null != null
 > +        && !options.nixpkgs.pkgs.isDefined
 
-Ah. The actual trick is:
-
-
-```
-  config.hardware.facter.report.system or null != null
-```
+But are you sure we don't have to move `options.nixpkgs.pkgs.isDefined` back down to `lib.mkIf`? Otherwise this looks another infinite recursion to me.
