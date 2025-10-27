@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] superTuxKart: 1.4 -> 1.5
-Date: Mon, 27 Oct 2025 18:16:35 +0000
-Message-ID: <455861.c3452682848@nixpkgs.nixlore.dev>
-In-Reply-To: <455861@nixpkgs.nixlore.dev>
-References: <455861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rsync: remove assertion
+Date: Mon, 27 Oct 2025 18:16:37 +0000
+Message-ID: <455800.c3452682943@nixpkgs.nixlore.dev>
+In-Reply-To: <455800@nixpkgs.nixlore.dev>
+References: <455800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455861#issuecomment-3452682848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455800#issuecomment-3452682943
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
