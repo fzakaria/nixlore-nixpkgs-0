@@ -1,17 +1,17 @@
-From: "fulsomenko" <fulsomenko@users.noreply.github.com>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanban: init at 0.1.16
-Date: Mon, 27 Oct 2025 10:45:50 +0000
-Message-ID: <456042.c3450644336@nixpkgs.nixlore.dev>
-In-Reply-To: <456042@nixpkgs.nixlore.dev>
-References: <456042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.151.2 -> 0.152.2
+Date: Mon, 27 Oct 2025 10:47:39 +0000
+Message-ID: <455712.r3382872942@nixpkgs.nixlore.dev>
+In-Reply-To: <455712@nixpkgs.nixlore.dev>
+References: <455712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456042#issuecomment-3450644336
-X-GitHub-Login: fulsomenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455712#pullrequestreview-3382872942
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is more than just a concern, adding these kinds of apps to nixpkgs is a disservice to the project/community/users.
+Approved.
 
-Thanks for your feedback and time!
+Reviewed-by: savtrip <savtrip@users.noreply.github.com>
