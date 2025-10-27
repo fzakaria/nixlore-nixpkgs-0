@@ -1,15 +1,33 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.66.1 -> 2.66.2
-Date: Mon, 27 Oct 2025 21:04:40 +0000
-Message-ID: <456059.merged.1761599080@nixpkgs.nixlore.dev>
-In-Reply-To: <456059@nixpkgs.nixlore.dev>
-References: <456059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2025-09-13 -> 0-unstable-2025-10-26
+Date: Mon, 27 Oct 2025 21:10:24 +0000
+Message-ID: <456240.r3385481652@nixpkgs.nixlore.dev>
+In-Reply-To: <456240@nixpkgs.nixlore.dev>
+References: <456240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456059
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456240#pullrequestreview-3385481652
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0bb5e2ea6563a1a61d6f69dad435715d41f136f.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456240`
+Commit: `740f200422e5fa997261c48b14e2b9180411e214`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- sdl_gamecontrollerdb
+- shipwright
+- spaghettikart
+
+Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
