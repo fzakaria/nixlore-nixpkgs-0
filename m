@@ -1,56 +1,35 @@
-From: "sgrb" <sgrb@users.noreply.github.com>
+From: "Slava Gorbunov" <slava@fizlesh.org.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ghc: provide JavaScript CPP command for ghcjs build
-Date: Mon, 27 Oct 2025 17:44:03 +0000
-Message-ID: <456260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ghc: provide JavaScript CPP command for ghcjs build
+Date: Mon, 27 Oct 2025 17:44:04 +0000
+Message-ID: <456260.patch.1f167aa460ef@nixpkgs.nixlore.dev>
+In-Reply-To: <456260@nixpkgs.nixlore.dev>
+References: <456260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456260/commits/1f167aa460ef03acfe552fcad0410a512ec5fb79
 X-GitHub-Login: sgrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Configure ghc javascript cpp command for ghcjs build. By default it is empty, which breaks building of some packages (for example, ghcjs-base)
-
-For example, `nix build nixpkgs#pkgsCross.ghcjs.haskellPackages.ghcjs-base` fails in nixpkgs master and succeeds after aplying this PR.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/compilers/ghc/common-hadrian.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456260
-base-commit: 3a956a5318b54b872c53fab2bbee8862e3f21c1c
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 9de5636d43a3..1097692029db 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -859,6 +859,12 @@ stdenv.mkDerivation (
+       ghc-settings-edit "$settingsFile" \
+       "windres command" "${toolPath "windres" installCC}"
+     ''
++    + lib.optionalString stdenv.targetPlatform.isGhcjs ''
++      ghc-settings-edit "$settingsFile" \
++        "JavaScript CPP command" "${toolPath "cc" installCC}"
++      ghc-settings-edit "$settingsFile" \
++        "JavaScript CPP flags" "-E"
++    ''
+     + ''
+ 
+       # Install the bash completion file.
