@@ -1,27 +1,21 @@
 From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencloud-desktop: fix client startup
-Date: Mon, 27 Oct 2025 15:14:58 +0000
-Message-ID: <456008.c3451813913@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 15:19:04 +0000
+Message-ID: <456008.r3384069421@nixpkgs.nixlore.dev>
 In-Reply-To: <456008@nixpkgs.nixlore.dev>
 References: <456008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456008#issuecomment-3451813913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456008#pullrequestreview-3384069421
 X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. Working as expected.
 
-Command: `nixpkgs-review pr 456008`
-Commit: `c2dea091643143a84d8f4bf0c8c90ff76e4d4cd2`
+https://github.com/user-attachments/assets/4bcc7b87-340c-45e0-82b8-eed9d03883fb
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencloud-desktop
+Reviewed-by: linuxmobile <linuxmobile@users.noreply.github.com>
