@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "krishnans2006" <krishnans2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.chipwhisperer: init at 5.7.0
-Date: Mon, 27 Oct 2025 21:52:36 +0000
-Message-ID: <454070.rc2467172600@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 21:56:21 +0000
+Message-ID: <454070.rc2467178881@nixpkgs.nixlore.dev>
 In-Reply-To: <454070.rc2462667209@nixpkgs.nixlore.dev>
 References: <454070@nixpkgs.nixlore.dev> <454070.rc2462667209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454070#discussion_r2467172600
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454070#discussion_r2467178881
+X-GitHub-Login: krishnans2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  disable = pythonAtLeast "3.9";
 
-We do not support older versions, disabling them is pointless
+Got it - fixed.
