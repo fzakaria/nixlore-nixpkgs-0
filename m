@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongswanNM: 6.0.2 -> 6.0.3
-Date: Mon, 27 Oct 2025 19:09:43 +0000
-Message-ID: <456281.patch.8bd5e4007212@nixpkgs.nixlore.dev>
-In-Reply-To: <456281@nixpkgs.nixlore.dev>
-References: <456281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] aliases: clean up
+Date: Mon, 27 Oct 2025 19:09:45 +0000
+Message-ID: <456065.c3452883873@nixpkgs.nixlore.dev>
+In-Reply-To: <456065@nixpkgs.nixlore.dev>
+References: <456065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456281/commits/8bd5e40072124b01bf1ab3c5015cf9d515c59d1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#issuecomment-3452883873
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/strongswan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/st/strongswan/package.nix b/pkgs/by-name/st/strongswan/package.nix
-index d8f46ac8f746..b8debe3c96a9 100644
---- a/pkgs/by-name/st/strongswan/package.nix
-+++ b/pkgs/by-name/st/strongswan/package.nix
-@@ -122,13 +122,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "strongswan";
--  version = "6.0.2"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
-+  version = "6.0.3"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
- 
-   src = fetchFromGitHub {
-     owner = "strongswan";
-     repo = "strongswan";
-     tag = version;
--    hash = "sha256-wjz41gt+Xu4XJkEXRRVl3b3ryEoEtijeqmfVFoRjnA4=";
-+    hash = "sha256-uH6RExDOmrm1LBi0zBrCn+qp2oL522mdshe62UDV8I0=";
-   };
- 
-   patches = [
+I am worried that drop of so many aliases without throw or warning will immediately  affect many users and there is no easy way to find what is replacement for each alias, only looking at this pr diff. With warning replacement is clear and gives users time
