@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badvpn: fix build (w.r.t. CMake version)
-Date: Mon, 27 Oct 2025 12:12:42 +0000
-Message-ID: <456176.merged.1761567162@nixpkgs.nixlore.dev>
-In-Reply-To: <456176@nixpkgs.nixlore.dev>
-References: <456176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump actions/upload-artifact from 4.6.2 to 5.0.0
+Date: Mon, 27 Oct 2025 12:15:02 +0000
+Message-ID: <456175.merged.1761567302@nixpkgs.nixlore.dev>
+In-Reply-To: <456175@nixpkgs.nixlore.dev>
+References: <456175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456176
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456175
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a514f73bd0f3d396780f158ca436a8b3367364f0.
+Merged into master as 3fda586d35bb62ae206894e8d099f09fdc77b372.
