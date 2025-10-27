@@ -1,16 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] malt: fix build with cmake4
-Date: Mon, 27 Oct 2025 17:07:13 +0000
-Message-ID: <455989.c3452411691@nixpkgs.nixlore.dev>
-In-Reply-To: <455989@nixpkgs.nixlore.dev>
-References: <455989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] double-conversion: add pkg-config and testing
+Date: Mon, 27 Oct 2025 17:08:48 +0000
+Message-ID: <456027.c3452417920@nixpkgs.nixlore.dev>
+In-Reply-To: <456027@nixpkgs.nixlore.dev>
+References: <456027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455989#issuecomment-3452411691
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456027#issuecomment-3452417920
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There already is an upstream commit fixing this https://github.com/memtt/malt/commit/ffbc9f30ba82f080645b2de37b1a7d9f2a2e0d24
-Just updating the package from `1.2.6` to `1.4.1` should be enough
+Oh nice, they merged that right away. So yeah let's transition this to doing a `fetchpatch` on the merged commit instead.
