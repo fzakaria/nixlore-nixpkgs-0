@@ -1,35 +1,33 @@
 From: "Ivet Galabova" <galabovaa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add galabovaa
-Date: Mon, 27 Oct 2025 12:39:22 +0000
-Message-ID: <456190.patch.985ca1f0b160@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] highs: add maintainer galabovaa
+Date: Mon, 27 Oct 2025 12:39:23 +0000
+Message-ID: <456190.patch.a2d026d6e539@nixpkgs.nixlore.dev>
 In-Reply-To: <456190@nixpkgs.nixlore.dev>
 References: <456190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456190/commits/985ca1f0b16090d5aa983ff7b43f8939ec8eb154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456190/commits/a2d026d6e5393b9fefac492c37ec449794d50c1b
 X-GitHub-Login: galabovaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/hi/highs/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 22b41192bc54..3b9a47c508b6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9092,6 +9092,12 @@
-     githubId = 7047019;
-     name = "Florent Becker";
+diff --git a/pkgs/by-name/hi/highs/package.nix b/pkgs/by-name/hi/highs/package.nix
+index 9fa7ecbaeb9a..de05d314776b 100644
+--- a/pkgs/by-name/hi/highs/package.nix
++++ b/pkgs/by-name/hi/highs/package.nix
+@@ -40,6 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.mit;
+     platforms = platforms.all;
+     mainProgram = "highs";
+-    maintainers = with maintainers; [ silky ];
++    maintainers = with maintainers; [
++      galabovaa
++      silky
++    ];
    };
-+  galabovaa = {
-+    name = "Ivet Galabova";
-+    email = "galabovaa@gmail.com";
-+    github = "galabovaa";
-+    githubId = 4016566;
-+  };
-   galagora = {
-     email = "lightningstrikeiv@gmail.com";
-     github = "Galagora";
+ })
