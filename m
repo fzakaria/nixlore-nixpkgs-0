@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 13.1.0 -> 13.2.0
-Date: Mon, 27 Oct 2025 13:07:07 +0000
-Message-ID: <456085.merged.1761570427@nixpkgs.nixlore.dev>
-In-Reply-To: <456085@nixpkgs.nixlore.dev>
-References: <456085@nixpkgs.nixlore.dev>
+Subject: Somehow stop introducing impurities when `boot.binfmt.emulatedSystems` is used
+Date: Mon, 27 Oct 2025 13:10:22 +0000
+Message-ID: <456200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456085
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456200
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a20f1d6526cfffb1edf0e12b8c7115f48d7bd3c8.
+[At the moment, the description for the `boot.binfmt.emulatedSystems` NixOS option says:](https://github.com/NixOS/nixpkgs/blob/660cd4ab706327664fdfc983f1c543bb7e520ee4/nixos/modules/system/boot/binfmt.nix#L315)
+
+> Warning: the builder can execute all emulated systems within the same build, which introduces impurities in the case of cross compilation.
+
+It would be nice if the builder could be made to somehow not be able to execute code for  all emulated systems within the same build so that we can get rid of those impurities and get rid of that warning.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456200
