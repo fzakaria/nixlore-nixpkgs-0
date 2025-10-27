@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlfmt: 0.28.1 -> 0.28.2
-Date: Mon, 27 Oct 2025 21:05:43 +0000
-Message-ID: <455998.merged.1761599143@nixpkgs.nixlore.dev>
-In-Reply-To: <455998@nixpkgs.nixlore.dev>
-References: <455998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clarifai: 11.8.5 -> 11.9.0
+Date: Mon, 27 Oct 2025 21:06:30 +0000
+Message-ID: <456005.merged.1761599190@nixpkgs.nixlore.dev>
+In-Reply-To: <456005@nixpkgs.nixlore.dev>
+References: <456005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456005
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b309a01d2981d1ba0dc773b40f5223d78e870b43.
+Merged into master as 2bd269a95d889d0bf3e0ab5a70fe6e21263113b5.
