@@ -1,17 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "railwhale" <railwhale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] aliases: clean up
-Date: Mon, 27 Oct 2025 18:45:21 +0000
-Message-ID: <456065.c3452796157@nixpkgs.nixlore.dev>
-In-Reply-To: <456065@nixpkgs.nixlore.dev>
-References: <456065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/facter: fix conflict with `readOnlyPkgs`
+Date: Mon, 27 Oct 2025 18:48:38 +0000
+Message-ID: <456076.c3452809289@nixpkgs.nixlore.dev>
+In-Reply-To: <456076@nixpkgs.nixlore.dev>
+References: <456076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#issuecomment-3452796157
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456076#issuecomment-3452809289
+X-GitHub-Login: railwhale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve dropped the commit to add warnings to aliases that are new in 25.11, since that has the usual awkwardness relating to the overlapping support periods of unstable, stable, and oldstable.
+> ...the read-only module would define a readOnly option that can be tested for. How does this sound? Basically this would the same check I that did with `options ? virtualisation.test` but in a proper way.
 
-The only remaining decision is whether we want to go through a warning period for the long history of aliases from 25.05 and prior, or whether we’re okay making them throw immediately. I favour going straight to throws, because the replacements are already available in all supported versions, and it will result in much less churn when migrating things to structured aliases. We do already often add similar renames as throws from the get go. With structured aliases we’ll get an automatic transition through silent, warning, throw, and removal, so we won’t build up as big a backlog over time.
+Would this be something like `nixpkgs.pkgs.readOnly = true`?
+
+and then in modules like this one, 
+```nix
+nixpkgs = mkIf !nixpkgs.pkgs.readOnly { ...stuff; };
+```
