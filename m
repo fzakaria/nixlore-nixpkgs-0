@@ -1,19 +1,76 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove astronaut0212
-Date: Mon, 27 Oct 2025 07:49:19 +0000
-Message-ID: <456088.r3382171439@nixpkgs.nixlore.dev>
-In-Reply-To: <456088@nixpkgs.nixlore.dev>
-References: <456088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pythonqwt: 0.14.6 -> 0.15.0
+Date: Mon, 27 Oct 2025 07:49:41 +0000
+Message-ID: <456071.c3449922351@nixpkgs.nixlore.dev>
+In-Reply-To: <456071@nixpkgs.nixlore.dev>
+References: <456071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456088#pullrequestreview-3382171439
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456071#issuecomment-3449922351
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thank you, and we wish you the best!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Command: `nixpkgs-review pr 456071`
+Commit: `6d5e9616fc636a62345a4e1dc5aeace2cc552d56`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.plotpy
+- python312Packages.plotpy.dist
+- python312Packages.pythonqwt
+- python312Packages.pythonqwt.dist
+- python313Packages.plotpy
+- python313Packages.plotpy.dist
+- python313Packages.pythonqwt
+- python313Packages.pythonqwt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.plotpy
+- python312Packages.plotpy.dist
+- python312Packages.pythonqwt
+- python312Packages.pythonqwt.dist
+- python313Packages.plotpy
+- python313Packages.plotpy.dist
+- python313Packages.pythonqwt
+- python313Packages.pythonqwt.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.plotpy
+- python312Packages.plotpy.dist
+- python312Packages.pythonqwt
+- python312Packages.pythonqwt.dist
+- python313Packages.plotpy
+- python313Packages.plotpy.dist
+- python313Packages.pythonqwt
+- python313Packages.pythonqwt.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.plotpy
+- python312Packages.plotpy.dist
+- python312Packages.pythonqwt
+- python312Packages.pythonqwt.dist
+- python313Packages.plotpy
+- python313Packages.plotpy.dist
+- python313Packages.pythonqwt
+- python313Packages.pythonqwt.dist
