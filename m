@@ -1,15 +1,16 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: tolerate nixpkgs being read-only
-Date: Mon, 27 Oct 2025 13:54:22 +0000
-Message-ID: <455985.merged.1761573262@nixpkgs.nixlore.dev>
-In-Reply-To: <455985@nixpkgs.nixlore.dev>
-References: <455985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.10.4 -> 3.10.5
+Date: Mon, 27 Oct 2025 13:55:10 +0000
+Message-ID: <456046.c3451416486@nixpkgs.nixlore.dev>
+In-Reply-To: <456046@nixpkgs.nixlore.dev>
+References: <456046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455985
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456046#issuecomment-3451416486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as c079909c2362939e7ae1a5bea88172fd8abb9f54.
+Successfully created backport PR for `release-25.05`:
+- #456206
