@@ -1,15 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilinos: 12.12.1 -> 16.1.0
-Date: Mon, 27 Oct 2025 09:39:34 +0000
-Message-ID: <455656.c3450345740@nixpkgs.nixlore.dev>
-In-Reply-To: <455656@nixpkgs.nixlore.dev>
-References: <455656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.3.0 -> 10.3.1
+Date: Mon, 27 Oct 2025 09:39:43 +0000
+Message-ID: <455888.merged.1761557983@nixpkgs.nixlore.dev>
+In-Reply-To: <455888@nixpkgs.nixlore.dev>
+References: <455888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455656#issuecomment-3450345740
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455888
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, effectively this package is only used by Xyce which requires a specific version of trilinos. It was not updated to the latest for this reason. Please reverse the commit!
+Merged into master as a18e1ff9c4c53ddf308be15153483dfa5068b5f3.
