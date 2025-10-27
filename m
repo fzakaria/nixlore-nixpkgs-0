@@ -1,38 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "galabovaa" <galabovaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fn-cli: 0.6.43 -> 0.6.44
-Date: Mon, 27 Oct 2025 11:05:06 +0000
-Message-ID: <456158.patch.b279abc75cc3@nixpkgs.nixlore.dev>
-In-Reply-To: <456158@nixpkgs.nixlore.dev>
-References: <456158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] update highs to 1.12.0
+Date: Mon, 27 Oct 2025 11:09:23 +0000
+Message-ID: <456159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456158/commits/b279abc75cc3ecacebd2bca5ebe9399981fae2f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456159
+X-GitHub-Login: galabovaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fn/fn-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- highs: 1.10.0 -> 1.12.0
+- maintainers: add galabovaa
+- highs: add maintainer galabovaa
 
-diff --git a/pkgs/by-name/fn/fn-cli/package.nix b/pkgs/by-name/fn/fn-cli/package.nix
-index 249954db1d93..114470ea490b 100644
---- a/pkgs/by-name/fn/fn-cli/package.nix
-+++ b/pkgs/by-name/fn/fn-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "fn";
--  version = "0.6.43";
-+  version = "0.6.44";
- 
-   src = fetchFromGitHub {
-     owner = "fnproject";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-8JvrCY56i6Nksg+LgfIIpUZozUF0IBfdG8rKMuYUrzI=";
-+    hash = "sha256-UfvBkUZ09mKM+84e89VFE+KZr0ora8eUWiJlYO11USQ=";
-   };
- 
-   vendorHash = null;
+To inspect upstream changes
+[Release on GitHub](https://github.com/ERGO-Code/HiGHS/releases/tag/v1.12.0)
+
+[Compare changes on GitHub](https://github.com/ERGO-Code/HiGHS/compare/v1.10.0...v1.12.0)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456159
+base-commit: 4e47addd1ff68078d96e91e886ca5007308fcaa3
