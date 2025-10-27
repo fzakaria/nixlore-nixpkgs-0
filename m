@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ols: 0-unstable-2025-10-20 -> 0-unstable-2025-11-06
-Date: Mon, 27 Oct 2025 14:50:22 +0000
-Message-ID: <456218.patch.698a1a08cae3@nixpkgs.nixlore.dev>
-In-Reply-To: <456218@nixpkgs.nixlore.dev>
-References: <456218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/facter: fix conflict with `readOnlyPkgs`
+Date: Mon, 27 Oct 2025 14:51:25 +0000
+Message-ID: <456076.rc2465988283@nixpkgs.nixlore.dev>
+In-Reply-To: <456076.rc2465958016@nixpkgs.nixlore.dev>
+References: <456076@nixpkgs.nixlore.dev> <456076.rc2465958016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456218/commits/698a1a08cae37b26a5f49bde980dca50037fd558
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456076#discussion_r2465988283
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/hardware/facter/system.nix b/nixos/modules/hardware/facter/system.nix
+> @@ -7,9 +7,14 @@
+> [...]
+> -    ) (lib.mkDefault config.hardware.facter.report.system);
+> -  };
+> +  nixpkgs =
+> +    lib.optionalAttrs
+> +      (
+> +        !(options ? virtualisation.test)
+> +        && config.hardware.facter.report.system or null != null
+> +        && !options.nixpkgs.pkgs.isDefined
 
-diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-index a02f63160e35..8588ba291228 100644
---- a/pkgs/by-name/ol/ols/package.nix
-+++ b/pkgs/by-name/ol/ols/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "ols";
--  version = "0-unstable-2025-10-20";
-+  version = "0-unstable-2025-11-06";
- 
-   src = fetchFromGitHub {
-     owner = "DanielGavin";
-     repo = "ols";
--    rev = "7d293c322ef85e4b60c943c220f1a6dd45895672";
--    hash = "sha256-6EzXMGn4c4i8bGdc35ennU4uiB3G4EYzRobrJbyiA9Q=";
-+    rev = "1bb943a0b5a4a418d880161d4801897b0e9af7f6";
-+    hash = "sha256-j19+DK83W9fq0r66hR7yz01CF3EJRCINKm2q8TFWdAM=";
-   };
- 
-   postPatch = ''
+So this looks more correct to me:
+
+
+```diff
+      (
+        !(options ? virtualisation.test)
+        && config.hardware.facter.report.system or null != null
+-       && !options.nixpkgs.pkgs.isDefined
+      )
+      {
+-        hostPlatform = lib.mkDefault config.hardware.facter.report.system;
++        hostPlatform = lib.mkIf (!options.nixpkgs.pkgs.isDefined) *lib.mkDefault config.hardware.facter.report.system);
+      };
+}
+```
+
+but I am not sure how this actually works with read-only. The vm test also imports that, which is why I added `options ? virtualisation.test`. If I drop that, than I get infinite recursion again.
