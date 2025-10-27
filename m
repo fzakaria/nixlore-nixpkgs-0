@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubertooth: fix build with cmake4
-Date: Mon, 27 Oct 2025 18:26:04 +0000
-Message-ID: <454686.merged.1761589564@nixpkgs.nixlore.dev>
-In-Reply-To: <454686@nixpkgs.nixlore.dev>
-References: <454686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
+Date: Mon, 27 Oct 2025 18:31:37 +0000
+Message-ID: <455030.closed.1761589897@nixpkgs.nixlore.dev>
+In-Reply-To: <455030@nixpkgs.nixlore.dev>
+References: <455030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454686
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3230139e2caf4b3e3ac2f5df12a80dee82cc5190.
+Closed without merging.
