@@ -1,23 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilinos: 12.12.1 -> 16.1.0
-Date: Mon, 27 Oct 2025 09:50:35 +0000
-Message-ID: <455656.c3450401312@nixpkgs.nixlore.dev>
-In-Reply-To: <455656@nixpkgs.nixlore.dev>
-References: <455656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: lib usage improvements - remove arg-skipping uses of lib.const
+Date: Mon, 27 Oct 2025 09:50:59 +0000
+Message-ID: <455790.c3450402786@nixpkgs.nixlore.dev>
+In-Reply-To: <455790@nixpkgs.nixlore.dev>
+References: <455790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455656#issuecomment-3450401312
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455790#issuecomment-3450402786
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will try before 25.11 release. This pr LGTM as a fixup, for now, the main block is downstream xyce (we should use cmake to build xyce too).
+> Does this really matter?
 
-To clarify:
-
-In fact, i agree with updating/unpin trilinos, but we should not break xyce.
-
-If cant, either use a simple cmake minimual version substitution or mark trilinos broken. 
-
-The best solution is to switch xyce build system to cmake, so xyce can find  trilinos components. However, we should not enforce that on the maintainer.
+I'm sorry for the mass pings. There is some more context for this and the other related PRs at #445357 and #455789
