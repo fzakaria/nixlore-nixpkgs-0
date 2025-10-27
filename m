@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-sh: 2.0.0 -> 2.0.1
-Date: Mon, 27 Oct 2025 10:34:57 +0000
-Message-ID: <456154.patch.fb51f0976fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <456154@nixpkgs.nixlore.dev>
-References: <456154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flutter324: drop
+Date: Mon, 27 Oct 2025 10:35:07 +0000
+Message-ID: <456062.rc2465169904@nixpkgs.nixlore.dev>
+In-Reply-To: <456062.rc2465078942@nixpkgs.nixlore.dev>
+References: <456062@nixpkgs.nixlore.dev> <456062.rc2465078942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456154/commits/fb51f0976fcbe407853626aad6bd498a2c7c2901
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456062#discussion_r2465169904
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/discord-sh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/en/ente-auth/git-hashes.json b/pkgs/by-name/en/ente-auth/git-hashes.json
+> @@ -1,12 +1,7 @@
+>  {
+>    "ente_crypto_dart": "sha256-xBBK9BdXh4+OTj+Jkf3zh5sMZjXtvhyuE1R5LFE8iTY=",
+> -  "flutter_inappwebview": "sha256-kskXtWxgp7/g1xThm5Wk3Akeaw3DHGN99PARLJyGL3A=",
 
-diff --git a/pkgs/by-name/di/discord-sh/package.nix b/pkgs/by-name/di/discord-sh/package.nix
-index d82db4afa9d3..cff70077b52f 100644
---- a/pkgs/by-name/di/discord-sh/package.nix
-+++ b/pkgs/by-name/di/discord-sh/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "discord-sh";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "ChaoticWeg";
-     repo = "discord.sh";
-     rev = "v${version}";
--    sha256 = "sha256-ZOGhwR9xFzkm+q0Gm8mSXZ9toXG4xGPNwBQMCVanCbY=";
-+    sha256 = "sha256-z57uMbH6PI68aTMAjA8UIPEefV8sQRR4cS0eK6Ypxuk=";
-   };
- 
-   # ignore Makefile by disabling buildPhase. Upstream Makefile tries to download
+I've tested removing webkitgtk from the dependencies locally with this PR branch and the build passes (even if it's unrelated, that's a rather big dependency to be able to remove!)
