@@ -1,31 +1,60 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sadan4" <sadan4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eid-mw: 5.1.23 -> 5.1.25
-Date: Mon, 27 Oct 2025 21:36:31 +0000
-Message-ID: <456283.rc2467146096@nixpkgs.nixlore.dev>
-In-Reply-To: <456283.patch.844754e64327@nixpkgs.nixlore.dev>
-References: <456283@nixpkgs.nixlore.dev> <456283.patch.844754e64327@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vesktop_1.5.8_=E2=86=92_1.6.0?=
+Date: Mon, 27 Oct 2025 21:37:05 +0000
+Message-ID: <456301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456283#discussion_r2467146096
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456301
+X-GitHub-Login: sadan4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ei/eid-mw/package.nix b/pkgs/by-name/ei/eid-mw/package.nix
-> @@ -23,13 +23,13 @@
-> [...]
->    # NOTE: Don't just blindly update to the latest version/tag. Releases are always for a specific OS.
-> -  version = "5.1.23";
-> +  version = "5.1.25";
->  
->    src = fetchFromGitHub {
->      owner = "Fedict";
->      repo = "eid-mw";
->      rev = "v${version}";
+### Nixpkgs version
 
-For next time:
+- Stable (25.05)
 
-```suggestion
-    tag = "v${version}";
-```
+### Package name
+
+vesktop
+
+### Upstream version
+
+1.6.0
+
+### Nixpkgs version
+
+1.5.8
+
+### Changelog
+
+https://github.com/Vencord/Vesktop/releases/tag/v1.6.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@getchoo @Scrumplex @vgskye @pluiedev
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456301
