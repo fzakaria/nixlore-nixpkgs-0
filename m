@@ -1,15 +1,30 @@
-From: "zstg" <zstg@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vicinae: init at 0.15.5
-Date: Mon, 27 Oct 2025 05:12:02 +0000
-Message-ID: <451675.c3449549975@nixpkgs.nixlore.dev>
-In-Reply-To: <451675@nixpkgs.nixlore.dev>
-References: <451675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-maven: use pname and version
+Date: Mon, 27 Oct 2025 05:41:13 +0000
+Message-ID: <452050.rc2464480720@nixpkgs.nixlore.dev>
+In-Reply-To: <452050.rc2432477342@nixpkgs.nixlore.dev>
+References: <452050@nixpkgs.nixlore.dev> <452050.rc2432477342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451675#issuecomment-3449549975
-X-GitHub-Login: zstg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452050#discussion_r2464480720
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for merging @JohnRTitor . Shall I bump the version to 0.15.6?
+> diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
+> @@ -36,8 +36,13 @@ let
+>  
+>    fetchedMavenDeps = stdenv.mkDerivation (
+>      {
+> -      name = "${pname}-${version}-maven-deps";
+> -      inherit src sourceRoot patches;
+> +      pname = "${pname}-maven-deps";
+> +      inherit
+> +        src
+
+Feel like,
+```
+pname = "maven-deps-${pname}";
+```
+would make more sense. (And the version is added at the end). You know, bigger to smaller, like ISO 8601 date format. :)
