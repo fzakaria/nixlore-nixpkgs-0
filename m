@@ -1,45 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "James Ward" <james@jamesward.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.chromadb: 1.2.1 -> 1.2.2
-Date: Mon, 27 Oct 2025 18:15:22 +0000
-Message-ID: <456266.patch.23e280a30db7@nixpkgs.nixlore.dev>
-In-Reply-To: <456266@nixpkgs.nixlore.dev>
-References: <456266@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] amazon-q-cli: 1.19.0 -> 1.19.3
+Date: Mon, 27 Oct 2025 18:15:23 +0000
+Message-ID: <456265.patch.d7040c0cb24e@nixpkgs.nixlore.dev>
+In-Reply-To: <456265@nixpkgs.nixlore.dev>
+References: <456265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456266/commits/23e280a30db769db31a825155e430f75370f611a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456265/commits/d7040c0cb24ed5ae1bba0b581d649d1934b82869
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chromadb/default.nix | 6 +++---
+ pkgs/by-name/am/amazon-q-cli/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 3156cb563e37..06c7acde4293 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -67,19 +67,19 @@
+diff --git a/pkgs/by-name/am/amazon-q-cli/package.nix b/pkgs/by-name/am/amazon-q-cli/package.nix
+index c55e5ea808db..bfae82ed8bfe 100644
+--- a/pkgs/by-name/am/amazon-q-cli/package.nix
++++ b/pkgs/by-name/am/amazon-q-cli/package.nix
+@@ -8,7 +8,7 @@
  
- buildPythonPackage rec {
-   pname = "chromadb";
--  version = "1.2.1";
-+  version = "1.2.2";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "amazon-q-cli";
+-  version = "1.19.0";
++  version = "1.19.3";
  
-   src = fetchFromGitHub {
-     owner = "chroma-core";
-     repo = "chroma";
-     tag = version;
--    hash = "sha256-xEXW88iV9lqDOGrnoH0ZsoGMajATShA9HC+G79EdS9s=";
-+    hash = "sha256-D8vLkV8T1igOoCgJDiccLytxlXdF0oLJZTQpBsLM7Z0=";
+   passthru.updateScript = nix-update-script { };
+ 
+@@ -16,14 +16,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "aws";
+     repo = "amazon-q-developer-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2cLbUxyX9MmJU3Q1/b4mfzxEbdLSyEZpljmAancUADU=";
++    hash = "sha256-mIrRSvneeXjlLQoXNCxg5ApdBvHkf+FUoo5ILPkv5tA=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-GlF8Fp42ra5d55PIGOS4zOHXPSaIZGI/l8sHz/wyDgo=";
-+    hash = "sha256-f5lU1ClKEZjzOAkng1B37d4VmHYzLOP2uMvoN1RFFoo=";
-   };
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+   ];
  
-   # Can't use fetchFromGitHub as the build expects a zipfile
+-  cargoHash = "sha256-R6aXuqBBSNwD8qR2mVbxSQWUleWc1oaoiq1dYbcnZPk=";
++  cargoHash = "sha256-ge+ghdRup0ZH8CV6JEr+rOvXf7yZ9EqW2+Via+FF+Us=";
+ 
+   cargoBuildFlags = [
+     "-p"
