@@ -1,27 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.2.6 -> 1.52.0
-Date: Mon, 27 Oct 2025 09:43:50 +0000
-Message-ID: <455694.c3450363281@nixpkgs.nixlore.dev>
-In-Reply-To: <455694@nixpkgs.nixlore.dev>
-References: <455694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdncheck: 1.2.6 -> 1.2.7
+Date: Mon, 27 Oct 2025 09:44:09 +0000
+Message-ID: <455674.r3382607099@nixpkgs.nixlore.dev>
+In-Reply-To: <455674@nixpkgs.nixlore.dev>
+References: <455674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455694#issuecomment-3450363281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455674#pullrequestreview-3382607099
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 455694`
-Commit: `7e60a3b84c07e3dcc836b46bf134befa607e388f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qovery-cli
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
