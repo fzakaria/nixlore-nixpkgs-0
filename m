@@ -1,52 +1,52 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] eid-mw: enable `strictDeps`
-Date: Mon, 27 Oct 2025 22:09:31 +0000
-Message-ID: <456307.patch.6faf5ffc36c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] eid-mw: use `finalAttrs` pattern
+Date: Mon, 27 Oct 2025 22:09:32 +0000
+Message-ID: <456307.patch.7358ea8e2549@nixpkgs.nixlore.dev>
 In-Reply-To: <456307@nixpkgs.nixlore.dev>
 References: <456307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456307/commits/6faf5ffc36c2e1dc3f0c0ea821e827002d52d368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456307/commits/7358ea8e2549257e08c3b55b3dcdc4d163233c01
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ei/eid-mw/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/ei/eid-mw/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ei/eid-mw/package.nix b/pkgs/by-name/ei/eid-mw/package.nix
-index 390827b40f40..dc50a7de3d05 100644
+index dc50a7de3d05..0dd756c2ece0 100644
 --- a/pkgs/by-name/ei/eid-mw/package.nix
 +++ b/pkgs/by-name/ei/eid-mw/package.nix
-@@ -38,22 +38,24 @@ stdenv.mkDerivation rec {
+@@ -20,7 +20,7 @@
+   wrapGAppsHook3,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "eid-mw";
+   # NOTE: Don't just blindly update to the latest version/tag. Releases are always for a specific OS.
+   version = "5.1.25";
+@@ -28,12 +28,12 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "Fedict";
+     repo = "eid-mw";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-LdOfwgRGyNK+a4SByClPgH9SrDeCdnhI9sLO7agsNsA=";
+   };
+ 
+   postPatch = ''
+-    sed 's@m4_esyscmd_s(.*,@[${version}],@' -i configure.ac
++    sed 's@m4_esyscmd_s(.*,@[${finalAttrs.version}],@' -i configure.ac
+     substituteInPlace configure.ac \
        --replace-fail 'p11kitcfdir=""' 'p11kitcfdir="'$out/share/p11-kit/modules'"'
    '';
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
--    wrapGAppsHook3
--    autoreconfHook
-     autoconf-archive
--    pkg-config
-+    autoreconfHook
-+    libassuan
-     makeBinaryWrapper
-+    openssl
-+    pkg-config
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs = [
-     curl
-     gtk3
--    libassuan
-     libbsd
-     libproxy
-     libxml2
--    openssl
-     p11-kit
-     pcsclite
-   ];
+@@ -127,4 +127,4 @@ stdenv.mkDerivation rec {
+       chvp
+     ];
+   };
+-}
++})
