@@ -1,29 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bentopdf: init at 1.11.2, nixos/bentopdf: init
-Date: Mon, 27 Oct 2025 15:51:02 +0000
-Message-ID: <454213.rc2466200618@nixpkgs.nixlore.dev>
-In-Reply-To: <454213.patch.6661d2fcc798@nixpkgs.nixlore.dev>
-References: <454213@nixpkgs.nixlore.dev> <454213.patch.6661d2fcc798@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 16:03:46 +0000
+Message-ID: <454213.c3452084498@nixpkgs.nixlore.dev>
+In-Reply-To: <454213@nixpkgs.nixlore.dev>
+References: <454213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454213#discussion_r2466200618
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454213#issuecomment-3452084498
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bentopdf.nix b/nixos/modules/services/web-apps/bentopdf.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +
-> +      root = "${cfg.package}";
-> +
-> +      locations."/".extraConfig = ''
-> +        try_files $uri $uri/ /index.html;
-> +        add_header X-Frame-Options "SAMEORIGIN" always;
-> +        add_header X-Content-Type-Options "nosniff" always;
-> +        add_header X-XSS-Protection "1; mode=block" always;
+Thanks for the renewed review @SuperSandro2000 - I'll fix / address the other things later, but have a question about this:
 
-```suggestion
+> > - [ ] remove domain option  
+
+> probably still needed
+
+in conjunction with this
+
+> > - [ ] host defaults to 0.0.0.0
+
+> We should probably not touch that at all.
+
+Which I don't really understand. Is your suggestion to do this:
+
+```nix
+  services.nginx.virtualHosts."${cfg.domain}" = {
+    locations."/" = {
+      root = "${cfg.package}";
+    };
+  };
 ```
-We don't set that anymore really. see https://github.com/NixOS/nixpkgs/pull/449589/files
+
+?
+
+That's the only option I see that fits with the quotes above and would require users to specify a domain. That's not convenient (or in-line with other nixpkgs services) if you just want to access the service via ip:port on the local network.
