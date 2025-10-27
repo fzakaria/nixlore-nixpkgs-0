@@ -1,26 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-maven: use pname and version
-Date: Mon, 27 Oct 2025 19:59:29 +0000
-Message-ID: <452050.rc2466917591@nixpkgs.nixlore.dev>
-In-Reply-To: <452050.rc2432477342@nixpkgs.nixlore.dev>
-References: <452050@nixpkgs.nixlore.dev> <452050.rc2432477342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jiter: 0.8.2 -> 0.11.0
+Date: Mon, 27 Oct 2025 20:27:23 +0000
+Message-ID: <451740.c3453174573@nixpkgs.nixlore.dev>
+In-Reply-To: <451740@nixpkgs.nixlore.dev>
+References: <451740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452050#discussion_r2466917591
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451740#issuecomment-3453174573
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
-> @@ -36,8 +36,13 @@ let
->  
->    fetchedMavenDeps = stdenv.mkDerivation (
->      {
-> -      name = "${pname}-${version}-maven-deps";
-> -      inherit src sourceRoot patches;
-> +      pname = "${pname}-maven-deps";
-> +      inherit
-> +        src
-
-@osbm i like your idea. thanks
+@sarahec, should I close this since you are updating `jiter` in #455030?
