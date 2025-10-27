@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.13.20 -> 0.13.21
-Date: Mon, 27 Oct 2025 20:27:16 +0000
-Message-ID: <455536.r3385342072@nixpkgs.nixlore.dev>
-In-Reply-To: <455536@nixpkgs.nixlore.dev>
-References: <455536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgmtools: 0.1-unstable-2025-08-20 -> 0.1-unstable-2025-10-22
+Date: Mon, 27 Oct 2025 20:28:59 +0000
+Message-ID: <455399.r3385348972@nixpkgs.nixlore.dev>
+In-Reply-To: <455399@nixpkgs.nixlore.dev>
+References: <455399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455536#pullrequestreview-3385342072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455399#pullrequestreview-3385348972
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
