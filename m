@@ -1,39 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {libtransmission_3,transmission_3{,-gtk,-qt,_noSystemd},torrential}: drop
-Date: Mon, 27 Oct 2025 18:39:53 +0000
-Message-ID: <456060.c3452771758@nixpkgs.nixlore.dev>
-In-Reply-To: <456060@nixpkgs.nixlore.dev>
-References: <456060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: Avoid usdt on macos entirely
+Date: Mon, 27 Oct 2025 18:40:31 +0000
+Message-ID: <456256.r3384937879@nixpkgs.nixlore.dev>
+In-Reply-To: <456256@nixpkgs.nixlore.dev>
+References: <456256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456060#issuecomment-3452771758
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456256#pullrequestreview-3384937879
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Builds and runs on my `aarch64-darwin` machine, thanks for this patch!
 
-Command: `nixpkgs-review pr 456060`
-Commit: `7d3004abf4faededee40a517f96a3f834083fe7d`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- tests.fetchtorrent.http-link (tests.fetchtorrent.http-link-transmission)
-- tests.fetchtorrent.magnet-link (tests.fetchtorrent.magnet-link-transmission)
-
----
-
-I also tested `nixosTests.{bittorrent,transmission_4}`. This should be ready now.
-
-cc @LordGrimmauld as I had to use some black magic in the AppArmor module to stop the `throw` messing things up.
+Reviewed-by: 9999years <9999years@users.noreply.github.com>
