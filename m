@@ -1,27 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceph: Build with Python 3.12
-Date: Mon, 27 Oct 2025 13:55:34 +0000
-Message-ID: <455889.rc2465777471@nixpkgs.nixlore.dev>
-In-Reply-To: <455889.rc2463929443@nixpkgs.nixlore.dev>
-References: <455889@nixpkgs.nixlore.dev> <455889.rc2463929443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fetch{url,zip,git}: restructure with `lib.extendMkDerivation`
+Date: Mon, 27 Oct 2025 13:57:42 +0000
+Message-ID: <455994.rc2465784777@nixpkgs.nixlore.dev>
+In-Reply-To: <455994.patch.1ec0227cc062@nixpkgs.nixlore.dev>
+References: <455994@nixpkgs.nixlore.dev> <455994.patch.1ec0227cc062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#discussion_r2465777471
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994#discussion_r2465784777
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/rocksdb_7_9/default.nix b/pkgs/by-name/ce/ceph/rocksdb_7_9/default.nix
-> @@ -0,0 +1,140 @@
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -270,8 +259,19 @@ stdenvNoCC.mkDerivation (
 > [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ceph"; # note this is a fork, not the upstream `facebook`
-> +    repo = finalAttrs.pname;
-> +    # Version pinned by Ceph `src/rocksdb` submodule, last update from:
-> +    #     https://github.com/ceph/ceph/tree/v19.2.3/src
-> +    rev = "9fa4990159853479a222244574ca41202e4c95c1";
-> +    sha256 = "sha256-g0CCiWHG/jjn/fumHGXp88PjOGuRjrKC3ETCy6ffWvQ=";
+> +        lib.generators.toPretty { multiline = false; } curlOpts
+> +      }), which is not supported anymore.
+> +      - If you wish to get the same effect as before, for elements with spaces (even if escaped) to expand to multiple curl arguments, use a string argument instead:
+> +        curlOpts = ${lib.strings.escapeNixString (toString curlOpts)};
+> +      - If you wish for each list element to be passed as a separate curl argument, allowing arguments to contain spaces, use curlOptsList instead:
+> +        curlOptsList = [ ${
+> +          lib.concatMapStringsSep " " lib.strings.escapeNixString curlOpts
+> +        } ];'' curlOpts;
 
-Hm, very weird. I can repro what you say. I'll push a fix but am not sure how it built yesterday given this.
+Wow, this string construction is incredibly hard to read and review. It's a pure move + `nixfmt`, but I'm getting dizzy making sense of it all. A `let` block would help a lot.
