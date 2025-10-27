@@ -1,15 +1,16 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "sadan4" <sadan4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
-Date: Thu, 23 Oct 2025 21:36:20 +0000
-Message-ID: <427615.c3439317911@nixpkgs.nixlore.dev>
-In-Reply-To: <427615@nixpkgs.nixlore.dev>
-References: <427615@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_JADX_1.5.0_=E2=86=92_1.5.2?=
+Date: Mon, 27 Oct 2025 21:38:45 +0000
+Message-ID: <427621.c3453435942@nixpkgs.nixlore.dev>
+In-Reply-To: <427621@nixpkgs.nixlore.dev>
+References: <427621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#issuecomment-3439317911
-X-GitHub-Login: S0AndS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427621#issuecomment-3453435942
+X-GitHub-Login: sadan4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Howdy y'all!  Be there anything on my end that needs doing to make this PR acceptable?
+JADX is now at 1.5.3
+https://github.com/skylot/jadx/releases/tag/v1.5.3
