@@ -1,27 +1,16 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {libtransmission_3,transmission_3{,-gtk,-qt,_noSystemd},torrential}: drop
-Date: Mon, 27 Oct 2025 17:52:00 +0000
-Message-ID: <456060.rc2466563975@nixpkgs.nixlore.dev>
-In-Reply-To: <456060.rc2464662769@nixpkgs.nixlore.dev>
-References: <456060@nixpkgs.nixlore.dev> <456060.rc2464662769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] malt: 1.2.6 -> 1.4.1
+Date: Mon, 27 Oct 2025 17:52:23 +0000
+Message-ID: <456259.c3452596766@nixpkgs.nixlore.dev>
+In-Reply-To: <456259@nixpkgs.nixlore.dev>
+References: <456259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456060#discussion_r2466563975
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456259#issuecomment-3452596766
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -223,8 +218,11 @@ in
-> [...]
->        package = mkPackageOption pkgs "transmission" {
-> -        default = "transmission_3";
-> -        example = "pkgs.transmission_4";
-> +        default =
-> +          if lib.versionAtLeast config.system.stateVersion "25.11" then
-> +            "transmission_4"
-> +          else
-> +            "transmission_3";
-
-(I adjusted this slightly to move the throw so that it still gives useful error messages after the alias is removed.)
+damn, yours ran faster than mine
+thx
