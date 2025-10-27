@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bngblaster: 0.9.25 -> 0.9.26
-Date: Mon, 27 Oct 2025 23:31:03 +0000
-Message-ID: <456321.patch.736a28ea82bd@nixpkgs.nixlore.dev>
-In-Reply-To: <456321@nixpkgs.nixlore.dev>
-References: <456321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keras: 3.11.3 -> 3.12.0
+Date: Mon, 27 Oct 2025 23:33:13 +0000
+Message-ID: <456297.rc2467444290@nixpkgs.nixlore.dev>
+In-Reply-To: <456297.rc2467421333@nixpkgs.nixlore.dev>
+References: <456297@nixpkgs.nixlore.dev> <456297.rc2467421333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456321/commits/736a28ea82bdda3e543238e4d9c31f65440b676a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456297#discussion_r2467444290
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bn/bngblaster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+> @@ -36,16 +36,25 @@
+> [...]
+>      owner = "keras-team";
+>      repo = "keras";
+>      tag = "v${version}";
+> -    hash = "sha256-J/NPLR9ShKhvHDU0/NpUNp95RViS2KygqvnuDHdwiP0=";
+> +    hash = "sha256-xuCxeQD8NAn7zlqCG+GyFjL6NlnIkGie+4GxzLGsyUg=";
+>    };
+>  
+> +  # Use a raw string to prevent LaTeX codes from being interpreted as escape sequences.
 
-diff --git a/pkgs/by-name/bn/bngblaster/package.nix b/pkgs/by-name/bn/bngblaster/package.nix
-index 4f7db4c8d37d..32adfde8f911 100644
---- a/pkgs/by-name/bn/bngblaster/package.nix
-+++ b/pkgs/by-name/bn/bngblaster/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bngblaster";
--  version = "0.9.25";
-+  version = "0.9.26";
- 
-   src = fetchFromGitHub {
-     owner = "rtbrick";
-     repo = "bngblaster";
-     rev = finalAttrs.version;
--    hash = "sha256-imbTZLq7yFxh/qaigySNaBBLqkJS1zY/gwjLslj3Jv4=";
-+    hash = "sha256-EZc+cageuhPSIwyHAW6JTbSGQwlHCl9YpUHzHZ0ygx0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Opened https://github.com/keras-team/keras/pull/21790 and added a link in the derivation.
