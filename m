@@ -1,65 +1,110 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ra-multiplex: 0.2.5 -> lspmux 0.3.0
-Date: Mon, 27 Oct 2025 14:21:41 +0000
-Message-ID: <456210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ra-multiplex: 0.2.5 -> lspmux 0.3.0
+Date: Mon, 27 Oct 2025 14:21:42 +0000
+Message-ID: <456210.patch.7554a7371314@nixpkgs.nixlore.dev>
+In-Reply-To: <456210@nixpkgs.nixlore.dev>
+References: <456210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456210/commits/7554a7371314836bec4c0e66fc850bd52dbb6a16
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ra-multiplex has been archived and is now developed under the name lspmux, hosted on codeberg.org and licensed under EUPL-1.2.
-
-CC @NorfairKing
-
-This PR:
-
-- Replaces ra-multiplex 0.2.5 with lspmux 0.3.0.
-- Removes the wrapper that adds rust-analyzer (lspmux is agnostic of the language server).
-- Adds an alias for ra-multiplex that prints a warning.
-- Adds a release notes entry for nixpkgs 25.11.
-- Adds myself to the `lspmux` maintainers and removes @NorfairKing [as requested](https://github.com/NixOS/nixpkgs/pull/456210#issuecomment-3451733047).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ls/lspmux/package.nix       | 28 ++++++++++++++++++
+ pkgs/by-name/ra/ra-multiplex/package.nix | 36 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ 3 files changed, 29 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/ls/lspmux/package.nix
+ delete mode 100644 pkgs/by-name/ra/ra-multiplex/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456210
-base-commit: 27e25b10ac27a490f742199113de5e8134fa17a5
+diff --git a/pkgs/by-name/ls/lspmux/package.nix b/pkgs/by-name/ls/lspmux/package.nix
+new file mode 100644
+index 000000000000..2c0f6d4a604d
+--- /dev/null
++++ b/pkgs/by-name/ls/lspmux/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  fetchFromGitea,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "lspmux";
++  version = "0.3.0";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "p2502";
++    repo = "lspmux";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-WNmejKA1wXbu7+cwxBu1tv0kUunt1LAcGP48fWon/b4=";
++  };
++
++  cargoHash = "sha256-Um4BZ1QTHCilOslo/GR7cGvPCX1xNitf6WU8QaehAaE=";
++
++  meta = with lib; {
++    description = "Share one language server instance between multiple LSP clients to save resources";
++    mainProgram = "lspmux";
++    homepage = "https://codeberg.org/p2502/lspmux";
++    license = with licenses; [ eupl12 ];
++    maintainers = with maintainers; [ norfair ];
++  };
++})
+diff --git a/pkgs/by-name/ra/ra-multiplex/package.nix b/pkgs/by-name/ra/ra-multiplex/package.nix
+deleted file mode 100644
+index 5024c50e43c3..000000000000
+--- a/pkgs/by-name/ra/ra-multiplex/package.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  makeWrapper,
+-  rustPlatform,
+-  rust-analyzer,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "ra-multiplex";
+-  version = "0.2.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "pr2502";
+-    repo = "ra-multiplex";
+-    rev = "v${version}";
+-    hash = "sha256-aBrn9g+MGXLAsOmHqw1Tt6NPFGJTyYv/L9UI/vQU4i8=";
+-  };
+-
+-  cargoHash = "sha256-NVE/ROk6x1R0D5eyOzz1gYPvgG0lX5L2tCuZGIS9kzs=";
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/ra-multiplex \
+-      --suffix PATH : ${lib.makeBinPath [ rust-analyzer ]}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Multiplexer for rust-analyzer";
+-    mainProgram = "ra-multiplex";
+-    homepage = "https://github.com/pr2502/ra-multiplex";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ norfair ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ba2b7755c455..dc9cd23a5205 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1295,6 +1295,7 @@ mapAliases {
+   qubes-core-vchan-xen = throw "'qubes-core-vchan-xen' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-11
+   quicksynergy = throw "'quicksynergy' has been removed due to lack of maintenance upstream. Consider using 'deskflow' instead."; # Added 2025-06-18
+   qv2ray = throw "'qv2ray' has been removed as it was unmaintained"; # Added 2025-06-03
++  ra-multiplex = lib.warnOnInstantiate "'ra-multiplex' has been renamed to/replaced by 'lspmux'" lspmux; # Added 2025-10-27
+   radicale3 = throw "'radicale3' has been renamed to/replaced by 'radicale'"; # Converted to throw 2025-10-27
+   railway-travel = throw "'railway-travel' has been renamed to/replaced by 'diebahn'"; # Converted to throw 2025-10-27
+   rambox-pro = throw "'rambox-pro' has been renamed to/replaced by 'rambox'"; # Converted to throw 2025-10-27
