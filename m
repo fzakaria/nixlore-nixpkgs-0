@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20251021 -> 20251027-1
-Date: Mon, 27 Oct 2025 19:47:02 +0000
-Message-ID: <456284.patch.670998b12c7a@nixpkgs.nixlore.dev>
-In-Reply-To: <456284@nixpkgs.nixlore.dev>
-References: <456284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reapply "splice.nix: make pkgs splicedPackages"
+Date: Mon, 27 Oct 2025 19:47:53 +0000
+Message-ID: <456138.c3453038043@nixpkgs.nixlore.dev>
+In-Reply-To: <456138@nixpkgs.nixlore.dev>
+References: <456138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456284/commits/670998b12c7a9b409d6fe99b8635faf110f0662c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138#issuecomment-3453038043
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Dropping `stdenv/native` along the way, which was broken right now anyway - and causes infinite recursions through these `nativeTools` & co. arguments.
 
-diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
-index 2b8d0dcce12b..005d596f6649 100644
---- a/pkgs/by-name/si/signalbackup-tools/package.nix
-+++ b/pkgs/by-name/si/signalbackup-tools/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20251021";
-+  version = "20251027-1";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = "signalbackup-tools";
-     tag = version;
--    hash = "sha256-m9Mg55e9M/v+0ucW6RMNBnY4JLJGY43jwFWufpv2xSY=";
-+    hash = "sha256-655wJttNBFV35Ji4W46CrjwcFRU76evsCUDJX7j5ZSg=";
-   };
- 
-   nativeBuildInputs = [
+The changes here wouldn’t cause that without the `__splicedPackages` in `all-packages.nix`, right? Honestly, I somewhat prefer keeping this around for now as “canaries in the coalmine” to show us what issues that would cause  – although I do think it ought to be dropped in general.
