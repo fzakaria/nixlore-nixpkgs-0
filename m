@@ -1,15 +1,22 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: Avoid usdt on macos entirely
-Date: Mon, 27 Oct 2025 17:30:22 +0000
-Message-ID: <456256.c3452507936@nixpkgs.nixlore.dev>
-In-Reply-To: <456256@nixpkgs.nixlore.dev>
-References: <456256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcx: 2025.10.11 -> 2025.10.27
+Date: Mon, 27 Oct 2025 17:31:19 +0000
+Message-ID: <456168.rc2466502297@nixpkgs.nixlore.dev>
+In-Reply-To: <456168.rc2466260641@nixpkgs.nixlore.dev>
+References: <456168@nixpkgs.nixlore.dev> <456168.rc2466260641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456256#issuecomment-3452507936
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456168#discussion_r2466502297
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs doesn't seem to package/support dtrace so while building the sandbox usdt can't find dtrace and thus fails.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -23877,6 +23877,7 @@
+>      githubId = 49711232;
+>      github = "ShyAssassin";
+>      email = "ShyAssassin@assassin.dev";
+> +    keys = [ { fingerprint = "370E 8296 12AF D0E1 9A1A  88F6 AA81 2447 4716 E56D"; } ];
+
+most of these are merge commits, which ofc combine changes. individual commits are always separate
