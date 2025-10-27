@@ -1,23 +1,62 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "Skullman-G" <Skullman-G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Reapply "splice.nix: make pkgs splicedPackages"
-Date: Mon, 27 Oct 2025 22:58:39 +0000
-Message-ID: <456138.rc2467351397@nixpkgs.nixlore.dev>
-In-Reply-To: <456138.rc2465223588@nixpkgs.nixlore.dev>
-References: <456138@nixpkgs.nixlore.dev> <456138.rc2465223588@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tta_0.26.2_=E2=86=92_0.27.2?=
+Date: Mon, 27 Oct 2025 22:59:57 +0000
+Message-ID: <456313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138#discussion_r2467351397
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456313
+X-GitHub-Login: Skullman-G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -726,7 +726,7 @@ rec {
->          pkgsTargetTarget = otherSplices.selfTargetTarget;
->        };
->        spliced = extra spliced0 // spliced0 // keep self;
-> -      self = f self // {
-> +      self = f spliced0 // {
+### Nixpkgs version
 
-It's not exactly what I had in mind, but that indeed looks like a problem yeah.
+- Unstable (25.11)
+
+### Package name
+
+tts
+
+### Upstream version
+
+0.26.2
+
+### Nixpkgs version
+
+0.27.2
+
+### Changelog
+
+https://github.com/idiap/coqui-ai-TTS/compare/v0.26.2...v0.27.2
+
+### Additional context
+
+The tts package seems to throw errors related to the python transformers package.
+Seems like it's not up to date anymore.
+So either upgrade tts or downgrade the python transformers package in the dependencies.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456313
