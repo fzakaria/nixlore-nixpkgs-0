@@ -1,19 +1,17 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: allow passing global flags to the restic binary
-Date: Mon, 27 Oct 2025 12:24:17 +0000
-Message-ID: <453881.r3383215310@nixpkgs.nixlore.dev>
-In-Reply-To: <453881@nixpkgs.nixlore.dev>
-References: <453881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ltex-plus.vscode-ltex-plus: 15.5.1 -> 15.6.1
+Date: Mon, 27 Oct 2025 12:29:29 +0000
+Message-ID: <453778.r3383232842@nixpkgs.nixlore.dev>
+In-Reply-To: <453778@nixpkgs.nixlore.dev>
+References: <453778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453881#pullrequestreview-3383215310
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453778#pullrequestreview-3383232842
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM!
-
-Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
+Reviewed-by: thtrf <thtrf@users.noreply.github.com>
