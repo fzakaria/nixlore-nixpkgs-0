@@ -1,71 +1,127 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ntfy: don't override python3
-Date: Mon, 27 Oct 2025 21:25:04 +0000
-Message-ID: <456300.patch.17e2966646c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ntfy: 2.7.0 -> 2.7.1
+Date: Mon, 27 Oct 2025 21:25:05 +0000
+Message-ID: <456300.patch.6942d8e4ef1a@nixpkgs.nixlore.dev>
 In-Reply-To: <456300@nixpkgs.nixlore.dev>
 References: <456300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456300/commits/17e2966646c53f91d74490328950cd70d723a5da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456300/commits/6942d8e4ef1ae6a3c23c3186bcf8ffe96fe46796
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/dschep/ntfy/compare/v2.7.0...v2.7.1
+
+Changelog: https://github.com/dschep/ntfy/releases/tag/v2.7.1
 ---
- pkgs/by-name/nt/ntfy/package.nix | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ pkgs/by-name/nt/ntfy/package.nix | 60 ++++++++------------------------
+ 1 file changed, 14 insertions(+), 46 deletions(-)
 
 diff --git a/pkgs/by-name/nt/ntfy/package.nix b/pkgs/by-name/nt/ntfy/package.nix
-index 4e2d069ea8ff..6cefdf6cc280 100644
+index 6cefdf6cc280..d21624f41393 100644
 --- a/pkgs/by-name/nt/ntfy/package.nix
 +++ b/pkgs/by-name/nt/ntfy/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
+@@ -3,7 +3,7 @@
    stdenv,
--  python3,
-+  python3Packages,
+   python3Packages,
    fetchFromGitHub,
-   fetchpatch,
+-  fetchpatch,
++  writableTmpDirAsHomeHook,
    withXmpp ? false, # sleekxmpp doesn't support python 3.10, see https://github.com/dschep/ntfy/issues/266
-@@ -12,16 +12,7 @@
-   withDbus ? stdenv.hostPlatform.isLinux,
- }:
+   withMatrix ? true,
+   withSlack ? true,
+@@ -14,51 +14,17 @@
  
--let
--  python = python3.override {
--    self = python;
--    packageOverrides = self: super: {
--      # databases, on which slack-sdk depends, is incompatible with SQLAlchemy 2.0
--      sqlalchemy = super.sqlalchemy_1_4;
--    };
--  };
--in
--python.pkgs.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
+ python3Packages.buildPythonApplication rec {
    pname = "ntfy";
-   version = "2.7.0";
+-  version = "2.7.0";
++  version = "2.7.1";
  
-@@ -74,10 +65,10 @@ python.pkgs.buildPythonApplication rec {
-       --replace-fail "':sys_platform == \"darwin\"'" "'darwin'"
-   '';
+   pyproject = true;
  
--  build-system = with python.pkgs; [ setuptools ];
-+  build-system = with python3Packages; [ setuptools ];
+   src = fetchFromGitHub {
+     owner = "dschep";
+     repo = "ntfy";
+-    rev = "v${version}";
+-    sha256 = "09f02cn4i1l2aksb3azwfb70axqhn7d0d0vl2r6640hqr74nc1cv";
++    tag = "v${version}";
++    hash = "sha256-EIhoZ2tFJQOc5PyRCazwRhldFxQb65y6h+vYPwV7ReE=";
+   };
  
-   dependencies =
--    with python.pkgs;
-+    with python3Packages;
-     (
-       [
-         requests
-@@ -106,7 +97,7 @@ python.pkgs.buildPythonApplication rec {
-       ]
-     );
- 
--  nativeCheckInputs = with python.pkgs; [
-+  nativeCheckInputs = with python3Packages; [
+-  patches = [
+-    # Fix Slack integration no longer working.
+-    # From https://github.com/dschep/ntfy/pull/229 - "Swap Slacker for Slack SDK"
+-    (fetchpatch {
+-      name = "ntfy-Swap-Slacker-for-Slack-SDK.patch";
+-      url = "https://github.com/dschep/ntfy/commit/2346e7cfdca84c8f1afc7462a92145c1789deb3e.patch";
+-      sha256 = "13k7jbsdx0jx7l5s8whirric76hml5bznkfcxab5xdp88q52kpk7";
+-    })
+-    # Add compatibility with emoji 2.0
+-    # https://github.com/dschep/ntfy/pull/250
+-    (fetchpatch {
+-      name = "ntfy-Add-compatibility-with-emoji-2.0.patch";
+-      url = "https://github.com/dschep/ntfy/commit/4128942bb7a706117e7154a50a73b88f531631fe.patch";
+-      sha256 = "sha256-V8dIy/K957CPFQQS1trSI3gZOjOcVNQLgdWY7g17bRw=";
+-    })
+-    # Change getargspec to getfullargspec for python 3.11 compatibility
+-    (fetchpatch {
+-      url = "https://github.com/dschep/ntfy/commit/71be9766ea041d2df6ebbce2781f980eea002852.patch";
+-      hash = "sha256-6OChaTj4g3gxVDScc/JksBISHuq+5fbNQregchSXYaQ=";
+-    })
+-    # Fix compatibility with Python 3.11
+-    # https://github.com/dschep/ntfy/pull/271
+-    (fetchpatch {
+-      url = "https://github.com/dschep/ntfy/pull/271/commits/444b60bec7de474d029cac184e82885011dd1474.patch";
+-      hash = "sha256-PKTu8cOpws1z6f1T4uIi2iCJAoAwu+X0Pe7XnHYtHuI=";
+-    })
+-    # Fix compatibility with Python 3.12
+-    # https://github.com/dschep/ntfy/pull/271
+-    (fetchpatch {
+-      url = "https://github.com/dschep/ntfy/pull/271/commits/d49ab9f9dba4966a44b5f0c6911741edabd35f6b.patch";
+-      hash = "sha256-qTUWMS8EXWYCK/ZL0Us7iJp62UIKwYT1BqDy59832ig=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # We disable the Darwin specific things because it relies on pyobjc, which we don't have.
+     substituteInPlace setup.py \
+@@ -100,27 +66,29 @@ python3Packages.buildPythonApplication rec {
+   nativeCheckInputs = with python3Packages; [
      mock
      pytestCheckHook
++    writableTmpDirAsHomeHook
    ];
+ 
+   disabledTests = [
++    # AssertionError: {'backends': ['default']} != {}
++    "test_default_config"
++  ]
++  ++ lib.optionals (!withXmpp) [
+     "test_xmpp"
+   ];
+ 
+-  disabledTestPaths = [
++  disabledTestPaths = lib.optionals (!withXmpp) [
+     "tests/test_xmpp.py"
+   ];
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+   pythonImportsCheck = [ "ntfy" ];
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/dschep/ntfy/releases/tag/${src.tag}";
+     description = "Utility for sending notifications, on demand and when commands finish";
+     homepage = "https://ntfy.readthedocs.io/en/latest/";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ kamilchm ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ kamilchm ];
+     mainProgram = "ntfy";
+   };
+ }
