@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "balthild" <balthild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jiter: 0.8.2 -> 0.11.0
-Date: Mon, 27 Oct 2025 21:30:15 +0000
-Message-ID: <451740.closed.1761600615@nixpkgs.nixlore.dev>
-In-Reply-To: <451740@nixpkgs.nixlore.dev>
-References: <451740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccls: 0.20241108 -> 0.20250815.1
+Date: Mon, 27 Oct 2025 22:03:35 +0000
+Message-ID: <451577.c3453499333@nixpkgs.nixlore.dev>
+In-Reply-To: <451577@nixpkgs.nixlore.dev>
+References: <451577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451740
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451577#issuecomment-3453499333
+X-GitHub-Login: balthild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+According to the release note, ccls 0.20250815 supports LLVM 21/22. Would you consider switching to `llvmPackages_21`?
