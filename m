@@ -1,22 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vrcx: 2025.10.11 -> 2025.10.27
-Date: Mon, 27 Oct 2025 16:10:03 +0000
-Message-ID: <456168.rc2466260641@nixpkgs.nixlore.dev>
-In-Reply-To: <456168.patch.52075708d7d0@nixpkgs.nixlore.dev>
-References: <456168@nixpkgs.nixlore.dev> <456168.patch.52075708d7d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGitHub: take `passthru` and avoid arbitrary arguments overwriting
+Date: Mon, 27 Oct 2025 16:18:59 +0000
+Message-ID: <456219.c3452159405@nixpkgs.nixlore.dev>
+In-Reply-To: <456219@nixpkgs.nixlore.dev>
+References: <456219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456168#discussion_r2466260641
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456219#issuecomment-3452159405
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -23877,6 +23877,7 @@
->      githubId = 49711232;
->      github = "ShyAssassin";
->      email = "ShyAssassin@assassin.dev";
-> +    keys = [ { fingerprint = "370E 8296 12AF D0E1 9A1A  88F6 AA81 2447 4716 E56D"; } ];
+~The CI seems to count the rebuilds according to `<pkg>.drvPath`. Since they are FOD, the `<pkg>.outPath` won't get changed.~
 
-unrelated to the version bump, maybe split into two PRs?
+Update: I checked out the wrong branch, and will look again.
