@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pro-office-calculator: move to by-name, modernize, add maintainer
-Date: Sun, 26 Oct 2025 17:28:01 +0000
-Message-ID: <453003.merged.1761499681@nixpkgs.nixlore.dev>
-In-Reply-To: <453003@nixpkgs.nixlore.dev>
-References: <453003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaldi: fix cmake 4 compatibility
+Date: Mon, 27 Oct 2025 08:30:43 +0000
+Message-ID: <452907.merged.1761553843@nixpkgs.nixlore.dev>
+In-Reply-To: <452907@nixpkgs.nixlore.dev>
+References: <452907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453003
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452907
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bec22a79d64c6860eff000d1fc15113f4b5c0c96.
+Merged into master as 5db46f31401cca4b415ea44debc2429dd510aa6f.
