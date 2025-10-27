@@ -1,15 +1,15 @@
-From: "cloudglides" <cloudglides@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_miru_5.5.10_=E2=86=92_hayase(formerly_miru)?= =?utf-8?q?_6.4.18?=
-Date: Sun, 26 Oct 2025 15:10:19 +0000
-Message-ID: <429674.c3448617792@nixpkgs.nixlore.dev>
-In-Reply-To: <429674@nixpkgs.nixlore.dev>
-References: <429674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.awkward: 2.8.5 -> 2.8.9
+Date: Mon, 27 Oct 2025 23:36:19 +0000
+Message-ID: <429815.c3453786879@nixpkgs.nixlore.dev>
+In-Reply-To: <429815@nixpkgs.nixlore.dev>
+References: <429815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429674#issuecomment-3448617792
-X-GitHub-Login: cloudglides
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429815#issuecomment-3453786879
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and https://hayase.watch/download/ too!
+`nixpkgs-review` is still running, but it is looking good for now.
