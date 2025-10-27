@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Rust Tarmageddon (CVE-2025-62518)
-Date: Mon, 27 Oct 2025 21:34:41 +0000
-Message-ID: <455265.c3453422330@nixpkgs.nixlore.dev>
-In-Reply-To: <455265@nixpkgs.nixlore.dev>
-References: <455265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] various: migrate pkgs/games to by-name/
+Date: Mon, 27 Oct 2025 22:42:44 +0000
+Message-ID: <455402.c3453610737@nixpkgs.nixlore.dev>
+In-Reply-To: <455402@nixpkgs.nixlore.dev>
+References: <455402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455265#issuecomment-3453422330
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402#issuecomment-3453610737
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PlasmaPower Fair point and fully correct. The majority of affected packages here are package managers and thus definitely fall under the relevant attack surface. Notable exceptions are (to my current knowledge) ripgrep-all, tremor-rs and the deltachat family of packages, I'll remove them from the list.
+(pushed to fix merge conflict, dropped the pro-office-calculator move because another PR already handled it now)
