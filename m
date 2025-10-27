@@ -1,15 +1,19 @@
-From: "chetanjangir0" <chetanjangir0@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blueboy: init at 0.1.0, maintainers: add chetanjangir0
-Date: Mon, 27 Oct 2025 07:49:04 +0000
-Message-ID: <456106.c3449920665@nixpkgs.nixlore.dev>
-In-Reply-To: <456106@nixpkgs.nixlore.dev>
-References: <456106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove astronaut0212
+Date: Mon, 27 Oct 2025 07:49:19 +0000
+Message-ID: <456088.r3382171439@nixpkgs.nixlore.dev>
+In-Reply-To: <456088@nixpkgs.nixlore.dev>
+References: <456088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456106#issuecomment-3449920665
-X-GitHub-Login: chetanjangir0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456088#pullrequestreview-3382171439
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the feedback! I'll maintain this in my own repo for now.
+Approved.
+
+Thank you, and we wish you the best!
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
