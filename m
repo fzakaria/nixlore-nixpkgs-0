@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uvcdynctrl: fix build with cmake4
-Date: Mon, 27 Oct 2025 09:36:24 +0000
-Message-ID: <453846.merged.1761557784@nixpkgs.nixlore.dev>
-In-Reply-To: <453846@nixpkgs.nixlore.dev>
-References: <453846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: allow passing global flags to the restic binary
+Date: Mon, 27 Oct 2025 12:24:17 +0000
+Message-ID: <453881.r3383215310@nixpkgs.nixlore.dev>
+In-Reply-To: <453881@nixpkgs.nixlore.dev>
+References: <453881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453846
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453881#pullrequestreview-3383215310
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 914987bacba41efc8db276832a1f294a935b38d7.
+Approved.
+
+LGTM!
+
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
