@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iio-niri: move from programs to services/misc
-Date: Mon, 27 Oct 2025 15:55:22 +0000
-Message-ID: <455219.merged.1761580522@nixpkgs.nixlore.dev>
-In-Reply-To: <455219@nixpkgs.nixlore.dev>
-References: <455219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: 3.0.5 -> 4.0.0
+Date: Mon, 27 Oct 2025 16:00:44 +0000
+Message-ID: <455202.c3452070969@nixpkgs.nixlore.dev>
+In-Reply-To: <455202@nixpkgs.nixlore.dev>
+References: <455202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455219
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455202#issuecomment-3452070969
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f964b6a027065a30738adf59f0e1f11b4c813fd1.
+Interesting. On `aarch64-linux` the test succeeds for me with `driverInteractive`, but fails like in CI otherwise. The same for `x86_64-linux`. Not sure how CI was a success for that arch.
