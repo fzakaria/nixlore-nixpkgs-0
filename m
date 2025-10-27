@@ -1,21 +1,29 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] malt: fix build with cmake4
-Date: Mon, 27 Oct 2025 17:15:42 +0000
-Message-ID: <455989.c3452449811@nixpkgs.nixlore.dev>
-In-Reply-To: <455989@nixpkgs.nixlore.dev>
-References: <455989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fetch{url,zip,git}: restructure with `lib.extendMkDerivation`
+Date: Mon, 27 Oct 2025 17:21:11 +0000
+Message-ID: <455994.c3452470613@nixpkgs.nixlore.dev>
+In-Reply-To: <455994@nixpkgs.nixlore.dev>
+References: <455994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455989#issuecomment-3452449811
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994#issuecomment-3452470613
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There already is an upstream commit fixing this [memtt/malt@ffbc9f3](https://github.com/memtt/malt/commit/ffbc9f30ba82f080645b2de37b1a7d9f2a2e0d24) Just updating the package from `1.2.6` to `1.4.1` should be enough
+> There are some extra rebuilding packages after the name-attribute changes. i'll take a look.
 
-The current version in nixpkgs cannot apply that patch because it is older. 
+The current implementation of `fetchurl` precedes `pname`+`version` higher than its `name` attribute, and derived fetchers passes their default `name` through `name` without shadowing the `pname`+`version` attributes.
 
-My motivation is to get this building again (see https://hydra.nixos.org/build/310415786), I fixed 130+ packages so I did not have time to bump a few packages that might have non-trivial updates, or that might break functionality if hastily implemented, and I am not the maintainer of that package after all.
+Should we keep the original logic, or add another `defaultName` attribute to hold the default names?
 
-You are more than welcome to open a PR to update it to 1.4.1 and we can merge that instead.
+Update:
+
+I choose to observe the original logic with some modification to make `pname` and `version` overridable.
+
+`fetchurl` now always set `stdenvNoCC.mkDerivation`'s `name` attributes, but consider the following value respectively:
+1. "${finalAttrs.pname}-${finalAttrs.version}" when both `finalAttrs.pname` and `finalAttrs` are available and non-null.
+2. "url" when `showUrl` is true. AFAIK, this is mainly for `pkgs.resolveMirrorUrls` or for debugging.
+3. `name` when `name` is non-null. This is where derived build helpers can insert their own default `name`.
+4. `baseNameOf (toString (lib.head urls_))` otherwise.
