@@ -1,27 +1,23 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fetch{url,zip,git}: restructure with `lib.extendMkDerivation`
-Date: Mon, 27 Oct 2025 13:57:42 +0000
-Message-ID: <455994.rc2465784777@nixpkgs.nixlore.dev>
-In-Reply-To: <455994.patch.1ec0227cc062@nixpkgs.nixlore.dev>
-References: <455994@nixpkgs.nixlore.dev> <455994.patch.1ec0227cc062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstfmt: drop
+Date: Mon, 27 Oct 2025 13:58:37 +0000
+Message-ID: <455686.rc2465788446@nixpkgs.nixlore.dev>
+In-Reply-To: <455686.patch.4eec07e67d7e@nixpkgs.nixlore.dev>
+References: <455686@nixpkgs.nixlore.dev> <455686.patch.4eec07e67d7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994#discussion_r2465784777
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455686#discussion_r2465788446
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-> @@ -270,8 +259,19 @@ stdenvNoCC.mkDerivation (
-> [...]
-> +        lib.generators.toPretty { multiline = false; } curlOpts
-> +      }), which is not supported anymore.
-> +      - If you wish to get the same effect as before, for elements with spaces (even if escaped) to expand to multiple curl arguments, use a string argument instead:
-> +        curlOpts = ${lib.strings.escapeNixString (toString curlOpts)};
-> +      - If you wish for each list element to be passed as a separate curl argument, allowing arguments to contain spaces, use curlOptsList instead:
-> +        curlOptsList = [ ${
-> +          lib.concatMapStringsSep " " lib.strings.escapeNixString curlOpts
-> +        } ];'' curlOpts;
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2676,9 +2676,10 @@ mapAliases {
+>    turbogit = throw "turbogit has been removed as it is unmaintained upstream and depends on an insecure version of libgit2"; # Added 2024-08-25
+>    tvbrowser-bin = tvbrowser; # Added 2023-03-02
+>    tvheadend = throw "tvheadend has been removed as it nobody was willing to maintain it and it was stuck on an unmaintained version that required FFmpeg 4. Please see https://github.com/NixOS/nixpkgs/pull/332259 if you are interested in maintaining a newer version"; # Added 2024-08-21
+> -  typst-fmt = typstfmt; # Added 2023-07-15
+> +  typst-fmt = throw "'typstfmt' has been removed due to lack of upstream maintenance, consider using 'typstyle' instead"; # Added 2025-10-26
 
-Wow, this string construction is incredibly hard to read and review. It's a pure move + `nixfmt`, but I'm getting dizzy making sense of it all. A `let` block would help a lot.
+This shouldn't be changed.
