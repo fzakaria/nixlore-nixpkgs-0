@@ -1,23 +1,25 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
-Date: Mon, 27 Oct 2025 19:08:44 +0000
-Message-ID: <437723.rc2466784947@nixpkgs.nixlore.dev>
-In-Reply-To: <437723.rc2402954884@nixpkgs.nixlore.dev>
-References: <437723@nixpkgs.nixlore.dev> <437723.rc2402954884@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 19:10:08 +0000
+Message-ID: <437723.rc2466788248@nixpkgs.nixlore.dev>
+In-Reply-To: <437723.rc2402957889@nixpkgs.nixlore.dev>
+References: <437723@nixpkgs.nixlore.dev> <437723.rc2402957889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#discussion_r2466784947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#discussion_r2466788248
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actiona/package.nix b/pkgs/by-name/ac/actiona/package.nix
-> @@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
->    buildInputs = [
->      bluez
->      libnotify
-> -    opencv
-> +    (opencv.cxxdev or opencv)
+> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+> @@ -436,9 +436,7 @@ stdenv'.mkDerivation (finalAttrs: {
+>      # They comment two licenses: GPLv2 and Blender License, but they
+>      # say: "We've decided to cancel the BL offering for an indefinite period."
+>      # OptiX, enabled with cudaSupport, is non-free.
+> -    license =
+> -      with lib.licenses;
+> -      [ gpl2Plus ] ++ lib.optional cudaSupport (unfree // { shortName = "NVidia OptiX EULA"; });
+> +    license = with lib.licenses; [ gpl2Plus ] ++ lib.optional cudaSupport nvidiaCudaRedist;
 
-Daaaamn, I think this was simply a bad design decision/omission on my part and ideally we'd maybe change the semantics of `getOutput`...
+Did you find a confirmation? Is there an `{ url }` to `//` add?
