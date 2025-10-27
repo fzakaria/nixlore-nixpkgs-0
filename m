@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.385.0 -> 1.388.0
-Date: Mon, 27 Oct 2025 08:18:25 +0000
-Message-ID: <456041.c3450009833@nixpkgs.nixlore.dev>
-In-Reply-To: <456041@nixpkgs.nixlore.dev>
-References: <456041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger: 3.3.2 -> 3.4.1; add afh to maintainers
+Date: Mon, 27 Oct 2025 08:19:30 +0000
+Message-ID: <455996.merged.1761553170@nixpkgs.nixlore.dev>
+In-Reply-To: <455996@nixpkgs.nixlore.dev>
+References: <455996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456041#issuecomment-3450009833
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455996
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Merged into master as 21574bb5653c41e3672d1933ebe565f0d13215f7.
