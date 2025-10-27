@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2241 -> 2.0.2247
-Date: Mon, 27 Oct 2025 21:52:27 +0000
-Message-ID: <456079.merged.1761601947@nixpkgs.nixlore.dev>
-In-Reply-To: <456079@nixpkgs.nixlore.dev>
-References: <456079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.publicsuffixlist: 1.0.2.20251025 -> 1.0.2.20251027
+Date: Mon, 27 Oct 2025 21:53:08 +0000
+Message-ID: <456084.merged.1761601988@nixpkgs.nixlore.dev>
+In-Reply-To: <456084@nixpkgs.nixlore.dev>
+References: <456084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456084
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e0d9f021f58bd2834891dbb903c8c9606ccb427.
+Merged into master as 8865b77677eb576ce1dbcb90b7a1ae95a774a6cd.
