@@ -1,15 +1,19 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 10.1.1 -> 10.2.0
-Date: Mon, 27 Oct 2025 07:37:55 +0000
-Message-ID: <456049.merged.1761550675@nixpkgs.nixlore.dev>
-In-Reply-To: <456049@nixpkgs.nixlore.dev>
-References: <456049@nixpkgs.nixlore.dev>
+Subject: Re: [kernel] 6.17.3: using kernel 6.17.3 makes my system gradually slowdown/freeze over time
+Date: Mon, 27 Oct 2025 08:01:40 +0000
+Message-ID: <455594.c3449961179@nixpkgs.nixlore.dev>
+In-Reply-To: <455594@nixpkgs.nixlore.dev>
+References: <455594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455594#issuecomment-3449961179
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8b5601936b4064aad8e7ad80542e180d1ad52ad.
+> .nix file with nixd running in neovim
+
+Nixd LSP has some trouble evaluating large files, like all-packages.nix on Nixpkgs for instance. 
+
+Also, it seems you are running a sched ext scheduler? Could you try disabling it and see if that fixes the issue?
