@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-bigtable: 2.33.0 -> 2.34.0
-Date: Mon, 27 Oct 2025 09:55:15 +0000
-Message-ID: <456053.merged.1761558915@nixpkgs.nixlore.dev>
-In-Reply-To: <456053@nixpkgs.nixlore.dev>
-References: <456053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] various: lib usage improvements - prefer `removeAttrs` over `filterAttrs`
+Date: Mon, 27 Oct 2025 10:00:34 +0000
+Message-ID: <455787.r3382634142@nixpkgs.nixlore.dev>
+In-Reply-To: <455787@nixpkgs.nixlore.dev>
+References: <455787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456053
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455787#pullrequestreview-3382634142
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6afbd37faac53e9f935aecea2535a77122d1187f.
+Changes requested.
+
+Found two logic mistakes. Otherwise lgtm.
+
+I also looked into time complexity `O` and i think (corect my if i am wrong):
+
+`O(m log m)` is the time complexity for `filterAttrs`
+That is because it is implemented using `removeAttrs` which has `O(n log m)` and therefore its the dominant term. Replacing simple usages helps code clarity and removes a little bit of static eval overhead. Nice work therefore :+1:
