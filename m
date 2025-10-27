@@ -1,89 +1,55 @@
-From: "Josh Heinrichs" <josh.heinrichs@shopify.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite-cli: 1.7.2 -> 1.7.5
-Date: Mon, 27 Oct 2025 23:56:31 +0000
-Message-ID: <456325.patch.de62bf0baf93@nixpkgs.nixlore.dev>
-In-Reply-To: <456325@nixpkgs.nixlore.dev>
-References: <456325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra: 0-unstable-2025-09-13 -> 0-unstable-2025-11-06
+Date: Mon, 27 Oct 2025 23:57:34 +0000
+Message-ID: <456326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456325/commits/de62bf0baf93808ad4709ea94ef666dbeca4a45c
-X-GitHub-Login: joshheinrichs-shopify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456326
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic updates were added in 1.7.4[1]. Since this feature isn't
-conducive with nix, I've disabled it via an environment variable.
+This was blocked on untagged nix commits that are now included in 2.32.2. https://github.com/NixOS/nixpkgs/commit/b85e84075341fbff7f043ca8f10bbe8d1b9573f3
 
-[1] https://graphite.dev/docs/cli-changelog#1-7-4
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/gr/graphite-cli/package-lock.json |  4 ++--
- pkgs/by-name/gr/graphite-cli/package.nix       | 14 ++++++++++----
- 2 files changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/gr/graphite-cli/package-lock.json b/pkgs/by-name/gr/graphite-cli/package-lock.json
-index e69d407354b0..f26e7c553ff4 100644
---- a/pkgs/by-name/gr/graphite-cli/package-lock.json
-+++ b/pkgs/by-name/gr/graphite-cli/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@withgraphite/graphite-cli",
--  "version": "1.7.2",
-+  "version": "1.7.5",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@withgraphite/graphite-cli",
--      "version": "1.7.2",
-+      "version": "1.7.5",
-       "hasInstallScript": true,
-       "license": "None",
-       "dependencies": {
-diff --git a/pkgs/by-name/gr/graphite-cli/package.nix b/pkgs/by-name/gr/graphite-cli/package.nix
-index 6ca571867814..da3635612983 100644
---- a/pkgs/by-name/gr/graphite-cli/package.nix
-+++ b/pkgs/by-name/gr/graphite-cli/package.nix
-@@ -4,19 +4,20 @@
-   buildNpmPackage,
-   fetchurl,
-   git,
-+  makeBinaryWrapper,
-   installShellFiles,
- }:
- 
- buildNpmPackage rec {
-   pname = "graphite-cli";
--  version = "1.7.2";
-+  version = "1.7.5";
- 
-   src = fetchurl {
-     url = "https://registry.npmjs.org/@withgraphite/graphite-cli/-/graphite-cli-${version}.tgz";
--    hash = "sha256-FoQvtywam4AXAavRtwfoTMaaMijW67hp317VLupCaCI=";
-+    hash = "sha256-P9hqSriOe+UHF9tjJMiX2X0M7WGG5A+ZLYo3emvdP9Q=";
-   };
- 
--  npmDepsHash = "sha256-POWRxgrny27+7ymrhP5iFPBYzCmjCDWB8jGmOSieq0k=";
-+  npmDepsHash = "sha256-HXdJAKfIMq4iclIxQHLHVOyHkab7j+7R+NayWKDw6S0=";
- 
-   postPatch = ''
-     ln -s ${./package-lock.json} package-lock.json
-@@ -24,12 +25,17 @@ buildNpmPackage rec {
- 
-   nativeBuildInputs = [
-     git
-+    makeBinaryWrapper
-     installShellFiles
-   ];
- 
-   dontNpmBuild = true;
- 
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+  postInstall = ''
-+    wrapProgram $out/bin/gt \
-+      --set GRAPHITE_DISABLE_UPGRADE_PROMPT 1
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd gt \
-       --bash <($out/bin/gt completion) \
-       --fish <(GT_PAGER= $out/bin/gt fish) \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456326
+base-commit: 89a2c4f7be9ee06392a93c74cc05ec5af9b1506e
