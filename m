@@ -1,53 +1,56 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.stringzilla: 4.2.1 -> 4.2.2
-Date: Mon, 27 Oct 2025 09:14:37 +0000
-Message-ID: <456141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.stringzilla: 4.2.1 -> 4.2.2
+Date: Mon, 27 Oct 2025 09:14:38 +0000
+Message-ID: <456141.patch.bc46fa17aea0@nixpkgs.nixlore.dev>
+In-Reply-To: <456141@nixpkgs.nixlore.dev>
+References: <456141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456141/commits/bc46fa17aea0a1c65a187e50662ee6574e541e6f
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/stringzilla/default.nix        | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456141
-base-commit: 3ccba5d0a6f8d279d008b990d0df7db6ee3942ee
+diff --git a/pkgs/development/python-modules/stringzilla/default.nix b/pkgs/development/python-modules/stringzilla/default.nix
+index 35876032eea4..131ce9ae00c6 100644
+--- a/pkgs/development/python-modules/stringzilla/default.nix
++++ b/pkgs/development/python-modules/stringzilla/default.nix
+@@ -6,31 +6,20 @@
+   pytest-repeat,
+   pytestCheckHook,
+   setuptools,
+-  stdenv,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "stringzilla";
+-  version = "4.2.1";
++  version = "4.2.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ashvardanian";
+     repo = "stringzilla";
+     tag = "v${version}";
+-    hash = "sha256-0CIekVxChvH912vFnBF2FR1YyIpxi3SD7KhBlh7yFGA=";
++    hash = "sha256-J1k8gYPStnnXHFvbHG6nHuQMQy1+XSiS5ERk/reL/Z4=";
+   };
+ 
+-  # Define _POSIX_C_SOURCE to enable POSIX signal handling for ARM capability detection
+-  # See: https://github.com/ashvardanian/StringZilla/pull/263
+-  env.NIX_CFLAGS_COMPILE = "-D_POSIX_C_SOURCE=200809L";
+-
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    # error: unsupported option '-mfloat-abi=' for target 'aarch64-apple-darwin'
+-    substituteInPlace setup.py \
+-      --replace-fail '"-mfloat-abi=hard",' ""
+-  '';
+-
+   build-system = [
+     setuptools
+   ];
