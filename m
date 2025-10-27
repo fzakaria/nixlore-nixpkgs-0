@@ -1,98 +1,75 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] treewide: remove `= __splicedPackages`
-Date: Mon, 27 Oct 2025 08:49:50 +0000
-Message-ID: <456138.patch.1f74d7a2bd47@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] top-level: return __splicedPackages
+Date: Mon, 27 Oct 2025 08:49:51 +0000
+Message-ID: <456138.patch.f2640ee20800@nixpkgs.nixlore.dev>
 In-Reply-To: <456138@nixpkgs.nixlore.dev>
 References: <456138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138/commits/1f74d7a2bd47813ccae4ebc1f36176986d9a86d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138/commits/f2640ee208003ca7102cbda97740b07871fa7635
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that `pkgs` is `__splicedPackages` on cross we can remove these
-variables I set.
-
-Assignments like `patchutils = pkgs.patchutils_0_3_3;` in
-`all-packages.nix` cannot be removed because the `pkgs`
-in `patchutils = pkgs.patchutils_0_3_3;` in `all-packages.nix` is coming from
-this `pkgs:` https://www.github.com/NixOS/nixpkgs/blob/b6e486730fc875ec79a3dea0f1f46eaf9f6ffa9d/pkgs/top-level/all-packages.nix#L9
-instead of the `pkgs` in `with pkgs;`
 ---
- pkgs/development/beam-modules/default.nix      |  3 +--
- pkgs/development/interpreters/perl/default.nix |  6 +-----
- pkgs/top-level/all-packages.nix                | 11 ++---------
- 3 files changed, 4 insertions(+), 16 deletions(-)
+ nixos/lib/testing/driver.nix             | 2 +-
+ nixos/modules/misc/nixpkgs.nix           | 2 +-
+ nixos/modules/misc/nixpkgs/read-only.nix | 2 +-
+ pkgs/stdenv/booter.nix                   | 6 +++++-
+ 4 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index 15ddc31e9347..b2c6e263134a 100644
---- a/pkgs/development/beam-modules/default.nix
-+++ b/pkgs/development/beam-modules/default.nix
-@@ -1,11 +1,10 @@
- {
-   lib,
--  __splicedPackages,
-+  pkgs,
-   erlang,
- }:
+diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+index 6abfac7b3191..9eb7f8b7e3e8 100644
+--- a/nixos/lib/testing/driver.nix
++++ b/nixos/lib/testing/driver.nix
+@@ -202,7 +202,7 @@ in
+     _module.args = {
+       hostPkgs =
+         # Comment is in nixos/modules/misc/nixpkgs.nix
+-        lib.mkOverride lib.modules.defaultOverridePriority config.hostPkgs.__splicedPackages;
++        lib.mkOverride lib.modules.defaultOverridePriority config.hostPkgs;
+     };
  
- let
--  pkgs = __splicedPackages;
-   inherit (lib) makeExtensible;
+     driver = withChecks driver;
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index 07845a4ece8e..12b4a6453449 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -355,7 +355,7 @@ in
+         # which is somewhat costly for Nixpkgs. With an explicit priority, we only
+         # evaluate the wrapper to find out that the priority is lower, and then we
+         # don't need to evaluate `finalPkgs`.
+-        lib.mkOverride lib.modules.defaultOverridePriority finalPkgs.__splicedPackages;
++        lib.mkOverride lib.modules.defaultOverridePriority finalPkgs;
+     };
  
-   # FIXME: add support for overrideScope
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index b0f3480c01ac..69d02530a90f 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -30,11 +30,7 @@ let
-             }:
-             let
-               perlPackagesFun = callPackage ../../../top-level/perl-packages.nix {
--                # allow 'perlPackages.override { pkgs = pkgs // { imagemagick = imagemagickBig; }; }' like in python3Packages
--                # most perl packages aren't called with callPackage so it's not possible to override their arguments individually
--                # the conditional is because the // above won't be applied to __splicedPackages and hopefully no one is doing that when cross-compiling
--                pkgs = if stdenv.buildPlatform != stdenv.hostPlatform then pkgs.__splicedPackages else pkgs;
--                inherit stdenv;
-+                inherit stdenv pkgs;
-                 perl = self;
-               };
+     assertions =
+diff --git a/nixos/modules/misc/nixpkgs/read-only.nix b/nixos/modules/misc/nixpkgs/read-only.nix
+index db43615c12f0..fa372d13e545 100644
+--- a/nixos/modules/misc/nixpkgs/read-only.nix
++++ b/nixos/modules/misc/nixpkgs/read-only.nix
+@@ -63,7 +63,7 @@ in
+       # find mistaken definitions
+       builtins.seq cfg.config builtins.seq cfg.overlays builtins.seq cfg.hostPlatform builtins.seq
+         cfg.buildPlatform
+-        cfg.pkgs.__splicedPackages;
++        cfg.pkgs;
+     nixpkgs.config = cfg.pkgs.config;
+     nixpkgs.overlays = cfg.pkgs.overlays;
+     nixpkgs.hostPlatform = cfg.pkgs.stdenv.hostPlatform;
+diff --git a/pkgs/stdenv/booter.nix b/pkgs/stdenv/booter.nix
+index 1954e861eae1..934e7b87d14d 100644
+--- a/pkgs/stdenv/booter.nix
++++ b/pkgs/stdenv/booter.nix
+@@ -162,5 +162,9 @@ let
+         buildPackages.stdenv.cc;
+   };
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7cfde09d7f0e..0625c500cb1c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4089,11 +4089,7 @@ with pkgs;
- 
-   tldr-hs = haskellPackages.tldr;
- 
--  tmuxPlugins = recurseIntoAttrs (
--    callPackage ../misc/tmux-plugins {
--      pkgs = pkgs.__splicedPackages;
--    }
--  );
-+  tmuxPlugins = recurseIntoAttrs (callPackage ../misc/tmux-plugins { });
- 
-   tpm2-totp-with-plymouth = tpm2-totp.override {
-     withPlymouth = true;
-@@ -4311,9 +4307,7 @@ with pkgs;
-   yarn-berry_4 = yarn-berry.override { berryVersion = 4; };
-   yarn-berry_3 = yarn-berry.override { berryVersion = 3; };
- 
--  yarn2nix-moretea = callPackage ../development/tools/yarn2nix-moretea {
--    pkgs = pkgs.__splicedPackages;
--  };
-+  yarn2nix-moretea = callPackage ../development/tools/yarn2nix-moretea { };
- 
-   inherit (yarn2nix-moretea)
-     yarn2nix
-@@ -5015,7 +5009,6 @@ with pkgs;
-   idrisPackages = recurseIntoAttrs (
-     callPackage ../development/idris-modules {
-       idris-no-deps = haskellPackages.idris;
--      pkgs = pkgs.__splicedPackages;
-     }
-   );
- 
++  pkgs = dfold folder postStage (_: { }) withAllowCustomOverrides;
++
+ in
+-dfold folder postStage (_: { }) withAllowCustomOverrides
++# Return the spliced package set, so that consumers of the nixpkgs top-level
++# attributes, like NixOS, don't break when cross-compiling.
++pkgs.__splicedPackages
