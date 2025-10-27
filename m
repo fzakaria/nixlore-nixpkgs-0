@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
-Date: Mon, 27 Oct 2025 07:11:50 +0000
-Message-ID: <454427.merged.1761549110@nixpkgs.nixlore.dev>
-In-Reply-To: <454427@nixpkgs.nixlore.dev>
-References: <454427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-mqtt-forwarder: 4.4.0 -> 4.4.1
+Date: Mon, 27 Oct 2025 07:36:34 +0000
+Message-ID: <454438.c3449885711@nixpkgs.nixlore.dev>
+In-Reply-To: <454438@nixpkgs.nixlore.dev>
+References: <454438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454438#issuecomment-3449885711
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5b2da985da35cc67587a6b3ce6ef272e6bc8e84.
+@NixOS/nixpkgs-merge-bot merge
