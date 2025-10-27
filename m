@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: tolerate nixpkgs being read-only
-Date: Mon, 27 Oct 2025 18:21:45 +0000
-Message-ID: <455985.rc2466639477@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 18:21:50 +0000
+Message-ID: <455985.rc2466639727@nixpkgs.nixlore.dev>
 In-Reply-To: <455985.rc2464063177@nixpkgs.nixlore.dev>
 References: <455985@nixpkgs.nixlore.dev> <455985.rc2464063177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455985#discussion_r2466639477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455985#discussion_r2466639727
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
