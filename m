@@ -1,53 +1,52 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aliases: drop nerdfonts alias
-Date: Mon, 27 Oct 2025 11:09:38 +0000
-Message-ID: <456160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aliases: drop nerdfonts alias
+Date: Mon, 27 Oct 2025 11:09:39 +0000
+Message-ID: <456160.patch.ae3704fb9e97@nixpkgs.nixlore.dev>
+In-Reply-To: <456160@nixpkgs.nixlore.dev>
+References: <456160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456160/commits/ae3704fb9e972551c0c1182033bd5c27a37dc78e
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/pull/455735#issuecomment-3450682927. This alias do not work with keep-sorted cause it has nested " " inside of throw " " and was old enough to just drop it
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/aliases.nix | 23 -----------------------
+ 1 file changed, 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456160
-base-commit: 4e47addd1ff68078d96e91e886ca5007308fcaa3
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 068fa356eae7..113cd112e631 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1795,29 +1795,6 @@ mapAliases {
+   neochat = makePlasma5Throw "neochat"; # added 2022-05-10
+   neocities-cli = neocities; # Added 2024-07-31
+   neocomp = throw "neocomp has been remove because it fails to build and was unmaintained upstream"; # Added 2025-04-28
+-  nerdfonts =
+-    throw
+-      "
+-    nerdfonts has been separated into individual font packages under the namespace nerd-fonts.
+-    For example change:
+-      fonts.packages = [
+-        ...
+-        (pkgs.nerdfonts.override { fonts = [ "
+-      0
+-      xproto
+-      " "
+-      DroidSansMono
+-      " ]; })
+-      ]
+-    to
+-      fonts.packages = [
+-        ...
+-        pkgs.nerd-fonts._0xproto
+-        pkgs.nerd-fonts.droid-sans-mono
+-      ]
+-    or for all fonts
+-      fonts.packages = [ ... ] ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts)
+-  "; # Added 2024-11-09
+   netbox_3_3 = throw "netbox 3.3 series has been removed as it was EOL"; # Added 2023-09-02
+   netbox_3_5 = throw "netbox 3.5 series has been removed as it was EOL"; # Added 2024-01-22
+   netbox_3_7 = throw "netbox 3.7 series has been removed as it was EOL"; # Added 2025-04-23
