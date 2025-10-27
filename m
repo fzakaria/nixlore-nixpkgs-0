@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.10.4 -> 3.10.5
-Date: Mon, 27 Oct 2025 13:44:10 +0000
-Message-ID: <456046.c3451365351@nixpkgs.nixlore.dev>
-In-Reply-To: <456046@nixpkgs.nixlore.dev>
-References: <456046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.6.0.4410 -> 6.6.5.5215
+Date: Mon, 27 Oct 2025 13:44:15 +0000
+Message-ID: <456016.closed.1761572655@nixpkgs.nixlore.dev>
+In-Reply-To: <456016@nixpkgs.nixlore.dev>
+References: <456016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456046#issuecomment-3451365351
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456016
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Arch and Gentoo both updated, so let's merge anyway.
+Closed without merging.
