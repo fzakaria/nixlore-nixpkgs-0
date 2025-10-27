@@ -1,132 +1,98 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] splice.nix: make `pkgs` `splicedPackages` when required
-Date: Mon, 27 Oct 2025 08:49:49 +0000
-Message-ID: <456138.patch.2494e3664fee@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] treewide: remove `= __splicedPackages`
+Date: Mon, 27 Oct 2025 08:49:50 +0000
+Message-ID: <456138.patch.1f74d7a2bd47@nixpkgs.nixlore.dev>
 In-Reply-To: <456138@nixpkgs.nixlore.dev>
 References: <456138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138/commits/2494e3664feeb1ff80dcc50e2ebb5a31e5a95609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138/commits/1f74d7a2bd47813ccae4ebc1f36176986d9a86d4
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make `pkgs` used in `callPackage`, and `pkgsCross.X.pkgs` have
-packages with `__spliced`.
+Now that `pkgs` is `__splicedPackages` on cross we can remove these
+variables I set.
 
-https://www.github.com/NixOS/nixpkgs/blob/3029741718f4c765fbc5ebf76bea3d6c8ff15fe5/pkgs/development/interpreters/python/passthrufun.nix#L37
-
-https://www.github.com/NixOS/nixpkgs/blob/d2bd9a39dec88eddd5c192abee69939e67f43d12/pkgs/top-level/python-packages.nix#L10720
-
-```
-nix-repl>
-pkgsCross.aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced
-error:
-       … while evaluating the attribute
-'aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced'
-         at
-/home/artturin/nixgits/my-nixpkgs/.worktree/1/pkgs/development/python-modules/protobuf/4.nix:119:13:
-          118|   passthru = {
-          119|     inherit protobuf;
-             |             ^
-          120|   };
-
-       error: attribute '__spliced' missing
-       at «string»:1:1:
-            1|
-pkgsCross.aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced
-             | ^
-```
-
-to
-
-```
-nix-repl>
-pkgsCross.aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced
-{
-  buildBuild = «derivation
-/nix/store/s7da5mfvx4h1n86j78knaj9cprglxqz6-protobuf-25.4.drv»;
-  buildHost = «derivation
-/nix/store/s7da5mfvx4h1n86j78knaj9cprglxqz6-protobuf-25.4.drv»;
-  buildTarget = «repeated»;
-  hostHost = «derivation
-/nix/store/mszvybzs4zxh43awyrjnybsfcb265n9r-protobuf-aarch64-unknown-linux-gnu-25.4.drv»;
-  hostTarget = «repeated»;
-}
-```
-
-Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
+Assignments like `patchutils = pkgs.patchutils_0_3_3;` in
+`all-packages.nix` cannot be removed because the `pkgs`
+in `patchutils = pkgs.patchutils_0_3_3;` in `all-packages.nix` is coming from
+this `pkgs:` https://www.github.com/NixOS/nixpkgs/blob/b6e486730fc875ec79a3dea0f1f46eaf9f6ffa9d/pkgs/top-level/all-packages.nix#L9
+instead of the `pkgs` in `with pkgs;`
 ---
- pkgs/development/compilers/gcc/all.nix | 4 +++-
- pkgs/os-specific/windows/default.nix   | 4 ++--
- pkgs/top-level/all-packages.nix        | 2 +-
- pkgs/top-level/splice.nix              | 2 ++
- 4 files changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/beam-modules/default.nix      |  3 +--
+ pkgs/development/interpreters/perl/default.nix |  6 +-----
+ pkgs/top-level/all-packages.nix                | 11 ++---------
+ 3 files changed, 4 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/all.nix b/pkgs/development/compilers/gcc/all.nix
-index 1aba286411bd..8deba6c6f07c 100644
---- a/pkgs/development/compilers/gcc/all.nix
-+++ b/pkgs/development/compilers/gcc/all.nix
-@@ -2,6 +2,8 @@
+diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+index 15ddc31e9347..b2c6e263134a 100644
+--- a/pkgs/development/beam-modules/default.nix
++++ b/pkgs/development/beam-modules/default.nix
+@@ -1,11 +1,10 @@
+ {
    lib,
-   stdenv,
-   pkgs,
-+  overrideCC,
-+  buildPackages,
-   targetPackages,
-   callPackage,
-   isl_0_20,
-@@ -62,7 +64,7 @@ let
-                 )
-                 && stdenv.cc.isGNU
-               then
--                pkgs."gcc${majorVersion}Stdenv"
-+                overrideCC stdenv buildPackages."gcc${majorVersion}"
-               else
-                 stdenv;
-           }
-diff --git a/pkgs/os-specific/windows/default.nix b/pkgs/os-specific/windows/default.nix
-index 137a948960b7..e0f7e5b5f79e 100644
---- a/pkgs/os-specific/windows/default.nix
-+++ b/pkgs/os-specific/windows/default.nix
-@@ -27,11 +27,11 @@ lib.makeScope newScope (
-       else
-         buildPackages.gccWithoutTargetLibc.override (old: {
-           bintools = old.bintools.override {
--            libc = pkgs.libc;
-+            libc = pkgs.pkgsHostTarget.libc;
-             noLibc = pkgs.libc == null;
-             nativeLibc = false;
-           };
--          libc = pkgs.libc;
-+          libc = pkgs.pkgsHostTarget.libc;
-           noLibc = pkgs.libc == null;
-           nativeLibc = false;
-         })
+-  __splicedPackages,
++  pkgs,
+   erlang,
+ }:
+ 
+ let
+-  pkgs = __splicedPackages;
+   inherit (lib) makeExtensible;
+ 
+   # FIXME: add support for overrideScope
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index b0f3480c01ac..69d02530a90f 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -30,11 +30,7 @@ let
+             }:
+             let
+               perlPackagesFun = callPackage ../../../top-level/perl-packages.nix {
+-                # allow 'perlPackages.override { pkgs = pkgs // { imagemagick = imagemagickBig; }; }' like in python3Packages
+-                # most perl packages aren't called with callPackage so it's not possible to override their arguments individually
+-                # the conditional is because the // above won't be applied to __splicedPackages and hopefully no one is doing that when cross-compiling
+-                pkgs = if stdenv.buildPlatform != stdenv.hostPlatform then pkgs.__splicedPackages else pkgs;
+-                inherit stdenv;
++                inherit stdenv pkgs;
+                 perl = self;
+               };
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bf6fce27ce61..7cfde09d7f0e 100644
+index 7cfde09d7f0e..0625c500cb1c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6320,7 +6320,7 @@ with pkgs;
-       null;
-   bintoolsNoLibc = wrapBintoolsWith {
-     bintools = bintools-unwrapped;
--    libc = targetPackages.preLibcHeaders;
-+    libc = targetPackages.preLibcHeaders or preLibcHeaders;
-   };
-   bintools = wrapBintoolsWith {
-     bintools = bintools-unwrapped;
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index fe4566bb175e..afbf3b12991a 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -173,6 +173,8 @@ in
+@@ -4089,11 +4089,7 @@ with pkgs;
  
-   newScope = extra: lib.callPackageWith (pkgsForCall // extra);
+   tldr-hs = haskellPackages.tldr;
  
-+  pkgs = if actuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
-+
-   # prefill 2 fields of the function for convenience
-   makeScopeWithSplicing = lib.makeScopeWithSplicing splicePackages pkgs.newScope;
-   makeScopeWithSplicing' = lib.makeScopeWithSplicing' {
+-  tmuxPlugins = recurseIntoAttrs (
+-    callPackage ../misc/tmux-plugins {
+-      pkgs = pkgs.__splicedPackages;
+-    }
+-  );
++  tmuxPlugins = recurseIntoAttrs (callPackage ../misc/tmux-plugins { });
+ 
+   tpm2-totp-with-plymouth = tpm2-totp.override {
+     withPlymouth = true;
+@@ -4311,9 +4307,7 @@ with pkgs;
+   yarn-berry_4 = yarn-berry.override { berryVersion = 4; };
+   yarn-berry_3 = yarn-berry.override { berryVersion = 3; };
+ 
+-  yarn2nix-moretea = callPackage ../development/tools/yarn2nix-moretea {
+-    pkgs = pkgs.__splicedPackages;
+-  };
++  yarn2nix-moretea = callPackage ../development/tools/yarn2nix-moretea { };
+ 
+   inherit (yarn2nix-moretea)
+     yarn2nix
+@@ -5015,7 +5009,6 @@ with pkgs;
+   idrisPackages = recurseIntoAttrs (
+     callPackage ../development/idris-modules {
+       idris-no-deps = haskellPackages.idris;
+-      pkgs = pkgs.__splicedPackages;
+     }
+   );
+ 
