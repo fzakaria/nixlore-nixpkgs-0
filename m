@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.47.0 -> 0.50.0
-Date: Mon, 27 Oct 2025 20:22:23 +0000
-Message-ID: <455877.merged.1761596543@nixpkgs.nixlore.dev>
-In-Reply-To: <455877@nixpkgs.nixlore.dev>
-References: <455877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-ctags: 6.2.0 -> 6.2.1
+Date: Mon, 27 Oct 2025 20:39:41 +0000
+Message-ID: <455611.r3385383438@nixpkgs.nixlore.dev>
+In-Reply-To: <455611@nixpkgs.nixlore.dev>
+References: <455611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455877
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455611#pullrequestreview-3385383438
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b9fa68a53bab7c853c6c8686d16da971f322245.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
