@@ -1,42 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiosomecomfort: 0.0.34 -> 0.0.35
-Date: Mon, 27 Oct 2025 17:50:10 +0000
-Message-ID: <456261.patch.f04a4e0951bf@nixpkgs.nixlore.dev>
-In-Reply-To: <456261@nixpkgs.nixlore.dev>
-References: <456261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] malt: 1.2.6 -> 1.4.1
+Date: Mon, 27 Oct 2025 17:50:43 +0000
+Message-ID: <456259.c3452590917@nixpkgs.nixlore.dev>
+In-Reply-To: <456259@nixpkgs.nixlore.dev>
+References: <456259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456261/commits/f04a4e0951bf65c267bb7acda28d238fa1ee70f6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456259#issuecomment-3452590917
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mkmer/AIOSomecomfort/compare/0.0.34...0.0.35
+## `nixpkgs-review` result
 
-Changelog: https://github.com/mkmer/AIOSomecomfort/releases/tag/0.0.35
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456259`
+Commit: [`4571f175419055b2f9d7443de21658a7135e0520`](https://github.com/NixOS/nixpkgs/commit/4571f175419055b2f9d7443de21658a7135e0520) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4571f175419055b2f9d7443de21658a7135e0520..pull/456259/head))
+Merge: [`15f470c287f37f232b28525603f5b1c6cd83fd1e`](https://github.com/NixOS/nixpkgs/commit/15f470c287f37f232b28525603f5b1c6cd83fd1e)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18850584912
+
 ---
- pkgs/development/python-modules/aiosomecomfort/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/aiosomecomfort/default.nix b/pkgs/development/python-modules/aiosomecomfort/default.nix
-index 43256333cdcb..98ada059e360 100644
---- a/pkgs/development/python-modules/aiosomecomfort/default.nix
-+++ b/pkgs/development/python-modules/aiosomecomfort/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiosomecomfort";
--  version = "0.0.34";
-+  version = "0.0.35";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkmer";
-     repo = "AIOSomecomfort";
-     tag = version;
--    hash = "sha256-aHqroDhMYlBF20JNSMZDkfYvio15XTrG+9NANSTC1Fw=";
-+    hash = "sha256-zhCpV11nzRpWiCPNgeBfBzXgLM2NAw1p9R0ACD3u/mk=";
-   };
- 
-   build-system = [
+  :white_check_mark: 1 package built:
+
+- malt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- malt
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
