@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] animdl: allow click >= 8.2.0, enable across linux and darwin
-Date: Mon, 27 Oct 2025 22:22:34 +0000
-Message-ID: <454624.r3385667027@nixpkgs.nixlore.dev>
-In-Reply-To: <454624@nixpkgs.nixlore.dev>
-References: <454624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
+Date: Mon, 27 Oct 2025 23:46:46 +0000
+Message-ID: <455030.c3453824062@nixpkgs.nixlore.dev>
+In-Reply-To: <455030@nixpkgs.nixlore.dev>
+References: <455030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454624#pullrequestreview-3385667027
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030#issuecomment-3453824062
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks like you made a typo in the first commit message.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+#456267 is now merged btw
