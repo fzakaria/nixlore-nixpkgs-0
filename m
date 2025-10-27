@@ -1,25 +1,29 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: tolerate nixpkgs being read-only
-Date: Mon, 27 Oct 2025 16:41:29 +0000
-Message-ID: <455985.rc2466355193@nixpkgs.nixlore.dev>
-In-Reply-To: <455985.rc2464063177@nixpkgs.nixlore.dev>
-References: <455985@nixpkgs.nixlore.dev> <455985.rc2464063177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: Build with Python 3.12
+Date: Mon, 27 Oct 2025 16:42:24 +0000
+Message-ID: <455889.rc2466357688@nixpkgs.nixlore.dev>
+In-Reply-To: <455889.rc2465484458@nixpkgs.nixlore.dev>
+References: <455889@nixpkgs.nixlore.dev> <455889.rc2465484458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455985#discussion_r2466355193
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#discussion_r2466357688
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-> @@ -372,4 +373,5 @@ def write_version_suffix(build_flags: Args) -> None:
->      nixpkgs_path = nix.find_file("nixpkgs", build_flags)
->      rev = nix.get_nixpkgs_rev(nixpkgs_path)
->      if nixpkgs_path and rev:
-> -        (nixpkgs_path / ".version-suffix").write_text(rev)
-> +        with contextlib.suppress(OSError):
+> diff --git a/pkgs/by-name/ce/ceph/package.nix b/pkgs/by-name/ce/ceph/package.nix
+> @@ -205,12 +195,33 @@ let
+> [...]
+> +  # * The pinned RocksDB version commit, see comment on `rocksdb` in this file.
+> +  version = "19.2.3";
+> +
+> +  src = fetchurl {
+> +    url = "https://download.ceph.com/tarballs/ceph-${version}.tar.gz";
+> +    hash = "sha256-zlgp28C81SZbaFJ4yvQk4ZgYz4K/aZqtcISTO8LscSU=";
+> +  };
+> +
 
-It didn't show when I tested it with `--debug`. But it showed up when I tested it with `--debug` after I changed the log level at the module's top.  I may have missed something, but I still suspect the `setLevel` at the module's top to hide the debug output.
+> Is there anything we can do to improve this, like making ceph-common somehow reference the finalAttrs.src of ceph (like by making this a function taking a src and version argument and calling the function using the finalAttr values from within ceph)?
 
-This is not related to the pull request at hand, but I still wanted to report my observation here to avoid a possible logging problem going overlooked.
+👍🏻 I've wanted the same!
