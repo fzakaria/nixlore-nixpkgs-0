@@ -1,15 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.csharpier.csharpier-vscode: 2.0.8 -> 2.1.0
-Date: Mon, 27 Oct 2025 18:20:33 +0000
-Message-ID: <455862.merged.1761589233@nixpkgs.nixlore.dev>
-In-Reply-To: <455862@nixpkgs.nixlore.dev>
-References: <455862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: tolerate nixpkgs being read-only
+Date: Mon, 27 Oct 2025 18:21:45 +0000
+Message-ID: <455985.rc2466639477@nixpkgs.nixlore.dev>
+In-Reply-To: <455985.rc2464063177@nixpkgs.nixlore.dev>
+References: <455985@nixpkgs.nixlore.dev> <455985.rc2464063177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455862
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455985#discussion_r2466639477
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a30a1af3db59348cab5836c5f39b66f3eb9b239e.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+> @@ -372,4 +373,5 @@ def write_version_suffix(build_flags: Args) -> None:
+>      nixpkgs_path = nix.find_file("nixpkgs", build_flags)
+>      rev = nix.get_nixpkgs_rev(nixpkgs_path)
+>      if nixpkgs_path and rev:
+> -        (nixpkgs_path / ".version-suffix").write_text(rev)
+> +        with contextlib.suppress(OSError):
+
+Huh... Interesting, will take a look. It may be the case to just set the log level earlier during the calls.
