@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libreoffice-fresh
-Date: Mon, 27 Oct 2025 07:26:19 +0000
-Message-ID: <455999.closed.1761549979@nixpkgs.nixlore.dev>
-In-Reply-To: <455999@nixpkgs.nixlore.dev>
-References: <455999@nixpkgs.nixlore.dev>
+Subject: Re: [kernel] 6.17.3: using kernel 6.17.3 makes my system gradually slowdown/freeze over time
+Date: Mon, 27 Oct 2025 07:26:43 +0000
+Message-ID: <455594.c3449857800@nixpkgs.nixlore.dev>
+In-Reply-To: <455594@nixpkgs.nixlore.dev>
+References: <455594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455999
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455594#issuecomment-3449857800
+X-GitHub-Login: cronyakatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Will do when I get another slowdown.
