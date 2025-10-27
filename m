@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: irods-icommands
-Date: Mon, 27 Oct 2025 14:06:55 +0000
-Message-ID: <456136.closed.1761574015@nixpkgs.nixlore.dev>
-In-Reply-To: <456136@nixpkgs.nixlore.dev>
-References: <456136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] postfix: 3.10.4 -> 3.10.5
+Date: Mon, 27 Oct 2025 14:12:15 +0000
+Message-ID: <456206.r3383728304@nixpkgs.nixlore.dev>
+In-Reply-To: <456206@nixpkgs.nixlore.dev>
+References: <456206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456136
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456206#pullrequestreview-3383728304
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
