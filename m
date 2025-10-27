@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghci-dap: unbreak
-Date: Mon, 27 Oct 2025 08:21:30 +0000
-Message-ID: <455973.c3450018916@nixpkgs.nixlore.dev>
-In-Reply-To: <455973@nixpkgs.nixlore.dev>
-References: <455973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: 1.385.0 -> 1.388.0
+Date: Mon, 27 Oct 2025 08:22:17 +0000
+Message-ID: <456041.merged.1761553337@nixpkgs.nixlore.dev>
+In-Reply-To: <456041@nixpkgs.nixlore.dev>
+References: <456041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455973#issuecomment-3450018916
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456041
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, thank you!
+Merged into master as 8656dd509b57c2c14856fc994fe292fba939f662.
