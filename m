@@ -1,62 +1,62 @@
-From: "goatastronaut0212" <goatastronaut0212@outlook.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove astronaut0212
-Date: Mon, 27 Oct 2025 08:12:59 +0000
-Message-ID: <456118.patch.56de9f8a49df@nixpkgs.nixlore.dev>
-In-Reply-To: <456118@nixpkgs.nixlore.dev>
-References: <456118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] superlu_dist: 9.1.0 -> 9.2.0
+Date: Mon, 27 Oct 2025 08:13:30 +0000
+Message-ID: <456119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456118/commits/56de9f8a49df7aae1ba8e187aae861faf4a90e80
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456119
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10760f8ce61c8996877e458a3b55a8b78c6a9e24)
----
- maintainers/maintainer-list.nix                             | 6 ------
- pkgs/by-name/ca/caprine/package.nix                         | 1 -
- .../tools/inputmethods/ibus-engines/ibus-bamboo/default.nix | 2 +-
- 3 files changed, 1 insertion(+), 8 deletions(-)
+changelog: https://github.com/xiaoyeli/superlu_dist/releases/tag/v9.2.0
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 88aa1f9cf836..e4667ec956b3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2303,12 +2303,6 @@
-     name = "Vincent Fischer";
-     keys = [ { fingerprint = "BF47 81E1 F304 1ADF 18CE  C401 DE16 C7D1 536D A72F"; } ];
-   };
--  astronaut0212 = {
--    email = "goatastronaut0212@outlook.com";
--    github = "goatastronaut0212";
--    githubId = 119769817;
--    name = "goatastronaut0212";
--  };
-   asymmetric = {
-     email = "lorenzo@mailbox.org";
-     github = "asymmetric";
-diff --git a/pkgs/by-name/ca/caprine/package.nix b/pkgs/by-name/ca/caprine/package.nix
-index 17d78ba28d9b..a59ef46cfc20 100644
---- a/pkgs/by-name/ca/caprine/package.nix
-+++ b/pkgs/by-name/ca/caprine/package.nix
-@@ -90,7 +90,6 @@ buildNpmPackage rec {
-     homepage = "https://github.com/sindresorhus/caprine";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
--      astronaut0212
-       khaneliman
-     ];
-     inherit (electron.meta) platforms;
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-index 3341b2ff2ed5..df9a14bddd2c 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-@@ -44,6 +44,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/BambooEngine/ibus-bamboo";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ astronaut0212 ];
-+    maintainers = [ ];
-   };
- }
+other changes:
+1. fix building parmetis with cmake4
+2. move blas from propagatedBuildInputs to buildInputs
+3. remove optional flags that rarely used
+4. fix build on aarch64-darwin with sandbox=true
+5. support ilp64
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456119
+base-commit: c7f913d8490c492a7ff7ea640a5644c5f0b1ebac
