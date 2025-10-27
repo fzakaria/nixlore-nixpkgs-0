@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpacks: 1.40.0 -> 1.41.0
-Date: Mon, 27 Oct 2025 20:32:24 +0000
-Message-ID: <455422.r3385359240@nixpkgs.nixlore.dev>
-In-Reply-To: <455422@nixpkgs.nixlore.dev>
-References: <455422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgmtools: 0.1-unstable-2025-08-20 -> 0.1-unstable-2025-10-22
+Date: Mon, 27 Oct 2025 20:33:04 +0000
+Message-ID: <455399.merged.1761597184@nixpkgs.nixlore.dev>
+In-Reply-To: <455399@nixpkgs.nixlore.dev>
+References: <455399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455422#pullrequestreview-3385359240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455399
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 211f5329b768e2efb532536ac89c1492a2624d93.
