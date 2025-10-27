@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows: fix eval of some packages on linux
-Date: Mon, 27 Oct 2025 12:34:42 +0000
-Message-ID: <451244.merged.1761568482@nixpkgs.nixlore.dev>
-In-Reply-To: <451244@nixpkgs.nixlore.dev>
-References: <451244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tarball: generate packages.json in nix
+Date: Mon, 27 Oct 2025 15:11:36 +0000
+Message-ID: <451424.c3451792435@nixpkgs.nixlore.dev>
+In-Reply-To: <451424@nixpkgs.nixlore.dev>
+References: <451424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451244
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451424#issuecomment-3451792435
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9679987ebd38900e2348d7d0df7fa16044100f5e.
+Need to wait for those 2 to land in staging for that as the needed ocaml changes are currently only in staging.
