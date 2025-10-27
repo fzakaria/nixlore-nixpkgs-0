@@ -1,26 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amiberry: backport cmake-4 fix
-Date: Mon, 27 Oct 2025 09:27:41 +0000
-Message-ID: <456096.rc2464955520@nixpkgs.nixlore.dev>
-In-Reply-To: <456096.rc2464711469@nixpkgs.nixlore.dev>
-References: <456096@nixpkgs.nixlore.dev> <456096.rc2464711469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mfa3: 1.0.0 -> 1.1.0
+Date: Mon, 27 Oct 2025 09:33:52 +0000
+Message-ID: <456142.r3382563080@nixpkgs.nixlore.dev>
+In-Reply-To: <456142@nixpkgs.nixlore.dev>
+References: <456142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456096#discussion_r2464955520
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456142#pullrequestreview-3382563080
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amiberry/package.nix b/pkgs/by-name/am/amiberry/package.nix
-> @@ -28,6 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-EOoVJYefX2pQ2Zz9bLD1RS47u/+7ZWTMwZYha0juF64=";
->    };
->  
-> +  patches = [
-> +    # cmake-4 support
-> +    (fetchpatch {
-> +      name = "cmake-4.patch";
-> +      url = "https://github.com/BlitterStudio/amiberry/commit/dbd85a37147603875b9ca51a9409c65a26c0d60a.patch";
+Approved.
 
-Added `?full_index=1`. No hash change.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
