@@ -1,15 +1,27 @@
-From: "flacks" <flacks@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citrix_workspace: installation not wokring anymore due to removed 'webkitgtk_4_0' dependency
-Date: Mon, 27 Oct 2025 15:21:36 +0000
-Message-ID: <454151.c3451852966@nixpkgs.nixlore.dev>
-In-Reply-To: <454151@nixpkgs.nixlore.dev>
-References: <454151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bentopdf: init at 1.11.2, nixos/bentopdf: init
+Date: Mon, 27 Oct 2025 15:38:28 +0000
+Message-ID: <454213.rc2466159677@nixpkgs.nixlore.dev>
+In-Reply-To: <454213.rc2454874727@nixpkgs.nixlore.dev>
+References: <454213@nixpkgs.nixlore.dev> <454213.rc2454874727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454151#issuecomment-3451852966
-X-GitHub-Login: flacks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454213#discussion_r2466159677
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I can work on that, if it's legal to pin to a stable release.
+> diff --git a/nixos/modules/services/web-apps/bentopdf.nix b/nixos/modules/services/web-apps/bentopdf.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +      root = "${cfg.package}";
+> +
+> +      locations."/".extraConfig = ''
+> +        try_files $uri $uri/ /index.html;
+> +        add_header X-Frame-Options "SAMEORIGIN" always;
+> +        add_header X-Content-Type-Options "nosniff" always;
+> +        add_header X-XSS-Protection "1; mode=block" always;
+> +      '';
+
+fair enough
