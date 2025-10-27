@@ -1,27 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memos: 0.25.1 -> 0.25.2, fix update script
-Date: Mon, 27 Oct 2025 09:09:33 +0000
-Message-ID: <456029.c3450199680@nixpkgs.nixlore.dev>
-In-Reply-To: <456029@nixpkgs.nixlore.dev>
-References: <456029@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kdePackages.qxlsx
+Date: Mon, 27 Oct 2025 09:12:58 +0000
+Message-ID: <455876.closed.1761556378@nixpkgs.nixlore.dev>
+In-Reply-To: <455876@nixpkgs.nixlore.dev>
+References: <455876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456029#issuecomment-3450199680
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455876
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456029`
-Commit: `d314657d1195d6dd43a2fcbdacb77e06156c5f7c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- memos
+Closed.
