@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: migrate python3Packages with toPythonApplication to by-name
-Date: Sun, 26 Oct 2025 09:44:36 +0000
-Message-ID: <454559.c3448282821@nixpkgs.nixlore.dev>
-In-Reply-To: <454559@nixpkgs.nixlore.dev>
-References: <454559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spire: 1.13.1 -> 1.13.2
+Date: Mon, 27 Oct 2025 08:11:55 +0000
+Message-ID: <454565.merged.1761552715@nixpkgs.nixlore.dev>
+In-Reply-To: <454565@nixpkgs.nixlore.dev>
+References: <454565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454559#issuecomment-3448282821
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454565
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do after #455735 merge cause this pr contains new aliases
+Merged into master as 54bafa657112a7ae8b900a059a5b4acfa3c9715d.
