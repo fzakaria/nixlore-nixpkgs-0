@@ -1,27 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onscripter-en: reinit at 2025-06-08
-Date: Mon, 27 Oct 2025 16:43:31 +0000
-Message-ID: <456025.rc2466360520@nixpkgs.nixlore.dev>
-In-Reply-To: <456025.patch.bcd459b09a0b@nixpkgs.nixlore.dev>
-References: <456025@nixpkgs.nixlore.dev> <456025.patch.bcd459b09a0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fetch{url,zip,git}: restructure with `lib.extendMkDerivation`
+Date: Mon, 27 Oct 2025 16:51:46 +0000
+Message-ID: <455994.rc2466383108@nixpkgs.nixlore.dev>
+In-Reply-To: <455994.rc2465806037@nixpkgs.nixlore.dev>
+References: <455994@nixpkgs.nixlore.dev> <455994.rc2465806037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456025#discussion_r2466360520
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994#discussion_r2466383108
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onscripter-en/package.nix b/pkgs/by-name/on/onscripter-en/package.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -53,6 +53,28 @@ let
 > [...]
+> +  constructDrv = stdenvNoCC.mkDerivation;
 > +
-> +  meta = {
-> +    homepage = "https://github.com/Galladite27/ONScripter-EN";
-> +    description = "Visual novel scripting engine, with support for English and Japanese.";
-> +    license = lib.licenses.gpl2;
-> +    mainProgram = "onscripter-en";
-> +    maintainers = with lib.maintainers; [
-> +      Freikugel
+> +  excludeDrvArgNames = [
+> +    # Passed via passthru
+> +    "url"
+> +
+> +    # Name-related attributes
+> +    # TODO(@ShamrockLee): Pass them.
 
-(another reason why maintainer entry addition must be in the same PR: this evaluation fails (see the checks))
+Addressed.
