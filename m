@@ -1,55 +1,214 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpsoffice-cn: improve packaging
-Date: Mon, 27 Oct 2025 06:09:32 +0000
-Message-ID: <456091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpsoffice-cn: improve packaging
+Date: Mon, 27 Oct 2025 06:09:33 +0000
+Message-ID: <456091.patch.97d95da2cd15@nixpkgs.nixlore.dev>
+In-Reply-To: <456091@nixpkgs.nixlore.dev>
+References: <456091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456091/commits/97d95da2cd150d475b355e540e6ddd45fc25c7c9
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove unneeded content and do some minor chores
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wp/wpsoffice-cn/package.nix | 63 +++++++++++++-----------
+ pkgs/by-name/wp/wpsoffice-cn/sources.nix |  3 +-
+ pkgs/by-name/wp/wpsoffice-cn/update.sh   |  6 +--
+ 3 files changed, 37 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456091
-base-commit: e5aa45ed6c45058ec109658b2b7352a9a062cdf3
+diff --git a/pkgs/by-name/wp/wpsoffice-cn/package.nix b/pkgs/by-name/wp/wpsoffice-cn/package.nix
+index 45852245a759..e12be7e8ca3e 100644
+--- a/pkgs/by-name/wp/wpsoffice-cn/package.nix
++++ b/pkgs/by-name/wp/wpsoffice-cn/package.nix
+@@ -1,27 +1,29 @@
+ {
+   lib,
+   stdenv,
+-  dpkg,
+   autoPatchelfHook,
++  runCommandLocal,
++  curl,
++  coreutils,
++  cacert,
++  # wpsoffice dependencies
+   alsa-lib,
+-  at-spi2-core,
++  libjpeg,
+   libtool,
+   libxkbcommon,
++  nss,
+   nspr,
+   udev,
+   gtk3,
+   libgbm,
+   libusb1,
++  unixODBC,
++  libmysqlclient,
+   libsForQt5,
+   xorg,
++  # wpsoffice runtime dependencies
+   cups,
+   pango,
+-  bzip2,
+-  libmysqlclient,
+-  runCommandLocal,
+-  curl,
+-  coreutils,
+-  cacert,
+ }:
+ 
+ let
+@@ -32,10 +34,9 @@ let
+   fetch =
+     {
+       url,
+-      uri,
+       hash,
+     }:
+-    runCommandLocal "wpsoffice-cn-${version}-src"
++    runCommandLocal "wpsoffice-cn-${version}.deb"
+       {
+         outputHashAlgo = "sha256";
+         outputHash = hash;
+@@ -50,9 +51,10 @@ let
+       }
+       ''
+         readonly SECURITY_KEY="7f8faaaa468174dc1c9cd62e5f218a5b"
++        prefix="https://wps-linux-personal.wpscdn.cn"
+ 
+         timestamp10=$(date '+%s')
+-        md5hash=($(printf '%s' "$SECURITY_KEY${uri}$timestamp10" | md5sum))
++        md5hash=($(printf '%s' "$SECURITY_KEY''${${url}#$prefix}$timestamp10" | md5sum))
+ 
+         curl --retry 3 --retry-delay 3 "${url}?t=$timestamp10&k=$md5hash" > $out
+       '';
+@@ -68,24 +70,20 @@ in
+ stdenv.mkDerivation {
+   inherit pname src version;
+ 
+-  unpackCmd = "dpkg -x $src .";
+-  sourceRoot = ".";
+-
+-  nativeBuildInputs = [
+-    dpkg
+-    autoPatchelfHook
+-  ];
++  nativeBuildInputs = [ autoPatchelfHook ];
+ 
+   buildInputs = [
+     alsa-lib
+-    at-spi2-core
++    libjpeg
+     libtool
+     libxkbcommon
++    nss
+     nspr
+     udev
+     gtk3
+     libgbm
+     libusb1
++    unixODBC
+     libsForQt5.qtbase
+     xorg.libXdamage
+     xorg.libXtst
+@@ -101,9 +99,17 @@ stdenv.mkDerivation {
+     pango
+   ];
+ 
+-  autoPatchelfIgnoreMissingDeps = [
+-    "libpeony.so.3"
+-  ];
++  unpackPhase = ''
++    # Unpack the .deb file
++    ar x $src
++    tar -xf data.tar.xz
++
++    # Remove unneeded files
++    rm -rf usr/share/{fonts,locale}
++    rm -f usr/bin/misc
++    rm -rf opt/kingsoft/wps-office/{desktops,INSTALL}
++    rm -f opt/kingsoft/wps-office/office6/lib{peony-wpsprint-menu-plugin,bz2,jpeg,stdc++,gcc_s,odbc*,nss*,dbus-1}.so*
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -127,8 +133,6 @@ stdenv.mkDerivation {
+   '';
+ 
+   preFixup = ''
+-    # libbz2 dangling symlink
+-    ln -sf ${bzip2.out}/lib/libbz2.so $out/opt/kingsoft/wps-office/office6/libbz2.so
+     # dlopen dependency
+     patchelf --add-needed libudev.so.1 $out/opt/kingsoft/wps-office/office6/addons/cef/libcef.so
+     # libmysqlclient dependency
+@@ -138,19 +142,20 @@ stdenv.mkDerivation {
+ 
+   passthru.updateScript = ./update.sh;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Office suite, formerly Kingsoft Office";
+-    homepage = "https://www.wps.com";
++    homepage = "https://www.wps.cn";
+     platforms = [ "x86_64-linux" ];
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     hydraPlatforms = [ ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
+       mlatus
+       th0rgal
+       wineee
+       pokon548
+       chillcicada
+     ];
++    mainProgram = "wps";
+   };
+ }
+diff --git a/pkgs/by-name/wp/wpsoffice-cn/sources.nix b/pkgs/by-name/wp/wpsoffice-cn/sources.nix
+index 9d00360fd99f..2d882c757308 100644
+--- a/pkgs/by-name/wp/wpsoffice-cn/sources.nix
++++ b/pkgs/by-name/wp/wpsoffice-cn/sources.nix
+@@ -1,10 +1,9 @@
+ # Generated by ./update.sh - do not update manually!
+-# Last updated: 2025-09-15
++# Last updated: 2025-10-27
+ {
+   version = "12.1.2.22571";
+   x86_64 = {
+     url = "https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2023/22571/wps-office_12.1.2.22571.AK.preread.sw_480057_amd64.deb";
+-    uri = "/wps/download/ep/Linux2023/22571/wps-office_12.1.2.22571.AK.preread.sw_480057_amd64.deb";
+     hash = "sha256-aB1EWP0Ev5WuAuzih3ybD23qaRRTUjlES1emas+sUDA=";
+   };
+ }
+diff --git a/pkgs/by-name/wp/wpsoffice-cn/update.sh b/pkgs/by-name/wp/wpsoffice-cn/update.sh
+index 501bdec5ad63..af186c592407 100755
+--- a/pkgs/by-name/wp/wpsoffice-cn/update.sh
++++ b/pkgs/by-name/wp/wpsoffice-cn/update.sh
+@@ -13,12 +13,11 @@ payload=$(curl -s "https://www.wps.cn/product/wpslinux")
+ version=$(echo "$payload" | grep -oP '(?<=banner_txt">)[^<]+')
+ 
+ amd64_url=$(echo "$payload" | grep -oP "downLoad\('[^']*'" | head -1 | sed "s/downLoad('//;s/'$//")
+-amd64_uri="${amd64_url#$prefix}"
+ 
+ timestamp10=$(date '+%s')
+-md5hash=($(printf '%s' "$SECURITY_KEY$amd64_uri$timestamp10" | md5sum))
++amd64_md5hash=($(printf '%s' "$SECURITY_KEY${amd64_url#$prefix}$timestamp10" | md5sum))
+ 
+-amd64_hash=$(nix-prefetch-url --name "wpsoffice-cn-$version.deb" "$amd64_url?t=$timestamp10&k=$md5hash")
++amd64_hash=$(nix-prefetch-url --name "wpsoffice-cn-$version.deb" "$amd64_url?t=$timestamp10&k=$amd64_md5hash")
+ 
+ amd64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$amd64_hash")
+ 
+@@ -29,7 +28,6 @@ cat > sources.nix << EOF
+   version = "$version";
+   x86_64 = {
+     url = "$amd64_url";
+-    uri = "$amd64_uri";
+     hash = "$amd64_hash";
+   };
+ }
