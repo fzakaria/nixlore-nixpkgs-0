@@ -1,54 +1,59 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin: 10.11.0 -> 10.11.1
-Date: Mon, 27 Oct 2025 08:22:46 +0000
-Message-ID: <456124.patch.795c9ef35e34@nixpkgs.nixlore.dev>
-In-Reply-To: <456124@nixpkgs.nixlore.dev>
-References: <456124@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Revert_"qt6.qtbase:_override_bad_cmakeFlag_in_setup?= =?utf-8?q?_hook;_fix_finding=E2=80=A6?=
+Date: Mon, 27 Oct 2025 08:25:51 +0000
+Message-ID: <456125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456124/commits/795c9ef35e34376cc4e530aa4e4409fbfcd83d60
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456125
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyfin/nuget-deps.json | 4 ++--
- pkgs/by-name/je/jellyfin/package.nix     | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+… frameworks"
 
-diff --git a/pkgs/by-name/je/jellyfin/nuget-deps.json b/pkgs/by-name/je/jellyfin/nuget-deps.json
-index c82b74619fea..03a118c5a9e3 100644
---- a/pkgs/by-name/je/jellyfin/nuget-deps.json
-+++ b/pkgs/by-name/je/jellyfin/nuget-deps.json
-@@ -1346,8 +1346,8 @@
-   },
-   {
-     "pname": "z440.atl.core",
--    "version": "7.5.0",
--    "hash": "sha256-denTZd9A4zV2Plg7PtRf6bc1gzXzxgTWPp1bs1NShwA="
-+    "version": "7.6.0",
-+    "hash": "sha256-J5wLcYuVNETDwrokDGWM5qcKGO4xyJFjJRe2F/v7OxA="
-   },
-   {
-     "pname": "zlib.net-mutliplatform",
-diff --git a/pkgs/by-name/je/jellyfin/package.nix b/pkgs/by-name/je/jellyfin/package.nix
-index 53dbebbb2b56..b1bf8c3edadb 100644
---- a/pkgs/by-name/je/jellyfin/package.nix
-+++ b/pkgs/by-name/je/jellyfin/package.nix
-@@ -13,13 +13,13 @@
- 
- buildDotnetModule rec {
-   pname = "jellyfin";
--  version = "10.11.0"; # ensure that jellyfin-web has matching version
-+  version = "10.11.1"; # ensure that jellyfin-web has matching version
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin";
-     rev = "v${version}";
--    hash = "sha256-8kvN2ZugmjjgSMepDdP9tc48362b6w+RpIsp/IXaivM=";
-+    hash = "sha256-8D8cwAqu+cfTR1SwwHTtPnMG2iaLTWSYoAig6g2jsTA=";
-   };
- 
-   propagatedBuildInputs = [ sqlite ];
+This reverts commit dd9fbf60a7167fe933a1ee5fee01a7f9476d5771.
+
+The root problem was already fixed on staging (https://github.com/NixOS/nixpkgs/pull/455592) and the commit being reverted was only made to unblock qt without requiring a world-rebuild.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456125
+base-commit: 832718053767172e779abd0547ecd115f3ffcc53
