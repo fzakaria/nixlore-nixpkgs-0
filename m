@@ -1,52 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alycda" <alycda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.mdformat-mkdocs: modernize
-Date: Mon, 27 Oct 2025 04:36:58 +0000
-Message-ID: <456082.patch.0f317c1a1af6@nixpkgs.nixlore.dev>
-In-Reply-To: <456082@nixpkgs.nixlore.dev>
-References: <456082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tracy: 0.11.1 -> 0.12.2
+Date: Mon, 27 Oct 2025 04:43:41 +0000
+Message-ID: <456083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456082/commits/0f317c1a1af62edba89838abc9ccd9b48a6a3df1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456083
+X-GitHub-Login: alycda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed pythonOlder restriction and updated build inputs.
----
- .../development/python-modules/mdformat-mkdocs/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+##### Description of changes
 
-diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-index 98377cb5164b..73c91c380429 100644
---- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-+++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-@@ -14,7 +14,6 @@
-   more-itertools,
-   pytest-snapshot,
-   pytestCheckHook,
--  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -22,8 +21,6 @@ buildPythonPackage rec {
-   version = "4.4.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "KyleKing";
-     repo = "mdformat-mkdocs";
-@@ -31,9 +28,9 @@ buildPythonPackage rec {
-     hash = "sha256-u3IHqllknX6ilReXRVyZoDfqid8Ioe+zvC3wPh04HXo=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     mdformat
-     mdformat-gfm
-     mdit-py-plugins
+Update tracy profiler from 0.11.1 to 0.12.2.
+
+##### Upstream changes
+
+- Release notes: https://github.com/wolfpld/tracy/releases/tag/v0.12.2
+- v0.12.0 adds flame graphs, Metal/CUDA GPU profiling, thread wakeup visualization
+- v0.12.1 fixes macOS window sizing, CMake include paths
+- v0.12.2 fixes git checkout builds, Wayland include paths
+
+##### Things done
+
+- [ ] Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux  
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested basic functionality
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+
+##### Notes
+
+- No dependency changes required
+- Existing patches still apply
+- Same build configuration as 0.11.1
+- Homebrew update blocked by zstd FetchContent issue; Nix unaffected
+
+---
+
+##### Maintainer ping
+
+cc @mpickering @nagisa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456083
+base-commit: cd52148433532fb66bf0719c690bd25062a4e392
