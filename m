@@ -1,34 +1,42 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onscripter-en: reinit at 2025-06-08
-Date: Mon, 27 Oct 2025 16:28:14 +0000
-Message-ID: <456025.rc2466316115@nixpkgs.nixlore.dev>
-In-Reply-To: <456025.patch.bcd459b09a0b@nixpkgs.nixlore.dev>
-References: <456025@nixpkgs.nixlore.dev> <456025.patch.bcd459b09a0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyperscan: cleanup, fix CMake 4 compatibility
+Date: Mon, 27 Oct 2025 16:28:20 +0000
+Message-ID: <455992.c3452229877@nixpkgs.nixlore.dev>
+In-Reply-To: <455992@nixpkgs.nixlore.dev>
+References: <455992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456025#discussion_r2466316115
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455992#issuecomment-3452229877
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onscripter-en/package.nix b/pkgs/by-name/on/onscripter-en/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  smpeg,
-> +  stdenv,
-> +  libx11,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "onscripter-en";
-> +  version = "2025-06-08";
+>     # CMake Error at pcre/CMakeLists.txt:843 (GET_TARGET_PROPERTY):
+>     #  The LOCATION property may not be read from target "pcretest".  Use the
+>     #  target name directly with add_custom_command, or use the generator
+>     #  expression $<TARGET_FILE>, as appropriate.
 
-if you insist on using that commit, consider following the `VERSION-unstable-DATE`[^1], where VERSION and DATE and (latest tag or 0) and the date of the commit you've used
+@GaetanLepage I'm pretty sure that's related to https://cmake.org/cmake/help/v3.0/policy/CMP0026.html
 
-[^1]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
-
-```suggestion
-  version = "2025-06-08-unstable-2025-10-07";
+I was able to build `withStatic = true` using this:
 ```
-(yes, looks overwhelming, but rules are rules)
+  preConfigure = lib.optionalString withStatic (
+    ''
+      mkdir -p pcre
+      tar xvf ${pcre.src} --strip-components 1 -C pcre
+    ''
+    # CMake 4 dropped support of versions lower than 3.5,
+    # versions lower than 3.10 are deprecated.
+    # https://github.com/NixOS/nixpkgs/issues/445447
+    + ''
+      substituteInPlace pcre/CMakeLists.txt \
+        --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.8.5)" "CMAKE_MINIMUM_REQUIRED(VERSION 3.10)" \
+        --replace-fail "CMAKE_POLICY(SET CMP0026 OLD)" "CMAKE_POLICY(SET CMP0026 NEW)" \
+        --replace-fail "GET_TARGET_PROPERTY(PCRETEST_EXE pcretest DEBUG_LOCATION)" "set(PCRETEST_EXE $<TARGET_FILE:pcretest>)"
+    ''
+  );
+```
+I had a similar issue with another package a few days ago so the error was familiar to me.
+
+Applying that I am able to build `hyperscan` and `python3Packages.hyperscan` without any errors.
