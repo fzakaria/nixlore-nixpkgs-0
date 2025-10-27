@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "DrakeTDL" <DrakeTDL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
-Date: Mon, 27 Oct 2025 18:44:53 +0000
-Message-ID: <455030.c3452794294@nixpkgs.nixlore.dev>
-In-Reply-To: <455030@nixpkgs.nixlore.dev>
-References: <455030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stash: 0.28.1 -> 0.29.1
+Date: Mon, 27 Oct 2025 19:50:32 +0000
+Message-ID: <454846.c3453047763@nixpkgs.nixlore.dev>
+In-Reply-To: <454846@nixpkgs.nixlore.dev>
+References: <454846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030#issuecomment-3452794294
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454846#issuecomment-3453047763
+X-GitHub-Login: DrakeTDL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 @fabaff @natsukium et. al. -- this is ready for review
+@NixOS/nixpkgs-merge-bot merge
