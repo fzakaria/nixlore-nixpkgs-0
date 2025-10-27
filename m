@@ -1,556 +1,204 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/oidentd: overhaul
-Date: Mon, 27 Oct 2025 08:27:29 +0000
-Message-ID: <456126.patch.ef603dd9c390@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests/oidentd: init
+Date: Mon, 27 Oct 2025 08:27:30 +0000
+Message-ID: <456126.patch.55e2fb85f7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <456126@nixpkgs.nixlore.dev>
 References: <456126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456126/commits/ef603dd9c390842110b5cd760f1b77c87bab18e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456126/commits/55e2fb85f7f18e4848c6ce1198eb78818ebfe476
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit is effectively a rewrite of the entire oidentd nixos
-module. Some highlighted changes are:
-
-- Socket activated units.
-- Settings options for multiple config files.
-- Options for setting extra flags.
-- Systemd hardening.
-- Reloadable units.
-- Firewall options.
-- Allow listening on different addresses.
-- Removal of the fixed uid/gid oidentd user/group
-- Add h7x4 to module maintainer list
 ---
- nixos/modules/misc/ids.nix                    |   4 +-
- nixos/modules/services/networking/oidentd.nix | 475 +++++++++++++++++-
- 2 files changed, 455 insertions(+), 24 deletions(-)
+ nixos/tests/all-tests.nix           |   1 +
+ nixos/tests/oidentd.nix             | 144 ++++++++++++++++++++++++++++
+ pkgs/by-name/oi/oidentd/package.nix |   3 +
+ 3 files changed, 148 insertions(+)
+ create mode 100644 nixos/tests/oidentd.nix
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 30278aa4fc41..2e125128cd73 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -133,7 +133,7 @@ in
-       rabbitmq = 85;
-       activemq = 86;
-       gnunet = 87;
--      oidentd = 88;
-+      # oidentd = 88; # dynamically allocated as of 2026-07-23
-       quassel = 89;
-       amule = 90;
-       minidlna = 91;
-@@ -475,7 +475,7 @@ in
-       rabbitmq = 85;
-       activemq = 86;
-       gnunet = 87;
--      oidentd = 88;
-+      # oidentd = 88; # dynamically allocated as of 2026-07-23
-       quassel = 89;
-       amule = 90;
-       minidlna = 91;
-diff --git a/nixos/modules/services/networking/oidentd.nix b/nixos/modules/services/networking/oidentd.nix
-index 159da0913995..874d36fadca2 100644
---- a/nixos/modules/services/networking/oidentd.nix
-+++ b/nixos/modules/services/networking/oidentd.nix
-@@ -4,45 +4,476 @@
-   pkgs,
-   ...
- }:
-+let
-+  cfg = config.services.oidentd;
-+in
-+{
-+  meta.maintainers = [ lib.maintainers.h7x4 ];
-+
-+  options.services.oidentd = {
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      example = true;
-+      description = ''
-+        Whether to enable `oidentd`, an implementation of the Ident
-+        protocol (RFC 1413). It allows remote systems to identify the
-+        name of the user associated with a TCP connection.
-+      '';
-+    };
- 
--with lib;
-+    package = lib.mkPackageOption pkgs "oidentd" { };
- 
--{
-+    grantHomeDirectoryAccess = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      example = true;
-+      description = ''
-+        Whether to allow the daemon to read user's home directories.
-+        This is useful if you want to support user config specified in
-+        {file}`~/config/oidentd.conf`
-+      '';
-+    };
- 
--  ###### interface
-+    listenStreams = lib.mkOption {
-+      type = with lib.types; listOf str;
-+      default = [ "113" ];
-+      description = ''
-+        Which addresses to listen on.
-+
-+        See {manpage}`systemd.socket(5)` for more information about the format.
- 
--  options = {
-+        :::{.warning}
-+          If you change this to a different port, the {option}`openFirewall` option will not follow along.
-+
-+          Please set {option}`networking.firewall.allowedTCPPorts` accordingly.
-+        :::
-+      '';
-+    };
- 
--    services.oidentd.enable = mkOption {
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
--      type = types.bool;
-+      example = true;
-       description = ''
--        Whether to enable ‘oidentd’, an implementation of the Ident
--        protocol (RFC 1413).  It allows remote systems to identify the
--        name of the user associated with a TCP connection.
-+        Whether to open port `113` in the firewall.
-+      '';
-+    };
-+
-+    settings =
-+      let
-+        capabilityDirectivesType =
-+          let
-+            mkCapabilityToggle =
-+              name:
-+              lib.mkOption {
-+                type = lib.types.nullOr lib.types.bool;
-+                description = "Whether to allow the user to use the `${name}` capability.";
-+                default = null;
-+                example = true;
-+              };
-+          in
-+          lib.types.submodule {
-+            options = {
-+              forward = mkCapabilityToggle "forward";
-+              hide = mkCapabilityToggle "hide";
-+              numeric = mkCapabilityToggle "numeric";
-+              random = mkCapabilityToggle "random";
-+              random_numeric = mkCapabilityToggle "random_numeric";
-+              spoof = mkCapabilityToggle "spoof";
-+              spoof_all = mkCapabilityToggle "spoof_all";
-+              spoof_privport = mkCapabilityToggle "spoof_privport";
-+
-+              force = lib.mkOption {
-+                type = capabilityStatementsType;
-+                default = { };
-+                description = "Directives specified here forces the user to use the specified capability.";
-+              };
-+            };
-+          };
-+
-+        capabilityStatementsType = lib.types.submodule {
-+          options = {
-+            forward = lib.mkOption {
-+              type = lib.types.nullOr (
-+                lib.types.submodule {
-+                  options = {
-+                    host = lib.mkOption {
-+                      type = lib.types.str;
-+                      description = "The FQDN of the target Ident server.";
-+                    };
-+                    port = lib.mkOption {
-+                      type = lib.types.port;
-+                      description = "The port of the target Ident server.";
-+                    };
-+                  };
-+                }
-+              );
-+              default = null;
-+              description = ''
-+                Forward received queries to another Ident server.
-+
-+                The target server must support forwarding.
-+              '';
-+            };
-+            hide = lib.mkEnableOption "" // {
-+              description = ''
-+                If forwarding fails, oidentd responds with a "HIDDEN-USER" error.
-+
-+                If set in {option}`settings.users`, the service might answer with
-+                the real username depending on whether the user has been granted
-+                the hide capability from the global configuration.
-+              '';
-+            };
-+            numeric = lib.mkEnableOption "" // {
-+              description = "Respond with the user ID (UID).";
-+            };
-+            random = lib.mkEnableOption "" // {
-+              description = ''
-+                Send randomly generated, alphanumeric Ident replies.
-+
-+                A new reply is generated for each Ident lookup.
-+              '';
-+            };
-+            random_numeric = lib.mkEnableOption "" // {
-+              description = ''
-+                Send randomly generated, numeric Ident replies between 0 (inclusive) and 100,000 (exclusive), prefixed with "user"
-+
-+                A new reply is generated for each Ident lookup.
-+              '';
-+            };
-+            reply = lib.mkOption {
-+              type = with lib.types; nullOr (nonEmptyListOf str);
-+              default = null;
-+              description = ''
-+                Send an Ident reply chosen at random from the given list of quoted replies.
-+
-+                When used in a user configuration file, at most 20 replies may be specified. In the system-wide configuration file, up to 255 replies may be specified.
-+              '';
-+            };
-+          };
-+        };
-+
-+        rangeDirectivesType = lib.types.submodule {
-+          freeformType = lib.types.attrsOf capabilityDirectivesType;
-+          options = {
-+            default = lib.mkOption {
-+              type = capabilityDirectivesType;
-+              description = "Default configuration without any range specified";
-+            };
-+          };
-+        };
-+      in
-+      {
-+        default = lib.mkOption {
-+          type = rangeDirectivesType;
-+          default = { };
-+          example = {
-+            default = {
-+              spoof = true;
-+            };
-+            "fport 6667" = {
-+              spoof = false;
-+              hide = true;
-+            };
-+            "lport 1024:" = {
-+              force.hide = true;
-+            };
-+          };
-+          description = ''
-+            Systemwide configuration for oidentd.
-+
-+            See {manpage}`oidentd.conf(5)` for more details.
-+          '';
-+        };
-+        users = lib.mkOption {
-+          type = lib.types.attrsOf rangeDirectivesType;
-+          default = { };
-+          example = {
-+            "root" = {
-+              default = {
-+                hide = true;
-+              };
-+            };
-+            "alice" = {
-+              default = {
-+                hide = false;
-+              };
-+              "to irc.example.net fport 6667" = {
-+                force.reply = [ "me" ];
-+              };
-+            };
-+          };
-+          description = ''
-+            User-specific configuration for oidentd.
-+
-+            See {manpage}`oidentd.conf(5)` for more details.
-+          '';
-+        };
-+      };
-+
-+    masqSettings = lib.mkOption {
-+      type = lib.types.listOf (
-+        lib.types.submodule {
-+          options = {
-+            host = lib.mkOption {
-+              type = lib.types.str;
-+              description = "Hostname, IP address or network mask for this rule.";
-+            };
-+            response = lib.mkOption {
-+              type = lib.types.str;
-+              description = "The response to be send when receiveing a query for the host.";
-+            };
-+            system-type = lib.mkOption {
-+              type = lib.types.str;
-+              description = "The OS type send send along the Ident response.";
-+            };
-+          };
-+        }
-+      );
-+      default = [ ];
-+      example = [
-+        {
-+          host = "10.0.0.1";
-+          response = "user1";
-+          system-type = "UNIX";
-+        }
-+        {
-+          host = "server.internal";
-+          response = "user2";
-+          system-type = "UNIX-BSD";
-+        }
-+        {
-+          host = "10.0.0.0/24";
-+          response = "user3";
-+          system-type = "UNIX";
-+        }
-+        {
-+          host = "10.0.0.0/255.255.0.0";
-+          response = "user4";
-+          system-type = "UNKNOWN";
-+        }
-+      ];
-+      description = ''
-+        NAT rules for oidentd.
-+
-+        See {manpage}`oidentd_masq.conf(5)` for more information.
-       '';
-     };
- 
-+    extraFlags = lib.mkOption {
-+      type =
-+        with lib.types;
-+        attrsOf (oneOf [
-+          bool
-+          str
-+          int
-+        ]);
-+      default = { };
-+      example = {
-+        debug = true;
-+        error = true;
-+        timeout = 10;
-+      };
-+      description = ''
-+        Commandline flags to append when invoking `oidentd`.
-+
-+        See {manpage}`oidentd(8)` for a list of available flags.
-+      '';
-+    };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1bda1b0f5236..9416ddc7012d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1257,6 +1257,7 @@ in
+     _module.args.package = pkgs.odoo19;
    };
- 
--  ###### implementation
-+  config = lib.mkIf cfg.enable {
-+    services.oidentd.settings = {
-+      default.default = {
-+        spoof = lib.mkDefault false;
-+        spoof_all = lib.mkDefault false;
-+        spoof_privport = lib.mkDefault false;
-+        random = lib.mkDefault false;
-+        random_numeric = lib.mkDefault false;
-+        numeric = lib.mkDefault false;
-+        hide = lib.mkDefault false;
-+        forward = lib.mkDefault false;
-+      };
-+      users.root.default.force.hide = lib.mkDefault true;
-+    };
- 
--  config = mkIf config.services.oidentd.enable {
--    systemd.services.oidentd = {
--      after = [ "network.target" ];
--      wantedBy = [ "multi-user.target" ];
--      serviceConfig.Type = "forking";
--      script = "${pkgs.oidentd}/sbin/oidentd -u oidentd -g nogroup";
-+    environment.etc = {
-+      "oidentd/oidentd_masq.conf".text = lib.concatMapStringsSep "\n" (
-+        {
-+          host,
-+          response,
-+          system-type,
-+        }:
-+        "${host}\t${response}\t${system-type}"
-+      ) cfg.masqSettings;
+   oh-my-zsh = runTest ./oh-my-zsh.nix;
++  oidentd = runTest ./oidentd.nix;
+   oku = runTest ./oku.nix;
+   olivetin = runTest ./olivetin.nix;
+   ollama = runTest ./ollama.nix;
+diff --git a/nixos/tests/oidentd.nix b/nixos/tests/oidentd.nix
+new file mode 100644
+index 000000000000..0af0694c5627
+--- /dev/null
++++ b/nixos/tests/oidentd.nix
+@@ -0,0 +1,144 @@
++{ pkgs, lib, ... }:
++{
++  name = "oidentd";
++  meta.maintainers = with lib.maintainers; [ h7x4 ];
 +
-+      "oidentd/oidentd.conf".text =
-+        let
-+          quoteString = s: ''"${builtins.replaceStrings [ "\"" ] [ "\\\"" ] s}"'';
++  nodes = {
++    loginbox =
++      { pkgs, ... }:
++      {
++        imports = [ ./common/user-account.nix ];
 +
-+          indent = str: lib.concatStringsSep "\n" (map (l: "  ${l}") (lib.splitString "\n" str));
++        users.users.bob.homeMode = "0755";
 +
-+          capabilityStatementsToStrList =
-+            cs:
-+            (lib.optional (cs.forward != null) "forward ${cs.forward.host} ${toString cs.forward.port}")
-+            ++ (lib.optional cs.hide "hide")
-+            ++ (lib.optional cs.numeric "numeric")
-+            ++ (lib.optional cs.random "random")
-+            ++ (lib.optional cs.random_numeric "random_numeric")
-+            ++ (lib.optional (cs.reply != null) "reply ${lib.concatMapStringsSep " " quoteString cs.reply}");
++        virtualisation.vlans = [ 1 ];
 +
-+          capabilityStatementsToStr = cs: lib.concatStringsSep "\n" (capabilityStatementsToStrList cs);
-+
-+          capabilityDirectivesToStr =
-+            cds:
-+            let
-+              allowDeny =
-+                opt: lib.optional (cds.${opt} != null) "${if cds.${opt} then "allow" else "deny"} ${opt}";
-+            in
-+            lib.concatStringsSep "\n" (
-+              (allowDeny "forward")
-+              ++ (allowDeny "hide")
-+              ++ (allowDeny "numeric")
-+              ++ (allowDeny "random_numeric")
-+              ++ (allowDeny "spoof")
-+              ++ (allowDeny "spoof_all")
-+              ++ (allowDeny "spoof_privport")
-+              ++ map (x: "force ${x}") (capabilityStatementsToStrList cds.force)
-+            );
-+
-+          rangeDirectivesToStr =
-+            rds:
-+            (lib.concatStringsSep "\n" (
-+              lib.mapAttrsToList (name: value: ''
-+                ${if name == "default" then "default" else quoteString name} {
-+                ${indent (capabilityDirectivesToStr value)}
-+                }'') rds
-+            ));
-+
-+          userConfigToStr =
-+            users:
-+            lib.concatStringsSep "\n" (
-+              lib.mapAttrsToList (name: value: ''
-+                user ${quoteString name} {
-+                ${indent (rangeDirectivesToStr value)}
-+                }'') users
-+            );
-+        in
-+        ''
-+          default {
-+          ${indent (rangeDirectivesToStr cfg.settings.default)}
-+          }
-+          ${userConfigToStr cfg.settings.users}
-+        '';
-+    };
-+
-+    systemd.sockets.oidentd = {
-+      documentation = [
-+        "man:oidentd(8)"
-+        "man:oidentd.conf(5)"
-+        "man:oidentd_masq.conf(5)"
-+      ];
-+
-+      wantedBy = [ "sockets.target" ];
-+
-+      inherit (cfg) listenStreams;
-+
-+      socketConfig = {
-+        Accept = true;
-+        PrivateDevices = true;
-+      };
-     };
- 
--    users.users.oidentd = {
--      description = "Ident Protocol daemon user";
--      group = "oidentd";
--      uid = config.ids.uids.oidentd;
-+    services.oidentd.extraFlags = {
-+      stdio = true;
-+      foreground = true;
-     };
- 
--    users.groups.oidentd.gid = config.ids.gids.oidentd;
-+    systemd.services."oidentd@" = {
-+      after = [ "network.target" ];
- 
--  };
-+      reloadTriggers = [
-+        config.environment.etc."oidentd/oidentd.conf".source
-+        config.environment.etc."oidentd/oidentd_masq.conf".source
-+      ];
-+
-+      serviceConfig =
-+        let
-+          masqueradingEnabled = lib.any (b: b) [
-+            (cfg.extraFlags.m or cfg.extraFlags.masq or false)
-+            (cfg.extraFlags.f or false != false)
-+            (cfg.extraFlags.forward or false != false)
-+          ];
-+        in
-+        {
-+          Type = "simple";
-+          DynamicUser = true;
-+          StandardInput = "socket";
-+          StandardOutput = "socket";
-+          StandardError = "journal";
-+          Restart = "on-failure";
-+          ConfigurationDirectory = "oidentd";
-+
-+          ExecStart =
-+            let
-+              flags = lib.cli.toCommandLineShellGNU { } cfg.extraFlags;
-+            in
-+            "${lib.getExe cfg.package} ${flags}";
-+          ExecReload = "${lib.getExe' pkgs.coreutils "kill"} -HUP $MAINPID";
- 
-+          # Needs to see users to respond with identities.
-+          PrivateUsers = "full";
-+
-+          # Allow the daemon to read configfiles in ~/.config/odidentd.conf and ~/.odidentd.conf
-+          ProtectHome = if cfg.grantHomeDirectoryAccess then "read-only" else "yes";
-+          # Even if we need access to /home and /root, we don't need /run/user
-+          InaccessiblePaths = lib.mkIf cfg.grantHomeDirectoryAccess [ "/run/user" ];
-+
-+          # Needs to read /proc/net/nf_conntrack and possibly homedirs
-+          AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
-+          CapabilityBoundingSet = [ "CAP_DAC_READ_SEARCH" ];
-+
-+          LockPersonality = true;
-+          MemoryDenyWriteExecute = true;
-+          NoNewPrivileges = true;
-+          PrivateDevices = true;
-+          PrivateTmp = "disconnected";
-+          ProtectClock = true;
-+          ProtectControlGroups = "strict";
-+          ProtectHostname = true;
-+          ProtectKernelLogs = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelTunables = true;
-+          ProtectProc = "noaccess";
-+          ProtectSystem = "strict";
-+          RemoveIPC = true;
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+          SocketBindDeny = "any";
-+          SystemCallArchitectures = "native";
-+          SystemCallFilter = [
-+            "@system-service"
-+            "~@privileged"
-+            "~@resources"
-+          ];
-+          UMask = "0777";
-+
-+          RestrictAddressFamilies =
-+            if masqueradingEnabled then
-+              [
-+                "AF_INET"
-+                "AF_INET6"
-+                "AF_NETLINK"
-+              ]
-+            else
-+              [ "none" ];
++        networking = {
++          useNetworkd = true;
++          useDHCP = false;
 +        };
-+    };
 +
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ 113 ];
-+    };
++        systemd.network.networks."01-eth1" = {
++          name = "eth1";
++          networkConfig.Address = "10.0.0.1/24";
++        };
++
++        services.oidentd = {
++          enable = true;
++          openFirewall = true;
++          extraFlags.debug = true;
++
++          settings = {
++            default.default.spoof = false;
++            users.bob.default.spoof = true;
++          };
++        };
++
++        specialisation = {
++          withHomeAccess.configuration = {
++            services.oidentd.grantHomeDirectoryAccess = true;
++          };
++        };
++      };
++
++    server =
++      { pkgs, ... }:
++      {
++        environment.systemPackages = with pkgs; [ netcat ];
++
++        virtualisation.vlans = [ 1 ];
++
++        networking = {
++          useNetworkd = true;
++          useDHCP = false;
++        };
++
++        systemd.network.networks."01-eth1" = {
++          name = "eth1";
++          networkConfig.Address = "10.0.0.2/24";
++        };
++
++        systemd.sockets.sleep-hello = {
++          wantedBy = [ "sockets.target" ];
++          socketConfig = {
++            ListenStream = 8080;
++            Accept = true;
++          };
++        };
++        systemd.services."sleep-hello@" = {
++          serviceConfig = {
++            Type = "simple";
++            StandardInput = "socket";
++            StandardOutput = "socket";
++            StandardError = "journal";
++
++            KillSignal = "USR1";
++            SendSIGHUP = false;
++          };
++          script = ''
++            read -r key
++
++            echo "Got connection with key $key, holding line" >&2
++
++            exitprog() {
++              echo "Exiting" >&2
++              exit 0
++            }
++
++            trap exitprog USR1
++
++            while true; do
++                sleep 1
++            done
++          '';
++        };
++
++        networking.firewall.allowedTCPPorts = [ 8080 ];
++      };
 +  };
- }
++
++  testScript =
++    { nodes }:
++    let
++      bobConfig = pkgs.writeText "nixos-test-oidentd-bob-config" ''
++        global {
++          reply "thingamabob"
++        }
++      '';
++    in
++    ''
++      start_all()
++
++      loginbox.wait_for_unit("oidentd.socket")
++      server.wait_for_unit("sleep-hello.socket")
++
++      with subtest("Basic connection"):
++        loginbox.execute("sudo -u alice -- nc 10.0.0.2 -p 63000 8080 <<<ALICE1 >&2 &")
++        server.wait_for_console_text("Got connection with key ALICE1, holding line")
++        server.succeed("nc 10.0.0.1 113 <<<'63000, 8080' | grep alice")
++        server.systemctl("stop sleep-hello@*")
++
++      with subtest("Root connection hidden"):
++        loginbox.execute("nc 10.0.0.2 -p 63000 8080 <<<ROOT1 >&2 &")
++        server.wait_for_console_text("Got connection with key ROOT1, holding line")
++        server.succeed("nc 10.0.0.1 113 <<<'63000, 8080' | grep HIDDEN-USER")
++        server.systemctl("stop sleep-hello@*")
++
++      loginbox.succeed("sudo -u bob -- install -Dm644 ${bobConfig} /home/bob/.config/oidentd.conf")
++
++      with subtest("Installed user config without home access"):
++        loginbox.execute("sudo -u bob -- nc 10.0.0.2 -p 63000 8080 <<<BOB1 >&2 &")
++        server.wait_for_console_text("Got connection with key BOB1, holding line")
++        server.succeed("nc 10.0.0.1 113 <<<'63000, 8080' | grep -v thingamabob")
++        server.systemctl("stop sleep-hello@*")
++
++      loginbox.succeed("/run/current-system/specialisation/withHomeAccess/bin/switch-to-configuration switch")
++      loginbox.wait_for_unit("oidentd.socket")
++
++      with subtest("Installed user config with home access"):
++        loginbox.execute("sudo -u bob -- nc 10.0.0.2 -p 63000 8080 <<<BOB2 >&2 &")
++        server.wait_for_console_text("Got connection with key BOB2, holding line")
++        server.succeed("nc 10.0.0.1 113 <<<'63000, 8080' | grep thingamabob")
++        server.systemctl("stop sleep-hello@*")
++    '';
++}
+diff --git a/pkgs/by-name/oi/oidentd/package.nix b/pkgs/by-name/oi/oidentd/package.nix
+index 14aa95f0070a..4d601b1e500c 100644
+--- a/pkgs/by-name/oi/oidentd/package.nix
++++ b/pkgs/by-name/oi/oidentd/package.nix
+@@ -4,6 +4,7 @@
+   fetchurl,
+   bison,
+   flex,
++  nixosTests,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
+         '#define CONFFILE${"\t\t"}"/etc/oidentd/oidentd.conf"'
+   '';
+ 
++  passthru.tests.nixos = nixosTests.oidentd;
++
+   meta = {
+     description = "Configurable Ident protocol server";
+     mainProgram = "oidentd";
