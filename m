@@ -1,55 +1,61 @@
-From: "goatastronaut0212" <goatastronaut0212@users.noreply.github.com>
+From: "goatastronaut0212" <goatastronaut0212@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove astronaut0212
-Date: Mon, 27 Oct 2025 05:20:07 +0000
-Message-ID: <456088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove astronaut0212
+Date: Mon, 27 Oct 2025 05:20:08 +0000
+Message-ID: <456088.patch.10760f8ce61c@nixpkgs.nixlore.dev>
+In-Reply-To: <456088@nixpkgs.nixlore.dev>
+References: <456088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456088/commits/10760f8ce61c8996877e458a3b55a8b78c6a9e24
 X-GitHub-Login: goatastronaut0212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Due to my mental health, I can no longer contribute to community. I wish this community continued growth and strength. This is my final message from this account. Thank you, and goodbye.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix                             | 6 ------
+ pkgs/by-name/ca/caprine/package.nix                         | 1 -
+ .../tools/inputmethods/ibus-engines/ibus-bamboo/default.nix | 2 +-
+ 3 files changed, 1 insertion(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456088
-base-commit: 346809dabbf0cbca2f54a0340eb0eb57837c653d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7ca954e260cd..f5a59cd265ae 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2360,12 +2360,6 @@
+     name = "Vincent Fischer";
+     keys = [ { fingerprint = "BF47 81E1 F304 1ADF 18CE  C401 DE16 C7D1 536D A72F"; } ];
+   };
+-  astronaut0212 = {
+-    email = "goatastronaut0212@outlook.com";
+-    github = "goatastronaut0212";
+-    githubId = 119769817;
+-    name = "goatastronaut0212";
+-  };
+   asymmetric = {
+     email = "lorenzo@mailbox.org";
+     github = "asymmetric";
+diff --git a/pkgs/by-name/ca/caprine/package.nix b/pkgs/by-name/ca/caprine/package.nix
+index 17d78ba28d9b..a59ef46cfc20 100644
+--- a/pkgs/by-name/ca/caprine/package.nix
++++ b/pkgs/by-name/ca/caprine/package.nix
+@@ -90,7 +90,6 @@ buildNpmPackage rec {
+     homepage = "https://github.com/sindresorhus/caprine";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+-      astronaut0212
+       khaneliman
+     ];
+     inherit (electron.meta) platforms;
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+index 3341b2ff2ed5..df9a14bddd2c 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+@@ -44,6 +44,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/BambooEngine/ibus-bamboo";
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ astronaut0212 ];
++    maintainers = [ ];
+   };
+ }
