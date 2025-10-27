@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-10-18 -> 0-unstable-2025-10-25
-Date: Mon, 27 Oct 2025 07:00:28 +0000
-Message-ID: <455489.merged.1761548428@nixpkgs.nixlore.dev>
-In-Reply-To: <455489@nixpkgs.nixlore.dev>
-References: <455489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: fix build on Darwin by preferring frameworks
+Date: Mon, 27 Oct 2025 07:07:34 +0000
+Message-ID: <455458.c3449807637@nixpkgs.nixlore.dev>
+In-Reply-To: <455458@nixpkgs.nixlore.dev>
+References: <455458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455489
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455458#issuecomment-3449807637
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1a89ca64ced6586a34174166f55ac3441f1adbf.
+Tested on aarch64-darwin which fixes all qt GUI packages on my darwin profile. Please consider fast-tracking this as it may fix up to 371 darwin packages according to CI results (and it is now conditioned such that it will not introduce any linux rebuilds).
+
+Also since the number of rebuilds appears to be [moderate(?)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-causing-mass-rebuilds) would it be possible to target **master** instead? Friendly ping @K900 and @NickCao for comments and review!
