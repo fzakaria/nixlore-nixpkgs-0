@@ -1,19 +1,24 @@
-From: "Peter-Lande" <Peter-Lande@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Python314_3.14.0rc3_=E2=86=92_3.14?=
-Date: Mon, 27 Oct 2025 04:16:02 +0000
-Message-ID: <454384.c3449435021@nixpkgs.nixlore.dev>
-In-Reply-To: <454384@nixpkgs.nixlore.dev>
-References: <454384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-q-cli: 1.17.1 -> 1.18.1
+Date: Mon, 27 Oct 2025 04:47:53 +0000
+Message-ID: <454355.c3449502865@nixpkgs.nixlore.dev>
+In-Reply-To: <454355@nixpkgs.nixlore.dev>
+References: <454355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454384#issuecomment-3449435021
-X-GitHub-Login: Peter-Lande
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454355#issuecomment-3449502865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue was largely just asking for the Python314 package in 25.05 to pull in python 3.14 rather than python 3.14-rc3. Looking at the change logs it is not the biggest deal but given Python 3.14 released on 10/07/25 and it had yet to be updated I thought I would let the maintainers know that it can be updated in the package. If it is unplanned that is fine.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-If it proves helpful to what I am trying to communicate, here is a screenshot of the Python version with the python314 package.
-
-https://github.com/user-attachments/assets/c4a2586d-67a5-4354-8881-9f64843126c3
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-454355-to-release-25.05 origin/release-25.05
+cd .worktree/backport-454355-to-release-25.05
+git switch --create backport-454355-to-release-25.05
+git cherry-pick -x e2a14b9697ba960be0ae8a08693bfa460ddcb999
+```
