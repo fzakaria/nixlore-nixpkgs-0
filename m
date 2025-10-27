@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {libreoffice-{fresh,still},calligra}: Fix build
-Date: Mon, 27 Oct 2025 07:26:17 +0000
-Message-ID: <455940.merged.1761549977@nixpkgs.nixlore.dev>
-In-Reply-To: <455940@nixpkgs.nixlore.dev>
-References: <455940@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: LibreOffice
+Date: Mon, 27 Oct 2025 07:26:19 +0000
+Message-ID: <455995.closed.1761549979@nixpkgs.nixlore.dev>
+In-Reply-To: <455995@nixpkgs.nixlore.dev>
+References: <455995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455995
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87f8c5db954b113d391ab45aefca1b5aa54a01ff.
+Closed.
