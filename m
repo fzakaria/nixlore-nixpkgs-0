@@ -1,40 +1,48 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fetchgit: take passthru
-Date: Mon, 27 Oct 2025 14:59:51 +0000
-Message-ID: <456219.patch.a7023948c060@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fetchFromGitHub: take and unshadow passthru
+Date: Mon, 27 Oct 2025 14:59:52 +0000
+Message-ID: <456219.patch.456dd7cece1e@nixpkgs.nixlore.dev>
 In-Reply-To: <456219@nixpkgs.nixlore.dev>
 References: <456219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456219/commits/a7023948c060dc4dceba77c1e554ea998c0a53f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456219/commits/456dd7cece1e3977712d0c2af01a207514f8c05c
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgit/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/build-support/fetchgithub/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index 45c7599b1c74..a620f6c09a00 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -60,6 +60,7 @@ lib.makeOverridable (
-       # Impure env vars (https://nixos.org/nix/manual/#sec-advanced-attributes)
-       # needed for netrcPhase
-       netrcImpureEnvVars ? [ ],
-+      passthru ? { },
-       meta ? { },
-       allowedRequisites ? null,
-       # fetch all tags after tree (useful for git describe)
-@@ -195,7 +196,8 @@ lib.makeOverridable (
-         passthru = {
-           gitRepoUrl = url;
-           inherit tag;
--        };
-+        }
-+        // passthru;
-       }
-   )
- )
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index 4a99305d0abb..c25c86e6f772 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -22,6 +22,7 @@ lib.makeOverridable (
+     sparseCheckout ? lib.optional (rootDir != "") rootDir,
+     githubBase ? "github.com",
+     varPrefix ? null,
++    passthru ? { },
+     meta ? { },
+     ... # For hash agility
+   }@args:
+@@ -125,6 +126,7 @@ lib.makeOverridable (
+               fetchLFS
+               ;
+             url = gitRepoUrl;
++            inherit passthru;
+           }
+           // lib.optionalAttrs (leaveDotGit != null) { inherit leaveDotGit; }
+         else
+@@ -149,7 +151,8 @@ lib.makeOverridable (
+ 
+             passthru = {
+               inherit gitRepoUrl;
+-            };
++            }
++            // passthru;
+           }
+       )
+       // privateAttrs
