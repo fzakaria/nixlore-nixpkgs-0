@@ -1,47 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] instawow: 6.0.0 -> 7.0.0
-Date: Mon, 27 Oct 2025 04:29:28 +0000
-Message-ID: <456080.patch.428f96eaf451@nixpkgs.nixlore.dev>
-In-Reply-To: <456080@nixpkgs.nixlore.dev>
-References: <456080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typora: 1.11.5 -> 1.12.2; modernize
+Date: Mon, 27 Oct 2025 04:31:09 +0000
+Message-ID: <456081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456080/commits/428f96eaf45139ac2b9b8569b181adcc5cca0220
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456081
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/instawow/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+update [typora](https://typora.io) from 1.11.5 to 1.12.2, add update script.
 
-diff --git a/pkgs/by-name/in/instawow/package.nix b/pkgs/by-name/in/instawow/package.nix
-index 8a947eff0e16..475cefd78fd2 100644
---- a/pkgs/by-name/in/instawow/package.nix
-+++ b/pkgs/by-name/in/instawow/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "instawow";
--  version = "6.0.0";
-+  version = "7.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "layday";
-     repo = "instawow";
-     tag = "v${version}";
--    hash = "sha256-NFs8+BUXJEn64TDojG/xkH1O+zZurv0PWY+YDhu2mQY=";
-+    hash = "sha256-dT1oiPX+id0g28I9I/WJS9G6hyeHHGx5mWvNKXX1Wus=";
-   };
- 
-   extras = [ ]; # Disable GUI, most dependencies are not packaged.
-@@ -34,6 +34,7 @@ python3.pkgs.buildPythonApplication rec {
-       diskcache
-       iso8601
-       loguru
-+      multidict
-       packaging
-       pluggy
-       prompt-toolkit
+can anyone test on aarch64-linux
+
+close #441310
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456081
+base-commit: cd52148433532fb66bf0719c690bd25062a4e392
