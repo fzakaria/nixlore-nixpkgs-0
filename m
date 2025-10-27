@@ -1,17 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt.libqtxdg_3_12: fix build with cmake4
-Date: Mon, 27 Oct 2025 10:20:11 +0000
-Message-ID: <455582.r3382764968@nixpkgs.nixlore.dev>
-In-Reply-To: <455582@nixpkgs.nixlore.dev>
-References: <455582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: lib usage improvements - remove arg-skipping uses of lib.const
+Date: Mon, 27 Oct 2025 10:20:35 +0000
+Message-ID: <455790.r3382766265@nixpkgs.nixlore.dev>
+In-Reply-To: <455790@nixpkgs.nixlore.dev>
+References: <455790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455582#pullrequestreview-3382764968
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455790#pullrequestreview-3382766265
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Sure, why not
+
+Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>
