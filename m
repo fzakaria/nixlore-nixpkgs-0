@@ -1,24 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.beangulp: fix build, fava: 1.30.6 -> 1.30.7
-Date: Mon, 27 Oct 2025 10:57:26 +0000
-Message-ID: <451933.c3450692297@nixpkgs.nixlore.dev>
-In-Reply-To: <451933@nixpkgs.nixlore.dev>
-References: <451933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-maven: use pname and version
+Date: Mon, 27 Oct 2025 19:59:29 +0000
+Message-ID: <452050.rc2466917591@nixpkgs.nixlore.dev>
+In-Reply-To: <452050.rc2432477342@nixpkgs.nixlore.dev>
+References: <452050@nixpkgs.nixlore.dev> <452050.rc2432477342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451933#issuecomment-3450692297
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452050#discussion_r2466917591
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
+> @@ -36,8 +36,13 @@ let
+>  
+>    fetchedMavenDeps = stdenv.mkDerivation (
+>      {
+> -      name = "${pname}-${version}-maven-deps";
+> -      inherit src sourceRoot patches;
+> +      pname = "${pname}-maven-deps";
+> +      inherit
+> +        src
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-451933-to-release-25.05 origin/release-25.05
-cd .worktree/backport-451933-to-release-25.05
-git switch --create backport-451933-to-release-25.05
-git cherry-pick -x 71eb4a12323323d858cb36df69aa9101f0efc5f2 6275c708fb42c75458a898b57ad2ac81d532f932
-```
+@osbm i like your idea. thanks
