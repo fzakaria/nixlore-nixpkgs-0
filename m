@@ -1,32 +1,45 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h3, h3_3: fix build with cmake4
-Date: Mon, 27 Oct 2025 00:44:42 +0000
-Message-ID: <454194.r3381535512@nixpkgs.nixlore.dev>
-In-Reply-To: <454194@nixpkgs.nixlore.dev>
-References: <454194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepcb: fix build with cmake4
+Date: Mon, 27 Oct 2025 01:58:55 +0000
+Message-ID: <454370.c3449217792@nixpkgs.nixlore.dev>
+In-Reply-To: <454370@nixpkgs.nixlore.dev>
+References: <454370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454194#pullrequestreview-3381535512
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454370#issuecomment-3449217792
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454194`
-Commit: `06c79febc49f15771cda1ac6ba75657fb4078bc6`
+Command: `nixpkgs-review pr 454370`
+Commit: [`e6225a8eb3c2e8cc3f08155d6a7be7b9cb01f609`](https://github.com/NixOS/nixpkgs/commit/e6225a8eb3c2e8cc3f08155d6a7be7b9cb01f609) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6225a8eb3c2e8cc3f08155d6a7be7b9cb01f609..pull/454370/head))
+Merge: [`bc3534bf807e22911fea75d3ec6c09777cb5858a`](https://github.com/NixOS/nixpkgs/commit/bc3534bf807e22911fea75d3ec6c09777cb5858a)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18826587411
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- h3 (h3_3)
-- h3.dev (h3_3.dev)
+- librepcb
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- librepcb
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
