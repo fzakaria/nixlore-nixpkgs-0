@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] ci/pinned: update
-Date: Mon, 27 Oct 2025 08:18:50 +0000
-Message-ID: <456115.c3450011119@nixpkgs.nixlore.dev>
-In-Reply-To: <456115@nixpkgs.nixlore.dev>
-References: <456115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mumble: 1.5.735 -> 1.5.857
+Date: Mon, 27 Oct 2025 08:18:55 +0000
+Message-ID: <456121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456115#issuecomment-3450011119
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456121
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI should be fixed by backporting #451929.
+Bot-based backport to `release-25.05`, triggered by a label in #454445.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456121
+base-commit: 6c9b143db583b50e085cdb0c2376df5d39d3a8ee
