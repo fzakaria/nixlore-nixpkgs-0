@@ -1,19 +1,26 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amiberry: backport cmake-4 fix
-Date: Mon, 27 Oct 2025 09:26:56 +0000
-Message-ID: <456096.c3450279864@nixpkgs.nixlore.dev>
-In-Reply-To: <456096@nixpkgs.nixlore.dev>
-References: <456096@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 09:27:41 +0000
+Message-ID: <456096.rc2464955520@nixpkgs.nixlore.dev>
+In-Reply-To: <456096.rc2464711469@nixpkgs.nixlore.dev>
+References: <456096@nixpkgs.nixlore.dev> <456096.rc2464711469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456096#issuecomment-3450279864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456096#discussion_r2464955520
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please add this to the PR message?
-> 
-> closes #456111
+> diff --git a/pkgs/by-name/am/amiberry/package.nix b/pkgs/by-name/am/amiberry/package.nix
+> @@ -28,6 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-EOoVJYefX2pQ2Zz9bLD1RS47u/+7ZWTMwZYha0juF64=";
+>    };
+>  
+> +  patches = [
+> +    # cmake-4 support
+> +    (fetchpatch {
+> +      name = "cmake-4.patch";
+> +      url = "https://github.com/BlitterStudio/amiberry/commit/dbd85a37147603875b9ca51a9409c65a26c0d60a.patch";
 
-Added.
+Added `?full_index=1`. No hash change.
