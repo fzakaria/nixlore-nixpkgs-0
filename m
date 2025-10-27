@@ -1,38 +1,232 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-commander: 8.0.4 -> 8.0.5
-Date: Mon, 27 Oct 2025 23:18:12 +0000
-Message-ID: <456317.patch.abe4b2cb6b81@nixpkgs.nixlore.dev>
-In-Reply-To: <456317@nixpkgs.nixlore.dev>
-References: <456317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keras: 3.11.3 -> 3.12.0
+Date: Mon, 27 Oct 2025 23:22:53 +0000
+Message-ID: <456297.c3453730345@nixpkgs.nixlore.dev>
+In-Reply-To: <456297@nixpkgs.nixlore.dev>
+References: <456297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456317/commits/abe4b2cb6b81879bacb84c4ad9e9a2315ca65efa
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456297#issuecomment-3453730345
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/matrix-commander/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-index 2ed07af8eeb3..2c215062250f 100644
---- a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonApplication rec {
-   pname = "matrix-commander";
--  version = "8.0.4";
-+  version = "8.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "8go";
-     repo = "matrix-commander";
-     rev = "v${version}";
--    hash = "sha256-JZcdAo6d7huwDQ9hJE8oT5FH0ZQjg0DhoglOkhOyk1o=";
-+    hash = "sha256-eNgnjErPi5q9yA/2iEg3+CoN2xbopmFOpbgU/7GhoAQ=";
-   };
- 
-   format = "pyproject";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456297`
+Commit: `666f4b0da57ca4141c92f71789bcc21b05a4abd2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 104 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.deepface
+- python313Packages.deepface.dist
+- python313Packages.dm-sonnet
+- python313Packages.dm-sonnet.dist
+- python313Packages.edward
+- python313Packages.edward.dist
+- python313Packages.evosax
+- python313Packages.evosax.dist
+- python313Packages.flax
+- python313Packages.flax.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.keras
+- python313Packages.keras.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.mhcflurry
+- python313Packages.mhcflurry.dist
+- python313Packages.mtcnn
+- python313Packages.mtcnn.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.retinaface
+- python313Packages.retinaface.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python313Packages.vqgan-jax
+- python313Packages.vqgan-jax.dist
+- python313Packages.waymax
+- python313Packages.waymax.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 96 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.deepface
+- python313Packages.deepface.dist
+- python313Packages.edward
+- python313Packages.edward.dist
+- python313Packages.evosax
+- python313Packages.evosax.dist
+- python313Packages.flax
+- python313Packages.flax.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.keras
+- python313Packages.keras.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.mhcflurry
+- python313Packages.mhcflurry.dist
+- python313Packages.mtcnn
+- python313Packages.mtcnn.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.retinaface
+- python313Packages.retinaface.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python313Packages.vqgan-jax
+- python313Packages.vqgan-jax.dist
+- python313Packages.waymax
+- python313Packages.waymax.dist
