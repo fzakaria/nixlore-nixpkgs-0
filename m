@@ -1,103 +1,55 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.12.0-unstable-2025-10-13
-Date: Mon, 27 Oct 2025 20:37:57 +0000
-Message-ID: <456277.c3453213112@nixpkgs.nixlore.dev>
-In-Reply-To: <456277@nixpkgs.nixlore.dev>
-References: <456277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stalwart-mail: fix build
+Date: Mon, 27 Oct 2025 20:39:52 +0000
+Message-ID: <456291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456277#issuecomment-3453213112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456291
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://hydra.nixos.org/build/311299792
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 456277`
-Commit: [`a9da77eccbcaa9bd116d93118935199f5d0faf45`](https://github.com/NixOS/nixpkgs/commit/a9da77eccbcaa9bd116d93118935199f5d0faf45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9da77eccbcaa9bd116d93118935199f5d0faf45..pull/456277/head))
-Merge: [`e7da4a2cb4c85005d25f80fccd6f51939d40dd92`](https://github.com/NixOS/nixpkgs/commit/e7da4a2cb4c85005d25f80fccd6f51939d40dd92)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18853881547
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scion
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scion
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- scion
-
----
-
-Error logs: `x86_64-darwin`
-
-scion
-<pre>Building subPackage ./scion-pki/conf
-Building subPackage ./scion-pki/encoding
-Building subPackage ./scion-pki/file
-Building subPackage ./scion-pki/key
-Building subPackage ./scion-pki/testcrypto
-Building subPackage ./scion-pki/trcs
-Building subPackage ./scion/cmd/scion
-Building subPackage ./scion/ping
-Building subPackage ./scion/showpaths
-Building subPackage ./scion/traceroute
-buildPhase completed in 11 minutes 6 seconds
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-panic: open /etc/protocols: operation not permitted
-
-goroutine 1 [running]:
-modernc.org/libc/honnef.co/go/netdb.init.0()
-	/nix/build/nix-8484-3924952198/source/vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go:700 +0x713
-FAIL	github.com/scionproto/scion/control	1.719s
-FAIL</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- scion
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-scion
-<pre>Building subPackage ./scion-pki/conf
-Building subPackage ./scion-pki/encoding
-Building subPackage ./scion-pki/file
-Building subPackage ./scion-pki/key
-Building subPackage ./scion-pki/testcrypto
-Building subPackage ./scion-pki/trcs
-Building subPackage ./scion/cmd/scion
-Building subPackage ./scion/ping
-Building subPackage ./scion/showpaths
-Building subPackage ./scion/traceroute
-buildPhase completed in 3 minutes 13 seconds
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-panic: open /etc/protocols: operation not permitted
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-goroutine 1 [running]:
-modernc.org/libc/honnef.co/go/netdb.init.0()
-	/nix/build/nix-6773-4069164822/source/vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go:700 +0x5b8
-FAIL	github.com/scionproto/scion/control	0.042s
-FAIL</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456291
+base-commit: 6242b0061817159818107346754f70229014bbdc
