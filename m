@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apprise: licenses.bsd3 -> bsd2
-Date: Mon, 27 Oct 2025 06:23:35 +0000
-Message-ID: <455300.c3449696720@nixpkgs.nixlore.dev>
-In-Reply-To: <455300@nixpkgs.nixlore.dev>
-References: <455300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bign-handheld-thumbnailer: 1.1.3 -> 1.2.0
+Date: Mon, 27 Oct 2025 06:25:21 +0000
+Message-ID: <455473.r3381974364@nixpkgs.nixlore.dev>
+In-Reply-To: <455473@nixpkgs.nixlore.dev>
+References: <455473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455300#issuecomment-3449696720
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455473#pullrequestreview-3381974364
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #456097
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
