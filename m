@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sssd: migrate to rfc42-style settings
-Date: Mon, 27 Oct 2025 15:30:00 +0000
-Message-ID: <448955.rc2466127659@nixpkgs.nixlore.dev>
-In-Reply-To: <448955.patch.acbeb604ce82@nixpkgs.nixlore.dev>
-References: <448955@nixpkgs.nixlore.dev> <448955.patch.acbeb604ce82@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 15:51:07 +0000
+Message-ID: <448955.rc2466200881@nixpkgs.nixlore.dev>
+In-Reply-To: <448955.rc2466127659@nixpkgs.nixlore.dev>
+References: <448955@nixpkgs.nixlore.dev> <448955.rc2466127659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448955#discussion_r2466127659
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448955#discussion_r2466200881
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        {
 > +          assertion = cfg.settings != { } || cfg.config != "";
 
-Wouldn't this be catched by the xor?
+you are right
