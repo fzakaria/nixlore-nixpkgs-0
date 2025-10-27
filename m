@@ -1,55 +1,65 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsciter: add aarch64-linux support
-Date: Mon, 27 Oct 2025 20:46:17 +0000
-Message-ID: <456292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsciter: add aarch64-linux support
+Date: Mon, 27 Oct 2025 20:46:18 +0000
+Message-ID: <456292.patch.940266bd1247@nixpkgs.nixlore.dev>
+In-Reply-To: <456292@nixpkgs.nixlore.dev>
+References: <456292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456292/commits/940266bd12478dce8b3bd0d633308cce51fe40bc
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-the x86_64-linux shared-object hasn't changed between the previously referenced commit and the newly one, however new files were added amongst which is the aarch64-linux shared-object.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libsciter/package.nix | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456292
-base-commit: 6fdb77e4945e1a1594ffdbcff2ec4067c7dd3ea5
+diff --git a/pkgs/by-name/li/libsciter/package.nix b/pkgs/by-name/li/libsciter/package.nix
+index c920db6c1a45..a5a31a65b4c8 100644
+--- a/pkgs/by-name/li/libsciter/package.nix
++++ b/pkgs/by-name/li/libsciter/package.nix
+@@ -10,13 +10,28 @@
+   autoPatchelfHook,
+ }:
+ 
++let
++  inherit (stdenv.targetPlatform) system;
++
++  src.x86_64-linux = {
++    urlPath = "x64";
++    sha256 = "a1682fbf55e004f1862d6ace31b5220121d20906bdbf308d0a9237b451e4db86";
++  };
++
++  src.aarch64-linux = {
++    urlPath = "arm64";
++    sha256 = "sha256-bqGPbvtOM8/A6acDbFJGGf4kzKo/4S/bWcH/XvxVySU=";
++  };
++
++in
++
+ stdenv.mkDerivation {
+   pname = "libsciter";
+   version = "4.4.8.23-bis"; # Version specified in GitHub commit title
+ 
+   src = fetchurl {
+-    url = "https://github.com/c-smile/sciter-sdk/raw/9f1724a45f5a53c4d513b02ed01cdbdab08fa0e5/bin.lnx/x64/libsciter-gtk.so";
+-    sha256 = "a1682fbf55e004f1862d6ace31b5220121d20906bdbf308d0a9237b451e4db86";
++    url = "https://github.com/c-smile/sciter-sdk/raw/524a90ef7eab16575df9496f7e4c374bbd5fb1fe/bin.lnx/${src.${system}.urlPath}/libsciter-gtk.so";
++    inherit (src.${system}) sha256;
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,7 +59,10 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     homepage = "https://sciter.com";
+     description = "Embeddable HTML/CSS/JavaScript engine for modern UI development";
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
+     maintainers = with maintainers; [ leixb ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
