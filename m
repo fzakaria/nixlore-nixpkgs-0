@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaleido: remove sbcl dependency (!!!)
-Date: Mon, 27 Oct 2025 18:24:05 +0000
-Message-ID: <454818.closed.1761589445@nixpkgs.nixlore.dev>
-In-Reply-To: <454818@nixpkgs.nixlore.dev>
-References: <454818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubertooth: fix build with cmake4
+Date: Mon, 27 Oct 2025 18:26:04 +0000
+Message-ID: <454686.merged.1761589564@nixpkgs.nixlore.dev>
+In-Reply-To: <454686@nixpkgs.nixlore.dev>
+References: <454686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454818
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454686
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3230139e2caf4b3e3ac2f5df12a80dee82cc5190.
