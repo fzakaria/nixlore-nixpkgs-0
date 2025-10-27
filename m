@@ -1,17 +1,17 @@
-From: "bingbongboink" <bingbongboink@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onscripter-en: reinit at 2025-06-08
-Date: Mon, 27 Oct 2025 22:19:35 +0000
-Message-ID: <456025.c3453546667@nixpkgs.nixlore.dev>
-In-Reply-To: <456025@nixpkgs.nixlore.dev>
-References: <456025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brill: fix build
+Date: Mon, 27 Oct 2025 22:39:38 +0000
+Message-ID: <455565.c3453603007@nixpkgs.nixlore.dev>
+In-Reply-To: <455565@nixpkgs.nixlore.dev>
+References: <455565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456025#issuecomment-3453546667
-X-GitHub-Login: bingbongboink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455565#issuecomment-3453603007
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> vice versa: maintainer addition must precede the new content (if you `git checkout HEAD~` and try to evaluate `pkgs.onscripter-en`, Nix'll fail because your maintainer entry didn't exist in that commit)
+Oh thanks! I didn't think to try to contact them since the font has its own license, and they probably want people to click the "I agree" on the EULA, but it's worth a try.
 
-I switched them around by rebasing, lmk if that fixes things
+And I guess archive.org link works in the meantime.
