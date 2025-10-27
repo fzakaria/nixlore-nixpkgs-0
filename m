@@ -1,36 +1,46 @@
 From: "Colm Murphy" <colmmurphy016@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add colm
-Date: Mon, 27 Oct 2025 11:04:18 +0000
-Message-ID: <456157.patch.3f9ee4dcf47a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.rokoroku.vscode-theme-darcula: init at 1.2.3
+Date: Mon, 27 Oct 2025 11:04:19 +0000
+Message-ID: <456157.patch.06f1fed758f2@nixpkgs.nixlore.dev>
 In-Reply-To: <456157@nixpkgs.nixlore.dev>
 References: <456157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456157/commits/3f9ee4dcf47a9c7882258ca1000828b89b607e80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456157/commits/06f1fed758f23d7a5fe3383bd986759c60b3656c
 X-GitHub-Login: colmmurphyxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release https://github.com/rokoroku/vscode-theme-darcula/commit/657baba5dc1d632daefe8e6130abcca550f0ea1f
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 22b41192bc54..38a920dbd73d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5108,6 +5108,13 @@
-     githubId = 244239;
-     name = "Mauricio Collares";
-   };
-+  colm = {
-+    email = "colmmurphy016@gmail.com";
-+    github = "colmmurphyxyz";
-+    githubId = 65133392;
-+    name = "Colm Murphy";
-+    keys = [ { fingerprint = "F644 8CF5 DE55 10D3 8885 8B26 C9C3 B039 526E 280C"; } ];
-+  };
-   coloquinte = {
-     email = "gabriel.gouvine_nix@m4x.org";
-     github = "Coloquinte";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 54f9f27ef5f1..ad3eaff55240 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3927,6 +3927,22 @@ let
+ 
+       robocorp.robotframework-lsp = callPackage ./robocorp.robotframework-lsp { };
+ 
++      rokoroku.vscode-theme-darcula = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-theme-darcula";
++          publisher = "rokoroku";
++          version = "1.2.3";
++          hash = "sha256-tlI+3DyDPo9tTOVTrEHoOtVTnEYSjgu9wojTXmEvv4E=";
++        };
++        meta = {
++          description = "Theme extension for VS Code based on Darcula theme from Jetbrains IDEs";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=rokoroku.vscode-theme-darcula";
++          homepage = "https://github.com/rokoroku/vscode-theme-darcula";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.colm ];
++        };
++      };
++
+       roman.ayu-next = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "ayu-next";
