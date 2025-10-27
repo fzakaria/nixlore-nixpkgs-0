@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oklch-color-picker: 2.2.1 -> 2.3.0
-Date: Mon, 27 Oct 2025 21:33:45 +0000
-Message-ID: <456246.r3385552363@nixpkgs.nixlore.dev>
-In-Reply-To: <456246@nixpkgs.nixlore.dev>
-References: <456246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.62.0 -> 4.63.0
+Date: Mon, 27 Oct 2025 21:34:27 +0000
+Message-ID: <456253.r3385553920@nixpkgs.nixlore.dev>
+In-Reply-To: <456253@nixpkgs.nixlore.dev>
+References: <456253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456246#pullrequestreview-3385552363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456253#pullrequestreview-3385553920
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
