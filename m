@@ -1,15 +1,15 @@
-From: "drafolin" <drafolin@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teamspeak6-client: 6.0.0-beta3.1 -> 6.0.0-beta3.2
-Date: Mon, 27 Oct 2025 14:54:44 +0000
-Message-ID: <454985.reopened.1761576884@nixpkgs.nixlore.dev>
-In-Reply-To: <454985@nixpkgs.nixlore.dev>
-References: <454985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] async-autotiling: init at 0.1.0
+Date: Mon, 27 Oct 2025 15:10:49 +0000
+Message-ID: <454816.closed.1761577849@nixpkgs.nixlore.dev>
+In-Reply-To: <454816@nixpkgs.nixlore.dev>
+References: <454816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454985
-X-GitHub-Login: drafolin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454816
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
