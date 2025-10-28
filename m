@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.elasticsearch8: 8.19.1 -> 8.19.2
-Date: Tue, 28 Oct 2025 17:09:47 +0000
-Message-ID: <456500.patch.1acb4f040fec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.elasticsearch8: remove disabled
+Date: Tue, 28 Oct 2025 17:09:48 +0000
+Message-ID: <456500.patch.586ab09c1268@nixpkgs.nixlore.dev>
 In-Reply-To: <456500@nixpkgs.nixlore.dev>
 References: <456500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456500/commits/1acb4f040fec779ae8a9a5cb30ad97d7b11946f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456500/commits/586ab09c1268c78ae940530b20068d80e150f764
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removed dependency on pythonOlder for version 3.7.
 ---
- pkgs/development/python-modules/elasticsearch8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/elasticsearch8/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/elasticsearch8/default.nix b/pkgs/development/python-modules/elasticsearch8/default.nix
-index 2eabcd7bd1a6..d3564f9665b2 100644
+index d3564f9665b2..0c2f7dc3a65a 100644
 --- a/pkgs/development/python-modules/elasticsearch8/default.nix
 +++ b/pkgs/development/python-modules/elasticsearch8/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "elasticsearch8";
--  version = "8.19.1";
-+  version = "8.19.2";
+@@ -7,7 +7,6 @@
+   hatchling,
+   orjson,
+   python-dateutil,
+-  pythonOlder,
+   requests,
+   typing-extensions,
+ }:
+@@ -17,8 +16,6 @@ buildPythonPackage rec {
+   version = "8.19.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-/JkH60q7zk792R3IRo/DylOd8xVSqEgH1/KmXFPdy2U=";
-+    hash = "sha256-lDfI5RI8JgtZdmGDv9kVIGdyVChJtpf3inlEbsiQqA4=";
-   };
- 
-   build-system = [ hatchling ];
+     hash = "sha256-lDfI5RI8JgtZdmGDv9kVIGdyVChJtpf3inlEbsiQqA4=";
