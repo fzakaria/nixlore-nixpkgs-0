@@ -1,33 +1,26 @@
-From: =?utf-8?q?Lo=C3=AFs_Postula?= <lois@postu.la>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] updatecli: add loispostula to maintainers
-Date: Tue, 28 Oct 2025 12:26:29 +0000
-Message-ID: <456438.patch.a66dbde881dc@nixpkgs.nixlore.dev>
-In-Reply-To: <456438@nixpkgs.nixlore.dev>
-References: <456438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic: disable libcosmicAppHook includeSettings by default
+Date: Tue, 28 Oct 2025 12:27:57 +0000
+Message-ID: <456211.rc2469398454@nixpkgs.nixlore.dev>
+In-Reply-To: <456211.rc2469082581@nixpkgs.nixlore.dev>
+References: <456211@nixpkgs.nixlore.dev> <456211.rc2469082581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456438/commits/a66dbde881dc3b7f34a2ec92c1c5ff0e7d0553ce
-X-GitHub-Login: loispostula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456211#discussion_r2469398454
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/updatecli/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/co/cosmic-applibrary/package.nix b/pkgs/by-name/co/cosmic-applibrary/package.nix
+> @@ -8,6 +8,11 @@
+>    nix-update-script,
+>    nixosTests,
+>  }:
+> +let
+> +  libcosmicAppHook' = (libcosmicAppHook.__spliced.buildHost or libcosmicAppHook).override {
 
-diff --git a/pkgs/by-name/up/updatecli/package.nix b/pkgs/by-name/up/updatecli/package.nix
-index cfb0fa161a36..9770640704c8 100644
---- a/pkgs/by-name/up/updatecli/package.nix
-+++ b/pkgs/by-name/up/updatecli/package.nix
-@@ -65,6 +65,9 @@ buildGoModule rec {
-     changelog = "https://github.com/updatecli/updatecli/releases/tag/${src.rev}";
-     license = licenses.asl20;
-     mainProgram = "updatecli";
--    maintainers = with maintainers; [ croissong ];
-+    maintainers = with maintainers; [
-+      croissong
-+      lpostula
-+    ];
-   };
- }
+I believe it has to do with cross-compilation, but I honestly I cannot say with 100% certainty.
+It seems that without it, cross compilation for cosmic-applibrary fails due to `libcosmicAppHook` attribute 'hostPlatform' missing on [line 49](https://github.com/NixOS/nixpkgs/blob/34993c0910e0d4c6d396bd382e822eb26f7e0921/pkgs/by-name/li/libcosmicAppHook/package.nix#L49)
+
+I took the override from [cosmic-settings](https://github.com/NixOS/nixpkgs/blob/cf1ce7f9d13ddcff82b73f5aa7393170855a698f/pkgs/by-name/co/cosmic-settings/package.nix#L24), which, I believe, had originated in the external [nixos-cosmic flake](https://github.com/lilyinstarlight/nixos-cosmic/blob/main/pkgs/cosmic-settings/package.nix).
