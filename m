@@ -1,17 +1,17 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] animdl: allow click >= 8.2.0, enable across linux and darwin
-Date: Tue, 28 Oct 2025 04:56:21 +0000
-Message-ID: <454624.c3454564389@nixpkgs.nixlore.dev>
-In-Reply-To: <454624@nixpkgs.nixlore.dev>
-References: <454624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
+Date: Tue, 28 Oct 2025 04:58:04 +0000
+Message-ID: <455030.c3454567796@nixpkgs.nixlore.dev>
+In-Reply-To: <455030@nixpkgs.nixlore.dev>
+References: <455030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454624#issuecomment-3454564389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030#issuecomment-3454567796
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like you made a typo in the first commit message.
+> #456267 is now merged btw
 
-Fixed. Looks like I have to escape the back-tick when committing from the command line but not when editing in vi.
+Thank you. I've pointed this at staging now due to the number of rebuilds. (Now it just needs to be reviewed and approved.)
