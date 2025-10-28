@@ -1,19 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.26.1 -> 0.27.0
-Date: Tue, 28 Oct 2025 00:59:10 +0000
-Message-ID: <456217.r3386096560@nixpkgs.nixlore.dev>
-In-Reply-To: <456217@nixpkgs.nixlore.dev>
-References: <456217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Reverted] First-class GitHub team reviews
+Date: Tue, 28 Oct 2025 01:01:24 +0000
+Message-ID: <456341.c3453980033@nixpkgs.nixlore.dev>
+In-Reply-To: <456341@nixpkgs.nixlore.dev>
+References: <456341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456217#pullrequestreview-3386096560
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456341#issuecomment-3453980033
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on `x86_64-linux`
-
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+Great job on this, been meaning to do this but got sidetracked.
