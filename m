@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ni: 27.0.0 -> 27.0.1
-Date: Tue, 28 Oct 2025 04:01:02 +0000
-Message-ID: <456328.merged.1761624062@nixpkgs.nixlore.dev>
-In-Reply-To: <456328@nixpkgs.nixlore.dev>
-References: <456328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.12.0-unstable-2025-10-13
+Date: Tue, 28 Oct 2025 04:13:40 +0000
+Message-ID: <456277.rc2467821289@nixpkgs.nixlore.dev>
+In-Reply-To: <456277.patch.e2a3a60636ee@nixpkgs.nixlore.dev>
+References: <456277@nixpkgs.nixlore.dev> <456277.patch.e2a3a60636ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456328
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456277#discussion_r2467821289
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 712d4f21219bcbfcf1efe763fc533efe5ba8296d.
+> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+> @@ -36,15 +36,28 @@ buildGoModule (finalAttrs: {
+>      set -e
+>    '';
+>  
+> +  preCheck = ''
+> +    # remove tests that require internet access
+> +    find -name net_test.go -exec rm '{}' \;
+
+How many tests have this name?
