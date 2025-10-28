@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmseqs2: avoid pkgsStatic
-Date: Tue, 28 Oct 2025 20:25:53 +0000
-Message-ID: <456530.merged.1761683153@nixpkgs.nixlore.dev>
-In-Reply-To: <456530@nixpkgs.nixlore.dev>
-References: <456530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julefmt: init at 0.0.0-unstable-2025-09-08
+Date: Tue, 28 Oct 2025 20:26:01 +0000
+Message-ID: <456545.r3390668162@nixpkgs.nixlore.dev>
+In-Reply-To: <456545@nixpkgs.nixlore.dev>
+References: <456545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456530
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456545#pullrequestreview-3390668162
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e540024f9e59180518036a9f53e2e8931b2d145.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
