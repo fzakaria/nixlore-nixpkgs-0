@@ -1,33 +1,17 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.10.0 -> 24.11.0
-Date: Tue, 28 Oct 2025 18:44:34 +0000
-Message-ID: <456528.patch.6d9b8d6cfb45@nixpkgs.nixlore.dev>
-In-Reply-To: <456528@nixpkgs.nixlore.dev>
-References: <456528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python313Packages.paddlepaddle: 3.0.0 -> 3.2.0
+Date: Tue, 28 Oct 2025 18:45:38 +0000
+Message-ID: <456329.rc2470684724@nixpkgs.nixlore.dev>
+In-Reply-To: <456329.patch.56e44c5ec57a@nixpkgs.nixlore.dev>
+References: <456329@nixpkgs.nixlore.dev> <456329.patch.56e44c5ec57a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456528/commits/6d9b8d6cfb4596ffb627df9da72d26b35aa87468
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329#discussion_r2470684724
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/modelscope/default.nix b/pkgs/development/python-modules/modelscope/default.nix
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index a4a22e4a2188..add4d163d32f 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -25,8 +25,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "24.10.0";
--  sha256 = "f17e36cb2cc8c34a9215ba57b55ce791b102e293432ed47ad63cbaf15f78678f";
-+  version = "24.11.0";
-+  sha256 = "cf9c906d46446471f955b1f2c6ace8a461501d82d27e1ae8595dcb3b0e2c312a";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+This should run tests.
