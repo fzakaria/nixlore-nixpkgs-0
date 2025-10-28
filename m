@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.90.11 -> 3.90.12
-Date: Tue, 28 Oct 2025 15:01:38 +0000
-Message-ID: <456358.merged.1761663698@nixpkgs.nixlore.dev>
-In-Reply-To: <456358@nixpkgs.nixlore.dev>
-References: <456358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbangla-keyboard: unstable-2023-07-21 > 2.0.0-unstable-2025-08-19
+Date: Tue, 28 Oct 2025 15:05:49 +0000
+Message-ID: <456394.merged.1761663949@nixpkgs.nixlore.dev>
+In-Reply-To: <456394@nixpkgs.nixlore.dev>
+References: <456394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456358
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456394
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c4f45012cfb93ca160de2cc52a58fe5cb1eedec.
+Merged into master as e999589af1cc49a6d5ab39912d115063f7900956.
