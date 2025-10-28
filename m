@@ -1,56 +1,48 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] protonvpn-gui: 4.9.7 -> 4.12.0
-Date: Tue, 28 Oct 2025 22:13:12 +0000
-Message-ID: <456599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.proton-core: 0.4.0 -> 0.7.0
+Date: Tue, 28 Oct 2025 22:13:13 +0000
+Message-ID: <456599.patch.6345941c3bf6@nixpkgs.nixlore.dev>
+In-Reply-To: <456599@nixpkgs.nixlore.dev>
+References: <456599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599/commits/6345941c3bf699b0b921911a9968e3f5058693e4
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the package and it's dependencies to the latest version.
-This commit changes the installation method of proton-vpn-local-agent to also install the wheel information so that other packages can use it as dependencies.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Update the package to the latest version.
 ---
+ pkgs/development/python-modules/proton-core/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456599
-base-commit: cf6c86911a577052948572be1a956a0259f9aab1
+diff --git a/pkgs/development/python-modules/proton-core/default.nix b/pkgs/development/python-modules/proton-core/default.nix
+index b0f67a37c87d..ac38a66dfddf 100644
+--- a/pkgs/development/python-modules/proton-core/default.nix
++++ b/pkgs/development/python-modules/proton-core/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "proton-core";
+-  version = "0.4.0";
++  version = "0.7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonVPN";
+     repo = "python-proton-core";
+     tag = "v${version}";
+-    hash = "sha256-EZsPw2kPgY42MQxrXt7yAtCNSmSNN5AYxx7SllwsbvA=";
++    hash = "sha256-ZT/LkppzeEDGs9aOCx561fA1EgAShPCnMs8c05mgF0k=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -58,6 +58,7 @@ buildPythonPackage rec {
+     # No working transports found
+     "test_auto_works_on_prod"
+     "test_ping"
++    "test_raw_ping"
+     "test_successful"
+     "test_without_pinning"
+     # Failed assertions
