@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mipmip" <mipmip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgres-lsp: 0.15.0 -> 0.16.1
-Date: Tue, 28 Oct 2025 15:55:49 +0000
-Message-ID: <455465.c3457218027@nixpkgs.nixlore.dev>
-In-Reply-To: <455465@nixpkgs.nixlore.dev>
-References: <455465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documenso: 0.9 -> 1.12.6
+Date: Tue, 28 Oct 2025 15:59:11 +0000
+Message-ID: <455280.c3457234808@nixpkgs.nixlore.dev>
+In-Reply-To: <455280@nixpkgs.nixlore.dev>
+References: <455280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455465#issuecomment-3457218027
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455280#issuecomment-3457234808
+X-GitHub-Login: mipmip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> This looks good to me, if you can run a nixpkgs-review, happy to merge
+
+Done
