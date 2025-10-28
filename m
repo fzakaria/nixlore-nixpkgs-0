@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tblite: fix passing dftd4 dep
-Date: Tue, 28 Oct 2025 13:24:32 +0000
-Message-ID: <456452.c3456451717@nixpkgs.nixlore.dev>
-In-Reply-To: <456452@nixpkgs.nixlore.dev>
-References: <456452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGitHub: converge arguments that determines `useFetchGit`
+Date: Tue, 28 Oct 2025 13:25:25 +0000
+Message-ID: <456226.c3456455644@nixpkgs.nixlore.dev>
+In-Reply-To: <456226@nixpkgs.nixlore.dev>
+References: <456226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456452#issuecomment-3456451717
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456226#issuecomment-3456455644
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The formatter complains.
+This PR now achieves zero rebuilds, indicating that the implementation is likely correct.
