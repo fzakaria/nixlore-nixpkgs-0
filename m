@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "retblast" <retblast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.51.0 -> 2.51.1
-Date: Tue, 28 Oct 2025 16:40:43 +0000
-Message-ID: <452928.merged.1761669643@nixpkgs.nixlore.dev>
-In-Reply-To: <452928@nixpkgs.nixlore.dev>
-References: <452928@nixpkgs.nixlore.dev>
+Subject: Re: neochat: Only opens from a terminal
+Date: Tue, 28 Oct 2025 16:48:45 +0000
+Message-ID: <452789.c3457479593@nixpkgs.nixlore.dev>
+In-Reply-To: <452789@nixpkgs.nixlore.dev>
+References: <452789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452928
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452789#issuecomment-3457479593
+X-GitHub-Login: retblast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ad4f9d244dc947fc9717bbf342b45f9385951e31.
+I've switched back to gnome, but I remember it only printing the pipewire lines "qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols" when successfully launched.
