@@ -1,58 +1,15 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.airos: 0.5.5 -> 0.6.0
-Date: Tue, 28 Oct 2025 16:14:06 +0000
-Message-ID: <452482.c3457317603@nixpkgs.nixlore.dev>
+Date: Tue, 28 Oct 2025 16:15:46 +0000
+Message-ID: <452482.c3457328353@nixpkgs.nixlore.dev>
 In-Reply-To: <452482@nixpkgs.nixlore.dev>
 References: <452482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452482#issuecomment-3457317603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452482#issuecomment-3457328353
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 452482`
-Commit: `2f4e3ccac38ff0cf2b2d991cea0b8f29d950dee6`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.airos
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.airos
-- python313Packages.airos.dist
-
----
-
-Error logs: `x86_64-linux`
-
-home-assistant-component-tests.airos
-<pre>=========================== short test summary info ============================
-ERROR tests/components/airos/test_binary_sensor.py::test_all_entities - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_config_flow.py::test_form_creates_entry - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_config_flow.py::test_form_duplicate_entry - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_config_flow.py::test_form_exception_handling[AirOSConnectionAuthenticationError-invalid_auth] - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_config_flow.py::test_form_exception_handling[AirOSDeviceConnectionError-cannot_connect] - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_config_flow.py::test_form_exception_handling[AirOSKeyDataMissingError-key_data_missing] - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_config_flow.py::test_form_exception_handling[Exception-unknown] - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_diagnostics.py::test_diagnostics - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_init.py::test_setup_entry_with_default_ssl - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_init.py::test_setup_entry_without_ssl - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_init.py::test_migrate_entry - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_init.py::test_migrate_future_return - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_init.py::test_load_unload_entry - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_sensor.py::test_all_entities - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_sensor.py::test_sensor_update_exception_handling[AirOSConnectionAuthenticationError] - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_sensor.py::test_sensor_update_exception_handling[TimeoutError] - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_sensor.py::test_sensor_update_exception_handling[AirOSDeviceConnectionError] - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-ERROR tests/components/airos/test_sensor.py::test_sensor_update_exception_handling[AirOSDataMissingError] - mashumaro.exceptions.InvalidFieldValue: Field &quot;derived&quot; of type Derived in ...
-======================== 1 warning, 18 errors in 1.10s =========================</pre>
+Waiting for Home Assistant 2025.11 https://github.com/home-assistant/core/pull/155039
