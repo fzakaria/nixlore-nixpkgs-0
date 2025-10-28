@@ -1,91 +1,92 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python313Packages.modelscope: init at 1.31.0
-Date: Tue, 28 Oct 2025 00:05:46 +0000
-Message-ID: <456329.patch.56e44c5ec57a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.bce-python-sdk: init at 0.9.46
+Date: Tue, 28 Oct 2025 00:05:47 +0000
+Message-ID: <456329.patch.c42c9df3607b@nixpkgs.nixlore.dev>
 In-Reply-To: <456329@nixpkgs.nixlore.dev>
 References: <456329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329/commits/56e44c5ec57ac62f4f340b2c1d40798f5031340c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329/commits/c42c9df3607b17badd623581e380d779242d34db
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/modelscope/default.nix     | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/modelscope/default.nix
+ .../python-modules/bce-python-sdk/default.nix | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bce-python-sdk/default.nix
 
-diff --git a/pkgs/development/python-modules/modelscope/default.nix b/pkgs/development/python-modules/modelscope/default.nix
+diff --git a/pkgs/development/python-modules/bce-python-sdk/default.nix b/pkgs/development/python-modules/bce-python-sdk/default.nix
 new file mode 100644
-index 000000000000..cfbd2791d11b
+index 000000000000..cc2a0c2c15e5
 --- /dev/null
-+++ b/pkgs/development/python-modules/modelscope/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/bce-python-sdk/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  pythonAtLeast,
++  fetchPypi,
 +  setuptools,
-+  filelock,
-+  requests,
-+  tqdm,
++  future,
++  pycryptodome,
++  six,
 +}:
 +
 +let
-+  version = "1.31.0";
++  version = "0.9.46";
 +in
 +buildPythonPackage {
-+  pname = "modelscope";
++  pname = "bce-python-sdk";
 +  inherit version;
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "modelscope";
-+    repo = "modelscope";
-+    tag = "v${version}";
-+    hash = "sha256-3o3iI4LGDSsF36jnrUTN3bBaM8XGCw+msIPS3WauMNQ=";
-+  };
++  disabled = pythonAtLeast "3.13";
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "exec(compile(f.read(), version_file, 'exec'))" "ns = {}; exec(compile(f.read(), version_file, 'exec'), ns)" \
-+      --replace-fail "return locals()['__version__']" "return ns['__version__']"
-+  '';
++  src = fetchPypi {
++    pname = "bce_python_sdk";
++    inherit version;
++    hash = "sha256-S/AbIubRcszZSqIB+LxvKpjQ2keEFg53z6z8xxwmhr4=";
++  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    filelock
-+    requests
-+    setuptools
-+    tqdm
++    future
++    pycryptodome
++    six
 +  ];
 +
-+  doCheck = false; # need network
-+
-+  pythonImportsCheck = [ "modelscope" ];
++  pythonImportsCheck = [ "baidubce" ];
 +
 +  meta = {
-+    description = "Bring the notion of Model-as-a-Service to life";
-+    homepage = "https://github.com/modelscope/modelscope";
++    description = "Baidu Cloud Engine SDK for python";
++    homepage = "https://pypi.org/project/bce-python-sdk";
 +    license = lib.licenses.asl20;
-+    mainProgram = "modelscope";
 +    maintainers = with lib.maintainers; [ kyehn ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 52102aced862..ddad1006871a 100644
+index ddad1006871a..ca8b124ab4c5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9745,6 +9745,8 @@ self: super: with self; {
+@@ -582,6 +582,8 @@ self: super: with self; {
  
-   modeled = callPackage ../development/python-modules/modeled { };
+   airtouch5py = callPackage ../development/python-modules/airtouch5py { };
  
-+  modelscope = callPackage ../development/python-modules/modelscope { };
++  aistudio-sdk = callPackage ../development/python-modules/aistudio-sdk { };
 +
-   modern-colorthief = callPackage ../development/python-modules/modern-colorthief { };
+   ajpy = callPackage ../development/python-modules/ajpy { };
  
-   moderngl = callPackage ../development/python-modules/moderngl { };
+   ajsonrpc = callPackage ../development/python-modules/ajsonrpc { };
+@@ -1798,6 +1800,8 @@ self: super: with self; {
+ 
+   bcdoc = callPackage ../development/python-modules/bcdoc { };
+ 
++  bce-python-sdk = callPackage ../development/python-modules/bce-python-sdk { };
++
+   bcf = callPackage ../development/python-modules/bcf { };
+ 
+   bcg = callPackage ../development/python-modules/bcg { };
