@@ -1,15 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] double-conversion: add pkg-config and testing
-Date: Tue, 28 Oct 2025 17:54:56 +0000
-Message-ID: <456027.c3457774487@nixpkgs.nixlore.dev>
-In-Reply-To: <456027@nixpkgs.nixlore.dev>
-References: <456027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfutils: 0.193 -> 0.194
+Date: Tue, 28 Oct 2025 18:04:57 +0000
+Message-ID: <455918.r3390154766@nixpkgs.nixlore.dev>
+In-Reply-To: <455918@nixpkgs.nixlore.dev>
+References: <455918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456027#issuecomment-3457774487
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455918#pullrequestreview-3390154766
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I re-opened https://github.com/NixOS/nixpkgs/pull/456507
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
