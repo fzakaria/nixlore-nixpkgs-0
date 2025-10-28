@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ufetch: add nix-update-script
-Date: Tue, 28 Oct 2025 17:34:19 +0000
-Message-ID: <454791.merged.1761672859@nixpkgs.nixlore.dev>
-In-Reply-To: <454791@nixpkgs.nixlore.dev>
-References: <454791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
+Date: Tue, 28 Oct 2025 17:37:08 +0000
+Message-ID: <455030.rc2470459105@nixpkgs.nixlore.dev>
+In-Reply-To: <455030.rc2469024564@nixpkgs.nixlore.dev>
+References: <455030@nixpkgs.nixlore.dev> <455030.rc2469024564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454791
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030#discussion_r2470459105
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d94c278423b2b4447796729d0bd09c0385a92cd.
+> diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+> @@ -111,47 +113,20 @@ buildPythonPackage rec {
+> [...]
+> -    "tests/unit_tests/chains/test_llm_checker.py"
+> -    # TypeError: Can't instantiate abstract class RunnableSerializable[RetryOutputParserRetryChainInput, str] without an implementation for abstract method 'invoke'
+> -    "tests/unit_tests/output_parsers/test_retry.py"
+> -    # pydantic.errors.PydanticUserError: `LLMSummarizationCheckerChain` is not fully defined; you should define `BaseCache`, then call `LLMSummarizationCheckerChain.model_rebuild()`.
+> -    "tests/unit_tests/chains/test_llm_summarization_checker.py"
+> +    # Their configuration tests don't place nicely with nixpkgs
+> +    "tests/unit_tests/test_pytest_config.py"
+> +    # Need to be run as passthru tests (depend on shell access)
+
+I knew that comment would get me in trouble. :) I need to figure out how to write passthru tests and hoped we could put this through now while I learn passthru testing.
