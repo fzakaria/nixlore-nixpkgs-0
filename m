@@ -1,15 +1,27 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pointcloud: init at 1.2.5
-Date: Tue, 28 Oct 2025 09:25:01 +0000
-Message-ID: <454969.c3455420803@nixpkgs.nixlore.dev>
-In-Reply-To: <454969@nixpkgs.nixlore.dev>
-References: <454969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
+Date: Tue, 28 Oct 2025 10:49:18 +0000
+Message-ID: <455030.rc2469024564@nixpkgs.nixlore.dev>
+In-Reply-To: <455030.patch.2ad4864f83d5@nixpkgs.nixlore.dev>
+References: <455030@nixpkgs.nixlore.dev> <455030.patch.2ad4864f83d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454969#issuecomment-3455420803
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030#discussion_r2469024564
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews @wolfgangwalther @sikmir 🚀
+> diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+> @@ -111,47 +113,20 @@ buildPythonPackage rec {
+> [...]
+> -    "tests/unit_tests/chains/test_llm_checker.py"
+> -    # TypeError: Can't instantiate abstract class RunnableSerializable[RetryOutputParserRetryChainInput, str] without an implementation for abstract method 'invoke'
+> -    "tests/unit_tests/output_parsers/test_retry.py"
+> -    # pydantic.errors.PydanticUserError: `LLMSummarizationCheckerChain` is not fully defined; you should define `BaseCache`, then call `LLMSummarizationCheckerChain.model_rebuild()`.
+> -    "tests/unit_tests/chains/test_llm_summarization_checker.py"
+> +    # Their configuration tests don't place nicely with nixpkgs
+> +    "tests/unit_tests/test_pytest_config.py"
+> +    # Need to be run as passthru tests (depend on shell access)
+
+But there are no passthru tests listed?
