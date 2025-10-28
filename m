@@ -1,58 +1,83 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pingouin,python3Packages.pandas-flavor: init
-Date: Tue, 28 Oct 2025 20:18:14 +0000
-Message-ID: <456567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pandas-flavor: init at 0.7.0
+Date: Tue, 28 Oct 2025 20:18:15 +0000
+Message-ID: <456567.patch.23eebc5e31bd@nixpkgs.nixlore.dev>
+In-Reply-To: <456567@nixpkgs.nixlore.dev>
+References: <456567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456567/commits/23eebc5e31bdc74f47be516772d0a0e26426a8b5
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add some Python datascience packages:
-
-* pingouin, a statistical package in Python based on Pandas (https://github.com/raphaelvallat/pingouin)
-* pandas-flavor, the easy way to write your own flavor of Pandas (https://github.com/pyjanitor-devs/pandas_flavor)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/pyjanitor-devs/pandas_flavor
 ---
+ .../python-modules/pandas-flavor/default.nix  | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pandas-flavor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456567
-base-commit: b4edd03f87c481f0da8396985e4c25fd54de7da5
+diff --git a/pkgs/development/python-modules/pandas-flavor/default.nix b/pkgs/development/python-modules/pandas-flavor/default.nix
+new file mode 100644
+index 000000000000..3950dd49dd5b
+--- /dev/null
++++ b/pkgs/development/python-modules/pandas-flavor/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pandas,
++  pytestCheckHook,
++  setuptools,
++  xarray,
++}:
++
++buildPythonPackage rec {
++  pname = "pandas-flavor";
++  version = "0.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pyjanitor-devs";
++    repo = "pandas_flavor";
++    tag = "v${version}";
++    hash = "sha256-5DGXruQd6Dm9w2yI3pyi6KIei3nXhbWRmdY/XpeF1vA=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    pandas
++    xarray
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [
++    "pandas_flavor"
++  ];
++
++  meta = {
++    description = "The easy way to write your own flavor of Pandas";
++    homepage = "https://github.com/pyjanitor-devs/pandas_flavor";
++    changelog = "https://github.com/pyjanitor-devs/pandas_flavor/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.anthonyroussel ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eaceeea77def..6a9ca0ec23e2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11435,6 +11435,8 @@ self: super: with self; {
+ 
+   pandas-datareader = callPackage ../development/python-modules/pandas-datareader { };
+ 
++  pandas-flavor = callPackage ../development/python-modules/pandas-flavor { };
++
+   pandas-stubs = callPackage ../development/python-modules/pandas-stubs { };
+ 
+   pandas-ta = callPackage ../development/python-modules/pandas-ta { };
