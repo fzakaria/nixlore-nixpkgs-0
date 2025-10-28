@@ -1,45 +1,26 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stepmania: upgrade to gtk3
-Date: Tue, 28 Oct 2025 00:17:39 +0000
-Message-ID: <456327.c3453901987@nixpkgs.nixlore.dev>
-In-Reply-To: <456327@nixpkgs.nixlore.dev>
-References: <456327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/team: Prefix PR branch with create-pull-request
+Date: Tue, 28 Oct 2025 00:22:59 +0000
+Message-ID: <456335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456327#issuecomment-3453901987
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456335
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Allows better scoping of branch creation restrictions. See https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2467509174
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 456327`
-Commit: [`38115fa2c52801b0b30d24482da3296335029e29`](https://github.com/NixOS/nixpkgs/commit/38115fa2c52801b0b30d24482da3296335029e29) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38115fa2c52801b0b30d24482da3296335029e29..pull/456327/head))
-Merge: [`7d595dc1a9bdb0a44d0cbf5d4cbf8b106c58b6b1`](https://github.com/NixOS/nixpkgs/commit/7d595dc1a9bdb0a44d0cbf5d4cbf8b106c58b6b1)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18859687281
+Weakly depends on https://github.com/NixOS/org/pull/186
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- stepmania
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stepmania
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/456335
+base-commit: f99236b353735f922725e45d255e953925d1f471
