@@ -1,23 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Reapply "splice.nix: make pkgs splicedPackages"
-Date: Tue, 28 Oct 2025 20:57:26 +0000
-Message-ID: <456138.rc2471017316@nixpkgs.nixlore.dev>
-In-Reply-To: <456138.rc2465223588@nixpkgs.nixlore.dev>
-References: <456138@nixpkgs.nixlore.dev> <456138.rc2465223588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoscan: 0.1.5 -> 0.1.6
+Date: Tue, 28 Oct 2025 20:58:24 +0000
+Message-ID: <456463.r3390772219@nixpkgs.nixlore.dev>
+In-Reply-To: <456463@nixpkgs.nixlore.dev>
+References: <456463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138#discussion_r2471017316
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456463#pullrequestreview-3390772219
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -726,7 +726,7 @@ rec {
->          pkgsTargetTarget = otherSplices.selfTargetTarget;
->        };
->        spliced = extra spliced0 // spliced0 // keep self;
-> -      self = f self // {
-> +      self = f spliced0 // {
+Approved.
 
-(keeping this thread open, although not relevant anymore, because the commit was taken out again - will reference this thread in the follow up PR)
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
