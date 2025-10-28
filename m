@@ -1,41 +1,49 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.scim2-models: 0.4.1 -> 0.6.4
+Subject: [PATCH 1/1] matrix-appservice-irc: 3.0.5 -> 4.0.0
 Date: Tue, 28 Oct 2025 12:43:16 +0000
-Message-ID: <456442.patch.f2045ca907ce@nixpkgs.nixlore.dev>
-In-Reply-To: <456442@nixpkgs.nixlore.dev>
-References: <456442@nixpkgs.nixlore.dev>
+Message-ID: <456443.patch.1258c5bef667@nixpkgs.nixlore.dev>
+In-Reply-To: <456443@nixpkgs.nixlore.dev>
+References: <456443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456442/commits/f2045ca907ce582daf9cffdc4ba606d243208818
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456443/commits/1258c5bef6672a4f3b09a980319b05c1e29c5b34
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python-scim/scim2-models/releases/tag/0.6.4
----
- pkgs/development/python-modules/scim2-models/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/matrix-org/matrix-appservice-irc/compare/refs/tags/3.0.5...refs/tags/4.0.0
 
-diff --git a/pkgs/development/python-modules/scim2-models/default.nix b/pkgs/development/python-modules/scim2-models/default.nix
-index 310afb70b370..a54ff7ab78a9 100644
---- a/pkgs/development/python-modules/scim2-models/default.nix
-+++ b/pkgs/development/python-modules/scim2-models/default.nix
-@@ -9,7 +9,7 @@
+Changelog: https://github.com/matrix-org/matrix-appservice-irc/releases/tag/4.0.0
+(cherry picked from commit 4e00b476f664a43b3bfd8c353493d7924843cfc1)
+---
+ pkgs/by-name/ma/matrix-appservice-irc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-appservice-irc/package.nix b/pkgs/by-name/ma/matrix-appservice-irc/package.nix
+index 51ad3bd89545..51eeeb22ff84 100644
+--- a/pkgs/by-name/ma/matrix-appservice-irc/package.nix
++++ b/pkgs/by-name/ma/matrix-appservice-irc/package.nix
+@@ -14,19 +14,19 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "scim2-models";
--  version = "0.5.1";
-+  version = "0.6.4";
+ let
+   pname = "matrix-appservice-irc";
+-  version = "3.0.5";
++  version = "4.0.0";
  
-   pyproject = true;
- 
-@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "python-scim";
-     repo = "scim2-models";
-     tag = finalAttrs.version;
--    hash = "sha256-ahwHmWsM9IoK+yq0Qd0c2+kagMlXGi80/rAB4UQsf6U=";
-+    hash = "sha256-MyKe1OeaYwqHCma/HEunNCJ49ssHM+pTtnM4XnDZBCE=";
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "matrix-appservice-irc";
+     tag = version;
+-    hash = "sha256-R/Up4SNWl2AAaeyPJe6OOKFrwIOIvDw/guJxgBuZNC4=";
++    hash = "sha256-bM1CUuFRBOg/4y50gI7ZLwnrbBU6pZlqyitTI2WeVsA=";
    };
  
-   postPatch = ''
+   yarnOfflineCache = fetchYarnDeps {
+     name = "${pname}-${version}-offline-cache";
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-EJJyGVM4WMVQFWcTjgKHvRFWn40sXNi/vg/bypJ1hMU=";
++    hash = "sha256-JHSHhkfDGAra6Lq2QB5ngkLo1jR+vrWeux+LYORciZ8=";
+   };
+ 
+ in
