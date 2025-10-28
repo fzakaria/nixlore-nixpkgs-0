@@ -1,44 +1,92 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] xdg-desktop-portal-cosmic: 1.0.0-beta.3 -> 1.0.0-beta.4
-Date: Tue, 28 Oct 2025 21:32:01 +0000
-Message-ID: <456591.patch.4713ac13179d@nixpkgs.nixlore.dev>
-In-Reply-To: <456591@nixpkgs.nixlore.dev>
-References: <456591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10: 10.19.0 -> 10.20.0
+Date: Tue, 28 Oct 2025 21:34:19 +0000
+Message-ID: <456565.c3458586806@nixpkgs.nixlore.dev>
+In-Reply-To: <456565@nixpkgs.nixlore.dev>
+References: <456565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456591/commits/4713ac13179d8f60bdd2bc8126265bdd6eddc9ce
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456565#issuecomment-3458586806
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/xdg-desktop-portal-cosmic/compare/epoch-1.0.0-beta.3...epoch-1.0.0-beta.4
----
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index 52642f0392d4..579587a347fc 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -16,17 +16,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xdg-desktop-portal-cosmic";
--  version = "1.0.0-beta.3";
-+  version = "1.0.0-beta.4";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "xdg-desktop-portal-cosmic";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-JNLcrOj04HHFg8p76IdziMKbc2cjWIT+zhihzXis19M=";
-+    hash = "sha256-Ea6V4lob7vKo+cf1GcNlzKqqSjO1bEqzvbRnYKLyshA=";
-   };
- 
--  cargoHash = "sha256-gaDVt/0QPFZHnt9veUo5bvZECxKZcIrja/QdLBn/Xi4=";
-+  cargoHash = "sha256-V1tFOZa2f+Z0MMuIoHlbB7BrXfsUhmuhoqOu9fjteEA=";
- 
-   separateDebugInfo = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456565`
+Commit: `43f77ae5c3e5c3f63c0bb9c75be97e7eb762b14d`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :white_check_mark: 61 packages built:
+
+- apache-answer
+- atuin-desktop
+- authelia
+- bash-language-server
+- bumpp
+- changelogen
+- cspell
+- e-search
+- equibop
+- equicord
+- fedistar
+- feishin
+- folo
+- froide (python313Packages.froide)
+- froide-govplan
+- froide-govplan.dist
+- froide.dist (python313Packages.froide.dist)
+- gale
+- gitify
+- heroic
+- heroic-unwrapped
+- home-assistant-custom-lovelace-modules.custom-sidebar
+- homepage-dashboard
+- homer
+- immich
+- immich-cli
+- legcord
+- memos
+- moonlight
+- n8n
+- ni
+- paperless-ngx
+- paperless-ngx.dist
+- pnpm (pnpm_10)
+- pocket-id
+- podman-desktop
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- renovate
+- sftool-gui
+- signal-desktop
+- splayer
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_16
+- teleport_16.client
+- teleport_17
+- teleport_17.client
+- typespec
+- umami
+- vencord
+- vencord-web-extension
+- vesktop
+- vscode-extensions.eamodio.gitlens
+- vscode-extensions.kilocode.kilo-code
+- vue-language-server
+- webcord-vencord
+- youtube-music
+- zipline
