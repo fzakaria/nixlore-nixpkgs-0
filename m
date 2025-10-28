@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] redict: 7.3.2 -> 7.3.6
-Date: Tue, 28 Oct 2025 19:31:54 +0000
-Message-ID: <452297.merged.1761679914@nixpkgs.nixlore.dev>
-In-Reply-To: <452297@nixpkgs.nixlore.dev>
-References: <452297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.torch-bin: 2.8.0 -> 2.9.0
+Date: Tue, 28 Oct 2025 22:54:56 +0000
+Message-ID: <452357.r3391115302@nixpkgs.nixlore.dev>
+In-Reply-To: <452357@nixpkgs.nixlore.dev>
+References: <452357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452297
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452357#pullrequestreview-3391115302
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5a8030a611f71b18cfbd757ea1c3aac0be5a69d0.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
