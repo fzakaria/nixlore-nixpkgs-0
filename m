@@ -1,103 +1,58 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lerobot: 0.3.3 -> 0.4.0
-Date: Tue, 28 Oct 2025 20:15:59 +0000
-Message-ID: <456566.patch.69b3f6546964@nixpkgs.nixlore.dev>
-In-Reply-To: <456566@nixpkgs.nixlore.dev>
-References: <456566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pingouin,python3Packages.pandas-flavor: init
+Date: Tue, 28 Oct 2025 20:18:14 +0000
+Message-ID: <456567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456566/commits/69b3f65469642046d2f620cdec4b828d1af35188
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456567
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/lerobot/compare/v0.3.3...v0.4.0
+Add some Python datascience packages:
 
-Changelog: https://github.com/huggingface/lerobot/releases/tag/v0.4.0
+* pingouin, a statistical package in Python based on Pandas (https://github.com/raphaelvallat/pingouin)
+* pandas-flavor, the easy way to write your own flavor of Pandas (https://github.com/pyjanitor-devs/pandas_flavor)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/lerobot/default.nix        | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lerobot/default.nix b/pkgs/development/python-modules/lerobot/default.nix
-index c7622536b604..daec5bd39c0b 100644
---- a/pkgs/development/python-modules/lerobot/default.nix
-+++ b/pkgs/development/python-modules/lerobot/default.nix
-@@ -8,6 +8,7 @@
-   setuptools,
- 
-   # dependencies
-+  accelerate,
-   av,
-   datasets,
-   deepdiff,
-@@ -26,6 +27,7 @@
-   rerun-sdk,
-   termcolor,
-   torch,
-+  torchcodec,
-   torchvision,
-   wandb,
- 
-@@ -36,14 +38,14 @@
- 
- buildPythonPackage rec {
-   pname = "lerobot";
--  version = "0.3.3";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "lerobot";
-     tag = "v${version}";
--    hash = "sha256-JaspLUuSupmk6QD+mUVLuCSczTNjy0w+nsLBcy7tXnE=";
-+    hash = "sha256-RVe1X0qBPm+okO3Gi/UdkuvuX0m4RlbhIs+NJLlC9wU=";
-   };
- 
-   # ValueError: mutable default <class 'lerobot.configs.types.PolicyFeature'> for field value is not allowed: use default_factory
-@@ -73,7 +75,9 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
-+    accelerate
-     av
-+    cmake
-     datasets
-     deepdiff
-     diffusers
-@@ -91,9 +95,13 @@ buildPythonPackage rec {
-     rerun-sdk
-     termcolor
-     torch
-+    torchcodec
-     torchvision
-     wandb
--  ];
-+  ]
-+  ++ imageio.optional-dependencies.ffmpeg
-+  ++ huggingface-hub.optional-dependencies.hf_transfer
-+  ++ huggingface-hub.optional-dependencies.cli;
- 
-   pythonImportsCheck = [ "lerobot" ];
- 
-@@ -105,6 +113,7 @@ buildPythonPackage rec {
-   disabledTests = [
-     # RuntimeError: OpenCVCamera(/build/source/tests/artifacts/cameras/image_480x270.png) read failed
-     "test_async_read"
-+    "test_fourcc_with_camer"
-     "test_read"
-     "test_rotation"
- 
-@@ -134,6 +143,11 @@ buildPythonPackage rec {
-     "test_cosine_decay_with_warmup_scheduler"
-     "test_diffuser_scheduler"
-     "test_vqbet_scheduler"
-+
-+    # AssertionError: Regex pattern did not match.
-+    #  Regex: "Can't instantiate abstract class NonCallableStep with abstract method __call_"
-+    #  Input: "Can't instantiate abstract class NonCallableStep without an implementation for abstract method '__call__'"
-+    "test_construction_rejects_step_without_call"
-   ];
- 
-   meta = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456567
+base-commit: b4edd03f87c481f0da8396985e4c25fd54de7da5
