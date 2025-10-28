@@ -1,24 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gargoyle: fix build with cmake4
-Date: Tue, 28 Oct 2025 23:18:59 +0000
-Message-ID: <454189.rc2471321116@nixpkgs.nixlore.dev>
-In-Reply-To: <454189.rc2471266035@nixpkgs.nixlore.dev>
-References: <454189@nixpkgs.nixlore.dev> <454189.rc2471266035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprfreeze: init at 1.2.0
+Date: Tue, 28 Oct 2025 23:57:04 +0000
+Message-ID: <454367.rc2471384131@nixpkgs.nixlore.dev>
+In-Reply-To: <454367.patch.86a92e49c4aa@nixpkgs.nixlore.dev>
+References: <454367@nixpkgs.nixlore.dev> <454367.patch.86a92e49c4aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454189#discussion_r2471321116
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454367#discussion_r2471384131
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gargoyle/package.nix b/pkgs/by-name/ga/gargoyle/package.nix
-> @@ -42,6 +42,9 @@ stdenv.mkDerivation rec {
->      substituteInPlace garglk/garglk.pc.in \
->        --replace "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_FULL_LIBDIR@" \
->        --replace "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_FULL_INCLUDEDIR@"
+> diff --git a/pkgs/by-name/hy/hyprfreeze/package.nix b/pkgs/by-name/hy/hyprfreeze/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
 > +
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace-fail "cmake_minimum_required(VERSION 3.3)" "cmake_minimum_required(VERSION 3.10)"
+> +stdenv.mkDerivation rec {
+> +  pname = "hyprfreeze";
+> +  version = "1.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Zerodya";
+> +    repo = pname;
 
-Thank you! Applied it.
+```suggestion
+    repo = "hyprfreeze";
+```
+Usually this is hardcoded
