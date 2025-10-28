@@ -1,58 +1,107 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pyobjc-framework-Cocoa: small refactor
-Date: Tue, 28 Oct 2025 18:06:39 +0000
-Message-ID: <456511.patch.747d686d5773@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pyobjc-framework-CoreBluetooth: init at 11.1
+Date: Tue, 28 Oct 2025 18:06:40 +0000
+Message-ID: <456511.patch.5d07912ccc39@nixpkgs.nixlore.dev>
 In-Reply-To: <456511@nixpkgs.nixlore.dev>
 References: <456511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456511/commits/747d686d577378cf33f565b7beb66c050a0dfc54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456511/commits/5d07912ccc39c331cc4b5fe6aad57cb06d24d7b7
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-Cocoa/default.nix        | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ .../default.nix                               | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-CoreBluetooth/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix b/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix
-index a395f1069420..f6af5aca2f54 100644
---- a/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix
-+++ b/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix
-@@ -9,15 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyobjc-framework-Cocoa";
--  version = "11.1";
-   pyproject = true;
- 
--  src = fetchFromGitHub {
--    owner = "ronaldoussoren";
--    repo = "pyobjc";
--    tag = "v${version}";
--    hash = "sha256-2qPGJ/1hXf3k8AqVLr02fVIM9ziVG9NMrm3hN1de1Us=";
--  };
+diff --git a/pkgs/development/python-modules/pyobjc-framework-CoreBluetooth/default.nix b/pkgs/development/python-modules/pyobjc-framework-CoreBluetooth/default.nix
+new file mode 100644
+index 000000000000..ac702d1d3160
+--- /dev/null
++++ b/pkgs/development/python-modules/pyobjc-framework-CoreBluetooth/default.nix
+@@ -0,0 +1,66 @@
++{
++  buildPythonPackage,
++  darwin,
++  fetchFromGitHub,
++  lib,
++  pyobjc-core,
++  pyobjc-framework-Cocoa,
++  setuptools,
++  unittestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pyobjc-framework-CoreBluetooth";
++  pyproject = true;
++
 +  inherit (pyobjc-core) version src;
 +
 +  patches = pyobjc-core.patches or [ ];
- 
-   sourceRoot = "${src.name}/pyobjc-framework-Cocoa";
- 
-@@ -56,11 +52,11 @@ buildPythonPackage rec {
-     "PyObjCTools"
-   ];
- 
--  meta = with lib; {
++
++  sourceRoot = "${src.name}/pyobjc-framework-CoreBluetooth";
++
++  build-system = [ setuptools ];
++
++  buildInputs = [
++    darwin.libffi
++  ];
++
++  nativeBuildInputs = [
++    darwin.DarwinTools # sw_vers
++  ];
++
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
++
++  # See https://github.com/ronaldoussoren/pyobjc/pull/641. Unfortunately, we
++  # cannot just pull that diff with fetchpatch due to https://discourse.nixos.org/t/how-to-apply-patches-with-sourceroot/59727.
++  postPatch = ''
++    substituteInPlace pyobjc_setup.py \
++      --replace-fail "-buildversion" "-buildVersion" \
++      --replace-fail "-productversion" "-productVersion" \
++      --replace-fail "/usr/bin/" ""
++  '';
++
++  dependencies = [
++    pyobjc-core
++    pyobjc-framework-Cocoa
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-I${lib.getDev darwin.libffi}/include"
++    "-Wno-error=unused-command-line-argument"
++  ];
++
++  pythonImportsCheck = [
++    "CoreBluetooth"
++  ];
++
 +  meta = {
-     description = "PyObjC wrappers for the Cocoa frameworks on macOS";
--    homepage = "https://github.com/ronaldoussoren/pyobjc";
--    license = licenses.mit;
--    platforms = platforms.darwin;
--    maintainers = with maintainers; [ samuela ];
-+    homepage = "https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-Cocoa";
++    description = "PyObjC wrappers for the CoreBluetooth framework on macOS";
++    homepage = "https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-CoreBluetooth";
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ samuela ];
-   };
- }
++    maintainers = with lib.maintainers; [ prusnak ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eb44f2fd32d3..8e1584f3185e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13944,6 +13944,10 @@ self: super: with self; {
+ 
+   pyobjc-framework-Cocoa = callPackage ../development/python-modules/pyobjc-framework-Cocoa { };
+ 
++  pyobjc-framework-CoreBluetooth =
++    callPackage ../development/python-modules/pyobjc-framework-CoreBluetooth
++      { };
++
+   pyobjc-framework-Quartz = callPackage ../development/python-modules/pyobjc-framework-Quartz { };
+ 
+   pyobjc-framework-Security = callPackage ../development/python-modules/pyobjc-framework-Security { };
