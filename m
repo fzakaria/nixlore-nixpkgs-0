@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TheMuso" <TheMuso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.13.10 -> 0.20.0
-Date: Tue, 28 Oct 2025 18:58:22 +0000
-Message-ID: <455630.c3458041557@nixpkgs.nixlore.dev>
-In-Reply-To: <455630@nixpkgs.nixlore.dev>
-References: <455630@nixpkgs.nixlore.dev>
+Subject: Re: bitcoind-knots Version: 29.2.knots20251010: Failed to start bitcoind.service
+Date: Tue, 28 Oct 2025 19:32:53 +0000
+Message-ID: <455675.c3458165524@nixpkgs.nixlore.dev>
+In-Reply-To: <455675@nixpkgs.nixlore.dev>
+References: <455675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455630#issuecomment-3458041557
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455675#issuecomment-3458165524
+X-GitHub-Login: TheMuso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-electrum needs `trezor.optional-dependencies.hidapi`: https://github.com/spesmilo/electrum/blob/4.6.0/contrib/requirements/requirements-hw.txt#L4
-And it cannot deal with the `.dev0` suffix.
+I ended up creating an overlay for bitcoin-knots and included libsodium as a build input which works for me.
