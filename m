@@ -1,58 +1,44 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squid: backport a fix for not prohibiting numeric domain names
-Date: Tue, 28 Oct 2025 13:06:26 +0000
-Message-ID: <456449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squid: backport a fix for not prohibiting numeric domain names
+Date: Tue, 28 Oct 2025 13:06:27 +0000
+Message-ID: <456449.patch.698dbd9a6289@nixpkgs.nixlore.dev>
+In-Reply-To: <456449@nixpkgs.nixlore.dev>
+References: <456449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456449/commits/698dbd9a62894f882e993353305387b5622ecde3
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squid 7.2 contained an implementation of an obsolete RFC defining valid domain names. In fact, components composed exclusively of digits are valid according to a newer RFC.
-
-Will self-merge once CI passes as it is a small and clear bugfix and I am the maintainer. 
-
-FYI @Chaostheorie 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests] (here the same as) [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sq/squid/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456449
-base-commit: e99366c665bdd53b7b500ccdc5226675cfc51f45
+diff --git a/pkgs/by-name/sq/squid/package.nix b/pkgs/by-name/sq/squid/package.nix
+index efd5c86fd16e..384dadf43743 100644
+--- a/pkgs/by-name/sq/squid/package.nix
++++ b/pkgs/by-name/sq/squid/package.nix
+@@ -16,6 +16,7 @@
+   cppunit,
+   ipv6 ? true,
+   nixosTests,
++  fetchpatch,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "squid";
+@@ -28,6 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Xgd74dg6nmls6NDZ5yOxJzFSIHoJFAS+aKS5qeGMcAM=";
+   };
+ 
++  patches = lib.optional (lib.versionOlder finalAttrs.version "7.2.0") (fetchpatch {
++    # Merged upstream PR; fixes the issue of rejecting domain names starting with digits
++    # To remove when 7.3 is released (or 7.2.1, but that doesn't seem likely)
++    url = "https://patch-diff.githubusercontent.com/raw/squid-cache/squid/pull/2283.patch";
++    hash = "sha256-HLGmzrAH5y1sFfFnVeeegRihyn+N7csGX9lVqmCDIHc=";
++  });
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     perl
