@@ -1,17 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Nixpkgs GitHub teams should match `lib.teams`
-Date: Tue, 28 Oct 2025 17:03:58 +0000
-Message-ID: <456365.c3457548067@nixpkgs.nixlore.dev>
-In-Reply-To: <456365@nixpkgs.nixlore.dev>
-References: <456365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade-unstable: 3.2.8-unstable-2025-10-21 -> 3.2.8-unstable-2025-10-25
+Date: Tue, 28 Oct 2025 17:04:36 +0000
+Message-ID: <456314.c3457550418@nixpkgs.nixlore.dev>
+In-Reply-To: <456314@nixpkgs.nixlore.dev>
+References: <456314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456365#issuecomment-3457548067
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456314#issuecomment-3457550418
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `@NixOS/darwin-ecosystem`? `@NixOS/darwin-folks`? `@NixOS/darwin-crowd`?
+## `nixpkgs-review` result
 
-Throwing darwin-users or darwin-support into the ring of suggestions (support might make the most sense as that's what it's mostly pinged for currently)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456314`
+Commit: `159e5acf079b6999ba31f922fb6541118129cb49`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- slade-unstable
