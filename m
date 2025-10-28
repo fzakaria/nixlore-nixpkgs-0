@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Tue, 28 Oct 2025 20:19:34 +0000
-Message-ID: <456521.c3458321122@nixpkgs.nixlore.dev>
-In-Reply-To: <456521@nixpkgs.nixlore.dev>
-References: <456521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.70.0 -> 1.71.0
+Date: Tue, 28 Oct 2025 20:19:44 +0000
+Message-ID: <456286.r3390643258@nixpkgs.nixlore.dev>
+In-Reply-To: <456286@nixpkgs.nixlore.dev>
+References: <456286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#issuecomment-3458321122
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456286#pullrequestreview-3390643258
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pr title should be "nixos/pterodactyl-{panel, wings}: init"
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
