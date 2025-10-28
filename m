@@ -1,17 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "purpleidea" <purpleidea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mgmt: unstable-2022-10-24 -> 1.0.1
-Date: Tue, 28 Oct 2025 19:53:10 +0000
-Message-ID: <453987.c3458232065@nixpkgs.nixlore.dev>
+Date: Tue, 28 Oct 2025 23:18:43 +0000
+Message-ID: <453987.c3458939553@nixpkgs.nixlore.dev>
 In-Reply-To: <453987@nixpkgs.nixlore.dev>
 References: <453987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453987#issuecomment-3458232065
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453987#issuecomment-3458939553
+X-GitHub-Login: purpleidea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, main mgmt developer here. AFAICT the issue here is that you're trying to build on golang 1.25 and 1.0.0 is still on 1.24 ... how long can this wait before we do a new release? Git master is already fixed.
+I've just done a new release, version 1.0.1
 
-Thanks for the reply.  Could you please provide the patch that fixed it?  I can apply the patch in the package derivation.
+I'm not a Nix expert, but I was told that the Nix project has a bug that it can't do non-tagged releases, so I was told a new tagged release would make it easier for you folks. HTH
