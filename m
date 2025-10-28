@@ -1,48 +1,40 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.warp-lang: fix build in llvm 21
-Date: Tue, 28 Oct 2025 14:52:18 +0000
-Message-ID: <456471.patch.7e18baa2d0fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.warp-lang: 1.9.0 -> 1.9.1
+Date: Tue, 28 Oct 2025 14:52:19 +0000
+Message-ID: <456471.patch.2043929ed749@nixpkgs.nixlore.dev>
 In-Reply-To: <456471@nixpkgs.nixlore.dev>
 References: <456471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456471/commits/7e18baa2d0fba32036b971e6e22671d4ca3dc645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456471/commits/2043929ed74922f8b2f56720527a5de37123c5df
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/warp-lang/default.nix | 2 +-
- pkgs/top-level/python-packages.nix                    | 5 ++++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/warp-lang/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/warp-lang/default.nix b/pkgs/development/python-modules/warp-lang/default.nix
-index 9de805812305..af4a10f5bcb8 100644
+index af4a10f5bcb8..e09e7560bb55 100644
 --- a/pkgs/development/python-modules/warp-lang/default.nix
 +++ b/pkgs/development/python-modules/warp-lang/default.nix
-@@ -8,7 +8,7 @@
-   fetchurl,
-   jax,
-   lib,
--  llvmPackages,
-+  llvmPackages, # TODO: use llvm 21 in 1.10, see python-packages.nix
-   numpy,
-   pkgsBuildHost,
-   python,
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f76176309239..e92ad9ab79df 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20007,7 +20007,10 @@ self: super: with self; {
+@@ -38,7 +38,7 @@ let
+   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else args.stdenv;
+   stdenv = throw "Use effectiveStdenv instead of stdenv directly, as it may be replaced by cudaPackages.backendStdenv";
  
-   warlock = callPackage ../development/python-modules/warlock { };
+-  version = "1.9.0";
++  version = "1.9.1";
  
--  warp-lang = callPackage ../development/python-modules/warp-lang { };
-+  warp-lang = callPackage ../development/python-modules/warp-lang {
-+    stdenv = if stdenv.hostPlatform.isDarwin then pkgs.llvmPackages_19.stdenv else pkgs.stdenv;
-+    llvmPackages = pkgs.llvmPackages_19;
-+  };
+   libmathdx = effectiveStdenv.mkDerivation (finalAttrs: {
+     # NOTE: The version used should match the version Warp requires:
+@@ -144,7 +144,7 @@ buildPythonPackage {
+     owner = "NVIDIA";
+     repo = "warp";
+     tag = "v${version}";
+-    hash = "sha256-OEg2mUsEdRKhgx0fIraqme4moKNh1RSdN7/yCT1V5+g=";
++    hash = "sha256-Atp3WyxQ7GYwWLmQIUgoPULyVlNjduh4/9CBixNWFwc=";
+   };
  
-   warrant = callPackage ../development/python-modules/warrant { };
- 
+   patches =
