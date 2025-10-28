@@ -1,8 +1,8 @@
 From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/authentik: init module, nixosTests/authentik: init tests
-Date: Tue, 28 Oct 2025 16:38:49 +0000
-Message-ID: <456491.closed.1761669529@nixpkgs.nixlore.dev>
+Date: Tue, 28 Oct 2025 16:38:51 +0000
+Message-ID: <456491.reopened.1761669531@nixpkgs.nixlore.dev>
 In-Reply-To: <456491@nixpkgs.nixlore.dev>
 References: <456491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
