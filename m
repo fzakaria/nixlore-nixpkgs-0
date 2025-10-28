@@ -1,21 +1,15 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] superTuxKart: 1.4 -> 1.5
-Date: Tue, 28 Oct 2025 11:08:51 +0000
-Message-ID: <455861.c3455913902@nixpkgs.nixlore.dev>
-In-Reply-To: <455861@nixpkgs.nixlore.dev>
-References: <455861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.13.10 -> 0.20.0
+Date: Tue, 28 Oct 2025 11:22:54 +0000
+Message-ID: <455630.c3455968077@nixpkgs.nixlore.dev>
+In-Reply-To: <455630@nixpkgs.nixlore.dev>
+References: <455630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455861#issuecomment-3455913902
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455630#issuecomment-3455968077
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The author name is inconsistent because I did one commit via the GitHub website. It's fine for me, when the names differ, but can avoid it in the future to avoid confusion.
-
-No problem here.  I just wanted to make you aware of it.
-
-I reaffirm my approval.
-
-Thanks for your work!
+@dotlambda addressed the comments in 72958dc406f74d53fff455c58fc3e85b352e010f
