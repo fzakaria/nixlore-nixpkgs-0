@@ -1,96 +1,21 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "tm-drtina" <tm-drtina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "double-conversion: add pkg-config and testing"
-Date: Tue, 28 Oct 2025 09:22:51 +0000
-Message-ID: <456412.patch.3c2d600fa35f@nixpkgs.nixlore.dev>
-In-Reply-To: <456412@nixpkgs.nixlore.dev>
-References: <456412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.scipy-stubs: 1.16.1.0 -> 1.16.2.4, switch to uv_build
+Date: Tue, 28 Oct 2025 09:23:18 +0000
+Message-ID: <456289.c3455413254@nixpkgs.nixlore.dev>
+In-Reply-To: <456289@nixpkgs.nixlore.dev>
+References: <456289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456412/commits/3c2d600fa35fa942e9c38e4e0f7ca80e4321b017
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456289#issuecomment-3455413254
+X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/double-conversion/package.nix | 40 ++++---------------
- 1 file changed, 7 insertions(+), 33 deletions(-)
+> Thanks for the PR, but I'm wondering if it might be doing a bit too much. I'm not sure what the policy is regarding these things, but it seems like you should create a separate PR for numpy-typing-compat, or at least leave it out of this PR since it's not a dependency.
+> 
+> Maybe someone with merge rights can comment.
 
-diff --git a/pkgs/by-name/do/double-conversion/package.nix b/pkgs/by-name/do/double-conversion/package.nix
-index 30e445519ee1..a377165483f0 100644
---- a/pkgs/by-name/do/double-conversion/package.nix
-+++ b/pkgs/by-name/do/double-conversion/package.nix
-@@ -4,19 +4,17 @@
-   fetchFromGitHub,
-   fetchpatch,
-   cmake,
--  ninja,
--  ctestCheckHook,
--  testers,
-+  enableStatic ? stdenv.hostPlatform.isStatic,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation rec {
-   pname = "double-conversion";
-   version = "3.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "double-conversion";
--    rev = "v${finalAttrs.version}";
-+    rev = "v${version}";
-     sha256 = "sha256-M80H+azCzQYa4/gBLWv5GNNhEuHsH7LbJ/ajwmACnrM=";
-   };
- 
-@@ -32,46 +30,22 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/google/double-conversion/commit/0604b4c18815aadcf7f4b78dfa6bfcb91a634ed7.patch";
-       hash = "sha256-cJBp1ou1O/bMQ/7kvcX52dWbUdhmPfQ9aWmEhQdyhis=";
-     })
--    (fetchpatch {
--      name = "double-conversion-add-pkg-config.patch";
--      url = "https://github.com/google/double-conversion/commit/ddfd18c58ecc32fc74afc1083bb8774240b54efb.patch";
--      hash = "sha256-/pKCL19vS8fNwCm27yTNP+32ApHTH5dEGpnsMI11Lf4=";
--    })
-   ];
- 
--  outputs = [
--    "out"
--    "dev"
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    ninja
--    ctestCheckHook
--  ];
-+  nativeBuildInputs = [ cmake ];
- 
--  doCheck = true;
--
--  cmakeFlags = [
--    (lib.cmakeBool "BUILD_TESTING" true)
--    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
--  ];
-+  cmakeFlags = lib.optional (!enableStatic) "-DBUILD_SHARED_LIBS=ON";
- 
-   # Case sensitivity issue
-   preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     rm BUILD
-   '';
- 
--  passthru = {
--    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
--  };
--
-   meta = with lib; {
--    pkgConfigModules = [ "double-conversion" ];
-     description = "Binary-decimal and decimal-binary routines for IEEE doubles";
-     homepage = "https://github.com/google/double-conversion";
-     license = licenses.bsd3;
-     platforms = platforms.unix ++ platforms.windows;
--    maintainers = with lib.maintainers; [ fzakaria ];
-+    maintainers = [ ];
-   };
--})
-+}
+`numpy-typing-compat` is needed for `optype`, otherwise the tests fail (tests use the optional numpy dependency). Unless we want to exclude the numpy tests there, it's necessary :/ 
+
+But if it's needed to separate it, I can do that
