@@ -1,93 +1,57 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dua: 2.32.0 -> 2.32.2, use finalAttrs pattern, adopt
-Date: Tue, 28 Oct 2025 22:21:21 +0000
-Message-ID: <456578.c3458794827@nixpkgs.nixlore.dev>
-In-Reply-To: <456578@nixpkgs.nixlore.dev>
-References: <456578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: 4.0.0 -> 4.0.1
+Date: Tue, 28 Oct 2025 22:22:02 +0000
+Message-ID: <456601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456578#issuecomment-3458794827
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456601
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/nextcloud-releases/desktop/compare/v4.0.0...v4.0.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/nextcloud/desktop/releases/tag/v4.0.1
 
-Command: `nixpkgs-review pr 456578`
-Commit: [`67d6a2f6a02e5db78e8092cd424719ca671431f9`](https://github.com/NixOS/nixpkgs/commit/67d6a2f6a02e5db78e8092cd424719ca671431f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67d6a2f6a02e5db78e8092cd424719ca671431f9..pull/456578/head))
-Merge: [`a557ec574ee329e25be5c3facc82e6dde1ce745a`](https://github.com/NixOS/nixpkgs/commit/a557ec574ee329e25be5c3facc82e6dde1ce745a)
+## Things done
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/18890540639
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-456578-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/y9p66dqmw5jdjmv0rj4samd7y869znj2-dua-2.32.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-456578-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/dqqayg6j66lnqcfphmkm75lc97hi0iq4-dua-2.32.2
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-456578-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/2cs6jll7ai3xhl9r51dpbiqs2jna4mmm-dua-2.32.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-456578-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/qk065ngsva9vkscw43p3h4s9zmr4rwll-dua-2.32.2
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dua
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- dua
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dua
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dua
+GitHub: https://github.com/NixOS/nixpkgs/pull/456601
+base-commit: a7fc50310a037e6fb42d08188f7e0ff3e58379bc
