@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bingbongboink" <bingbongboink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: 0.193 -> 0.194
-Date: Tue, 28 Oct 2025 18:28:47 +0000
-Message-ID: <455918.merged.1761676127@nixpkgs.nixlore.dev>
-In-Reply-To: <455918@nixpkgs.nixlore.dev>
-References: <455918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onscripter-en: reinit at 2025-06-08
+Date: Tue, 28 Oct 2025 18:53:20 +0000
+Message-ID: <456025.reopened.1761677600@nixpkgs.nixlore.dev>
+In-Reply-To: <456025@nixpkgs.nixlore.dev>
+References: <456025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455918
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456025
+X-GitHub-Login: bingbongboink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1419499485ba32c7df31105a5380f7d4576f9619.
+Reopened.
