@@ -1,32 +1,19 @@
-From: "Dimakow" <dimakow@nextstack.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Change 'scope' to 'path' in webdav configuration after v5 release
-Date: Tue, 28 Oct 2025 19:24:41 +0000
-Message-ID: <456543.patch.5165453cafb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change 'scope' to 'path' in webdav configuration after v5 release
+Date: Tue, 28 Oct 2025 19:24:58 +0000
+Message-ID: <456543.r3390466442@nixpkgs.nixlore.dev>
 In-Reply-To: <456543@nixpkgs.nixlore.dev>
 References: <456543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456543/commits/5165453cafb9c1a5c5664def48ec98706018065a
-X-GitHub-Login: dimakow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456543#pullrequestreview-3390466442
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/hacdias/webdav/issues/162
----
- nixos/modules/services/network-filesystems/webdav.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/nixos/modules/services/network-filesystems/webdav.nix b/nixos/modules/services/network-filesystems/webdav.nix
-index 656f9c779e90..19bb7830470a 100644
---- a/nixos/modules/services/network-filesystems/webdav.nix
-+++ b/nixos/modules/services/network-filesystems/webdav.nix
-@@ -45,7 +45,7 @@ in
-           {
-               address = "0.0.0.0";
-               port = 8080;
--              scope = "/srv/public";
-+              path = "/srv/public";
-               modify = true;
-               auth = true;
-               users = [
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `release-25.05` instead.
