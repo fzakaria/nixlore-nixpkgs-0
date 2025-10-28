@@ -1,224 +1,1019 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/24] workflows/team-sync: init
-Date: Tue, 28 Oct 2025 10:35:09 +0000
-Message-ID: <456422.patch.159b3d113691@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/24] maintainers/github-teams.json: Automated sync
+Date: Tue, 28 Oct 2025 10:35:10 +0000
+Message-ID: <456422.patch.2e8ba5b20b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <456422@nixpkgs.nixlore.dev>
 References: <456422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/159b3d1136918659f09204a79cb70c151f9d91a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/2e8ba5b20b3ef1bd01154d62a9cecd9c0c648d31
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Creates a team sync workflow that pushes the current state of teams to a
-JSON file, which can then be ingested by `lib.teams` to expose member
-lists.
-
-Co-Authored-By: Alexander Bantyev <alexander.bantyev@tweag.io>
-(cherry picked from commit c0c66842579a9606d5e2eced724bad794d7c2f1d)
+(cherry picked from commit 22406446cd35069f6d1fa3de854dc1fc90c936ee)
 ---
- .github/workflows/team.yml    | 81 ++++++++++++++++++++++++++++++++++
- ci/github-script/get-teams.js | 82 +++++++++++++++++++++++++++++++++++
- ci/github-script/run          | 12 +++++
- 3 files changed, 175 insertions(+)
- create mode 100644 .github/workflows/team.yml
- create mode 100755 ci/github-script/get-teams.js
+ ci/OWNERS                     |   1 +
+ maintainers/github-teams.json | 980 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 981 insertions(+)
+ create mode 100644 maintainers/github-teams.json
 
-diff --git a/.github/workflows/team.yml b/.github/workflows/team.yml
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 824e13400b3f..99f30514d23d 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -32,6 +32,7 @@
+ /lib/asserts.nix            @infinisil @hsjobeki @Profpatsch
+ /lib/path/*                 @infinisil @hsjobeki
+ /lib/fileset                @infinisil @hsjobeki
++/maintainers/github-teams.json @infinisil
+ ## Standard environment–related libraries
+ /lib/customisation.nix      @alyssais @NixOS/stdenv
+ /lib/derivations.nix        @alyssais @NixOS/stdenv
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
 new file mode 100644
-index 000000000000..099ea882aa7c
+index 000000000000..1b6707fedff1
 --- /dev/null
-+++ b/.github/workflows/team.yml
-@@ -0,0 +1,81 @@
-+name: Teams
-+
-+on:
-+  schedule:
-+    # Every Tuesday at 19:42 (randomly chosen)
-+    - cron: '42 19 * * 1'
-+
-+  # Allows manual trigger
-+  workflow_dispatch:
-+
-+permissions: {}
-+
-+defaults:
-+  run:
-+    shell: bash
-+
-+jobs:
-+  sync:
-+    runs-on: ubuntu-24.04-arm
-+    steps:
-+      - uses: actions/create-github-app-token@67018539274d69449ef7c02e8e71183d1719ab42 # v2.1.4
-+        id: team-token
-+        with:
-+          app-id: ${{ vars.OWNER_APP_ID }}
-+          private-key: ${{ secrets.OWNER_APP_PRIVATE_KEY }}
-+          permission-administration: read
-+          permission-members: read
-+      - name: Fetch source
-+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+        with:
-+          persist-credentials: false
-+          sparse-checkout: |
-+            ci/github-script
-+            maintainers/github-teams.json
-+      - name: Install dependencies
-+        run: npm install bottleneck
-+      - name: Synchronise teams
-+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-+        with:
-+          github-token: ${{ steps.team-token.outputs.token }}
-+          script: |
-+            require('./ci/github-script/get-teams.js')({
-+              github,
-+              context,
-+              core,
-+              outFile: "maintainers/github-teams.json"
-+            })
-+
-+      # Use a GitHub App to create the PR so that CI gets triggered
-+      - uses: actions/create-github-app-token@67018539274d69449ef7c02e8e71183d1719ab42 # v2.1.4
-+        id: sync-token
-+        with:
-+          app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
-+          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
-+          permission-contents: write
-+          permission-pull-requests: write
-+      - name: Get GitHub App User Git String
-+        id: user
-+        env:
-+          GH_TOKEN: ${{ steps.sync-token.outputs.token }}
-+          APP_SLUG: ${{ steps.sync-token.outputs.app-slug }}
-+        run: |
-+          name="${APP_SLUG}[bot]"
-+          userId=$(gh api "/users/$name" --jq .id)
-+          email="$userId+$name@users.noreply.github.com"
-+          echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
-+      - name: Create Pull Request
-+        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
-+        with:
-+          token: ${{ steps.sync-token.outputs.token }}
-+          add-paths: maintainers/github-teams.json
-+          author: ${{ steps.user.outputs.git-string }}
-+          committer: ${{ steps.user.outputs.git-string }}
-+          commit-message: "maintainers/github-teams.json: Automated sync"
-+          branch: github-team-sync
-+          title: "maintainers/github-teams.json: Automated sync"
-+          body: |
-+            This is an automated PR to sync the GitHub teams with access to this repository to the `lib.teams` list.
-+
-+            This PR can be merged without taking any further action.
-+
-diff --git a/ci/github-script/get-teams.js b/ci/github-script/get-teams.js
-new file mode 100755
-index 000000000000..9b6d3333f91f
---- /dev/null
-+++ b/ci/github-script/get-teams.js
-@@ -0,0 +1,82 @@
-+const excludeTeams = [
-+  /^voters.*$/,
-+  /^nixpkgs-maintainers$/,
-+  /^nixpkgs-committers$/,
-+]
-+
-+module.exports = async ({ github, context, core, outFile }) => {
-+  const withRateLimit = require('./withRateLimit.js')
-+  const { writeFileSync } = require('node:fs')
-+  const result = {}
-+  await withRateLimit({ github, core }, async (_stats) => {
-+    /// Turn an Array of users into an Object, mapping user.login -> user.id
-+    function makeUserSet(users) {
-+      // Sort in-place and build result by mutation
-+      users.sort((a, b) => (a.login > b.login ? 1 : -1))
-+
-+      return users.reduce((acc, user) => {
-+        acc[user.login] = user.id
-+        return acc
-+      }, {})
-+    }
-+
-+    /// Process a list of teams and append to the result variable
-+    async function processTeams(teams) {
-+      for (const team of teams) {
-+        core.notice(`Processing team ${team.slug}`)
-+        if (!excludeTeams.some((regex) => team.slug.match(regex))) {
-+          const members = makeUserSet(
-+            await github.paginate(github.rest.teams.listMembersInOrg, {
-+              org: context.repo.owner,
-+              team_slug: team.slug,
-+              role: 'member',
-+            }),
-+          )
-+          const maintainers = makeUserSet(
-+            await github.paginate(github.rest.teams.listMembersInOrg, {
-+              org: context.repo.owner,
-+              team_slug: team.slug,
-+              role: 'maintainer',
-+            }),
-+          )
-+          result[team.slug] = {
-+            description: team.description,
-+            id: team.id,
-+            maintainers,
-+            members,
-+            name: team.name,
-+          }
-+        }
-+        await processTeams(
-+          await github.paginate(github.rest.teams.listChildInOrg, {
-+            org: context.repo.owner,
-+            team_slug: team.slug,
-+          }),
-+        )
-+      }
-+    }
-+
-+    const teams = await github.paginate(github.rest.repos.listTeams, {
-+      owner: context.repo.owner,
-+      repo: context.repo.repo,
-+    })
-+
-+    await processTeams(teams)
-+  })
-+
-+  // Sort the teams by team name
-+  const sorted = Object.keys(result)
-+    .sort()
-+    .reduce((acc, key) => {
-+      acc[key] = result[key]
-+      return acc
-+    }, {})
-+
-+  const json = `${JSON.stringify(sorted, null, 2)}\n`
-+
-+  if (outFile) {
-+    writeFileSync(outFile, json)
-+  } else {
-+    console.log(json)
++++ b/maintainers/github-teams.json
+@@ -0,0 +1,980 @@
++{
++  "acme": {
++    "description": "Maintain ACME-related packages and modules.",
++    "id": 3806126,
++    "maintainers": {},
++    "members": {
++      "arianvp": 628387,
++      "emilazy": 18535642,
++      "m1cr0man": 3044438
++    },
++    "name": "ACME"
++  },
++  "agda": {
++    "description": "Maintain Agda-related packages and modules",
++    "id": 14416551,
++    "maintainers": {
++      "alexarice": 17208985,
++      "ncfavier": 4323933,
++      "turion": 303489
++    },
++    "members": {
++      "phijor": 10487782
++    },
++    "name": "agda"
++  },
++  "android": {
++    "description": "Maintain Android-related tooling in nixpkgs",
++    "id": 11821955,
++    "maintainers": {
++      "RossComputerGuy": 19699320,
++      "numinit": 369111
++    },
++    "members": {
++      "JohnRTitor": 50095635,
++      "adrian-gierakowski": 330177,
++      "hadilq": 5190539
++    },
++    "name": "Android"
++  },
++  "bazel": {
++    "description": "Maintenance of https://bazel.build/ and related packages",
++    "id": 5468470,
++    "maintainers": {
++      "Profpatsch": 3153638
++    },
++    "members": {
++      "aherrmann": 732652,
++      "avdv": 3471749,
++      "ethercrow": 222467,
++      "groodt": 343415,
++      "kalbasit": 87115,
++      "mboes": 51356,
++      "uri-canva": 33242106
++    },
++    "name": "Bazel"
++  },
++  "beam": {
++    "description": "Maintain BEAM-related packages and modules.",
++    "id": 4502493,
++    "maintainers": {
++      "happysalada": 5317234
++    },
++    "members": {
++      "Br1ght0ne": 12615679,
++      "DianaOlympos": 15774340,
++      "adamcstephens": 2071575,
++      "ankhers": 750786,
++      "gleber": 33185,
++      "yurrriq": 1866448
++    },
++    "name": "Beam"
++  },
++  "bootstrapping": {
++    "description": "coordinates efforts towards bootstrappable builds (see https://bootstrappable.org/)",
++    "id": 9141350,
++    "maintainers": {
++      "zeuner": 2545850
++    },
++    "members": {
++      "philiptaron": 43863
++    },
++    "name": "bootstrapping"
++  },
++  "categorization": {
++    "description": "Maintain the categorization system in Nixpkgs, per RFC 0146. This team has authority over all categorization issues in Nixpkgs. Matrix: https://matrix.to/#/%23nixpkgs-categorization:matrix.org",
++    "id": 11723948,
++    "maintainers": {
++      "7c6f434c": 1891350,
++      "Aleksanaa": 42209822,
++      "GetPsyched": 43472218,
++      "Lyndeno": 13490857,
++      "SigmaSquadron": 174749595,
++      "fgaz": 8182846,
++      "natsukium": 25083790,
++      "philiptaron": 43863,
++      "pyrotelekinetic": 29682759,
++      "tomodachi94": 68489118
++    },
++    "members": {},
++    "name": "Categorization"
++  },
++  "channel-updaters": {
++    "description": "Users who can update the Nixpkgs/NixOS channels",
++    "id": 3475569,
++    "maintainers": {},
++    "members": {
++      "nixos-channel-bot": 56695723
++    },
++    "name": "channel-updaters"
++  },
++  "coq": {
++    "description": "Coq proof assistant and package maintainers",
++    "id": 7617261,
++    "maintainers": {
++      "Alizter": 8614547,
++      "Zimmi48": 1108325,
++      "vbgl": 2612464
++    },
++    "members": {},
++    "name": "Coq"
++  },
++  "cosmic": {
++    "description": "Maintain the COSMIC DE and related packages.",
++    "id": 12734494,
++    "maintainers": {
++      "alyssais": 2768870,
++      "nyabinary": 97130632
++    },
++    "members": {
++      "HeitorAugustoLN": 44377258,
++      "Pandapip1": 45835846,
++      "a-kenji": 65275785,
++      "ahoneybun": 4884946,
++      "drakon64": 6444703,
++      "griffi-gh": 45996170,
++      "michaelBelsanti": 62124625,
++      "thefossguy": 44400303
++    },
++    "name": "COSMIC"
++  },
++  "crystal-lang": {
++    "description": "The Crystal Lang eco-system",
++    "id": 3806663,
++    "maintainers": {
++      "peterhoeg": 722550
++    },
++    "members": {
++      "Br1ght0ne": 12615679,
++      "manveru": 3507
++    },
++    "name": "crystal-lang"
++  },
++  "cuda-maintainers": {
++    "description": "All things CUDA and deep learning!",
++    "id": 5704451,
++    "maintainers": {
++      "ConnorBaker": 3880346,
++      "SomeoneSerge": 9720532,
++      "samuela": 226872
++    },
++    "members": {
++      "GaetanLepage": 33058747
++    },
++    "name": "cuda-maintainers"
++  },
++  "darwin-core": {
++    "description": "Maintains core platform support and packages for macOS and other Apple platforms.",
++    "id": 11265438,
++    "maintainers": {
++      "emilazy": 18535642
++    },
++    "members": {
++      "reckenrode": 7413633,
++      "toonn": 1486805
++    },
++    "name": "darwin-core"
++  },
++  "darwin-maintainers": {
++    "description": "Improve Darwin-support across Nixpkgs and help maintainers without access to Darwin hardware. Apply to join through https://github.com/NixOS/nixpkgs/issues/323144 to keep the process transparent.",
++    "id": 2385202,
++    "maintainers": {
++      "toonn": 1486805
++    },
++    "members": {
++      "0xMRTT": 105598867,
++      "21CSM": 81891917,
++      "Aleksanaa": 42209822,
++      "CorbanR": 1918683,
++      "Emin017": 99674037,
++      "Et7f3": 29592775,
++      "FlameFlag": 57304299,
++      "Guanran928": 68757440,
++      "LnL7": 689294,
++      "Mastermindaxe": 33257997,
++      "Moraxyc": 69713071,
++      "Prince213": 25235514,
++      "Samasaur1": 30577766,
++      "Sciencentistguy": 4983935,
++      "Steven0351": 24440751,
++      "afh": 16507,
++      "azuwis": 9315,
++      "booxter": 90200,
++      "carlossless": 498906,
++      "cideM": 4246921,
++      "cidkidnix": 67574902,
++      "copumpkin": 2623,
++      "devusb": 4951663,
++      "domenkozar": 126339,
++      "donn": 12652988,
++      "dwt": 57199,
++      "eliandoran": 21236836,
++      "emilazy": 18535642,
++      "ethancedwards8": 60861925,
++      "fiddlerwoaroof": 808745,
++      "frogamic": 10263813,
++      "gador": 1883533,
++      "griff": 4368,
++      "groodt": 343415,
++      "gshpychka": 23005347,
++      "hexagonal-sun": 222664,
++      "heywoodlh": 18178614,
++      "iedame": 60272,
++      "isabelroses": 71222764,
++      "jonhermansen": 660911,
++      "juliusrickert": 5007494,
++      "jwiegley": 8460,
++      "kashw2": 15855440,
++      "kevingriffin": 209729,
++      "khaneliman": 1778670,
++      "kloenk": 12898828,
++      "konradmalik": 13033392,
++      "kubukoz": 894884,
++      "lutzmor": 9321736,
++      "magistau": 43097806,
++      "maljub01": 350635,
++      "martinjlowm": 110860,
++      "matteo-pacini": 3139724,
++      "matthewbauer": 19036,
++      "mexisme": 329349,
++      "mikroskeem": 3490861,
++      "mirkolenz": 5160954,
++      "mstone": 412508,
++      "n8henrie": 1234956,
++      "niklaskorz": 590517,
++      "ofalvai": 1694986,
++      "pasqui23": 6931743,
++      "prusnak": 42201,
++      "pupbrained": 33522919,
++      "reckenrode": 7413633,
++      "ryand56": 22267679,
++      "samrose": 115821,
++      "sarahec": 11277967,
++      "shaunsingh": 71196912,
++      "sikmir": 688044,
++      "siraben": 8219659,
++      "siriobalmelli": 23038812,
++      "starcraft66": 1858154,
++      "stepbrobd": 81826728,
++      "stephank": 89950,
++      "stephenstubbs": 18033664,
++      "t-monaghan": 62273348,
++      "thefloweringash": 42933,
++      "tricktron": 16036882,
++      "uncenter": 47499684,
++      "uri-canva": 33242106,
++      "usertam": 22500027,
++      "veprbl": 245573,
++      "viraptor": 188063,
++      "wegank": 9713184,
++      "willcohen": 5185341,
++      "willjr": 5904828,
++      "wldhx": 15619766,
++      "yeongsheng-tan": 809030,
++      "youhaveme9": 58213083,
++      "yzx9": 41458459,
++      "zachcoyle": 908716
++    },
++    "name": "darwin-maintainers"
++  },
++  "documentation-team": {
++    "description": "https://nixos.org/community/teams/documentation",
++    "id": 6590023,
++    "maintainers": {
++      "alejandrosame": 1078000,
++      "fricklerhandwerk": 6599296
++    },
++    "members": {
++      "hsjobeki": 50398876,
++      "wamirez": 24505474
++    },
++    "name": "Documentation Team"
++  },
++  "dotnet": {
++    "description": "Maintain the .NET ecosystem in nixpkgs",
++    "id": 8173604,
++    "maintainers": {
++      "corngood": 3077118,
++      "mdarocha": 11572618
++    },
++    "members": {
++      "GGG-KILLER": 5892127,
++      "IvarWithoutBones": 41924494,
++      "JamieMagee": 1358764,
++      "anpin": 6060545,
++      "meenzen": 22305878,
++      "raphaelr": 121178
++    },
++    "name": "Dotnet"
++  },
++  "emacs": {
++    "description": "",
++    "id": 2516946,
++    "maintainers": {
++      "jian-lin": 75130626,
++      "matthewbauer": 19036
++    },
++    "members": {
++      "AndersonTorres": 5954806,
++      "adisbladis": 63286,
++      "panchoh": 471059,
++      "ttuegel": 563054
++    },
++    "name": "emacs"
++  },
++  "enlightenment": {
++    "description": "Maintainers of the Enlightenment Desktop Environment",
++    "id": 5937665,
++    "maintainers": {
++      "romildo": 1217934
++    },
++    "members": {},
++    "name": "Enlightenment"
++  },
++  "exotic-platform-maintainers": {
++    "description": "",
++    "id": 3727378,
++    "maintainers": {
++      "Ericson2314": 1055245,
++      "matthewbauer": 19036
++    },
++    "members": {
++      "aaronjanse": 16829510,
++      "alyssais": 2768870,
++      "emilytrau": 13267947,
++      "minijackson": 1200507,
++      "r-burns": 52847440,
++      "siraben": 8219659,
++      "sternenseemann": 3154475
++    },
++    "name": "exotic-platform-maintainers"
++  },
++  "flutter": {
++    "description": "",
++    "id": 7718198,
++    "maintainers": {
++      "RossComputerGuy": 19699320
++    },
++    "members": {
++      "FlafyDev": 44374434,
++      "hacker1024": 20849728,
++      "mkg20001": 7735145
++    },
++    "name": "Flutter"
++  },
++  "freedesktop": {
++    "description": "Maintain Freedesktop.org packages for graphical desktop.",
++    "id": 3806136,
++    "maintainers": {},
++    "members": {
++      "jtojnar": 705123
++    },
++    "name": "Freedesktop"
++  },
++  "geospatial": {
++    "description": "Maintain geospatial packages",
++    "id": 7084621,
++    "maintainers": {
++      "imincik": 476346
++    },
++    "members": {
++      "das-g": 97746,
++      "nh2": 399535,
++      "nialov": 47318483,
++      "sikmir": 688044,
++      "willcohen": 5185341
++    },
++    "name": "Geospatial"
++  },
++  "gitlab": {
++    "description": "Maintain GitLab-related packages and modules",
++    "id": 8157777,
++    "maintainers": {
++      "leona-ya": 11006031,
++      "xanderio": 6298052,
++      "yayayayaka": 73759599
++    },
++    "members": {
++      "talyz": 63433
++    },
++    "name": "GitLab"
++  },
++  "gnome": {
++    "description": "Maintain GNOME desktop environment and platform.",
++    "id": 3806133,
++    "maintainers": {},
++    "members": {
++      "hedning": 71978,
++      "jtojnar": 705123
++    },
++    "name": "GNOME"
++  },
++  "golang": {
++    "description": "",
++    "id": 4020424,
++    "maintainers": {
++      "Mic92": 96200,
++      "kalbasit": 87115,
++      "zowoq": 59103226
++    },
++    "members": {
++      "katexochen": 49727155,
++      "mfrw": 4929861,
++      "qbit": 68368
++    },
++    "name": "golang"
++  },
++  "haskell": {
++    "description": "The nixpkgs Haskell team",
++    "id": 4769723,
++    "maintainers": {
++      "cdepillabout": 64804,
++      "maralorn": 1651325,
++      "peti": 28323,
++      "sternenseemann": 3154475
++    },
++    "members": {
++      "expipiplus1": 857308,
++      "wolfgangwalther": 9132420
++    },
++    "name": "Haskell"
++  },
++  "hyprland": {
++    "description": "Maintain Hyprland compositor and ecosystem.",
++    "id": 12048885,
++    "maintainers": {
++      "khaneliman": 1778670
++    },
++    "members": {
++      "JohnRTitor": 50095635,
++      "NotAShelf": 62766066,
++      "donovanglover": 2374245,
++      "fufexan": 36706276
++    },
++    "name": "hyprland"
++  },
++  "java": {
++    "description": "Maintainers of the Nixpkgs Java ecosystem (JDK, JVM, Java, Gradle, Maven, Ant, and adjacent projects); frequently lingering in #jvm:nixos.org on Matrix",
++    "id": 11412419,
++    "maintainers": {
++      "FliegendeWurst": 12560461,
++      "Infinidoge": 22727114,
++      "chayleaf": 9590981,
++      "tomodachi94": 68489118
++    },
++    "members": {
++      "msgilligan": 61612
++    },
++    "name": "Java"
++  },
++  "k3s": {
++    "description": "Lightweight Kubernetes maintainer team (k3s)",
++    "id": 7725877,
++    "maintainers": {
++      "Mic92": 96200,
++      "euank": 2147649,
++      "marcusramberg": 5526,
++      "wrmilling": 6162814,
++      "yajo": 973709
++    },
++    "members": {
++      "frederictobiasc": 26125115,
++      "superherointj": 5861043
++    },
++    "name": "k3s"
++  },
++  "kodi": {
++    "description": "Maintain Kodi related packages.",
++    "id": 4642467,
++    "maintainers": {
++      "aanderse": 7755101
++    },
++    "members": {
++      "cpages": 411324,
++      "edwtjo": 54799,
++      "minijackson": 1200507,
++      "peterhoeg": 722550,
++      "sephalon": 893474
++    },
++    "name": "kodi"
++  },
++  "kubernetes": {
++    "description": "",
++    "id": 5536808,
++    "maintainers": {
++      "johanot": 998763,
++      "offlinehacker": 585547,
++      "saschagrunert": 695473,
++      "srhb": 219362
++    },
++    "members": {},
++    "name": "kubernetes"
++  },
++  "linux-kernel": {
++    "description": "",
++    "id": 13371617,
++    "maintainers": {
++      "alyssais": 2768870
++    },
++    "members": {
++      "K900": 386765,
++      "Ma27": 6025220,
++      "NeQuissimus": 628342,
++      "TredwellGit": 61860346
++    },
++    "name": "Linux kernel"
++  },
++  "lisp": {
++    "description": "The nixpkgs Lisp team",
++    "id": 7678368,
++    "maintainers": {
++      "7c6f434c": 1891350,
++      "Uthar": 15697697,
++      "hraban": 137852,
++      "lukego": 13791,
++      "nagy": 692274
++    },
++    "members": {},
++    "name": "lisp"
++  },
++  "lix-maintainers": {
++    "description": "Lix maintainers in nixpkgs/NixOS",
++    "id": 13838744,
++    "maintainers": {
++      "lf-": 6652840
++    },
++    "members": {
++      "9999years": 15312184,
++      "Qyriad": 1542224,
++      "RaitoBezarius": 314564,
++      "alois31": 36605164
++    },
++    "name": "Lix maintainers"
++  },
++  "llvm": {
++    "description": "Maintain LLVM package sets and related packages",
++    "id": 9955829,
++    "maintainers": {
++      "RossComputerGuy": 19699320,
++      "alyssais": 2768870
++    },
++    "members": {
++      "Ericson2314": 1055245,
++      "dtzWill": 817330,
++      "emilazy": 18535642,
++      "lovek323": 265084,
++      "rrbutani": 7833358,
++      "sternenseemann": 3154475
++    },
++    "name": "LLVM"
++  },
++  "loongarch64": {
++    "description": "Maintain LoongArch64 related packages and code",
++    "id": 13371619,
++    "maintainers": {
++      "Aleksanaa": 42209822
++    },
++    "members": {
++      "Cryolitia": 23723294,
++      "darkyzhou": 7220778,
++      "dramforever": 2818072,
++      "wegank": 9713184
++    },
++    "name": "loongarch64"
++  },
++  "lua": {
++    "description": "Deals with lua ecosystem",
++    "id": 5255750,
++    "maintainers": {
++      "teto": 886074
++    },
++    "members": {
++      "7c6f434c": 1891350,
++      "Shados": 338268,
++      "khaneliman": 1778670,
++      "spencerpogo": 34356756
++    },
++    "name": "lua"
++  },
++  "lumina": {
++    "description": "Maintainers of the Lumina Desktop Environment",
++    "id": 5937661,
++    "maintainers": {
++      "romildo": 1217934
++    },
++    "members": {},
++    "name": "Lumina"
++  },
++  "lxc": {
++    "description": "LXC, LXD, Incus",
++    "id": 9223525,
++    "maintainers": {
++      "adamcstephens": 2071575
++    },
++    "members": {
++      "aanderse": 7755101,
++      "jnsgruk": 668505,
++      "megheaiulian": 1788114,
++      "mkg20001": 7735145
++    },
++    "name": "LXC"
++  },
++  "lxqt": {
++    "description": "Maintainers of the LXQt Desktop Environment",
++    "id": 5937679,
++    "maintainers": {
++      "romildo": 1217934
++    },
++    "members": {},
++    "name": "LXQt"
++  },
++  "mate": {
++    "description": "Maintainers of the MATE Desktop Environment",
++    "id": 5937667,
++    "maintainers": {
++      "romildo": 1217934
++    },
++    "members": {
++      "bobby285271": 20080233
++    },
++    "name": "MATE"
++  },
++  "neovim": {
++    "description": "Maintains neovim ecosystem",
++    "id": 6748534,
++    "maintainers": {
++      "GaetanLepage": 33058747
++    },
++    "members": {
++      "PerchunPak": 68118654,
++      "khaneliman": 1778670,
++      "mrcjkb": 12857160
++    },
++    "name": "neovim"
++  },
++  "nix-formatting": {
++    "description": "Team to maintain the official Nix formatter and apply it to Nixpkgs",
++    "id": 9676823,
++    "maintainers": {
++      "infinisil": 20525370,
++      "jfly": 277474
++    },
++    "members": {
++      "0x4A6F": 9675338,
++      "MattSturgeon": 5046562,
++      "Sereja313": 112060595,
++      "dasJ": 4971975,
++      "piegamesde": 14054505
++    },
++    "name": "nix-formatting"
++  },
++  "nix-team": {
++    "description": "",
++    "id": 174820,
++    "maintainers": {
++      "tomberek": 178444
++    },
++    "members": {
++      "Ericson2314": 1055245,
++      "Mic92": 96200,
++      "edolstra": 1148549,
++      "xokdvium": 145775305
++    },
++    "name": "Nix team"
++  },
++  "nixos-release-managers": {
++    "description": "Team of Release Managers.",
++    "id": 3620128,
++    "maintainers": {
++      "jopejoe1": 34899572,
++      "leona-ya": 11006031
++    },
++    "members": {},
++    "name": "nixos-release-managers"
++  },
++  "nixpkgs-ci": {
++    "description": "Maintaining Nixpkgs CI",
++    "id": 13362067,
++    "maintainers": {
++      "philiptaron": 43863,
++      "wolfgangwalther": 9132420
++    },
++    "members": {
++      "MattSturgeon": 5046562,
++      "Mic92": 96200,
++      "zowoq": 59103226
++    },
++    "name": "Nixpkgs CI"
++  },
++  "nixpkgs-core": {
++    "description": "Provides leadership for and has authority over Nixpkgs.",
++    "id": 14317027,
++    "maintainers": {
++      "K900": 386765,
++      "alyssais": 2768870,
++      "emilazy": 18535642,
++      "wolfgangwalther": 9132420
++    },
++    "members": {},
++    "name": "Nixpkgs core"
++  },
++  "nixpkgs-merge-bot": {
++    "description": "This team exists as a target for triggering the nixpkgs merge bot.",
++    "id": 13926892,
++    "maintainers": {},
++    "members": {},
++    "name": "nixpkgs-merge-bot"
++  },
++  "node": {
++    "description": "Maintains Node.js runtimes and build tooling.\r\n\r\n\"JS is hecked, thanks for coming to my TED Talk\" - @lilyinstarlight",
++    "id": 7309872,
++    "maintainers": {
++      "lilyinstarlight": 298109,
++      "winterqt": 78392041
++    },
++    "members": {},
++    "name": "Node"
++  },
++  "ocaml": {
++    "description": "Maintain the ecosystem around OCaml in Nixpkgs",
++    "id": 7553013,
++    "maintainers": {
++      "Alizter": 8614547,
++      "romildo": 1217934,
++      "superherointj": 5861043,
++      "ulrikstrid": 1607770
++    },
++    "members": {
++      "redianthus": 16472988
++    },
++    "name": "OCaml"
++  },
++  "pantheon": {
++    "description": "Maintainers of the Pantheon desktop",
++    "id": 4786995,
++    "maintainers": {
++      "davidak": 91113
++    },
++    "members": {
++      "bobby285271": 20080233
++    },
++    "name": "Pantheon"
++  },
++  "php": {
++    "description": "Maintain PHP related packages and extensions.",
++    "id": 3806182,
++    "maintainers": {},
++    "members": {
++      "Ma27": 6025220,
++      "aanderse": 7755101,
++      "drupol": 252042,
++      "globin": 1447245,
++      "talyz": 63433
++    },
++    "name": "php"
++  },
++  "podman": {
++    "description": "Maintain Podman and CRI-O related packages and modules.",
++    "id": 3806184,
++    "maintainers": {},
++    "members": {
++      "saschagrunert": 695473,
++      "vdemeester": 6508
++    },
++    "name": "podman"
++  },
++  "postgres": {
++    "description": "Maintain the PostgreSQL package and plugins along with the NixOS module.",
++    "id": 11455958,
++    "maintainers": {
++      "Ma27": 6025220,
++      "thoughtpolice": 3416,
++      "wolfgangwalther": 9132420
++    },
++    "members": {},
++    "name": "postgres"
++  },
++  "qt-kde": {
++    "description": "Maintain the Qt framework, KDE Frameworks and Applications, and Plasma desktop",
++    "id": 4341481,
++    "maintainers": {
++      "ttuegel": 563054
++    },
++    "members": {
++      "FRidh": 2129135,
++      "SCOTT-HAMILTON": 24496705,
++      "bkchr": 5718007,
++      "nyanloutre": 7677321,
++      "peterhoeg": 722550
++    },
++    "name": "Qt-KDE"
++  },
++  "reproducible": {
++    "description": "Team that is interested in reproducible builds",
++    "id": 7625643,
++    "maintainers": {
++      "raboof": 131856,
++      "zimbatm": 3248
++    },
++    "members": {
++      "Artturin": 56650223,
++      "Atemu": 18599032,
++      "RaitoBezarius": 314564,
++      "davidak": 91113,
++      "mschwaig": 3856390
++    },
++    "name": "reproducible"
++  },
++  "risc-v": {
++    "description": "RISC-V team",
++    "id": 13425811,
++    "maintainers": {
++      "0x4A6F": 9675338
++    },
++    "members": {
++      "DarkKirb": 23011243,
++      "dramforever": 2818072,
++      "fgaz": 8182846,
++      "jonhermansen": 660911
++    },
++    "name": "RISC-V"
++  },
++  "rocm": {
++    "description": "AMD ROCm stack and related",
++    "id": 6921873,
++    "maintainers": {
++      "mschwaig": 3856390
++    },
++    "members": {
++      "Flakebi": 6499211,
++      "GZGavinZhao": 74938940,
++      "LunNova": 782440
++    },
++    "name": "rocm"
++  },
++  "rust": {
++    "description": "",
++    "id": 7304571,
++    "maintainers": {
++      "Mic92": 96200,
++      "figsoda": 40620903,
++      "winterqt": 78392041,
++      "zowoq": 59103226
++    },
++    "members": {
++      "tjni": 3806110
++    },
++    "name": "rust"
++  },
++  "scala": {
++    "description": "Maintain Scala-related packages and modules.",
++    "id": 11193149,
++    "maintainers": {
++      "dottybot": 12519979,
++      "hamzaremmal": 56235032
++    },
++    "members": {
++      "natsukagami": 9061737
++    },
++    "name": "Scala"
++  },
++  "sdl": {
++    "description": "Maintain core SDL libraries",
++    "id": 13033942,
++    "maintainers": {
++      "pbsds": 140964
++    },
++    "members": {
++      "LordGrimmauld": 49513131,
++      "evysgarden": 92547295,
++      "jansol": 2588851,
++      "marcin-serwin": 12128106
++    },
++    "name": "SDL"
++  },
++  "security": {
++    "description": "Private reports: security@nixos.org",
++    "id": 2197543,
++    "maintainers": {
++      "LeSuisse": 737767,
++      "mweinelt": 131599,
++      "risicle": 807447
++    },
++    "members": {},
++    "name": "Security"
++  },
++  "static": {
++    "description": "People interested in static builds (creation of `.a` files, fully static executables, etc.) and keeping them working",
++    "id": 5906550,
++    "maintainers": {
++      "nh2": 399535
++    },
++    "members": {
++      "Ericson2314": 1055245,
++      "aherrmann": 732652,
++      "alyssais": 2768870,
++      "basvandijk": 576355,
++      "cdepillabout": 64804,
++      "dtzWill": 817330,
++      "lorenzleutgeb": 542154,
++      "matthewbauer": 19036,
++      "r-burns": 52847440,
++      "rnhmjoj": 2817565,
++      "sternenseemann": 3154475
++    },
++    "name": "static"
++  },
++  "stdenv": {
++    "description": "Maintain the standard environment and its surrounding logic.",
++    "id": 11265412,
++    "maintainers": {
++      "RossComputerGuy": 19699320
++    },
++    "members": {
++      "Artturin": 56650223,
++      "Ericson2314": 1055245,
++      "emilazy": 18535642,
++      "philiptaron": 43863,
++      "reckenrode": 7413633
++    },
++    "name": "stdenv"
++  },
++  "systemd": {
++    "description": "systemd on NixOS.",
++    "id": 3894007,
++    "maintainers": {
++      "flokli": 183879
++    },
++    "members": {
++      "ElvishJerricco": 1365692,
++      "LordGrimmauld": 49513131,
++      "aanderse": 7755101,
++      "arianvp": 628387
++    },
++    "name": "systemd"
++  },
++  "xen-project": {
++    "description": "Maintains the Xen Project ecosystem on Nixpkgs. Members listed as \"Maintainers\" are recipients of Xen Security Advisories sent to xsa@nixos.org.",
++    "id": 11127725,
++    "maintainers": {
++      "CertainLach": 6235312,
++      "SigmaSquadron": 174749595,
++      "hehongbo": 665472
++    },
++    "members": {
++      "digitalrane": 1829286
++    },
++    "name": "Xen Project"
++  },
++  "xfce": {
++    "description": "Maintainers of the Xfce Desktop Environment",
++    "id": 5421745,
++    "maintainers": {
++      "romildo": 1217934
++    },
++    "members": {
++      "bobby285271": 20080233
++    },
++    "name": "Xfce"
 +  }
 +}
-diff --git a/ci/github-script/run b/ci/github-script/run
-index 1d974cf5355f..2d5121b75b7e 100755
---- a/ci/github-script/run
-+++ b/ci/github-script/run
-@@ -83,4 +83,16 @@ program
-     }
-   })
- 
-+program
-+  .command('get-teams')
-+  .description('Fetch the list of teams with GitHub and output it to a file')
-+  .argument('<owner>', 'Owner of the GitHub repository to label (Example: NixOS)')
-+  .argument('<repo>', 'Name of the GitHub repository to label (Example: nixpkgs)')
-+  .argument('[outFile]', 'Path to the output file (Example: github-teams.json). If not set, prints to stdout')
-+  .action(async (owner, repo, outFile, options) => {
-+    const getTeams = (await import('./get-teams.js')).default
-+    // TODO: Refactor this file so we don't need to pass a PR
-+    await run(getTeams, owner, repo, undefined, { ...options, outFile })
-+  })
-+
- await program.parse()
