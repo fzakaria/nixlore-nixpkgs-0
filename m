@@ -1,70 +1,50 @@
 From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.proton-vpn-local-agent: add wheel install and rapiteanu as maintainer
-Date: Tue, 28 Oct 2025 22:13:16 +0000
-Message-ID: <456599.patch.f9cee0c0439b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.proton-vpn-local-agent: 1.4.8 -> 1.6.0
+Date: Tue, 28 Oct 2025 22:13:17 +0000
+Message-ID: <456599.patch.7d15ecc6059b@nixpkgs.nixlore.dev>
 In-Reply-To: <456599@nixpkgs.nixlore.dev>
 References: <456599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599/commits/f9cee0c0439b7e21ce243152a709d658c4a959a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599/commits/7d15ecc6059baa25c002a1e35647133295f2fa38
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Install the wheel information with the package so other packages that depend on it to find it.
-This commit adds myself as maintainer.
+Update the package to the latest version.
 ---
- .../proton-vpn-local-agent/default.nix        | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../python-modules/proton-vpn-local-agent/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/proton-vpn-local-agent/default.nix b/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
-index 6b3f56135673..293eb0171a32 100644
+index 293eb0171a32..373fcdd04a91 100644
 --- a/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
 +++ b/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
-@@ -5,6 +5,7 @@
-   python,
-   buildPythonPackage,
-   cargo,
-+  pypaInstallHook,
-   rustPlatform,
- }:
+@@ -11,7 +11,7 @@
  
-@@ -36,6 +37,7 @@ buildPythonPackage rec {
-   cargoBuildType = "release";
-   nativeBuildInputs = [
-     cargo
-+    pypaInstallHook
-     rustPlatform.cargoSetupHook
-     rustPlatform.cargoBuildHook
-   ];
-@@ -45,14 +47,10 @@ buildPythonPackage rec {
-     rustPlatform.cargoCheckHook
-   ];
+ buildPythonPackage rec {
+   pname = "proton-vpn-local-agent";
+-  version = "1.4.8";
++  version = "1.6.0";
+   pyproject = false;
+   withDistOutput = false;
  
--  installPhase = ''
--    runHook preInstall
--
--    # manually install the python binding
--    mkdir -p $out/${python.sitePackages}/proton/vpn/
--    cp ./target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/libpython_proton_vpn_local_agent.so $out/${python.sitePackages}/proton/vpn/local_agent.so
--
--    runHook postInstall
-+  postBuild = ''
-+    ${python.interpreter} scripts/build_wheel.py
-+    mkdir -p ./dist
-+    cp ./target/*.whl ./dist
-   '';
- 
-   pythonImportsCheck = [ "proton.vpn.local_agent" ];
-@@ -62,6 +60,9 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ProtonVPN/python-proton-vpn-local-agent";
-     license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ sebtm ];
-+    maintainers = with lib.maintainers; [
-+      sebtm
-+      rapiteanu
-+    ];
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "ProtonVPN";
+     repo = "python-proton-vpn-local-agent";
+     rev = version;
+-    hash = "sha256-AHY2b0JaYaLhgnNkTsm9ERkw0s0NWnpbPAPgw+r2Gz4=";
++    hash = "sha256-rk3wi6q0UDuwh5yhLBqdLYsJxVqhlI+Yc7HZsiAU1Y8=";
    };
- }
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-zzUZsF0R0QGhxe4To6xSHYUVJTIDddf+UdTJg7E9Ef8=";
++    hash = "sha256-jjSkPgGp3Yvypnlrt9pV1F/K3o2doNteQs1rwr5fhnM=";
+   };
+ 
+   sourceRoot = "${src.name}/python-proton-vpn-local-agent";
