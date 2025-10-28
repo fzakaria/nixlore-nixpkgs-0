@@ -1,15 +1,28 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giada: 1.3.0 -> 1.3.1
-Date: Tue, 28 Oct 2025 01:24:35 +0000
-Message-ID: <456296.merged.1761614675@nixpkgs.nixlore.dev>
-In-Reply-To: <456296@nixpkgs.nixlore.dev>
-References: <456296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.teams: Sync matching teams from GitHub
+Date: Tue, 28 Oct 2025 01:25:25 +0000
+Message-ID: <456345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456296
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456345
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65c83bc86d6e8091c3e91b694bd437d51c76efd9.
+These are all the `lib.teams` entries who also have a GitHub team with the same members that hasn't been linked yet.
+
+Follow up on https://github.com/NixOS/nixpkgs/pull/450864
+
+## Things done
+- [x] Checked that `lib.teams.*.members` matches
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456345
+base-commit: eab13d8ecdb24d801be08ef00ba020e9e0935300
