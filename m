@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kine: 0.14.5 -> 0.14.9
-Date: Tue, 28 Oct 2025 19:55:16 +0000
-Message-ID: <456555.patch.22d9407058e1@nixpkgs.nixlore.dev>
-In-Reply-To: <456555@nixpkgs.nixlore.dev>
-References: <456555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juledoc: init at 0.0.0-unstable-2025-09-09
+Date: Tue, 28 Oct 2025 20:04:07 +0000
+Message-ID: <456548.c3458264770@nixpkgs.nixlore.dev>
+In-Reply-To: <456548@nixpkgs.nixlore.dev>
+References: <456548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456555/commits/22d9407058e19f306941d8ce1906953e2d8f1633
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456548#issuecomment-3458264770
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kine/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ki/kine/package.nix b/pkgs/by-name/ki/kine/package.nix
-index 9245a65a6f5b..9c2c183444c9 100644
---- a/pkgs/by-name/ki/kine/package.nix
-+++ b/pkgs/by-name/ki/kine/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kine";
--  version = "0.14.5";
-+  version = "0.14.9";
- 
-   src = fetchFromGitHub {
-     owner = "k3s-io";
-     repo = "kine";
-     rev = "v${version}";
--    hash = "sha256-2I/igT7AjiPhLpK1pM5V2FvOF4Oc897HbsBMiwCnx/o=";
-+    hash = "sha256-urstgYdmfWenpRIlvh0i91Ir97c6ZZo+G+YGyMHEfIE=";
-   };
- 
--  vendorHash = "sha256-Qx4yId072JhuXjF0Xd1/DnsnbsMlfuiwFqDKKw4rDLM=";
-+  vendorHash = "sha256-JDduMpE5+EfIs+Q1zbqmk3hcoQFvxJSkCbFw7KZJsCk=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456548`
+Commit: [`e3ad2b8e53a962628c47c609ad456f2917fae4be`](https://github.com/NixOS/nixpkgs/commit/e3ad2b8e53a962628c47c609ad456f2917fae4be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3ad2b8e53a962628c47c609ad456f2917fae4be..pull/456548/head))
+Merge: [`e69e7c3cdca5caec06d80f76766897380e02df26`](https://github.com/NixOS/nixpkgs/commit/e69e7c3cdca5caec06d80f76766897380e02df26)
+
+Logs: https://github.com/adamperkowski/nixpkgs-review-gha/actions/runs/18887401055
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- juledoc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- juledoc
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- juledoc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- juledoc
