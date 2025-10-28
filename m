@@ -1,15 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.43-hardened1 -> v6.12.50-hardened1
-Date: Tue, 28 Oct 2025 01:01:50 +0000
-Message-ID: <455563.c3453980661@nixpkgs.nixlore.dev>
-In-Reply-To: <455563@nixpkgs.nixlore.dev>
-References: <455563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librenms: 25.9.1 -> 25.10.0
+Date: Tue, 28 Oct 2025 01:03:49 +0000
+Message-ID: <456011.r3386101793@nixpkgs.nixlore.dev>
+In-Reply-To: <456011@nixpkgs.nixlore.dev>
+References: <456011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455563#issuecomment-3453980661
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456011#pullrequestreview-3386101793
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how to backport this to 25.05?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
