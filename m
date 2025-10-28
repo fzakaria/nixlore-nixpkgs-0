@@ -1,39 +1,58 @@
 From: "Redlonghead" <git@beardit.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pakku: 1.2.1 -> 1.3.2
-Date: Tue, 28 Oct 2025 12:21:46 +0000
-Message-ID: <456436.patch.e741d87bd52a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pakku: fix update script
+Date: Tue, 28 Oct 2025 12:21:47 +0000
+Message-ID: <456436.patch.d4f36ae54bba@nixpkgs.nixlore.dev>
 In-Reply-To: <456436@nixpkgs.nixlore.dev>
 References: <456436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456436/commits/e741d87bd52a06254a0f1ad86455231abc99661f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456436/commits/d4f36ae54bba7acb267815e8b9e66368cb744686
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db5f53dc540dea261a85f623ca4fc1c089da9ed7)
+(cherry picked from commit 8106c50594681ca62cfe7e0e11c5be433f95f9b4)
 ---
- pkgs/by-name/pa/pakku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/pakku/package.nix | 8 +-------
+ pkgs/by-name/pa/pakku/update.sh   | 5 +++++
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+ create mode 100755 pkgs/by-name/pa/pakku/update.sh
 
 diff --git a/pkgs/by-name/pa/pakku/package.nix b/pkgs/by-name/pa/pakku/package.nix
-index a2797f8228d7..aabd286227cd 100644
+index aabd286227cd..aca01a279a31 100644
 --- a/pkgs/by-name/pa/pakku/package.nix
 +++ b/pkgs/by-name/pa/pakku/package.nix
-@@ -13,13 +13,13 @@
+@@ -6,7 +6,6 @@
+   makeWrapper,
+   fetchFromGitHub,
+   versionCheckHook,
+-  nix-update-script,
+   installShellFiles,
+   stripJavaArchivesHook,
+ }:
+@@ -64,12 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pakku";
--  version = "1.2.1";
-+  version = "1.3.2";
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--subpackage"
+-      "mitmCache"
+-    ];
+-  };
++  passthru.updateScript = ./update.sh;
  
-   src = fetchFromGitHub {
-     owner = "juraj-hrivnak";
-     repo = "Pakku";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hWQq2awZV07wX4jK9K/QoXekrlZukuDv6CtY1O09ZkQ=";
-+    hash = "sha256-PVET+A9LVWnqLCXz3R9EP7gk6GOViSzhRLrXTjNFPaA=";
-   };
- 
-   gradleBuildTask = "jvmJar";
+   meta = {
+     description = "Multiplatform modpack manager for Minecraft: Java Edition";
+diff --git a/pkgs/by-name/pa/pakku/update.sh b/pkgs/by-name/pa/pakku/update.sh
+new file mode 100755
+index 000000000000..14e2b06f2479
+--- /dev/null
++++ b/pkgs/by-name/pa/pakku/update.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update
++
++nix-update pakku
++$(nix-build -A pakku.mitmCache.updateScript)
