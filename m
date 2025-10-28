@@ -1,15 +1,15 @@
-From: "retblast" <retblast@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neochat: Only opens from a terminal
-Date: Tue, 28 Oct 2025 16:48:45 +0000
-Message-ID: <452789.c3457479593@nixpkgs.nixlore.dev>
-In-Reply-To: <452789@nixpkgs.nixlore.dev>
-References: <452789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sentry-cli: fix build on Darwin
+Date: Tue, 28 Oct 2025 16:59:05 +0000
+Message-ID: <452812.c3457529733@nixpkgs.nixlore.dev>
+In-Reply-To: <452812@nixpkgs.nixlore.dev>
+References: <452812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452789#issuecomment-3457479593
-X-GitHub-Login: retblast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452812#issuecomment-3457529733
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've switched back to gnome, but I remember it only printing the pipewire lines "qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols" when successfully launched.
+Lovely, thank you very much!
