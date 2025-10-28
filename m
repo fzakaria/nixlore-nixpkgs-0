@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python312Packages.mypy-boto3-rds-data: 1.40.0 -> 1.40.60
-Date: Tue, 28 Oct 2025 00:09:18 +0000
-Message-ID: <456331.patch.c7722178740f@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python312Packages.mypy-boto3-redshift-serverless: 1.40.0 -> 1.40.60
+Date: Tue, 28 Oct 2025 00:09:19 +0000
+Message-ID: <456331.patch.4696293604ae@nixpkgs.nixlore.dev>
 In-Reply-To: <456331@nixpkgs.nixlore.dev>
 References: <456331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456331/commits/c7722178740f583f4958172f0800fd05fbc194ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456331/commits/4696293604ae76ed66160e0e95ba90627839a088
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 19eb64f55c82..7b233ddd9f4c 100644
+index 7b233ddd9f4c..ae9a59ee5685 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1089,8 +1089,8 @@ in
-       "sha256-fVUGv36rK1kmb5MmEEnCrCXEYPfgn1g6u4aYBpnDvtU=";
+@@ -1101,8 +1101,8 @@ in
+       "sha256-G8yP5UD+srdmTHkuwC5A05L47Piun60kHoPzWG7MvGM=";
  
-   mypy-boto3-rds-data =
--    buildMypyBoto3Package "rds-data" "1.40.0"
--      "sha256-EjuSI3v4i4PRTmcQtqRTRdgfBXBBzF9ChJV9x6VCdtY=";
-+    buildMypyBoto3Package "rds-data" "1.40.60"
-+      "sha256-tPhLjs0Gw9CunnNhnWc9UMyOwY7f1B9V/XzEHOOoLg4=";
+   mypy-boto3-redshift-serverless =
+-    buildMypyBoto3Package "redshift-serverless" "1.40.0"
+-      "sha256-iRj6arzq9rBsbuImlWdStHbs5o5D4f9MowdG5M7w6SA=";
++    buildMypyBoto3Package "redshift-serverless" "1.40.60"
++      "sha256-gvWo0ybabdCa9Y16q85MTR3TIF5VvVJQ0zrnCmkyheM=";
  
-   mypy-boto3-redshift =
-     buildMypyBoto3Package "redshift" "1.40.40"
+   mypy-boto3-rekognition =
+     buildMypyBoto3Package "rekognition" "1.40.0"
