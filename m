@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juledoc: init at 0.0.0-unstable-2025-09-09
-Date: Tue, 28 Oct 2025 20:41:09 +0000
-Message-ID: <456548.merged.1761684069@nixpkgs.nixlore.dev>
-In-Reply-To: <456548@nixpkgs.nixlore.dev>
-References: <456548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.487 -> 3.2.488
+Date: Tue, 28 Oct 2025 20:41:34 +0000
+Message-ID: <456332.r3390722448@nixpkgs.nixlore.dev>
+In-Reply-To: <456332@nixpkgs.nixlore.dev>
+References: <456332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456548
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456332#pullrequestreview-3390722448
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 198e48e50ef6f09bebc417a30b7615396128d42b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
