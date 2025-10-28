@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cura-appimage: 5.10.2 -> 5.11.0
-Date: Tue, 28 Oct 2025 20:38:43 +0000
-Message-ID: <456522.merged.1761683923@nixpkgs.nixlore.dev>
-In-Reply-To: <456522@nixpkgs.nixlore.dev>
-References: <456522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credhub-cli: 2.9.50 -> 2.9.51
+Date: Tue, 28 Oct 2025 20:39:01 +0000
+Message-ID: <456318.r3390714882@nixpkgs.nixlore.dev>
+In-Reply-To: <456318@nixpkgs.nixlore.dev>
+References: <456318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456522
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456318#pullrequestreview-3390714882
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64864d0c209452d0a4a067599af1166d3aac793b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
