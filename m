@@ -1,17 +1,27 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octotype: init at 0.8.0
-Date: Tue, 28 Oct 2025 06:59:33 +0000
-Message-ID: <456312.r3386932370@nixpkgs.nixlore.dev>
-In-Reply-To: <456312@nixpkgs.nixlore.dev>
-References: <456312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan3: fix `pkgsStatic` eval
+Date: Tue, 28 Oct 2025 07:00:00 +0000
+Message-ID: <456385.c3454905790@nixpkgs.nixlore.dev>
+In-Reply-To: <456385@nixpkgs.nixlore.dev>
+References: <456385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456312#pullrequestreview-3386932370
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456385#issuecomment-3454905790
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: FKouhai <FKouhai@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456385`
+Commit: `7583f8b836f4e5d6738033cda1c542587da3bc3a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
