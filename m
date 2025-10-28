@@ -1,29 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-credsubst: init at 0.1.0
-Date: Tue, 28 Oct 2025 11:27:03 +0000
-Message-ID: <456232.rc2469164576@nixpkgs.nixlore.dev>
-In-Reply-To: <456232.patch.5d4760c8bb8f@nixpkgs.nixlore.dev>
-References: <456232@nixpkgs.nixlore.dev> <456232.patch.5d4760c8bb8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batticonplus: init at 2.0.1
+Date: Tue, 28 Oct 2025 11:29:11 +0000
+Message-ID: <456171.rc2469171663@nixpkgs.nixlore.dev>
+In-Reply-To: <456171.patch.6715f8f3f232@nixpkgs.nixlore.dev>
+References: <456171@nixpkgs.nixlore.dev> <456171.patch.6715f8f3f232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456232#discussion_r2469164576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456171#discussion_r2469171663
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/systemd-credsubst/package.nix b/pkgs/by-name/sy/systemd-credsubst/package.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/by-name/ba/batticonplus/package.nix b/pkgs/by-name/ba/batticonplus/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +}:
-> +rustPlatform.buildRustPackage {
-> +  pname = "systemd-credsubst";
-> +  version = "0.1.0";
-> +  src = fetchFromGitHub {
-> +    owner = "yaxitech";
-> +    repo = "systemd-credsubst";
-> +    rev = "v0.1.0";
+> +  makeFlags = [
+> +    "PREFIX=${placeholder "out"}"
+> +    "WITH_APPINDICATOR=1"
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = with lib; {
 
 ```suggestion
-    tag = "v{version}";
+  meta = {
 ```
