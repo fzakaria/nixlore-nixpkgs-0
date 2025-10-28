@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bpython: 0.25 -> 0.26
-Date: Tue, 28 Oct 2025 16:21:27 +0000
-Message-ID: <456487.patch.79a09ac85bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <456487@nixpkgs.nixlore.dev>
-References: <456487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 2.11.57 -> 2.11.58
+Date: Tue, 28 Oct 2025 16:24:14 +0000
+Message-ID: <456455.c3457374493@nixpkgs.nixlore.dev>
+In-Reply-To: <456455@nixpkgs.nixlore.dev>
+References: <456455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456487/commits/79a09ac85bbd0beca2250118c2b5b7deb8011634
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456455#issuecomment-3457374493
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/bpython/default.nix b/pkgs/development/python-modules/bpython/default.nix
-index fc685f744b68..68798c64e1ed 100644
---- a/pkgs/development/python-modules/bpython/default.nix
-+++ b/pkgs/development/python-modules/bpython/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "bpython";
--  version = "0.25";
-+  version = "0.26";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bpython";
-     repo = "bpython";
-     tag = "${version}-release";
--    hash = "sha256-p5+IQiHNRRazqr+WRdx3Yw+ImG25tdZGLXvMf7woD9w=";
-+    hash = "sha256-NmWM0fdzS9n5FSnNJOCdS1JE5ZHrmJXqCuHa54rT8GU=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456455`
+Commit: [`be5983ea1666a7286a1d15cbd80a590d3bea3f13`](https://github.com/NixOS/nixpkgs/commit/be5983ea1666a7286a1d15cbd80a590d3bea3f13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be5983ea1666a7286a1d15cbd80a590d3bea3f13..pull/456455/head))
+Merge: [`7e315e22ced0388611bf6e5198748ef619c08614`](https://github.com/NixOS/nixpkgs/commit/7e315e22ced0388611bf6e5198748ef619c08614)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/18881481604
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- stats
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- stats
