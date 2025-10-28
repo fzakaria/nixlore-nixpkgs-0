@@ -1,15 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad-unstable: update/fix
-Date: Tue, 28 Oct 2025 09:01:51 +0000
-Message-ID: <456350.r3387480227@nixpkgs.nixlore.dev>
-In-Reply-To: <456350@nixpkgs.nixlore.dev>
-References: <456350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.scipy-stubs: 1.16.1.0 -> 1.16.2.4, switch to uv_build
+Date: Tue, 28 Oct 2025 09:03:53 +0000
+Message-ID: <456289.r3387501981@nixpkgs.nixlore.dev>
+In-Reply-To: <456289@nixpkgs.nixlore.dev>
+References: <456289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456350#pullrequestreview-3387480227
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456289#pullrequestreview-3387501981
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, lib3mf v2 support is already available upstream ! Thanks for checking that :D
+Thanks for the PR, but I'm wondering if it might be doing a bit too much. I'm not sure what the policy is regarding these things, but it seems like you should create a separate PR for numpy-typing-compat, or at least leave it out of this PR since it's not a dependency. 
+
+Maybe someone with merge rights can comment.
