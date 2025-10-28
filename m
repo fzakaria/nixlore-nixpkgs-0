@@ -1,23 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: apply fix for CVE-2025-62813
-Date: Tue, 28 Oct 2025 07:57:01 +0000
-Message-ID: <455945.r3387146800@nixpkgs.nixlore.dev>
-In-Reply-To: <455945@nixpkgs.nixlore.dev>
-References: <455945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uni-sync: add configFile option and systemd service
+Date: Tue, 28 Oct 2025 08:04:02 +0000
+Message-ID: <455752.c3455078086@nixpkgs.nixlore.dev>
+In-Reply-To: <455752@nixpkgs.nixlore.dev>
+References: <455752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455945#pullrequestreview-3387146800
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455752#issuecomment-3455078086
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> it marks the CVE as "treated" on the nixpkgs side which will limit the chance of another nixpkgs maintainers or consumers to waste some time analyzing the issue.
-
-That's a good point.
-
-I'm convinced that this is the least painful way to deal with those for now.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5989
