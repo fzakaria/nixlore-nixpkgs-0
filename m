@@ -1,22 +1,30 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.36.04 -> 6.38.00
-Date: Tue, 28 Oct 2025 00:06:57 +0000
-Message-ID: <454678.rc2467494309@nixpkgs.nixlore.dev>
-In-Reply-To: <454678.patch.b6ace79de1bd@nixpkgs.nixlore.dev>
-References: <454678@nixpkgs.nixlore.dev> <454678.patch.b6ace79de1bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.memoshelve: init at 1.0.5
+Date: Tue, 28 Oct 2025 01:25:15 +0000
+Message-ID: <455034.c3454036318@nixpkgs.nixlore.dev>
+In-Reply-To: <455034@nixpkgs.nixlore.dev>
+References: <455034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454678#discussion_r2467494309
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455034#issuecomment-3454036318
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/root/package.nix b/pkgs/by-name/ro/root/package.nix
-> @@ -246,8 +187,6 @@ stdenv.mkDerivation rec {
->    # Before that, please make sure if root.debug exists before using it.
->    separateDebugInfo = true;
->  
-> -  setupHook = ./setup-hook.sh;
+## `nixpkgs-review` result
 
-This is not a way to go about this. ROOT_INCLUDE_PATH is still useful, it's not for the root itself, it sets it for other packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455034`
+Commit: `4318153c856dfd9787c443d9083733005af5843d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.memoshelve
+- python312Packages.memoshelve.dist
+- python313Packages.memoshelve
+- python313Packages.memoshelve.dist
