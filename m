@@ -1,17 +1,22 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdjson: 4.0.7 -> 4.1.0
-Date: Tue, 28 Oct 2025 15:46:55 +0000
-Message-ID: <456399.r3389498323@nixpkgs.nixlore.dev>
-In-Reply-To: <456399@nixpkgs.nixlore.dev>
-References: <456399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama-vulkan: init package
+Date: Tue, 28 Oct 2025 15:48:07 +0000
+Message-ID: <456459.rc2470093149@nixpkgs.nixlore.dev>
+In-Reply-To: <456459.rc2469899175@nixpkgs.nixlore.dev>
+References: <456459@nixpkgs.nixlore.dev> <456459.rc2469899175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456399#pullrequestreview-3389498323
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456459#discussion_r2470093149
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -50,9 +56,11 @@ let
+>  
+>    rocmRequested = shouldEnable "rocm" config.rocmSupport;
+>    cudaRequested = shouldEnable "cuda" config.cudaSupport;
+> +  vulkanRequested = shouldEnable "vulkan" config.cudaSupport;
 
-Reviewed-by: chessai <chessai@users.noreply.github.com>
+aaa damn copy-paste issue :laughing:
