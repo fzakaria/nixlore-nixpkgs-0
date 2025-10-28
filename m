@@ -1,17 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strongswan: 6.0.2 -> 6.0.3
-Date: Tue, 28 Oct 2025 18:26:36 +0000
-Message-ID: <456279.c3457898377@nixpkgs.nixlore.dev>
-In-Reply-To: <456279@nixpkgs.nixlore.dev>
-References: <456279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [25.05] Hardened Linux kernel updates 2025-10-28
+Date: Tue, 28 Oct 2025 18:26:46 +0000
+Message-ID: <456440.merged.1761676006@nixpkgs.nixlore.dev>
+In-Reply-To: <456440@nixpkgs.nixlore.dev>
+References: <456440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456279#issuecomment-3457898377
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456440
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-62291.
-
-https://www.strongswan.org/blog/2025/10/27/strongswan-vulnerability-(cve-2025-62291).html
+Merged into release-25.05 as bfbaad68ceb8bfeea9798faf87e358509b17a68b.
