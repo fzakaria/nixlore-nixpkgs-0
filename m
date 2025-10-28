@@ -1,85 +1,53 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 580.94.03 -> 580.94.06
-Date: Tue, 28 Oct 2025 21:31:12 +0000
-Message-ID: <456582.c3458575717@nixpkgs.nixlore.dev>
-In-Reply-To: <456582@nixpkgs.nixlore.dev>
-References: <456582@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/25] COSMIC Beta 4
+Date: Tue, 28 Oct 2025 21:31:36 +0000
+Message-ID: <456591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456582#issuecomment-3458575717
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456591
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 456582 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit --skip-package-regex .+_libre.+`
-Commit: `548d30974a54d53a1eeb518803a8ed253866e3df`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 5 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 51 packages built:
-
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.bin)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.firmware)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.lib32)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open
-- nixpkgs-manual
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456591
+base-commit: b4edd03f87c481f0da8396985e4c25fd54de7da5
