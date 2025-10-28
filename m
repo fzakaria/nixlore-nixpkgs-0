@@ -1,56 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gui-for-singbox: 1.15.1 -> 1.18.0
+Subject: [PATCH 0/6] mattermost: update to 10.11 ESR and 11.x latest
 Date: Tue, 28 Oct 2025 03:27:10 +0000
-Message-ID: <456361.patch.1c6717a5a048@nixpkgs.nixlore.dev>
-In-Reply-To: <456361@nixpkgs.nixlore.dev>
-References: <456361@nixpkgs.nixlore.dev>
+Message-ID: <456362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456361/commits/1c6717a5a0481d92bbea0f939e677b9ace57cff8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456362
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/gui-for-singbox/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Mattermost 10.5 is scheduled to become EOL while NixOS 25.11 is out, and Mattermost 11 was recently released.
 
-diff --git a/pkgs/by-name/gu/gui-for-singbox/package.nix b/pkgs/by-name/gu/gui-for-singbox/package.nix
-index ae78f644fe55..a68fb36e2072 100644
---- a/pkgs/by-name/gu/gui-for-singbox/package.nix
-+++ b/pkgs/by-name/gu/gui-for-singbox/package.nix
-@@ -18,13 +18,13 @@
- 
- let
-   pname = "gui-for-singbox";
--  version = "1.15.1";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "GUI-for-Cores";
-     repo = "GUI.for.SingBox";
-     tag = "v${version}";
--    hash = "sha256-OMZrLceu/7QTyLCPPIIx4c+iyfZlVyOiDKLCTeXoEbE=";
-+    hash = "sha256-8X+hLtNKE9iFJMvUtY1ZDXwp39b4bKDotiU79jVto4E=";
-   };
- 
-   metaCommon = {
-@@ -54,7 +54,7 @@ let
-         ;
-       pnpm = pnpm_10;
-       fetcherVersion = 2;
--      hash = "sha256-MA0CNF2MTCGvsxvEpRbTFu5Diap4XkIHKnxeROkgwnU=";
-+      hash = "sha256-AHGPAYw/6FRKO2FY1J84NrLcp+bZOclOF6UFY61npFI=";
-     };
- 
-     buildPhase = ''
-@@ -91,7 +91,7 @@ buildGoModule {
-       --subst-var out
-   '';
- 
--  vendorHash = "sha256-A39CVQTWMmOGa/XwM+cZQBsqINiN2UoUYC9voQTL7aU=";
-+  vendorHash = "sha256-xQ6TeVoBe8906+/5X1q4e5QHVo+KHymB+yoxM+Obk18=";
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
+`nix-build -A mattermost mattermostLatest mattermost.tests mattermostLatest.tests`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456362
+base-commit: 3d9fd357b6fa2dd155e7fcf1756e1d1f9a25a74d
