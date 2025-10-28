@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tnikkel" <tnikkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltspice: init at 24.1.10
-Date: Tue, 28 Oct 2025 13:00:10 +0000
-Message-ID: <453532.rc2469490562@nixpkgs.nixlore.dev>
-In-Reply-To: <453532.patch.7942113f43d0@nixpkgs.nixlore.dev>
-References: <453532@nixpkgs.nixlore.dev> <453532.patch.7942113f43d0@nixpkgs.nixlore.dev>
+Subject: Re: firefox: 144.0 crashes on page load in `nsPNGEncoder::ConvertHostARGBRow` when favicons are enabled when official Homebrew builds unaffected on macOS 26 aarch64-darwin
+Date: Tue, 28 Oct 2025 13:12:51 +0000
+Message-ID: <453372.c3456405753@nixpkgs.nixlore.dev>
+In-Reply-To: <453372@nixpkgs.nixlore.dev>
+References: <453372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453532#discussion_r2469490562
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453372#issuecomment-3456405753
+X-GitHub-Login: tnikkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lt/ltspice/package.nix b/pkgs/by-name/lt/ltspice/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +  '';
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = finalAttrs.pname;
-> +      desktopName = "LTspice";
-> +      comment = finalAttrs.meta.description;
-> +      exec = "${finalAttrs.meta.mainProgram} %f";
-> +      icon = finalAttrs.pname;
-
-```suggestion
-      icon = "ltspice";
-```
+We did confirm that llvm 20 does not have the same issue? Since it was a llvm 19->21 upgrade it could have been either 20 or 21 theorhetically.
