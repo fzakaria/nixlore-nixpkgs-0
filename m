@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswanTPM: 6.0.2 -> 6.0.3
-Date: Tue, 28 Oct 2025 18:48:06 +0000
-Message-ID: <456276.closed.1761677286@nixpkgs.nixlore.dev>
-In-Reply-To: <456276@nixpkgs.nixlore.dev>
-References: <456276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python313Packages.paddlepaddle: 3.0.0 -> 3.2.0
+Date: Tue, 28 Oct 2025 18:48:23 +0000
+Message-ID: <456329.rc2470696277@nixpkgs.nixlore.dev>
+In-Reply-To: <456329.patch.9e97bd0ee61b@nixpkgs.nixlore.dev>
+References: <456329@nixpkgs.nixlore.dev> <456329.patch.9e97bd0ee61b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456276
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329#discussion_r2470696277
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
+> @@ -75,40 +85,47 @@ buildPythonPackage {
+>      typing-extensions
+>    ];
+>  
+> -  pythonImportsCheck = [ "paddle" ];
+> +  pythonImportsCheck = lib.optionals stdenv.hostPlatform.isLinux [ "paddle" ];
+
+```suggestion
+  pythonImportsCheck = [ "paddle" ];
+```
