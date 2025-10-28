@@ -1,17 +1,16 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {tango-idl, tango-cpp, tango-database, jive}: init
-Date: Sat, 25 Oct 2025 12:54:17 +0000
-Message-ID: <435928.c3446671331@nixpkgs.nixlore.dev>
-In-Reply-To: <435928@nixpkgs.nixlore.dev>
-References: <435928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_latest-libre: 19835 -> 19872
+Date: Tue, 28 Oct 2025 13:53:12 +0000
+Message-ID: <435961.c3456592305@nixpkgs.nixlore.dev>
+In-Reply-To: <435961@nixpkgs.nixlore.dev>
+References: <435961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928#issuecomment-3446671331
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435961#issuecomment-3456592305
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PRs: 
-https://gitlab.com/tango-controls/cppTango/-/merge_requests/1525
-https://gitlab.com/tango-controls/tango-idl/-/merge_requests/31/
+Successfully created backport PR for `release-25.05`:
+- #456460
