@@ -1,70 +1,102 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] workflows/teams: consistent style with other workflows
-Date: Tue, 28 Oct 2025 10:35:16 +0000
-Message-ID: <456422.patch.73f9536aa4f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] ci/github-script/teams: use consistent style
+Date: Tue, 28 Oct 2025 10:35:17 +0000
+Message-ID: <456422.patch.963857162592@nixpkgs.nixlore.dev>
 In-Reply-To: <456422@nixpkgs.nixlore.dev>
 References: <456422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/73f9536aa4f8a69533c9220dca7158bbf6e9e2b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/963857162592e3c43c5f37ae6ba7c0fc82471488
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are style-only formatting changes, that are not enforced via
-tooling - but used consistently in the other workflow files.
+These are style-only changes, that are not enforced via tooling - but
+used mostly consistently in the other github-script files.
 
-(cherry picked from commit 81005856bb8a20a720950f450445e5888e28b1c0)
+(cherry picked from commit 3df31aa2555f467b0dcd7d2c6d26a3a465c1e27e)
 ---
- .github/workflows/teams.yml | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ ci/github-script/get-teams.js | 19 +++++++++++--------
+ ci/github-script/run          |  1 -
+ 2 files changed, 11 insertions(+), 9 deletions(-)
+ mode change 100755 => 100644 ci/github-script/get-teams.js
 
-diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
-index 099ea882aa7c..67ffdf053a80 100644
---- a/.github/workflows/teams.yml
-+++ b/.github/workflows/teams.yml
-@@ -4,8 +4,6 @@ on:
-   schedule:
-     # Every Tuesday at 19:42 (randomly chosen)
-     - cron: '42 19 * * 1'
--
--  # Allows manual trigger
-   workflow_dispatch:
+diff --git a/ci/github-script/get-teams.js b/ci/github-script/get-teams.js
+old mode 100755
+new mode 100644
+index 9b6d3333f91f..0a097d23eb2f
+--- a/ci/github-script/get-teams.js
++++ b/ci/github-script/get-teams.js
+@@ -7,9 +7,13 @@ const excludeTeams = [
+ module.exports = async ({ github, context, core, outFile }) => {
+   const withRateLimit = require('./withRateLimit.js')
+   const { writeFileSync } = require('node:fs')
++
++  const org = context.repo.owner
++
+   const result = {}
+-  await withRateLimit({ github, core }, async (_stats) => {
+-    /// Turn an Array of users into an Object, mapping user.login -> user.id
++
++  await withRateLimit({ github, core }, async () => {
++    // Turn an Array of users into an Object, mapping user.login -> user.id
+     function makeUserSet(users) {
+       // Sort in-place and build result by mutation
+       users.sort((a, b) => (a.login > b.login ? 1 : -1))
+@@ -20,21 +24,21 @@ module.exports = async ({ github, context, core, outFile }) => {
+       }, {})
+     }
  
- permissions: {}
-@@ -25,6 +23,7 @@ jobs:
-           private-key: ${{ secrets.OWNER_APP_PRIVATE_KEY }}
-           permission-administration: read
-           permission-members: read
-+
-       - name: Fetch source
-         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-@@ -32,8 +31,10 @@ jobs:
-           sparse-checkout: |
-             ci/github-script
-             maintainers/github-teams.json
-+
-       - name: Install dependencies
-         run: npm install bottleneck
-+
-       - name: Synchronise teams
-         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-         with:
-@@ -54,6 +55,7 @@ jobs:
-           private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
-           permission-contents: write
-           permission-pull-requests: write
-+
-       - name: Get GitHub App User Git String
-         id: user
-         env:
-@@ -64,6 +66,7 @@ jobs:
-           userId=$(gh api "/users/$name" --jq .id)
-           email="$userId+$name@users.noreply.github.com"
-           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
-+
-       - name: Create Pull Request
-         uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
-         with:
+-    /// Process a list of teams and append to the result variable
++    // Process a list of teams and append to the result variable
+     async function processTeams(teams) {
+       for (const team of teams) {
+         core.notice(`Processing team ${team.slug}`)
+         if (!excludeTeams.some((regex) => team.slug.match(regex))) {
+           const members = makeUserSet(
+             await github.paginate(github.rest.teams.listMembersInOrg, {
+-              org: context.repo.owner,
++              org,
+               team_slug: team.slug,
+               role: 'member',
+             }),
+           )
+           const maintainers = makeUserSet(
+             await github.paginate(github.rest.teams.listMembersInOrg, {
+-              org: context.repo.owner,
++              org,
+               team_slug: team.slug,
+               role: 'maintainer',
+             }),
+@@ -49,7 +53,7 @@ module.exports = async ({ github, context, core, outFile }) => {
+         }
+         await processTeams(
+           await github.paginate(github.rest.teams.listChildInOrg, {
+-            org: context.repo.owner,
++            org,
+             team_slug: team.slug,
+           }),
+         )
+@@ -57,8 +61,7 @@ module.exports = async ({ github, context, core, outFile }) => {
+     }
+ 
+     const teams = await github.paginate(github.rest.repos.listTeams, {
+-      owner: context.repo.owner,
+-      repo: context.repo.repo,
++      ...context.repo,
+     })
+ 
+     await processTeams(teams)
+diff --git a/ci/github-script/run b/ci/github-script/run
+index 2d5121b75b7e..782e3fa7db1f 100755
+--- a/ci/github-script/run
++++ b/ci/github-script/run
+@@ -91,7 +91,6 @@ program
+   .argument('[outFile]', 'Path to the output file (Example: github-teams.json). If not set, prints to stdout')
+   .action(async (owner, repo, outFile, options) => {
+     const getTeams = (await import('./get-teams.js')).default
+-    // TODO: Refactor this file so we don't need to pass a PR
+     await run(getTeams, owner, repo, undefined, { ...options, outFile })
+   })
+ 
