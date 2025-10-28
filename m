@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: 2.27.6-1 -> 2.28.7-1; support earlier CUDA releases
-Date: Tue, 28 Oct 2025 21:43:53 +0000
-Message-ID: <456520.r3390941364@nixpkgs.nixlore.dev>
-In-Reply-To: <456520@nixpkgs.nixlore.dev>
-References: <456520@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.mingwW64.cairo
+Date: Tue, 28 Oct 2025 21:46:48 +0000
+Message-ID: <456516.c3458630769@nixpkgs.nixlore.dev>
+In-Reply-To: <456516@nixpkgs.nixlore.dev>
+References: <456516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456520#pullrequestreview-3390941364
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456516#issuecomment-3458630769
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> a bunch of dependencies break when target `windows`.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Yeah, I'm going through them now...
