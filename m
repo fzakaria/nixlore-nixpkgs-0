@@ -1,27 +1,55 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cargo-nextest
-Date: Tue, 28 Oct 2025 18:16:06 +0000
-Message-ID: <456113.c3457848771@nixpkgs.nixlore.dev>
-In-Reply-To: <456113@nixpkgs.nixlore.dev>
-References: <456113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.nsight_systems: patchShebangs on all files (fixes #445783)
+Date: Tue, 28 Oct 2025 18:16:13 +0000
+Message-ID: <456514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456113#issuecomment-3457848771
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456514
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it clear to anyone why compiling cargo-nextest on darwin-aarch64 with cargo works but nix build doesn't?
+Closes #445783; see that issue for context.
 
-Sandboxing. `dtrace` would normally be installed in `/usr/sbin` as part of Command Line Tools. This binary is not currently packaged in Nix, nor is it allowed as an impure dependency.
+## Things done
 
-If you have sandboxing disabled, you can add `/usr/sbin` to `PATH` and get `cargo-nextest` to build:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```nix
-cargo-nextest.overrideAttrs (prev: {
-  preConfigure = ''
-    export PATH="$PATH:/usr/sbin"
-  '';
-});
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456514
+base-commit: 24abe3a4959bf387e8da9fa181d61dbff1fe30c9
