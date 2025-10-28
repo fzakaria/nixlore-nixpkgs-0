@@ -1,51 +1,24 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.12.0-unstable-2025-10-13
-Date: Tue, 28 Oct 2025 05:51:42 +0000
-Message-ID: <456277.c3454716795@nixpkgs.nixlore.dev>
-In-Reply-To: <456277@nixpkgs.nixlore.dev>
-References: <456277@nixpkgs.nixlore.dev>
+Date: Tue, 28 Oct 2025 05:53:23 +0000
+Message-ID: <456277.rc2468026530@nixpkgs.nixlore.dev>
+In-Reply-To: <456277.rc2467821289@nixpkgs.nixlore.dev>
+References: <456277@nixpkgs.nixlore.dev> <456277.rc2467821289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456277#issuecomment-3454716795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456277#discussion_r2468026530
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+> @@ -36,15 +36,28 @@ buildGoModule (finalAttrs: {
+>      set -e
+>    '';
+>  
+> +  preCheck = ''
+> +    # remove tests that require internet access
+> +    find -name net_test.go -exec rm '{}' \;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 456277`
-Commit: [`cc66e9c8e366c6cf9ddb17c7f5ddaabd5bddcf24`](https://github.com/NixOS/nixpkgs/commit/cc66e9c8e366c6cf9ddb17c7f5ddaabd5bddcf24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc66e9c8e366c6cf9ddb17c7f5ddaabd5bddcf24..pull/456277/head))
-Merge: [`4788fb6c4ba6cdd2422a623e6a8d3eec8173a340`](https://github.com/NixOS/nixpkgs/commit/4788fb6c4ba6cdd2422a623e6a8d3eec8173a340)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18856670536
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scion
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scion
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- scion
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- scion
+Currently, I think it's only [1 file](https://github.com/scionproto/scion/blob/6787965828cd69474da8b8da0473ffe975846bde/pkg/snet/squic/net_test.go), but it doesn't hurt to be safe, IMO.
