@@ -1,25 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Reapply "splice.nix: make pkgs splicedPackages"
-Date: Tue, 28 Oct 2025 15:24:46 +0000
-Message-ID: <456138.c3457059202@nixpkgs.nixlore.dev>
-In-Reply-To: <456138@nixpkgs.nixlore.dev>
-References: <456138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: backport a fix for not prohibiting numeric domain names
+Date: Tue, 28 Oct 2025 15:25:21 +0000
+Message-ID: <456449.c3457063230@nixpkgs.nixlore.dev>
+In-Reply-To: <456449@nixpkgs.nixlore.dev>
+References: <456449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138#issuecomment-3457059202
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456449#issuecomment-3457063230
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now did the following verification:
-- ran a `nix repl` session with `NIXPKGS_ALLOW_UNFREE=1`
-- took the output of `lib.mapAttrs (_: ps: ps.hello) pkgsCross` (aka the hello package for every cross example we have)
-- diffed the output from before this PR to after this PR
-- on all 4 major platforms
-
-I found a diff for the windows platforms, which I fixed in the latest push. Afterwards, there was no diff anymore.
-
-I also `[ pkgsStatic.hello pkgsLLVM.hello pkgsMusl.hello pkgs.i686Linux.hello pkgsExtraHardening.hello pkgsArocc.hello pkgsZig.hello ]` on both x86_64-linux and aarch64-darwin. Same hashes (or same eval error as before).
-
-I'll have to see whether any rebuilds remain after this push and look into them in more detail. In general, it'd not be unexpected to have *some* hashes changing - for cases where the packages should have been spliced before but were not.
+I hope they won't make the exact same mistake again; and I am afraid there are many, many RFC obsoleting other RFCs,  thus providing the opportunities to make new and exciting mistakes!
