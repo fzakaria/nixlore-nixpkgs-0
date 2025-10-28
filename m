@@ -1,17 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: llvm.dev
-Date: Tue, 28 Oct 2025 15:55:43 +0000
-Message-ID: <456247.c3457217635@nixpkgs.nixlore.dev>
-In-Reply-To: <456247@nixpkgs.nixlore.dev>
-References: <456247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGitHub: converge arguments that determines `useFetchGit`
+Date: Tue, 28 Oct 2025 15:57:03 +0000
+Message-ID: <456226.r3389509824@nixpkgs.nixlore.dev>
+In-Reply-To: <456226@nixpkgs.nixlore.dev>
+References: <456226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456247#issuecomment-3457217635
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456226#pullrequestreview-3389509824
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is upstream aware of this yet? From a glancy query it doesn't look like it: https://github.com/llvm/llvm-project/issues?q=is%3Aissue%20is%3Aopen%20(non%20reproducible%20OR%20irreproducible%20OR%20unreproducible)%20builds
+Looking at the performance results, this is a 1% time regression due to the additional complexity in this extremely hot code path.
 
-I didn't see it, but I also didn't feel confident enough to report it there yet, as I'm not sure we're supposed to be passing machine-specific input to `-DLLVM_LIT_ARGS` ;)
+Is there a way to shave that down without losing the correctness gains?
