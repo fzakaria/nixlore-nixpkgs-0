@@ -1,15 +1,15 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid: backport a fix for not prohibiting numeric domain names
-Date: Tue, 28 Oct 2025 15:19:35 +0000
-Message-ID: <456449.c3457031689@nixpkgs.nixlore.dev>
-In-Reply-To: <456449@nixpkgs.nixlore.dev>
-References: <456449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julec: 0.1.6 -> 0.1.7
+Date: Tue, 28 Oct 2025 15:19:57 +0000
+Message-ID: <456474.closed.1761664797@nixpkgs.nixlore.dev>
+In-Reply-To: <456474@nixpkgs.nixlore.dev>
+References: <456474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456449#issuecomment-3457031689
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456474
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the heads up, should we extend the tests to cover this edge case or is this an unusal-enough case?
+Closed without merging.
