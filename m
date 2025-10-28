@@ -1,17 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sirius: 7.8.0-unstable-2025-07-23 -> 7.9.0
-Date: Tue, 28 Oct 2025 11:03:44 +0000
-Message-ID: <451209.r3388120928@nixpkgs.nixlore.dev>
-In-Reply-To: <451209@nixpkgs.nixlore.dev>
-References: <451209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: fix configuration path
+Date: Tue, 28 Oct 2025 12:08:02 +0000
+Message-ID: <451426.r3388451432@nixpkgs.nixlore.dev>
+In-Reply-To: <451426@nixpkgs.nixlore.dev>
+References: <451426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451209#pullrequestreview-3388120928
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451426#pullrequestreview-3388451432
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Good catch! Could you please rebase this pull request against the `staging` branch?
