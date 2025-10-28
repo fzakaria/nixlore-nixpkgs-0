@@ -1,27 +1,45 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] aliases: clean up
-Date: Tue, 28 Oct 2025 11:56:57 +0000
-Message-ID: <456065.rc2469290134@nixpkgs.nixlore.dev>
-In-Reply-To: <456065.patch.fbf01f54b175@nixpkgs.nixlore.dev>
-References: <456065@nixpkgs.nixlore.dev> <456065.patch.fbf01f54b175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fancontrol-gui: fix build with cmake4
+Date: Tue, 28 Oct 2025 11:58:53 +0000
+Message-ID: <456431.c3456110427@nixpkgs.nixlore.dev>
+In-Reply-To: <456431@nixpkgs.nixlore.dev>
+References: <456431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#discussion_r2469290134
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456431#issuecomment-3456110427
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -390,366 +259,197 @@ mapAliases {
-> [...]
->    cromite = throw "'cromite' has been removed from nixpkgs due to it not being maintained"; # Added 2025-06-12
-> -  crossLibcStdenv = stdenvNoLibc; # Added 2024-09-06
-> -  crunchy-cli = throw "'crunchy-cli' was sunset, see <https://github.com/crunchy-labs/crunchy-cli/issues/362>"; # Added 2025-03-26
-> -  crystal_1_2 = throw "'crystal_1_2' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-13
-> -  crystal_1_7 = throw "'crystal_1_7' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-13
-> -  crystal_1_8 = throw "'crystal_1_8' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-13
-> -  crystal_1_9 = throw "'crystal_1_9' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-13
-> +  crossLibcStdenv = throw "'crossLibcStdenv' has been renamed to/replaced by 'stdenvNoLibc'"; # Converted to throw 2025-10-27
+## `nixpkgs-review` result
 
-huh wait what? I mean i guess this was the alias before, but this looks silly... Oh well.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456431`
+Commit: [`00baa72534447c89e0224c83299c0f16ad62a683`](https://github.com/NixOS/nixpkgs/commit/00baa72534447c89e0224c83299c0f16ad62a683) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00baa72534447c89e0224c83299c0f16ad62a683..pull/456431/head))
+Merge: [`05c142ad8b8a3d716b8a3844364f1c5ee2e44817`](https://github.com/NixOS/nixpkgs/commit/05c142ad8b8a3d716b8a3844364f1c5ee2e44817)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18873819715
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fancontrol-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fancontrol-gui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
