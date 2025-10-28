@@ -1,15 +1,15 @@
-From: "Supermarcel10" <Supermarcel10@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Grayjay: 10 -> 12
-Date: Tue, 28 Oct 2025 09:09:50 +0000
-Message-ID: <455964.c3455336938@nixpkgs.nixlore.dev>
-In-Reply-To: <455964@nixpkgs.nixlore.dev>
-References: <455964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] double-conversion: add pkg-config and testing
+Date: Tue, 28 Oct 2025 09:12:59 +0000
+Message-ID: <456027.c3455355850@nixpkgs.nixlore.dev>
+In-Reply-To: <456027@nixpkgs.nixlore.dev>
+References: <456027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455964#issuecomment-3455336938
-X-GitHub-Login: Supermarcel10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456027#issuecomment-3455355850
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha interesting. Sounds like they hard coded a number in place and forgot to update it. Good to know
+Since there is no justification given, I assume this was by mistake. Let's revert and reapply on staging.
