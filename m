@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "raffifu" <raffifu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitra: 4.11.0 -> 4.12.0
-Date: Tue, 28 Oct 2025 03:31:48 +0000
-Message-ID: <456195.c3454383957@nixpkgs.nixlore.dev>
-In-Reply-To: <456195@nixpkgs.nixlore.dev>
-References: <456195@nixpkgs.nixlore.dev>
+Subject: Re: openssh: terminal output broken with ControlPersist
+Date: Tue, 28 Oct 2025 03:34:28 +0000
+Message-ID: <456221.c3454388113@nixpkgs.nixlore.dev>
+In-Reply-To: <456221@nixpkgs.nixlore.dev>
+References: <456221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456195#issuecomment-3454383957
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456221#issuecomment-3454388113
+X-GitHub-Login: raffifu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Hi, for now is it possible to change  `programs.ssh.package = programs.ssh.package = pkgs.openssh_hpn`?
