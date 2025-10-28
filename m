@@ -1,34 +1,25 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_latest-libre: 19812 -> 19835
-Date: Tue, 28 Oct 2025 12:38:19 +0000
-Message-ID: <456441.patch.b1cd007d47ad@nixpkgs.nixlore.dev>
-In-Reply-To: <456441@nixpkgs.nixlore.dev>
-References: <456441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic: disable libcosmicAppHook includeSettings by default
+Date: Tue, 28 Oct 2025 12:38:34 +0000
+Message-ID: <456211.c3456272193@nixpkgs.nixlore.dev>
+In-Reply-To: <456211@nixpkgs.nixlore.dev>
+References: <456211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456441/commits/b1cd007d47ad9553b1012cae4f6380dea40bfe5b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456211#issuecomment-3456272193
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4cb34ef9dfad0e29d71dd7fcf22d82a996d8ba83)
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Do we still need cosmic-settings in other COSMIC apps then?
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 391ebef3580c..35bd7a3ba5a1 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -5,8 +5,8 @@
-   linux,
-   scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19812";
--    sha256 = "1bhkc0r5p3d4mmmi26k5lsk56jgbc8hi46bfih313hxmrnsd07dy";
-+    rev = "19835";
-+    hash = "sha256-5usyLmlTr5nlM+/uWPQepzhhNSLi3Hol1BfnWb9CFws=";
-   },
-   ...
- }@args:
+I strongly suspect it's still needed for some COSMIC apps.
+
+At first, I tried to simply disable `includeSettings` by default in [libcosmicAppHook](https://github.com/NixOS/nixpkgs/blob/34993c0910e0d4c6d396bd382e822eb26f7e0921/pkgs/by-name/li/libcosmicAppHook/package.nix#L19), but it caused some side effects - some desktop apps, for example, were failing to correctly determine the system light/dark theme setting, and were defaulting to light mode.
+Here's a log snippet from that:
+```
+cosmic-session[57928]:  ERROR cosmic::theme::portal                                     > Failed to get the color scheme Portal(ZBus(MethodError(OwnedErrorName("org.freedesktop.DBus.Error.TimedOut"), Some("Failed to activate service 'org.freedesktop.portal.Desktop': timed out (service_start_timeout=120000ms)"), Msg { type: Error, serial: 9, sender: UniqueName("org.freedesktop.DBus"), reply-serial: 86, body: Str, fds: [] })))
+```
+
+It would be good to get some confirmation from someone who has a deep understanding of the dependency relationships between COSMIC Settings app and other COSMIC apps.
