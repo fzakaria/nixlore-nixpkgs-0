@@ -1,17 +1,17 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cargo-nextest
-Date: Tue, 28 Oct 2025 15:13:31 +0000
-Message-ID: <456113.c3457003240@nixpkgs.nixlore.dev>
-In-Reply-To: <456113@nixpkgs.nixlore.dev>
-References: <456113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] typst: 0.13.1 -> 0.14.0
+Date: Tue, 28 Oct 2025 15:14:37 +0000
+Message-ID: <456406.c3457008177@nixpkgs.nixlore.dev>
+In-Reply-To: <456406@nixpkgs.nixlore.dev>
+References: <456406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456113#issuecomment-3457003240
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456406#issuecomment-3457008177
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`usdt` [calls `dtrace` at build time](https://github.com/oxidecomputer/usdt/blob/9a58fa8a730daabda2633382cb96eaa4f9d9a531/usdt-impl/src/linker.rs#L318-L326), but `dtrace` is not currently packaged in `pkgs.darwin`.
+Yeah, i was under the impression that it would be a rather simple backport. But the rust dependency is unfortunate
 
-cc'ing the darwin core maintainers for input: @emilazy @reckenrode
+(https://github.com/herbetom/nixpkgs-review-gha/actions/runs/18869289074/job/53843609511)
