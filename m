@@ -1,40 +1,21 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: migrate rev to tag
-Date: Tue, 28 Oct 2025 19:05:28 +0000
-Message-ID: <456534.r3390394095@nixpkgs.nixlore.dev>
-In-Reply-To: <456534@nixpkgs.nixlore.dev>
-References: <456534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quodlibet: don't use Xine unnecessarily
+Date: Tue, 28 Oct 2025 19:06:31 +0000
+Message-ID: <456457.c3458068125@nixpkgs.nixlore.dev>
+In-Reply-To: <456457@nixpkgs.nixlore.dev>
+References: <456457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456534#pullrequestreview-3390394095
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456457#issuecomment-3458068125
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull Request Overview
+> Looking at the diff this disables Xine by default when Gstreamer is enabled. But we don't have the opposite relationship. Is it bad to have both enabled? Should we assert to make sure only one is enabled?
 
-This PR migrates several package definitions from using `rev` to `tag` in their `fetchFromGitHub` calls. This change aligns with Nixpkgs best practices where version strings correspond to Git tags rather than raw commit references, making the package definitions more maintainable and semantically clearer.
+I don't think it does any harm to have both enabled: that has been how quodlibet has been built since 2022, so if it were broken I expect people would have shouted by now!
 
-**Key Changes:**
-- Replaced `rev = version;` with `tag = version;` across multiple package definitions
-- All changes maintain the same version values and hashes, indicating no functional change to the fetched sources
+I spotted this as I was after the `operon` executable; I don't actually use quodlibet as a media player. I was looking through the different derivations to work out which was the most minimal, since `operon` doesn't require any of the GUI or media playback features.
 
-### Reviewed Changes
-
-Copilot reviewed 7 out of 7 changed files in this pull request and generated no comments.
-
-Show a summary per file
-| File | Description |
-| ---- | ----------- |
-| pkgs/applications/misc/ape/clex.nix | Changed from `rev` to `tag` for Clex package |
-| pkgs/applications/editors/jupyter-kernels/clojupyter/default.nix | Changed from `rev` to `tag` for clojupyter package |
-| pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/package.nix | Changed from `rev` to `tag` for emacs-tree-sitter package |
-| pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/package.nix | Changed from `rev` to `tag` for rect-mark package |
-| pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/package.nix | Changed from `rev` to `tag` for idris2-mode package |
-| pkgs/applications/editors/cudatext/default.nix | Changed from `rev` to `tag` for CudaText package |
-| pkgs/applications/display-managers/lightdm/default.nix | Changed from `rev` to `tag` for lightdm package |
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Having just done a little testing, `quodlibet.override { withGstreamerBackend = false; withGstreamerBackend = false; }` produces an `operon` that seems to work just fine, but the media player errors out complaining of the lack of Gstreamer. But `quodlibet-xine` has exactly the same behaviour; it looks like `quodlibet-xine` might be completely broken, which would mean this PR doesn't make anything _worse_, but the fixes needed here are somewhat more substantial!
