@@ -1,32 +1,56 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xterm: extend meta, use finalAttrs
-Date: Tue, 28 Oct 2025 19:45:18 +0000
-Message-ID: <456542.rc2470843108@nixpkgs.nixlore.dev>
-In-Reply-To: <456542.patch.8813707dd775@nixpkgs.nixlore.dev>
-References: <456542@nixpkgs.nixlore.dev> <456542.patch.8813707dd775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains: 2025.2.3 -> 2025.2.4
+Date: Tue, 28 Oct 2025 19:45:26 +0000
+Message-ID: <456553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456542#discussion_r2470843108
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456553
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-> @@ -12,16 +12,20 @@
->    pkgsCross,
->    gitUpdater,
->    enableDecLocator ? true,
-> +  gnused,
-> +  gawk,
-> +  glibc,
-> +  bashNonInteractive,
+Update all bin IDEs to latest (2025.2.4 for most)
+`jetbrains.plugins.tests.empty` and `jetbrains.plugins.tests.empty` built successfully
 
-or should I turn this into
-```suggestion
-  bashNonInteractive,
-  bash ? bashNonInteractive,
-```
-and use plain `bash` everywhere else for a bit more elegant overridability?
+## Things done
 
-upd: nah i won't
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456553
+base-commit: 9e0124a9dc8f50ae7fd2370f052734f10384235f
