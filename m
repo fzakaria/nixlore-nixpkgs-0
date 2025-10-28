@@ -1,17 +1,24 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: add missing dependencies for old editors
-Date: Tue, 28 Oct 2025 14:29:43 +0000
-Message-ID: <456458.c3456797488@nixpkgs.nixlore.dev>
-In-Reply-To: <456458@nixpkgs.nixlore.dev>
-References: <456458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_27: 27.3.4.3 -> 27.3.4.4
+Date: Tue, 28 Oct 2025 14:29:44 +0000
+Message-ID: <456451.c3456797593@nixpkgs.nixlore.dev>
+In-Reply-To: <456451@nixpkgs.nixlore.dev>
+References: <456451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456458#issuecomment-3456797488
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456451#issuecomment-3456797593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These libraries were originally removed due to gconf being broken and breaking unityhub as a result. I'm a bit hesitant to re-add them, I'm not sure what the policy on gconf is anymore... #39976 #413845
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-If we do readd them, consider maybe reverting this commit 3eb2467926ff0a2eb980965f8a286f7c444c7739 to keep the libraries separate
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-456451-to-release-25.05 origin/release-25.05
+cd .worktree/backport-456451-to-release-25.05
+git switch --create backport-456451-to-release-25.05
+git cherry-pick -x 092b55b2a0ff2ceecc14b6f4bc67cb5999b1f120
+```
