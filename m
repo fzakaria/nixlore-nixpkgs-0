@@ -1,32 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.13.10 -> 0.20.0
-Date: Tue, 28 Oct 2025 13:43:16 +0000
-Message-ID: <455630.rc2469632366@nixpkgs.nixlore.dev>
-In-Reply-To: <455630.patch.05ae75ce8df7@nixpkgs.nixlore.dev>
-References: <455630@nixpkgs.nixlore.dev> <455630.patch.05ae75ce8df7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou-plugins-juce: init at 0.1.0
+Date: Tue, 28 Oct 2025 13:44:45 +0000
+Message-ID: <456010.rc2469638544@nixpkgs.nixlore.dev>
+In-Reply-To: <456010.patch.f6e5f353191a@nixpkgs.nixlore.dev>
+References: <456010@nixpkgs.nixlore.dev> <456010.patch.f6e5f353191a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455630#discussion_r2469632366
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456010#discussion_r2469638544
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-> @@ -39,12 +46,29 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix b/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix
+> @@ -0,0 +1,73 @@
 > [...]
->      shamir-mnemonic
->      slip10
->      typing-extensions
-> -  ]
-> -  ++ lib.optionals stdenv.hostPlatform.isLinux [ trezor-udev-rules ];
-> +  ];
 > +
-> +  optional-dependencies.ble = [ bleak ];
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/lib/vst3
+> +    ${lib.concatMapStringsSep "\n" (plugin: ''
+> +      cp -r ${plugin}_artefacts/Release/VST3/${plugin}.vst3 $out/lib/vst3/
+> +    '') finalAttrs.finalPackage.passthru.plugins}
 
-I think
+Hmm you could still use a shell `*` glob pattern:
+
+
 ```suggestion
-  optional-dependencies = {
-    ble = lib.optionals stdenv.hostPlatform.isLinux [ bleak ];
+    cp -r *_artefacts/Release/VST3/*.vst3 $out/lib/vst3/
 ```
-would be nicer but that's up to you
+
+It should work.
