@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "PhilVoel" <PhilVoel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1760546826-g6984fa -> 0.0.1761583653-gd8c2df
-Date: Tue, 28 Oct 2025 07:13:06 +0000
-Message-ID: <454276.merged.1761635586@nixpkgs.nixlore.dev>
-In-Reply-To: <454276@nixpkgs.nixlore.dev>
-References: <454276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orbbec-sdk: init at 1.10.27
+Date: Tue, 28 Oct 2025 09:06:29 +0000
+Message-ID: <454259.r3387515415@nixpkgs.nixlore.dev>
+In-Reply-To: <454259@nixpkgs.nixlore.dev>
+References: <454259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454276
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454259#pullrequestreview-3387515415
+X-GitHub-Login: PhilVoel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0b192e003994a869a0251f10dbcd3d7de9c509d.
+Changes requested.
+
+Although before the changes will be merged, you should squash the commits into just `maintainers: add lachstec` and `orbbec-sdk: init at 1.10.27` for a cleaner history
