@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-skk: 5.1.7 -> 5.1.8
-Date: Tue, 28 Oct 2025 00:34:07 +0000
-Message-ID: <456339.patch.ae1161b787c1@nixpkgs.nixlore.dev>
-In-Reply-To: <456339@nixpkgs.nixlore.dev>
-References: <456339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: hardcode pname, meta.description values
+Date: Tue, 28 Oct 2025 00:36:22 +0000
+Message-ID: <456336.c3453938548@nixpkgs.nixlore.dev>
+In-Reply-To: <456336@nixpkgs.nixlore.dev>
+References: <456336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456339/commits/ae1161b787c14c400dfa0b9b8780f95403a72025
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456336#issuecomment-3453938548
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-index e85712781d50..46abbdf069bf 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-skk";
--  version = "5.1.7";
-+  version = "5.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = pname;
-     rev = version;
--    hash = "sha256-WMkcZSocanhWMn9kiWyB07jEW4x84G07kAYvn5heenc=";
-+    hash = "sha256-1omxT31hKe7gQ5BARJ+0tIp4RT5eM+Tjufd6s/PxBoY=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456336`
+Commit: [`49d586197cb81d249eb0cf09b43cb057bd5a14f8`](https://github.com/NixOS/nixpkgs/commit/49d586197cb81d249eb0cf09b43cb057bd5a14f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49d586197cb81d249eb0cf09b43cb057bd5a14f8..pull/456336/head))
+Merge: [`dfee6b1848fc90e468f874d363d747b936a312e1`](https://github.com/NixOS/nixpkgs/commit/dfee6b1848fc90e468f874d363d747b936a312e1)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18860086136
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
