@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.countryguess: 0.4.7 -> 0.4.8
-Date: Tue, 28 Oct 2025 06:30:34 +0000
-Message-ID: <456382.patch.9ad7b891c0dd@nixpkgs.nixlore.dev>
-In-Reply-To: <456382@nixpkgs.nixlore.dev>
-References: <456382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.12.0-unstable-2025-10-13
+Date: Tue, 28 Oct 2025 06:39:48 +0000
+Message-ID: <456277.rc2468101577@nixpkgs.nixlore.dev>
+In-Reply-To: <456277.rc2467821289@nixpkgs.nixlore.dev>
+References: <456277@nixpkgs.nixlore.dev> <456277.rc2467821289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456382/commits/9ad7b891c0dd541b69581a9dd3cad564aea17944
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456277#discussion_r2468101577
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/countryguess/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+> @@ -36,15 +36,28 @@ buildGoModule (finalAttrs: {
+>      set -e
+>    '';
+>  
+> +  preCheck = ''
+> +    # remove tests that require internet access
+> +    find -name net_test.go -exec rm '{}' \;
 
-diff --git a/pkgs/development/python-modules/countryguess/default.nix b/pkgs/development/python-modules/countryguess/default.nix
-index 3b9fb18d34d2..dab183ec48e7 100644
---- a/pkgs/development/python-modules/countryguess/default.nix
-+++ b/pkgs/development/python-modules/countryguess/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "countryguess";
--  version = "0.4.7";
-+  version = "0.4.8";
-   pyproject = true;
- 
-   src = fetchFromGitea {
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "plotski";
-     repo = "countryguess";
-     tag = "v${version}";
--    hash = "sha256-yZyEOFXwbaYAIDl6LoHkwoqlhVzqShY8ZXPasB6unQ8=";
-+    hash = "sha256-XP84p9zX9dKhNaTPLmSQrYdYmPjym+m3EZL5A8AbgfM=";
-   };
- 
-   build-system = [
+A bit weird to me as potential future tests may not use the name net_test.go.
