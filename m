@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou-plugins-juce: init at 0.1.0
-Date: Tue, 28 Oct 2025 12:57:59 +0000
-Message-ID: <456010.rc2469484403@nixpkgs.nixlore.dev>
-In-Reply-To: <456010.patch.f6e5f353191a@nixpkgs.nixlore.dev>
-References: <456010@nixpkgs.nixlore.dev> <456010.patch.f6e5f353191a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iaito: 6.0.0 -> 6.0.4
+Date: Tue, 28 Oct 2025 13:29:17 +0000
+Message-ID: <455606.merged.1761658157@nixpkgs.nixlore.dev>
+In-Reply-To: <455606@nixpkgs.nixlore.dev>
+References: <455606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456010#discussion_r2469484403
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455606
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix b/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/lib/vst3
-> +    ${lib.concatMapStringsSep "\n" (plugin: ''
-> +      cp -r ${plugin}_artefacts/Release/VST3/${plugin}.vst3 $out/lib/vst3/
-> +    '') finalAttrs.finalPackage.passthru.plugins}
-
-Just out of curiosity, why not `cp *.vst3 $out/lib/vst3` like in the other PR?
+Merged into master as 1059cf1722fe122d95a44a0158920f71790e579a.
