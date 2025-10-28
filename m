@@ -1,49 +1,64 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-appservice-irc: 3.0.5 -> 4.0.0
-Date: Tue, 28 Oct 2025 12:43:16 +0000
-Message-ID: <456443.patch.1258c5bef667@nixpkgs.nixlore.dev>
-In-Reply-To: <456443@nixpkgs.nixlore.dev>
-References: <456443@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.scim2-server: 0.1.7 -> 0.1.8
+Date: Tue, 28 Oct 2025 12:43:17 +0000
+Message-ID: <456442.patch.662384125630@nixpkgs.nixlore.dev>
+In-Reply-To: <456442@nixpkgs.nixlore.dev>
+References: <456442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456443/commits/1258c5bef6672a4f3b09a980319b05c1e29c5b34
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456442/commits/66238412563069b26f633bf79b0aea66a6e7d867
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/matrix-org/matrix-appservice-irc/compare/refs/tags/3.0.5...refs/tags/4.0.0
-
-Changelog: https://github.com/matrix-org/matrix-appservice-irc/releases/tag/4.0.0
-(cherry picked from commit 4e00b476f664a43b3bfd8c353493d7924843cfc1)
+Changelog: https://github.com/python-scim/scim2-server/releases/tag/0.1.8
 ---
- pkgs/by-name/ma/matrix-appservice-irc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/scim2-server/default.nix   | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matrix-appservice-irc/package.nix b/pkgs/by-name/ma/matrix-appservice-irc/package.nix
-index 51ad3bd89545..51eeeb22ff84 100644
---- a/pkgs/by-name/ma/matrix-appservice-irc/package.nix
-+++ b/pkgs/by-name/ma/matrix-appservice-irc/package.nix
-@@ -14,19 +14,19 @@
+diff --git a/pkgs/development/python-modules/scim2-server/default.nix b/pkgs/development/python-modules/scim2-server/default.nix
+index 4f5f468fb29b..540e9230b943 100644
+--- a/pkgs/development/python-modules/scim2-server/default.nix
++++ b/pkgs/development/python-modules/scim2-server/default.nix
+@@ -1,8 +1,8 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
+-  hatchling,
++  fetchFromGitHub,
++  uv-build,
+   scim2-filter-parser,
+   scim2-models,
+   werkzeug,
+@@ -13,17 +13,23 @@
  
- let
-   pname = "matrix-appservice-irc";
--  version = "3.0.5";
-+  version = "4.0.0";
+ buildPythonPackage rec {
+   pname = "scim2-server";
+-  version = "0.1.7";
++  version = "0.1.8";
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "matrix-appservice-irc";
-     tag = version;
--    hash = "sha256-R/Up4SNWl2AAaeyPJe6OOKFrwIOIvDw/guJxgBuZNC4=";
-+    hash = "sha256-bM1CUuFRBOg/4y50gI7ZLwnrbBU6pZlqyitTI2WeVsA=";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "scim2_server";
+-    hash = "sha256-nMS6vjMZ/Lyu0kiVH+IlmxZsuu7McY7AZS/xamfZSlk=";
++  src = fetchFromGitHub {
++    owner = "python-scim";
++    repo = "scim2-server";
++    tag = version;
++    hash = "sha256-7st/8KI8xWDkeUiID6TUKFdc2U8uFWe+xDUFbe9w22M=";
    };
  
-   yarnOfflineCache = fetchYarnDeps {
-     name = "${pname}-${version}-offline-cache";
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-EJJyGVM4WMVQFWcTjgKHvRFWn40sXNi/vg/bypJ1hMU=";
-+    hash = "sha256-JHSHhkfDGAra6Lq2QB5ngkLo1jR+vrWeux+LYORciZ8=";
-   };
+-  build-system = [ hatchling ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'uv_build>=0.8.9,<0.9.0' 'uv_build'
++  '';
++
++  build-system = [ uv-build ];
  
- in
+   dependencies = [
+     scim2-filter-parser
