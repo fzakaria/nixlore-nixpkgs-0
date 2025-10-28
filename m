@@ -1,29 +1,40 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou-plugins: init at 0.67.0
-Date: Tue, 28 Oct 2025 10:58:45 +0000
-Message-ID: <456155.rc2469060179@nixpkgs.nixlore.dev>
-In-Reply-To: <456155.patch.34cb8d1d0948@nixpkgs.nixlore.dev>
-References: <456155@nixpkgs.nixlore.dev> <456155.patch.34cb8d1d0948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] workflows/teams: style review
+Date: Tue, 28 Oct 2025 10:59:18 +0000
+Message-ID: <456424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456155#discussion_r2469060179
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456424
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uh/uhhyou-plugins/package.nix b/pkgs/by-name/uh/uhhyou-plugins/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    libXcursor
-> +    pango
-> +    gtkmm3
-> +    sqlite
-> +  ];
-> +
-> +  postPatch = ''
-> +    patch -p1 -d lib/vst3sdk/vstgui4/ < ${./cairographicscontext.patch}
+Addressed the part of my review of #450864, where the policy expects me to not comment, but do the work myself instead.
 
-Could you explain a bit more about this patch? Have you tried to contribute it upstream? If so, how were the responses? What problem does this patch resolves? Is this problem too specific for NixOS?
+## Things done
 
-Also, are you aware of the `stripLen`, `relative` arguments of `fetchpatch`? Maybe you could use them instaed and do use the `patches` argument to `mkDerivation`.
+- [x] Tested locally.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456424
+base-commit: e22b95cf14a32e3b65fb100840261784c9bab6aa
