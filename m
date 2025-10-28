@@ -1,55 +1,60 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicle-job: 0.3.0 -> 0.4.0
-Date: Tue, 28 Oct 2025 20:21:35 +0000
-Message-ID: <456570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-job: 0.3.0 -> 0.4.0
+Date: Tue, 28 Oct 2025 20:21:36 +0000
+Message-ID: <456570.patch.0b9949e9298d@nixpkgs.nixlore.dev>
+In-Reply-To: <456570@nixpkgs.nixlore.dev>
+References: <456570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456570/commits/0b9949e9298d705b88d830e8a5eab1c9d0ff26b6
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/tree/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ra/radicle-job/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456570
-base-commit: b709fce250c62327eaff3b86b6d32de79037ad94
+diff --git a/pkgs/by-name/ra/radicle-job/package.nix b/pkgs/by-name/ra/radicle-job/package.nix
+index 7e0200a3bd87..681a4295ec4e 100644
+--- a/pkgs/by-name/ra/radicle-job/package.nix
++++ b/pkgs/by-name/ra/radicle-job/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   rustPlatform,
+   fetchFromRadicle,
+-  fetchRadiclePatch,
+   radicle-node,
+   gitMinimal,
+   versionCheckHook,
+@@ -10,25 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-job";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromRadicle {
+     seed = "iris.radicle.xyz";
+     repo = "z2UcCU1LgMshWvXj6hXSDDrwB8q8M";
+     tag = "releases/v${finalAttrs.version}";
+-    hash = "sha256-6UrkKyIdSM5lSYNF/A3xIf3FGiM2pB/5s7F49jtn0KE=";
++    hash = "sha256-EGNs0IOJSp5SMJ3tdGCxIAN6hvVFwWWUmXoB914jw3k=";
+   };
+ 
+-  patches = [
+-    # https://app.radicle.xyz/nodes/rosa.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/patches/dac4fef89d07fe609dd5d3d75ea57f76f1cca3dc
+-    (fetchRadiclePatch {
+-      inherit (finalAttrs.src) seed repo;
+-      revision = "dac4fef89d07fe609dd5d3d75ea57f76f1cca3dc";
+-      hash = "sha256-oFUkiBIqAa/DWqlTZw0LzHbgK/uhWik8qbRcGcGpkDY=";
+-    })
+-  ];
+-
+-  cargoHash = "sha256-5GjLqs4ol7lUE96KwtE7W3lxL9H/A/0yDpiMDiLQDeY=";
++  cargoHash = "sha256-+DD2cGfxN0rmFhCazEuRiv3JfLXIC4FjaYHmugCmk+g=";
+ 
+   nativeCheckInputs = [
+     radicle-node
