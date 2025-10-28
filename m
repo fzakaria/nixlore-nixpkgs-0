@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gap: 4.14.0 -> 4.15.1
-Date: Mon, 27 Oct 2025 23:44:23 +0000
-Message-ID: <447048.merged.1761608663@nixpkgs.nixlore.dev>
-In-Reply-To: <447048@nixpkgs.nixlore.dev>
-References: <447048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: fix wrapGApp calls
+Date: Tue, 28 Oct 2025 20:11:43 +0000
+Message-ID: <446925.merged.1761682303@nixpkgs.nixlore.dev>
+In-Reply-To: <446925@nixpkgs.nixlore.dev>
+References: <446925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447048
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446925
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d6d0d5831536839ae92717e4c184e92e66f23e5.
+Merged into master as 818e52ff9d56afec617a20aa21d43a44d7e0ec57.
