@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wilhelmines" <wilhelmines@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] maintainers/github-teams.json: Automated sync
-Date: Tue, 28 Oct 2025 16:27:09 +0000
-Message-ID: <456486.merged.1761668829@nixpkgs.nixlore.dev>
-In-Reply-To: <456486@nixpkgs.nixlore.dev>
-References: <456486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 1.1.0 -> 2.0.1
+Date: Tue, 28 Oct 2025 16:27:58 +0000
+Message-ID: <456478.c3457389810@nixpkgs.nixlore.dev>
+In-Reply-To: <456478@nixpkgs.nixlore.dev>
+References: <456478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456486
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456478#issuecomment-3457389810
+X-GitHub-Login: wilhelmines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b9818ed4cba12d56bd106491fc84af3c12e22778.
+@NixOS/nixpkgs-merge-bot merge
