@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: remove wrapGAppsHook3 from darwin deps
-Date: Tue, 28 Oct 2025 12:54:15 +0000
-Message-ID: <455892.merged.1761656055@nixpkgs.nixlore.dev>
-In-Reply-To: <455892@nixpkgs.nixlore.dev>
-References: <455892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou-plugins-juce: init at 0.1.0
+Date: Tue, 28 Oct 2025 12:57:59 +0000
+Message-ID: <456010.rc2469484403@nixpkgs.nixlore.dev>
+In-Reply-To: <456010.patch.f6e5f353191a@nixpkgs.nixlore.dev>
+References: <456010@nixpkgs.nixlore.dev> <456010.patch.f6e5f353191a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455892
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456010#discussion_r2469484403
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0248d42d5d4ded6b73337be8f6b77b813115867.
+> diff --git a/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix b/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/lib/vst3
+> +    ${lib.concatMapStringsSep "\n" (plugin: ''
+> +      cp -r ${plugin}_artefacts/Release/VST3/${plugin}.vst3 $out/lib/vst3/
+> +    '') finalAttrs.finalPackage.passthru.plugins}
+
+Just out of curiosity, why not `cp *.vst3 $out/lib/vst3` like in the other PR?
