@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn: support more CUDA and cuDNN releases
-Date: Tue, 28 Oct 2025 23:24:58 +0000
-Message-ID: <456612.merged.1761693898@nixpkgs.nixlore.dev>
-In-Reply-To: <456612@nixpkgs.nixlore.dev>
-References: <456612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: 7.2 -> 7.3
+Date: Tue, 28 Oct 2025 23:25:34 +0000
+Message-ID: <456604.c3458961528@nixpkgs.nixlore.dev>
+In-Reply-To: <456604@nixpkgs.nixlore.dev>
+References: <456604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456612
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456604#issuecomment-3458961528
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e7ababe253edcfe77e728c2fdcc1f21b62436de.
+@ofborg build squid squid.tests
