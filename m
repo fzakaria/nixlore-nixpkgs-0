@@ -1,15 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] darwin-maintainers team members missing maintainers entries
-Date: Tue, 28 Oct 2025 16:29:55 +0000
-Message-ID: <456430.c3457397858@nixpkgs.nixlore.dev>
-In-Reply-To: <456430@nixpkgs.nixlore.dev>
-References: <456430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeebsd: Fix cross compilation
+Date: Tue, 28 Oct 2025 16:30:53 +0000
+Message-ID: <456250.c3457402228@nixpkgs.nixlore.dev>
+In-Reply-To: <456250@nixpkgs.nixlore.dev>
+References: <456250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456430#issuecomment-3457397858
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456250#issuecomment-3457402228
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We generally expect entries in the maintainers list to maintain at least one package or module, but not every `@NixOS/darwin-maintainers` member does. Since this is not a team that really makes sense to list as a package maintainer (see https://github.com/NixOS/nixpkgs/issues/456365#issuecomment-3457389963), I am not sure this is actionable.
+I suppose that unknown-attributes warning could be disabled, I am continuing on with this warning disabled in libthr
+
+Ah OK, so I also hit the same problem in rtld-elf too
+
+```
+--- rtld.o ---
+rtld.c:333:17: error: unknown attribute '__nonstring__' ignored [-Werror,-Wunknown-attributes]
+  333 |         __attribute__((__nonstring__)) static const char rtld_utrace_sig[RTLD_UTRACE_SIG_SZ] = RTLD_UTRACE_SIG;
+      |                        ^~~~~~~~~~~~~
+```
+
+I will also try disabling this warning and continuing on, see how far I get
