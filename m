@@ -1,15 +1,15 @@
-From: "sebimarkgraf" <sebimarkgraf@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-sort-derives: init at 0.12.0
-Date: Tue, 28 Oct 2025 15:08:33 +0000
-Message-ID: <456417.c3456975111@nixpkgs.nixlore.dev>
-In-Reply-To: <456417@nixpkgs.nixlore.dev>
-References: <456417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/team: Prefix PR branch with create-pull-request
+Date: Tue, 28 Oct 2025 15:09:07 +0000
+Message-ID: <456335.c3456978654@nixpkgs.nixlore.dev>
+In-Reply-To: <456335@nixpkgs.nixlore.dev>
+References: <456335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456417#issuecomment-3456975111
-X-GitHub-Login: sebimarkgraf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456335#issuecomment-3456978654
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hash and version now fixed
+Cherry-picked that commit into the backport PR as well.
