@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] multipath-tools: 0.12.0 -> 0.13.0
-Date: Tue, 28 Oct 2025 00:49:07 +0000
-Message-ID: <456340.patch.2f3133f311c7@nixpkgs.nixlore.dev>
-In-Reply-To: <456340@nixpkgs.nixlore.dev>
-References: <456340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Reverted] First-class GitHub team reviews
+Date: Tue, 28 Oct 2025 00:53:40 +0000
+Message-ID: <456341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456340/commits/2f3133f311c7324641caac6d1731f900b5618c91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456341
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/multipath-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> [!Note]
+> This one was reverted in https://github.com/NixOS/nixpkgs/pull/456391
+> New PR: https://github.com/NixOS/nixpkgs/pull/456481
 
-diff --git a/pkgs/by-name/mu/multipath-tools/package.nix b/pkgs/by-name/mu/multipath-tools/package.nix
-index 39d5fc289a3d..ae52507b8464 100644
---- a/pkgs/by-name/mu/multipath-tools/package.nix
-+++ b/pkgs/by-name/mu/multipath-tools/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "multipath-tools";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "opensvc";
-     repo = "multipath-tools";
-     tag = finalAttrs.version;
--    hash = "sha256-Jeiy1bM7vuy2+r/0W1nAhgsncyV6QHdlV55aepAxHAg=";
-+    hash = "sha256-FlmcZNi19ajAVTwHSNgS5jEsHUk8vHyzuFfxgN+WSxQ=";
-   };
- 
-   nativeBuildInputs = [
+This changes automation to request reviews from listed GitHub teams instead of their individual members when possible, allowing the team maintainers to make use of GitHub's advanced [code review settings](https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team) and making the `team-review-requested:NixOS/someTeam` PR filter more useful.
+
+This applies for:
+- `lib.teams` that are listed as a package maintainer using the new `meta.teams` (thanks to https://github.com/NixOS/nixpkgs/pull/394797), with `lib.teams.*.github` being set to the matching GitHub team:
+  ```nix
+  meta = {
+    teams = with lib.teams; [ someTeam ];
+  };
+  ```
+- GitHub teams that are listed as a code owner in [`ci/OWNERS`](https://github.com/NixOS/nixpkgs/blob/master/ci/OWNERS):
+  ```CODEOWNER
+  someFile @NixOS/someTeam
+  ```
+
+This pretty much implements https://github.com/NixOS/nixpkgs/issues/447514 after the preparatory work of https://github.com/NixOS/nixpkgs/pull/449986 and https://github.com/NixOS/nixpkgs/pull/450864.
+
+## Things done
+
+- [~] Fully tested -> Almost, I can't replicate the PR comparison check in my repo anymore, but all individual scripts are tested
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456341
+base-commit: fa374cfff06cc2dfc4ccb33db4497c168fd92012
