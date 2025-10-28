@@ -1,20 +1,23 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama-vulkan: init package
-Date: Tue, 28 Oct 2025 14:40:14 +0000
-Message-ID: <456459.c3456845545@nixpkgs.nixlore.dev>
-In-Reply-To: <456459@nixpkgs.nixlore.dev>
-References: <456459@nixpkgs.nixlore.dev>
+Subject: python3Packages.bleak: enable darwin build
+Date: Tue, 28 Oct 2025 14:40:15 +0000
+Message-ID: <456469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456459#issuecomment-3456845545
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456469
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still cant find it :/
+Currently python3Packages.bleak build is enabled only on Linux, but it could work on Darwin too.
 
-https://github.com/user-attachments/assets/22cf182e-b0ef-432b-ae3d-ab8edccd5dbb
-https://github.com/user-attachments/assets/50cd4e88-ebd3-4990-b7be-76224bba43f2
+We would need to package the following missing Python packages:
 
-but build dont fail ?!? ...
+```
+pyobjc-framework-CoreBluetooth
+pyobjc-framework-libdispatch
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456469
