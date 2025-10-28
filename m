@@ -1,54 +1,25 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcompris: fix private Qt6 targets search for Qt 6.10
-Date: Tue, 28 Oct 2025 10:32:30 +0000
-Message-ID: <456421.patch.e9cd95786544@nixpkgs.nixlore.dev>
-In-Reply-To: <456421@nixpkgs.nixlore.dev>
-References: <456421@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] [25.05] lib.teams: Sync from GitHub (members/shortName/scope)
+Date: Tue, 28 Oct 2025 10:34:54 +0000
+Message-ID: <456422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456421/commits/e9cd95786544873c69db3b31f40e29b628ebe7ea
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix https://hydra.nixos.org/build/311320100/log/tail
-```
-CMake Error at src/core/CMakeLists.txt:112 (target_link_libraries):
-  Target "gcompris-qt" links to:
+Backports:
+- Part of #454805
+- Part of #421885
+- Part of #448246
+- #444703
+- #449986
+- #450864
+- #456424
+- #456335
 
-    Qt6::CorePrivate
-
-  but the target was not found.  Possible reasons include:
-
-    * There is a typo in the target name.
-    * A find_package call is missing for an IMPORTED target.
-    * An ALIAS target is missing.
-```
 ---
- pkgs/by-name/gc/gcompris/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gc/gcompris/package.nix b/pkgs/by-name/gc/gcompris/package.nix
-index df8f4c6e90f1..438f28ca1425 100644
---- a/pkgs/by-name/gc/gcompris/package.nix
-+++ b/pkgs/by-name/gc/gcompris/package.nix
-@@ -18,11 +18,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Y23pFov1/WKPrwYYRfGI8sOF0tp/ksSwRJE5zmxtoSo=";
-   };
- 
--  # fix concatenation of absolute paths like
--  # /nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/bin/..//nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/share/gcompris-qt/rcc/core.rcc
-   postPatch = ''
-+    # fix concatenation of absolute paths like
-+    # /nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/bin/..//nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/share/gcompris-qt/rcc/core.rcc
-     substituteInPlace src/core/config.h.in  --replace-fail \
-       "../@_data_dest_dir@" "../share/gcompris-qt"
-+
-+    # Fix private Qt6 targets search for Qt 6.10
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "set(QT_COMPONENTS Qml Quick Gui Multimedia Core Svg Network LinguistTools Sensors QuickControls2 QuickTemplates2 Charts Widgets QmlWorkerScript)" \
-+      "set(QT_COMPONENTS Qml Quick Gui Multimedia Core Svg Network LinguistTools Sensors QuickControls2 QuickTemplates2 Charts Widgets QmlWorkerScript CorePrivate QuickControls2BasicPrivate WaylandClientPrivate)"
-   '';
- 
-   cmakeFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/456422
+base-commit: fe2d2a928f27692f0a3602aaa7a7a92b7f7fa8d1
