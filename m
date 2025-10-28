@@ -1,18 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.mingwW64.cairo
-Date: Tue, 28 Oct 2025 21:27:27 +0000
-Message-ID: <456516.c3458553402@nixpkgs.nixlore.dev>
-In-Reply-To: <456516@nixpkgs.nixlore.dev>
-References: <456516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nsight_systems: patchShebangs on all files (fixes #445783)
+Date: Tue, 28 Oct 2025 21:29:27 +0000
+Message-ID: <456514.r3390871324@nixpkgs.nixlore.dev>
+In-Reply-To: <456514@nixpkgs.nixlore.dev>
+References: <456514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456516#issuecomment-3458553402
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456514#pullrequestreview-3390871324
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed a trivial eval fix:
-- https://github.com/NixOS/nixpkgs/pull/456589
+Approved.
 
-With it applied it look s more like it never worked: `x86_64-windows` is unsupported platform and a bunch of dependencies break when target `windows`.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
