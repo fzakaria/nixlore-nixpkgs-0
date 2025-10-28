@@ -1,201 +1,243 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ci/request-reviews/request-reviewers.sh: First-class team support
-Date: Tue, 28 Oct 2025 00:53:41 +0000
-Message-ID: <456341.patch.dabc1fab6e55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] workflows/reviewers: First-class team package maintainer review requests
+Date: Tue, 28 Oct 2025 00:53:42 +0000
+Message-ID: <456341.patch.e6c822f51f5f@nixpkgs.nixlore.dev>
 In-Reply-To: <456341@nixpkgs.nixlore.dev>
 References: <456341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456341/commits/dabc1fab6e55e67f3afd564eadff5a9b11aa83a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456341/commits/e6c822f51f5f24479de38d1c0cd6a00516b401e9
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Alexander Bantyev <alexander.bantyev@tweag.io>
 ---
- ci/request-reviews/request-reviewers.sh | 136 +++++++++++++++++++-----
- 1 file changed, 109 insertions(+), 27 deletions(-)
+ .github/workflows/reviewers.yml               | 11 ++--
+ ci/eval/compare/default.nix                   |  9 +++-
+ ci/eval/compare/maintainers.nix               | 52 ++++++++++++++-----
+ ci/request-reviews/default.nix                |  2 +
+ .../request-maintainers-reviews.sh            | 39 ++++++++++++++
+ pkgs/stdenv/generic/check-meta.nix            |  5 ++
+ 6 files changed, 94 insertions(+), 24 deletions(-)
+ create mode 100755 ci/request-reviews/request-maintainers-reviews.sh
 
-diff --git a/ci/request-reviews/request-reviewers.sh b/ci/request-reviews/request-reviewers.sh
-index 1c105e385d28..23ad13819f11 100755
---- a/ci/request-reviews/request-reviewers.sh
-+++ b/ci/request-reviews/request-reviewers.sh
-@@ -1,8 +1,16 @@
- #!/usr/bin/env bash
+diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
+index 6d23e1dde9b7..57f91c0f2f10 100644
+--- a/.github/workflows/reviewers.yml
++++ b/.github/workflows/reviewers.yml
+@@ -146,19 +146,14 @@ jobs:
+       - name: Requesting maintainer reviews
+         if: ${{ steps.app-token.outputs.token }}
+         env:
+-          GH_TOKEN: ${{ github.token }}
+-          APP_GH_TOKEN: ${{ steps.app-token.outputs.token }}
++          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+           REPOSITORY: ${{ github.repository }}
++          ORG_ID: ${{ github.repository_owner_id }}
+           NUMBER: ${{ github.event.number }}
+           AUTHOR: ${{ github.event.pull_request.user.login }}
+           # Don't request reviewers on draft PRs
+           DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}
+-        run: |
+-          # maintainers.json contains GitHub IDs. Look up handles to request reviews from.
+-          # There appears to be no API to request reviews based on GitHub IDs
+-          jq -r 'keys[]' comparison/maintainers.json \
+-            | while read -r id; do gh api /user/"$id" --jq .login; done \
+-            | GH_TOKEN="$APP_GH_TOKEN" result/bin/request-reviewers.sh "$REPOSITORY" "$NUMBER" "$AUTHOR"
++        run: result/bin/request-maintainers-reviews.sh "$ORG_ID" "$REPOSITORY" "$NUMBER" "$AUTHOR" comparison
  
--# Request reviewers for a PR, reading line-separated usernames on stdin,
-+# Request reviewers for a PR, reading line-separated usernames/teams on stdin,
- # filtering for valid reviewers before using the API endpoint to request reviews:
- # https://docs.github.com/en/rest/pulls/review-requests?apiVersion=2022-11-28#request-reviewers-for-a-pull-request
-+#
-+# Example:
-+#   $ request-reviewers.sh NixOS/nixpkgs 123456 someUser <<-EOF
-+#   someUser
-+#   anotherUser
-+#   NixOS/someTeam
-+#   NixOS/anotherTeam
-+#   EOF
+       - name: Log current API rate limits (app-token)
+         if: ${{ steps.app-token.outputs.token }}
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index d0820618a0a0..19e8ce72c5d8 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -179,8 +179,12 @@ runCommand "compare"
+       jq
+       cmp-stats
+     ];
+-    maintainers = builtins.toJSON maintainers;
+-    passAsFile = [ "maintainers" ];
++    maintainers = builtins.toJSON maintainers.users;
++    teams = builtins.toJSON maintainers.teams;
++    passAsFile = [
++      "maintainers"
++      "teams"
++    ];
+   }
+   ''
+     mkdir $out
+@@ -223,4 +227,5 @@ runCommand "compare"
+     fi
  
- set -euo pipefail
+     cp "$maintainersPath" "$out/maintainers.json"
++    cp "$teamsPath" "$out/teams.json"
+   ''
+diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+index 9f19a4c382eb..bacf112ffe90 100644
+--- a/ci/eval/compare/maintainers.nix
++++ b/ci/eval/compare/maintainers.nix
+@@ -51,15 +51,16 @@ let
+         # updates to .json files.
+         # TODO: Support by-name package sets.
+         filenames = lib.optional (lib.length path == 1) "pkgs/by-name/${sharded (lib.head path)}/";
+-        # TODO: Refactor this so we can ping entire teams instead of the individual members.
+-        # Note that this will require keeping track of GH team IDs in "maintainers/teams.nix".
+-        maintainers = package.meta.maintainers or [ ];
++        # meta.maintainers also contains all individual team members.
++        # We only want to ping individuals if they're added individually as maintainers, not via teams.
++        maintainers = package.meta.nonTeamMaintainers or [ ];
++        teams = package.meta.teams or [ ];
+       }
+     ))
+     # No need to match up packages without maintainers with their files.
+     # This also filters out attributes where `packge = null`, which is the
+     # case for libintl, for example.
+-    (lib.filter (pkg: pkg.maintainers != [ ]))
++    (lib.filter (pkg: pkg.maintainers != [ ] || pkg.teams != [ ]))
+   ];
  
-@@ -30,59 +38,133 @@ baseRepo=$1
- prNumber=$2
- prAuthor=$3
+   relevantFilenames =
+@@ -94,20 +95,43 @@ let
  
-+org="${baseRepo%/*}"
-+repo="${baseRepo#*/}"
+   attrsWithModifiedFiles = lib.filter (pkg: anyMatchingFiles pkg.filenames) attrsWithFilenames;
+ 
+-  listToPing = lib.concatMap (
++  userPings =
+     pkg:
+     map (maintainer: {
+-      id = maintainer.githubId;
+-      inherit (maintainer) github;
++      type = "user";
++      user = toString maintainer.githubId;
+       packageName = pkg.name;
+-      dueToFiles = pkg.filenames;
+-    }) pkg.maintainers
++    });
 +
- tmp=$(mktemp -d)
- trap 'rm -rf "$tmp"' exit
- 
--declare -A users=()
-+declare -A users=() teams=()
-+
- while read -r handle && [[ -n "$handle" ]]; do
--    users[${handle,,}]=
-+    if [[ "$handle" =~ (.*)/(.*) ]]; then
-+        if [[ "${BASH_REMATCH[1]}" != "$org" ]]; then
-+            log "Team $handle is not part of the $org org, ignoring"
-+        else
-+            teams[${BASH_REMATCH[2],,}]=
-+        fi
++  teamPings =
++    pkg: team:
++    if team ? github then
++      [
++        {
++          type = "team";
++          team = toString team.githubId;
++          packageName = pkg.name;
++        }
++      ]
 +    else
-+        users[${handle,,}]=
-+    fi
- done
- 
-+log "Checking users: ${!users[*]}"
-+log "Checking teams: ${!teams[*]}"
++      userPings pkg team.members;
 +
- # Cannot request a review from the author
- if [[ -v users[${prAuthor,,}] ]]; then
--    log "One or more files are owned by the PR author, ignoring"
-+    log "Avoiding review request for PR author $prAuthor"
-     unset 'users[${prAuthor,,}]'
- fi
++  maintainersToPing = lib.concatMap (
++    pkg: userPings pkg pkg.maintainers ++ lib.concatMap (teamPings pkg) pkg.teams
+   ) attrsWithModifiedFiles;
  
--gh api \
--    -H "Accept: application/vnd.github+json" \
--    -H "X-GitHub-Api-Version: 2022-11-28" \
--    "/repos/$baseRepo/pulls/$prNumber/reviews" \
--    --jq '.[].user.login' > "$tmp/already-reviewed-by"
-+# And we don't want to rerequest reviews from people or teams who already reviewed
-+log -e "Checking if users/teams have already reviewed the PR"
-+
-+# shellcheck disable=SC2016
-+# A graphql query to get all reviewers of a PR, including both users and teams
-+# on behalf of which a review was done.
-+# The REST API doesn't have an end-point for figuring out the on-behalfness of reviews
-+all_reviewers_query='
-+query($owner: String!, $repo: String!, $pr: Int!, $endCursor: String) {
-+  repository(owner: $owner, name: $repo) {
-+    pullRequest(number: $pr) {
-+      reviews(first: 100, after: $endCursor) {
-+        nodes {
-+          author {
-+            login
-+          }
-+          onBehalfOf(first: 100) {
-+            nodes {
-+              slug
-+            }
-+          }
-+        }
-+        pageInfo {
-+          hasNextPage
-+          endCursor
-+        }
-+      }
-+    }
-+  }
+-  byMaintainer = lib.groupBy (ping: toString ping.id) listToPing;
++  byType = lib.groupBy (ping: ping.type) maintainersToPing;
+ 
+-  packagesPerMaintainer = lib.mapAttrs (
+-    maintainer: packages: map (pkg: pkg.packageName) packages
+-  ) byMaintainer;
++  byUser = lib.pipe (byType.user or [ ]) [
++    (lib.groupBy (ping: ping.user))
++    (lib.mapAttrs (_user: lib.map (pkg: pkg.packageName)))
++  ];
++  byTeam = lib.pipe (byType.team or [ ]) [
++    (lib.groupBy (ping: ping.team))
++    (lib.mapAttrs (_team: lib.map (pkg: pkg.packageName)))
++  ];
+ in
+-packagesPerMaintainer
++{
++  users = byUser;
++  teams = byTeam;
 +}
-+'
- 
--# And we don't want to rerequest reviews from people who already reviewed
--while read -r user; do
-+gh api graphql \
-+    -H "Accept: application/vnd.github+json" \
-+    --paginate \
-+    -f query="$all_reviewers_query" \
-+    -F owner="$org" \
-+    -F repo="$repo" \
-+    -F pr="$prNumber" \
-+    > "$tmp/already-reviewed-by-response"
+diff --git a/ci/request-reviews/default.nix b/ci/request-reviews/default.nix
+index 075ff52fd564..2ebc34738a5d 100644
+--- a/ci/request-reviews/default.nix
++++ b/ci/request-reviews/default.nix
+@@ -17,6 +17,7 @@ stdenvNoCC.mkDerivation {
+       ./get-code-owners.sh
+       ./request-reviewers.sh
+       ./request-code-owner-reviews.sh
++      ./request-maintainers-reviews.sh
+     ];
+   };
+   nativeBuildInputs = [ makeWrapper ];
+@@ -26,6 +27,7 @@ stdenvNoCC.mkDerivation {
+     for bin in *.sh; do
+       mv "$bin" "$out/bin"
+       wrapProgram "$out/bin/$bin" \
++        --set PAGER cat \
+         --set PATH ${
+           lib.makeBinPath [
+             coreutils
+diff --git a/ci/request-reviews/request-maintainers-reviews.sh b/ci/request-reviews/request-maintainers-reviews.sh
+new file mode 100755
+index 000000000000..b49f4e29fcc6
+--- /dev/null
++++ b/ci/request-reviews/request-maintainers-reviews.sh
+@@ -0,0 +1,39 @@
++#!/usr/bin/env bash
 +
-+readarray -t userReviewers < <(jq -r '.data.repository.pullRequest.reviews.nodes[].author.login' "$tmp/already-reviewed-by-response")
-+log "PR is already reviewed by these users: ${userReviewers[*]}"
-+for user in "${userReviewers[@]}"; do
-     if [[ -v users[${user,,}] ]]; then
--        log "User $user is a potential reviewer, but has already left a review, ignoring"
-+        log "Avoiding review request for user $user, who has already left a review"
-         unset 'users[${user,,}]'
-     fi
--done < "$tmp/already-reviewed-by"
-+done
++# Requests maintainer reviews for a PR
 +
-+readarray -t teamReviewers < <(jq -r '.data.repository.pullRequest.reviews.nodes[].onBehalfOf.nodes[].slug' "$tmp/already-reviewed-by-response")
-+log "PR is already reviewed by these teams: ${teamReviewers[*]}"
-+for team in "${teamReviewers[@]}"; do
-+    if [[ -v teams[${team,,}] ]]; then
-+        log "Avoiding review request for team $team, who has already left a review"
-+        unset 'teams[${team,,}]'
-+    fi
-+done
++set -euo pipefail
++SCRIPT_DIR=$(dirname "$0")
 +
-+log -e "Checking that all users/teams can be requested for review"
- 
- for user in "${!users[@]}"; do
--    if ! gh api \
--        -H "Accept: application/vnd.github+json" \
--        -H "X-GitHub-Api-Version: 2022-11-28" \
--        "/repos/$baseRepo/collaborators/$user" >&2; then
--        log "User $user is not a repository collaborator, probably missed the automated invite to the maintainers team (see <https://github.com/NixOS/nixpkgs/issues/234293>), ignoring"
-+    if ! gh api "/repos/$baseRepo/collaborators/$user" >&2; then
-+        log "User $user cannot be requested for review because they don't exist or are not a repository collaborator, ignoring. Probably missed the automated invite to the maintainers team (see <https://github.com/NixOS/nixpkgs/issues/234293>)"
-         unset 'users[$user]'
-     fi
- done
-+for team in "${!teams[@]}"; do
-+    if ! gh api "/orgs/$org/teams/$team/repos/$baseRepo" >&2; then
-+        log "Team $team cannot be requested for review because it doesn't exist or has no repository permissions, ignoring. Probably wasn't added to the nixpkgs-maintainers team (see https://github.com/NixOS/nixpkgs/tree/master/maintainers#maintainer-teams)"
-+        unset 'teams[$team]'
-+    fi
-+done
- 
--if [[ "${#users[@]}" -gt 10 ]]; then
--    log "Too many reviewers (${!users[*]}), skipping review requests"
-+log "Would request reviews from users: ${!users[*]}"
-+log "Would request reviews from teams: ${!teams[*]}"
++if (( $# < 5 )); then
++    echo >&2 "Usage: $0 ORG_ID GITHUB_REPO PR_NUMBER AUTHOR COMPARISON_PATH"
++    exit 1
++fi
++orgId=$1
++baseRepo=$2
++prNumber=$3
++prAuthor=$4
++comparisonPath=$5
 +
-+if (( ${#users[@]} + ${#teams[@]} > 10 )); then
-+    log "Too many reviewers (users: ${!users[*]}, teams: ${!teams[*]}), skipping review requests"
-     exit 0
- fi
++org="${baseRepo%/*}"
++
++# maintainers.json/teams.json contains GitHub IDs. Look up handles to request reviews from.
++# There appears to be no API to request reviews based on IDs
++{
++  jq -r 'keys[]' "$comparisonPath"/maintainers.json \
++    | while read -r id; do
++      if login=$(gh api /user/"$id" --jq .login); then
++        echo "$login"
++      else
++        echo >&2 "Skipping user with id $id: $login"
++      fi
++    done
++  jq -r 'keys[]' "$comparisonPath"/teams.json \
++    | while read -r id; do
++      if slug=$(gh api /organizations/"$orgId"/team/"$id" --jq .slug); then
++        echo "$org/$slug"
++      else
++        echo >&2 "Skipping team with id $id: $slug"
++      fi
++    done
++} | "$SCRIPT_DIR"/request-reviewers.sh "$baseRepo" "$prNumber" "$prAuthor"
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index c59e92e114ea..47174c6f21ec 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -397,6 +397,7 @@ let
+         ];
+       sourceProvenance = listOf attrs;
+       maintainers = listOf (attrsOf any); # TODO use the maintainer type from lib/tests/maintainer-module.nix
++      nonTeamMaintainers = listOf (attrsOf any); # TODO use the maintainer type from lib/tests/maintainer-module.nix
+       teams = listOf (attrsOf any); # TODO similar to maintainers, use a teams type
+       priority = int;
+       pkgConfigModules = listOf str;
+@@ -670,6 +671,10 @@ let
+       maintainers =
+         attrs.meta.maintainers or [ ] ++ concatMap (team: team.members or [ ]) attrs.meta.teams or [ ];
  
- for user in "${!users[@]}"; do
--    log "Requesting review from: $user"
-+    log "Requesting review from user $user"
-+    if ! response=$(effect gh api \
-+            --method POST \
-+            "/repos/$baseRepo/pulls/$prNumber/requested_reviewers" \
-+            -f "reviewers[]=$user"); then
-+        log "Failed to request review from user $user: $response"
-+    fi
-+done
- 
--    if ! response=$(jq -n --arg user "$user" '{ reviewers: [ $user ] }' | \
--        effect gh api \
-+for team in "${!teams[@]}"; do
-+    log "Requesting review from team $team"
-+    if ! response=$(effect gh api \
-             --method POST \
--            -H "Accept: application/vnd.github+json" \
--            -H "X-GitHub-Api-Version: 2022-11-28" \
-             "/repos/$baseRepo/pulls/$prNumber/requested_reviewers" \
--            --input -); then
--        log "Failed to request review from $user: $response"
-+            -f "team_reviewers[]=$team"); then
-+        log "Failed to request review from team $team: $response"
-     fi
- done
++      # Needed for CI to be able to avoid requesting reviews from individual
++      # team members
++      nonTeamMaintainers = attrs.meta.maintainers or [ ];
++
+       identifiers =
+         let
+           # nix-env writes a warning for each derivation that has null in its meta values, so
