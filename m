@@ -1,51 +1,52 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] lib.teams: Remove unused teams
-Date: Tue, 28 Oct 2025 10:35:06 +0000
-Message-ID: <456422.patch.2bf8058fbe59@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] lib.teams: Remove dummy Nixpkgs committers team and hardcode into feature freeze script
+Date: Tue, 28 Oct 2025 10:35:07 +0000
+Message-ID: <456422.patch.cfacfa09f121@nixpkgs.nixlore.dev>
 In-Reply-To: <456422@nixpkgs.nixlore.dev>
 References: <456422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/2bf8058fbe59729809198038e246045c31b193df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/cfacfa09f1210059c968956dfd4c82d7abb9c5dd
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f3f9a335b5496ff8268258ea92e2093f1d5e5807)
----
- maintainers/team-list.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+There's no reason this needs to be exposed under `lib.teams`
 
+(cherry picked from commit 7ff3f688eef44651c0dc3cd9a30e73b79699a641)
+---
+ maintainers/scripts/feature-freeze-teams.pl | 2 ++
+ maintainers/team-list.nix                   | 9 ---------
+ 2 files changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/maintainers/scripts/feature-freeze-teams.pl b/maintainers/scripts/feature-freeze-teams.pl
+index 2854eca5655b..4b1dd409b794 100755
+--- a/maintainers/scripts/feature-freeze-teams.pl
++++ b/maintainers/scripts/feature-freeze-teams.pl
+@@ -75,3 +75,5 @@ while (my ($team_nix_key, $team_config) = each %{$data}) {
+ 
+     print {*STDOUT} "\n";
+ }
++
++print {*STDOUT} "Everyone else: \@NixOS/nixpkgs-committers\n";
 diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 5269c8b28e73..fcc1646c554a 100644
+index fcc1646c554a..e17dd5386d99 100644
 --- a/maintainers/team-list.nix
 +++ b/maintainers/team-list.nix
-@@ -1105,13 +1105,6 @@ with lib.maintainers;
-     shortName = "Red Code Labs";
+@@ -389,15 +389,6 @@ with lib.maintainers;
+     enableFeatureFreezePing = true;
    };
  
--  release = {
+-  # Dummy group for the "everyone else" section
+-  feature-freeze-everyone-else = {
 -    members = [ ];
--    github = "nixos-release-managers";
--    scope = "Manage the current nixpkgs/NixOS release.";
--    shortName = "Release";
--  };
--
-   rocm = {
-     members = [
-       Flakebi
-@@ -1124,13 +1117,6 @@ with lib.maintainers;
-     shortName = "ROCm";
-   };
- 
--  ruby = {
--    members = [ ];
--    scope = "Maintain the Ruby interpreter and related packages.";
--    shortName = "Ruby";
+-    github = "nixpkgs-committers";
+-    scope = "Dummy team for the #everyone else' section during feture freezes, not to be used as package maintainers!";
+-    shortName = "Everyone else";
 -    enableFeatureFreezePing = true;
 -  };
 -
-   rust = {
+   flutter = {
      members = [
-       figsoda
+       mkg20001
