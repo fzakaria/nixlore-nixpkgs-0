@@ -1,38 +1,97 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "cherryblossom000" <cherryblossom000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_latest-libre: 19835 -> 19872
-Date: Tue, 28 Oct 2025 13:53:12 +0000
-Message-ID: <456460.patch.006181fa92b6@nixpkgs.nixlore.dev>
-In-Reply-To: <456460@nixpkgs.nixlore.dev>
-References: <456460@nixpkgs.nixlore.dev>
+Subject: Build failure: zbar
+Date: Tue, 28 Oct 2025 13:53:48 +0000
+Message-ID: <456461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456460/commits/006181fa92b69e79fb7f90522f8b362d19c3d4d1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456461
+X-GitHub-Login: cherryblossom000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There doesn't appear to be any changelogs possible for these scripts. Sad.
+### Nixpkgs version
 
-Running `nix-build -A nixosTests.kernel-generic.linux_libre` succeeds.
+- Unstable (25.11)
 
-(cherry picked from commit 9360f6151ef1cdda0aad0117a1c2356dcf4f3311)
+### Steps to reproduce
+
+Build zbar on aarch64-darwin (or [x86_64-darwin which also fails on Hydra](https://hydra.nixos.org/build/310232765))
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/310232763
+
+### Relevant log output
+
+```console
+> ======================================================================
+> FAIL: runTest (__main__.BuiltinTestCase.runTest)
+> /private/tmp/nix-build-zbar-0.23.93.drv-0/source/examples/ean-13.png
+> ----------------------------------------------------------------------
+> Traceback (most recent call last):
+>   File "/private/tmp/nix-build-zbar-0.23.93.drv-0/source/test/barcodetest.py", line 171, in runTest
+>     actual = run_zbarimg((expect.get('href'),))
+>   File "/private/tmp/nix-build-zbar-0.23.93.drv-0/source/test/barcodetest.py", line 139, in run_zbarimg
+>     assert rc in (0, 4), \
+>            ^^^^^^^^^^^^
+> AssertionError: zbarimg returned error status (-11):
+>
+>
+>
+> ----------------------------------------------------------------------
+> Ran 1 test in 37.493s
+>
+> FAILED (failures=1)
+> make[3]: *** [Makefile:2531: check-images-py] Error 1
+> make[3]: Leaving directory '/private/tmp/nix-build-zbar-0.23.93.drv-0/source'
+> make[2]: *** [Makefile:2217: check-am] Error 2
+> make[2]: Leaving directory '/private/tmp/nix-build-zbar-0.23.93.drv-0/source'
+> make[1]: *** [Makefile:1911: check-recursive] Error 1
+> make[1]: Leaving directory '/private/tmp/nix-build-zbar-0.23.93.drv-0/source'
+> make: *** [Makefile:2219: check] Error 2
+```
+
+### Additional context
+
+https://github.com/mchehab/zbar/blob/a549566ea11eb03622bd4458a1728ffe3f589163/test/barcodetest.py#L119C5-L140
+It seems like the test cases call `zbarimg`, which is failing
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.4.0, macOS 15.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/81d6lv96pws78iijmmsra5ql8wxgb1cb-nixpkgs/nixpkgs`
+
+### Notify maintainers
+
+@7c6f434c 
+
 ---
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 35bd7a3ba5a1..ca752ab6c8fa 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -5,8 +5,8 @@
-   linux,
-   scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19835";
--    hash = "sha256-5usyLmlTr5nlM+/uWPQepzhhNSLi3Hol1BfnWb9CFws=";
-+    rev = "19872";
-+    hash = "sha256-zbs5iWCaDtwovJLHnBlHfDBZ2DbggToRj3YZ5Nbx/RM=";
-   },
-   ...
- }@args:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456461
