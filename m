@@ -1,15 +1,28 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice-cn: fix md5hash and dbus
-Date: Tue, 28 Oct 2025 03:51:52 +0000
-Message-ID: <456204.c3454412199@nixpkgs.nixlore.dev>
-In-Reply-To: <456204@nixpkgs.nixlore.dev>
-References: <456204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python313Packages.paddlepaddle: 3.0.0 -> 3.2.0
+Date: Tue, 28 Oct 2025 03:53:19 +0000
+Message-ID: <456329.rc2467799346@nixpkgs.nixlore.dev>
+In-Reply-To: <456329.rc2467742040@nixpkgs.nixlore.dev>
+References: <456329@nixpkgs.nixlore.dev> <456329.rc2467742040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456204#issuecomment-3454412199
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329#discussion_r2467799346
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still can't start, @pokon548 can you test it?
+> diff --git a/pkgs/development/python-modules/bce-python-sdk/default.nix b/pkgs/development/python-modules/bce-python-sdk/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +in
+> +buildPythonPackage {
+> +  pname = "bce-python-sdk";
+> +  inherit version;
+> +  disabled = pythonAtLeast "3.13";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+
+Please open an upstream issue.
+Also, `meta.homepage` should point to the repository rather than PyPI.
