@@ -1,26 +1,53 @@
-From: "kajusnau" <kajusnau@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic: disable libcosmicAppHook includeSettings by default
-Date: Tue, 28 Oct 2025 12:27:57 +0000
-Message-ID: <456211.rc2469398454@nixpkgs.nixlore.dev>
-In-Reply-To: <456211.rc2469082581@nixpkgs.nixlore.dev>
-References: <456211@nixpkgs.nixlore.dev> <456211.rc2469082581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python-aliases: cleanup and keep sorted
+Date: Tue, 28 Oct 2025 12:33:28 +0000
+Message-ID: <456439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456211#discussion_r2469398454
-X-GitHub-Login: kajusnau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456439
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-applibrary/package.nix b/pkgs/by-name/co/cosmic-applibrary/package.nix
-> @@ -8,6 +8,11 @@
->    nix-update-script,
->    nixosTests,
->  }:
-> +let
-> +  libcosmicAppHook' = (libcosmicAppHook.__spliced.buildHost or libcosmicAppHook).override {
+## Things done
 
-I believe it has to do with cross-compilation, but I honestly I cannot say with 100% certainty.
-It seems that without it, cross compilation for cosmic-applibrary fails due to `libcosmicAppHook` attribute 'hostPlatform' missing on [line 49](https://github.com/NixOS/nixpkgs/blob/34993c0910e0d4c6d396bd382e822eb26f7e0921/pkgs/by-name/li/libcosmicAppHook/package.nix#L49)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I took the override from [cosmic-settings](https://github.com/NixOS/nixpkgs/blob/cf1ce7f9d13ddcff82b73f5aa7393170855a698f/pkgs/by-name/co/cosmic-settings/package.nix#L24), which, I believe, had originated in the external [nixos-cosmic flake](https://github.com/lilyinstarlight/nixos-cosmic/blob/main/pkgs/cosmic-settings/package.nix).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456439
+base-commit: 7faa47fdfaab7ed0030f11314eb06c3d3e4df8c9
