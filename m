@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.plotly: 6.3.0 -> 6.3.1
-Date: Tue, 28 Oct 2025 23:32:31 +0000
-Message-ID: <452335.c3458976223@nixpkgs.nixlore.dev>
+Date: Tue, 28 Oct 2025 23:44:45 +0000
+Message-ID: <452335.c3459020691@nixpkgs.nixlore.dev>
 In-Reply-To: <452335@nixpkgs.nixlore.dev>
 References: <452335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452335#issuecomment-3458976223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452335#issuecomment-3459020691
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,51 +20,44 @@ Command: `nixpkgs-review pr 452335`
 Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :x: 4 packages failed to build:
 
-- picosnitch
-- picosnitch.dist
+- python312Packages.holistic-trace-analysis
+- python312Packages.holistic-trace-analysis.dist
+- python313Packages.holistic-trace-analysis
+- python313Packages.holistic-trace-analysis.dist
 
-  :white_check_mark: 436 packages built:
+  :white_check_mark: 371 packages built:
 
 - aider-chat-full
 - aider-chat-full.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
-- alpaca
 - apkleaks
 - apkleaks.dist
 - beets (python313Packages.beets)
 - beets.dist (python313Packages.beets.dist)
 - beets.doc (python313Packages.beets.doc)
 - beets.man (python313Packages.beets.man)
-- calibre
 - checkov
 - checkov.dist
-- contact
-- contact.dist
 - cve-bin-tool
 - cve-bin-tool.dist
 - das
 - das.dist
 - deeptools
 - deeptools.dist
-- exo
-- exo.dist
 - flattenReferencesGraph
 - flattenReferencesGraph.dist
-- hp2p
 - jadx
 - multiqc
 - multiqc.dist
-- newelle
 - pianotrans
 - pianotrans.dist
 - piper-tts
 - piper-tts.dist
-- pitivi
 - prowler
 - prowler.dist
 - python312Packages.ax-platform
@@ -83,16 +76,12 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python312Packages.chart-studio.dist
 - python312Packages.compressai
 - python312Packages.compressai.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
 - python312Packages.dash
 - python312Packages.dash-bootstrap-components
 - python312Packages.dash-bootstrap-components.dist
 - python312Packages.dash-bootstrap-templates
 - python312Packages.dash-bootstrap-templates.dist
 - python312Packages.dash.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
 - python312Packages.energyflow
 - python312Packages.energyflow.dist
 - python312Packages.experiment-utilities
@@ -101,8 +90,6 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python312Packages.explorerscript.dist
 - python312Packages.fastai
 - python312Packages.fastai.dist
-- python312Packages.holistic-trace-analysis
-- python312Packages.holistic-trace-analysis.dist
 - python312Packages.hvplot
 - python312Packages.hvplot.dist
 - python312Packages.igraph
@@ -119,12 +106,8 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python312Packages.kmapper.dist
 - python312Packages.leidenalg
 - python312Packages.leidenalg.dist
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
 - python312Packages.librosa
 - python312Packages.librosa.dist
-- python312Packages.lida
-- python312Packages.lida.dist
 - python312Packages.llama-cloud-services
 - python312Packages.llama-cloud-services.dist
 - python312Packages.llama-index
@@ -184,15 +167,11 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python312Packages.llama-index-vector-stores-google.dist
 - python312Packages.llama-index-vector-stores-milvus
 - python312Packages.llama-index-vector-stores-milvus.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
 - python312Packages.llama-parse
 - python312Packages.llama-parse.dist
-- python312Packages.meshtastic
-- python312Packages.meshtastic.dist
 - python312Packages.mlcroissant
 - python312Packages.mlcroissant.dist
 - python312Packages.neurokit2
@@ -205,8 +184,6 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python312Packages.optuna.dist
 - python312Packages.piano-transcription-inference
 - python312Packages.piano-transcription-inference.dist
-- python312Packages.plopp
-- python312Packages.plopp.dist
 - python312Packages.plotly
 - python312Packages.plotly.dist
 - python312Packages.pyannote-audio
@@ -227,12 +204,6 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python312Packages.scikit-tda.dist
 - python312Packages.skrl
 - python312Packages.skrl.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
 - python312Packages.spacy
 - python312Packages.spacy-curated-transformers
 - python312Packages.spacy-curated-transformers.dist
@@ -247,14 +218,10 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python312Packages.sumo.dist
 - python312Packages.synergy
 - python312Packages.synergy.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
 - python312Packages.textacy
 - python312Packages.textacy.dist
 - python312Packages.textnets
 - python312Packages.textnets.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
 - python312Packages.torch-audiomentations
 - python312Packages.torch-audiomentations.dist
 - python312Packages.torchcrepe
@@ -277,16 +244,12 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python313Packages.chart-studio.dist
 - python313Packages.compressai
 - python313Packages.compressai.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
 - python313Packages.dash
 - python313Packages.dash-bootstrap-components
 - python313Packages.dash-bootstrap-components.dist
 - python313Packages.dash-bootstrap-templates
 - python313Packages.dash-bootstrap-templates.dist
 - python313Packages.dash.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
 - python313Packages.energyflow
 - python313Packages.energyflow.dist
 - python313Packages.experiment-utilities
@@ -295,8 +258,6 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python313Packages.explorerscript.dist
 - python313Packages.fastai
 - python313Packages.fastai.dist
-- python313Packages.holistic-trace-analysis
-- python313Packages.holistic-trace-analysis.dist
 - python313Packages.hvplot
 - python313Packages.hvplot.dist
 - python313Packages.igraph
@@ -313,12 +274,8 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python313Packages.kmapper.dist
 - python313Packages.leidenalg
 - python313Packages.leidenalg.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
 - python313Packages.librosa
 - python313Packages.librosa.dist
-- python313Packages.lida
-- python313Packages.lida.dist
 - python313Packages.llama-cloud-services
 - python313Packages.llama-cloud-services.dist
 - python313Packages.llama-index
@@ -376,15 +333,11 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python313Packages.llama-index-vector-stores-google.dist
 - python313Packages.llama-index-vector-stores-milvus
 - python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
 - python313Packages.llama-index-vector-stores-qdrant
 - python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist
 - python313Packages.llama-parse
 - python313Packages.llama-parse.dist
-- python313Packages.meshtastic
-- python313Packages.meshtastic.dist
 - python313Packages.mlcroissant
 - python313Packages.mlcroissant.dist
 - python313Packages.neurokit2
@@ -397,8 +350,6 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python313Packages.optuna.dist
 - python313Packages.piano-transcription-inference
 - python313Packages.piano-transcription-inference.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
 - python313Packages.plotly
 - python313Packages.plotly.dist
 - python313Packages.pyannote-audio
@@ -417,12 +368,6 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python313Packages.scikit-tda.dist
 - python313Packages.skrl
 - python313Packages.skrl.dist
-- python313Packages.skytemple-dtef
-- python313Packages.skytemple-dtef.dist
-- python313Packages.skytemple-files
-- python313Packages.skytemple-files.dist
-- python313Packages.skytemple-ssb-debugger
-- python313Packages.skytemple-ssb-debugger.dist
 - python313Packages.spacy
 - python313Packages.spacy-curated-transformers
 - python313Packages.spacy-curated-transformers.dist
@@ -435,12 +380,8 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - python313Packages.spacy.dist
 - python313Packages.synergy
 - python313Packages.synergy.dist
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
 - python313Packages.torch-audiomentations
 - python313Packages.torch-audiomentations.dist
 - python313Packages.torchcrepe
@@ -453,15 +394,57 @@ Commit: `0ebd6d4f901dca013a600965476077bc96630a58`
 - whisperx.dist (python313Packages.whisperx.dist)
 - quark-engine
 - quark-engine.dist
-- skytemple
-- skytemple.dist
-- supergee
 - theharvester
 - theharvester.dist
 - tts
 - tts.dist
-- unbook
 - whisper-ctranslate2
 - whisper-ctranslate2.dist
 - wyoming-piper
 - wyoming-piper.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python312Packages.holistic-trace-analysis
+<pre>tests/test_trace_analysis.py: 26 warnings
+  /nix/var/nix/builds/nix-build-python3.12-HolisticTraceAnalysis-0.5.0.drv-0/b/source/hta/analyzers/breakdown_analysis.py:517: FutureWarning:
+
+  Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option(&#x27;future.no_silent_downcasting&#x27;, True)`
+
+tests/test_trace_call_stack.py::CallStackTestCase::test_get_leaf_nodes
+tests/test_trace_call_stack.py::CallStackTestCase::test_get_path_to_root
+tests/test_trace_call_stack.py::CallStackTestCase::test_get_paths_to_leaves
+  /nix/var/nix/builds/nix-build-python3.12-HolisticTraceAnalysis-0.5.0.drv-0/b/source/hta/common/trace_call_stack.py:247: SettingWithCopyWarning:
+
+  A value is trying to be set on a copy of a slice from a DataFrame.
+  Try using .loc[row_indexer,col_indexer] = value instead
+
+  See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_trace_analysis.py::TraceAnalysisTestCase::test_get_mtia_aten_op_kernels_and_delay_inference_single_rank - PermissionError: [Errno 1] Operation not permitted
+= 1 failed, 121 passed, 9 skipped, 2 deselected, 127 warnings in 156.65s (0:02:36) =</pre>
+
+python313Packages.holistic-trace-analysis
+<pre>tests/test_trace_analysis.py: 26 warnings
+  /nix/var/nix/builds/nix-build-python3.13-HolisticTraceAnalysis-0.5.0.drv-0/b/source/hta/analyzers/breakdown_analysis.py:517: FutureWarning:
+
+  Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option(&#x27;future.no_silent_downcasting&#x27;, True)`
+
+tests/test_trace_call_stack.py::CallStackTestCase::test_get_leaf_nodes
+tests/test_trace_call_stack.py::CallStackTestCase::test_get_path_to_root
+tests/test_trace_call_stack.py::CallStackTestCase::test_get_paths_to_leaves
+  /nix/var/nix/builds/nix-build-python3.13-HolisticTraceAnalysis-0.5.0.drv-0/b/source/hta/common/trace_call_stack.py:247: SettingWithCopyWarning:
+
+  A value is trying to be set on a copy of a slice from a DataFrame.
+  Try using .loc[row_indexer,col_indexer] = value instead
+
+  See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_trace_analysis.py::TraceAnalysisTestCase::test_get_mtia_aten_op_kernels_and_delay_inference_single_rank - PermissionError: [Errno 1] Operation not permitted
+= 1 failed, 121 passed, 9 skipped, 2 deselected, 127 warnings in 155.82s (0:02:35) =</pre>
