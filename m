@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: fix eval
-Date: Tue, 28 Oct 2025 17:27:10 +0000
-Message-ID: <456501.c3457641501@nixpkgs.nixlore.dev>
-In-Reply-To: <456501@nixpkgs.nixlore.dev>
-References: <456501@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.bleak: enable darwin build
+Date: Tue, 28 Oct 2025 17:27:24 +0000
+Message-ID: <456469.c3457642312@nixpkgs.nixlore.dev>
+In-Reply-To: <456469@nixpkgs.nixlore.dev>
+References: <456469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456501#issuecomment-3457641501
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456469#issuecomment-3457642312
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These *are* caught by CI - see the hydra link above. Unfortunately we have no way of running Eval for all NixOS tests in every PR. This Eval takes a full hour on hydra, which has much more powerful machines than GHA. So these kinds of things... can essentially only be found out on hydra.
+At a quick glance it looks like both of those new packages should be nearly identical to the existing `pyobjc-framework-Cocoa`, since CoreBluetooth and libdispatch are included in the SDK.
 
-However, with structured aliases and a proper deprecation period, these might be caught earlier via warnings. Not guaranteed, but our chances will at least be a bit higher.
+I was a little surprised to see that we only have one `pyobjc-framework-*` packaged; maybe there is a reason for that?
