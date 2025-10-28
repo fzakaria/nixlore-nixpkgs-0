@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python313Packages.paddlepaddle: 3.0.0 -> 3.2.0
-Date: Tue, 28 Oct 2025 23:56:21 +0000
-Message-ID: <456329.rc2471382762@nixpkgs.nixlore.dev>
-In-Reply-To: <456329.patch.9e97bd0ee61b@nixpkgs.nixlore.dev>
-References: <456329@nixpkgs.nixlore.dev> <456329.patch.9e97bd0ee61b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] avogadro2: 1.101.0 -> 1.102.1
+Date: Tue, 28 Oct 2025 23:56:41 +0000
+Message-ID: <456472.rc2471383469@nixpkgs.nixlore.dev>
+In-Reply-To: <456472.patch.2496dd621bfc@nixpkgs.nixlore.dev>
+References: <456472@nixpkgs.nixlore.dev> <456472.patch.2496dd621bfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329#discussion_r2471382762
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456472#discussion_r2471383469
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
-> @@ -75,40 +84,47 @@ buildPythonPackage {
+> diff --git a/pkgs/development/libraries/jkqtplotter/default.nix b/pkgs/development/libraries/jkqtplotter/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +          ''}
-> +        }
-> +        fixRunPath $out/${python.sitePackages}/paddle/base/libpaddle.so
-> +        fixRunPath $out/${python.sitePackages}/paddle/libs/lib*.so
-> +      ''
-> +    )
-> +    + ''
-> +      substituteInPlace $out/bin/paddle \
+> +    repo = "JKQtPlotter";
+> +    rev = "d243218119b1632987df26baea0d4bc6ccdee533";
+> +    hash = "sha256-fLkZGl4LYr9zdGjxxhcU6IZkpXV/Sex4TC9DFPyw43M=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    qttools
 
-Can this be moved to postPatch?
+Is that supposed to be in `nativeBuildInputs`?
