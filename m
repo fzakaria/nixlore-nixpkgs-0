@@ -1,27 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchFromGitHub: converge arguments that determines `useFetchGit`
-Date: Tue, 28 Oct 2025 15:55:16 +0000
-Message-ID: <456226.rc2470118922@nixpkgs.nixlore.dev>
-In-Reply-To: <456226.patch.92f45c5d8879@nixpkgs.nixlore.dev>
-References: <456226@nixpkgs.nixlore.dev> <456226.patch.92f45c5d8879@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: llvm.dev
+Date: Tue, 28 Oct 2025 15:55:43 +0000
+Message-ID: <456247.c3457217635@nixpkgs.nixlore.dev>
+In-Reply-To: <456247@nixpkgs.nixlore.dev>
+References: <456247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456226#discussion_r2470118922
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456247#issuecomment-3457217635
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-> @@ -4,26 +4,92 @@
-> [...]
-> +        argsWithDefault = allDefaults // argsGot;
-> +        applyFetchGitExclusion = lib.flip removeAttrs excludeFetchGitArgNames;
-> +      in
-> +      f (
-> +        (lib.filterAttrs (n: _: !(allDefaults ? ${n})) args)
-> +        // {
-> +          useFetchGit =
-> +            with argsWithDefault;
+> Is upstream aware of this yet? From a glancy query it doesn't look like it: https://github.com/llvm/llvm-project/issues?q=is%3Aissue%20is%3Aopen%20(non%20reproducible%20OR%20irreproducible%20OR%20unreproducible)%20builds
 
-Let's not use `with` here: it obscures what's going on.
+I didn't see it, but I also didn't feel confident enough to report it there yet, as I'm not sure we're supposed to be passing machine-specific input to `-DLLVM_LIT_ARGS` ;)
