@@ -1,23 +1,17 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.marimo: 0.15.2 -> 0.19.5
-Date: Tue, 28 Oct 2025 21:10:24 +0000
-Message-ID: <443053.rc2471046984@nixpkgs.nixlore.dev>
-In-Reply-To: <443053.rc2452370921@nixpkgs.nixlore.dev>
-References: <443053@nixpkgs.nixlore.dev> <443053.rc2452370921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/default.nix: Allow specialArgs to be passed
+Date: Tue, 28 Oct 2025 21:32:22 +0000
+Message-ID: <442886.c3458580261@nixpkgs.nixlore.dev>
+In-Reply-To: <442886@nixpkgs.nixlore.dev>
+References: <442886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053#discussion_r2471046984
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442886#issuecomment-3458580261
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-> @@ -31,15 +35,27 @@
->    versionCheckHook,
->  }:
->  
-> +let
-> +  msgspec-m = msgspec.overridePythonAttrs (old: {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-marimo is happy to cede long term support. It has a 0 build tool requirement policy- so the branch is there to create 3.14 wheels. The alternative is patching the pyproject, which seems reasonable and maybe better
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5994
