@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gradle-completion: build failure, upstream removed release version
-Date: Tue, 28 Oct 2025 01:44:18 +0000
-Message-ID: <454336.closed.1761615858@nixpkgs.nixlore.dev>
-In-Reply-To: <454336@nixpkgs.nixlore.dev>
-References: <454336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qqmusic: init darwin at 10.9.6.2
+Date: Tue, 28 Oct 2025 04:10:04 +0000
+Message-ID: <454489.rc2467817446@nixpkgs.nixlore.dev>
+In-Reply-To: <454489.rc2466962230@nixpkgs.nixlore.dev>
+References: <454489@nixpkgs.nixlore.dev> <454489.rc2466962230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454336
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454489#discussion_r2467817446
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/qq/qqmusic/package.nix b/pkgs/by-name/qq/qqmusic/package.nix
+> @@ -28,110 +33,69 @@
+> [...]
+> +      meta
+> +      pname
+> +
+> +      fetchurl
+> +      stdenvNoCC
+> +      undmg
+> +      ;
+> +  }
+
+Kindly refer to previous discussion on the topic here: https://github.com/NixOS/nixpkgs/pull/449760#discussion_r2423512267.
