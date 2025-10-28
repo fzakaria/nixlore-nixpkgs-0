@@ -1,48 +1,45 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxMainline: 1.29.2 -> 1.29.3
-Date: Tue, 28 Oct 2025 19:47:37 +0000
-Message-ID: <456554.patch.6b28db6ac1f7@nixpkgs.nixlore.dev>
-In-Reply-To: <456554@nixpkgs.nixlore.dev>
-References: <456554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kdb: 3.2.0 -> 3.2.0-unstable-2025-10-17
+Date: Tue, 28 Oct 2025 19:51:19 +0000
+Message-ID: <456519.c3458226625@nixpkgs.nixlore.dev>
+In-Reply-To: <456519@nixpkgs.nixlore.dev>
+References: <456519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456554/commits/6b28db6ac1f7ff967a57110ff46ec326dceffae0
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456519#issuecomment-3458226625
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-```
-Changes with nginx 1.29.3                                        28 Oct 2025
+## `nixpkgs-review` result
 
-    *) Feature: the "add_header_inherit" and "add_trailer_inherit"
-       directives.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-    *) Feature: the $request_port and $is_request_port variables.
+Command: `nixpkgs-review pr 456519`
+Commit: [`f7362d3b32b80e9d53cebac4d494935d9a8ac813`](https://github.com/NixOS/nixpkgs/commit/f7362d3b32b80e9d53cebac4d494935d9a8ac813) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7362d3b32b80e9d53cebac4d494935d9a8ac813..pull/456519/head))
+Merge: [`f883fd8edfd14290760727db5dca1655c1da7af1`](https://github.com/NixOS/nixpkgs/commit/f883fd8edfd14290760727db5dca1655c1da7af1)
 
-    *) Feature: the $ssl_sigalg and $ssl_client_sigalg variables.
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18887176589
 
-    *) Feature: the "volatile" parameter of the "geo" directive.
-
-    *) Feature: now certificate compression is available with BoringSSL.
-
-    *) Bugfix: now certificate compression is disabled with OCSP stapling.
-```
 ---
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index d1187a82477c..160921fca63d 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.29.2";
--  hash = "sha256-Vmnjwp1Jv39utXcnW4bv5FBM+Br4hcWKHtfS57hJJDc=";
-+  version = "1.29.3";
-+  hash = "sha256-m+/M7RLuCcL04Thdfo4hyR8aWmOxlvePiXwtBEuMkxI=";
- }
+  :white_check_mark: 1 package built:
+
+- libsForQt5.kdb (plasma5Packages.kdb)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libsForQt5.kdb (plasma5Packages.kdb)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
