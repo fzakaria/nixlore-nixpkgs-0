@@ -1,19 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Nixpkgs GitHub teams should match `lib.teams`
-Date: Tue, 28 Oct 2025 17:30:20 +0000
-Message-ID: <456365.c3457655205@nixpkgs.nixlore.dev>
-In-Reply-To: <456365@nixpkgs.nixlore.dev>
-References: <456365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: fix eval
+Date: Tue, 28 Oct 2025 17:30:34 +0000
+Message-ID: <456501.merged.1761672634@nixpkgs.nixlore.dev>
+In-Reply-To: <456501@nixpkgs.nixlore.dev>
+References: <456501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456365#issuecomment-3457655205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456501
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suppose the team triage permission for Nixpkgs could be dropped, since anyone who is in the maintainer list will inherit it anyway.
-
-No, we'll want to be able to request the team for review, I think.
-
-The team sync logic will sync every team with access to the repo, though, so no matter how you structure it, you'll need an exception for it.
+Merged into master as 212980924ed6b9387271a148898a3b99b48c945e.
