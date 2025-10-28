@@ -1,37 +1,17 @@
-From: "Hleb Shauchenka" <me@marleb.org>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: GE-Proton10-21 -> GE-Proton10-23
-Date: Tue, 28 Oct 2025 18:21:15 +0000
-Message-ID: <456518.patch.c12a25638779@nixpkgs.nixlore.dev>
-In-Reply-To: <456518@nixpkgs.nixlore.dev>
-References: <456518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [25.05] Hardened Linux kernel updates 2025-10-28
+Date: Tue, 28 Oct 2025 18:21:33 +0000
+Message-ID: <456440.r3390218186@nixpkgs.nixlore.dev>
+In-Reply-To: <456440@nixpkgs.nixlore.dev>
+References: <456440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456518/commits/c12a25638779e2e8b4954fc6c9d0717db3406512
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456440#pullrequestreview-3390218186
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GloriousEggroll/proton-ge-custom/compare/GE-Proton10-21...GE-Proton10-23
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 976f85ba7c0f..c213b3af1a42 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
--  version = "GE-Proton10-21";
-+  version = "GE-Proton10-23";
- 
-   src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-Oa9+DjEeZZiJEr9H7wnUtGb6v/JXHk0qt0GAGcp3JFQ=";
-+    hash = "sha256-cOjrP9Nh4cPcX3uwYF25z2QHnNDNb83FPa4O0zdENeg=";
-   };
- 
-   dontUnpack = true;
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
