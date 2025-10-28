@@ -1,75 +1,52 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.aistudio-sdk: init at 0.3.8
-Date: Tue, 28 Oct 2025 00:05:48 +0000
-Message-ID: <456329.patch.fa6a2b673c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.paddlex: remove pythonRemoveDeps
+Date: Tue, 28 Oct 2025 00:05:49 +0000
+Message-ID: <456329.patch.a8828b138d76@nixpkgs.nixlore.dev>
 In-Reply-To: <456329@nixpkgs.nixlore.dev>
 References: <456329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329/commits/fa6a2b673c5a94392e5a4dad0f12782822849836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329/commits/a8828b138d7699757f5113166a5a6d8337beb43e
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aistudio-sdk/default.nix   | 50 +++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/aistudio-sdk/default.nix
+ pkgs/development/python-modules/paddlex/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aistudio-sdk/default.nix b/pkgs/development/python-modules/aistudio-sdk/default.nix
-new file mode 100644
-index 000000000000..5d55607efa26
---- /dev/null
-+++ b/pkgs/development/python-modules/aistudio-sdk/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  bce-python-sdk,
-+  click,
-+  prettytable,
-+  psutil,
-+  requests,
-+  tqdm,
-+}:
-+
-+let
-+  version = "0.3.8";
-+
-+  format = "wheel";
-+in
-+buildPythonPackage {
-+  pname = "aistudio-sdk";
-+  inherit version format;
-+
-+  # No source code dist available
-+  src = fetchPypi {
-+    pname = "aistudio_sdk";
-+    inherit version format;
-+    dist = "py3";
-+    python = "py3";
-+    hash = "sha256-v8lq9yQ6wu4zAwFISapAKHF8zlr6Yir4z+Oh1E0ZQdY=";
-+  };
-+
-+  dependencies = [
-+    bce-python-sdk
-+    click
-+    prettytable
-+    psutil
-+    requests
-+    tqdm
-+  ];
-+
-+  pythonImportsCheck = [ "aistudio_sdk" ];
-+
-+  meta = {
-+    description = "Python client library for the AIStudio API";
-+    homepage = "https://pypi.org/project/aistudio-sdk";
-+    license = lib.licenses.unfree;
-+    mainProgram = "aistudio";
-+    maintainers = with lib.maintainers; [ kyehn ];
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+  };
-+}
+diff --git a/pkgs/development/python-modules/paddlex/default.nix b/pkgs/development/python-modules/paddlex/default.nix
+index 041c05eb0bed..10c9d21b0a6f 100644
+--- a/pkgs/development/python-modules/paddlex/default.nix
++++ b/pkgs/development/python-modules/paddlex/default.nix
+@@ -19,6 +19,8 @@
+   ujson,
+   distutils,
+   huggingface-hub,
++  modelscope,
++  aistudio-sdk,
+   nix-update-script,
+ }:
+ 
+@@ -63,11 +65,6 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  pythonRemoveDeps = [
+-    # unpackaged
+-    "aistudio-sdk"
+-    "modelscope"
+-  ];
+   pythonRelaxDeps = [
+     "numpy"
+     "pandas"
+@@ -91,6 +88,8 @@ buildPythonPackage rec {
+     ujson
+     gputil
+     huggingface-hub
++    modelscope
++    aistudio-sdk
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
