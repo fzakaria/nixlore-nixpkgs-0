@@ -1,34 +1,20 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aw-watcher-media-player: init at 1.1.1
-Date: Tue, 28 Oct 2025 21:05:18 +0000
-Message-ID: <456584.rc2471034483@nixpkgs.nixlore.dev>
-In-Reply-To: <456584.patch.de4cbac5939b@nixpkgs.nixlore.dev>
-References: <456584@nixpkgs.nixlore.dev> <456584.patch.de4cbac5939b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] Firefox: 144.0 -> 144.0.2
+Date: Tue, 28 Oct 2025 21:07:54 +0000
+Message-ID: <456586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456584#discussion_r2471034483
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456586
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aw/aw-watcher-media-player/package.nix b/pkgs/by-name/aw/aw-watcher-media-player/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    cp -R visualization $out/share/$pname/visualization
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Watcher of system's currently playing media for ActivityWatch";
-> +    homepage = "https://github.com/2e3s/aw-watcher-media-player";
-> +    license = licenses.unlicense;
-> +    maintainers = with lib.maintainers; [ giggio ];
+Bot-based backport to `release-25.05`, triggered by a label in #456462.
 
-Using 'with lib;' in the meta attribute set is deprecated in nixpkgs. The 'lib' parameter is already available in the function scope. Remove 'with lib;' and use 'lib.' prefix for all library references (lib.licenses, lib.maintainers, lib.platforms).
-```suggestion
-  meta = {
-    description = "Watcher of system's currently playing media for ActivityWatch";
-    homepage = "https://github.com/2e3s/aw-watcher-media-player";
-    license = lib.licenses.unlicense;
-    maintainers = [ lib.maintainers.giggio ];
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456586
+base-commit: 5a8030a611f71b18cfbd757ea1c3aac0be5a69d0
