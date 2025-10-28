@@ -1,27 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan3: fix `pkgsStatic` eval
-Date: Tue, 28 Oct 2025 07:00:00 +0000
-Message-ID: <456385.c3454905790@nixpkgs.nixlore.dev>
-In-Reply-To: <456385@nixpkgs.nixlore.dev>
-References: <456385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 25.10.15.03 -> 25.10.25.02
+Date: Tue, 28 Oct 2025 07:03:43 +0000
+Message-ID: <456384.r3386941950@nixpkgs.nixlore.dev>
+In-Reply-To: <456384@nixpkgs.nixlore.dev>
+References: <456384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456385#issuecomment-3454905790
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456384#pullrequestreview-3386941950
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456385`
-Commit: `7583f8b836f4e5d6738033cda1c542587da3bc3a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
