@@ -1,22 +1,27 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama-vulkan: init package
-Date: Tue, 28 Oct 2025 15:48:07 +0000
-Message-ID: <456459.rc2470093149@nixpkgs.nixlore.dev>
-In-Reply-To: <456459.rc2469899175@nixpkgs.nixlore.dev>
-References: <456459@nixpkgs.nixlore.dev> <456459.rc2469899175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGitHub: converge arguments that determines `useFetchGit`
+Date: Tue, 28 Oct 2025 15:49:11 +0000
+Message-ID: <456226.rc2470096885@nixpkgs.nixlore.dev>
+In-Reply-To: <456226.patch.92f45c5d8879@nixpkgs.nixlore.dev>
+References: <456226@nixpkgs.nixlore.dev> <456226.patch.92f45c5d8879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456459#discussion_r2470093149
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456226#discussion_r2470096885
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -50,9 +56,11 @@ let
->  
->    rocmRequested = shouldEnable "rocm" config.rocmSupport;
->    cudaRequested = shouldEnable "cuda" config.cudaSupport;
-> +  vulkanRequested = shouldEnable "vulkan" config.cudaSupport;
+> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+> @@ -4,26 +4,92 @@
+> [...]
+> +  # The attribute value is their default values.
+> +  # As fetchFromGitHub prefers fetchzip for hash stability,
+> +  # `getDefaultUseFetchGitArgs { }` attributes should lead to `useFetchGit = false`.
+> +  getDefaultUseFetchGitArgs =
+> +    args:
+> +    let
+> +      args' = defaults // args;
+> +      defaults = with args'; {
 
-aaa damn copy-paste issue :laughing:
+Let's not use `with` here; it only obscures what's going on.
