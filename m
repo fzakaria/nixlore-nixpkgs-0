@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 0-unstable-2025-09-13 -> 0-unstable-2025-11-06
+Subject: Re: [PATCH 0/1] hmcl: 3.6.18 -> 3.7.6
 Date: Tue, 28 Oct 2025 04:58:28 +0000
-Message-ID: <456326.c3454568507@nixpkgs.nixlore.dev>
-In-Reply-To: <456326@nixpkgs.nixlore.dev>
-References: <456326@nixpkgs.nixlore.dev>
+Message-ID: <456356.rc2467909814@nixpkgs.nixlore.dev>
+In-Reply-To: <456356.patch.b99f95e15865@nixpkgs.nixlore.dev>
+References: <456356@nixpkgs.nixlore.dev> <456356.patch.b99f95e15865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456326#issuecomment-3454568507
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456356#discussion_r2467909814
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you seen this issue in nix-community? [NixOS/hydra#1535 (comment)](https://github.com/NixOS/hydra/issues/1535#issuecomment-3438017869)
+> diff --git a/pkgs/by-name/hm/hmcl/package.nix b/pkgs/by-name/hm/hmcl/package.nix
 
-We wouldn't see it, we're using the helsinki systems queue runner.
+```suggestion
+      hmclJdk' = hmclJdk.override {
+        enableJavaFX = true; # Necessary for hardware acceleration.
+      };
+in
+''
+     runHook preFixup
+
+     makeBinaryWrapper ${hmclJdk'}/bin/java $out/bin/hmcl \
+```
+Since we're actually using `hmclJdk` as hmcl's jdk, we should still reference this input here.
