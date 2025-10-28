@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Nixpkgs GitHub teams should match `lib.teams`
-Date: Tue, 28 Oct 2025 11:00:42 +0000
-Message-ID: <456365.c3455884091@nixpkgs.nixlore.dev>
-In-Reply-To: <456365@nixpkgs.nixlore.dev>
-References: <456365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic: disable libcosmicAppHook includeSettings by default
+Date: Tue, 28 Oct 2025 11:03:40 +0000
+Message-ID: <456211.c3455894879@nixpkgs.nixlore.dev>
+In-Reply-To: <456211@nixpkgs.nixlore.dev>
+References: <456211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456365#issuecomment-3455884091
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456211#issuecomment-3455894879
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maintainers also in the retired-nixpkgs-contributors team should be pinged too? (only `copumpkin` for `darwin-maintainers`)
-
-Sounds sensible to me.
+Can confirm that the bug exists
