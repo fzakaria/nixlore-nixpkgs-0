@@ -1,15 +1,17 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaleido: enable tests on darwin
-Date: Tue, 28 Oct 2025 17:58:18 +0000
-Message-ID: <456269.c3457786584@nixpkgs.nixlore.dev>
-In-Reply-To: <456269@nixpkgs.nixlore.dev>
-References: <456269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/glance: fix "invalid user 'glance'" error
+Date: Tue, 28 Oct 2025 18:00:16 +0000
+Message-ID: <456164.r3390139173@nixpkgs.nixlore.dev>
+In-Reply-To: <456164@nixpkgs.nixlore.dev>
+References: <456164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456269#issuecomment-3457786584
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456164#pullrequestreview-3390139173
+X-GitHub-Login: zacharyweiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased now that https://github.com/NixOS/nixpkgs/pull/456267 is merged.
+Approved.
+
+Reviewed-by: zacharyweiss <zacharyweiss@users.noreply.github.com>
