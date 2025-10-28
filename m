@@ -1,77 +1,74 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.scim2-client: 0.6.1 -> 0.7.3
-Date: Tue, 28 Oct 2025 12:43:18 +0000
-Message-ID: <456442.patch.9e680f10f511@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.python-avatars: init at 1.4.1
+Date: Tue, 28 Oct 2025 12:43:19 +0000
+Message-ID: <456442.patch.eb713d9c3d8a@nixpkgs.nixlore.dev>
 In-Reply-To: <456442@nixpkgs.nixlore.dev>
 References: <456442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456442/commits/9e680f10f511af9cef280938cfa37505a0dcbfaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456442/commits/eb713d9c3d8a35c76d52f0c00f3f02fbad342885
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python-scim/scim2-client/releases/tag/0.7.3
 ---
- .../python-modules/scim2-client/default.nix   | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ .../python-modules/python-avatars/default.nix | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-avatars/default.nix
 
-diff --git a/pkgs/development/python-modules/scim2-client/default.nix b/pkgs/development/python-modules/scim2-client/default.nix
-index e3b4245db7b1..011338a01859 100644
---- a/pkgs/development/python-modules/scim2-client/default.nix
-+++ b/pkgs/development/python-modules/scim2-client/default.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  hatchling,
+diff --git a/pkgs/development/python-modules/python-avatars/default.nix b/pkgs/development/python-modules/python-avatars/default.nix
+new file mode 100644
+index 000000000000..7ba731110076
+--- /dev/null
++++ b/pkgs/development/python-modules/python-avatars/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
 +  fetchFromGitHub,
-+  uv-build,
-   scim2-models,
-   pytestCheckHook,
-   portpicker,
-@@ -16,17 +16,23 @@
- 
- buildPythonPackage rec {
-   pname = "scim2-client";
--  version = "0.6.1";
-+  version = "0.7.3";
- 
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit version;
--    pname = "scim2_client";
--    hash = "sha256-5XOUOKf0vYHkewY22x5NQdhICXCd+EftKhsxtQurgHQ=";
-+  src = fetchFromGitHub {
-+    owner = "python-scim";
-+    repo = "scim2-client";
-+    tag = version;
-+    hash = "sha256-jw8Dp/PekM0JrgxRkN+A896O2twkSDxQpsGsljJFdB0=";
-   };
- 
--  build-system = [ hatchling ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.8.9,<0.9.0' 'uv_build'
-+  '';
++  setuptools,
++  pytestCheckHook,
++}:
 +
-+  build-system = [ uv-build ];
++buildPythonPackage rec {
++  pname = "python-avatars";
++  version = "1.4.1";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ibonn";
++    repo = "python_avatars";
++    tag = "v${version}";
++    hash = "sha256-8/uhzOr0AukH0VgUhnsPNSEGJ2D5z1tqdIKzNHyHCgY=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "python_avatars" ];
++
++  meta = {
++    description = "Avatar generation package for Python";
++    homepage = "https://github.com/ibonn/python_avatars";
++    changelog = "https://github.com/ibonn/python_avatars/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 814de4876a21..0526ae598416 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15395,6 +15395,8 @@ self: super: with self; {
  
-   dependencies = [ scim2-models ];
+   python-arango = callPackage ../development/python-modules/python-arango { };
  
-@@ -41,12 +47,6 @@ buildPythonPackage rec {
-   ]
-   ++ optional-dependencies.httpx;
++  python-avatars = callPackage ../development/python-modules/python-avatars { };
++
+   python-awair = callPackage ../development/python-modules/python-awair { };
  
--  # Werkzeug returns 500, didn't deem it worth it to investigate
--  disabledTests = [
--    "test_search_request"
--    "test_query_dont_check_request_payload"
--  ];
--
-   pythonImportsCheck = [ "scim2_client" ];
- 
-   optional-dependencies = {
+   python-axolotl = callPackage ../development/python-modules/python-axolotl { };
