@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid: backport a fix for not prohibiting numeric domain names
-Date: Tue, 28 Oct 2025 13:59:19 +0000
-Message-ID: <456449.merged.1761659959@nixpkgs.nixlore.dev>
-In-Reply-To: <456449@nixpkgs.nixlore.dev>
-References: <456449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] linux_latest-libre: 19835 -> 19872
+Date: Tue, 28 Oct 2025 14:01:51 +0000
+Message-ID: <456460.merged.1761660111@nixpkgs.nixlore.dev>
+In-Reply-To: <456460@nixpkgs.nixlore.dev>
+References: <456460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456449
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456460
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb0fea6d3a92c32471908ac841e3284e87e7f6d2.
+Merged into release-25.05 as c51bb4cf45da2281642c4e2a2f43a87a8e6658a1.
