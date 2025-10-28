@@ -1,97 +1,96 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "Farid Zakaria" <farid.m.zakaria@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] double-conversion: add pkg-config and testing
-Date: Tue, 28 Oct 2025 17:54:46 +0000
-Message-ID: <456507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] double-conversion: add pkg-config and testing
+Date: Tue, 28 Oct 2025 17:54:47 +0000
+Message-ID: <456507.patch.ce33413c2e63@nixpkgs.nixlore.dev>
+In-Reply-To: <456507@nixpkgs.nixlore.dev>
+References: <456507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456507/commits/ce33413c2e63a537069872bb73ba0696ffa43ee6
 X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I re-opened the PR after https://github.com/NixOS/nixpkgs/pull/456027 so we can merge it into staging.
-
-* Add pkg-config generation
-* Enable testing
-* Create dev output
-```console
-tree result-dev
-result-dev
-├── include
-│   └── double-conversion
-│       ├── bignum-dtoa.h
-│       ├── bignum.h
-│       ├── cached-powers.h
-│       ├── diy-fp.h
-│       ├── double-conversion.h
-│       ├── double-to-string.h
-│       ├── fast-dtoa.h
-│       ├── fixed-dtoa.h
-│       ├── ieee.h
-│       ├── string-to-double.h
-│       ├── strtod.h
-│       └── utils.h
-├── lib
-│   ├── cmake
-│   │   └── double-conversion
-│   │       ├── double-conversionConfig.cmake
-│   │       ├── double-conversionConfigVersion.cmake
-│   │       ├── double-conversionTargets.cmake
-│   │       └── double-conversionTargets-release.cmake
-│   └── pkgconfig
-│       └── double-conversion.pc
-└── nix-support
-    └── propagated-build-inputs
-
-cat result-dev/lib/pkgconfig/double-conversion.pc 
-includedir=/02qcpld1y6xhs5gz9bchpxaw0xdhmsp5dv88lh25r2ss44kh8dxz/include
-libdir=/nix/store/v6zsf9xqxv12shsr10j0bjdxv8w81b05-double-conversion-3.3.1/lib
-
-Cflags: -I/02qcpld1y6xhs5gz9bchpxaw0xdhmsp5dv88lh25r2ss44kh8dxz/include
-Description: Binary-decimal and decimal-binary routines for IEEE doubles
-Libs: -L/nix/store/v6zsf9xqxv12shsr10j0bjdxv8w81b05-double-conversion-3.3.1/lib
-Name: double-conversion
-Version: 3.3.1
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/do/double-conversion/package.nix | 40 +++++++++++++++----
+ 1 file changed, 33 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456507
-base-commit: 708d21374164b9990c0fdf571383ac754201f7ef
+diff --git a/pkgs/by-name/do/double-conversion/package.nix b/pkgs/by-name/do/double-conversion/package.nix
+index a377165483f0..30e445519ee1 100644
+--- a/pkgs/by-name/do/double-conversion/package.nix
++++ b/pkgs/by-name/do/double-conversion/package.nix
+@@ -4,17 +4,19 @@
+   fetchFromGitHub,
+   fetchpatch,
+   cmake,
+-  enableStatic ? stdenv.hostPlatform.isStatic,
++  ninja,
++  ctestCheckHook,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "double-conversion";
+   version = "3.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "double-conversion";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-M80H+azCzQYa4/gBLWv5GNNhEuHsH7LbJ/ajwmACnrM=";
+   };
+ 
+@@ -30,22 +32,46 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/google/double-conversion/commit/0604b4c18815aadcf7f4b78dfa6bfcb91a634ed7.patch";
+       hash = "sha256-cJBp1ou1O/bMQ/7kvcX52dWbUdhmPfQ9aWmEhQdyhis=";
+     })
++    (fetchpatch {
++      name = "double-conversion-add-pkg-config.patch";
++      url = "https://github.com/google/double-conversion/commit/ddfd18c58ecc32fc74afc1083bb8774240b54efb.patch";
++      hash = "sha256-/pKCL19vS8fNwCm27yTNP+32ApHTH5dEGpnsMI11Lf4=";
++    })
+   ];
+ 
+-  nativeBuildInputs = [ cmake ];
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    ctestCheckHook
++  ];
+ 
+-  cmakeFlags = lib.optional (!enableStatic) "-DBUILD_SHARED_LIBS=ON";
++  doCheck = true;
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_TESTING" true)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
++  ];
+ 
+   # Case sensitivity issue
+   preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     rm BUILD
+   '';
+ 
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
++
+   meta = with lib; {
++    pkgConfigModules = [ "double-conversion" ];
+     description = "Binary-decimal and decimal-binary routines for IEEE doubles";
+     homepage = "https://github.com/google/double-conversion";
+     license = licenses.bsd3;
+     platforms = platforms.unix ++ platforms.windows;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ fzakaria ];
+   };
+-}
++})
