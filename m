@@ -1,44 +1,40 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/25] cosmic-files: 1.0.0-beta.3 -> 1.0.0-beta.4
-Date: Tue, 28 Oct 2025 21:31:42 +0000
-Message-ID: <456591.patch.983efd8ab243@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/25] cosmic-greeter: 1.0.0-beta.3 -> 1.0.0-beta.4
+Date: Tue, 28 Oct 2025 21:31:43 +0000
+Message-ID: <456591.patch.1762eb1490c3@nixpkgs.nixlore.dev>
 In-Reply-To: <456591@nixpkgs.nixlore.dev>
 References: <456591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456591/commits/983efd8ab24319795ae718d25915a3d24ee44323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456591/commits/1762eb1490c303f728c634c89ab139039fcda5af
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-files/compare/epoch-1.0.0-beta.3...epoch-1.0.0-beta.4
+Diff: https://github.com/pop-os/cosmic-greeter/compare/epoch-1.0.0-beta.3...epoch-1.0.0-beta.4
 ---
- pkgs/by-name/co/cosmic-files/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-greeter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-index da6830fa032f..13252ffdf9de 100644
---- a/pkgs/by-name/co/cosmic-files/package.nix
-+++ b/pkgs/by-name/co/cosmic-files/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index 23d6a5d140f5..749bfe2a1164 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -19,14 +19,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-files";
+   pname = "cosmic-greeter";
 -  version = "1.0.0-beta.3";
 +  version = "1.0.0-beta.4";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-files";
+     repo = "cosmic-greeter";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-F0h/OYRuKJw9/kQ1WWnD6AoiGLF+09IxARe45AAKV7c=";
-+    hash = "sha256-DbxA2lAPVNdel02NeuACucCyGcsNjT0MxJMzeGF3JzY=";
+-    hash = "sha256-MI0iqDnBtN3gkRo8u9eA3z89aU8XF1szxTG07zOtaFI=";
++    hash = "sha256-kp5DSr/RxWhv35VKAc8xSAprM1Hbo84/oB8h0XBSmTE=";
    };
  
--  cargoHash = "sha256-GnYEZgatMlTu0tK7zsiCNSAwSwnTmZhyqotYBIVCHuc=";
-+  cargoHash = "sha256-TovOJVe16VJZ9Ul2JQc/No8f0WzaYfWI1LmzhHxdKsM=";
- 
-   nativeBuildInputs = [
-     just
+   cargoHash = "sha256-4yRBgFrH4RBpuvChTED+ynx+PyFumoT2Z+R1gXxF4Xc=";
