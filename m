@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix_2_29: drop
-Date: Tue, 28 Oct 2025 02:07:50 +0000
-Message-ID: <445335.c3454135492@nixpkgs.nixlore.dev>
-In-Reply-To: <445335@nixpkgs.nixlore.dev>
-References: <445335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] {python3packages.py,}meshlab: 2023.12 -> 2025.07 + use system dependencies , and update dependencies
+Date: Tue, 28 Oct 2025 07:09:07 +0000
+Message-ID: <445078.r3386955225@nixpkgs.nixlore.dev>
+In-Reply-To: <445078@nixpkgs.nixlore.dev>
+References: <445078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445335#issuecomment-3454135492
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445078#pullrequestreview-3386955225
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hydra still needs to be fixed:
+Approved.
 
-https://github.com/nixos/nixpkgs/pull/456326
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
