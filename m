@@ -1,17 +1,20 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cargo-nextest
-Date: Tue, 28 Oct 2025 09:25:44 +0000
-Message-ID: <456113.c3455424901@nixpkgs.nixlore.dev>
-In-Reply-To: <456113@nixpkgs.nixlore.dev>
-References: <456113@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22.0.0?= =?utf-8?q?-unstable-2025-10-19_->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Tue, 28 Oct 2025 09:25:49 +0000
+Message-ID: <456413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456113#issuecomment-3455424901
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456413
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (i'm on nixpkgs-unstable though, which has cargo v1.89...iirc 25.05 has 1.86 and the MSRV was bumped, i'm not sure if that's the issue)
+Bot-based backport to `release-25.05`, triggered by a label in #456346.
 
-The build failure here stems from nixkpgs-unstable. We use `prek`, which is only available on unstable, as part of our dev setup.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456413
+base-commit: daf6dc47aa4b44791372d6139ab7b25269184d55
