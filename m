@@ -1,77 +1,130 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.0.14 -> 0.1.0
-Date: Tue, 28 Oct 2025 12:02:52 +0000
-Message-ID: <456432.c3456130303@nixpkgs.nixlore.dev>
-In-Reply-To: <456432@nixpkgs.nixlore.dev>
-References: <456432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou-plugins: init at 0.67.0
+Date: Tue, 28 Oct 2025 12:06:28 +0000
+Message-ID: <456155.rc2469334112@nixpkgs.nixlore.dev>
+In-Reply-To: <456155.rc2469060179@nixpkgs.nixlore.dev>
+References: <456155@nixpkgs.nixlore.dev> <456155.rc2469060179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456432#issuecomment-3456130303
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456155#discussion_r2469334112
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/uh/uhhyou-plugins/package.nix b/pkgs/by-name/uh/uhhyou-plugins/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    libXcursor
+> +    pango
+> +    gtkmm3
+> +    sqlite
+> +  ];
+> +
+> +  postPatch = ''
+> +    patch -p1 -d lib/vst3sdk/vstgui4/ < ${./cairographicscontext.patch}
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 456432`
-Commit: [`d8162d0787acfe2fc2a6b4fdb31e406c0e0f2937`](https://github.com/NixOS/nixpkgs/commit/d8162d0787acfe2fc2a6b4fdb31e406c0e0f2937) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8162d0787acfe2fc2a6b4fdb31e406c0e0f2937..pull/456432/head))
-Merge: [`b1e71410cc54216bdc763c517db1298f0e1160d3`](https://github.com/NixOS/nixpkgs/commit/b1e71410cc54216bdc763c517db1298f0e1160d3)
-
-Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/18873870174
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qwen-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qwen-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- qwen-code
-
----
-
-Error logs: `x86_64-darwin`
-
-qwen-code
-<pre>npm error In file included from ../src/async.cc:4:
-npm error ../../node-addon-api/napi.h:1147:39: error: in-class initializer for static data member is not a constant expression
-npm error  1147 |     static const napi_typedarray_type unknown_array_type = static_cast&lt;napi_typedarray_type&gt;(-1);
-npm error       |                                       ^                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-npm error ../../node-addon-api/napi.h:1147:60: note: integer value -1 is outside the valid range of values [0, 15] for the enumeration type &#x27;napi_typedarray_type&#x27;
-npm error  1147 |     static const napi_typedarray_type unknown_array_type = static_cast&lt;napi_typedarray_type&gt;(-1);
-npm error       |                                                            ^
-npm error 1 error generated.
-npm error make: *** [keytar.target.mk:126: Release/obj.target/keytar/src/async.o] Error 1
-npm error gyp ERR! build error
-npm error gyp ERR! stack Error: `make` failed with exit code: 2
-npm error gyp ERR! stack at ChildProcess.&lt;anonymous&gt; (/nix/store/mh8lhrbhxnpxflx984l48c9hjwbpab8v-nodejs-22.20.0/lib/node_modules/npm/node_modules/node-gyp/lib/build.js:219:23)
-npm error gyp ERR! System Darwin 24.6.0
-npm error gyp ERR! command &quot;/nix/store/mh8lhrbhxnpxflx984l48c9hjwbpab8v-nodejs-22.20.0/bin/node&quot; &quot;/nix/store/mh8lhrbhxnpxflx984l48c9hjwbpab8v-nodejs-22.20.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js&quot; &quot;rebuild&quot;
-npm error gyp ERR! cwd /nix/build/nix-8028-3130379950/source/node_modules/keytar
-npm error gyp ERR! node -v v22.20.0
-npm error gyp ERR! node-gyp -v v11.2.0
-npm error gyp ERR! not ok
-npm error Log files were not written due to an error writing to the directory: /nix/store/x8gl77g0yqpfy88yfkw1105xl1jykp9f-qwen-code-0.1.0-npm-deps/_logs
-npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- qwen-code
+Thanks for the review.
+I've implemented all your feedback, but was unable to get this working.
+I tried (among other things):
+```nix
+  patches = [
+    (fetchpatch {
+      url = "https://raw.githubusercontent.com/ryukau/VSTPlugins/master/ci/linux_patch/cairographicscontext.patch";
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      stripLen = 1;
+      relative = "lib/vst3sdk/vstgui4";
+    })
+  ];
+```
+I got:
+```
+❯ nix profile --show-trace add -f $NIXPKGS uhhyou-plugins --print-build-logs
+cairographicscontext.patch>
+cairographicscontext.patch> trying https://raw.githubusercontent.com/ryukau/VSTPlugins/master/ci/linux_patch/cairographicscontext.patch
+cairographicscontext.patch>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+cairographicscontext.patch>                                  Dload  Upload   Total   Spent    Left  Speed
+cairographicscontext.patch> 100  3127  100  3127    0     0  46948      0 --:--:-- --:--:-- --:--:-- 47378
+cairographicscontext.patch> error: Normalized patch '/build/patch' is empty (while the fetched file was not)!
+cairographicscontext.patch> Did you maybe fetch a HTML representation of a patch instead of a raw patch?
+cairographicscontext.patch> Fetched file was:
+cairographicscontext.patch> diff --git a/vstgui/lib/platform/linux/cairographicscontext.cpp b/vstgui/lib/platform/linux/cairographicscontext.cpp
+cairographicscontext.patch> index d7d7a7c4..4cdcc638 100644
+cairographicscontext.patch> --- a/vstgui/lib/platform/linux/cairographicscontext.cpp
+cairographicscontext.patch> +++ b/vstgui/lib/platform/linux/cairographicscontext.cpp
+cairographicscontext.patch> @@ -46,16 +46,14 @@ struct CairoGraphicsDeviceFactory::Impl
+cairographicscontext.patch>  };
+cairographicscontext.patch>
+cairographicscontext.patch>  //-----------------------------------------------------------------------------
+cairographicscontext.patch> -CairoGraphicsDeviceFactory::CairoGraphicsDeviceFactory ()
+cairographicscontext.patch> -{
+cairographicscontext.patch> -       impl = std::make_unique<Impl> ();
+cairographicscontext.patch> -}
+cairographicscontext.patch> +CairoGraphicsDeviceFactory::CairoGraphicsDeviceFactory () { impl = std::make_unique<Impl> (); }
+cairographicscontext.patch>
+cairographicscontext.patch>  //-----------------------------------------------------------------------------
+cairographicscontext.patch>  CairoGraphicsDeviceFactory::~CairoGraphicsDeviceFactory () noexcept = default;
+cairographicscontext.patch>
+cairographicscontext.patch>  //-----------------------------------------------------------------------------
+cairographicscontext.patch> -PlatformGraphicsDevicePtr CairoGraphicsDeviceFactory::getDeviceForScreen (ScreenInfo::Identifier screen) const
+cairographicscontext.patch> +PlatformGraphicsDevicePtr
+cairographicscontext.patch> +       CairoGraphicsDeviceFactory::getDeviceForScreen (ScreenInfo::Identifier screen) const
+cairographicscontext.patch>  {
+cairographicscontext.patch>         if (impl->devices.empty ())
+cairographicscontext.patch>         {
+cairographicscontext.patch> @@ -421,15 +419,11 @@ bool CairoGraphicsDeviceContext::drawPolygon (const PointList& polygonPointList,
+cairographicscontext.patch>         vstgui_assert (polygonPointList.empty () == false);
+cairographicscontext.patch>         impl->doInContext ([&] () {
+cairographicscontext.patch>                 bool doPixelAlign = impl->state.drawMode.integralMode ();
+cairographicscontext.patch> -               auto last = polygonPointList.back ();
+cairographicscontext.patch> -               if (doPixelAlign)
+cairographicscontext.patch> -                       last = pixelAlign (impl->state.tm, last);
+cairographicscontext.patch> -               cairo_move_to (impl->context, last.x, last.y);
+cairographicscontext.patch> -               for (auto p : polygonPointList)
+cairographicscontext.patch> +               auto first = polygonPointList.front ();
+cairographicscontext.patch> +               cairo_move_to (impl->context, first.x, first.y);
+cairographicscontext.patch> +               for (auto p = polygonPointList.begin () + 1; p != polygonPointList.end (); ++p)
+cairographicscontext.patch>                 {
+cairographicscontext.patch> -                       if (doPixelAlign)
+cairographicscontext.patch> -                               p = pixelAlign (impl->state.tm, p);
+cairographicscontext.patch> -                       cairo_line_to (impl->context, p.x, p.y);
+cairographicscontext.patch> +                       cairo_line_to (impl->context, (*p).x, (*p).y);
+cairographicscontext.patch>                 }
+cairographicscontext.patch>                 impl->draw (drawStyle);
+cairographicscontext.patch>         });
+cairographicscontext.patch> @@ -468,10 +462,12 @@ bool CairoGraphicsDeviceContext::drawArc (CRect rect, double startAngle1, double
+cairographicscontext.patch>                                                                                   PlatformGraphicsDrawStyle drawStyle) const
+cairographicscontext.patch>  {
+cairographicscontext.patch>         impl->doInContext ([&] () {
+cairographicscontext.patch> +               cairo_save (impl->context);
+cairographicscontext.patch>                 CPoint center = rect.getCenter ();
+cairographicscontext.patch>                 cairo_translate (impl->context, center.x, center.y);
+cairographicscontext.patch> -               cairo_scale (impl->context, 2.0 / rect.getWidth (), 2.0 / rect.getHeight ());
+cairographicscontext.patch> -               cairo_arc (impl->context, 0, 0, 1, startAngle1, endAngle2);
+cairographicscontext.patch> +               cairo_scale (impl->context, rect.getWidth () / 2.0, rect.getHeight () / 2.0);
+cairographicscontext.patch> +               cairo_arc (impl->context, 0, 0, 1, startAngle1 / 180.0 * M_PI, endAngle2 / 180.0 * M_PI);
+cairographicscontext.patch> +               cairo_restore (impl->context);
+cairographicscontext.patch>                 impl->draw (drawStyle);
+cairographicscontext.patch>         });
+cairographicscontext.patch>         return true;
+cairographicscontext.patch> @@ -483,7 +479,7 @@ bool CairoGraphicsDeviceContext::drawEllipse (CRect rect, PlatformGraphicsDrawSt
+cairographicscontext.patch>         impl->doInContext ([&] () {
+cairographicscontext.patch>                 CPoint center = rect.getCenter ();
+cairographicscontext.patch>                 cairo_translate (impl->context, center.x, center.y);
+cairographicscontext.patch> -               cairo_scale (impl->context, 2.0 / rect.getWidth (), 2.0 / rect.getHeight ());
+cairographicscontext.patch> +               cairo_scale (impl->context, rect.getWidth () / 2.0, rect.getHeight () / 2.0);
+cairographicscontext.patch>                 cairo_arc (impl->context, 0, 0, 1, 0, 2 * M_PI);
+cairographicscontext.patch>                 impl->draw (drawStyle);
+cairographicscontext.patch>         });
+```
+Would it be ok, if, instead, I do:
+```nix
+  postPatch = ''
+    # see: https://github.com/ryukau/VSTPlugins/blob/master/build_instruction.md#linux-ubuntu
+    patch -p1 -d lib/vst3sdk/vstgui4 < ${fetchurl {
+      url = "https://raw.githubusercontent.com/ryukau/VSTPlugins/master/ci/linux_patch/cairographicscontext.patch";
+      hash = "sha256-UkQcXsyF9q4SMGeocEdisgpH8GZork+dltS1TIG3CFc=";
+    }}
+    patchShebangs lib/vst3sdk/vstgui4/vstgui/uidescription/editing/createuidescdata.sh
+  '';
+```
