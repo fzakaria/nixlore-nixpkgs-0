@@ -1,53 +1,47 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages: remove outdated aliases
-Date: Tue, 28 Oct 2025 13:34:49 +0000
-Message-ID: <456456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages: remove outdated aliases
+Date: Tue, 28 Oct 2025 13:34:50 +0000
+Message-ID: <456456.patch.d002d44179a2@nixpkgs.nixlore.dev>
+In-Reply-To: <456456@nixpkgs.nixlore.dev>
+References: <456456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456456/commits/d002d44179a2861fae0f30284c294ca0b6cdd055
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+these were removed in https://github.com/NixOS/nixpkgs/commit/dc8e93e7b8c2f8976f063ce7c012437406670a5e
 ---
+ pkgs/development/node-packages/aliases.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456456
-base-commit: b798123f0980c8d8191f40a1ee86b7cff3132f2d
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index e6456bc89b8f..469d083f020a 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -53,7 +53,6 @@ mapAliases {
+   "@vue/language-server" = pkgs.vue-language-server; # added 2024-06-15
+   "@withgraphite/graphite-cli" = pkgs.graphite-cli; # added 2024-01-25
+   "@zwave-js/server" = pkgs.zwave-js-server; # Added 2023-09-09
+-  antennas = pkgs.antennas; # added 2023-07-30
+   inherit (pkgs) autoprefixer; # added 2024-06-25
+   inherit (pkgs) asar; # added 2023-08-26
+   inherit (pkgs) auto-changelog; # added 2024-06-25
+@@ -70,7 +69,6 @@ mapAliases {
+   castnow = pkgs.castnow; # added 2023-07-30
+   inherit (pkgs) cdktf-cli; # added 2025-10-02
+   inherit (pkgs) clean-css-cli; # added 2023-08-18
+-  inherit (pkgs) clubhouse-cli; # added 2023-08-18
+   inherit (pkgs) coc-clangd; # added 2024-06-29
+   inherit (pkgs) coc-css; # added 2024-06-29
+   inherit (pkgs) coc-diagnostic; # added 2024-06-29
+@@ -94,7 +92,6 @@ mapAliases {
+   inherit (pkgs) configurable-http-proxy; # added 2023-08-19
+   copy-webpack-plugin = throw "copy-webpack-plugin was removed because it is a JS library, so your project should lock it with a JS package manager instead."; # Added 2024-12-16
+   inherit (pkgs) cordova; # added 2023-08-18
+-  inherit (pkgs) create-react-app; # added 2023-09-25
+   create-react-native-app = throw "create-react-native-app was removed because it was deprecated. Upstream suggests using a framework for React Native."; # added 2024-12-08
+   inherit (pkgs) cspell;
+   dat = throw "dat was removed because it was broken"; # added 2023-08-21
