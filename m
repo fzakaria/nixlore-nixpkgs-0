@@ -1,43 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polarity: latest-unstable-2025-10-14 -> latest-unstable-2025-10-27
-Date: Tue, 28 Oct 2025 08:17:40 +0000
-Message-ID: <456398.patch.800640160939@nixpkgs.nixlore.dev>
-In-Reply-To: <456398@nixpkgs.nixlore.dev>
-References: <456398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.108 -> 0.8.109
+Date: Tue, 28 Oct 2025 08:24:27 +0000
+Message-ID: <456342.c3455143806@nixpkgs.nixlore.dev>
+In-Reply-To: <456342@nixpkgs.nixlore.dev>
+References: <456342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456398/commits/8006401609390cc5d453a275e305eeee24bab96f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456342#issuecomment-3455143806
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polarity/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/polarity/package.nix b/pkgs/by-name/po/polarity/package.nix
-index 5124b0f8856f..b43ed6676176 100644
---- a/pkgs/by-name/po/polarity/package.nix
-+++ b/pkgs/by-name/po/polarity/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "polarity";
--  version = "latest-unstable-2025-10-14";
-+  version = "latest-unstable-2025-10-27";
- 
-   src = fetchFromGitHub {
-     owner = "polarity-lang";
-     repo = "polarity";
--    rev = "cd882ce79d4ebd4527f87386dba32574cefc9535";
--    hash = "sha256-aRFAWIp8luAofr/5rSNYZQgjsZFeU8xvTE7RrnHRKKI=";
-+    rev = "bac4a2ba743551fe5986d8b4e840ee53ae8e065d";
-+    hash = "sha256-7sp/7U1AoudUEEM9Pa4BcXNRiym70MnOx3NiSUOQb9o=";
-   };
- 
--  cargoHash = "sha256-yU+P8CqefuyDDYiaoslQ58HsXDT6iKzmNYekZwaaL3A=";
-+  cargoHash = "sha256-DyqK5cxdsZWMr79clw8oRHTAAlzGzP8i4Vu/UXH/ptE=";
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456342`
+Commit: [`4970cb007e98671fbcb420aee4a559c9a68273ab`](https://github.com/NixOS/nixpkgs/commit/4970cb007e98671fbcb420aee4a559c9a68273ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4970cb007e98671fbcb420aee4a559c9a68273ab..pull/456342/head))
+Merge: [`1571b2fee344dbf8422ee8720d8c089dbce3fb0a`](https://github.com/NixOS/nixpkgs/commit/1571b2fee344dbf8422ee8720d8c089dbce3fb0a)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18867916341
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- xemu
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- xemu
