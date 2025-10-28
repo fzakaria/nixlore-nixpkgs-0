@@ -1,30 +1,21 @@
-From: "krishnans2006" <krishnans2006@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.chipwhisperer: init at 5.7.0
-Date: Mon, 27 Oct 2025 22:00:35 +0000
-Message-ID: <454070.c3453490982@nixpkgs.nixlore.dev>
-In-Reply-To: <454070@nixpkgs.nixlore.dev>
-References: <454070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chewing-editor: 0.1.1 -> 0.1.2
+Date: Tue, 28 Oct 2025 09:14:51 +0000
+Message-ID: <454126.r3387561438@nixpkgs.nixlore.dev>
+In-Reply-To: <454126@nixpkgs.nixlore.dev>
+References: <454126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454070#issuecomment-3453490982
-X-GitHub-Login: krishnans2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454126#pullrequestreview-3387561438
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The program works on my x86_64-linux NixOS tablet.
 
-Command: `nixpkgs-review pr 454070`
-Commit: `d15ccc471edf043bb0af2dfef4e5c6d01c36dd40`
+The Fcitx5-input-method-framework-not-working issue still persists, which means fcitx5-chewing users cannot use their Chewing input method inside chewing-editor. Still, that is not a regression of this version bump.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.chipwhisperer
-- python312Packages.chipwhisperer.dist
-- python313Packages.chipwhisperer
-- python313Packages.chipwhisperer.dist
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
