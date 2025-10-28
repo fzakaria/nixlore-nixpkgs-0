@@ -1,28 +1,24 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sagelib: remove unused deps
-Date: Tue, 28 Oct 2025 11:06:30 +0000
-Message-ID: <456366.c3455905283@nixpkgs.nixlore.dev>
-In-Reply-To: <456366@nixpkgs.nixlore.dev>
-References: <456366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows/teams: style review
+Date: Tue, 28 Oct 2025 11:06:36 +0000
+Message-ID: <456424.c3455905673@nixpkgs.nixlore.dev>
+In-Reply-To: <456424@nixpkgs.nixlore.dev>
+References: <456424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456366#issuecomment-3455905283
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456424#issuecomment-3455905673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456366`
-Commit: `25d75455b87bc01edd0825a93e8b859d1e049f6e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sage
-- sageWithDoc
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-456424-to-release-25.05 origin/release-25.05
+cd .worktree/backport-456424-to-release-25.05
+git switch --create backport-456424-to-release-25.05
+git cherry-pick -x 42de52d21a8dd9a4097836aeb06cabf9d52d3de8 81005856bb8a20a720950f450445e5888e28b1c0 3df31aa2555f467b0dcd7d2c6d26a3a465c1e27e
+```
