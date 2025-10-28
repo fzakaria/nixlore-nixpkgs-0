@@ -1,40 +1,29 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] aerc: don't wrap `html-unsafe`
-Date: Tue, 28 Oct 2025 20:07:22 +0000
-Message-ID: <456559.patch.3018c0f8e017@nixpkgs.nixlore.dev>
-In-Reply-To: <456559@nixpkgs.nixlore.dev>
-References: <456559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.teams.formatter: Link with GitHub team
+Date: Tue, 28 Oct 2025 20:09:54 +0000
+Message-ID: <456560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456559/commits/3018c0f8e0178c923f0470417cc2685913298150
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456560
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About 10 months ago[^1], this filter was replaced by a symlink to
-`html`, which, in its turn, now acts differently based on its argv0
+Towards #456365, follow-up to #456496
 
-[^1]: https://git.sr.ht/~rjarry/aerc/commit/0d37fd74ce04aac966824a07a807dd64958935ac
+## Things done
+
+- [x] Checked that the members match
+- [x] Adjusted the GitHub team description to not lose any info, it will be synced next time
+
 ---
- pkgs/by-name/ae/aerc/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/by-name/ae/aerc/package.nix b/pkgs/by-name/ae/aerc/package.nix
-index eece15445074..2c0e7597bbd1 100644
---- a/pkgs/by-name/ae/aerc/package.nix
-+++ b/pkgs/by-name/ae/aerc/package.nix
-@@ -75,13 +75,6 @@ buildGoModule (finalAttrs: {
-           dante
-         ]
-       }
--    wrapProgram $out/libexec/aerc/filters/html-unsafe \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          w3m
--          dante
--        ]
--      }
-   '';
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456560
+base-commit: 9e0124a9dc8f50ae7fd2370f052734f10384235f
