@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] COSMIC Beta 4
-Date: Tue, 28 Oct 2025 21:46:52 +0000
-Message-ID: <456591.c3458631028@nixpkgs.nixlore.dev>
-In-Reply-To: <456591@nixpkgs.nixlore.dev>
-References: <456591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-21 -> GE-Proton10-23
+Date: Tue, 28 Oct 2025 21:47:36 +0000
+Message-ID: <456592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456591#issuecomment-3458631028
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456592
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg test cosmic
+Bot-based backport to `release-25.05`, triggered by a label in #456518.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456592
+base-commit: 5a8030a611f71b18cfbd757ea1c3aac0be5a69d0
