@@ -1,15 +1,22 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-10-14 -> latest-unstable-2025-10-27
-Date: Tue, 28 Oct 2025 08:29:26 +0000
-Message-ID: <456398.c3455163959@nixpkgs.nixlore.dev>
-In-Reply-To: <456398@nixpkgs.nixlore.dev>
-References: <456398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {libtransmission_3,transmission_3{,-gtk,-qt,_noSystemd},torrential}: drop
+Date: Tue, 28 Oct 2025 08:31:18 +0000
+Message-ID: <456060.rc2468445419@nixpkgs.nixlore.dev>
+In-Reply-To: <456060.patch.548659bd0605@nixpkgs.nixlore.dev>
+References: <456060@nixpkgs.nixlore.dev> <456060.patch.548659bd0605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456398#issuecomment-3455163959
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456060#discussion_r2468445419
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+> diff --git a/nixos/tests/bittorrent.nix b/nixos/tests/bittorrent.nix
+> @@ -23,7 +23,6 @@ let
+>    transmissionConfig =
+>      { pkgs, ... }:
+>      {
+> -      environment.systemPackages = [ pkgs.transmission_3 ];
+
+The commit message says here 'use transmission 4' but this line is simply removed.
