@@ -1,397 +1,718 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/24] maintainers/github-teams.json: Manual adjustment of necessary changes
-Date: Tue, 28 Oct 2025 10:35:11 +0000
-Message-ID: <456422.patch.5098220df2ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/24] lib.teams: Populate fields from synced GitHub state
+Date: Tue, 28 Oct 2025 10:35:12 +0000
+Message-ID: <456422.patch.2a57eba10889@nixpkgs.nixlore.dev>
 In-Reply-To: <456422@nixpkgs.nixlore.dev>
 References: <456422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/5098220df2ed6497d9375d6d0a6c512deea5729c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/2a57eba10889968df7b776694ec95697ec66a765
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes `lib.teams` be in sync with the GitHub state.
+The before and after of
 
-Add the marketing-team so that all teams in `lib.teams` can be requested for reviews.
+    nix-instantiate --eval -A lib.teams --strict --json | jq 'walk(if type == "array" then sort else . end)'
 
-Add these members to the respective teams:
-- beam: minijackson (53e70ab75490df87a165d704a9e98312b3f5137b)
-- beam: savtrip (f9ff37cdc3ade4bc45f501af0e7f7520a9543f1c)
-- cuda: prusnak (748896a2db6cafb61e6b29dfa71f904293443f6b)
-- geospatial: autra (7de303b4518766db2ddca9dfcbdc823430fe3869)
-- geospatial: l0b0 (510eb5118acff1546bb0037c6f3168496675e1e8)
-- gnome: bobby285271 (066634e509988232b435cf2e64c778ec4508a4b4)
-- gnome: dasj19 (c57c9362815e48681e9a52ec86cf81e38fe1ce6c)
-- k3s: heywoodlh (2ca18a8b175c961eef8aa3637c490de833fcccef)
-- k3s: rorosen (b9f397d445b52316eaf08b9d5072fe194ab482ec)
-- php: piotrkwiecinski (148e322192b7a451344fe335cc38b95043ee37d4)
-- qt-kde: mjm (f6bb8a922fef75dd6a81af0cfe25daca6e3b9c4b)
-- qt-kde: NickCao (f6bb8a922fef75dd6a81af0cfe25daca6e3b9c4b)
-- qt-kde: ilya-fedin (f6bb8a922fef75dd6a81af0cfe25daca6e3b9c4b)
-- qt-kde: K900 (f6bb8a922fef75dd6a81af0cfe25daca6e3b9c4b)
-- qt-kde: SuperSandro2000 (f6bb8a922fef75dd6a81af0cfe25daca6e3b9c4b)
-- qt-kde: LunNova (f6bb8a922fef75dd6a81af0cfe25daca6e3b9c4b)
+has been ensured to be negligible, only consisting of minor team
+shortName and scope differences
 
-Remove these members from the respective teams:
-- geospatial: das-g (b93d987a8441384a6bac336318b1582d52305412)
-- haskell: expipiplus1 (e134422465913332a5c9cb3ec9161650f7d459c8)
-- haskell: peti (https://github.com/NixOS/nixpkgs/pull/450864#issuecomment-3431029084)
-- k3s: yajo (8b238112108d8c366856434a3e617f60cd250758)
-- k3s: superherointj (7354bda2081a43cfe13f7df67b09af90b309615a)
-- ocaml: superherointj (7354bda2081a43cfe13f7df67b09af90b309615a)
-- php: drupol (cabc16dc599da7ca2b320fafe80e256d0dfa5b94)
-- php: globin (e5d552f5b94c26e574a6333060d0864760034ee3)
-- documentation-team: fricklerhandwerk (https://discourse.nixos.org/t/the-next-chapter-in-nix-documentation/68425)
-
-Copy these team descriptions from `lib.teams.*.scope` to the GitHub team description:
-- nixpkgs-ci: Maintain Nixpkgs' in-tree Continuous Integration, including GitHub Actions
-- cuda: Maintain CUDA-enabled packages
-- darwin: Maintain core platform support and packages for macOS and other Apple platforms
-- documentation-team: Maintain nixpkgs/NixOS documentation and tools for building it. https://nixos.org/community/teams/documentation
-- enlightenment: Maintain Enlightenment desktop environment and related packages
-- flutter: Maintain Flutter and Dart-related packages and build tools
-- geospatial: Maintain geospatial, remote sensing and OpenStreetMap software
-- golang: Maintain Golang compilers
-- haskell: Maintain Haskell packages and infrastructure
-- k3s: Maintain K3s package, NixOS module, NixOS tests, update script
-- lisp: Maintain the Lisp ecosystem
-- lua: Maintain the lua ecosystem
-- lumina: Maintain lumina desktop environment and related packages
-- lxqt: Maintain LXQt desktop environment and related packages
-- neovim: Maintain the vim and neovim text editors and related packages
-- ocaml: Maintain the OCaml compiler and package set
-- pantheon: Maintain Pantheon desktop environment and platform
-- qt-kde: Maintain the Qt framework, KDE application suite, Plasma desktop environment and related projects
-- nixos-release-managers: Manage the current nixpkgs/NixOS release
-- rocm: Maintain ROCm and related packages
-- rust: Maintain the Rust compiler toolchain and nixpkgs integration
-- systemd: Maintain systemd for NixOS
-- xen-project: Maintain the Xen Project Hypervisor and the related tooling ecosystem
-
-(cherry picked from commit 6d89dcd57701a839654f78afc62466b94e55a3b2)
+(cherry picked from commit 428bd8f1a256bf7864a63134b96005517c1aa371)
 ---
- maintainers/github-teams.json | 90 +++++++++++++++++++++--------------
- 1 file changed, 55 insertions(+), 35 deletions(-)
+ ci/OWNERS                          |   1 +
+ lib/default.nix                    |   2 +-
+ maintainers/README.md              |   1 -
+ maintainers/computed-team-list.nix |  49 +++++
+ maintainers/team-list.nix          | 312 +----------------------------
+ 5 files changed, 52 insertions(+), 313 deletions(-)
+ create mode 100644 maintainers/computed-team-list.nix
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 1b6707fedff1..b08521a210c7 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -66,6 +66,8 @@
-       "adamcstephens": 2071575,
-       "ankhers": 750786,
-       "gleber": 33185,
-+      "minijackson": 1200507,
-+      "savtrip": 42227195,
-       "yurrriq": 1866448
-     },
-     "name": "Beam"
-@@ -151,7 +153,7 @@
-     "name": "crystal-lang"
-   },
-   "cuda-maintainers": {
--    "description": "All things CUDA and deep learning!",
-+    "description": "Maintain CUDA-enabled packages",
-     "id": 5704451,
-     "maintainers": {
-       "ConnorBaker": 3880346,
-@@ -159,12 +161,13 @@
-       "samuela": 226872
-     },
-     "members": {
--      "GaetanLepage": 33058747
-+      "GaetanLepage": 33058747,
-+      "prusnak": 42201
-     },
-     "name": "cuda-maintainers"
-   },
-   "darwin-core": {
--    "description": "Maintains core platform support and packages for macOS and other Apple platforms.",
-+    "description": "Maintain core platform support and packages for macOS and other Apple platforms",
-     "id": 11265438,
-     "maintainers": {
-       "emilazy": 18535642
-@@ -278,11 +281,10 @@
-     "name": "darwin-maintainers"
-   },
-   "documentation-team": {
--    "description": "https://nixos.org/community/teams/documentation",
-+    "description": "Maintain nixpkgs/NixOS documentation and tools for building it. https://nixos.org/community/teams/documentation",
-     "id": 6590023,
-     "maintainers": {
--      "alejandrosame": 1078000,
--      "fricklerhandwerk": 6599296
-+      "alejandrosame": 1078000
-     },
-     "members": {
-       "hsjobeki": 50398876,
-@@ -323,7 +325,7 @@
-     "name": "emacs"
-   },
-   "enlightenment": {
--    "description": "Maintainers of the Enlightenment Desktop Environment",
-+    "description": "Maintain Enlightenment desktop environment and related packages",
-     "id": 5937665,
-     "maintainers": {
-       "romildo": 1217934
-@@ -350,7 +352,7 @@
-     "name": "exotic-platform-maintainers"
-   },
-   "flutter": {
--    "description": "",
-+    "description": "Maintain Flutter and Dart-related packages and build tools",
-     "id": 7718198,
-     "maintainers": {
-       "RossComputerGuy": 19699320
-@@ -372,13 +374,14 @@
-     "name": "Freedesktop"
-   },
-   "geospatial": {
--    "description": "Maintain geospatial packages",
-+    "description": "Maintain geospatial, remote sensing and OpenStreetMap software",
-     "id": 7084621,
-     "maintainers": {
-       "imincik": 476346
-     },
-     "members": {
--      "das-g": 97746,
-+      "autra": 1576598,
-+      "l0b0": 168301,
-       "nh2": 399535,
-       "nialov": 47318483,
-       "sikmir": 688044,
-@@ -404,13 +407,15 @@
-     "id": 3806133,
-     "maintainers": {},
-     "members": {
-+      "bobby285271": 20080233,
-+      "dasj19": 7589338,
-       "hedning": 71978,
-       "jtojnar": 705123
-     },
-     "name": "GNOME"
-   },
-   "golang": {
--    "description": "",
-+    "description": "Maintain Golang compilers",
-     "id": 4020424,
-     "maintainers": {
-       "Mic92": 96200,
-@@ -425,16 +430,14 @@
-     "name": "golang"
-   },
-   "haskell": {
--    "description": "The nixpkgs Haskell team",
-+    "description": "Maintain Haskell packages and infrastructure",
-     "id": 4769723,
-     "maintainers": {
-       "cdepillabout": 64804,
-       "maralorn": 1651325,
--      "peti": 28323,
-       "sternenseemann": 3154475
-     },
-     "members": {
--      "expipiplus1": 857308,
-       "wolfgangwalther": 9132420
-     },
-     "name": "Haskell"
-@@ -468,18 +471,18 @@
-     "name": "Java"
-   },
-   "k3s": {
--    "description": "Lightweight Kubernetes maintainer team (k3s)",
-+    "description": "Maintain K3s package, NixOS module, NixOS tests, update script",
-     "id": 7725877,
-     "maintainers": {
-       "Mic92": 96200,
-       "euank": 2147649,
-       "marcusramberg": 5526,
--      "wrmilling": 6162814,
--      "yajo": 973709
-+      "wrmilling": 6162814
-     },
-     "members": {
-       "frederictobiasc": 26125115,
--      "superherointj": 5861043
-+      "heywoodlh": 18178614,
-+      "rorosen": 76747196
-     },
-     "name": "k3s"
-   },
-@@ -525,7 +528,7 @@
-     "name": "Linux kernel"
-   },
-   "lisp": {
--    "description": "The nixpkgs Lisp team",
-+    "description": "Maintain the Lisp ecosystem",
-     "id": 7678368,
-     "maintainers": {
-       "7c6f434c": 1891350,
-@@ -583,7 +586,7 @@
-     "name": "loongarch64"
-   },
-   "lua": {
--    "description": "Deals with lua ecosystem",
-+    "description": "Maintain the lua ecosystem",
-     "id": 5255750,
-     "maintainers": {
-       "teto": 886074
-@@ -597,7 +600,7 @@
-     "name": "lua"
-   },
-   "lumina": {
--    "description": "Maintainers of the Lumina Desktop Environment",
-+    "description": "Maintain lumina desktop environment and related packages",
-     "id": 5937661,
-     "maintainers": {
-       "romildo": 1217934
-@@ -620,7 +623,7 @@
-     "name": "LXC"
-   },
-   "lxqt": {
--    "description": "Maintainers of the LXQt Desktop Environment",
-+    "description": "Maintain LXQt desktop environment and related packages",
-     "id": 5937679,
-     "maintainers": {
-       "romildo": 1217934
-@@ -628,6 +631,19 @@
-     "members": {},
-     "name": "LXQt"
-   },
-+  "marketing-team": {
-+    "description": "Marketing team [leader=@djacu]",
-+    "id": 7709512,
-+    "maintainers": {
-+      "djacu": 7043297,
-+      "tomberek": 178444
-+    },
-+    "members": {
-+      "flyfloh": 74379,
-+      "thilobillerbeck": 7442383
-+    },
-+    "name": "Marketing Team"
-+  },
-   "mate": {
-     "description": "Maintainers of the MATE Desktop Environment",
-     "id": 5937667,
-@@ -640,7 +656,7 @@
-     "name": "MATE"
-   },
-   "neovim": {
--    "description": "Maintains neovim ecosystem",
-+    "description": "Maintain the vim and neovim text editors and related packages",
-     "id": 6748534,
-     "maintainers": {
-       "GaetanLepage": 33058747
-@@ -683,7 +699,7 @@
-     "name": "Nix team"
-   },
-   "nixos-release-managers": {
--    "description": "Team of Release Managers.",
-+    "description": "Manage the current nixpkgs/NixOS release",
-     "id": 3620128,
-     "maintainers": {
-       "jopejoe1": 34899572,
-@@ -693,7 +709,7 @@
-     "name": "nixos-release-managers"
-   },
-   "nixpkgs-ci": {
--    "description": "Maintaining Nixpkgs CI",
-+    "description": "Maintain Nixpkgs' in-tree Continuous Integration, including GitHub Actions",
-     "id": 13362067,
-     "maintainers": {
-       "philiptaron": 43863,
-@@ -736,12 +752,11 @@
-     "name": "Node"
-   },
-   "ocaml": {
--    "description": "Maintain the ecosystem around OCaml in Nixpkgs",
-+    "description": "Maintain the OCaml compiler and package set",
-     "id": 7553013,
-     "maintainers": {
-       "Alizter": 8614547,
-       "romildo": 1217934,
--      "superherointj": 5861043,
-       "ulrikstrid": 1607770
-     },
-     "members": {
-@@ -750,7 +765,7 @@
-     "name": "OCaml"
-   },
-   "pantheon": {
--    "description": "Maintainers of the Pantheon desktop",
-+    "description": "Maintain Pantheon desktop environment and platform",
-     "id": 4786995,
-     "maintainers": {
-       "davidak": 91113
-@@ -767,8 +782,7 @@
-     "members": {
-       "Ma27": 6025220,
-       "aanderse": 7755101,
--      "drupol": 252042,
--      "globin": 1447245,
-+      "piotrkwiecinski": 2151333,
-       "talyz": 63433
-     },
-     "name": "php"
-@@ -795,15 +809,21 @@
-     "name": "postgres"
-   },
-   "qt-kde": {
--    "description": "Maintain the Qt framework, KDE Frameworks and Applications, and Plasma desktop",
-+    "description": "Maintain the Qt framework, KDE application suite, Plasma desktop environment and related projects",
-     "id": 4341481,
-     "maintainers": {
-       "ttuegel": 563054
-     },
-     "members": {
-       "FRidh": 2129135,
-+      "K900": 386765,
-+      "LunNova": 782440,
-+      "NickCao": 15247171,
-       "SCOTT-HAMILTON": 24496705,
-+      "SuperSandro2000": 7258858,
-       "bkchr": 5718007,
-+      "ilya-fedin": 17829319,
-+      "mjm": 1181,
-       "nyanloutre": 7677321,
-       "peterhoeg": 722550
-     },
-@@ -840,7 +860,7 @@
-     "name": "RISC-V"
-   },
-   "rocm": {
--    "description": "AMD ROCm stack and related",
-+    "description": "Maintain ROCm and related packages",
-     "id": 6921873,
-     "maintainers": {
-       "mschwaig": 3856390
-@@ -853,7 +873,7 @@
-     "name": "rocm"
-   },
-   "rust": {
--    "description": "",
-+    "description": "Maintain the Rust compiler toolchain and nixpkgs integration",
-     "id": 7304571,
-     "maintainers": {
-       "Mic92": 96200,
-@@ -940,7 +960,7 @@
-     "name": "stdenv"
-   },
-   "systemd": {
--    "description": "systemd on NixOS.",
-+    "description": "Maintain systemd for NixOS",
-     "id": 3894007,
-     "maintainers": {
-       "flokli": 183879
-@@ -954,7 +974,7 @@
-     "name": "systemd"
-   },
-   "xen-project": {
--    "description": "Maintains the Xen Project ecosystem on Nixpkgs. Members listed as \"Maintainers\" are recipients of Xen Security Advisories sent to xsa@nixos.org.",
-+    "description": "Maintain the Xen Project Hypervisor and the related tooling ecosystem. Members listed as \"Maintainers\" are recipients of Xen Security Advisories sent to xsa@nixos.org.",
-     "id": 11127725,
-     "maintainers": {
-       "CertainLach": 6235312,
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 99f30514d23d..af78c93fc30c 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -33,6 +33,7 @@
+ /lib/path/*                 @infinisil @hsjobeki
+ /lib/fileset                @infinisil @hsjobeki
+ /maintainers/github-teams.json @infinisil
++/maintainers/computed-team-list.nix @infinisil
+ ## Standard environment–related libraries
+ /lib/customisation.nix      @alyssais @NixOS/stdenv
+ /lib/derivations.nix        @alyssais @NixOS/stdenv
+diff --git a/lib/default.nix b/lib/default.nix
+index d1a1d28b8d53..657545714448 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -63,7 +63,7 @@ let
+       customisation = callLibs ./customisation.nix;
+       derivations = callLibs ./derivations.nix;
+       maintainers = import ../maintainers/maintainer-list.nix;
+-      teams = callLibs ../maintainers/team-list.nix;
++      teams = callLibs ../maintainers/computed-team-list.nix;
+       meta = callLibs ./meta.nix;
+       versions = callLibs ./versions.nix;
+ 
+diff --git a/maintainers/README.md b/maintainers/README.md
+index 313bee9411ee..367b9f6cb5b7 100644
+--- a/maintainers/README.md
++++ b/maintainers/README.md
+@@ -164,7 +164,6 @@ team after giving the existing members a few days to respond.
+ *Important:* If a team says it is a closed group, do not merge additions
+ to the team without an approval by at least one existing member.
+ 
+-
+ # Maintainer scripts
+ 
+ Various utility scripts, which are mainly useful for nixpkgs maintainers,
+diff --git a/maintainers/computed-team-list.nix b/maintainers/computed-team-list.nix
+new file mode 100644
+index 000000000000..f9413d76e453
+--- /dev/null
++++ b/maintainers/computed-team-list.nix
+@@ -0,0 +1,49 @@
++# Extends ./team-list.nix with synced GitHub information from ./github-teams.json
++{ lib }:
++let
++  githubTeams = lib.importJSON ./github-teams.json;
++  teams = import ./team-list.nix { inherit lib; };
++
++  # A fast maintainer id lookup table
++  maintainersById = lib.pipe lib.maintainers [
++    lib.attrValues
++    (lib.groupBy (attrs: toString attrs.githubId))
++    (lib.mapAttrs (_: lib.head))
++  ];
++
++  maintainerSetToList =
++    githubTeam:
++    lib.mapAttrsToList (
++      login: id:
++      maintainersById.${toString id}
++      or (throw "lib.teams: No maintainer entry for GitHub user @${login} who's part of the @NixOS/${githubTeam} team")
++    );
++
++in
++lib.mapAttrs (
++  name: attrs:
++  if attrs ? github then
++    let
++      githubTeam =
++        githubTeams.${attrs.github}
++          or (throw "lib.teams.${name}: Corresponding GitHub team ${attrs.github} not known yet, make sure to create it and wait for the regular team sync");
++    in
++    assert lib.assertMsg (!attrs ? shortName)
++      "lib.teams.${name}: Both `shortName` and `github` is set, but the former is synced from the latter";
++    assert lib.assertMsg (
++      !attrs ? scope
++    ) "lib.teams.${name}: Both `scope` and `github` is set, but the former is synced from the latter";
++    assert lib.assertMsg (
++      !attrs ? members
++    ) "lib.teams.${name}: Both `members` and `github` is set, but the former is synced from the latter";
++    attrs
++    // {
++      shortName = githubTeam.name;
++      scope = githubTeam.description;
++      members =
++        maintainerSetToList attrs.github githubTeam.maintainers
++        ++ maintainerSetToList attrs.github githubTeam.members;
++    }
++  else
++    attrs
++) teams
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 2d8d15bd993f..d8611bd95258 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -1,11 +1,9 @@
+ /*
+   List of maintainer teams.
+     name = {
+-      # Required
+       members = [ maintainer1 maintainer2 ];
+       scope = "Maintain foo packages.";
+       shortName = "foo";
+-      # Optional
+       enableFeatureFreezePing = true;
+       github = "my-subsystem";
+     };
+@@ -18,7 +16,7 @@
+   - `enableFeatureFreezePing` will ping this team during the Feature Freeze announcements on releases
+     - There is limited mention capacity in a single post, so this should be reserved for critical components
+       or larger ecosystems within nixpkgs.
+-  - `github` will ping the specified GitHub team as well
++  - `github` will ping the specified GitHub team and sync the `members`, `scope` and `shortName` fields from it
+ 
+   More fields may be added in the future.
+ 
+@@ -46,16 +44,7 @@ with lib.maintainers;
+   };
+ 
+   android = {
+-    members = [
+-      adrian-gierakowski
+-      hadilq
+-      johnrtitor
+-      numinit
+-      RossComputerGuy
+-    ];
+-    scope = "Maintain Android-related tooling in nixpkgs.";
+     github = "android";
+-    shortName = "Android";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -95,19 +84,7 @@ with lib.maintainers;
+   };
+ 
+   beam = {
+-    members = [
+-      adamcstephens
+-      ankhers
+-      Br1ght0ne
+-      DianaOlympos
+-      gleber
+-      happysalada
+-      minijackson
+-      yurrriq
+-    ];
+     github = "beam";
+-    scope = "Maintain BEAM-related packages and modules.";
+-    shortName = "BEAM";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -171,34 +148,11 @@ with lib.maintainers;
+   };
+ 
+   categorization = {
+-    members = [
+-      aleksana
+-      fgaz
+-      getpsyched
+-      lyndeno
+-      natsukium
+-      philiptaron
+-      pyrotelekinetic
+-      raskin
+-      sigmasquadron
+-      tomodachi94
+-    ];
+     github = "categorization";
+-    scope = "Maintain the categorization system in Nixpkgs, per RFC 146. This team has authority over all categorization issues in Nixpkgs.";
+-    shortName = "Categorization";
+   };
+ 
+   ci = {
+-    members = [
+-      MattSturgeon
+-      mic92
+-      philiptaron
+-      wolfgangwalther
+-      zowoq
+-    ];
+     github = "nixpkgs-ci";
+-    scope = "Maintain Nixpkgs' in-tree Continuous Integration, including GitHub Actions.";
+-    shortName = "CI";
+   };
+ 
+   cinnamon = {
+@@ -240,21 +194,7 @@ with lib.maintainers;
+   };
+ 
+   cosmic = {
+-    members = [
+-      a-kenji
+-      ahoneybun
+-      drakon64
+-      griffi-gh
+-      HeitorAugustoLN
+-      nyabinary
+-      pandapip1
+-      qyliss
+-      thefossguy
+-      michaelBelsanti
+-    ];
+     github = "cosmic";
+-    shortName = "cosmic";
+-    scope = "Maintain the COSMIC DE and related packages.";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -268,14 +208,6 @@ with lib.maintainers;
+   };
+ 
+   cuda = {
+-    members = [
+-      connorbaker
+-      prusnak
+-      samuela
+-      SomeoneSerge
+-    ];
+-    scope = "Maintain CUDA-enabled packages";
+-    shortName = "Cuda";
+     github = "cuda-maintainers";
+   };
+ 
+@@ -291,14 +223,7 @@ with lib.maintainers;
+   };
+ 
+   darwin = {
+-    members = [
+-      emily
+-      reckenrode
+-      toonn
+-    ];
+     github = "darwin-core";
+-    scope = "Maintain core platform support and packages for macOS and other Apple platforms.";
+-    shortName = "Darwin";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -349,14 +274,7 @@ with lib.maintainers;
+   };
+ 
+   docs = {
+-    members = [
+-      alejandrosame
+-      wamirez
+-      hsjobeki
+-    ];
+     github = "documentation-team";
+-    scope = "Maintain nixpkgs/NixOS documentation and tools for building it.";
+-    shortName = "Docs";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -385,22 +303,11 @@ with lib.maintainers;
+   };
+ 
+   enlightenment = {
+-    members = [ romildo ];
+     github = "enlightenment";
+-    scope = "Maintain Enlightenment desktop environment and related packages.";
+-    shortName = "Enlightenment";
+     enableFeatureFreezePing = true;
+   };
+ 
+   flutter = {
+-    members = [
+-      mkg20001
+-      RossComputerGuy
+-      FlafyDev
+-      hacker1024
+-    ];
+-    scope = "Maintain Flutter and Dart-related packages and build tools";
+-    shortName = "flutter";
+     enableFeatureFreezePing = false;
+     github = "flutter";
+   };
+@@ -460,18 +367,7 @@ with lib.maintainers;
+   };
+ 
+   geospatial = {
+-    members = [
+-      autra
+-      imincik
+-      l0b0
+-      nh2
+-      nialov
+-      sikmir
+-      willcohen
+-    ];
+     github = "geospatial";
+-    scope = "Maintain geospatial packages.";
+-    shortName = "Geospatial";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -488,15 +384,7 @@ with lib.maintainers;
+   };
+ 
+   gnome = {
+-    members = [
+-      bobby285271
+-      hedning
+-      jtojnar
+-      dasj19
+-    ];
+     github = "gnome";
+-    scope = "Maintain GNOME desktop environment and platform.";
+-    shortName = "GNOME";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -511,17 +399,7 @@ with lib.maintainers;
+   };
+ 
+   golang = {
+-    members = [
+-      kalbasit
+-      katexochen
+-      mic92
+-      zowoq
+-      qbit
+-      mfrw
+-    ];
+     github = "golang";
+-    scope = "Maintain Golang compilers.";
+-    shortName = "Go";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -537,15 +415,7 @@ with lib.maintainers;
+   };
+ 
+   haskell = {
+-    members = [
+-      cdepillabout
+-      maralorn
+-      sternenseemann
+-      wolfgangwalther
+-    ];
+     github = "haskell";
+-    scope = "Maintain Haskell packages and infrastructure.";
+-    shortName = "Haskell";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -571,16 +441,7 @@ with lib.maintainers;
+   };
+ 
+   hyprland = {
+-    members = [
+-      donovanglover
+-      fufexan
+-      johnrtitor
+-      khaneliman
+-      NotAShelf
+-    ];
+     github = "hyprland";
+-    scope = "Maintain Hyprland compositor and ecosystem";
+-    shortName = "Hyprland";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -605,15 +466,6 @@ with lib.maintainers;
+ 
+   java = {
+     github = "java";
+-    members = [
+-      chayleaf
+-      fliegendewurst
+-      infinidoge
+-      tomodachi94
+-      msgilligan
+-    ];
+-    shortName = "Java";
+-    scope = "Maintainers of the Nixpkgs Java ecosystem (JDK, JVM, Java, Gradle, Maven, Ant, and adjacent projects)";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -651,16 +503,6 @@ with lib.maintainers;
+ 
+   k3s = {
+     github = "k3s";
+-    members = [
+-      euank
+-      frederictobiasc
+-      marcusramberg
+-      mic92
+-      rorosen
+-      wrmilling
+-    ];
+-    scope = "Maintain K3s package, NixOS module, NixOS tests, update script";
+-    shortName = "K3s";
+   };
+ 
+   kodi = {
+@@ -713,16 +555,7 @@ with lib.maintainers;
+   };
+ 
+   lisp = {
+-    members = [
+-      raskin
+-      lukego
+-      nagy
+-      uthar
+-      hraban
+-    ];
+     github = "lisp";
+-    scope = "Maintain the Lisp ecosystem.";
+-    shortName = "lisp";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -740,18 +573,7 @@ with lib.maintainers;
+   };
+ 
+   llvm = {
+-    members = [
+-      dtzWill
+-      ericson2314
+-      lovek323
+-      qyliss
+-      RossComputerGuy
+-      rrbutani
+-      sternenseemann
+-    ];
+     github = "llvm";
+-    scope = "Maintain LLVM package sets and related packages";
+-    shortName = "LLVM";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -763,30 +585,12 @@ with lib.maintainers;
+   };
+ 
+   loongarch64 = {
+-    members = [
+-      aleksana
+-      Cryolitia
+-      darkyzhou
+-      dramforever
+-      wegank
+-    ];
+     github = "loongarch64";
+-    scope = "Maintain LoongArch64 related packages and code";
+-    shortName = "LoongArch64";
+     enableFeatureFreezePing = true;
+   };
+ 
+   lua = {
+-    members = [
+-      raskin
+-      khaneliman
+-      teto
+-      arobyn
+-      scoder12
+-    ];
+     github = "lua";
+-    scope = "Maintain the lua ecosystem.";
+-    shortName = "lua";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -801,10 +605,7 @@ with lib.maintainers;
+   };
+ 
+   lumina = {
+-    members = [ romildo ];
+     github = "lumina";
+-    scope = "Maintain lumina desktop environment and related packages.";
+-    shortName = "Lumina";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -821,23 +622,12 @@ with lib.maintainers;
+   };
+ 
+   lxqt = {
+-    members = [ romildo ];
+     github = "lxqt";
+-    scope = "Maintain LXQt desktop environment and related packages.";
+-    shortName = "LXQt";
+     enableFeatureFreezePing = true;
+   };
+ 
+   marketing = {
+-    members = [
+-      djacu
+-      flyfloh
+-      thilobillerbeck
+-      tomberek
+-    ];
+     github = "marketing-team";
+-    scope = "Marketing of Nix/NixOS/nixpkgs.";
+-    shortName = "Marketing";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -901,15 +691,7 @@ with lib.maintainers;
+   };
+ 
+   neovim = {
+-    members = [
+-      GaetanLepage
+-      khaneliman
+-      mrcjkb
+-      perchun
+-    ];
+     github = "neovim";
+-    scope = "Maintain the vim and neovim text editors and related packages.";
+-    shortName = "Vim/Neovim";
+   };
+ 
+   nextcloud = {
+@@ -965,15 +747,7 @@ with lib.maintainers;
+   };
+ 
+   ocaml = {
+-    members = [
+-      alizter
+-      redianthus
+-      romildo
+-      ulrikstrid
+-    ];
+     github = "ocaml";
+-    scope = "Maintain the OCaml compiler and package set.";
+-    shortName = "OCaml";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -1005,13 +779,7 @@ with lib.maintainers;
+   };
+ 
+   pantheon = {
+-    members = [
+-      davidak
+-      bobby285271
+-    ];
+     github = "pantheon";
+-    scope = "Maintain Pantheon desktop environment and platform.";
+-    shortName = "Pantheon";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -1027,27 +795,12 @@ with lib.maintainers;
+   };
+ 
+   php = {
+-    members = [
+-      aanderse
+-      drupol
+-      ma27
+-      piotrkwiecinski
+-      talyz
+-    ];
+     github = "php";
+-    scope = "Maintain PHP related packages and extensions.";
+-    shortName = "PHP";
+     enableFeatureFreezePing = true;
+   };
+ 
+   podman = {
+-    members = [
+-      saschagrunert
+-      vdemeester
+-    ];
+     github = "podman";
+-    scope = "Maintain Podman and CRI-O related packages and modules.";
+-    shortName = "Podman";
+   };
+ 
+   postgres = {
+@@ -1072,23 +825,7 @@ with lib.maintainers;
+   };
+ 
+   qt-kde = {
+-    members = [
+-      ilya-fedin
+-      k900
+-      LunNova
+-      mjm
+-      nickcao
+-      SuperSandro2000
+-      ttuegel
+-      fridh
+-      shamilton
+-      bkchr
+-      peterhoeg
+-      nyanloutre
+-    ];
+     github = "qt-kde";
+-    scope = "Maintain the Qt framework, KDE application suite, Plasma desktop environment and related projects.";
+-    shortName = "Qt / KDE";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -1115,28 +852,11 @@ with lib.maintainers;
+   };
+ 
+   rocm = {
+-    members = [
+-      Flakebi
+-      GZGavinZhao
+-      LunNova
+-      mschwaig
+-    ];
+     github = "rocm";
+-    scope = "Maintain ROCm and related packages.";
+-    shortName = "ROCm";
+   };
+ 
+   rust = {
+-    members = [
+-      figsoda
+-      mic92
+-      tjni
+-      winter
+-      zowoq
+-    ];
+     github = "rust";
+-    scope = "Maintain the Rust compiler toolchain and nixpkgs integration.";
+-    shortName = "Rust";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -1152,16 +872,7 @@ with lib.maintainers;
+   };
+ 
+   sdl = {
+-    members = [
+-      evythedemon
+-      grimmauld
+-      jansol
+-      marcin-serwin
+-      pbsds
+-    ];
+     github = "sdl";
+-    scope = "Maintain core SDL libraries.";
+-    shortName = "SDL";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -1179,16 +890,6 @@ with lib.maintainers;
+   };
+ 
+   stdenv = {
+-    members = [
+-      artturin
+-      emily
+-      ericson2314
+-      philiptaron
+-      reckenrode
+-      RossComputerGuy
+-    ];
+-    scope = "Maintain the standard environment and its surrounding logic.";
+-    shortName = "stdenv";
+     enableFeatureFreezePing = true;
+     github = "stdenv";
+   };
+@@ -1224,10 +925,7 @@ with lib.maintainers;
+   };
+ 
+   systemd = {
+-    members = [ ];
+     github = "systemd";
+-    scope = "Maintain systemd for NixOS.";
+-    shortName = "systemd";
+     enableFeatureFreezePing = true;
+   };
+ 
+@@ -1256,14 +954,6 @@ with lib.maintainers;
+   };
+ 
+   xen = {
+-    members = [
+-      hehongbo
+-      lach
+-      sigmasquadron
+-      rane
+-    ];
+-    scope = "Maintain the Xen Project Hypervisor and the related tooling ecosystem.";
+-    shortName = "Xen Project Hypervisor";
+     enableFeatureFreezePing = true;
+     github = "xen-project";
+   };
