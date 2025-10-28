@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: 1.5.8 -> 1.6.0
+Subject: Re: [PATCH 0/1] vimPlugins.vim-buftabline: init at 2020-12-13
 Date: Tue, 28 Oct 2025 16:59:17 +0000
-Message-ID: <456343.merged.1761670757@nixpkgs.nixlore.dev>
-In-Reply-To: <456343@nixpkgs.nixlore.dev>
-References: <456343@nixpkgs.nixlore.dev>
+Message-ID: <456435.merged.1761670757@nixpkgs.nixlore.dev>
+In-Reply-To: <456435@nixpkgs.nixlore.dev>
+References: <456435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456343
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456435
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d87ba09cf6f3f63ed6fbeb57cfc39a9105b1ae11.
+Merged into master as 51aa6ea54a2eb812511eb809ace9894b48fde18e.
