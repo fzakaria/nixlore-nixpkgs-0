@@ -1,15 +1,27 @@
-From: "tnikkel" <tnikkel@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: 144.0 crashes on page load in `nsPNGEncoder::ConvertHostARGBRow` when favicons are enabled when official Homebrew builds unaffected on macOS 26 aarch64-darwin
-Date: Tue, 28 Oct 2025 13:12:51 +0000
-Message-ID: <453372.c3456405753@nixpkgs.nixlore.dev>
-In-Reply-To: <453372@nixpkgs.nixlore.dev>
-References: <453372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltspice: init at 24.1.10
+Date: Tue, 28 Oct 2025 13:25:48 +0000
+Message-ID: <453532.rc2469569914@nixpkgs.nixlore.dev>
+In-Reply-To: <453532.rc2469488406@nixpkgs.nixlore.dev>
+References: <453532@nixpkgs.nixlore.dev> <453532.rc2469488406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453372#issuecomment-3456405753
-X-GitHub-Login: tnikkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453532#discussion_r2469569914
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We did confirm that llvm 20 does not have the same issue? Since it was a llvm 19->21 upgrade it could have been either 20 or 21 theorhetically.
+> diff --git a/pkgs/by-name/lt/ltspice/package.nix b/pkgs/by-name/lt/ltspice/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  makeDesktopItem,
+> +  copyDesktopItems,
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "ltspice";
+> +  version = "24.1.10";
+> +  src = fetchurl {
+> +    url = "https://ltspice.analog.com/software/LTspice64.msi";
+
+turns out the version from archive.org is outdated, but i don't think it makes any difference as the only change was some model updates.
