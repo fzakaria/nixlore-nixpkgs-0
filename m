@@ -1,29 +1,36 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hypr{launcher,pwcenter,toolkit,wire}: init at 0.1.0
-Date: Mon, 27 Oct 2025 22:21:12 +0000
-Message-ID: <453264.c3453551493@nixpkgs.nixlore.dev>
-In-Reply-To: <453264@nixpkgs.nixlore.dev>
-References: <453264@nixpkgs.nixlore.dev>
+Subject: Re: firefox: 144.0 crashes on page load in `nsPNGEncoder::ConvertHostARGBRow` when favicons are enabled when official Homebrew builds unaffected on macOS 26 aarch64-darwin
+Date: Tue, 28 Oct 2025 00:17:13 +0000
+Message-ID: <453372.c3453901016@nixpkgs.nixlore.dev>
+In-Reply-To: <453372@nixpkgs.nixlore.dev>
+References: <453372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453264#issuecomment-3453551493
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453372#issuecomment-3453901016
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `hyprtoolkit` got updated to 0.2.0
-- `hyprpwcenter` got updated to 0.1.1 and depends on `hyprtoolkit` 0.2.0
-- `hyprlauncher` got updated to 0.1.1 and depends on `hyprtoolkit` 0.2.0
+I can independently confirm that the following patch was the culprit:
+```
+commit cabe58b6d6921a523307426616f6cd5c94d65079
+Author: Tristan Ross <tristan.ross@midstall.com>
+Date:   Fri May 16 15:08:18 2025 -0700
 
-hyprlauncher 0.1.1 was broken for me (something like undeclared variable "options").
-The other package updates worked for me, but `hyprlauncher` 0.1.0 doesn't work with `hyprtoolkit` 0.2.0 either.
+    llvmPackages: llvmPackages_19 -> llvmPackages_21
 
-So I won't update these packages for now and would like to keep this pr as is.
-
-Edit:
-Sorry for the force-pushes, I was trying to get the tests working again:
-`Server Error: Sorry, this diff is taking too long to generate.`
-
-Edit 2:
-I removed the mainProgram option from `hyprtoolkit` as it is actually only a library.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 097b22ce5688..f37ce936293f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5363,7 +5363,7 @@ with pkgs;
+   libllvm = llvmPackages.libllvm;
+   llvm-manpages = llvmPackages.llvm-manpages;
+ 
+-  llvmPackages = llvmPackages_19;
++  llvmPackages = llvmPackages_21;
+ 
+   inherit
+     (rec {
+```
