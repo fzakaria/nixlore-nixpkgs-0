@@ -1,15 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overskride: 0.6.2 -> 0.6.3
-Date: Tue, 28 Oct 2025 20:49:48 +0000
-Message-ID: <456546.c3458431533@nixpkgs.nixlore.dev>
-In-Reply-To: <456546@nixpkgs.nixlore.dev>
-References: <456546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plugwise: 1.8.2 -> 1.8.3
+Date: Tue, 28 Oct 2025 20:49:54 +0000
+Message-ID: <456493.r3390748832@nixpkgs.nixlore.dev>
+In-Reply-To: <456493@nixpkgs.nixlore.dev>
+References: <456493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456546#issuecomment-3458431533
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456493#pullrequestreview-3390748832
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
