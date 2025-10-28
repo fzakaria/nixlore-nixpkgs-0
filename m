@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-app-policy: 3.30.4 -> 3.31.0
-Date: Tue, 28 Oct 2025 20:24:58 +0000
-Message-ID: <456573.patch.1c6f873462e2@nixpkgs.nixlore.dev>
-In-Reply-To: <456573@nixpkgs.nixlore.dev>
-References: <456573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitfetch: 1.2.1 -> 1.3.2
+Date: Tue, 28 Oct 2025 20:26:22 +0000
+Message-ID: <456562.c3458348051@nixpkgs.nixlore.dev>
+In-Reply-To: <456562@nixpkgs.nixlore.dev>
+References: <456562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456573/commits/1c6f873462e24e0bad0f1d38282b40a162fc3c2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456562#issuecomment-3458348051
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/calico/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index 61f6526bab8e..d67369639272 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -14,16 +14,16 @@ builtins.mapAttrs
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "3.30.4";
-+      version = "3.31.0";
- 
-       src = fetchFromGitHub {
-         owner = "projectcalico";
-         repo = "calico";
-         rev = "v${version}";
--        hash = "sha256-WhEdSmJxTLOYke7Jszca+P7dWCLs9tZF074Okl4vDpw=";
-+        hash = "sha256-C0uyewqJdvuPp0x5yxSG2JMgsVMBCjovgDAtCTj8HnY=";
-       };
- 
--      vendorHash = "sha256-W+rHPYCuP9rK/f8yYutP4Cac8cJ6XKtoVAxCeqPtpsM=";
-+      vendorHash = "sha256-15imDkYaObw0hIwP3FL+0l2Xe5ZVszND2214eAD6Y9w=";
- 
-       inherit doCheck subPackages;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456562`
+Commit: [`1e00a1869af88546f9610eac3b0fa9d828050f4b`](https://github.com/NixOS/nixpkgs/commit/1e00a1869af88546f9610eac3b0fa9d828050f4b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e00a1869af88546f9610eac3b0fa9d828050f4b..pull/456562/head))
+Merge: [`ab686db2ff636baf8f83564d3384bb18f5180dc8`](https://github.com/NixOS/nixpkgs/commit/ab686db2ff636baf8f83564d3384bb18f5180dc8)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/18888040605
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gitfetch
+- gitfetch.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gitfetch
+- gitfetch.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gitfetch
+- gitfetch.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gitfetch
+- gitfetch.dist
