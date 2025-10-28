@@ -1,27 +1,15 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] booklore: init at 1.18.5, nixos/booklore: init module, nixos/tests/booklore: init tests
-Date: Tue, 21 Oct 2025 16:28:22 +0000
-Message-ID: <425872.rc2448961625@nixpkgs.nixlore.dev>
-In-Reply-To: <425872.rc2408924819@nixpkgs.nixlore.dev>
-References: <425872@nixpkgs.nixlore.dev> <425872.rc2408924819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-adapter: init at 1.3.0
+Date: Tue, 28 Oct 2025 16:10:31 +0000
+Message-ID: <425813.c3457301541@nixpkgs.nixlore.dev>
+In-Reply-To: <425813@nixpkgs.nixlore.dev>
+References: <425813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425872#discussion_r2448961625
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425813#issuecomment-3457301541
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/booklore.nix b/nixos/modules/services/web-apps/booklore.nix
-> @@ -0,0 +1,330 @@
-> [...]
-> +      enable = true;
-> +      virtualHosts.${cfg.nginx.virtualHost} = {
-> +        listen = [
-> +          {
-> +            addr = cfg.host;
-> +            port = cfg.port;
-> +          }
-> +        ];
-
-As a follow up, I opened this issue https://github.com/booklore-app/booklore/issues/1404 asking if the backend could serve also the Angular app. That would remove the need for us to deal with Nginx at all in the module.
+Hey, could you [squash](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History) the 2 extra commits into [python3Packages.sqlalchemy-adapter: init at 1.3.0](https://github.com/NixOS/nixpkgs/pull/425813/commits/103088ecf4e0b845455366402270e5fafc258a88)? Thanks!
