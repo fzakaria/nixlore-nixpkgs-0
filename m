@@ -1,36 +1,53 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tblite: fix passing dftd4 dep
-Date: Tue, 28 Oct 2025 13:17:32 +0000
-Message-ID: <456452.patch.82814dc93ba5@nixpkgs.nixlore.dev>
-In-Reply-To: <456452@nixpkgs.nixlore.dev>
-References: <456452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig: 0.15.2 build no longer broken on x86_64-darwin
+Date: Tue, 28 Oct 2025 13:21:10 +0000
+Message-ID: <456453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456452/commits/82814dc93ba5bd81ff88fd2945a8501e2b82559a
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456453
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f3af98436e1..2f896fe74379 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18106,7 +18106,12 @@ self: super: with self; {
-   tblib = callPackage ../development/python-modules/tblib { };
- 
-   tblite = callPackage ../development/libraries/science/chemistry/tblite/python.nix {
--    inherit (pkgs) tblite meson simple-dftd3;
-+    inherit (pkgs)
-+      tblite
-+      meson
-+      simple-dftd3
-+      dftd4
-+      ;
-   };
- 
-   tbm-utils = callPackage ../development/python-modules/tbm-utils { };
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [N/A] [NixOS tests] in [nixos/tests].
+  - [N/A] [Package tests] at `passthru.tests`.
+  - [N/A] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [N/A] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [N/A] Module addition: when adding a new NixOS module.
+  - [N/A] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456453
+base-commit: e99366c665bdd53b7b500ccdc5226675cfc51f45
