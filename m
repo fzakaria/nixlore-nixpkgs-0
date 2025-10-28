@@ -1,38 +1,82 @@
-From: "cyclopentane" <cyclopentane@aidoskyneen.eu>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qalculate-qt: 5.8.0 -> 5.8.1
-Date: Tue, 28 Oct 2025 15:25:32 +0000
-Message-ID: <456476.patch.1c8442122de2@nixpkgs.nixlore.dev>
-In-Reply-To: <456476@nixpkgs.nixlore.dev>
-References: <456476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] erlang_27: 27.3.4.3 -> 27.3.4.4
+Date: Tue, 28 Oct 2025 15:31:40 +0000
+Message-ID: <456470.c3457101268@nixpkgs.nixlore.dev>
+In-Reply-To: <456470@nixpkgs.nixlore.dev>
+References: <456470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456476/commits/1c8442122de2cabd78b0868e7e5e4eb52cb10c82
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456470#issuecomment-3457101268
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qa/qalculate-qt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qa/qalculate-qt/package.nix b/pkgs/by-name/qa/qalculate-qt/package.nix
-index 05eaf177e2d7..96bedc89e8e4 100644
---- a/pkgs/by-name/qa/qalculate-qt/package.nix
-+++ b/pkgs/by-name/qa/qalculate-qt/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qalculate-qt";
--  version = "5.8.0";
-+  version = "5.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-qt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tVIKvpH43fmKZ7ezTwgeQ1T9yEx2sOne49oNo6Ti2lw=";
-+    hash = "sha256-xrhN/xacQJ2WdrM330YadZjvnmB2T7uZvFSAWA5GO2w=";
-   };
- 
-   nativeBuildInputs = with qt6; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456470`
+Commit: `852126c5fc530540651671c5357be2dd79a3cd72`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 56 packages built:
+
+- elixir (beam27Packages.elixir, elixir_1_18)
+- elixir-ls (beam27Packages.elixir-ls)
+- elixir_1_17 (beam27Packages.elixir_1_17)
+- elvis-erlang (beam27Packages.elvis-erlang)
+- erlang (beam27Packages.erlang, erlang_27)
+- erlang-ls (beam27Packages.erlang-ls)
+- erlfmt (beam27Packages.erlfmt)
+- ex_doc (beam27Packages.ex_doc)
+- beam27Packages.hex
+- lfe (beam27Packages.lfe, lfe_2_1)
+- beam27Packages.pc
+- rebar (beam27Packages.rebar)
+- rebar3 (beam27Packages.rebar3)
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beam27Packages.webdriver
+- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
+- beamMinimal27Packages.elixir-ls
+- beamMinimal27Packages.elixir_1_17
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlang
+- beamMinimal27Packages.erlang-ls
+- beamMinimal27Packages.erlfmt
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.lfe (beamMinimal27Packages.lfe_2_1)
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar
+- beamMinimal27Packages.rebar3
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal27Packages.webdriver
+- cl
+- couchdb3
+- ejabberd
+- firezone-server (firezone-server-domain)
+- firezone-server-api
+- firezone-server-web
+- gleam
+- lexical
+- livebook
+- mercury
+- mix2nix
+- next-ls
+- notmuch-bower
+- pinchflat
+- plausible
+- pleroma
+- protoc-gen-elixir
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+- sonic-pi
+- tsung
+- wings
+- yaws
