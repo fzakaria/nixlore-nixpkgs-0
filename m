@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qalculate-qt: 5.8.0 -> 5.8.1
-Date: Tue, 28 Oct 2025 20:31:32 +0000
-Message-ID: <456403.r3390687051@nixpkgs.nixlore.dev>
-In-Reply-To: <456403@nixpkgs.nixlore.dev>
-References: <456403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cura-appimage: 5.10.2 -> 5.11.0
+Date: Tue, 28 Oct 2025 20:31:43 +0000
+Message-ID: <456522.c3458364872@nixpkgs.nixlore.dev>
+In-Reply-To: <456522@nixpkgs.nixlore.dev>
+References: <456522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456403#pullrequestreview-3390687051
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456522#issuecomment-3458364872
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
