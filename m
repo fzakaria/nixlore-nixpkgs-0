@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aliases: remove old throwing lua and writers aliases
-Date: Tue, 28 Oct 2025 14:56:40 +0000
-Message-ID: <456468.rc2469904704@nixpkgs.nixlore.dev>
-In-Reply-To: <456468.rc2469837037@nixpkgs.nixlore.dev>
-References: <456468@nixpkgs.nixlore.dev> <456468.rc2469837037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.90.11 -> 3.90.12
+Date: Tue, 28 Oct 2025 14:56:47 +0000
+Message-ID: <456358.c3456920562@nixpkgs.nixlore.dev>
+In-Reply-To: <456358@nixpkgs.nixlore.dev>
+References: <456358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456468#discussion_r2469904704
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456358#issuecomment-3456920562
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
+## `nixpkgs-review` result
 
-Yes. They deleted all their aliases, but still kept the infrastructure for them. That indicates that they expect to add new aliases sooner than later - there is no need to rip out this infrastructure right now without replacement.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456358`
+Commit: `b223003b904e09d24059282cfacfe1009f567038`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trufflehog
