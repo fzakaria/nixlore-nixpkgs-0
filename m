@@ -1,35 +1,32 @@
-From: "zapashcanon" <leo@ndrs.fr>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/24] maintainers: add redianthus
-Date: Tue, 28 Oct 2025 10:34:57 +0000
-Message-ID: <456422.patch.44853cca138f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/24] team-list: rename rocm-maintainers to rocm
+Date: Tue, 28 Oct 2025 10:34:58 +0000
+Message-ID: <456422.patch.1cf1500e081a@nixpkgs.nixlore.dev>
 In-Reply-To: <456422@nixpkgs.nixlore.dev>
 References: <456422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/44853cca138f96c4850b207352d65a3a46ad5007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/1cf1500e081a106e89e863f5758a3a0b10447f45
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2236baec50513d9810951a9cf8f1fc32e237997e)
+(cherry picked from commit 28f3b3d5ba5183780f850597c0f023c96ef54ec0)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ maintainers/team-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d6c3cf798c34..e751150256dc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20736,6 +20736,11 @@
-     githubId = 77415970;
-     name = "Redhawk";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 1ff7ae963868..d7f557180234 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -1101,7 +1101,7 @@ with lib.maintainers;
+       LunNova
+       mschwaig
+     ];
+-    githubTeams = [ "rocm-maintainers" ];
++    githubTeams = [ "rocm" ];
+     scope = "Maintain ROCm and related packages.";
+     shortName = "ROCm";
    };
-+  redianthus = {
-+    github = "redianthus";
-+    githubId = 16472988;
-+    name = "redianthus";
-+  };
-   redlonghead = {
-     email = "git@beardit.net";
-     github = "Redlonghead";
