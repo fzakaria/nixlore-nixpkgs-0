@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: 2.27.6-1 -> 2.28.7-1; support earlier CUDA releases
-Date: Tue, 28 Oct 2025 21:54:37 +0000
-Message-ID: <456520.merged.1761688477@nixpkgs.nixlore.dev>
-In-Reply-To: <456520@nixpkgs.nixlore.dev>
-References: <456520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/glance: fix "invalid user 'glance'" error
+Date: Tue, 28 Oct 2025 21:58:44 +0000
+Message-ID: <456164.closed.1761688724@nixpkgs.nixlore.dev>
+In-Reply-To: <456164@nixpkgs.nixlore.dev>
+References: <456164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456520
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456164
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 540f031c8d131c975a5b6d7feba4b0f85f2cce7f.
+Closed without merging.
