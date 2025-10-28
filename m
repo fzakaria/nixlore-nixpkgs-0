@@ -1,62 +1,84 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: =?utf-8?q?Alexandru_Scvor=C8=9Bov?= <code@scvalex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-tuwunel: 1.4.2->1.4.5
-Date: Tue, 28 Oct 2025 11:12:39 +0000
-Message-ID: <456425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-tuwunel: 1.4.2->1.4.5
+Date: Tue, 28 Oct 2025 11:12:40 +0000
+Message-ID: <456425.patch.5efa5790dc6e@nixpkgs.nixlore.dev>
+In-Reply-To: <456425@nixpkgs.nixlore.dev>
+References: <456425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456425/commits/5efa5790dc6e1cc2ec684c61ca1fffd6a3f0ca71
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump Tuwunel from 1.4.2 to 1.4.5.
-
-Changelogs (the numbering in the tags looks weird, but these are indeed all the intervening releases):
-- https://github.com/matrix-construct/tuwunel/releases/tag/v1.4.3.1
-- https://github.com/matrix-construct/tuwunel/releases/tag/v1.4.4.0
-- https://github.com/matrix-construct/tuwunel/releases/tag/v1.4.5
-
-Upstream changed `cargo test` to run the full server as a smoke test.  By default, it tries to write its db to `/var/...` and it tries to read `/etc/resolv.conf`.  We work around both of these issues in `preCheck`.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/matrix-tuwunel/package.nix | 27 +++++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456425
-base-commit: 06bf41da75440d683ba1ae4d9bd55f33a4e42ee3
+diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+index b7fe6422f9c8..e1f6f403077f 100644
+--- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
++++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+@@ -3,6 +3,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
++  libredirect,
+   bzip2,
+   zstd,
+   stdenv,
+@@ -17,6 +18,7 @@
+   enableLiburing ? stdenv.hostPlatform.isLinux,
+   liburing,
+   nixosTests,
++  writeTextFile,
+ }:
+ let
+   rust-jemalloc-sys' = rust-jemalloc-sys.override {
+@@ -85,16 +87,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-tuwunel";
+-  version = "1.4.2";
++  version = "1.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-construct";
+     repo = "tuwunel";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-h7a8nbKZ6cK6SoAGwORc6+D+jJxQOut7y5KzHfBbqDE=";
++    hash = "sha256-tZKq8ypDU1MkWORHFQhieDSUOqOzBcfqIQ40amyc1ls=";
+   };
+ 
+-  cargoHash = "sha256-RjoO5eiAXYhC8Tg5UNqCpBsFVN1I+0UhchslAmhm0Qo=";
++  cargoHash = "sha256-x+LhpwDytwH/NzKWqAuRRbX77OZ2JGaYSaQxqinf81Q=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -137,6 +139,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ]
+   ++ lib.optional enableLiburing "io_uring";
+ 
++  nativeCheckInputs = [
++    libredirect.hook
++  ];
++
++  preCheck =
++    let
++      fakeResolvConf = writeTextFile {
++        name = "resolv.conf";
++        text = ''
++          nameserver 0.0.0.0
++        '';
++      };
++    in
++    ''
++      export NIX_REDIRECTS="/etc/resolv.conf=${fakeResolvConf}"
++      export TUWUNEL_DATABASE_PATH="$(mktemp -d)/smoketest.db"
++    '';
++  doCheck = true;
++
+   passthru = {
+     rocksdb = rocksdb'; # make used rocksdb version available (e.g., for backup scripts)
+     updateScript = nix-update-script { };
