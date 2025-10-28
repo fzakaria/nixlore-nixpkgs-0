@@ -1,82 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] erlang_27: 27.3.4.3 -> 27.3.4.4
-Date: Tue, 28 Oct 2025 15:31:40 +0000
-Message-ID: <456470.c3457101268@nixpkgs.nixlore.dev>
-In-Reply-To: <456470@nixpkgs.nixlore.dev>
-References: <456470@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-nextest
+Date: Tue, 28 Oct 2025 15:33:45 +0000
+Message-ID: <456113.c3457111474@nixpkgs.nixlore.dev>
+In-Reply-To: <456113@nixpkgs.nixlore.dev>
+References: <456113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456470#issuecomment-3457101268
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456113#issuecomment-3457111474
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456470`
-Commit: `852126c5fc530540651671c5357be2dd79a3cd72`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 56 packages built:
-
-- elixir (beam27Packages.elixir, elixir_1_18)
-- elixir-ls (beam27Packages.elixir-ls)
-- elixir_1_17 (beam27Packages.elixir_1_17)
-- elvis-erlang (beam27Packages.elvis-erlang)
-- erlang (beam27Packages.erlang, erlang_27)
-- erlang-ls (beam27Packages.erlang-ls)
-- erlfmt (beam27Packages.erlfmt)
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.hex
-- lfe (beam27Packages.lfe, lfe_2_1)
-- beam27Packages.pc
-- rebar (beam27Packages.rebar)
-- rebar3 (beam27Packages.rebar3)
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- beam27Packages.webdriver
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlang-ls
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe (beamMinimal27Packages.lfe_2_1)
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
-- cl
-- couchdb3
-- ejabberd
-- firezone-server (firezone-server-domain)
-- firezone-server-api
-- firezone-server-web
-- gleam
-- lexical
-- livebook
-- mercury
-- mix2nix
-- next-ls
-- notmuch-bower
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-- sonic-pi
-- tsung
-- wings
-- yaws
+Is it clear to anyone why compiling `cargo-nextest` on `darwin-aarch64` with `cargo` works but `nix build` doesn't?
