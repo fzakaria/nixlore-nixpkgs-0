@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xterm: extend meta, use finalAttrs
-Date: Tue, 28 Oct 2025 19:53:58 +0000
-Message-ID: <456542.c3458234640@nixpkgs.nixlore.dev>
-In-Reply-To: <456542@nixpkgs.nixlore.dev>
-References: <456542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2025.2.3 -> 2025.2.4
+Date: Tue, 28 Oct 2025 19:54:37 +0000
+Message-ID: <456553.c3458236533@nixpkgs.nixlore.dev>
+In-Reply-To: <456553@nixpkgs.nixlore.dev>
+References: <456553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456542#issuecomment-3458234640
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456553#issuecomment-3458236533
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test xterm
+`nixpkgs-review pr --print-result 456553` is currently running on my machine, will post results when it finishes
