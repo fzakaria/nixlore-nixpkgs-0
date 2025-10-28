@@ -1,86 +1,57 @@
-From: "readf0x" <davis.a.forsythe@gmail.com>
+From: "giggio" <giggio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
-Date: Tue, 28 Oct 2025 21:01:46 +0000
-Message-ID: <456583.patch.5f4796e60ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <456583@nixpkgs.nixlore.dev>
-References: <456583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aw-watcher-media-player: init at 1.1.1
+Date: Tue, 28 Oct 2025 21:03:11 +0000
+Message-ID: <456584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583/commits/5f4796e60ee1df1420f54d9f7a0d0009e0da0e61
-X-GitHub-Login: Readf0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456584
+X-GitHub-Login: giggio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wl-shimeji/package.nix | 61 ++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/wl/wl-shimeji/package.nix
+Related to #381286.
 
-diff --git a/pkgs/by-name/wl/wl-shimeji/package.nix b/pkgs/by-name/wl/wl-shimeji/package.nix
-new file mode 100644
-index 000000000000..ef6ca67471f2
---- /dev/null
-+++ b/pkgs/by-name/wl/wl-shimeji/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  pkg-config,
-+  which,
-+  python3,
-+  wayland,
-+  wayland-scanner,
-+  wayland-protocols,
-+  libarchive,
-+  uthash,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wl-shimeji";
-+  version = "0.0.2-unstable-2025-10-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "CluelessCatBurger";
-+    repo = "wl_shimeji";
-+    rev = "bf0150a313c3df271d249d3e14a17b48193f67e8";
-+    hash = "sha256-ag3MHyyfo+2yZxPSBZgBsVZ4a6nLSv1KMUcYS34lIiM=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    which
-+    python3
-+  ];
-+  buildInputs = [
-+    wayland
-+    wayland-protocols
-+    wayland-scanner
-+    uthash
-+    libarchive
-+    (python3.withPackages (ps: [ ps.pillow ]))
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  installFlags = [
-+    "PREFIX=$(out)"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace systemd/wl_shimeji.service \
-+      --replace-fail "/usr/bin" "$out"
-+  '';
-+
-+  meta = {
-+    description = "Shimeji reimplementation for Wayland in C";
-+    homepage = "https://github.com/CluelessCatBurger/wl_shimeji/";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ readf0x ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+[aw-watcher-media-player](https://github.com/2e3s/aw-watcher-media-player) is an watcher for [ActivityWatch](https://activitywatch.net/), which is already at nixpkgs.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456584
+base-commit: dad94396fb295611f0b842b05f4011f4050d0c43
