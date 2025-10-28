@@ -1,22 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: fix build
-Date: Tue, 28 Oct 2025 03:00:04 +0000
-Message-ID: <456291.rc2467743089@nixpkgs.nixlore.dev>
-In-Reply-To: <456291.patch.1d6800c72148@nixpkgs.nixlore.dev>
-References: <456291@nixpkgs.nixlore.dev> <456291.patch.1d6800c72148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python313Packages.paddlepaddle: 3.0.0 -> 3.2.0
+Date: Tue, 28 Oct 2025 03:01:56 +0000
+Message-ID: <456329.rc2467745211@nixpkgs.nixlore.dev>
+In-Reply-To: <456329.patch.05f443368ffe@nixpkgs.nixlore.dev>
+References: <456329@nixpkgs.nixlore.dev> <456329.patch.05f443368ffe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456291#discussion_r2467743089
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329#discussion_r2467745211
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-> @@ -37,6 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    ];
->  
->    nativeBuildInputs = [
+> diff --git a/pkgs/development/python-modules/bce-python-sdk/default.nix b/pkgs/development/python-modules/bce-python-sdk/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +let
+> +  version = "0.9.46";
+> +in
+> +buildPythonPackage {
+> +  pname = "bce-python-sdk";
+> +  inherit version;
+> +  disabled = pythonAtLeast "3.13";
+> +  pyproject = true;
 
-The failure is in the checkphase right ?
-Openssl should be added to nativecheckinputs , unless this has been replaced by something else.
+```suggestion
+  pyproject = true;
+
+  disabled = pythonAtLeast "3.13";
+```
