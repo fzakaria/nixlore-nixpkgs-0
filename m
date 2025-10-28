@@ -1,33 +1,27 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang_27: 27.3.4.3 -> 27.3.4.4
-Date: Tue, 28 Oct 2025 14:44:17 +0000
-Message-ID: <456470.patch.852126c5fc53@nixpkgs.nixlore.dev>
-In-Reply-To: <456470@nixpkgs.nixlore.dev>
-References: <456470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.12.6 -> 2.12.7
+Date: Tue, 28 Oct 2025 14:45:04 +0000
+Message-ID: <456373.c3456866037@nixpkgs.nixlore.dev>
+In-Reply-To: <456373@nixpkgs.nixlore.dev>
+References: <456373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456470/commits/852126c5fc530540651671c5357be2dd79a3cd72
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456373#issuecomment-3456866037
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/erlang/otp/releases/tag/OTP-27.3.4.4
-(cherry picked from commit 092b55b2a0ff2ceecc14b6f4bc67cb5999b1f120)
----
- pkgs/development/interpreters/erlang/27.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
-index ee6baf22b471..abb31418952d 100644
---- a/pkgs/development/interpreters/erlang/27.nix
-+++ b/pkgs/development/interpreters/erlang/27.nix
-@@ -1,6 +1,6 @@
- { mkDerivation }:
- 
- mkDerivation {
--  version = "27.3.4.3";
--  sha256 = "sha256-p4M1PPrbpNq6la4kgTTCOa2f5/oYxNwMaSi59mhlM4o=";
-+  version = "27.3.4.4";
-+  sha256 = "sha256-iHpEYXzaso1ZK9XLrT04t+BoX2Y6nSbT9rNjY1JoHPM=";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456373`
+Commit: `14a9fb26c8c28b446c08e934d218717b010be126`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goreleaser
