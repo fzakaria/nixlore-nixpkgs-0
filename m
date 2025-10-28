@@ -1,51 +1,57 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.0.14 -> 0.1.0
-Date: Tue, 28 Oct 2025 12:34:55 +0000
-Message-ID: <456432.c3456256733@nixpkgs.nixlore.dev>
-In-Reply-To: <456432@nixpkgs.nixlore.dev>
-References: <456432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [25.05] Hardened Linux kernel updates 2025-10-28
+Date: Tue, 28 Oct 2025 12:35:53 +0000
+Message-ID: <456440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456432#issuecomment-3456256733
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456440
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Most of these have been removed on master, which means updates are not getting backported to stable, so the update script needs to be run on 25.05 regularly for the remainder of its lifetime.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The final commit is a backport of https://github.com/NixOS/nixpkgs/pull/455563, which had to be done manually due to a conflict caused by the removal of the 6.6 hardened kernel.  The other commits are all new.
 
-Command: `nixpkgs-review pr 456432`
-Commit: [`507d3045c477e6ac48529d8e28196d104a7cd4cd`](https://github.com/NixOS/nixpkgs/commit/507d3045c477e6ac48529d8e28196d104a7cd4cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/507d3045c477e6ac48529d8e28196d104a7cd4cd..pull/456432/head))
-Merge: [`ed4b3a22b9ba2e9d8c196a7a621ac24c198dcc55`](https://github.com/NixOS/nixpkgs/commit/ed4b3a22b9ba2e9d8c196a7a621ac24c198dcc55)
+## Things done
 
-Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/18874628623
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- qwen-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qwen-code
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- qwen-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- qwen-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/456440
+base-commit: 13597aacd50f5d161f50595754728a2f3a7fbe1c
