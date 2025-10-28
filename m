@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxgw-neoxihei: 1.225 -> 1.226
-Date: Tue, 28 Oct 2025 19:43:24 +0000
-Message-ID: <456552.patch.0db16760a4ab@nixpkgs.nixlore.dev>
-In-Reply-To: <456552@nixpkgs.nixlore.dev>
-References: <456552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xterm: extend meta, use finalAttrs
+Date: Tue, 28 Oct 2025 19:45:18 +0000
+Message-ID: <456542.rc2470843108@nixpkgs.nixlore.dev>
+In-Reply-To: <456542.patch.8813707dd775@nixpkgs.nixlore.dev>
+References: <456542@nixpkgs.nixlore.dev> <456542.patch.8813707dd775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456552/commits/0db16760a4ab32ce1bfaf0af514901736fa77b5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456542#discussion_r2470843108
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxgw-neoxihei/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
+> @@ -12,16 +12,20 @@
+>    pkgsCross,
+>    gitUpdater,
+>    enableDecLocator ? true,
+> +  gnused,
+> +  gawk,
+> +  glibc,
+> +  bashNonInteractive,
 
-diff --git a/pkgs/by-name/lx/lxgw-neoxihei/package.nix b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-index 106ddb457599..65a60ef0dc19 100644
---- a/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-+++ b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "lxgw-neoxihei";
--  version = "1.225";
-+  version = "1.226";
- 
-   src = fetchurl {
-     url = "https://github.com/lxgw/LxgwNeoXiHei/releases/download/v${version}/LXGWNeoXiHei.ttf";
--    hash = "sha256-Mvlt9P0/tIuizXLBdzmBJpxd8UsfOwP6saYG17KVeXQ=";
-+    hash = "sha256-rKhEnNbqQRlTepZTPM9Naau74YWRU4K22jrHYTOXKOE=";
-   };
- 
-   dontUnpack = true;
+or should I turn this into
+```suggestion
+  bashNonInteractive,
+  bash ? bashNonInteractive,
+```
+and use plain `bash` everywhere else for a bit more elegant overridability?
+
+upd: nah i won't
