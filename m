@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustical: 0.9.12 -> 0.9.13
-Date: Tue, 28 Oct 2025 05:33:51 +0000
-Message-ID: <456377.patch.4bd0ad2bec23@nixpkgs.nixlore.dev>
-In-Reply-To: <456377@nixpkgs.nixlore.dev>
-References: <456377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karabiner-dk: 6.4.0 -> 6.5.0
+Date: Tue, 28 Oct 2025 05:35:11 +0000
+Message-ID: <456375.c3454667862@nixpkgs.nixlore.dev>
+In-Reply-To: <456375@nixpkgs.nixlore.dev>
+References: <456375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456377/commits/4bd0ad2bec23c7c83477e41d612135798871ad4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456375#issuecomment-3454667862
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index 48261b300c02..b341e5222a81 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustical";
--  version = "0.9.12";
-+  version = "0.9.13";
- 
-   src = fetchFromGitHub {
-     owner = "lennart-k";
-     repo = "rustical";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pmIWLhrf7AsFr+xvYeibAutIigLeQNQepssLpHxjZyQ=";
-+    hash = "sha256-cRBButySRX5j8W2ZAJVVCM1Z7SPBlTIdyfyqL57JR9o=";
-   };
- 
--  cargoHash = "sha256-vU/iXRas6PYUASPTVDkzmZCyOHnH07S4YpvIyg1zybk=";
-+  cargoHash = "sha256-SbTJ/F9kH7JYz4DfI6fcycoPLCN/JWEL8UhcOJ//lJQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456375`
+Commit: `0a82932ad84b4446ccd60abb11d3526d7d6fd105`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- karabiner-dk
