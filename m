@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: 2.27.6-1 -> 2.28.7-1; support earlier CUDA releases
-Date: Tue, 28 Oct 2025 19:34:31 +0000
-Message-ID: <456520.r3390501207@nixpkgs.nixlore.dev>
-In-Reply-To: <456520@nixpkgs.nixlore.dev>
-References: <456520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kdb: 3.2.0 -> 3.2.0-unstable-2025-10-17
+Date: Tue, 28 Oct 2025 19:35:31 +0000
+Message-ID: <456519.rc2470818663@nixpkgs.nixlore.dev>
+In-Reply-To: <456519.rc2470725478@nixpkgs.nixlore.dev>
+References: <456519@nixpkgs.nixlore.dev> <456519.rc2470725478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456520#pullrequestreview-3390501207
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456519#discussion_r2470818663
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/kdb/default.nix b/pkgs/development/libraries/kdb/default.nix
+> @@ -13,28 +12,17 @@
+> [...]
+>    pname = "kdb";
+> -  version = "3.2.0";
+> +  version = "3.2.0-unstable-2025-10-17";
+>  
+> -  src = fetchurl {
+> -    url = "mirror://kde/stable/kdb/src/kdb-${version}.tar.xz";
+> -    sha256 = "0s909x34a56n3xwhqz27irl2gbzidax0685w2kf34f0liny872cg";
+> +  src = fetchFromGitHub {
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Changes applied! Thank you!
