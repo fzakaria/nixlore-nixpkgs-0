@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python312Packages.mypy-boto3-cloudsearchdomain: 1.40.20 -> 1.40.61
-Date: Tue, 28 Oct 2025 00:09:49 +0000
-Message-ID: <456331.patch.1985a774de7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python312Packages.mypy-boto3-codeguru-security: 1.40.17 -> 1.40.61
+Date: Tue, 28 Oct 2025 00:09:50 +0000
+Message-ID: <456331.patch.72fa25316676@nixpkgs.nixlore.dev>
 In-Reply-To: <456331@nixpkgs.nixlore.dev>
 References: <456331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456331/commits/1985a774de7cf5efe35598c2d4edde62c8d7101d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456331/commits/72fa2531667600e308cf37777ecc9c470e245ef7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e605d26477cd..ade13bec7735 100644
+index ade13bec7735..62da05f25090 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -246,8 +246,8 @@ in
-       "sha256-bnLdoUOM0daHl74qUUfv6RO6Mqkk8Su97RzCjKettQQ=";
+@@ -286,8 +286,8 @@ in
+       "sha256-0gWiYnCPGcCc4CWDKOrlQxYjnGzB+rC8bWPBth4W5ZQ=";
  
-   mypy-boto3-cloudsearchdomain =
--    buildMypyBoto3Package "cloudsearchdomain" "1.40.20"
--      "sha256-a+XyFwXb5YGI9/Z5+Qh5TOfJssHJR6j8oJNwl47sObA=";
-+    buildMypyBoto3Package "cloudsearchdomain" "1.40.61"
-+      "sha256-yFnrI6ZpnJG/zBbc+MrlNOXwYTGT3ANOUETi2aC38cM=";
+   mypy-boto3-codeguru-security =
+-    buildMypyBoto3Package "codeguru-security" "1.40.17"
+-      "sha256-LT2Fi8LHrgRgYz6HnKyRB14Vl+PjCjTx/EF8s5D2hhw=";
++    buildMypyBoto3Package "codeguru-security" "1.40.61"
++      "sha256-NQ5S5zqviRDtAkdYT5yjNikvH1ki7Vqt2+AzAAcHr5A=";
  
-   mypy-boto3-cloudtrail =
-     buildMypyBoto3Package "cloudtrail" "1.40.59"
+   mypy-boto3-codeguruprofiler =
+     buildMypyBoto3Package "codeguruprofiler" "1.40.60"
