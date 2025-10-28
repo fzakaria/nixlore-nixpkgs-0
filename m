@@ -1,15 +1,15 @@
-From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: llvm.dev
-Date: Tue, 28 Oct 2025 15:50:00 +0000
-Message-ID: <456247.c3457191719@nixpkgs.nixlore.dev>
-In-Reply-To: <456247@nixpkgs.nixlore.dev>
-References: <456247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 2.20.0 -> 2.20.1
+Date: Tue, 28 Oct 2025 15:53:20 +0000
+Message-ID: <456411.merged.1761666800@nixpkgs.nixlore.dev>
+In-Reply-To: <456411@nixpkgs.nixlore.dev>
+References: <456411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456247#issuecomment-3457191719
-X-GitHub-Login: MultisampledNight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456411
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is upstream aware of this yet? From a glancy query it doesn't look like it: https://github.com/llvm/llvm-project/issues?q=is%3Aissue%20is%3Aopen%20(non%20reproducible%20OR%20irreproducible%20OR%20unreproducible)%20builds
+Merged into master as 9c30e46fd4c87caef7486495d571179ac3810081.
