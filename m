@@ -1,17 +1,61 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: add darwin-maintainers
-Date: Tue, 28 Oct 2025 16:28:17 +0000
-Message-ID: <456407.r3389720280@nixpkgs.nixlore.dev>
-In-Reply-To: <456407@nixpkgs.nixlore.dev>
-References: <456407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_netbsd.*_9.2_=E2=86=92_10.1?=
+Date: Tue, 28 Oct 2025 16:28:40 +0000
+Message-ID: <456489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456407#pullrequestreview-3389720280
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456489
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+### Nixpkgs version
 
-I don’t think this makes sense to do; see https://github.com/NixOS/nixpkgs/issues/456365#issuecomment-3457389963.
+- Unstable (25.11)
+
+### Package name
+
+netbsd.*
+
+### Upstream version
+
+10.1
+
+### Nixpkgs version
+
+9.2
+
+### Changelog
+
+https://www.netbsd.org/releases/formal-10/NetBSD-10.1.html
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+- @alyssais 
+- @matthewbauer
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456489
