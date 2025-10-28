@@ -1,44 +1,48 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] aliases: clean up
-Date: Tue, 28 Oct 2025 16:50:41 +0000
-Message-ID: <456065.c3457488163@nixpkgs.nixlore.dev>
-In-Reply-To: <456065@nixpkgs.nixlore.dev>
-References: <456065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-buftabline: init at 2020-12-13
+Date: Tue, 28 Oct 2025 16:51:03 +0000
+Message-ID: <456435.c3457489869@nixpkgs.nixlore.dev>
+In-Reply-To: <456435@nixpkgs.nixlore.dev>
+References: <456435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#issuecomment-3457488163
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456435#issuecomment-3457489869
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`trunk-combined` won't evaluate, as a channel blocker won't evaluate (maybe more)
-```
-$ nix eval -f. nixosTests.gitlab.drvPath
-error:
-       … while evaluating the attribute 'drvPath'
-         at nixpkgs/lib/customisation.nix:429:7:
-          428|     // {
-          429|       drvPath =
-             |       ^
-          430|         assert condition;
+## `nixpkgs-review` result
 
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       … while evaluating the option `nodes.gitlab.system.build.toplevel':
+Command: `nixpkgs-review pr 456435 --package vimPlugins.vim-buftabline`
+Commit: `d08e05cb74593a25355bea953dc0b13dd1080545`
 
-       … while evaluating definitions from `nixpkgs/nixos/modules/system/activation/top-level.nix':
+---
+### `x86_64-linux`
 
-       … while evaluating the option `nodes.gitlab.warnings':
+  :white_check_mark: 1 package built:
 
-       … while evaluating definitions from `nixpkgs/nixos/modules/services/misc/gitlab.nix':
+- vimPlugins.vim-buftabline
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+---
+### `aarch64-linux`
 
-       error: 'docker-distribution' has been renamed to/replaced by 'distribution'
-```
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-buftabline
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-buftabline
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-buftabline
