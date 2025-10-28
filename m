@@ -1,37 +1,35 @@
-From: "Sean Gilligan" <sean@msgilligan.com>
+From: "zapashcanon" <leo@ndrs.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] maintainers: add msgilligan
-Date: Tue, 28 Oct 2025 10:34:56 +0000
-Message-ID: <456422.patch.1f429450e765@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] maintainers: add redianthus
+Date: Tue, 28 Oct 2025 10:34:57 +0000
+Message-ID: <456422.patch.44853cca138f@nixpkgs.nixlore.dev>
 In-Reply-To: <456422@nixpkgs.nixlore.dev>
 References: <456422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/1f429450e76551eaa5d75a8877f201a318d6f319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456422/commits/44853cca138f96c4850b207352d65a3a46ad5007
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5d75e9723bb5d7a5af8f58be3f623864212949b4)
+(cherry picked from commit 2236baec50513d9810951a9cf8f1fc32e237997e)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 02292ea5bb7e..d6c3cf798c34 100644
+index d6c3cf798c34..e751150256dc 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -16780,6 +16780,13 @@
-     githubId = 30654959;
-     name = "Michele Sciabarra";
+@@ -20736,6 +20736,11 @@
+     githubId = 77415970;
+     name = "Redhawk";
    };
-+  msgilligan = {
-+    email = "sean@msgilligan.com";
-+    github = "msgilligan";
-+    githubId = 61612;
-+    name = "Sean Gilligan";
-+    keys = [ { fingerprint = "3B66 ACFA D10F 02AA B1D5  2CB1 8DD0 D81D 7D1F C61A"; } ];
++  redianthus = {
++    github = "redianthus";
++    githubId = 16472988;
++    name = "redianthus";
 +  };
-   msiedlarek = {
-     email = "mikolaj@siedlarek.pl";
-     github = "msiedlarek";
+   redlonghead = {
+     email = "git@beardit.net";
+     github = "Redlonghead";
