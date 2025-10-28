@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazysql: 0.4.2 -> 0.4.3
-Date: Tue, 28 Oct 2025 20:19:12 +0000
-Message-ID: <456285.r3390641559@nixpkgs.nixlore.dev>
-In-Reply-To: <456285@nixpkgs.nixlore.dev>
-References: <456285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
+Date: Tue, 28 Oct 2025 20:19:34 +0000
+Message-ID: <456521.c3458321122@nixpkgs.nixlore.dev>
+In-Reply-To: <456521@nixpkgs.nixlore.dev>
+References: <456521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456285#pullrequestreview-3390641559
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#issuecomment-3458321122
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Pr title should be "nixos/pterodactyl-{panel, wings}: init"
