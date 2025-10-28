@@ -1,12 +1,12 @@
 From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-freeze: Init at 0.2.2
-Date: Tue, 28 Oct 2025 16:39:37 +0000
-Message-ID: <455648.rc2470283290@nixpkgs.nixlore.dev>
+Date: Tue, 28 Oct 2025 16:40:10 +0000
+Message-ID: <455648.rc2470284950@nixpkgs.nixlore.dev>
 In-Reply-To: <455648.patch.adaa749c2e01@nixpkgs.nixlore.dev>
 References: <455648@nixpkgs.nixlore.dev> <455648.patch.adaa749c2e01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455648#discussion_r2470283290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455648#discussion_r2470284950
 X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/go/go-freeze/package.nix b/pkgs/by-name/go/go-freeze/package.nix
 
-```suggestion
-
-  vendorHash = "sha256-BEMVjPexJ3Y4ScXURu7lbbmrrehc6B09kfr03b/SPg8=";
-```
+do this in `installHook`
