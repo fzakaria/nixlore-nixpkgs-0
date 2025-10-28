@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: 643 -> 644
-Date: Tue, 28 Oct 2025 23:35:06 +0000
-Message-ID: <456615.patch.e75075cc6e36@nixpkgs.nixlore.dev>
-In-Reply-To: <456615@nixpkgs.nixlore.dev>
-References: <456615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ha-silabs-firmware-client: 0.2.0 -> 0.3.0
+Date: Tue, 28 Oct 2025 23:38:34 +0000
+Message-ID: <456614.c3458989192@nixpkgs.nixlore.dev>
+In-Reply-To: <456614@nixpkgs.nixlore.dev>
+References: <456614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456615/commits/e75075cc6e3634ebfe6a5250c28c9d12f9f935e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456614#issuecomment-3458989192
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydrus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
-index 6415b3051d75..3d166acf5ba5 100644
---- a/pkgs/by-name/hy/hydrus/package.nix
-+++ b/pkgs/by-name/hy/hydrus/package.nix
-@@ -16,14 +16,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "hydrus";
--  version = "643";
-+  version = "644";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     tag = "v${version}";
--    hash = "sha256-8pxokenzKYXdvyNnNBQTphBi8FBAv85rnHSnEQrseLY=";
-+    hash = "sha256-dEYKei7wu0lOhA/10c1sTOo0HH0HturrW8dje89skis=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456614`
+Commit: `9029dde28129467c35411fbf938ae6c2b74e4c0c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- home-assistant-component-tests.hassio
+- home-assistant-component-tests.homeassistant_connect_zbt2
+- home-assistant-component-tests.homeassistant_green
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.zha
+- python313Packages.ha-silabs-firmware-client
+- python313Packages.ha-silabs-firmware-client.dist
