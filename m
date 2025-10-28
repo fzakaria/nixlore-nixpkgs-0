@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou-plugins: init at 0.67.0
-Date: Tue, 28 Oct 2025 10:54:06 +0000
-Message-ID: <456155.rc2469042627@nixpkgs.nixlore.dev>
-In-Reply-To: <456155.patch.34cb8d1d0948@nixpkgs.nixlore.dev>
-References: <456155@nixpkgs.nixlore.dev> <456155.patch.34cb8d1d0948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.27 -> 2.0.28
+Date: Tue, 28 Oct 2025 10:55:21 +0000
+Message-ID: <456396.merged.1761648921@nixpkgs.nixlore.dev>
+In-Reply-To: <456396@nixpkgs.nixlore.dev>
+References: <456396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456155#discussion_r2469042627
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456396
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uh/uhhyou-plugins/package.nix b/pkgs/by-name/uh/uhhyou-plugins/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    gtkmm3
-> +    sqlite
-> +  ];
-> +
-> +  postPatch = ''
-> +    patch -p1 -d lib/vst3sdk/vstgui4/ < ${./cairographicscontext.patch}
-> +    patchShebangs lib/vst3sdk/vstgui4/vstgui/uidescription/editing/createuidescdata.sh
-> +    export HOME=$TMPDIR
-
-We have nowadays `writableTmpDirAsHomeHook` which you can use in `nativeBuildInputs`.
+Merged into master as e22b95cf14a32e3b65fb100840261784c9bab6aa.
