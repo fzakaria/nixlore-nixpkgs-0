@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/labeler-no-sync: backport changes to github-teams
-Date: Tue, 28 Oct 2025 16:18:03 +0000
-Message-ID: <456426.c3457341952@nixpkgs.nixlore.dev>
-In-Reply-To: <456426@nixpkgs.nixlore.dev>
-References: <456426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] First-class GitHub team reviews (reverted)
+Date: Tue, 28 Oct 2025 16:18:45 +0000
+Message-ID: <456481.c3457346914@nixpkgs.nixlore.dev>
+In-Reply-To: <456481@nixpkgs.nixlore.dev>
+References: <456481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456426#issuecomment-3457341952
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456481#issuecomment-3457346914
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the backport label manually to the first PR; but with this change it will be done automatically.
+Migrating labels manually
