@@ -1,16 +1,17 @@
-From: "PadowYT2" <PadowYT2@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Tue, 28 Oct 2025 22:20:54 +0000
-Message-ID: <456521.c3458793734@nixpkgs.nixlore.dev>
-In-Reply-To: <456521@nixpkgs.nixlore.dev>
-References: <456521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imagecodecs: cleanup, fix
+Date: Tue, 28 Oct 2025 22:22:28 +0000
+Message-ID: <456401.r3391050745@nixpkgs.nixlore.dev>
+In-Reply-To: <456401@nixpkgs.nixlore.dev>
+References: <456401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#issuecomment-3458793734
-X-GitHub-Login: PadowYT2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456401#pullrequestreview-3391050745
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-(reason for this as I've seen some PRs do it to update labels)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
