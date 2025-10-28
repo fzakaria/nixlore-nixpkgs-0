@@ -1,36 +1,101 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/mattermost: require Postgres for version 11+
-Date: Tue, 28 Oct 2025 03:27:14 +0000
-Message-ID: <456362.patch.42f8f463bf9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] tests/mattermost: don't test MySQL
+Date: Tue, 28 Oct 2025 03:27:15 +0000
+Message-ID: <456362.patch.301c477b66da@nixpkgs.nixlore.dev>
 In-Reply-To: <456362@nixpkgs.nixlore.dev>
 References: <456362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456362/commits/42f8f463bf9e7c36df6a9f9697101043b66a7af0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456362/commits/301c477b66da4a9c7f18f8be1cd92e44e43d3884
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+MySQL was dropped from Mattermost in version 11.
 ---
- nixos/modules/services/web-apps/mattermost.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/tests/mattermost/default.nix | 53 +-----------------------------
+ 1 file changed, 1 insertion(+), 52 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-index 39d380b4ed79..412a36c29c90 100644
---- a/nixos/modules/services/web-apps/mattermost.nix
-+++ b/nixos/modules/services/web-apps/mattermost.nix
-@@ -966,6 +966,13 @@ in
-             or hostname, and services.mattermost.port to specify the port separately.
-           '';
-         }
-+        {
-+          # Can't use MySQL on version 11.
-+          assertion = versionAtLeast cfg.package.version "11" -> cfg.database.driver == "postgres";
-+          message = ''
-+            Only Postgres is supported as the database driver in Mattermost 11 and later.
-+          '';
-+        }
+diff --git a/nixos/tests/mattermost/default.nix b/nixos/tests/mattermost/default.nix
+index 2783390b9082..bc795c2f5940 100644
+--- a/nixos/tests/mattermost/default.nix
++++ b/nixos/tests/mattermost/default.nix
+@@ -69,27 +69,11 @@ import ../make-test-python.nix (
+         )
+         extraConfig
        ];
-     })
-     (mkIf cfg.matterircd.enable {
+-
+-    makeMysql =
+-      mattermostConfig: extraConfig:
+-      lib.mkMerge [
+-        mattermostConfig
+-        (
+-          { pkgs, config, ... }:
+-          {
+-            services.mattermost.database = {
+-              driver = lib.mkForce "mysql";
+-              peerAuth = lib.mkForce true;
+-            };
+-          }
+-        )
+-        extraConfig
+-      ];
+   in
+   {
+     name = "mattermost";
+ 
+-    nodes = rec {
++    nodes = {
+       postgresMutable = makeMattermost {
+         mutableConfig = true;
+         preferNixConfig = false;
+@@ -174,25 +158,6 @@ import ../make-test-python.nix (
+           MM_SUPPORTSETTINGS_ABOUTLINK=https://nixos.org
+         '';
+       } { };
+-
+-      mysqlMutable = makeMysql postgresMutable { };
+-      mysqlMostlyMutable = makeMysql postgresMostlyMutable { };
+-      mysqlImmutable = makeMysql postgresImmutable {
+-        # Let's try to use this on MySQL.
+-        services.mattermost.database = {
+-          peerAuth = lib.mkForce true;
+-          user = lib.mkForce "mmuser";
+-          name = lib.mkForce "mmuser";
+-        };
+-      };
+-      mysqlEnvironmentFile = makeMysql postgresEnvironmentFile {
+-        services.mattermost.environmentFile = lib.mkForce (
+-          pkgs.writeText "mattermost-env" ''
+-            MM_SQLSETTINGS_DATASOURCE=mattermost@unix(/run/mysqld/mysqld.sock)/mattermost?charset=utf8mb4,utf8&writeTimeout=30s
+-            MM_SUPPORTSETTINGS_ABOUTLINK=https://nixos.org
+-          ''
+-        );
+-      };
+     };
+ 
+     testScript =
+@@ -567,22 +532,6 @@ import ../make-test-python.nix (
+             shutdown_queue.task_done()
+         threading.Thread(target=shutdown_worker, daemon=True).start()
+ 
+-        ${pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isx86_64 ''
+-          # Only run the MySQL tests on x86_64 so we don't have to debug MySQL ARM issues.
+-          run_mattermost_tests(
+-            shutdown_queue,
+-            "${nodes.mysqlMutable.system.build.toplevel}",
+-            mysqlMutable,
+-            "${nodes.mysqlMostlyMutable.system.build.toplevel}",
+-            "${nodes.mysqlMostlyMutable.services.mattermost.pluginsBundle}",
+-            mysqlMostlyMutable,
+-            "${nodes.mysqlImmutable.system.build.toplevel}",
+-            mysqlImmutable,
+-            "${nodes.mysqlEnvironmentFile.system.build.toplevel}",
+-            mysqlEnvironmentFile
+-          )
+-        ''}
+-
+         run_mattermost_tests(
+           shutdown_queue,
+           "${nodes.postgresMutable.system.build.toplevel}",
