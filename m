@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] various: drop darwin workarounds for infrec
-Date: Tue, 28 Oct 2025 09:53:35 +0000
-Message-ID: <456131.closed.1761645215@nixpkgs.nixlore.dev>
+Date: Tue, 28 Oct 2025 09:53:37 +0000
+Message-ID: <456131.reopened.1761645217@nixpkgs.nixlore.dev>
 In-Reply-To: <456131@nixpkgs.nixlore.dev>
 References: <456131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
