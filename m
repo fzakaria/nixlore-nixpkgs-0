@@ -1,28 +1,17 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-21 -> GE-Proton10-23
-Date: Tue, 28 Oct 2025 18:26:10 +0000
-Message-ID: <456518.c3457895325@nixpkgs.nixlore.dev>
-In-Reply-To: <456518@nixpkgs.nixlore.dev>
-References: <456518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strongswan: 6.0.2 -> 6.0.3
+Date: Tue, 28 Oct 2025 18:26:36 +0000
+Message-ID: <456279.c3457898377@nixpkgs.nixlore.dev>
+In-Reply-To: <456279@nixpkgs.nixlore.dev>
+References: <456279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456518#issuecomment-3457895325
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456279#issuecomment-3457898377
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes CVE-2025-62291.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456518`
-Commit: `c12a25638779e2e8b4954fc6c9d0717db3406512`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- proton-ge-bin
-- proton-ge-bin.steamcompattool
+https://www.strongswan.org/blog/2025/10/27/strongswan-vulnerability-(cve-2025-62291).html
