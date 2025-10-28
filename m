@@ -1,68 +1,55 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Gawdl3y" <Gawdl3y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_27: 27.3.4.3 -> 27.3.4.4
-Date: Tue, 28 Oct 2025 13:46:17 +0000
-Message-ID: <456451.c3456562463@nixpkgs.nixlore.dev>
-In-Reply-To: <456451@nixpkgs.nixlore.dev>
-References: <456451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unityhub: add missing dependencies for old editors
+Date: Tue, 28 Oct 2025 13:47:42 +0000
+Message-ID: <456458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456451#issuecomment-3456562463
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456458
+X-GitHub-Login: Gawdl3y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm currently running NixOS 25.11 (unstable) and ran into a few missing libraries for Unity 2019.4.19f1, preventing the editor from being launched from Unity Hub. This PR adds those missing dependencies to the unityhub package. I locally built & ran Unity Hub with these changes to confirm the 2019.4.19f1 editor runs with them.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 456451`
-Commit: `092b55b2a0ff2ceecc14b6f4bc67cb5999b1f120`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 42 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- elixir (beam27Packages.elixir, elixir_1_18)
-- elixir-ls (beam27Packages.elixir-ls)
-- elixir_1_17 (beam27Packages.elixir_1_17)
-- beam27Packages.elixir_1_19
-- beam27Packages.elvis-erlang
-- erlang_27 (beam27Packages.erlang)
-- beam27Packages.erlfmt
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.hex
-- lfe (beam27Packages.lfe)
-- beam27Packages.livebook
-- beam27Packages.pc
-- beam27Packages.rebar
-- beam27Packages.rebar3
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- beam27Packages.webdriver
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elixir_1_19
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.livebook
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
-- firezone-server (firezone-server-domain)
-- firezone-server-api
-- firezone-server-web
-- plausible
-- pleroma
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456458
+base-commit: b798123f0980c8d8191f40a1ee86b7cff3132f2d
