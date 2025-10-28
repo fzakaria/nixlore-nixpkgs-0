@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-06-30 -> 0.1.0-unstable-2025-09-10
-Date: Fri, 24 Oct 2025 02:19:33 +0000
-Message-ID: <441702.merged.1761272373@nixpkgs.nixlore.dev>
-In-Reply-To: <441702@nixpkgs.nixlore.dev>
-References: <441702@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: Add project dialog crashes unityhub
+Date: Tue, 28 Oct 2025 14:32:17 +0000
+Message-ID: <441939.c3456810086@nixpkgs.nixlore.dev>
+In-Reply-To: <441939@nixpkgs.nixlore.dev>
+References: <441939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441702
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441939#issuecomment-3456810086
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98e12f213d7702f1408a40eabf9851af110a9514.
+Wanted to ask if this is still broken?
