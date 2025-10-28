@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.12.6 -> 2.12.7
+Subject: Re: [PATCH 0/1] ytdl-sub: 2025.10.16 -> 2025.10.23
 Date: Tue, 28 Oct 2025 20:45:02 +0000
-Message-ID: <456373.merged.1761684302@nixpkgs.nixlore.dev>
-In-Reply-To: <456373@nixpkgs.nixlore.dev>
-References: <456373@nixpkgs.nixlore.dev>
+Message-ID: <456540.merged.1761684302@nixpkgs.nixlore.dev>
+In-Reply-To: <456540@nixpkgs.nixlore.dev>
+References: <456540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456373
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456540
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a5735fd34fdb574d1c99977010218f81c97370f.
+Merged into master as c004e41d59bb10a0fc4e2aa6aaf6c27d60fe7e4e.
