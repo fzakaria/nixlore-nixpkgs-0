@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simdjson: 4.0.7 -> 4.1.0
-Date: Tue, 28 Oct 2025 08:25:42 +0000
-Message-ID: <456399.patch.f69ea78c9e09@nixpkgs.nixlore.dev>
-In-Reply-To: <456399@nixpkgs.nixlore.dev>
-References: <456399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {libtransmission_3,transmission_3{,-gtk,-qt,_noSystemd},torrential}: drop
+Date: Tue, 28 Oct 2025 08:25:53 +0000
+Message-ID: <456060.rc2468423282@nixpkgs.nixlore.dev>
+In-Reply-To: <456060.rc2464658971@nixpkgs.nixlore.dev>
+References: <456060@nixpkgs.nixlore.dev> <456060.rc2464658971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456399/commits/f69ea78c9e09ec4de3de3037604eedab54fffbe6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456060#discussion_r2468423282
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simdjson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -29,18 +29,6 @@ let
+> [...]
+> -      suffix ? "",
+> -    }:
+> -    let
+> -      p = "${prefix}transmission${suffix}";
+> -      p3 = "${prefix}transmission_3${suffix}";
+> -      p4 = "${prefix}transmission_4${suffix}";
+> -    in
+> -    "${p} has been renamed to ${p3} since ${p4} is also available. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)";
 
-diff --git a/pkgs/by-name/si/simdjson/package.nix b/pkgs/by-name/si/simdjson/package.nix
-index d4ee91794e25..de01315c7b0b 100644
---- a/pkgs/by-name/si/simdjson/package.nix
-+++ b/pkgs/by-name/si/simdjson/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simdjson";
--  version = "4.0.7";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "simdjson";
-     repo = "simdjson";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8pmFtMpML7tTXbH1E3aIpSTQkNF8TFcIPOm2nwnKxkA=";
-+    hash = "sha256-N3NPE9R8VipspCwH2dY339WUGt51aqkYpLTr/PPVRQ4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+> This PR is downstream of my work on #456065 – the alias processing script can’t handle this kind of fancy stuff, unfortunately. So we shouldn’t put this back in, I think. Structured aliases a la #442066 should make this kind of thing much nicer by ~26.05.
+
+Nice to know! Well done for all the work.
