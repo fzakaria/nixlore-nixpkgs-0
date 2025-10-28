@@ -1,18 +1,39 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "gerwin3" <gerwin3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unifdef: fix build with gcc15, cleanup
-Date: Tue, 28 Oct 2025 13:19:52 +0000
-Message-ID: <445998.c3456433331@nixpkgs.nixlore.dev>
-In-Reply-To: <445998@nixpkgs.nixlore.dev>
-References: <445998@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.nsight_systems: nsys-ui: No such file or directory
+Date: Tue, 28 Oct 2025 15:10:16 +0000
+Message-ID: <445783.c3456987380@nixpkgs.nixlore.dev>
+In-Reply-To: <445783@nixpkgs.nixlore.dev>
+References: <445783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445998#issuecomment-3456433331
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445783#issuecomment-3456987380
+X-GitHub-Login: gerwin3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Want to add yourself to maintainers, @ghpzin?
+Thanks for looking into it!
 
-I would not mind as upstream have not had updates in years, so there is not much to do.
-But I am not currently in `maintainers-list.nix` and PR targets `staging`, so it probably can't be here.
+I ran:
+
+```bash
+nix shell --impure --expr 'with builtins; with import (getFlake github:NixOS/nixpkgs/f71cd02b7585bee611b1b57d4cce32d4f6238c66) { config = { allowUnfree = true; cudaSupport = true; }; }; cudaPackages.nsight_systems' --command 'nsys-ui'
+```
+
+And unfortunately still get:
+
+```
+error: unable to execute 'nsys-ui': No such file or directory
+```
+
+I also tried:
+
+```bash
+NIXPKGS_ALLOW_UNFREE=1 nix shell --impure "github:NixOS/nixpkgs/f71cd02b7585bee611b1b57d4cce32d4f6238c66#cudaPackages.nsight_systems"
+```
+
+But it complains that nsight_systems is broken:
+
+```
+error: Package ‘cuda12.8-nsight_systems-2024.6.2.225’ in /nix/store/gbb4bzgxpb3vvgkr9np4mzcvnh59plql-source/pkgs/development/cuda-modules/packages/nsight_systems.nix:166 is marked as broken, refusing to evaluate.
+```
