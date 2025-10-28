@@ -1,10 +1,12 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcompris: fix private Qt6 targets search for Qt 6.10
-Date: Tue, 28 Oct 2025 10:32:29 +0000
-Message-ID: <456421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcompris: fix private Qt6 targets search for Qt 6.10
+Date: Tue, 28 Oct 2025 10:32:30 +0000
+Message-ID: <456421.patch.e9cd95786544@nixpkgs.nixlore.dev>
+In-Reply-To: <456421@nixpkgs.nixlore.dev>
+References: <456421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456421/commits/e9cd95786544873c69db3b31f40e29b628ebe7ea
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,44 +25,30 @@ CMake Error at src/core/CMakeLists.txt:112 (target_link_libraries):
     * A find_package call is missing for an IMPORTED target.
     * An ALIAS target is missing.
 ```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gc/gcompris/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456421
-base-commit: 9ede257e039202d04295f9429660b12d66731e88
+diff --git a/pkgs/by-name/gc/gcompris/package.nix b/pkgs/by-name/gc/gcompris/package.nix
+index df8f4c6e90f1..438f28ca1425 100644
+--- a/pkgs/by-name/gc/gcompris/package.nix
++++ b/pkgs/by-name/gc/gcompris/package.nix
+@@ -18,11 +18,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Y23pFov1/WKPrwYYRfGI8sOF0tp/ksSwRJE5zmxtoSo=";
+   };
+ 
+-  # fix concatenation of absolute paths like
+-  # /nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/bin/..//nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/share/gcompris-qt/rcc/core.rcc
+   postPatch = ''
++    # fix concatenation of absolute paths like
++    # /nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/bin/..//nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.1.1/share/gcompris-qt/rcc/core.rcc
+     substituteInPlace src/core/config.h.in  --replace-fail \
+       "../@_data_dest_dir@" "../share/gcompris-qt"
++
++    # Fix private Qt6 targets search for Qt 6.10
++    substituteInPlace CMakeLists.txt --replace-fail \
++      "set(QT_COMPONENTS Qml Quick Gui Multimedia Core Svg Network LinguistTools Sensors QuickControls2 QuickTemplates2 Charts Widgets QmlWorkerScript)" \
++      "set(QT_COMPONENTS Qml Quick Gui Multimedia Core Svg Network LinguistTools Sensors QuickControls2 QuickTemplates2 Charts Widgets QmlWorkerScript CorePrivate QuickControls2BasicPrivate WaylandClientPrivate)"
+   '';
+ 
+   cmakeFlags = [
