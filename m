@@ -1,23 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python313Packages.paddlepaddle: 3.0.0 -> 3.2.0
-Date: Tue, 28 Oct 2025 03:03:49 +0000
-Message-ID: <456329.rc2467747464@nixpkgs.nixlore.dev>
-In-Reply-To: <456329.patch.a8828b138d76@nixpkgs.nixlore.dev>
-References: <456329@nixpkgs.nixlore.dev> <456329.patch.a8828b138d76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-cli: 1.7.2 -> 1.7.5
+Date: Tue, 28 Oct 2025 03:06:51 +0000
+Message-ID: <456325.c3454338495@nixpkgs.nixlore.dev>
+In-Reply-To: <456325@nixpkgs.nixlore.dev>
+References: <456325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329#discussion_r2467747464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456325#issuecomment-3454338495
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddlex/default.nix b/pkgs/development/python-modules/paddlex/default.nix
-> @@ -91,6 +88,8 @@ buildPythonPackage rec {
->      ujson
->      gputil
->      huggingface-hub
-> +    modelscope
-> +    aistudio-sdk
+## `nixpkgs-review` result
 
-This makes paddlex unfree. Are we sure we want that?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456325`
+Commit: `de62bf0baf93808ad4709ea94ef666dbeca4a45c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graphite-cli
