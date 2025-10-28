@@ -1,15 +1,23 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multipath-tools: 0.12.0 -> 0.13.0
-Date: Tue, 28 Oct 2025 23:47:07 +0000
-Message-ID: <456340.merged.1761695227@nixpkgs.nixlore.dev>
-In-Reply-To: <456340@nixpkgs.nixlore.dev>
-References: <456340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python313Packages.paddlepaddle: 3.0.0 -> 3.2.0
+Date: Tue, 28 Oct 2025 23:47:28 +0000
+Message-ID: <456329.rc2471369291@nixpkgs.nixlore.dev>
+In-Reply-To: <456329.rc2470696277@nixpkgs.nixlore.dev>
+References: <456329@nixpkgs.nixlore.dev> <456329.rc2470696277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456340
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329#discussion_r2471369291
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93a08ba7f2f204ddfc0179849f053451815f6a50.
+> diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
+> @@ -75,40 +85,47 @@ buildPythonPackage {
+>      typing-extensions
+>    ];
+>  
+> -  pythonImportsCheck = [ "paddle" ];
+> +  pythonImportsCheck = lib.optionals stdenv.hostPlatform.isLinux [ "paddle" ];
+
+A segmentation fault occurs inside the sandbox on aarch64-darwin, but there are no problems outside the sandbox
