@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krane: 3.7.4 -> 3.8.1
-Date: Wed, 29 Oct 2025 16:18:04 +0000
-Message-ID: <455418.c3462537016@nixpkgs.nixlore.dev>
-In-Reply-To: <455418@nixpkgs.nixlore.dev>
-References: <455418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appflowy: 0.10.0 -> 0.10.3
+Date: Wed, 29 Oct 2025 16:23:00 +0000
+Message-ID: <455478.c3462564336@nixpkgs.nixlore.dev>
+In-Reply-To: <455478@nixpkgs.nixlore.dev>
+References: <455478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455418#issuecomment-3462537016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455478#issuecomment-3462564336
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 455418`
-Commit: [`3ad5b986ba042e4b54988bbb5195bbfba08e6583`](https://github.com/NixOS/nixpkgs/commit/3ad5b986ba042e4b54988bbb5195bbfba08e6583) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ad5b986ba042e4b54988bbb5195bbfba08e6583..pull/455418/head))
-Merge: [`c3fd880d22a6329132bb96e7d4212fe8022ec073`](https://github.com/NixOS/nixpkgs/commit/c3fd880d22a6329132bb96e7d4212fe8022ec073)
+Command: `nixpkgs-review pr 455478`
+Commit: [`dbfec192014bfcabb26393bfabb60ed1a6cce3b4`](https://github.com/NixOS/nixpkgs/commit/dbfec192014bfcabb26393bfabb60ed1a6cce3b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbfec192014bfcabb26393bfabb60ed1a6cce3b4..pull/455478/head))
+Merge: [`0d0a688b4fa6386a00f1334e5c342b9bf202ace8`](https://github.com/NixOS/nixpkgs/commit/0d0a688b4fa6386a00f1334e5c342b9bf202ace8)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908988202
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908986215
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- krane
+- appflowy
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- krane
+:white_check_mark: *No rebuilds*
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- krane
+- appflowy
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- krane
+- appflowy
