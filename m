@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] `lib.packagesFromDirectory`: restore `recurseIntoDirectory` argument
-Date: Wed, 29 Oct 2025 18:34:53 +0000
-Message-ID: <437251.c3463147093@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 21:51:38 +0000
+Message-ID: <437251.c3464260263@nixpkgs.nixlore.dev>
 In-Reply-To: <437251@nixpkgs.nixlore.dev>
 References: <437251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437251#issuecomment-3463147093
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437251#issuecomment-3464260263
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you write a test that doesn't rely on the `recurseIntoDirectory` argument and worked before but is now broken on master? I don't have that much more time to look into this, but having such a regression test would make it a clear-cut case.
+I feel pretty silly right now — I went to write such a test and couldn't produce one. I don't know how I didn't figure this out before; I think the default value of `newScope` being a `throw` confused me. Sorry for all the trouble!
