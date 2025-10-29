@@ -1,27 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nyukuru" <nyukuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hoomd-blue: 2.3.4 -> 6.0.0, unbreak
-Date: Wed, 29 Oct 2025 21:41:50 +0000
-Message-ID: <448353.rc2475611321@nixpkgs.nixlore.dev>
-In-Reply-To: <448353.rc2472724962@nixpkgs.nixlore.dev>
-References: <448353@nixpkgs.nixlore.dev> <448353.rc2472724962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantframe: 1.5.3 -> 1.5.4
+Date: Wed, 29 Oct 2025 22:20:39 +0000
+Message-ID: <448464.r3396579291@nixpkgs.nixlore.dev>
+In-Reply-To: <448464@nixpkgs.nixlore.dev>
+References: <448464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448353#discussion_r2475611321
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448464#pullrequestreview-3396579291
+X-GitHub-Login: nyukuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hoomd-blue/default.nix b/pkgs/development/python-modules/hoomd-blue/default.nix
-> @@ -1,69 +1,69 @@
-> [...]
->    pkgconfig,
->    python,
-> -  mpi ? null,
-> +  # true or false to enable/disable; null to use upstream defaults
-> +  withHpmc ? null,
-> +  withMd ? null,
-> +  withMetal ? null,
-> +  withMpcd ? null,
+Approved.
 
-More complex: the defaults depend on the size of various types, and on the GPU platform.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448464`
+Commit: `5d673c219bd60b18ec2d87d27844cf8273be908d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- quantframe
+
+Reviewed-by: nyukuru <nyukuru@users.noreply.github.com>
