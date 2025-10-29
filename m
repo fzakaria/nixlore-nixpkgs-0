@@ -1,44 +1,56 @@
-From: "Dan McArdle" <d@nmcardle.com>
+From: "Eviepayne" <Eviepayne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zwave-js: Add more detail to the description of `settings`
-Date: Wed, 29 Oct 2025 02:13:11 +0000
-Message-ID: <456647.patch.b6fd2616734a@nixpkgs.nixlore.dev>
-In-Reply-To: <456647@nixpkgs.nixlore.dev>
-References: <456647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whisparr 2.0.0.1282 -> 3.0.1.1319
+Date: Wed, 29 Oct 2025 02:15:03 +0000
+Message-ID: <456648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456647/commits/b6fd2616734a43052e5c5deb23f5482cd3f6c1e6
-X-GitHub-Login: dmcardle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456648
+X-GitHub-Login: Eviepayne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/home-automation/zwave-js.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Resolves: https://github.com/NixOS/nixpkgs/issues/456635
+Updated the update script to the Eros branch
 
-diff --git a/nixos/modules/services/home-automation/zwave-js.nix b/nixos/modules/services/home-automation/zwave-js.nix
-index ab5deeefecd2..2ac084aa41a9 100644
---- a/nixos/modules/services/home-automation/zwave-js.nix
-+++ b/nixos/modules/services/home-automation/zwave-js.nix
-@@ -82,8 +82,19 @@ in
-       };
-       default = { };
-       description = ''
--        Configuration settings for the generated config
--        file.
-+        Configuration settings for the generated config file.
-+
-+        This config is combined with the contents of `secretsConfigFile` and
-+        passed to zwave-js-server via `--config`. The project's README [1]
-+        states that the config must follow the Z-Wave JS config format [2].
-+
-+        [1]: https://github.com/zwave-js/zwave-js-server/tree/master
-+        [2]: https://zwave-js.github.io/node-zwave-js/#/api/driver?id=zwaveoptions
-+
-+        ::: {.warning}
-+        Secrets should go in `secretsConfigFile`. The contents of `settings` is
-+        written to the nix store, which is world-readable.
-+        :::
-       '';
-     };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456648
+base-commit: 095db24086fe02173d26755777bf1748c80fbc6c
