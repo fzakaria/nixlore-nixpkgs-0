@@ -1,17 +1,51 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
-Date: Tue, 28 Oct 2025 16:33:23 +0000
-Message-ID: <442387.c3457412270@nixpkgs.nixlore.dev>
-In-Reply-To: <442387@nixpkgs.nixlore.dev>
-References: <442387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.rooveterinaryinc.roo-cline: 3.28.16 -> 3.33.1
+Date: Wed, 29 Oct 2025 15:33:09 +0000
+Message-ID: <442338.c3462283331@nixpkgs.nixlore.dev>
+In-Reply-To: <442338@nixpkgs.nixlore.dev>
+References: <442338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#issuecomment-3457412270
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442338#issuecomment-3462283331
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there something else needed to merge this?
+## `nixpkgs-review` result
 
-What helps me merge is some evidence (using `nixpkgs-review pr xxx -a nixosTests.yyy`) that the NixOS portions specifically aren't a regression. In general I don't merge things under `nixos/` because it's quite difficult to spot even typos and the rebuild count doesn't help me.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442338`
+Commit: [`de6efebb732600bb19da55d37bb325d2a7242119`](https://github.com/NixOS/nixpkgs/commit/de6efebb732600bb19da55d37bb325d2a7242119) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de6efebb732600bb19da55d37bb325d2a7242119..pull/442338/head))
+Merge: [`2bcc9a53bd87df2f2fcaa384ab7dceffdc475fc3`](https://github.com/NixOS/nixpkgs/commit/2bcc9a53bd87df2f2fcaa384ab7dceffdc475fc3)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908980024
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.rooveterinaryinc.roo-cline
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.rooveterinaryinc.roo-cline
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.rooveterinaryinc.roo-cline
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.rooveterinaryinc.roo-cline
