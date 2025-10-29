@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] animdl: allow click >= 8.2.0, enable across linux and darwin
-Date: Wed, 29 Oct 2025 02:59:50 +0000
-Message-ID: <454624.rc2471599361@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 03:00:57 +0000
+Message-ID: <454624.rc2471600576@nixpkgs.nixlore.dev>
 In-Reply-To: <454624.rc2471591741@nixpkgs.nixlore.dev>
 References: <454624@nixpkgs.nixlore.dev> <454624.rc2471591741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454624#discussion_r2471599361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454624#discussion_r2471600576
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.gpl3Only;
 > +    mainProgram = "animdl-kr";
 
-Fixed.
+Time to disable Github Copilot when working in nixpkgs.
