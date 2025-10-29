@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaydl: 0.17.3 -> 0.18.1
-Date: Wed, 29 Oct 2025 20:35:39 +0000
-Message-ID: <456629.r3396093100@nixpkgs.nixlore.dev>
-In-Reply-To: <456629@nixpkgs.nixlore.dev>
-References: <456629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.66.0 -> 0.67.0
+Date: Wed, 29 Oct 2025 20:36:11 +0000
+Message-ID: <456633.r3396096486@nixpkgs.nixlore.dev>
+In-Reply-To: <456633@nixpkgs.nixlore.dev>
+References: <456633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456629#pullrequestreview-3396093100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456633#pullrequestreview-3396096486
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
