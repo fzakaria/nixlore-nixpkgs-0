@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default.nix: fix typo
-Date: Wed, 29 Oct 2025 18:48:54 +0000
-Message-ID: <456786.r3395434912@nixpkgs.nixlore.dev>
-In-Reply-To: <456786@nixpkgs.nixlore.dev>
-References: <456786@nixpkgs.nixlore.dev>
+Subject: Re: ruby: openssl 3.6 incompatibility
+Date: Wed, 29 Oct 2025 18:49:05 +0000
+Message-ID: <456753.closed.1761763745@nixpkgs.nixlore.dev>
+In-Reply-To: <456753@nixpkgs.nixlore.dev>
+References: <456753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456786#pullrequestreview-3395434912
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456753
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+Closed.
