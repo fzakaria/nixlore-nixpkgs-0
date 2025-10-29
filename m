@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.elasticsearch8: 8.19.1 -> 8.19.2
-Date: Wed, 29 Oct 2025 20:52:21 +0000
-Message-ID: <456500.merged.1761771141@nixpkgs.nixlore.dev>
-In-Reply-To: <456500@nixpkgs.nixlore.dev>
-References: <456500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] api-linter: 1.72.0 -> 2.0.0
+Date: Wed, 29 Oct 2025 20:55:17 +0000
+Message-ID: <456368.merged.1761771317@nixpkgs.nixlore.dev>
+In-Reply-To: <456368@nixpkgs.nixlore.dev>
+References: <456368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456368
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28696889b24291525f6abc3f73e4cc7d5cfdf7c0.
+Merged into master as a266c95c407ed25fb2ffe261ab842af218099845.
