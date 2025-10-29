@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 0.87.4 -> 1.0.1
-Date: Wed, 29 Oct 2025 18:39:08 +0000
-Message-ID: <456795.patch.0975473bc7d7@nixpkgs.nixlore.dev>
-In-Reply-To: <456795@nixpkgs.nixlore.dev>
-References: <456795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] necesse-server: 1.0.1-20510020 -> 1.0.2-20563267
+Date: Wed, 29 Oct 2025 18:39:09 +0000
+Message-ID: <456791.c3463180160@nixpkgs.nixlore.dev>
+In-Reply-To: <456791@nixpkgs.nixlore.dev>
+References: <456791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456795/commits/0975473bc7d71af570748d9a12b4aee35a425169
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456791#issuecomment-3463180160
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/outline/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index a2f9025ba9d3..5beaebc8e937 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.87.4";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${version}";
--    hash = "sha256-gsQPDbKTzsXV8y8/xMxmhJM6pI+zDkx/r1Zk83ixb7k=";
-+    hash = "sha256-2EKI1Zp4bx3SFTxyBm/RtqIbFk1Lv4bkM0on+7xCuso=";
-   };
- 
-   nativeBuildInputs = [
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-/bWDFIGElBc1lMODKTxmSkal9c4L1iTPd521/DVYyxo=";
-+    hash = "sha256-QhwNC+a33WKxSUbv8o/9yMIeGMgjVE+6hKOj4VCoiWo=";
-   };
- 
-   configurePhase = ''
+One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
