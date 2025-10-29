@@ -1,165 +1,139 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] tpmmanager: migrate to pkgs/by-name
-Date: Wed, 29 Oct 2025 03:12:06 +0000
-Message-ID: <456661.patch.af86a3989765@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] selectdefaultapplication: migrate to pkgs/by-name
+Date: Wed, 29 Oct 2025 03:12:07 +0000
+Message-ID: <456661.patch.c2fe9c63a8a7@nixpkgs.nixlore.dev>
 In-Reply-To: <456661@nixpkgs.nixlore.dev>
 References: <456661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456661/commits/af86a398976544fb9a939cdab9bf053cbdf2fd2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456661/commits/c2fe9c63a8a783c1da7becf8165e9cf31c919c88
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/tpmmanager/default.nix | 60 -------------------
- pkgs/by-name/tp/tpmmanager/package.nix        | 58 ++++++++++++++++++
+ .../misc/selectdefaultapplication/default.nix | 47 -------------------
+ .../se/selectdefaultapplication/package.nix   | 45 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 58 insertions(+), 62 deletions(-)
- delete mode 100644 pkgs/applications/misc/tpmmanager/default.nix
- create mode 100644 pkgs/by-name/tp/tpmmanager/package.nix
+ 3 files changed, 45 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/misc/selectdefaultapplication/default.nix
+ create mode 100644 pkgs/by-name/se/selectdefaultapplication/package.nix
 
-diff --git a/pkgs/applications/misc/tpmmanager/default.nix b/pkgs/applications/misc/tpmmanager/default.nix
+diff --git a/pkgs/applications/misc/selectdefaultapplication/default.nix b/pkgs/applications/misc/selectdefaultapplication/default.nix
 deleted file mode 100644
-index 2164b56642b8..000000000000
---- a/pkgs/applications/misc/tpmmanager/default.nix
+index 46868edc6fe6..000000000000
+--- a/pkgs/applications/misc/selectdefaultapplication/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,47 +0,0 @@
 -{
--  lib,
 -  stdenv,
+-  lib,
 -  fetchFromGitHub,
--  qtbase,
 -  qmake,
+-  qtbase,
 -  wrapQtAppsHook,
--  trousers,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "tpmmanager";
--  version = "0.9.0";
+-stdenv.mkDerivation {
+-  pname = "selectdefaultapplication";
+-  version = "unstable-2021-08-12";
 -
 -  src = fetchFromGitHub {
--    owner = "Rohde-Schwarz";
--    repo = "TPMManager";
--    tag = "v${version}";
--    hash = "sha256-FhdrUJQq4us6BT8CxgWqWiXnbl900204yjyS3nnQACU=";
+-    owner = "sandsmark";
+-    repo = "selectdefaultapplication";
+-    rev = "c752df6ba8caceeef54bcf6527f1bccc2ca8202a";
+-    sha256 = "C/70xpt6RoQNIlAjSJhOCyheolK4Xp6RiSZmeqMP4fw=";
 -  };
 -
 -  nativeBuildInputs = [
 -    qmake
 -    wrapQtAppsHook
 -  ];
--
--  buildInputs = [
--    qtbase
--    trousers
--  ];
+-  buildInputs = [ qtbase ];
 -
 -  installPhase = ''
 -    runHook preInstall
 -
 -    mkdir -p $out/bin
--    install -Dpm755 -D bin/tpmmanager $out/bin/tpmmanager
+-    cp selectdefaultapplication $out/bin
 -
--    mkdir -p $out/share/applications
--    cat > $out/share/applications/tpmmanager.desktop <<EOF
--    [Desktop Entry]
--    Type=Application
--    Version=1.0
--    Name=tpmmanager
--    Comment=TPM manager
--    Exec=$out/bin/tpmmanager
--    Terminal=false
--    EOF
+-    install -Dm644 -t "$out/share/applications" selectdefaultapplication.desktop
+-    install -Dm644 -t "$out/share/icons/hicolor/48x48/apps" selectdefaultapplication.png
 -
 -    runHook postInstall
 -  '';
 -
--  meta = {
--    homepage = "https://projects.sirrix.com/trac/tpmmanager";
--    description = "Tool for managing the TPM";
--    mainProgram = "tpmmanager";
--    license = lib.licenses.gpl2;
--    maintainers = [ ];
--    platforms = lib.platforms.linux;
+-  meta = with lib; {
+-    description = "Very simple application that lets you define default applications on Linux in a sane way";
+-    mainProgram = "selectdefaultapplication";
+-    homepage = "https://github.com/sandsmark/selectdefaultapplication";
+-    maintainers = with maintainers; [ nsnelson ];
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/tp/tpmmanager/package.nix b/pkgs/by-name/tp/tpmmanager/package.nix
+diff --git a/pkgs/by-name/se/selectdefaultapplication/package.nix b/pkgs/by-name/se/selectdefaultapplication/package.nix
 new file mode 100644
-index 000000000000..b9a6ac8a1f5c
+index 000000000000..8670d4949d2c
 --- /dev/null
-+++ b/pkgs/by-name/tp/tpmmanager/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/se/selectdefaultapplication/package.nix
+@@ -0,0 +1,45 @@
 +{
-+  lib,
 +  stdenv,
++  lib,
 +  fetchFromGitHub,
-+  trousers,
 +  libsForQt5,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "tpmmanager";
-+  version = "0.9.0";
++stdenv.mkDerivation {
++  pname = "selectdefaultapplication";
++  version = "unstable-2021-08-12";
 +
 +  src = fetchFromGitHub {
-+    owner = "Rohde-Schwarz";
-+    repo = "TPMManager";
-+    tag = "v${version}";
-+    hash = "sha256-FhdrUJQq4us6BT8CxgWqWiXnbl900204yjyS3nnQACU=";
++    owner = "sandsmark";
++    repo = "selectdefaultapplication";
++    rev = "c752df6ba8caceeef54bcf6527f1bccc2ca8202a";
++    sha256 = "C/70xpt6RoQNIlAjSJhOCyheolK4Xp6RiSZmeqMP4fw=";
 +  };
 +
 +  nativeBuildInputs = [
 +    libsForQt5.qmake
 +    libsForQt5.wrapQtAppsHook
 +  ];
-+
-+  buildInputs = [
-+    libsForQt5.qtbase
-+    trousers
-+  ];
++  buildInputs = [ libsForQt5.qtbase ];
 +
 +  installPhase = ''
 +    runHook preInstall
 +
 +    mkdir -p $out/bin
-+    install -Dpm755 -D bin/tpmmanager $out/bin/tpmmanager
++    cp selectdefaultapplication $out/bin
 +
-+    mkdir -p $out/share/applications
-+    cat > $out/share/applications/tpmmanager.desktop <<EOF
-+    [Desktop Entry]
-+    Type=Application
-+    Version=1.0
-+    Name=tpmmanager
-+    Comment=TPM manager
-+    Exec=$out/bin/tpmmanager
-+    Terminal=false
-+    EOF
++    install -Dm644 -t "$out/share/applications" selectdefaultapplication.desktop
++    install -Dm644 -t "$out/share/icons/hicolor/48x48/apps" selectdefaultapplication.png
 +
 +    runHook postInstall
 +  '';
 +
-+  meta = {
-+    homepage = "https://projects.sirrix.com/trac/tpmmanager";
-+    description = "Tool for managing the TPM";
-+    mainProgram = "tpmmanager";
-+    license = lib.licenses.gpl2;
-+    maintainers = [ ];
-+    platforms = lib.platforms.linux;
++  meta = with lib; {
++    description = "Very simple application that lets you define default applications on Linux in a sane way";
++    mainProgram = "selectdefaultapplication";
++    homepage = "https://github.com/sandsmark/selectdefaultapplication";
++    maintainers = with maintainers; [ nsnelson ];
++    license = licenses.gpl2;
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d03821feac35..db18aee81b21 100644
+index db18aee81b21..fcdf19681d64 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4105,8 +4105,6 @@ with pkgs;
+@@ -3954,8 +3954,6 @@ with pkgs;
  
-   trackma-qt = trackma.override { withQT = true; };
+   segger-jlink-headless = callPackage ../by-name/se/segger-jlink/package.nix { headless = true; };
  
--  tpmmanager = libsForQt5.callPackage ../applications/misc/tpmmanager { };
+-  selectdefaultapplication = libsForQt5.callPackage ../applications/misc/selectdefaultapplication { };
 -
-   trezorctl = with python3Packages; toPythonApplication trezor;
+   semgrep = python3.pkgs.toPythonApplication python3.pkgs.semgrep;
+   inherit (semgrep.passthru) semgrep-core;
  
-   trezor-agent = with python3Packages; toPythonApplication trezor-agent;
