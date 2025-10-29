@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/postfix-tlspol: make tlsrpt depend on tlsrpt service
-Date: Wed, 29 Oct 2025 15:01:04 +0000
-Message-ID: <456744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/postfix-tlspol: make tlsrpt depend on tlsrpt service
+Date: Wed, 29 Oct 2025 15:01:05 +0000
+Message-ID: <456744.patch.b74cbe79bb3c@nixpkgs.nixlore.dev>
+In-Reply-To: <456744@nixpkgs.nixlore.dev>
+References: <456744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456744/commits/b74cbe79bb3c11ca0dd7efd87b4aa291dd89de4c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #456728.
+Without the tlsrpt service we can just fall back to QUERY and not push
+around TLSRPT results.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+https://github.com/Zuplu/postfix-tlspol/blob/v1.8.20/internal/server.go#L323-L329
+(cherry picked from commit 9ccec77537e72c1f7e792e838e99c1f0d7692850)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/456744
-base-commit: 1119c3b03b00479bf950f6361dc072e000d376c6
+ nixos/modules/services/mail/postfix-tlspol.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/mail/postfix-tlspol.nix b/nixos/modules/services/mail/postfix-tlspol.nix
+index 0841e7b6943a..7cd63b7cefdb 100644
+--- a/nixos/modules/services/mail/postfix-tlspol.nix
++++ b/nixos/modules/services/mail/postfix-tlspol.nix
+@@ -8,7 +8,6 @@
+ let
+   inherit (lib)
+     hasPrefix
+-    literalExpression
+     mkEnableOption
+     mkIf
+     mkMerge
+@@ -143,7 +142,7 @@ in
+               else
+                 "inet:${cfg.settings.server.address}";
+           in
+-          [ "socketmap:${address}:QUERYwithTLSRPT" ];
++          [ "socketmap:${address}:${if config.services.tlsrpt.enable then "QUERYwithTLSRPT" else "QUERY"}" ];
+       };
+ 
+       systemd.services.postfix = {
