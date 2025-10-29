@@ -1,15 +1,22 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glance: fix "invalid user 'glance'" error
-Date: Wed, 29 Oct 2025 12:46:20 +0000
-Message-ID: <456164.merged.1761741980@nixpkgs.nixlore.dev>
-In-Reply-To: <456164@nixpkgs.nixlore.dev>
-References: <456164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcx: 2025.10.11 -> 2025.10.27
+Date: Wed, 29 Oct 2025 12:46:47 +0000
+Message-ID: <456168.rc2472888219@nixpkgs.nixlore.dev>
+In-Reply-To: <456168.rc2466260641@nixpkgs.nixlore.dev>
+References: <456168@nixpkgs.nixlore.dev> <456168.rc2466260641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456164
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456168#discussion_r2472888219
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82e1380db8dfb064f0d75b9171e6780c67d0ede6.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -23877,6 +23877,7 @@
+>      githubId = 49711232;
+>      github = "ShyAssassin";
+>      email = "ShyAssassin@assassin.dev";
+> +    keys = [ { fingerprint = "370E 8296 12AF D0E1 9A1A  88F6 AA81 2447 4716 E56D"; } ];
+
+would it be acceptable to merge these two commits rather than creating a separate PR to update my pgp keys?
