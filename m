@@ -1,49 +1,21 @@
-From: "Yaya" <github@uwu.is>
+From: "Eviepayne" <Eviepayne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/services.openvpn: add package option"
-Date: Wed, 29 Oct 2025 14:16:37 +0000
-Message-ID: <456733.patch.682619fbe753@nixpkgs.nixlore.dev>
-In-Reply-To: <456733@nixpkgs.nixlore.dev>
-References: <456733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisparr 2.0.0.1282 -> 3.0.1.1319
+Date: Wed, 29 Oct 2025 14:18:16 +0000
+Message-ID: <456648.c3461806100@nixpkgs.nixlore.dev>
+In-Reply-To: <456648@nixpkgs.nixlore.dev>
+References: <456648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456733/commits/682619fbe753f6da36e1fe7cab328896dc26cec5
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456648#issuecomment-3461806100
+X-GitHub-Login: Eviepayne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/openvpn.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
-index c9dd6230c2e2..92eb774eab01 100644
---- a/nixos/modules/services/networking/openvpn.nix
-+++ b/nixos/modules/services/networking/openvpn.nix
-@@ -11,6 +11,8 @@ let
- 
-   cfg = config.services.openvpn;
- 
-+  inherit (pkgs) openvpn;
-+
-   makeOpenVPNJob =
-     cfg: name:
-     let
-@@ -75,7 +77,7 @@ let
-         pkgs.net-tools
-       ];
- 
--      serviceConfig.ExecStart = "@${cfg.package}/sbin/openvpn openvpn --suppress-timestamps --config ${configFile}";
-+      serviceConfig.ExecStart = "@${openvpn}/sbin/openvpn openvpn --suppress-timestamps --config ${configFile}";
-       serviceConfig.Restart = "always";
-       serviceConfig.Type = "notify";
-     };
-@@ -164,8 +166,6 @@ in
-               '';
-             };
- 
--            package = lib.mkPackageOption pkgs "openvpn" { };
--
-             up = mkOption {
-               default = "";
-               type = types.lines;
+```
+error: hash mismatch in fixed-output derivation '/nix/store/lhrv9q3sj2n5f1k38187yrbpllycr7ah-whisparr-x64-linux-3.0.1.1319.tar.gz.drv':
+         specified: sha256-xPDtIeb5I6Pyc0D1b3WIF9L5oTuuT9cHdgiKC2Gmd5k=
+            got:    sha256-zLyO+r2U2t62YIxTncDQJSoxz5zmGIDtuy+LnVKbPMk=
+```
+I encountered this a few times while trying to build this.
+The source server sometimes pre-maturely closes the download resulting in that zLyO hash
