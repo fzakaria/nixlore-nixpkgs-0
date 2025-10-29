@@ -1,51 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eartag: 0.6.5 -> 1.0.2
-Date: Wed, 29 Oct 2025 15:19:09 +0000
-Message-ID: <456117.c3462185069@nixpkgs.nixlore.dev>
-In-Reply-To: <456117@nixpkgs.nixlore.dev>
-References: <456117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reapply "splice.nix: make pkgs splicedPackages"
+Date: Wed, 29 Oct 2025 15:21:07 +0000
+Message-ID: <456138.rc2473769541@nixpkgs.nixlore.dev>
+In-Reply-To: <456138.patch.1d4ca026bcc5@nixpkgs.nixlore.dev>
+References: <456138@nixpkgs.nixlore.dev> <456138.patch.1d4ca026bcc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456117#issuecomment-3462185069
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456138#discussion_r2473769541
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -254,6 +254,7 @@ mapAliases {
+>    elasticsearch7Plugins = elasticsearchPlugins; # preserve, reason: until v8
+>    fetchFromGithub = throw "You meant fetchFromGitHub, with a capital H"; # preserve, reason: common typo
+>    fuse2fs = if stdenv.hostPlatform.isLinux then e2fsprogs.fuse2fs else null; # Added 2022-03-27 preserve, reason: convenience, arch has a package named fuse2fs too.
+> +  uclibc = uclibc-ng; # preserve, because uclibc-ng can't be used in config string
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Commit message says:
 
-Command: `nixpkgs-review pr 456117`
-Commit: [`fc390ff82d1c0d7a945f1648005ea568db45e60d`](https://github.com/NixOS/nixpkgs/commit/fc390ff82d1c0d7a945f1648005ea568db45e60d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc390ff82d1c0d7a945f1648005ea568db45e60d..pull/456117/head))
-Merge: [`964b2bc3c83d49b3af7ab3a4fa736e4e6a197d81`](https://github.com/NixOS/nixpkgs/commit/964b2bc3c83d49b3af7ab3a4fa736e4e6a197d81)
+>  uclibc: bring back alias. This was removed recently when cleaning up aliases, but it breaks `pkgsCross.ben_nanonote`.
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908965293
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eartag
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eartag
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- eartag
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- eartag
+Is this just the first cross that breaks in alphabetical order? I'm having trouble seeing what about `ben_nanonote` impacts `uclibc`.
