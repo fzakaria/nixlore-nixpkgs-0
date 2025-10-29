@@ -1,106 +1,53 @@
-From: "ttimasdf" <ttimasdf@users.noreply.github.com>
+From: "dmcardle" <dmcardle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: espanso: `espanso edit` cannot open the editor
-Date: Wed, 29 Oct 2025 02:10:03 +0000
-Message-ID: <456646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zwave-js: Add more detail to the description of `settings`
+Date: Wed, 29 Oct 2025 02:13:10 +0000
+Message-ID: <456647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456646
-X-GitHub-Login: ttimasdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456647
+X-GitHub-Login: dmcardle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.11)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Describe the bug
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Running `espanso edit` results in an error preventing the editor from opening, which I suspect is a PATH-related issue.
-
-```bash
-$ espanso edit
-Editing file: /home/user/.config/espanso/match/base.yml
-Error: could not start editor at: vim
-```
-
-Additionally, none of the following attempts work, even though both vim and vscode are installed on my system.
-
-```bash
-#export EDITOR=vim
-#export EDITOR=code
-#export EDITOR=$(which code)
-```
-
-### Steps to reproduce
-
-snippets from my configuration.nix
-
-```nix
-  services.espanso.enable = true;
-  services.espanso.package = pkgs.espanso-wayland;
-  # ...
-    # workaround: [ERROR] Error: could not open uinput device
-    boot.kernelModules = [ "uinput" ];
-
-    # workaround permission denied error on /dev/uinput
-    services.udev.extraRules = ''
-      KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput", GROUP="input", MODE="0660"
-    '';
-```
-
-then, run `espanso edit` 
-
-### Expected behaviour
-
-`espanso edit` should open the default editor
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.17.2, NixOS, 25.11 (Xantusia), 25.11.20251012.cf3f5c4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/la80d03vcf555bkcjp84cij5c4i63m5n-source`
-
-
-### Notify maintainers
-
-@kimat @n8henrie 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/456646
+GitHub: https://github.com/NixOS/nixpkgs/pull/456647
+base-commit: 095db24086fe02173d26755777bf1748c80fbc6c
