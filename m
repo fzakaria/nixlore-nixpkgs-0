@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-10-20 -> 11.7-unstable-2025-10-26
-Date: Wed, 29 Oct 2025 00:21:23 +0000
-Message-ID: <456075.c3459160370@nixpkgs.nixlore.dev>
-In-Reply-To: <456075@nixpkgs.nixlore.dev>
-References: <456075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlpage: 0.38.0 -> 0.39.0
+Date: Wed, 29 Oct 2025 00:23:55 +0000
+Message-ID: <456355.r3391309551@nixpkgs.nixlore.dev>
+In-Reply-To: <456355@nixpkgs.nixlore.dev>
+References: <456355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456075#issuecomment-3459160370
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456355#pullrequestreview-3391309551
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Approved.
+
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
