@@ -1,54 +1,64 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] fetchurl: take derivationArgs
-Date: Wed, 29 Oct 2025 15:30:44 +0000
-Message-ID: <456751.patch.4ab091862ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] fetchzip: make overridable extension and stripRoot with derivationArgs
+Date: Wed, 29 Oct 2025 15:30:45 +0000
+Message-ID: <456751.patch.b29af41b6e68@nixpkgs.nixlore.dev>
 In-Reply-To: <456751@nixpkgs.nixlore.dev>
 References: <456751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456751/commits/4ab091862ab9f03a867d7ad34c7dfbbcae31db27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456751/commits/b29af41b6e685738ac710000f51d4b56954413bf
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/build-support/fetchzip/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 88e7bfaa7809..b9a640563e36 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -60,6 +60,9 @@ lib.extendMkDerivation {
-     # Passed via passthru
-     "url"
+diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+index 830f68085f76..d25f1f0e3943 100644
+--- a/pkgs/build-support/fetchzip/default.nix
++++ b/pkgs/build-support/fetchzip/default.nix
+@@ -20,7 +20,7 @@ lib.extendMkDerivation {
+   excludeDrvArgNames = [
+     "extraPostFetch"
  
-+    # Additional stdenv.mkDerivation arguments from derived fetchers.
-+    "derivationArgs"
-+
-     # Hash attributes will be map to the corresponding outputHash*
-     "hash"
-     "sha1"
-@@ -139,6 +142,11 @@ lib.extendMkDerivation {
- 
-       # Additional packages needed as part of a fetch
-       nativeBuildInputs ? [ ],
-+
-+      # Additional stdenvNoCC.mkDerivation arguments.
-+      # It is typically for derived fetchers to pass down additional arguments,
-+      # and the specified arguments have lower precedence than other mkDerivation arguments.
-+      derivationArgs ? { },
-     }@args:
+-    # TODO(@ShamrockLee): Move these arguments to derivationArgs when available.
++    # Pass via derivationArgs
+     "extension"
+     "stripRoot"
+   ];
+@@ -48,8 +48,8 @@ lib.extendMkDerivation {
  
      let
-@@ -228,7 +236,8 @@ lib.extendMkDerivation {
-           "${lib.head mirrorList}${lib.elemAt mirrorSplit 1}";
+       tmpFilename =
+-        if extension != null then
+-          "download.${extension}"
++        if finalAttrs.extension != null then
++          "download.${finalAttrs.extension}"
+         else
+           baseNameOf (if url != "" then url else builtins.head urls);
      in
- 
--    {
-+    derivationArgs
-+    // {
-       name =
-         if pname != null && version != null then
-           "${finalAttrs.pname}-${finalAttrs.version}"
+@@ -81,7 +81,7 @@ lib.extendMkDerivation {
+         chmod -R +w "$unpackDir"
+       ''
+       + (
+-        if stripRoot then
++        if finalAttrs.stripRoot then
+           ''
+             if [ $(ls -A "$unpackDir" | wc -l) != 1 ]; then
+               echo "error: zip file must contain a single file or directory."
+@@ -109,5 +109,12 @@ lib.extendMkDerivation {
+       '';
+       # ^ Remove non-owner write permissions
+       # Fixes https://github.com/NixOS/nixpkgs/issues/38649
++
++      derivationArgs = {
++        inherit
++          extension
++          stripRoot
++          ;
++      };
+     };
+ }
