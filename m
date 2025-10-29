@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langsmith: 0.4.37 -> 0.4.38
+Subject: Re: [PATCH 0/2] python3Packages.elasticsearch8: 8.19.1 -> 8.19.2
 Date: Wed, 29 Oct 2025 20:52:21 +0000
-Message-ID: <456381.merged.1761771141@nixpkgs.nixlore.dev>
-In-Reply-To: <456381@nixpkgs.nixlore.dev>
-References: <456381@nixpkgs.nixlore.dev>
+Message-ID: <456500.merged.1761771141@nixpkgs.nixlore.dev>
+In-Reply-To: <456500@nixpkgs.nixlore.dev>
+References: <456500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456500
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d47b149cf41e868f4a5b8b6facd7ee585a178f2b.
+Merged into master as 28696889b24291525f6abc3f73e4cc7d5cfdf7c0.
