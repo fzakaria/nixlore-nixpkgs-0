@@ -1,31 +1,34 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
-Date: Wed, 29 Oct 2025 12:23:18 +0000
-Message-ID: <456702.rc2472795702@nixpkgs.nixlore.dev>
-In-Reply-To: <456702.r3393050643@nixpkgs.nixlore.dev>
-References: <456702@nixpkgs.nixlore.dev> <456702.r3393050643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "solvespace: use system mimalloc (#450858)"
+Date: Wed, 29 Oct 2025 12:23:49 +0000
+Message-ID: <456685.c3461240815@nixpkgs.nixlore.dev>
+In-Reply-To: <456685@nixpkgs.nixlore.dev>
+References: <456685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#discussion_r2472795702
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456685#issuecomment-3461240815
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deadlock-modmanager/package.nix b/pkgs/by-name/de/deadlock-modmanager/package.nix
-> @@ -0,0 +1,181 @@
-> [...]
-> +      ];
-> +    })
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "A mod manager for the Valve game Deadlock";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "Mod manager for the Valve game Deadlock";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
+Command: `nixpkgs-review pr 456685`
+Commit: `5fe5457b4e4f3f7e64397a84f1d88faa9abd9c10`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solvespace
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solvespace
