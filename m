@@ -1,17 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.warp-lang: 1.9.0 -> 1.9.1, fix build
-Date: Wed, 29 Oct 2025 15:46:54 +0000
-Message-ID: <456471.c3462376435@nixpkgs.nixlore.dev>
-In-Reply-To: <456471@nixpkgs.nixlore.dev>
-References: <456471@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_thanos:_0.39.2_=E2=86=92_0.40.1?=
+Date: Wed, 29 Oct 2025 15:50:49 +0000
+Message-ID: <456444.r3394480008@nixpkgs.nixlore.dev>
+In-Reply-To: <456444@nixpkgs.nixlore.dev>
+References: <456444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456471#issuecomment-3462376435
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456444#pullrequestreview-3394480008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `--show-trace --trace-verbose` since that will print the failed assertions.
+Approved.
 
-EDIT: make sure you’re setting config.cudaSupport as well when you instantiate Nixpkgs
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
