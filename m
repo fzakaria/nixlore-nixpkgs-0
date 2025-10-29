@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/logkeys: init
-Date: Wed, 29 Oct 2025 12:09:37 +0000
-Message-ID: <453534.merged.1761739777@nixpkgs.nixlore.dev>
-In-Reply-To: <453534@nixpkgs.nixlore.dev>
-References: <453534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocogitto: 6.3.0 -> 6.5.0
+Date: Wed, 29 Oct 2025 21:11:18 +0000
+Message-ID: <453240.r3396279313@nixpkgs.nixlore.dev>
+In-Reply-To: <453240@nixpkgs.nixlore.dev>
+References: <453240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453534
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453240#pullrequestreview-3396279313
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e25056b4ad1e49f1c0c454bd35eaad93acb4932.
+Approved.
+
+Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>
