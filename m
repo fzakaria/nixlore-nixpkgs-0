@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] servo: 0.0.1-unstable-2025-10-26 -> 0.0.1-unstable-2025-10-29
-Date: Wed, 29 Oct 2025 15:02:48 +0000
-Message-ID: <456746.patch.8b3b49716d90@nixpkgs.nixlore.dev>
-In-Reply-To: <456746@nixpkgs.nixlore.dev>
-References: <456746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typstyle: 0.13.18 -> 0.14.0
+Date: Wed, 29 Oct 2025 15:08:08 +0000
+Message-ID: <456738.c3462111249@nixpkgs.nixlore.dev>
+In-Reply-To: <456738@nixpkgs.nixlore.dev>
+References: <456738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456746/commits/8b3b49716d90d53e5db851f7f0fff8d36ce95af3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456738#issuecomment-3462111249
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/servo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index a6f2107f14ea..1a17596d64f5 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -66,13 +66,13 @@ in
- 
- rustPlatform.buildRustPackage {
-   pname = "servo";
--  version = "0.0.1-unstable-2025-10-26";
-+  version = "0.0.1-unstable-2025-10-29";
- 
-   src = fetchFromGitHub {
-     owner = "servo";
-     repo = "servo";
--    rev = "504a8d819f207833240b90fe5d61e81ff9f5d82b";
--    hash = "sha256-mToBb9bcdUx7ZWQkax88SLqTS85lUNMGK1sYASWGt4o=";
-+    rev = "32c0c41d118e55fda1ab9aa778c2a59fa27710e9";
-+    hash = "sha256-kQbwqKTsW5gkEeHE7Yp/fbGObjUJnvOG/0U6RSZc7oU=";
-     # Breaks reproducibility depending on whether the picked commit
-     # has other ref-names or not, which may change over time, i.e. with
-     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
-@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage {
-     '';
-   };
- 
--  cargoHash = "sha256-vyfiMsJlxt7dG9FeZ1XL6Qb7oma4pB+Aq7heaWKiyvY=";
-+  cargoHash = "sha256-wwS4fhYG8pvmNLCgSO26yf65No7wL1Xrqm+38sP2pxM=";
- 
-   # set `HOME` to a temp dir for write access
-   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456738`
+Commit: [`21f06a08abcc4e00c6c9498dda2de474426cfce9`](https://github.com/NixOS/nixpkgs/commit/21f06a08abcc4e00c6c9498dda2de474426cfce9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21f06a08abcc4e00c6c9498dda2de474426cfce9..pull/456738/head))
+Merge: [`86152de51916c6afc00372a0e6f015928bfbcb23`](https://github.com/NixOS/nixpkgs/commit/86152de51916c6afc00372a0e6f015928bfbcb23)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/18912085355
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- typstyle
