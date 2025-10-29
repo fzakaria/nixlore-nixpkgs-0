@@ -1,65 +1,76 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjodycode: 4.1 -> 4.1.1
-Date: Wed, 29 Oct 2025 21:43:43 +0000
-Message-ID: <456826.patch.f28bdf71bfa9@nixpkgs.nixlore.dev>
-In-Reply-To: <456826@nixpkgs.nixlore.dev>
-References: <456826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uproot: 5.6.7 -> 5.6.8
+Date: Wed, 29 Oct 2025 21:44:40 +0000
+Message-ID: <456820.c3464227276@nixpkgs.nixlore.dev>
+In-Reply-To: <456820@nixpkgs.nixlore.dev>
+References: <456820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456826/commits/f28bdf71bfa9a1e7e66453ca20e9545bd8644e64
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456820#issuecomment-3464227276
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://codeberg.org/jbruchon/libjodycode/src/tag/v4.1.1/CHANGES.txt
----
- pkgs/by-name/li/libjodycode/package.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libjodycode/package.nix b/pkgs/by-name/li/libjodycode/package.nix
-index 072fd1519689..4d936184afb0 100644
---- a/pkgs/by-name/li/libjodycode/package.nix
-+++ b/pkgs/by-name/li/libjodycode/package.nix
-@@ -2,14 +2,13 @@
-   lib,
-   stdenv,
-   fetchFromGitea,
--  fetchpatch,
-   jdupes,
-   fixDarwinDylibNames,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libjodycode";
--  version = "4.1";
-+  version = "4.1.1";
- 
-   outputs = [
-     "out"
-@@ -22,22 +21,15 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "jbruchon";
-     repo = "libjodycode";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IBOCl5iFxKwanA28JG4wEzy9tNb6TznKK8RJET8CtSY=";
-+    hash = "sha256-vuFANaQLJjyRTw+0ggye4TpFiqVa50GaRVKboagsJ7Q=";
-   };
- 
--  patches = [
--    # Fix linux build failure, drop after 4.1 release.
--    (fetchpatch {
--      name = "linux-build-fix.patch";
--      url = "https://codeberg.org/jbruchon/libjodycode/commit/07294bbfd6c3c4be42c40c9ed81eebb5cd3d83a0.patch";
--      hash = "sha256-qgP8MgGenGebM7n5zpPJ1WTsYUTCZwcWUloUKToc1eo=";
--    })
--  ];
--
-   nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
- 
-   env.PREFIX = placeholder "out";
- 
-+  enableParallelBuilding = true;
-+
-   passthru.tests = {
-     inherit jdupes;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456820`
+Commit: `a5f79dcdaea9daf31d3211948230d4f0ca54896b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
