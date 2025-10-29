@@ -1,32 +1,23 @@
 From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kismet: 2023-07-R2 -> 2025-09-R1 (+test fix)
-Date: Wed, 29 Oct 2025 16:15:17 +0000
-Message-ID: <455673.c3462522990@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 16:23:47 +0000
+Message-ID: <455673.r3394587431@nixpkgs.nixlore.dev>
 In-Reply-To: <455673@nixpkgs.nixlore.dev>
 References: <455673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673#issuecomment-3462522990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673#pullrequestreview-3394587431
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I cant comment too much on the need for typechecking in the vmtest but its passing for me on `x86_64-linux`:
 
-Command: `nixpkgs-review pr 455673`
-Commit: `436ca6d2f146cbb4080b5bbd0cd7dcac097b703c`
+```
+$ nix run .#nixosTests.kismet.driver -L
+```
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- kismet
+Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
