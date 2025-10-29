@@ -1,17 +1,17 @@
-From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bencher, bencher-console: init at 0.5.8
-Date: Wed, 29 Oct 2025 11:12:04 +0000
-Message-ID: <456672.c3460975643@nixpkgs.nixlore.dev>
-In-Reply-To: <456672@nixpkgs.nixlore.dev>
-References: <456672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
+Date: Wed, 29 Oct 2025 11:12:15 +0000
+Message-ID: <456702.c3460976317@nixpkgs.nixlore.dev>
+In-Reply-To: <456702@nixpkgs.nixlore.dev>
+References: <456702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456672#issuecomment-3460975643
-X-GitHub-Login: michaelvanstraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#issuecomment-3460976317
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i'm not sure there's a consensus on this, tbh. Putting it in two derivations is gonna compile a lot of things multiple times unnecessarily. That's why #440535 put it both in one derivation.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Maybe put a `packages` in the top level derivation for `bencher` that can be overridden?
+https://discourse.nixos.org/t/woes-packaging-deadlock-mod-manager/70094/8
