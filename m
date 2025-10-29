@@ -1,15 +1,18 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baidupcs-go: 3.9.9 -> 4.0.0
-Date: Wed, 29 Oct 2025 02:05:13 +0000
-Message-ID: <456580.c3459327798@nixpkgs.nixlore.dev>
-In-Reply-To: <456580@nixpkgs.nixlore.dev>
-References: <456580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.19.1 -> 2025.20
+Date: Wed, 29 Oct 2025 02:06:31 +0000
+Message-ID: <456638.c3459329752@nixpkgs.nixlore.dev>
+In-Reply-To: <456638@nixpkgs.nixlore.dev>
+References: <456638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456580#issuecomment-3459327798
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456638#issuecomment-3459329752
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+
+nix-build was successful! Marking this PR as ready for review.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/18894434588)
