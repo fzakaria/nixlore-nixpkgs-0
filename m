@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mattermost: update to 10.11 ESR and 11.x latest
-Date: Wed, 29 Oct 2025 01:29:29 +0000
-Message-ID: <456362.c3459277167@nixpkgs.nixlore.dev>
-In-Reply-To: <456362@nixpkgs.nixlore.dev>
-References: <456362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwsm: 0.24.1 -> 0.24.2
+Date: Wed, 29 Oct 2025 01:33:28 +0000
+Message-ID: <456531.merged.1761701608@nixpkgs.nixlore.dev>
+In-Reply-To: <456531@nixpkgs.nixlore.dev>
+References: <456531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456362#issuecomment-3459277167
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456531
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mattermost.tests mattermostLatest.tests
+Merged into master as 095db24086fe02173d26755777bf1748c80fbc6c.
