@@ -1,56 +1,108 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] osu-lazer{,-bin}: 2025.912.0 -> 2025.1029.1
-Date: Wed, 29 Oct 2025 13:01:36 +0000
-Message-ID: <456719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] osu-lazer: 2025.912.0 -> 2025.1029.1
+Date: Wed, 29 Oct 2025 13:01:37 +0000
+Message-ID: <456719.patch.32e531b84c24@nixpkgs.nixlore.dev>
+In-Reply-To: <456719@nixpkgs.nixlore.dev>
+References: <456719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456719/commits/32e531b84c2428d66ab03d8afb9bc1bc303cb51d
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/ppy/osu/releases
-Changelog: https://osu.ppy.sh/home/changelog
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/os/osu-lazer/deps.json   | 28 +++++++++++++--------------
+ pkgs/by-name/os/osu-lazer/package.nix |  4 ++--
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456719
-base-commit: f80b879507157e2dac02afb9a6963f15428b7a8e
+diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
+index dc23860559ae..712ff49146d1 100644
+--- a/pkgs/by-name/os/osu-lazer/deps.json
++++ b/pkgs/by-name/os/osu-lazer/deps.json
+@@ -571,23 +571,23 @@
+   },
+   {
+     "pname": "OpenTabletDriver",
+-    "version": "0.6.5.1",
+-    "hash": "sha256-/awjEXQ2F8Zoj/2xZJnSg8pBP6hN0zet0lycALfjVoM="
++    "version": "0.6.6.2",
++    "hash": "sha256-y8qI1EPIxKky0M4wDwvo0EEnkXGKNa5bmclPlQGvCBY="
+   },
+   {
+     "pname": "OpenTabletDriver.Configurations",
+-    "version": "0.6.5.1",
+-    "hash": "sha256-4NFcoDlDrNKnaV+Vz6nGKGhZzxPB6ykEAiauHrDRfGU="
++    "version": "0.6.6.2",
++    "hash": "sha256-tsVq8FRk472eqMhRjyxDZlu8R0M4x7IyLcBVFnDLpF8="
+   },
+   {
+     "pname": "OpenTabletDriver.Native",
+-    "version": "0.6.5.1",
+-    "hash": "sha256-04Oh5wYEj1qRq6RIoSM9bDTzwFKJS3LKo9d25FAyseI="
++    "version": "0.6.6.2",
++    "hash": "sha256-okPhvAieIc+4ojQK9vd9kWQcAIXhcKZBl5D3eJ4gQxc="
+   },
+   {
+     "pname": "OpenTabletDriver.Plugin",
+-    "version": "0.6.5.1",
+-    "hash": "sha256-9N8+hq2ZoAiZlU6pk214zu3e4l50s40bgYUK3Aw7w7k="
++    "version": "0.6.6.2",
++    "hash": "sha256-EcrM+3NeTrPnIhNGPqNm2LzUTxdDGRC1BwyaCYlrUYE="
+   },
+   {
+     "pname": "PolySharp",
+@@ -626,8 +626,8 @@
+   },
+   {
+     "pname": "ppy.osu.Framework",
+-    "version": "2025.908.0",
+-    "hash": "sha256-ywGPEtZqgeqgG7LJ459FfRy+JtCw9zChuYUHHY4QIcU="
++    "version": "2025.1028.0",
++    "hash": "sha256-np5O4DOajO/UB2ihWUYYo81q+he4HWG1AAtn/P5rFgw="
+   },
+   {
+     "pname": "ppy.osu.Framework.NativeLibs",
+@@ -641,8 +641,8 @@
+   },
+   {
+     "pname": "ppy.osu.Game.Resources",
+-    "version": "2025.911.0",
+-    "hash": "sha256-N7CPME+A+tPpojOe7HN7Vz49VwtcmRKCJK4IIdY0kFs="
++    "version": "2025.1006.0",
++    "hash": "sha256-ZHwi8l8JVu+wTEtAkgoLSFmt8z8vVJIIsTR29gRbrCA="
+   },
+   {
+     "pname": "ppy.osuTK.NS20",
+@@ -656,8 +656,8 @@
+   },
+   {
+     "pname": "ppy.SDL3-CS",
+-    "version": "2025.828.0",
+-    "hash": "sha256-3+ShJIv4TJuzPAIF7uiwOXVyb+5EpCAuIz1Ff0dPdhA="
++    "version": "2025.920.0",
++    "hash": "sha256-gNy0f95tR3hXkagzLH/mngGSsDA7UqIMKYyTf00nsCI="
+   },
+   {
+     "pname": "ppy.Veldrid",
+diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+index 770591ef0b44..523924e1cd2a 100644
+--- a/pkgs/by-name/os/osu-lazer/package.nix
++++ b/pkgs/by-name/os/osu-lazer/package.nix
+@@ -22,13 +22,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "osu-lazer";
+-  version = "2025.912.0";
++  version = "2025.1029.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+     tag = "${version}-lazer";
+-    hash = "sha256-OpFiqGldVK0GpIlNopRhbFzb6tOvKnLr/zQeQvWPgmA=";
++    hash = "sha256-zIeeZVyI//uTZDH3i7FyuKRDDRcVRaT/43/4F5/Lamw=";
+   };
+ 
+   projectFile = "osu.Desktop/osu.Desktop.csproj";
