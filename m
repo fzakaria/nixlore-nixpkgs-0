@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] various: migrate pkgs/games to by-name/
-Date: Wed, 29 Oct 2025 01:21:11 +0000
-Message-ID: <455402.c3459261480@nixpkgs.nixlore.dev>
-In-Reply-To: <455402@nixpkgs.nixlore.dev>
-References: <455402@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openscad-unstable
+Date: Wed, 29 Oct 2025 01:23:36 +0000
+Message-ID: <455261.c3459265607@nixpkgs.nixlore.dev>
+In-Reply-To: <455261@nixpkgs.nixlore.dev>
+References: <455261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455402#issuecomment-3459261480
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455261#issuecomment-3459265607
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dropped! thanks for the heads up
+Turns out, it's more complicated; but the bump to a fresh commit that just landed in `master` should help.
