@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/default.nix: Allow specialArgs to be passed
-Date: Tue, 28 Oct 2025 21:32:22 +0000
-Message-ID: <442886.c3458580261@nixpkgs.nixlore.dev>
-In-Reply-To: <442886@nixpkgs.nixlore.dev>
-References: <442886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: build from source
+Date: Wed, 29 Oct 2025 07:36:44 +0000
+Message-ID: <442910.c3460199056@nixpkgs.nixlore.dev>
+In-Reply-To: <442910@nixpkgs.nixlore.dev>
+References: <442910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442886#issuecomment-3458580261
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#issuecomment-3460199056
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5994
+So I did a bunch of changes, including a script to generate all the hashes automatically and removing all IFD. Currently nextcloud31 builds as-is, nextcloud32 unfortunately doesn't due to a bunch of problems with package-lock.json.
+I think for reviewing it's enough to have nextcloud31 building correctly for now, but of course nextcloud32 must be buildable as well, before merging this.
