@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-23 -> GE-Proton10-24
-Date: Wed, 29 Oct 2025 13:20:28 +0000
-Message-ID: <456720.merged.1761744028@nixpkgs.nixlore.dev>
-In-Reply-To: <456720@nixpkgs.nixlore.dev>
-References: <456720@nixpkgs.nixlore.dev>
+Subject: Re: nixos/restic: restic module should support --stdin-from-command
+Date: Wed, 29 Oct 2025 13:25:19 +0000
+Message-ID: <456689.c3461507266@nixpkgs.nixlore.dev>
+In-Reply-To: <456689@nixpkgs.nixlore.dev>
+References: <456689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456720
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456689#issuecomment-3461507266
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fa7158775504a9692727603bf4328657de9b9e2.
+`--stdin-from-command` is supported by the [`command`](https://nixos.org/manual/nixos/unstable/options#opt-services.restic.backups._name_.command) attribute
