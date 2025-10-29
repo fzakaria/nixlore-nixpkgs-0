@@ -1,19 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.bleak: enable darwin build
-Date: Wed, 29 Oct 2025 09:30:22 +0000
-Message-ID: <456511.rc2472289339@nixpkgs.nixlore.dev>
-In-Reply-To: <456511.rc2471398159@nixpkgs.nixlore.dev>
-References: <456511@nixpkgs.nixlore.dev> <456511.rc2471398159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.schedula: 1.5.64 -> 1.5.65
+Date: Wed, 29 Oct 2025 09:51:24 +0000
+Message-ID: <456241.merged.1761731484@nixpkgs.nixlore.dev>
+In-Reply-To: <456241@nixpkgs.nixlore.dev>
+References: <456241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456511#discussion_r2472289339
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456241
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyobjc-framework-CoreBluetooth/default.nix b/pkgs/development/python-modules/pyobjc-framework-CoreBluetooth/default.nix
-
-existing pyobjc-* packages do not run tests, I will revisit this later but not as part of this PR
-
-probably as part of update to 12.0
+Merged into master as e6579e371b3d4de35bc4437e323bd7e93b032c68.
