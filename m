@@ -1,28 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytcc: disable tests that shell out to commands
-Date: Wed, 29 Oct 2025 02:42:07 +0000
-Message-ID: <456651.c3459399028@nixpkgs.nixlore.dev>
-In-Reply-To: <456651@nixpkgs.nixlore.dev>
-References: <456651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] squid: 7.2 -> 7.3
+Date: Wed, 29 Oct 2025 02:45:28 +0000
+Message-ID: <456655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456651#issuecomment-3459399028
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456655
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #456604.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456651`
-Commit: `242f7edbf379616a9a84577f0f8ed4c404a170e5`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ytcc
-- ytcc.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/456655
+base-commit: 8f2525c2295f7357b7d60779f4057b054468158d
