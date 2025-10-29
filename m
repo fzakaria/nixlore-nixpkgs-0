@@ -1,55 +1,51 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-gtk: drop support for gtk2
-Date: Wed, 29 Oct 2025 16:33:38 +0000
-Message-ID: <456772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-gtk: drop support for gtk2
+Date: Wed, 29 Oct 2025 16:33:39 +0000
+Message-ID: <456772.patch.b3b5e4e314d2@nixpkgs.nixlore.dev>
+In-Reply-To: <456772@nixpkgs.nixlore.dev>
+References: <456772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456772/commits/b3b5e4e314d25aea817e3831a22ce1627c156ea0
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref #410814
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456772
-base-commit: ddf56acbeb53825b79b82c13a657806774bfd137
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
+index b27ecea3c3fd..089d83283df7 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
+@@ -7,7 +7,6 @@
+   fcitx5,
+   gobject-introspection,
+   glib,
+-  gtk2,
+   gtk3,
+   gtk4,
+   fmt,
+@@ -45,8 +44,8 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DGOBJECT_INTROSPECTION_GIRDIR=share/gir-1.0"
+     "-DGOBJECT_INTROSPECTION_TYPELIBDIR=lib/girepository-1.0"
+-  ]
+-  ++ lib.optional (!withGTK2) "-DENABLE_GTK2_IM_MODULE=off";
++    "-DENABLE_GTK2_IM_MODULE=off"
++  ];
+ 
+   buildInputs = [
+     glib
+@@ -66,8 +65,7 @@ stdenv.mkDerivation rec {
+     dbus
+     at-spi2-core
+     libXtst
+-  ]
+-  ++ lib.optional withGTK2 gtk2;
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
