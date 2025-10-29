@@ -1,18 +1,15 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "criyle" <criyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.19.1 -> 2025.20
-Date: Wed, 29 Oct 2025 02:06:31 +0000
-Message-ID: <456638.c3459329752@nixpkgs.nixlore.dev>
-In-Reply-To: <456638@nixpkgs.nixlore.dev>
-References: <456638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-judge: 1.9.8 -> 1.9.9
+Date: Wed, 29 Oct 2025 02:07:22 +0000
+Message-ID: <456630.c3459331050@nixpkgs.nixlore.dev>
+In-Reply-To: <456630@nixpkgs.nixlore.dev>
+References: <456630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456638#issuecomment-3459329752
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456630#issuecomment-3459331050
+X-GitHub-Login: criyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-nix-build was successful! Marking this PR as ready for review.
-
-[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/18894434588)
+@NixOS/nixpkgs-merge-bot merge
