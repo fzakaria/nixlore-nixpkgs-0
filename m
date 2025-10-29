@@ -1,147 +1,258 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] rmview: migrate to pkgs/by-name
-Date: Wed, 29 Oct 2025 03:12:10 +0000
-Message-ID: <456661.patch.50cfb4d97408@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] apitrace: migrate to pkgs/by-name
+Date: Wed, 29 Oct 2025 03:12:11 +0000
+Message-ID: <456661.patch.b697a53555de@nixpkgs.nixlore.dev>
 In-Reply-To: <456661@nixpkgs.nixlore.dev>
 References: <456661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456661/commits/50cfb4d974080456584c9e10ded90c5ceee4da4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456661/commits/b697a53555deae5c00ffa87d7f07feed7f145883
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/remarkable/rmview/default.nix        | 50 -------------------
- pkgs/by-name/rm/rmview/package.nix            | 50 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 50 insertions(+), 52 deletions(-)
- delete mode 100644 pkgs/applications/misc/remarkable/rmview/default.nix
- create mode 100644 pkgs/by-name/rm/rmview/package.nix
+ .../graphics/apitrace/default.nix             | 106 ------------------
+ pkgs/by-name/ap/apitrace/package.nix          | 105 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 105 insertions(+), 108 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/apitrace/default.nix
+ create mode 100644 pkgs/by-name/ap/apitrace/package.nix
 
-diff --git a/pkgs/applications/misc/remarkable/rmview/default.nix b/pkgs/applications/misc/remarkable/rmview/default.nix
+diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
 deleted file mode 100644
-index 4cac6042d1c0..000000000000
---- a/pkgs/applications/misc/remarkable/rmview/default.nix
+index e33100980a8b..000000000000
+--- a/pkgs/applications/graphics/apitrace/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,106 +0,0 @@
 -{
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  python3Packages,
+-  cmake,
+-  pkg-config,
+-  libX11,
+-  procps,
+-  python3,
+-  libdwarf,
+-  qtbase,
 -  wrapQtAppsHook,
+-  libglvnd,
+-  gtest,
+-  brotli,
+-  enableGui ? true,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "rmview";
--  version = "3.1.4";
--  pyproject = true;
+-stdenv.mkDerivation rec {
+-  pname = "apitrace";
+-  version = "13.0";
 -
 -  src = fetchFromGitHub {
--    owner = "bordaigorl";
--    repo = "rmview";
--    tag = "v${version}";
--    sha256 = "sha256-yae86PR/TZKApqrMP7MdS8941J9wqlKzkOnFyIhUk4o=";
+-    owner = "apitrace";
+-    repo = "apitrace";
+-    rev = version;
+-    hash = "sha256-ZZ2RL9nvwvHBEuKSDr1tgRhxBeg+XJKPUvSiHz6g/cg=";
+-    fetchSubmodules = true;
 -  };
 -
--  nativeBuildInputs = with python3Packages; [
--    pyqt5
--    setuptools
+-  # LD_PRELOAD wrappers need to be statically linked to work against all kinds
+-  # of games -- so it's fine to use e.g. bundled snappy.
+-  buildInputs = [
+-    libX11
+-    procps
+-    libdwarf
+-    gtest
+-    brotli
+-  ]
+-  ++ lib.optionals enableGui [
+-    qtbase
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    python3
+-  ]
+-  ++ lib.optionals enableGui [
 -    wrapQtAppsHook
 -  ];
--  propagatedBuildInputs = with python3Packages; [
--    pyqt5
--    paramiko
--    twisted
--    pyjwt
--    pyopenssl
--    service-identity
--    sshtunnel
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "ENABLE_GUI" enableGui)
 -  ];
 -
--  preBuild = ''
--    pyrcc5 -o src/rmview/resources.py resources.qrc
--  '';
+-  # Don't automatically wrap all binaries, I prefer to explicitly only wrap
+-  # `qapitrace`.
+-  dontWrapQtApps = true;
 -
--  preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  postFixup = ''
+-
+-    # Since https://github.com/NixOS/nixpkgs/pull/60985, we add `/run-opengl-driver[-32]`
+-    # to the `RUNPATH` of dispatcher libraries `dlopen()` ing OpenGL drivers.
+-    # `RUNPATH` doesn't propagate throughout the whole application, but only
+-    # from the module performing the `dlopen()`.
+-    #
+-    # Apitrace wraps programs by running them with `LD_PRELOAD` pointing to `.so`
+-    # files in $out/lib/apitrace/wrappers.
+-    #
+-    # Theses wrappers effectively wrap the `dlopen()` calls from `libglvnd`
+-    # and other dispatcher libraries, and run `dlopen()`  by themselves.
+-    #
+-    # As `RUNPATH` doesn't propagate through the whole library, and they're now the
+-    # library doing the real `dlopen()`, they also need to have
+-    # `/run-opengl-driver[-32]` added to their `RUNPATH`.
+-    #
+-    # To stay simple, we add paths for 32 and 64 bits unconditionally.
+-    # This doesn't have an impact on closure size, and if the 32 bit drivers
+-    # are not available, that folder is ignored.
+-    for i in $out/lib/apitrace/wrappers/*.so
+-    do
+-      echo "Patching OpenGL driver path for $i"
+-      patchelf --set-rpath "/run/opengl-driver/lib:/run/opengl-driver-32/lib:$(patchelf --print-rpath $i)" $i
+-    done
+-
+-    # Theses open the OpenGL driver at runtime, but it is not listed as NEEDED libraries. They need
+-    # a reference to libglvnd.
+-    for i in $out/bin/eglretrace $out/bin/glretrace
+-    do
+-      echo "Patching RPath for $i"
+-      patchelf --set-rpath "${lib.makeLibraryPath [ libglvnd ]}:$(patchelf --print-rpath $i)" $i
+-    done
+-
+-  ''
+-  + lib.optionalString enableGui ''
+-    wrapQtApp $out/bin/qapitrace
 -  '';
 -
 -  meta = with lib; {
--    description = "Fast live viewer for reMarkable 1 and 2";
--    mainProgram = "rmview";
--    homepage = "https://github.com/bordaigorl/rmview";
--    license = licenses.gpl3Only;
--    maintainers = [ maintainers.nickhu ];
+-    homepage = "https://apitrace.github.io";
+-    description = "Tools to trace OpenGL, OpenGL ES, Direct3D, and DirectDraw APIs";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/rm/rmview/package.nix b/pkgs/by-name/rm/rmview/package.nix
+diff --git a/pkgs/by-name/ap/apitrace/package.nix b/pkgs/by-name/ap/apitrace/package.nix
 new file mode 100644
-index 000000000000..028ecc47bcee
+index 000000000000..b85d3de67aea
 --- /dev/null
-+++ b/pkgs/by-name/rm/rmview/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/ap/apitrace/package.nix
+@@ -0,0 +1,105 @@
 +{
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  python3Packages,
++  cmake,
++  pkg-config,
++  libX11,
++  procps,
++  python3,
++  libdwarf,
++  libglvnd,
++  gtest,
++  brotli,
++  enableGui ? true,
 +  libsForQt5,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "rmview";
-+  version = "3.1.4";
-+  pyproject = true;
++stdenv.mkDerivation rec {
++  pname = "apitrace";
++  version = "13.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "bordaigorl";
-+    repo = "rmview";
-+    tag = "v${version}";
-+    sha256 = "sha256-yae86PR/TZKApqrMP7MdS8941J9wqlKzkOnFyIhUk4o=";
++    owner = "apitrace";
++    repo = "apitrace";
++    rev = version;
++    hash = "sha256-ZZ2RL9nvwvHBEuKSDr1tgRhxBeg+XJKPUvSiHz6g/cg=";
++    fetchSubmodules = true;
 +  };
 +
-+  nativeBuildInputs = with python3Packages; [
-+    pyqt5
-+    setuptools
++  # LD_PRELOAD wrappers need to be statically linked to work against all kinds
++  # of games -- so it's fine to use e.g. bundled snappy.
++  buildInputs = [
++    libX11
++    procps
++    libdwarf
++    gtest
++    brotli
++  ]
++  ++ lib.optionals enableGui [
++    libsForQt5.qtbase
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    python3
++  ]
++  ++ lib.optionals enableGui [
 +    libsForQt5.wrapQtAppsHook
 +  ];
-+  propagatedBuildInputs = with python3Packages; [
-+    pyqt5
-+    paramiko
-+    twisted
-+    pyjwt
-+    pyopenssl
-+    service-identity
-+    sshtunnel
++
++  cmakeFlags = [
++    (lib.cmakeBool "ENABLE_GUI" enableGui)
 +  ];
 +
-+  preBuild = ''
-+    pyrcc5 -o src/rmview/resources.py resources.qrc
-+  '';
++  # Don't automatically wrap all binaries, I prefer to explicitly only wrap
++  # `qapitrace`.
++  dontWrapQtApps = true;
 +
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  postFixup = ''
++
++    # Since https://github.com/NixOS/nixpkgs/pull/60985, we add `/run-opengl-driver[-32]`
++    # to the `RUNPATH` of dispatcher libraries `dlopen()` ing OpenGL drivers.
++    # `RUNPATH` doesn't propagate throughout the whole application, but only
++    # from the module performing the `dlopen()`.
++    #
++    # Apitrace wraps programs by running them with `LD_PRELOAD` pointing to `.so`
++    # files in $out/lib/apitrace/wrappers.
++    #
++    # Theses wrappers effectively wrap the `dlopen()` calls from `libglvnd`
++    # and other dispatcher libraries, and run `dlopen()`  by themselves.
++    #
++    # As `RUNPATH` doesn't propagate through the whole library, and they're now the
++    # library doing the real `dlopen()`, they also need to have
++    # `/run-opengl-driver[-32]` added to their `RUNPATH`.
++    #
++    # To stay simple, we add paths for 32 and 64 bits unconditionally.
++    # This doesn't have an impact on closure size, and if the 32 bit drivers
++    # are not available, that folder is ignored.
++    for i in $out/lib/apitrace/wrappers/*.so
++    do
++      echo "Patching OpenGL driver path for $i"
++      patchelf --set-rpath "/run/opengl-driver/lib:/run/opengl-driver-32/lib:$(patchelf --print-rpath $i)" $i
++    done
++
++    # Theses open the OpenGL driver at runtime, but it is not listed as NEEDED libraries. They need
++    # a reference to libglvnd.
++    for i in $out/bin/eglretrace $out/bin/glretrace
++    do
++      echo "Patching RPath for $i"
++      patchelf --set-rpath "${lib.makeLibraryPath [ libglvnd ]}:$(patchelf --print-rpath $i)" $i
++    done
++
++  ''
++  + lib.optionalString enableGui ''
++    wrapQtApp $out/bin/qapitrace
 +  '';
 +
 +  meta = with lib; {
-+    description = "Fast live viewer for reMarkable 1 and 2";
-+    mainProgram = "rmview";
-+    homepage = "https://github.com/bordaigorl/rmview";
-+    license = licenses.gpl3Only;
-+    maintainers = [ maintainers.nickhu ];
++    homepage = "https://apitrace.github.io";
++    description = "Tools to trace OpenGL, OpenGL ES, Direct3D, and DirectDraw APIs";
++    license = licenses.mit;
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1bbb6f4084cc..f5e33ebd6fc3 100644
+index f5e33ebd6fc3..f035f5a359f2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2225,8 +2225,6 @@ with pkgs;
+@@ -1536,8 +1536,6 @@ with pkgs;
+   arduino-core = callPackage ../development/embedded/arduino/arduino-core/chrootenv.nix { };
+   arduino-core-unwrapped = callPackage ../development/embedded/arduino/arduino-core { };
  
-   renpy = callPackage ../by-name/re/renpy/package.nix { python3 = python312; };
- 
--  rmview = libsForQt5.callPackage ../applications/misc/remarkable/rmview { };
+-  apitrace = libsForQt5.callPackage ../applications/graphics/apitrace { };
 -
-   remarkable-mouse = python3Packages.callPackage ../applications/misc/remarkable/remarkable-mouse { };
+   arpack-mpi = arpack.override { useMpi = true; };
  
-   ropgadget = with python3Packages; toPythonApplication ropgadget;
+   asymptote = libsForQt5.callPackage ../tools/graphics/asymptote { };
