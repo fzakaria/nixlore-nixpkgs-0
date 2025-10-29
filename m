@@ -1,19 +1,19 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: Avoid usdt on macos entirely
-Date: Wed, 29 Oct 2025 17:57:52 +0000
-Message-ID: <456256.c3462887031@nixpkgs.nixlore.dev>
-In-Reply-To: <456256@nixpkgs.nixlore.dev>
-References: <456256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quodlibet: don't use Xine unnecessarily
+Date: Wed, 29 Oct 2025 17:58:46 +0000
+Message-ID: <456457.c3462892030@nixpkgs.nixlore.dev>
+In-Reply-To: <456457@nixpkgs.nixlore.dev>
+References: <456457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456256#issuecomment-3462887031
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456457#issuecomment-3462892030
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I feel fairly comfortable saying that this is an issue in Nix-land and that upstream shouldn't worry about it. We're providing a weird macOS environment that doesn't have dtrace, it's on us to make it work. This patch will work fine, and in the future we should be able to remove it by supporting dtrace.
+> > I'm far from being a power user, but the basic functionality of playing mp3 files has worked for me at least :)
+> 
+> Do you mean with the changes in this PR, or do you mean you're managing to use `quodlibet-xine` successfully per the discussion earlier in the PR?
 
-This is correct. The lack of dtrace is 100% nixpkgs' fault *and not only that, but it's highly fixable* (I have too much on my plate and can't take https://github.com/NixOS/nixpkgs/pull/392918 over the finish line myself but it's not hard to finish).
-
-Also, I believe the USDTs will compile correctly if you're not building it in a nix derivation e.g. with cargo install! Just not with the version of cargo-nextest itself from nixpkgs.
+Sorry, read over the part that you were talking about a different top-level variant package.
