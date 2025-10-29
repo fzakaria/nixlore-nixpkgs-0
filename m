@@ -1,15 +1,16 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: drop figsoda
-Date: Wed, 29 Oct 2025 09:45:23 +0000
-Message-ID: <455942.c3460625166@nixpkgs.nixlore.dev>
-In-Reply-To: <455942@nixpkgs.nixlore.dev>
-References: <455942@nixpkgs.nixlore.dev>
+Subject: Re: homepage-dashboard: dir for images is missing
+Date: Wed, 29 Oct 2025 10:22:25 +0000
+Message-ID: <455687.c3460764704@nixpkgs.nixlore.dev>
+In-Reply-To: <455687@nixpkgs.nixlore.dev>
+References: <455687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455942#issuecomment-3460625166
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455687#issuecomment-3460764704
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please look into creating issues of looking for maintainer of packages that have no maintainer if @figsoda doesn't respond.
+Today I tried it via overlay, it worked nice, thanks.
+But I see this only as a workaround.
