@@ -1,42 +1,51 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] djv: 2.0.8-unstable-2021-07-31 -> 3.1.1
-Date: Wed, 29 Oct 2025 16:13:16 +0000
-Message-ID: <455551.c3462513397@nixpkgs.nixlore.dev>
-In-Reply-To: <455551@nixpkgs.nixlore.dev>
-References: <455551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krane: 3.7.4 -> 3.8.1
+Date: Wed, 29 Oct 2025 16:18:04 +0000
+Message-ID: <455418.c3462537016@nixpkgs.nixlore.dev>
+In-Reply-To: <455418@nixpkgs.nixlore.dev>
+References: <455418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455551#issuecomment-3462513397
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455418#issuecomment-3462537016
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+## `nixpkgs-review` result
 
-Good job this look good to me.
-But you can rebase your PR ?
-Also you have try djv ?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Also can you change for tlrender :
+Command: `nixpkgs-review pr 455418`
+Commit: [`3ad5b986ba042e4b54988bbb5195bbfba08e6583`](https://github.com/NixOS/nixpkgs/commit/3ad5b986ba042e4b54988bbb5195bbfba08e6583) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ad5b986ba042e4b54988bbb5195bbfba08e6583..pull/455418/head))
+Merge: [`c3fd880d22a6329132bb96e7d4212fe8022ec073`](https://github.com/NixOS/nixpkgs/commit/c3fd880d22a6329132bb96e7d4212fe8022ec073)
 
-```
- # doCheck = enableTests;
-  #
-  # nativeCheckInputs = lib.optionals (enableTests && stdenv.isLinux) [
-  #   xorg.xvfb-run
-  # ];
-  #
-  # checkPhase = lib.optionalString enableTests ''
-  #   runHook preCheck
-  #
-  #   cd feather-tk/src/feather-tk-build
-  #   ${if stdenv.isLinux then "xvfb-run" else ""} ctest --verbose -C Release
-  #
-  #   runHook postCheck
-  # '';
-  ```
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908988202
 
-@GaetanLepage can you make a review when you have time ?
+---
+### `x86_64-linux`
 
-Best Regards
+  :white_check_mark: 1 package built:
+
+- krane
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- krane
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- krane
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- krane
