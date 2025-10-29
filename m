@@ -1,32 +1,49 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] nixos-rebuild-ng: do not set log level in services
-Date: Wed, 29 Oct 2025 14:30:32 +0000
-Message-ID: <456736.patch.0cbfaa93ec95@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/47] nixos-rebuild-ng: fix linter errors
+Date: Wed, 29 Oct 2025 14:30:33 +0000
+Message-ID: <456736.patch.0ac2bccd7072@nixpkgs.nixlore.dev>
 In-Reply-To: <456736@nixpkgs.nixlore.dev>
 References: <456736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456736/commits/0cbfaa93ec95c52f3c1a9020c2278d53d33e668f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456736/commits/0ac2bccd7072e61e8c73fb6ea7dc7b96235c25eb
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already set in __init__.py, so this was overwriting the log
-level.
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py | 4 ++--
+ pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py       | 3 ++-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-index 72168c0499ae..2d46c417580d 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-@@ -16,7 +16,6 @@ NIXOS_REBUILD_ATTR: Final = "config.system.build.nixos-rebuild"
- NIXOS_REBUILD_REEXEC_ENV: Final = "_NIXOS_REBUILD_REEXEC"
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py
+index 6cdfaba456c6..90c12261025d 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py
+@@ -90,11 +90,11 @@ def tabulate(
+     def format_row(row: Mapping[str, Any]) -> str:
+         s = (2 * " ").join(
+             f"{str(row[header]).ljust(width)}"
+-            for header, width in zip(data_headers, column_widths)
++            for header, width in zip(data_headers, column_widths, strict=True)
+         )
+         return s.strip()
  
- logger: Final = logging.getLogger(__name__)
--logger.setLevel(logging.INFO)
+-    result = [format_row(dict(zip(data_headers, data_headers)))]
++    result = [format_row(dict(zip(data_headers, data_headers, strict=True)))]
+     for row in data:
+         result.append(format_row(row))
+ 
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py
+index c7a2a29ee3dc..f27e491a632d 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py
+@@ -1,5 +1,6 @@
++from collections.abc import Callable
+ from types import ModuleType
+-from typing import Any, Callable
++from typing import Any
  
  
- def reexec(
+ def get_qualified_name(
