@@ -1,49 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivictpp: 1.3.0 -> 1.3.1
-Date: Wed, 29 Oct 2025 00:28:03 +0000
-Message-ID: <456621.patch.9946ff0ee93c@nixpkgs.nixlore.dev>
-In-Reply-To: <456621@nixpkgs.nixlore.dev>
-References: <456621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledfx: 2.0.111 -> 2.1.0
+Date: Wed, 29 Oct 2025 00:29:47 +0000
+Message-ID: <456585.c3459177911@nixpkgs.nixlore.dev>
+In-Reply-To: <456585@nixpkgs.nixlore.dev>
+References: <456585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456621/commits/9946ff0ee93c875a9b8cf433d121b369bbe1f905
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456585#issuecomment-3459177911
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivictpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vivictpp/package.nix b/pkgs/by-name/vi/vivictpp/package.nix
-index 2e5709600e93..c363abe2a31d 100644
---- a/pkgs/by-name/vi/vivictpp/package.nix
-+++ b/pkgs/by-name/vi/vivictpp/package.nix
-@@ -21,7 +21,7 @@
- }:
- 
- let
--  version = "1.3.0";
-+  version = "1.3.1";
-   withSubprojects = stdenv.mkDerivation {
-     pname = "sources-with-subprojects";
-     inherit version;
-@@ -31,7 +31,7 @@ let
-       repo = "vivictpp";
-       tag = "v${version}";
-       fetchSubmodules = true;
--      hash = "sha256-yzUgLZbqEzyJINWQUTC/j33XbjSXP1vpDlgiKv6Jx9Q=";
-+      hash = "sha256-g/M3blW48uwL6v60IU4sRObYvR7Gjjn/X0lYSS86x+0=";
-     };
- 
-     nativeBuildInputs = [
-@@ -49,7 +49,7 @@ let
-     '';
- 
-     outputHashMode = "recursive";
--    outputHash = "sha256-PtOb47QOffGje1U8Tle9AQon7ZCgMp/lITPAfM9/wr4=";
-+    outputHash = "sha256-UbULDurC6qbcjP+fZJgd0nSVsimAyw3sYC08xeXcI14=";
-   };
- in
- stdenv.mkDerivation {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456585`
+Commit: [`e1426a5d767d8dcea3a258c9c0c8521a60d036d8`](https://github.com/NixOS/nixpkgs/commit/e1426a5d767d8dcea3a258c9c0c8521a60d036d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1426a5d767d8dcea3a258c9c0c8521a60d036d8..pull/456585/head))
+Merge: [`2380049906891029bbc23dcfcca5ac528052cd7d`](https://github.com/NixOS/nixpkgs/commit/2380049906891029bbc23dcfcca5ac528052cd7d)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18893145370
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ledfx
+- ledfx.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ledfx
+- ledfx.dist
