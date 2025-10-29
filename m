@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "loganphinney" <loganphinney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_24: 24.10.0 -> 24.11.0
-Date: Wed, 29 Oct 2025 21:15:53 +0000
-Message-ID: <456528.merged.1761772553@nixpkgs.nixlore.dev>
-In-Reply-To: <456528@nixpkgs.nixlore.dev>
-References: <456528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.rose-pine: unstable-2024-01-08 -> 0-unstable-2025-08-26
+Date: Wed, 29 Oct 2025 21:24:46 +0000
+Message-ID: <456270.c3464127744@nixpkgs.nixlore.dev>
+In-Reply-To: <456270@nixpkgs.nixlore.dev>
+References: <456270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456528
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456270#issuecomment-3464127744
+X-GitHub-Login: loganphinney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eb6483c60733f96e36c823943f97eacb9bb2d60.
+> OP, note that we have local title conventions (apply for both commits and PRs). The correct format should be `PROGRAM: CHANGES`, if you're editing a package, or `nixos/PROGRAM: CHANGES`, if it's a NixOS module.
+> 
+> See more in the contributing docs.
+> 
+> May `git commit --amend`, `git rebase -i` and `git push --force-with-lease` be with you 🖖
+
+Fixed. Thanks acid-bong!
