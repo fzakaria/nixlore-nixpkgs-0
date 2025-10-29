@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.airos: 0.5.5 -> 0.6.0
-Date: Tue, 28 Oct 2025 16:15:46 +0000
-Message-ID: <452482.c3457328353@nixpkgs.nixlore.dev>
-In-Reply-To: <452482@nixpkgs.nixlore.dev>
-References: <452482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix-cli: 3.5.2 -> 3.5.3
+Date: Wed, 29 Oct 2025 21:18:26 +0000
+Message-ID: <452538.merged.1761772706@nixpkgs.nixlore.dev>
+In-Reply-To: <452538@nixpkgs.nixlore.dev>
+References: <452538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452482#issuecomment-3457328353
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452538
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for Home Assistant 2025.11 https://github.com/home-assistant/core/pull/155039
+Merged into master as e1f2fec621d403c333681925d01c54e14b8e8ea2.
