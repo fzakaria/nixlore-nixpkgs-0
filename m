@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quodlibet: don't use Xine unnecessarily
-Date: Wed, 29 Oct 2025 17:29:10 +0000
-Message-ID: <456457.r3394954814@nixpkgs.nixlore.dev>
-In-Reply-To: <456457@nixpkgs.nixlore.dev>
-References: <456457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add CUDA changes to 25.11 release notes
+Date: Wed, 29 Oct 2025 17:32:20 +0000
+Message-ID: <456510.rc2474354357@nixpkgs.nixlore.dev>
+In-Reply-To: <456510.patch.4390bef5c5ee@nixpkgs.nixlore.dev>
+References: <456510@nixpkgs.nixlore.dev> <456510.patch.4390bef5c5ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456457#pullrequestreview-3394954814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456510#discussion_r2474354357
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -16,6 +16,16 @@
+>    If a newer C++ library feature is not available on the default deployment target, you will need to increase the deployment target.
+>    See the Darwin platform documentation for more details.
+>  
+> +- A great number of changes to CUDA packaging:
+> +  - CUDA 13 is now available.
+> +  - Creation of CUDA package sets has been rewritten to remove module system evaluation.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I'm mildly skeptical about modules fully going away within the release cycle, tbh. The complete item would be "separate data and package set layers". The current progress towards that I'd maybe describe as "phase out the `multiplex.nix` builder in favour of [more explicit DI-style passing stuff from manifests to the builder]", but I don't claim to have the full picture as I'm still reading the diffs. Fwiw, seems like much of the logic of `multiplex` is still in place, moved to `buildRedist/`
