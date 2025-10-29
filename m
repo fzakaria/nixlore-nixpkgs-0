@@ -1,81 +1,27 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zandronum: add desktop file
-Date: Wed, 29 Oct 2025 16:21:33 +0000
-Message-ID: <456766.patch.e86da036262b@nixpkgs.nixlore.dev>
-In-Reply-To: <456766@nixpkgs.nixlore.dev>
-References: <456766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitbeaker-cli: migrate from nodePackages
+Date: Wed, 29 Oct 2025 16:25:10 +0000
+Message-ID: <456762.rc2474176413@nixpkgs.nixlore.dev>
+In-Reply-To: <456762.rc2474096693@nixpkgs.nixlore.dev>
+References: <456762@nixpkgs.nixlore.dev> <456762.rc2474096693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456766/commits/e86da036262bf3656409f1ca8b036e8a77f7e9fb
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456762#discussion_r2474176413
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zandronum/package.nix | 29 +++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+> diff --git a/pkgs/by-name/gi/gitbeaker-cli/package.nix b/pkgs/by-name/gi/gitbeaker-cli/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +    mkdir $out/
+> +    tar xvf packages/cli/gb-cli.tgz -C $out/
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  # postFixup = ''
 
-diff --git a/pkgs/by-name/za/zandronum/package.nix b/pkgs/by-name/za/zandronum/package.nix
-index eaeddab5c79a..7cf331bc8468 100644
---- a/pkgs/by-name/za/zandronum/package.nix
-+++ b/pkgs/by-name/za/zandronum/package.nix
-@@ -20,6 +20,9 @@
-   gtk2,
-   python3,
-   game-music-emu,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  imagemagick,
-   serverOnly ? false,
- }:
- 
-@@ -72,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     makeWrapper
-     python3
-+    copyDesktopItems
-+    imagemagick
-   ];
- 
-   preConfigure = ''
-@@ -93,8 +98,22 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   hardeningDisable = [ "format" ];
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "zandronum";
-+      desktopName = "Zandronum";
-+      exec = "zandronum";
-+      icon = "zandronum";
-+      mimeTypes = [ "application/x-doom-wad" ];
-+      categories = [ "Game" ];
-+      comment = finalAttrs.meta.description;
-+    })
-+  ];
-+
-   # Won't work well without C or en_US. Setting LANG might not be enough if the user is making use of LC_* so wrap with LC_ALL instead
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin
-     mkdir -p $out/lib/zandronum
-     cp zandronum${suffix} \
-@@ -104,6 +123,16 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper $out/lib/zandronum/zandronum${suffix} $out/bin/zandronum${suffix}
-     wrapProgram $out/bin/zandronum${suffix} \
-       --set LC_ALL="C"
-+
-+    # Upstream only provides an icon file for Windows.
-+    # This converts the .ico file to PNGs, which are used by the desktop file.
-+    for size in 16 24 32 48 64 128 256; do
-+      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+      magick $src/src/win32/zandronum.ico -background none -resize "$size"x"$size" -flatten \
-+        $out/share/icons/hicolor/"$size"x"$size"/apps/zandronum.png
-+    done;
-+
-+    runHook postInstall
-   '';
- 
-   postFixup = lib.optionalString (!serverOnly) ''
+Was doing some experimentation and forgot to resolve it. Fixed.
