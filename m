@@ -1,60 +1,31 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_lib/mapAttrsRecursiveCond:_preserve_lazyness_of_val?= =?utf-8?q?ue_when_cond_is_fa=E2=80=A6?=
-Date: Wed, 29 Oct 2025 15:38:10 +0000
-Message-ID: <456752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/mapAttrsRecursiveCond: preserve lazyness of value when cond is false already
+Date: Wed, 29 Oct 2025 15:38:11 +0000
+Message-ID: <456752.patch.329ef0f5d87e@nixpkgs.nixlore.dev>
+In-Reply-To: <456752@nixpkgs.nixlore.dev>
+References: <456752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456752/commits/329ef0f5d87e0aa7725afcab23bb15b3f9e9ba1b
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change the order of the condition.
-This allows the recursion to stop; without forcing the value thunk.
-
-This preserves attribute-value lazyness to a better extend
-
-related to https://github.com/NixOS/nixpkgs/issues/456724
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ lib/attrsets.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456752
-base-commit: ddf56acbeb53825b79b82c13a657806774bfd137
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 564625050b6a..2cd8868b61df 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -1186,7 +1186,7 @@ rec {
+         path:
+         mapAttrs (
+           name: value:
+-          if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
++          if cond value && isAttrs value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+         );
+     in
+     recurse [ ] set;
