@@ -1,37 +1,48 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcan: 0.6.3.3 -> 0.7.0.1; add ngi team
+Subject: [PATCH 1/1] servo: 0.0.1-unstable-2025-10-26 -> 0.0.1-unstable-2025-10-29
 Date: Wed, 29 Oct 2025 15:02:48 +0000
-Message-ID: <456745.c3462079067@nixpkgs.nixlore.dev>
-In-Reply-To: <456745@nixpkgs.nixlore.dev>
-References: <456745@nixpkgs.nixlore.dev>
+Message-ID: <456746.patch.8b3b49716d90@nixpkgs.nixlore.dev>
+In-Reply-To: <456746@nixpkgs.nixlore.dev>
+References: <456746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456745#issuecomment-3462079067
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456746/commits/8b3b49716d90d53e5db851f7f0fff8d36ce95af3
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `074881d23191d89fe7703b2a6f226405fe5ebbab`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/se/servo/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-  :white_check_mark: 11 packages built:
-
-- arcan
-- arcan-all-wrapped
-- arcan-wrapped
-- arcan.dev
-- arcan.lib
-- arcan.man
-- cat9-wrapped
-- durden-wrapped
-- pipeworld-wrapped
-- prio-wrapped
-- xarcan
+diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+index a6f2107f14ea..1a17596d64f5 100644
+--- a/pkgs/by-name/se/servo/package.nix
++++ b/pkgs/by-name/se/servo/package.nix
+@@ -66,13 +66,13 @@ in
+ 
+ rustPlatform.buildRustPackage {
+   pname = "servo";
+-  version = "0.0.1-unstable-2025-10-26";
++  version = "0.0.1-unstable-2025-10-29";
+ 
+   src = fetchFromGitHub {
+     owner = "servo";
+     repo = "servo";
+-    rev = "504a8d819f207833240b90fe5d61e81ff9f5d82b";
+-    hash = "sha256-mToBb9bcdUx7ZWQkax88SLqTS85lUNMGK1sYASWGt4o=";
++    rev = "32c0c41d118e55fda1ab9aa778c2a59fa27710e9";
++    hash = "sha256-kQbwqKTsW5gkEeHE7Yp/fbGObjUJnvOG/0U6RSZc7oU=";
+     # Breaks reproducibility depending on whether the picked commit
+     # has other ref-names or not, which may change over time, i.e. with
+     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
+@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage {
+     '';
+   };
+ 
+-  cargoHash = "sha256-vyfiMsJlxt7dG9FeZ1XL6Qb7oma4pB+Aq7heaWKiyvY=";
++  cargoHash = "sha256-wwS4fhYG8pvmNLCgSO26yf65No7wL1Xrqm+38sP2pxM=";
+ 
+   # set `HOME` to a temp dir for write access
+   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
