@@ -1,20 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-25.05] Kernel updates for 2025-10-29
-Date: Wed, 29 Oct 2025 14:30:38 +0000
-Message-ID: <456737@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/47] Merge master into staging-nixos
+Date: Wed, 29 Oct 2025 14:30:39 +0000
+Message-ID: <456736.patch.6a41e43aa34b@nixpkgs.nixlore.dev>
+In-Reply-To: <456736@nixpkgs.nixlore.dev>
+References: <456736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456737
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456736/commits/6a41e43aa34b13a9e6f10527dd9b92e6c1142e37
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #456729.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456737
-base-commit: 22c80c6334442244dcfcf387b8724c7878f058be
+[nixlore: commit 6a41e43aa34b13a9e6f10527dd9b92e6c1142e37 is a merge and has no patch of its own.]
