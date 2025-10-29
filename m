@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql80: 8.0.43 -> 8.0.44, mysql84: 8.4.6 -> 8.4.7
-Date: Wed, 29 Oct 2025 06:49:23 +0000
-Message-ID: <454338.c3460083695@nixpkgs.nixlore.dev>
-In-Reply-To: <454338@nixpkgs.nixlore.dev>
-References: <454338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.accelerate: 1.10.1 -> 1.11.0
+Date: Wed, 29 Oct 2025 06:50:17 +0000
+Message-ID: <454247.merged.1761720617@nixpkgs.nixlore.dev>
+In-Reply-To: <454247@nixpkgs.nixlore.dev>
+References: <454247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454338#issuecomment-3460083695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454247
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #456674
+Merged into master as 3c9152b5a01a07487df38de71e5fe8c68d013c3d.
