@@ -1,55 +1,49 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] weaver: install shell completions
-Date: Wed, 29 Oct 2025 21:18:41 +0000
-Message-ID: <456821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] weaver: install shell completions
+Date: Wed, 29 Oct 2025 21:18:42 +0000
+Message-ID: <456821.patch.d7973fbf3de3@nixpkgs.nixlore.dev>
+In-Reply-To: <456821@nixpkgs.nixlore.dev>
+References: <456821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456821/commits/d7973fbf3de36ac5ec0e1ad85e0ea39b0a8c5859
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Install shell completions for `weaver` using `weaver completion <shell>`. Also added `meta.changelog` link. Let me know if the commits should be squashed or separated into separate PRs.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/we/weaver/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456821
-base-commit: e1f2fec621d403c333681925d01c54e14b8e8ea2
+diff --git a/pkgs/by-name/we/weaver/package.nix b/pkgs/by-name/we/weaver/package.nix
+index aa8a0bd7f52b..aab77df3a68c 100644
+--- a/pkgs/by-name/we/weaver/package.nix
++++ b/pkgs/by-name/we/weaver/package.nix
+@@ -1,8 +1,10 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   testers,
++  installShellFiles,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -23,6 +25,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=test_cli_interface"
+   ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
++      --bash <($out/bin/${finalAttrs.meta.mainProgram} completion bash) \
++      --zsh <($out/bin/${finalAttrs.meta.mainProgram} completion zsh) \
++      --fish <($out/bin/${finalAttrs.meta.mainProgram} completion fish)
++  '';
++
+   passthru.tests.version = testers.testVersion {
+     package = finalAttrs.finalPackage;
+   };
