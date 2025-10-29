@@ -1,27 +1,27 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faustfmt: init at unstable-2025-10-29
-Date: Wed, 29 Oct 2025 16:20:12 +0000
-Message-ID: <456764.rc2474147423@nixpkgs.nixlore.dev>
-In-Reply-To: <456764.patch.b59b18e022d8@nixpkgs.nixlore.dev>
-References: <456764@nixpkgs.nixlore.dev> <456764.patch.b59b18e022d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faustlsp: init at unstable-2025-10-29
+Date: Wed, 29 Oct 2025 16:21:19 +0000
+Message-ID: <456763.rc2474153603@nixpkgs.nixlore.dev>
+In-Reply-To: <456763.patch.f52f3ec6f291@nixpkgs.nixlore.dev>
+References: <456763@nixpkgs.nixlore.dev> <456763.patch.f52f3ec6f291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456764#discussion_r2474147423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456763#discussion_r2474153603
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/faustfmt/package.nix b/pkgs/by-name/fa/faustfmt/package.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/by-name/fa/faustlsp/package.nix b/pkgs/by-name/fa/faustlsp/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  lib,
-> +  rustPlatform,
+> +  buildGoModule,
 > +  fetchFromGitHub,
+> +  tree-sitter,
 > +}:
 > +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "faustfmt";
+> +buildGoModule (finalAttrs: {
+> +  pname = "faustlsp";
 > +  version = "unstable-2025-10-29";
 
 ```suggestion
