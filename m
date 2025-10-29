@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kismet: 2023-07-R2 -> 2025-09-R1 (+test fix)
-Date: Wed, 29 Oct 2025 19:18:36 +0000
-Message-ID: <455673.c3463434056@nixpkgs.nixlore.dev>
-In-Reply-To: <455673@nixpkgs.nixlore.dev>
-References: <455673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cola: 4.15.0 -> 4.16.0
+Date: Wed, 29 Oct 2025 19:55:46 +0000
+Message-ID: <455772.rc2475176691@nixpkgs.nixlore.dev>
+In-Reply-To: <455772.patch.9258dea3a9c0@nixpkgs.nixlore.dev>
+References: <455772@nixpkgs.nixlore.dev> <455772.patch.9258dea3a9c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673#issuecomment-3463434056
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455772#discussion_r2475176691
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #455673 was automatically removed from the merge queue due to no response for status checks.
+> diff --git a/pkgs/by-name/gi/git-cola/package.nix b/pkgs/by-name/gi/git-cola/package.nix
+> @@ -14,32 +14,32 @@
+> [...]
+>      polib
+>    ]);
+>  
+>    nativeBuildInputs = [
+>      gettext
+> -    qt5.wrapQtAppsHook
+> +    qt6.wrapQtAppsHook
+>      python3Packages.setuptools-scm
+
+setuptools-scm should go to build-system
