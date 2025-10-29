@@ -1,182 +1,115 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "lonyelon" <lonyelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/facter: add virtualization and firmware support
-Date: Wed, 29 Oct 2025 10:30:56 +0000
-Message-ID: <456698.patch.ddf53abd21a4@nixpkgs.nixlore.dev>
-In-Reply-To: <456698@nixpkgs.nixlore.dev>
-References: <456698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvemap: rename -> vulnx
+Date: Wed, 29 Oct 2025 10:32:49 +0000
+Message-ID: <456695.c3460809853@nixpkgs.nixlore.dev>
+In-Reply-To: <456695@nixpkgs.nixlore.dev>
+References: <456695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456698/commits/ddf53abd21a45a2f3ba3e909c8ef7125ae991198
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456695#issuecomment-3460809853
+X-GitHub-Login: lonyelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds automatic virtualization detection (virtualisation.nix) and firmware management (firmware.nix).
+Output of `nix-shell -p nixpkgs-review --run 'nixpkgs-review pr 456695'`:
+```
+fetching path input 'path:/nix/store/zr39xqx6sdaqjbm9mzsf537zzbvyxi6w-source'
+this path will be fetched (0.08 MiB download, 0.42 MiB unpacked):
+  /nix/store/dhi1p814nmkwy76d98vfkak3c00mxk21-nixpkgs-review-3.5.1
+copying path '/nix/store/dhi1p814nmkwy76d98vfkak3c00mxk21-nixpkgs-review-3.5.1' from 'https://cache.nixos.org'...
 
-Builds on PR #455151 (networking).
-Part of incremental upstreaming from nixos-facter-modules.
----
- nixos/modules/hardware/facter/default.nix     |   2 +
- nixos/modules/hardware/facter/firmware.nix    |  24 ++++
- .../hardware/facter/virtualisation.nix        | 104 ++++++++++++++++++
- 3 files changed, 130 insertions(+)
- create mode 100644 nixos/modules/hardware/facter/firmware.nix
- create mode 100644 nixos/modules/hardware/facter/virtualisation.nix
+================================================================================
+PR #456695: cvemap: rename -> vulnx
+================================================================================
+Author: lonyelon
+Branch: lonyelon:rename-cvemap -> NixOS:master
+State: open
 
-diff --git a/nixos/modules/hardware/facter/default.nix b/nixos/modules/hardware/facter/default.nix
-index f2719b55b8ce..f3bd58443dc7 100644
---- a/nixos/modules/hardware/facter/default.nix
-+++ b/nixos/modules/hardware/facter/default.nix
-@@ -6,9 +6,11 @@
- {
-   imports = [
-     ./disk.nix
-+    ./firmware.nix
-     ./keyboard.nix
-     ./networking
-     ./system.nix
-+    ./virtualisation.nix
-   ];
- 
-   meta.maintainers = with lib.maintainers; [ mic92 ];
-diff --git a/nixos/modules/hardware/facter/firmware.nix b/nixos/modules/hardware/facter/firmware.nix
-new file mode 100644
-index 000000000000..10962018890c
---- /dev/null
-+++ b/nixos/modules/hardware/facter/firmware.nix
-@@ -0,0 +1,24 @@
-+{ lib, config, ... }:
-+let
-+  facterLib = import ./lib.nix lib;
-+
-+  inherit (config.hardware.facter) report;
-+  isBaremetal = config.hardware.facter.detected.virtualisation.none.enable;
-+  hasAmdCpu = facterLib.hasAmdCpu report;
-+  hasIntelCpu = facterLib.hasIntelCpu report;
-+in
-+{
-+  config = lib.mkIf isBaremetal {
-+    # none (e.g. bare-metal)
-+    # provide firmware for devices that might not have been detected by nixos-facter
-+    hardware.enableRedistributableFirmware = lib.mkDefault true;
-+
-+    # update microcode
-+    hardware.cpu.amd.updateMicrocode = lib.mkIf hasAmdCpu (
-+      lib.mkDefault config.hardware.enableRedistributableFirmware
-+    );
-+    hardware.cpu.intel.updateMicrocode = lib.mkIf hasIntelCpu (
-+      lib.mkDefault config.hardware.enableRedistributableFirmware
-+    );
-+  };
-+}
-diff --git a/nixos/modules/hardware/facter/virtualisation.nix b/nixos/modules/hardware/facter/virtualisation.nix
-new file mode 100644
-index 000000000000..15cf6bab5aee
---- /dev/null
-+++ b/nixos/modules/hardware/facter/virtualisation.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  config,
-+  options,
-+  ...
-+}:
-+let
-+  inherit (config.hardware.facter) report;
-+  cfg = config.hardware.facter.detected.virtualisation;
-+in
-+{
-+  options.hardware.facter.detected.virtualisation = {
-+    virtio_scsi.enable = lib.mkEnableOption "Enable the Facter Virtualisation Virtio SCSI module" // {
-+      default = lib.any (
-+        { vendor, device, ... }:
-+        # vendor (0x1af4) Red Hat, Inc.
-+        (vendor.value or 0) == 6900
-+        &&
-+          # device (0x1004, 0x1048) Virtio SCSI
-+          (lib.elem (device.value or 0) [
-+            4100
-+            4168
-+          ])
-+      ) (report.hardware.scsi or [ ]);
-+      defaultText = "hardware dependent";
-+    };
-+    oracle.enable = lib.mkEnableOption "Enable the Facter Virtualisation Oracle module" // {
-+      default = report.virtualisation or null == "oracle";
-+      defaultText = "environment dependent";
-+    };
-+    parallels.enable = lib.mkEnableOption "Enable the Facter Virtualisation Parallels module" // {
-+      default = report.virtualisation or null == "parallels";
-+      defaultText = "environment dependent";
-+    };
-+    qemu.enable = lib.mkEnableOption "Enable the Facter Virtualisation Qemu module" // {
-+      default = builtins.elem (report.virtualisation or null) [
-+        "qemu"
-+        "kvm"
-+        "bochs"
-+      ];
-+      defaultText = "environment dependent";
-+    };
-+    hyperv.enable = lib.mkEnableOption "Enable the Facter Virtualisation Hyper-V module" // {
-+      default = report.virtualisation or null == "microsoft";
-+      defaultText = "environment dependent";
-+    };
-+    # no virtualisation detected
-+    none.enable = lib.mkEnableOption "Enable the Facter Virtualisation None module" // {
-+      default = report.virtualisation or null == "none";
-+      defaultText = "environment dependent";
-+    };
-+  };
-+
-+  config = {
-+
-+    # KVM support
-+    boot.kernelModules =
-+      let
-+        hasCPUFeature =
-+          feature: lib.any ({ features, ... }: lib.elem feature features) (report.hardware.cpu or [ ]);
-+      in
-+      lib.mkMerge [
-+        (lib.mkIf (hasCPUFeature "vmx") [ "kvm-intel" ])
-+        (lib.mkIf (hasCPUFeature "svm") [ "kvm-amd" ])
-+      ];
-+
-+    # virtio & qemu
-+    boot.initrd = {
-+      kernelModules = lib.optionals cfg.qemu.enable [
-+        "virtio_balloon"
-+        "virtio_console"
-+        "virtio_rng"
-+        "virtio_gpu"
-+      ];
-+
-+      availableKernelModules = lib.mkMerge [
-+        (lib.mkIf cfg.qemu.enable [
-+          "virtio_net"
-+          "virtio_pci"
-+          "virtio_mmio"
-+          "virtio_blk"
-+          "9p"
-+          "9pnet_virtio"
-+        ])
-+        (lib.mkIf cfg.virtio_scsi.enable [
-+          "virtio_scsi"
-+        ])
-+      ];
-+    };
-+
-+    virtualisation = {
-+      # oracle
-+      virtualbox.guest.enable = lib.mkIf cfg.oracle.enable (lib.mkDefault true);
-+      # hyper-v
-+      hypervGuest.enable = lib.mkIf cfg.hyperv.enable (lib.mkDefault true);
-+    };
-+
-+    # parallels
-+    hardware.parallels.enable = lib.mkIf cfg.parallels.enable (lib.mkDefault true);
-+    nixpkgs.config = lib.mkIf (!options.nixpkgs.pkgs.isDefined && cfg.parallels.enable) {
-+      allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "prl-tools" ];
-+    };
-+  };
-+}
+Description:
+----------------------------------------
+Rename `cvemap` to it's new name, `vulnx`.
+
+## Things done
+
+<!-- Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers. -->
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nix
+
+... (truncated)
+----------------------------------------
+
+Files changed (3 files):
+  - doc/release-notes/rl-2511.section.md
+  - pkgs/by-name/cv/cvemap/package.nix
+  - pkgs/top-level/aliases.nix
+================================================================================
+
+No GitHub token provided via GITHUB_TOKEN variable.
+Falling back to local evaluation.
+Tip: Install the `gh` command line tool and run `gh auth login` to authenticate.
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs ab83c973fa1a08af9d452417e7798c6a65366c3d:refs/nixpkgs-review/0
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Desempaquetando objetos: 100% (1/1), 870 bytes | 870.00 KiB/s, listo.
+Desde https://github.com/NixOS/nixpkgs
+   c4c95cac8161..ab83c973fa1a  ab83c973fa1a08af9d452417e7798c6a65366c3d -> refs/nixpkgs-review/0
+$ git worktree add /home/sergio/.cache/nixpkgs-review/pr-456695/nixpkgs e6579e371b3d4de35bc4437e323bd7e93b032c68
+Preparando árbol de trabajo (HEAD desacoplado e6579e371b3d)
+Actualizando archivos: 100% (49576/49576), listo.
+HEAD está ahora en e6579e371b3d python3Packages.schedula: 1.5.64 -> 1.5.65 (#456241)
+Local evaluation for computing rebuilds
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/sergio/.cache/nixpkgs-review/pr-456695/nixpkgs nixpkgs-overlays=/tmp/tmp6t11abg5 -qaP --xml --out-path --show-trace --no-allow-import-from-derivation
+$ git checkout ab83c973fa1a08af9d452417e7798c6a65366c3d
+La posición previa de HEAD era e6579e371b3d python3Packages.schedula: 1.5.64 -> 1.5.65 (#456241)
+HEAD está ahora en ab83c973fa1a Merge 903f6d3f5c68df44e28f2923c9ce52505f7b7537 into e6579e371b3d4de35bc4437e323bd7e93b032c68
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/sergio/.cache/nixpkgs-review/pr-456695/nixpkgs nixpkgs-overlays=/tmp/tmp6t11abg5 -qaP --xml --out-path --show-trace --no-allow-import-from-derivation --meta
+--------- Impacted packages on 'x86_64-linux' ---------
+1 package added:
+vulnx (init at 1.0.0)
+
+2 packages updated:
+nixos-system-nixos-test nixpkgs-manual
+
+1 package removed:
+cvemap (†1.0.0)
+
+warning: Ignoring the client-specified setting 'system', because it is a restricted setting and you are not a trusted user
+
+$ nix build --file /nix/store/dhi1p814nmkwy76d98vfkak3c00mxk21-nixpkgs-review-3.5.1/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/sergio/.cache/nixpkgs-review/pr-456695/nixpkgs nixpkgs-overlays=/tmp/tmp6t11abg5' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/sergio/.cache/nixpkgs-review/pr-456695/nixpkgs --argstr nixpkgs-config-path /tmp/tmp3lnay8mi.nix --argstr attrs-path /home/sergio/.cache/nixpkgs-review/pr-456695/attrs.nix
+warning: Ignoring the client-specified setting 'sandbox', because it is a restricted setting and you are not a trusted user
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/456695
+--------- Report for 'x86_64-linux' ---------
+1 package blacklisted:
+tests.nixos-functions.nixos-test
+
+2 packages built:
+nixpkgs-manual vulnx
+
+Logs can be found under:
+/home/sergio/.cache/nixpkgs-review/pr-456695/logs
+
+
+$ /nix/store/2hi6rw5m36as8drc4s47snk7bz3mlbgf-nix-2.31.2/bin/nix-shell --argstr local-system x86_64-linux --argstr nixpkgs-path /home/sergio/.cache/nixpkgs-review/pr-456695/nixpkgs --argstr nixpkgs-config-path /tmp/tmp3lnay8mi.nix --argstr attrs-path /home/sergio/.cache/nixpkgs-review/pr-456695/attrs.nix --nix-path 'nixpkgs=/home/sergio/.cache/nixpkgs-review/pr-456695/nixpkgs nixpkgs-overlays=/tmp/tmp6t11abg5' /nix/store/dhi1p814nmkwy76d98vfkak3c00mxk21-nixpkgs-review-3.5.1/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix
+```
