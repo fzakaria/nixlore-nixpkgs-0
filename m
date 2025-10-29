@@ -1,51 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hledger-fmt: 0.3.1 -> 0.3.4
-Date: Wed, 29 Oct 2025 14:37:37 +0000
-Message-ID: <455020.c3461924135@nixpkgs.nixlore.dev>
-In-Reply-To: <455020@nixpkgs.nixlore.dev>
-References: <455020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.12.0 -> 0.14.0b2
+Date: Wed, 29 Oct 2025 15:17:53 +0000
+Message-ID: <454616.r3394229449@nixpkgs.nixlore.dev>
+In-Reply-To: <454616@nixpkgs.nixlore.dev>
+References: <454616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455020#issuecomment-3461924135
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454616#pullrequestreview-3394229449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+LGTM
 
-Command: `nixpkgs-review pr 455020`
-Commit: [`67ffa2c9d830765eb9c64571fbb26c03f7f2e331`](https://github.com/NixOS/nixpkgs/commit/67ffa2c9d830765eb9c64571fbb26c03f7f2e331) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67ffa2c9d830765eb9c64571fbb26c03f7f2e331..pull/455020/head))
-Merge: [`4f1438adb42440a428803caaca83780aac5f79d4`](https://github.com/NixOS/nixpkgs/commit/4f1438adb42440a428803caaca83780aac5f79d4)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908956268
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hledger-fmt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hledger-fmt
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- hledger-fmt
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- hledger-fmt
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
