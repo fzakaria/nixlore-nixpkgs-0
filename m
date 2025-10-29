@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: add CUDA changes to 25.11 release notes
-Date: Wed, 29 Oct 2025 20:09:32 +0000
-Message-ID: <456510.rc2475230551@nixpkgs.nixlore.dev>
-In-Reply-To: <456510.rc2474354357@nixpkgs.nixlore.dev>
-References: <456510@nixpkgs.nixlore.dev> <456510.rc2474354357@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 20:10:59 +0000
+Message-ID: <456510.rc2475236806@nixpkgs.nixlore.dev>
+In-Reply-To: <456510.rc2474359448@nixpkgs.nixlore.dev>
+References: <456510@nixpkgs.nixlore.dev> <456510.rc2474359448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456510#discussion_r2475230551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456510#discussion_r2475236806
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
 > @@ -16,6 +16,16 @@
->    If a newer C++ library feature is not available on the default deployment target, you will need to increase the deployment target.
->    See the Darwin platform documentation for more details.
->  
-> +- A great number of changes to CUDA packaging:
+> [...]
 > +  - CUDA 13 is now available.
 > +  - Creation of CUDA package sets has been rewritten to remove module system evaluation.
+> +  - More packages provided by NVIDIA as binary archives (also called redistributables) are now available.
+> +  - Packages which fail to evaluate and depend on CUDA packages can produce helpful diagnostic messages during evaluation when `--show-trace --trace-verbose` are used.
+> +  - Package expressions are being updated to support building against older releases (where appropriate) to support out-of-tree consumers like [cuda-legacy](https://github.com/nixos-cuda/cuda-legacy).
+> +  - `_cuda.lib.licenses` was created to introduce several NVIDIA licenses new to Nixpkgs and used almost entirely within the CUDA package set.
+> +  - `_cuda.lib.getRedistSystem` had an API change to accommodate a new dependency on CUDA version.
+> +  - Many members of the CUDA package set are now marked as broken if `config.cudaSupport` is not set. This change was made to prevent the common mistake of using CUDA tooling to build a CUDA application but forgetting to enable `config.cudaSupport`, resulting in an application which supports CUDA and dependencies which do not.
 
-> The multiplexing logic is gone entirely -- arguably it was a mistake to allow multiple versions of a single CUDA package within the package set.
+> not introducing a way to re-arm the foot gun (at least not now, and not in this PR).
 
-Yes, absolutely. Now this would be a good item for the changelog: it's an intentional change, it's likely persistent, it's high-level, it says something about the direction, etc, etc. Modules are an internal detail and they are not a problem in themselves, it's the incompatibility with DI that was the reason we wanted to get rid of the previous implementation...
+OK I open a separate one
