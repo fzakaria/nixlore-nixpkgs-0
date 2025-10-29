@@ -1,15 +1,25 @@
-From: "karpfediem" <karpfediem@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mgmt: unstable-2022-10-24 -> 1.0.1
-Date: Wed, 29 Oct 2025 18:07:13 +0000
-Message-ID: <453987.c3462933858@nixpkgs.nixlore.dev>
-In-Reply-To: <453987@nixpkgs.nixlore.dev>
-References: <453987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiscamera: fix build issue due to cmake 4
+Date: Wed, 29 Oct 2025 18:39:33 +0000
+Message-ID: <453875.r3395354754@nixpkgs.nixlore.dev>
+In-Reply-To: <453875@nixpkgs.nixlore.dev>
+References: <453875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453987#issuecomment-3462933858
-X-GitHub-Login: karpfediem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453875#pullrequestreview-3395354754
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cheers, ty for attempting to update this regardless :)
+Approved.
+
+LGTM.
+
+About
+
+> I spotted this during the build, should I add libsysprof-capture to buildInputs? 
+
+No idea. I no longer have access to any tiscamera HW to test the package.
+
+Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
