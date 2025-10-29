@@ -1,17 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.click: 8.1.8 -> 8.2.1
-Date: Tue, 14 Oct 2025 06:36:57 +0000
-Message-ID: <425929.c3400319571@nixpkgs.nixlore.dev>
-In-Reply-To: <425929@nixpkgs.nixlore.dev>
-References: <425929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: completes build with definitions.json file
+Date: Wed, 29 Oct 2025 13:31:42 +0000
+Message-ID: <425925.c3461539599@nixpkgs.nixlore.dev>
+In-Reply-To: <425925@nixpkgs.nixlore.dev>
+References: <425925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425929#issuecomment-3400319571
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425925#issuecomment-3461539599
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I see this PR never landed in master. Is there a reason for this? Can I follow along with the state of the Python packages in nixpkgs somewhere?
+@wrbz thank you for the PR. Are you still working on this change?
 
-Edit: Just saw the PR above - but is there an easier way to keep up than trying to find GitHub PRs?
+I've just tested your patch and it works great!
