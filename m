@@ -1,17 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add CUDA changes to 25.11 release notes
-Date: Wed, 29 Oct 2025 02:14:46 +0000
-Message-ID: <456510.c3459344812@nixpkgs.nixlore.dev>
-In-Reply-To: <456510@nixpkgs.nixlore.dev>
-References: <456510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
+Date: Wed, 29 Oct 2025 02:20:39 +0000
+Message-ID: <456521.rc2471553994@nixpkgs.nixlore.dev>
+In-Reply-To: <456521.patch.33fdacd46232@nixpkgs.nixlore.dev>
+References: <456521@nixpkgs.nixlore.dev> <456521.patch.33fdacd46232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456510#issuecomment-3459344812
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#discussion_r2471553994
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> H'm, well that's a detail of `top-level/variants.nix` implementation, which only exists to group aliases waiting for removal in the first place
+> diff --git a/nixos/modules/services/misc/pterodactyl-wings.nix b/nixos/modules/services/misc/pterodactyl-wings.nix
+> @@ -0,0 +1,375 @@
+> +{
 
-Edited my previous post to clarify — the complaints about merging are specifically with respect to NixOS configurations.
+These need to be registered in `module-list.nix`
