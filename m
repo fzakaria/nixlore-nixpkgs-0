@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse: 25.9.4.58-stable -> 25.8.11.66-lts
-Date: Wed, 29 Oct 2025 22:26:03 +0000
-Message-ID: <456835.patch.032d480398c7@nixpkgs.nixlore.dev>
-In-Reply-To: <456835@nixpkgs.nixlore.dev>
-References: <456835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.torch: 2.8.0 -> 2.9.0
+Date: Wed, 29 Oct 2025 22:27:41 +0000
+Message-ID: <456704.rc2475770148@nixpkgs.nixlore.dev>
+In-Reply-To: <456704.patch.32569d349ae4@nixpkgs.nixlore.dev>
+References: <456704@nixpkgs.nixlore.dev> <456704.patch.32569d349ae4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456835/commits/032d480398c74401b03d6e493f5b324d8562d953
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456704#discussion_r2475770148
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+> @@ -304,19 +304,6 @@ buildPythonPackage.override { inherit stdenv; } rec {
+> [...]
+> -      url = "https://github.com/pytorch/pytorch/commit/231c72240d80091f099c95e326d3600cba866eee.patch";
+> -      hash = "sha256-BBCjxzz2TUkx4nXRyRILA82kMwyb/4+C3eOtYqf5dhk=";
+> -    })
+> -
+> -    # Fixes GCC-14 compatibility on ARM
+> -    # Adapted from https://github.com/pytorch/pytorch/pull/157867
+> -    # TODO: remove at the next release
+> -    ./gcc-14-arm-compat.path
 
-diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
-index 50f05896dd39..7eab8a499d0f 100644
---- a/pkgs/by-name/cl/clickhouse/package.nix
-+++ b/pkgs/by-name/cl/clickhouse/package.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "25.9.4.58-stable";
--  hash = "sha256-HRbqVSyDuvhkv0+PSgps9AXKdLlukrLA65OLx5gZ3c0=";
-+  version = "25.8.11.66-lts";
-+  hash = "sha256-VUdT5STQqcWevYJjtuLdTeDGZHNl3JkkDSgcckjSZbw=";
-   lts = false;
-   nixUpdateExtraArgs = [
-     "--version-regex"
+remove patch from repo
