@@ -1,38 +1,61 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] fetchFromGitHub: pass tag to mkDerivation uniformly
-Date: Wed, 29 Oct 2025 15:30:54 +0000
-Message-ID: <456751.patch.3754cf57cf22@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] fetchFromGitHub: pass rev uniformly
+Date: Wed, 29 Oct 2025 15:30:55 +0000
+Message-ID: <456751.patch.aede4d203cdb@nixpkgs.nixlore.dev>
 In-Reply-To: <456751@nixpkgs.nixlore.dev>
 References: <456751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456751/commits/3754cf57cf224d5d6d4ac753cba052fe23451e34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456751/commits/aede4d203cdb2a3d2d0cecb1d56320538e123a70
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgithub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/fetchgithub/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-index 481de15afa91..ea40c6adbd55 100644
+index ea40c6adbd55..4c3ea354fa68 100644
 --- a/pkgs/build-support/fetchgithub/default.nix
 +++ b/pkgs/build-support/fetchgithub/default.nix
-@@ -159,6 +159,7 @@ lib.makeOverridable (
-               inherit
-                 owner
+@@ -110,8 +110,6 @@ lib.makeOverridable (
+ 
+     gitRepoUrl = "${baseUrl}.git";
+ 
+-    revWithTag = if tag != null then "refs/tags/${tag}" else rev;
+-
+     fetcherArgs =
+       finalAttrs:
+       passthruAttrs
+@@ -137,6 +135,9 @@ lib.makeOverridable (
+           }
+           // lib.optionalAttrs (leaveDotGit != null) { inherit leaveDotGit; }
+         else
++          let
++            revWithTag = finalAttrs.rev;
++          in
+           {
+             # Use the API endpoint for private repos, as the archive URI doesn't
+             # support access with GitHub's fine-grained access tokens.
+@@ -161,6 +162,11 @@ lib.makeOverridable (
                  repo
-+                tag
+                 tag
                  ;
++              rev = fetchgit.getRevWithTag {
++                inherit (finalAttrs) tag;
++                rev = finalAttrs.revCustom;
++              };
++              revCustom = rev;
              };
              passthru = {
-@@ -176,7 +177,6 @@ lib.makeOverridable (
+               inherit gitRepoUrl;
+@@ -176,7 +182,4 @@ lib.makeOverridable (
+   in
  
    fetcher fetcherArgs
-   // {
--    inherit owner repo tag;
-     rev = revWithTag;
-   }
+-  // {
+-    rev = revWithTag;
+-  }
  )
