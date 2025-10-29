@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.5.10 -> 2.6.5
-Date: Wed, 29 Oct 2025 21:12:48 +0000
-Message-ID: <456308.closed.1761772368@nixpkgs.nixlore.dev>
-In-Reply-To: <456308@nixpkgs.nixlore.dev>
-References: <456308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdxgen: 11.0.3 -> 11.10.0
+Date: Wed, 29 Oct 2025 21:13:38 +0000
+Message-ID: <456196.merged.1761772418@nixpkgs.nixlore.dev>
+In-Reply-To: <456196@nixpkgs.nixlore.dev>
+References: <456196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456308
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456196
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 72e7d31715505dca9619139e3d655773e052e6ed.
