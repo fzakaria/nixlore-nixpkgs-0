@@ -1,19 +1,20 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 12.6.0 -> 12.7.0
-Date: Wed, 29 Oct 2025 09:40:09 +0000
-Message-ID: <456577.r3392431076@nixpkgs.nixlore.dev>
-In-Reply-To: <456577@nixpkgs.nixlore.dev>
-References: <456577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] buildMavenPackage: fix keytool path on darwin
+Date: Wed, 29 Oct 2025 09:44:58 +0000
+Message-ID: <456690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456577#pullrequestreview-3392431076
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #454689.
 
-LGTM
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456690
+base-commit: 1f12c8011e59aca25db5cbf000735089a51874ea
