@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] system76-wallpapers: 0-unstable-2024-04-26 -> 0-unstable-2025-10-27
-Date: Wed, 29 Oct 2025 11:43:45 +0000
-Message-ID: <456707.patch.37deea41faba@nixpkgs.nixlore.dev>
-In-Reply-To: <456707@nixpkgs.nixlore.dev>
-References: <456707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.mingwW64.libxcb: fix build
+Date: Wed, 29 Oct 2025 11:43:59 +0000
+Message-ID: <456656.c3461096976@nixpkgs.nixlore.dev>
+In-Reply-To: <456656@nixpkgs.nixlore.dev>
+References: <456656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456707/commits/37deea41fabaa03e60e02b2601a1604de7c650fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456656#issuecomment-3461096976
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/system76-wallpapers/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> do you know why I'm getting packages marked as broken through nixpkgs-review-gha?
 
-diff --git a/pkgs/by-name/sy/system76-wallpapers/package.nix b/pkgs/by-name/sy/system76-wallpapers/package.nix
-index f318bb351622..2820a2156ee6 100644
---- a/pkgs/by-name/sy/system76-wallpapers/package.nix
-+++ b/pkgs/by-name/sy/system76-wallpapers/package.nix
-@@ -8,15 +8,15 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "system76-wallpapers";
--  version = "0-unstable-2024-04-26";
-+  version = "0-unstable-2025-10-27";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "system76-wallpapers";
--    rev = "ff1e25c79d10c699dfb695374d5ae7b3f8031b2b";
-+    rev = "c9a5b3943e7fdab96e1cbbdbca1a7ebca371fc3c";
-     forceFetchGit = true;
-     fetchLFS = true;
--    hash = "sha256-5rddxbi/hRPy93DqswG54HzWK33Y5TteGB8SKjLXJZk=";
-+    hash = "sha256-2M6cFuQMjG0edhZIuxw0LLLoau6Np9igVG22bhBUE3Y=";
-   };
- 
-   prePatch = ''
+You'd have to build with `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` due to a dependency (`libpthread-stubs`).
