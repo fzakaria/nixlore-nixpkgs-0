@@ -1,32 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Eviepayne" <Eviepayne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ciscoPacketTracer{7,8}: mark as vulnerable
-Date: Wed, 29 Oct 2025 01:32:50 +0000
-Message-ID: <456622.rc2471503621@nixpkgs.nixlore.dev>
-In-Reply-To: <456622.patch.6cfa812ea117@nixpkgs.nixlore.dev>
-References: <456622@nixpkgs.nixlore.dev> <456622.patch.6cfa812ea117@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Whisparr_2.0.0.1282_=E2=86=92_3.0.1.1319?=
+Date: Wed, 29 Oct 2025 01:35:22 +0000
+Message-ID: <456635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456622#discussion_r2471503621
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456635
+X-GitHub-Login: Eviepayne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/ciscoPacketTracer7/package.nix b/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
-> @@ -145,5 +146,12 @@ stdenvNoCC.mkDerivation {
-> [...]
->      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    knownVulnerabilities = [
-> +      ''
-> +        Cisco Packet Tracer 7 ships with qt5 qtwebengine.
-> +
-> +        ${lib.elemAt libsForQt5.qtwebengine.meta.knownVulnerabilities 0}
-> +      ''
-> +    ];
+### Nixpkgs version
 
-Actually why not
-```suggestion
-    ]
-    ++ libsForQt5.qtwebengine.meta.knownVulnerabilities;
-```
-?
+- Unstable (25.11)
+
+### Package name
+
+whisparr
+
+### Upstream version
+
+3.0.1.1319
+
+### Nixpkgs version
+
+2.0.0.1282
+
+### Changelog
+
+https://whisparr.servarr.com/v1/update/eros/changes
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456635
