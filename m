@@ -1,18 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
-Date: Wed, 29 Oct 2025 17:23:24 +0000
-Message-ID: <456702.c3462778157@nixpkgs.nixlore.dev>
-In-Reply-To: <456702@nixpkgs.nixlore.dev>
-References: <456702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpm2-pkcs11: 1.9.1 -> 1.9.2
+Date: Wed, 29 Oct 2025 17:24:01 +0000
+Message-ID: <456668.r3394938502@nixpkgs.nixlore.dev>
+In-Reply-To: <456668@nixpkgs.nixlore.dev>
+References: <456668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#issuecomment-3462778157
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456668#pullrequestreview-3394938502
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some simplification might be possible but is upstream using gtk3 or gtk4? 
-(Seems like upstream is using gtk3 - https://github.com/deadlock-mod-manager/deadlock-mod-manager/blob/13ef4c52bd81f283a026f4762be084ac20e4d5e2/apps/desktop/Cargo.lock#L1878)
+Approved.
 
-Also yours double-wraps as mentioned, and it's missing some bits like installing the icon + desktop file.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
