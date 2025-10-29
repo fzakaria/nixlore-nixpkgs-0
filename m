@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] animdl: allow click >= 8.2.0, enable across linux and darwin
-Date: Wed, 29 Oct 2025 03:08:27 +0000
-Message-ID: <454624.merged.1761707307@nixpkgs.nixlore.dev>
-In-Reply-To: <454624@nixpkgs.nixlore.dev>
-References: <454624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
+Date: Wed, 29 Oct 2025 04:19:43 +0000
+Message-ID: <455030.rc2471682908@nixpkgs.nixlore.dev>
+In-Reply-To: <455030.rc2469026327@nixpkgs.nixlore.dev>
+References: <455030@nixpkgs.nixlore.dev> <455030.rc2469026327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454624
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030#discussion_r2471682908
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af985b42dc29ac0dd6b601c339bfa6f6e3cabed9.
+> diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+> @@ -111,47 +113,20 @@ buildPythonPackage rec {
+> [...]
+>  
+>    pythonImportsCheck = [ "langchain" ];
+>  
+> -  passthru.updateScript = gitUpdater {
+> -    rev-prefix = "langchain==";
+> +  passthru = {
+> +    skipBulkUpdate = true;
+> +    updateScript = gitUpdater {
+
+https://github.com/NixOS/nixpkgs/issues/379898 and its discussion explains why `nix-update-script` doesn't work for these files.
