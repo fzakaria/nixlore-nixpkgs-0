@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.cloudamqp_cloudamqp: 1.37.0 -> 1.38.0
-Date: Wed, 29 Oct 2025 20:34:30 +0000
-Message-ID: <456700.r3396084841@nixpkgs.nixlore.dev>
-In-Reply-To: <456700@nixpkgs.nixlore.dev>
-References: <456700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beets-audible: 1.0.2 -> 1.1.0
+Date: Wed, 29 Oct 2025 20:35:06 +0000
+Message-ID: <456624.r3396089202@nixpkgs.nixlore.dev>
+In-Reply-To: <456624@nixpkgs.nixlore.dev>
+References: <456624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456700#pullrequestreview-3396084841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456624#pullrequestreview-3396089202
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
