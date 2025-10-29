@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluetui: 0.6 -> 0.7.1
-Date: Wed, 29 Oct 2025 14:08:51 +0000
-Message-ID: <455627.c3461742425@nixpkgs.nixlore.dev>
-In-Reply-To: <455627@nixpkgs.nixlore.dev>
-References: <455627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovito: 3.12.2 -> 3.14.1; modernize
+Date: Wed, 29 Oct 2025 14:08:56 +0000
+Message-ID: <455907.c3461743062@nixpkgs.nixlore.dev>
+In-Reply-To: <455907@nixpkgs.nixlore.dev>
+References: <455907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455627#issuecomment-3461742425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455907#issuecomment-3461743062
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 455627`
-Commit: [`02575528da1b6d27ef0f471ff160a0a87979b4aa`](https://github.com/NixOS/nixpkgs/commit/02575528da1b6d27ef0f471ff160a0a87979b4aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02575528da1b6d27ef0f471ff160a0a87979b4aa..pull/455627/head))
-Merge: [`6af0034fcc09288e59efcf25775eb23598ee8299`](https://github.com/NixOS/nixpkgs/commit/6af0034fcc09288e59efcf25775eb23598ee8299)
+Command: `nixpkgs-review pr 455907`
+Commit: [`b1d5f11624333110ca40a83e479506a12b0c46d2`](https://github.com/NixOS/nixpkgs/commit/b1d5f11624333110ca40a83e479506a12b0c46d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1d5f11624333110ca40a83e479506a12b0c46d2..pull/455907/head))
+Merge: [`9bd0e407e3ad2585a5cc8301b157a0f872dac760`](https://github.com/NixOS/nixpkgs/commit/9bd0e407e3ad2585a5cc8301b157a0f872dac760)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908982601
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908974175
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- bluetui
+- ovito
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- bluetui
+- ovito
