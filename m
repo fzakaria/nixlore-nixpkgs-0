@@ -1,19 +1,19 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gst-python: disable tests on darwin
-Date: Wed, 29 Oct 2025 17:57:51 +0000
-Message-ID: <456547.c3462886970@nixpkgs.nixlore.dev>
-In-Reply-To: <456547@nixpkgs.nixlore.dev>
-References: <456547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: Avoid usdt on macos entirely
+Date: Wed, 29 Oct 2025 17:57:52 +0000
+Message-ID: <456256.c3462887031@nixpkgs.nixlore.dev>
+In-Reply-To: <456256@nixpkgs.nixlore.dev>
+References: <456256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456547#issuecomment-3462886970
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456256#issuecomment-3462887031
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should just check myself, but is this rebased after https://github.com/NixOS/nixpkgs/pull/452540 was merged yesterday?
+> I feel fairly comfortable saying that this is an issue in Nix-land and that upstream shouldn't worry about it. We're providing a weird macOS environment that doesn't have dtrace, it's on us to make it work. This patch will work fine, and in the future we should be able to remove it by supporting dtrace.
 
-Compared to https://github.com/NixOS/nixpkgs/pull/452540#issuecomment-3452111730, this is consistent with solving the lingering problem identified there for python312 but not quite yet for python313 and surfacing an issue with cavalcade, but maybe this was just before #452540. Will search the [review build logs](https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/18910732572).
+This is correct. The lack of dtrace is 100% nixpkgs' fault *and not only that, but it's highly fixable* (I have too much on my plate and can't take https://github.com/NixOS/nixpkgs/pull/392918 over the finish line myself but it's not hard to finish).
 
-Related: #431181. See https://github.com/NixOS/nixpkgs/pull/431181/files#r2469119098 .
+Also, I believe the USDTs will compile correctly if you're not building it in a nix derivation e.g. with cargo install! Just not with the version of cargo-nextest itself from nixpkgs.
