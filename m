@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmind: 25.07.03033-202507241842 -> 26.01.03145-202510170359
-Date: Wed, 29 Oct 2025 14:08:25 +0000
-Message-ID: <456180.c3461739968@nixpkgs.nixlore.dev>
-In-Reply-To: <456180@nixpkgs.nixlore.dev>
-References: <456180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] massif-visualizer: fix build with CMake 4
+Date: Wed, 29 Oct 2025 14:08:27 +0000
+Message-ID: <456231.c3461740164@nixpkgs.nixlore.dev>
+In-Reply-To: <456231@nixpkgs.nixlore.dev>
+References: <456231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456180#issuecomment-3461739968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456231#issuecomment-3461740164
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 456180`
-Commit: [`7ccd28ed73a5173c8caa06bd215fa2f024322013`](https://github.com/NixOS/nixpkgs/commit/7ccd28ed73a5173c8caa06bd215fa2f024322013) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ccd28ed73a5173c8caa06bd215fa2f024322013..pull/456180/head))
-Merge: [`99ca743933a7acd4baa2a19c3f4604339afd3f57`](https://github.com/NixOS/nixpkgs/commit/99ca743933a7acd4baa2a19c3f4604339afd3f57)
+Command: `nixpkgs-review pr 456231`
+Commit: [`9bd62b38f02f4030d06b720339f02593ce20be13`](https://github.com/NixOS/nixpkgs/commit/9bd62b38f02f4030d06b720339f02593ce20be13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9bd62b38f02f4030d06b720339f02593ce20be13..pull/456231/head))
+Merge: [`2908f28ddf97e1407331a1c41fc6d013e6d3a3b7`](https://github.com/NixOS/nixpkgs/commit/2908f28ddf97e1407331a1c41fc6d013e6d3a3b7)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908962780
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908961455
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- xmind
+- massif-visualizer
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- xmind
+- massif-visualizer
