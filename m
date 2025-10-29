@@ -1,15 +1,20 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages_latest.nodejs: 24.10.0 -> 24.11.0
-Date: Wed, 29 Oct 2025 21:55:21 +0000
-Message-ID: <456775.closed.1761774921@nixpkgs.nixlore.dev>
-In-Reply-To: <456775@nixpkgs.nixlore.dev>
-References: <456775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.10.0 -> 24.11.0
+Date: Wed, 29 Oct 2025 21:56:43 +0000
+Message-ID: <456829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456775
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456829
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.05`, triggered by a label in #456528.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456829
+base-commit: bcb8187ed6a7eec91ba11ba89db03f83c563053c
