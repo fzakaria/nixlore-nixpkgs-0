@@ -1,72 +1,66 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tests.overriding: refactor and allow non-bool expected value
-Date: Wed, 29 Oct 2025 23:11:01 +0000
-Message-ID: <456848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests.overriding: refactor and allow non-bool expected value
+Date: Wed, 29 Oct 2025 23:11:02 +0000
+Message-ID: <456848.patch.535156840578@nixpkgs.nixlore.dev>
+In-Reply-To: <456848@nixpkgs.nixlore.dev>
+References: <456848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456848/commits/53515684057852f6b82275ed3db44aa03b6b5a4d
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Refactor test package generation:
-  - Use Nix languages equality operator to compare `expr` and `expected` at evaluation time, instead of comparing their string-interpolation at build time.
-  - Use structured attributes to pass `testResults` instead of dumping all the values into `buildCommand`.
-  - Aside from `passthru.tests`, add `passthru.failures` for `lib.runTest`-generated list of failed tests, similar to `lib/tests/misc`.
-- Refactor test cases
-  - Change all tests in the form
-    ```nix
-    {
-      expr = realExpr == realExpected;
-      expected = true;
-    }
-    ```
-    to
-    ```nix
-    {
-      expr = realExpr;
-      expected = realExpected;
-    }
-    ```
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
 ---
+ pkgs/test/overriding.nix | 35 ++++++++++++++++++++++++++++-------
+ 1 file changed, 28 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456848
-base-commit: cc9d3a57daf6d1b3542326db274d4fa50ea81836
+diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+index 67ed3bd90f9a..494873211e9a 100644
+--- a/pkgs/test/overriding.nix
++++ b/pkgs/test/overriding.nix
+@@ -309,14 +309,35 @@ let
+ 
+ in
+ 
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
+   name = "test-overriding";
+-  passthru = { inherit tests; };
++  passthru = {
++    inherit tests;
++    failures = lib.runTests (finalAttrs.passthru.tests // { tests = lib.attrNames tests; });
++  };
++  testResults = lib.mapAttrs (testName: test: test.expr == test.expected) finalAttrs.passthru.tests;
+   buildCommand = ''
+     touch $out
++    for testName in "''${!testResults[@]}"; do
++      if [[ -n "''${testResults[$testName]}" ]]; then
++        echo "$testName success"
++      else
++        echo "$testName fail"
++      fi
++    done
+   ''
+-  + lib.concatMapAttrsStringSep "\n" (
+-    name: t:
+-    "([[ ${lib.boolToString t.expr} == ${lib.boolToString t.expected} ]] && echo '${name} success') || (echo '${name} fail' && exit 1)"
+-  ) tests;
+-}
++  + lib.optionalString (lib.any (v: !v) (lib.attrValues finalAttrs.testResults)) ''
++    {
++      echo "ERROR: tests.overriding: Encountering failed tests."
++      for testName in "''${!testResults[@]}"; do
++        if [[ -z "''${testResults[$testName]}" ]]; then
++          echo "- $testName"
++        fi
++      done
++      echo "To inspect the expected and actual result, "
++      echo '  evaluate `tests.overriding.tests.''${testName}`.'
++    } >&2
++    exit 1
++  '';
++})
