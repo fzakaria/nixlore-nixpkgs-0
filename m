@@ -1,30 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1479 -> 3.0.1480
-Date: Wed, 29 Oct 2025 22:37:52 +0000
-Message-ID: <456581.c3464594695@nixpkgs.nixlore.dev>
-In-Reply-To: <456581@nixpkgs.nixlore.dev>
-References: <456581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.torch: 2.8.0 -> 2.9.0
+Date: Wed, 29 Oct 2025 22:38:05 +0000
+Message-ID: <456704.rc2475803994@nixpkgs.nixlore.dev>
+In-Reply-To: <456704.rc2475770148@nixpkgs.nixlore.dev>
+References: <456704@nixpkgs.nixlore.dev> <456704.rc2475770148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456581#issuecomment-3464594695
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456704#discussion_r2475803994
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+> @@ -304,19 +304,6 @@ buildPythonPackage.override { inherit stdenv; } rec {
+> [...]
+> -      url = "https://github.com/pytorch/pytorch/commit/231c72240d80091f099c95e326d3600cba866eee.patch";
+> -      hash = "sha256-BBCjxzz2TUkx4nXRyRILA82kMwyb/4+C3eOtYqf5dhk=";
+> -    })
+> -
+> -    # Fixes GCC-14 compatibility on ARM
+> -    # Adapted from https://github.com/pytorch/pytorch/pull/157867
+> -    # TODO: remove at the next release
+> -    ./gcc-14-arm-compat.path
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456581`
-Commit: `635d36c507b7c25e2dc0067bedab209ee1a244e3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Nice catch. Done.
