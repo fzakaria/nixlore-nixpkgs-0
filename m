@@ -1,115 +1,57 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vesktop: build libvesktop
-Date: Wed, 29 Oct 2025 22:02:22 +0000
-Message-ID: <456830.patch.369d9ccc203e@nixpkgs.nixlore.dev>
-In-Reply-To: <456830@nixpkgs.nixlore.dev>
-References: <456830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mongodb: Increase `LimitNOFILE` to upstream recommendation
+Date: Wed, 29 Oct 2025 22:02:31 +0000
+Message-ID: <456831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456830/commits/369d9ccc203e5105410ac78261b71b43d9e5d67a
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456831
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/ve/vesktop/package.nix | 62 ++++++++++++++++++++++++++++-
- 1 file changed, 61 insertions(+), 1 deletion(-)
+Noticed this in my system journal
+```
+"msg":"Soft rlimits for open file descriptors too low","attr":{"currentValue":1024,"recommendedMinimum":64000}
+```
+## Things done
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index d230d55e1cb2..b230b951c801 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -9,8 +9,11 @@
-   copyDesktopItems,
-   vencord,
-   electron,
-+  glib,
-   libicns,
-   pipewire,
-+  pkg-config,
-+  python3,
-   libpulseaudio,
-   autoPatchelfHook,
-   pnpm_10,
-@@ -44,6 +47,53 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Vn+Imarp1OTPfe/PoMgFHU5eWnye5Oa+qoGZaTxOUmU=";
-   };
- 
-+  libvesktop = stdenv.mkDerivation (finalAttrs': {
-+    pname = "libvesktop";
-+    inherit (finalAttrs) version src;
-+
-+    sourceRoot = "${finalAttrs'.src.name}/packages/libvesktop";
-+
-+    pnpmDeps = pnpm_10.fetchDeps {
-+      inherit (finalAttrs')
-+        pname
-+        version
-+        src
-+        sourceRoot
-+        ;
-+      fetcherVersion = 2;
-+      hash = "sha256-0WlkDPoxTVWe4h22UBswwWHF513hBHpYjhbZNnHhiZQ=";
-+    };
-+
-+    nativeBuildInputs = [
-+      nodejs
-+      pnpm_10.configHook
-+      python3
-+    ];
-+
-+    buildInputs = [
-+      glib
-+      pkg-config
-+    ];
-+
-+    env.npm_config_nodedir = nodejs;
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      pnpm build
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      install -Dm755 build/Release/vesktop.node $out/lib/vesktop/vesktop.node
-+
-+      runHook postInstall
-+    '';
-+  });
-+
-   nativeBuildInputs = [
-     nodejs
-     pnpm_10.configHook
-@@ -77,6 +127,11 @@ stdenv.mkDerivation (finalAttrs: {
-     }
-   );
- 
-+  postPatch = ''
-+    substituteInPlace scripts/build/build.mts \
-+      --replace-fail "./packages/libvesktop/build/Release/vesktop.node" "$libvesktop/lib/vesktop/vesktop.node"
-+  '';
-+
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
-   };
-@@ -169,7 +224,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     inherit (finalAttrs) pnpmDeps;
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "libvesktop"
-+      ];
-+    };
-   };
- 
-   meta = {
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456831
+base-commit: f80b879507157e2dac02afb9a6963f15428b7a8e
