@@ -1,55 +1,445 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitbeaker-cli: migrate from nodePackages
-Date: Wed, 29 Oct 2025 16:08:10 +0000
-Message-ID: <456762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitbeaker-cli: migrate from nodePackages
+Date: Wed, 29 Oct 2025 16:08:11 +0000
+Message-ID: <456762.patch.7cd480deb60e@nixpkgs.nixlore.dev>
+In-Reply-To: <456762@nixpkgs.nixlore.dev>
+References: <456762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456762/commits/7cd480deb60e524e57ce85f2a1e95d1b88d92b0c
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #229475
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../gi/gitbeaker-cli/missing-hashes.json      |  99 +++++++++++++++
+ pkgs/by-name/gi/gitbeaker-cli/package.nix     |  77 ++++++++++++
+ pkgs/by-name/gi/gitbeaker-cli/update.sh       |  27 ++++
+ pkgs/development/node-packages/aliases.nix    |   1 +
+ .../node-packages/main-programs.nix           |   1 -
+ .../node-packages/node-packages.json          |   1 -
+ .../node-packages/node-packages.nix           | 115 ------------------
+ 7 files changed, 204 insertions(+), 117 deletions(-)
+ create mode 100644 pkgs/by-name/gi/gitbeaker-cli/missing-hashes.json
+ create mode 100644 pkgs/by-name/gi/gitbeaker-cli/package.nix
+ create mode 100755 pkgs/by-name/gi/gitbeaker-cli/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456762
-base-commit: ddf56acbeb53825b79b82c13a657806774bfd137
+diff --git a/pkgs/by-name/gi/gitbeaker-cli/missing-hashes.json b/pkgs/by-name/gi/gitbeaker-cli/missing-hashes.json
+new file mode 100644
+index 000000000000..e7350c0cdf5a
+--- /dev/null
++++ b/pkgs/by-name/gi/gitbeaker-cli/missing-hashes.json
+@@ -0,0 +1,99 @@
++{
++  "@esbuild/aix-ppc64@npm:0.25.10": "e1a113d75c27f15756d18dc2a9257f07068c7b37a00ed3848c0d903f3e66f2df23156993fca7523422cf5be10417747a1e4faa2e93196f011faab606938174e5",
++  "@esbuild/android-arm64@npm:0.25.10": "a2dd6b7ba7d3ab2b669bdc45dc7e306671ecbd89b251d3ad73191fc18fe07080525beadf0a9ead65f96d623d4e37172b2516dc1ce7ddc3c3224299926615b2a1",
++  "@esbuild/android-arm@npm:0.25.10": "0d7b4d970f4793252396ca9b737a2c5b485a5f051827ba1cbcce23a76e9bb7bc6f73be3b5ebed73a15aca915534917d13aeef0ce14d214026a36f0f334eadb14",
++  "@esbuild/android-x64@npm:0.25.10": "a2e49c045ea189ca6020a8c1baced2db4cf105848c1cc922931c8e3a11b26f1143078d3ee5c088bfbccab8e564039a5b6962513e45b41572614607dced92b03f",
++  "@esbuild/darwin-arm64@npm:0.25.10": "a96d0821aa97cd0ce2fa35b525896fc9d878b492832be8a0cd22bdbb081d11209574e48ef8ce29f51a88a9cea33c5f6a8b4409bd0801eddeac5ef4ad4db2d88a",
++  "@esbuild/darwin-x64@npm:0.25.10": "0f358404778b8f36a2676181f8840139d7e5723a76e54683f0ada3d72572d8c864bc76084e1d23dd5605896329857ad15b598dedd141d160b64669253bfaee82",
++  "@esbuild/freebsd-arm64@npm:0.25.10": "f82928e4a4beb95da3379b98c5088d017113c02e3f2ab54867e4f6974b21b25c68ed793cbb3e9a99a510fd58ad3c5dbc1f7ca5bd4ce6adc99627a25fc722178b",
++  "@esbuild/freebsd-x64@npm:0.25.10": "08c9d830e43a3be5fdb4525d940b0cd069bd7e7e1f4d53a5475411351c07891343b3c009f37d47e10ae3bafcb9ed52b4b5bd5e7dbd0505723add21a09c08dae6",
++  "@esbuild/linux-arm64@npm:0.25.10": "1b6f5a1ef9aef52210832f5dd4d55ddd0a880dfc0f832106374b56c5cd8fbb865d7d711bdd6ff7c94a0cc42a7c3e6cf91118bf5c4187cfbbe1eb4d1807afca37",
++  "@esbuild/linux-arm@npm:0.25.10": "023383ebb145fa2f93de674713c7e4725df2b3c910f43bc1b5488a3b1169005d46fcbcf84234aace04c799ee569ea7671f92205e42dda52bc9954e48b47d7a1d",
++  "@esbuild/linux-ia32@npm:0.25.10": "130136f141d0388ec249fa314848906fb8b45e554324b8a07c13b5bc2e7da94c6fc7ebd037af6b69655a542ec52515ea8f8bc3bfe6dfc0dab8bdf9954debfb0d",
++  "@esbuild/linux-loong64@npm:0.25.10": "0e076ba5ea9b2e6ad00c27b8ee530621ef4c356aba6d8c873f9f7c50fa2f54bd75f4bef57d209fc0af011c9748c64e9d5e281f13456fa9c8b71f79467bfc71ad",
++  "@esbuild/linux-mips64el@npm:0.25.10": "dc3ef7a524ef0d78030f088263735026c97e7be45f56a610c8849fca8c36b10969558bffb6c21b6d8a5819a33450e529e44c1a71a6fccb0ce69f23b01273bbc3",
++  "@esbuild/linux-ppc64@npm:0.25.10": "60088ee09f940e169e2073ee77972f22af78c9c1df9a8e7db45e3c3f9176d5ffd8006a4102f34783c7f3629e9c153797d9f493063e9bdedf6f676018cbe6445e",
++  "@esbuild/linux-riscv64@npm:0.25.10": "3f194dfe0f2725d9a41b0ab127238ef271d0689f31a05ecae25d6df3aa8275261d6ba073373236fac3c6c8af2a4556736a8025e80d8a719a049d22b23c99464c",
++  "@esbuild/linux-s390x@npm:0.25.10": "926a04be26ebf794dae6a6185e04f39d246b04f1b5cb40b41f5228228a87e3a785cfb6493f405a0dc7d9b6a96d9417453fdc291b7fb4bc4aaf785eaa44cf1806",
++  "@esbuild/linux-x64@npm:0.25.10": "ebe641e7b96af7dcefe629b4f34a4da9cd0b282e42e8efd0311c2ed631a40a143bb96eda5592b209c4eab295f45b2e3395c69412edb40d5689ffaa01aa276409",
++  "@esbuild/netbsd-arm64@npm:0.25.10": "11f85ed4ade5c38fe8f2f3e78ee5c302a4f90d48a6bf93cf8917b13d52b03671c7742294785165cc70611eb0b085a4e9aa5a0f487f8e15f80200ff450549e19e",
++  "@esbuild/netbsd-x64@npm:0.25.10": "322482debb21160769f7ee293c3e84e44293bb7c734082fac2857277038ab1087763a553697b8f20dc3a03b7a397936396cde8150c1cc6a0ad62941e7ee86845",
++  "@esbuild/openbsd-arm64@npm:0.25.10": "4c68206360952d04fbafe32d3f4cf420f15c0a150f914d398746f1cf8241073fe9422cc0cc0de8b0b98b8158879dc5fd322eb8454d936457eab3dc9ba131584d",
++  "@esbuild/openbsd-x64@npm:0.25.10": "70328d84e7954932d0fcd282bc2a16fdd31a899ef23f5214221e64bfebd80222b03a7629d9af55fea220df6a41cd51d0c068618f443dc37ad717dc6601a9445b",
++  "@esbuild/openharmony-arm64@npm:0.25.10": "ca11e8c30cddd7603235cf05185678f6aad7c40eccd8ef57a207325b8553e5481503cda7ae35d777eb5020b9426f2d13332aba147732a9abe0f5b3964a6c0d17",
++  "@esbuild/sunos-x64@npm:0.25.10": "46c205aa7a15d7b5d13553300f3d36593e7119a320672ac3c092f5a67db6cb91f9c59a235dfbe2947bd99f7653bb3be325a33c3474a00b90d39856ef9b05af48",
++  "@esbuild/win32-arm64@npm:0.25.10": "ca2d057a874607013788fd3a161e8e25fcfb777a7aa6edd68662cff3869d1566541d61caab9b11e16515e2192673bf70c00f5efc38f67d1305f76b55bbe8febd",
++  "@esbuild/win32-ia32@npm:0.25.10": "fa5efade9e9a1a01e65223f22304dd71a3d005a2b394309a652bb231bdbc14fe937ec7bf0ce1e117fed182731430e055828616d1c10abee2dfc80aee50fee13e",
++  "@esbuild/win32-x64@npm:0.25.10": "0f2cb29b001bf4a71035b37d42bcaeb48baef5a6b07be2c024593a18dcec87cd5829a0cc17acc7128cd251bd6232bdbd04d967d9c2bd7db9c1978effffe31671",
++  "@nx/nx-darwin-arm64@npm:20.8.2": "d0c0e1d7e23af4ada6726df21dfe42313afb9f27a986840792de5da5a78eb34905792788f2d4a06b3641c0666dc6d7e25c32a41d8339dd90cb21ed591c6ccbde",
++  "@nx/nx-darwin-arm64@npm:21.6.3": "fb6539317604a494c98690a6c35ccbb341c2b2def6263a5ba646c27fdb66f9da81e56fd1004e6297814c009145ba434eb4ce91db94ceb47ba7b9fa52aa5630fc",
++  "@nx/nx-darwin-x64@npm:20.8.2": "bec11ddfb64d4a00e723b04073b675f1e5626ec307d4c7c186209968795373e7ee62dfb559ab049fccd7952299147b9f3751f4ebdafb8a56b45e5669e8bfd205",
++  "@nx/nx-darwin-x64@npm:21.6.3": "1c3e62300a5e14dfb62f6b3a9d61ae143e78164f35abb8a68671312b1e5daa8c60e981a1bcad8a78b8636c848ff04a839ca431285d6ab2012d9226b655e90b29",
++  "@nx/nx-freebsd-x64@npm:20.8.2": "3c94cb3a20683acb899f931780ddb6688c5323f6d9762fe1755887ad02f86fde18c35990d49e5c8a3536f10575b2b4b9554f393e2b3714706348e5fad0cbbe66",
++  "@nx/nx-freebsd-x64@npm:21.6.3": "63b4fecbb853f21e9b07b64428209b31d12daed947f9206e4300d6c8ba5f854d49e7a386c4caa8286ef75631e4975e5eefe2787bb2b7d066b34e2a615851c30b",
++  "@nx/nx-linux-arm-gnueabihf@npm:20.8.2": "546d0924aed742de4e14df5c9b6f2b8f295e3578e48d92959190a0f16bec73afcdf5aa11f0042170cfc7e44fb1730a0f1e940a3ca047c9f04980d60d90a49062",
++  "@nx/nx-linux-arm-gnueabihf@npm:21.6.3": "c268372cda5f9fa58d8a83301f280abc06cdf62c3bccb7034bdddd0b8dadc095df53641acc0e92e212ba3b7534842439635a75f06316e9e0b793893120e04313",
++  "@nx/nx-linux-arm64-gnu@npm:20.8.2": "c8f3970c037c36b7db2a01e162b5004f9ae2dec1b13864e8318189d13a3843c89bc4ed0dce898b29b327d90b6ac098b5f19e40a72ec8ced5c7f7069d5df106ec",
++  "@nx/nx-linux-arm64-gnu@npm:21.6.3": "fcd2b8331ceadca45d95327e3ceb4eade73092c5f9a2465ada91aa7dcaf18c30d0ac84bfe5e830b15427763a3c9bca0461033b184b6dd7fffa941c055162508c",
++  "@nx/nx-linux-arm64-musl@npm:20.8.2": "ddfe4c1dfd6e1f7600e5347bd2252d7a1536aad7bb17be0cf635b7af8987bda638b35d585d526e40b43eaef388d1872064e3aec8d3ef80659542de79ac77365a",
++  "@nx/nx-linux-arm64-musl@npm:21.6.3": "83e8c70030599591484ef5ed0e63ec8b9cb8e0ddbbf1e6036334b02bc080a031b208a45f092c0a9e9a42acc6db562edd83d4628b020093a0ce5b6ddfc32dabfa",
++  "@nx/nx-linux-x64-gnu@npm:20.8.2": "9f8c55128e0797db659cb19b0279c7263bfbab4c365793897de854c25cdf9c4dc2b43c901e79ec0b00f1cf11c406ed16e3e1ae06909a23f0136537d13651f078",
++  "@nx/nx-linux-x64-gnu@npm:21.6.3": "0806dfec93a62e4e8f8b572f5d84503756ae43708067e054566563272404aa42498b72eb2857016079e5a62758ab316905598d2e3f9bae1261640e09a9fbc87d",
++  "@nx/nx-linux-x64-musl@npm:20.8.2": "bab0afad1a215e73f03c35dfc44ef972b0118fbf0d19acc5ed3193a6a56d1b740ab70f15bb508e98966bb3c5d7591013059bc23a874c2812e7dc18b9063d5c6f",
++  "@nx/nx-linux-x64-musl@npm:21.6.3": "09e7d967425779f2c0a1842b9510e63fbe17a7a0853e5514274df8c4e6159fd247283fd150997c15166300b1ff2b0bdbda5d40bb94bf96155441a4be912a5bc3",
++  "@nx/nx-win32-arm64-msvc@npm:20.8.2": "e364ff9645f37882243ba480ba6b1723283d33adf7a793fca952527cf45b85c4b6b92f4ea9ddeaf227e92eb87c0c93582633f59e8180e94a6795e9da19eb4509",
++  "@nx/nx-win32-arm64-msvc@npm:21.6.3": "2c9bd8f66526761119aa173fc3e29b03816967a25bfbad036b63518b9aa147c0e001d9703ae210e62af5d8749feaccbc38eb16a72b326188bca566e5e77d2637",
++  "@nx/nx-win32-x64-msvc@npm:20.8.2": "0bfdbb92c932a33784c06d4a9c2ca131390a294755b3b2a0efe08816f9d2a836680b425d68263bdfcf46f661dd1daa33634b8f0fb1cf6b7608e0a23353a82632",
++  "@nx/nx-win32-x64-msvc@npm:21.6.3": "392f47777f86b9ae1ce2ebf4f4fe9ab10466248b991e01b1b0fdefa76b0c2d811c0ff9196788f233104b273589ff03772b5c0b3aa016677cf1a2269c25fffce3",
++  "@rollup/rollup-android-arm-eabi@npm:4.52.4": "f05e8f49b55b9ef8ffbb825ec7521aedc307f30efe46c16479aa1afd572f238d4fa9d8546b80223cd87195df04c409ab947e2740528b4e7622a75834f038508c",
++  "@rollup/rollup-android-arm64@npm:4.52.4": "b71706dfe398a58aa2b0d0051c713f1c52e1b368a3e17efa2356cf0b32573aec9a846303803a9de45ff07e3d6e0473f8a3050f3aee820d58b8c34abee393c4e7",
++  "@rollup/rollup-darwin-arm64@npm:4.52.4": "5dbd1250d61fceabf48ea2ab10976a6f4c3268c5d479af38bf0544d1d9e8638bf60dfd82254b67005ee7a1912d6f589491d34ed6a7e676f2bd2cb1a946560c6a",
++  "@rollup/rollup-darwin-x64@npm:4.52.4": "8f380b5379bee854c9b00906ac6a65cc7623b52063ae221d23e767117ec46c505f11a7089c09946fa7d0773d9728c754c82aec74f75770591745d8eac0bf0167",
++  "@rollup/rollup-freebsd-arm64@npm:4.52.4": "e187e6e1e1db3367c72772224ed5f5de48bfc6e106140b4b20ee737928b97494dfa4a254deb12fc61982bc29b40a27cb813289fa2a4197a0fcfada0d763a72de",
++  "@rollup/rollup-freebsd-x64@npm:4.52.4": "6436f07da6faba1d70d82b7d9abc2c92a10a4db465d153da092bcf1440fe7fd07d8575db555d51a8cbc4d36b21cb48f9a321b5aa56febbdbf70137dbbe883e75",
++  "@rollup/rollup-linux-arm-gnueabihf@npm:4.52.4": "432fa13b7925ca3327ed5ed6622f1025aa2515fea6f8b3ed60ad4fe4926ea65b9edac57fc602d96561e50a141a55fef1f21f7be1f8be31f0fd6ace3a81e861b3",
++  "@rollup/rollup-linux-arm-musleabihf@npm:4.52.4": "05dd27127ad1cfecb99a7dcbe75285ba0839d59499cc383fa1f83e2f7141f470c04997c9493dfe5233fde6a77dfb64d35ec142068958992db400fefc3f5b11db",
++  "@rollup/rollup-linux-arm64-gnu@npm:4.52.4": "dfbb12c24e47f16a0fee518f83b3bdf076c939094b9fbc0cc53003c8e4f13427404e0c5d400929d689e50396c55cc138259ac245f22fefcf6a59511c3d82398f",
++  "@rollup/rollup-linux-arm64-musl@npm:4.52.4": "567e31b91ba937e1f4edbaacd4fcd3a6b3eaa04eac9a9c0a1b523b6b62854f6fb664cc03b858c96d3454445dd3b0d9f7fc812c92b6f2ff5af957d3dec102f6dd",
++  "@rollup/rollup-linux-loong64-gnu@npm:4.52.4": "4a136776a875255cee922299a2b12f4695e3ae20ec06fd3b787f61f846a1b8726588ab5f378e1605b37b5f7d48c2ca062a23348194e3588ed961b10a170e0b0c",
++  "@rollup/rollup-linux-ppc64-gnu@npm:4.52.4": "e933600fb4cf9964cb18741aac508761d8c23209b4236cceb4d944c2dcf8df8f3d7b9041eb6a2c7c96112b601aeb41d51cc84ff96e79035b6a9361954cb0cc65",
++  "@rollup/rollup-linux-riscv64-gnu@npm:4.52.4": "282d676206f8d64728b170d55959a9c67ec43161d7545802052a40b01b1a75a13547307f4940e9b0ea31d2c4ce7893427d1157a7b970a599b56e59d2d2d58dc0",
++  "@rollup/rollup-linux-riscv64-musl@npm:4.52.4": "ec926b01e338d632be3be5636c873f799491f428ee5bb890bec539ac1f25dcc82b3772882b9f4df4c7fe01112e840adbf2ac7bceb8f202828de9141d9f81697d",
++  "@rollup/rollup-linux-s390x-gnu@npm:4.52.4": "4f7ab450a19d40f9830312324b5a154252dccdd23b84b36bdd6aad2f85c3080694eb6d1220e345dc95f8e598f0808c56ad90b71be593fe801b23b75c4317f86a",
++  "@rollup/rollup-linux-x64-gnu@npm:4.52.4": "4fe512b8683e6f24951121a5402beddf7918a6598e710a258775da78cc203e80c0dc266833c41fdb56654e5c8b9837a3ab5ed0851f090049c253c4c4c3a9a8e3",
++  "@rollup/rollup-linux-x64-musl@npm:4.52.4": "8725b1059c94451da32b40c226e1dcd344b2b05870fe6ff9cd248783f2aa47544312fe763a8469d1068c88146b483a36c7d8fa52482d060c4719ee8abae2396b",
++  "@rollup/rollup-openharmony-arm64@npm:4.52.4": "d1bdc31c89f66a5200623752c520fc2f1288580130a314d3b5e7f612ad339b510fa51bdd9e3915649681cc49f1904b792dd24fe3c719332741e7f74d559e6db3",
++  "@rollup/rollup-win32-arm64-msvc@npm:4.52.4": "5e3c4087ef03f4d21beea081b422f939ef5aef91e9fd7312f76ca2a6a3867fb7499e3b648b20fd1a3e84afbe501a27adfa6cc6bce6795274b8d361833be87958",
++  "@rollup/rollup-win32-ia32-msvc@npm:4.52.4": "5e049bc12b1ad44643f273069fb13e1f56fce6ce88b1185a26a96c7b6e6e298f45045e99fd1e8057b0542d940f36c9b176b6ab30a370a04df308e227611233db",
++  "@rollup/rollup-win32-x64-gnu@npm:4.52.4": "795de059e4cdcc94bfae05803df783035faae42c9350c9f040a53306615fbec41a5fb5e9db3572fad67c80c9f805059be6cee53e9f904f4ef24f241be0dace7a",
++  "@rollup/rollup-win32-x64-msvc@npm:4.52.4": "8bdaab594db83cd530c73c57e922e13ab6dad661c9f36e821d5b30f2c1ed5bbb394ee931400b969da3af20d1e99b45bc1a5c30953235ed93df37cf3a48dad47c",
++  "@swc/core-darwin-arm64@npm:1.13.20": "38629bad577a88e4516b675e4ff3b0e7724bcc0bbd3bec5a1f7e8e9f5982f9dc60354bc890a3caf0c35fb1249f448f1a9835d1e0411993738a741c4e0ad134d7",
++  "@swc/core-darwin-x64@npm:1.13.20": "ed4a07b3f86756d12bc575b25c67dc62a4a5ed669ab08de2d1c35f67550553809f9ed5185160c18e76d649c6fa8987701c853cc022a0e449ffd16af59702181e",
++  "@swc/core-linux-arm-gnueabihf@npm:1.13.20": "7be0c60fc922b55dde184858111e5c393bf29523ee5184c8d682cc889b64c55f9c48a3ed4dd5ffe54d445e06aa9d45052cb6c74f4091bac2f2d6021e1e6105f9",
++  "@swc/core-linux-arm64-gnu@npm:1.13.20": "8d630f8e77b9b5022a4597957dcb389cc6443b1b007fe61490881efe0e315c529aaa3bf679c61d759167b7f35733c7e8d3826191135dc2d7aafd0550ba27c098",
++  "@swc/core-linux-arm64-musl@npm:1.13.20": "42e1f77747e846bb8427a930b8a0e98a19e4a3dde848a235e2cf0158274ee05b4ad43ca37e1032784da0b89ceedfd797ca32d923e599f0674c5c376a663a7b1b",
++  "@swc/core-linux-x64-gnu@npm:1.13.20": "c327fcebec31e0a9b20689afb39e736d0b2a72954b262c1eb3475afa2c76a69821c688f6bb666781fbab4fd121354d296036bec593d2ae46e2afd4cc388a905b",
++  "@swc/core-linux-x64-musl@npm:1.13.20": "0967dfb0aaba0f7c680ed73c767649e6cfbec92558a9d9471bbf4f0145f49d23742769f3777d812b58b157b6b497b3bc8b5e35d84c568a0b7e6c7f63059b032a",
++  "@swc/core-win32-arm64-msvc@npm:1.13.20": "bbcea0a68547989857d39dd613c3d32e4938556e68f0adbb401a1d3cc9f9a92c8c14884664151220c092febe91778c61c6b796e11d6f1420811f740cb014f990",
++  "@swc/core-win32-ia32-msvc@npm:1.13.20": "7edd7772a9722e918a0454cbbd2167e3e784857addaed643452913473533c1f43010f3d2e72fedea38ba69be2faf9e24afd676f4eada0738dd80569788c7a7d3",
++  "@swc/core-win32-x64-msvc@npm:1.13.20": "619a64898fd2931b37720a1e59a90b883444dad9c684957246528f185f3efd3878bb21faaa648de0f08377c11826260ebd3bb773f8bae93ab0cdcf48c046ea96",
++  "@unrs/resolver-binding-android-arm-eabi@npm:1.11.1": "04dd38b694c1680bfec192b499e188700398a414886a08a8a7c72815db56ac147df03d88c73ff6fff7ac3e0a01dc41978054b3622b49463e0d684c5168557fcc",
++  "@unrs/resolver-binding-android-arm64@npm:1.11.1": "763626adc34dd2b4af677b5ced6493e7b2b1935351a5c9137f1c9561d11faf97b94015e6876e57e85c33ff563564314c92c0882a4780a57f2225cbbd779a695d",
++  "@unrs/resolver-binding-darwin-arm64@npm:1.11.1": "03b477fdfec55dbabe488fe0962417bddaa38b028d2670053469f1d24163907b097aac15b565f6974449bee398a38d5e3e1525f2b515ce57e243149021b7aa2f",
++  "@unrs/resolver-binding-darwin-x64@npm:1.11.1": "3aeff9aaf4ef6d786c517d9017b5c41b0af180cdbaf705d08e6e5b5ba9d5410d28ef6754c5f8a865f0bb5efd460dc1c4156b5e2201032c0a604a6c734ddbc848",
++  "@unrs/resolver-binding-freebsd-x64@npm:1.11.1": "b9f7a3e03db9edfc3480db056dd25229f901f21840ee768b69f349b66676a995a404e60617b3bcbd984f57f2199eb352dd6fad0f4420c3084ceef5e3293cdad5",
++  "@unrs/resolver-binding-linux-arm-gnueabihf@npm:1.11.1": "4d03b8bcef5a90586a846d6d332f39cee211f3d330b6e10036969894b6ecfb70b047265e985d572def93b84f38621dec30e4b4bb42699dd784adbae3ca5e7bea",
++  "@unrs/resolver-binding-linux-arm-musleabihf@npm:1.11.1": "9f3a3c2e5e6418a5a78294fa042824f5c270e993c1a99e82dd6b0ee0d2869929bb62dd154a0acc1e4ef16273e8073e0e257901208c062e6bdd49d586d07bb419",
++  "@unrs/resolver-binding-linux-arm64-gnu@npm:1.11.1": "05228d6fd669f404f0e3164ccf2430a52cc7b3bbd211367527b5d726b1220a1816bab70159bed55694d9b7543553f6002379e7e186c605d7055c5156977da022",
++  "@unrs/resolver-binding-linux-arm64-musl@npm:1.11.1": "8115802143396d4992bb2f6f0acb6e8bc141a57864c5fd84cbc70577c25784cb08dd163b753b1fc0decc02582cf4cb1e30d04faaf763048babbbe706bdfa26ea",
++  "@unrs/resolver-binding-linux-ppc64-gnu@npm:1.11.1": "50f9f54b2eafb1ea023671cc3070692b2b15f6e49105b08b3f588033e65e8de4183f76e080b798de710f9c41df1bf5515c01868866a21cbd35db179b4ac9f23b",
++  "@unrs/resolver-binding-linux-riscv64-gnu@npm:1.11.1": "8f8222f938cc2025ed3971e0e303f4ff5aa5df74474b835442830ebe942d050ba3f8bbb67095da64099e6fc69bb5bb73ca63db54e059c95e51aa8909880fb207",
++  "@unrs/resolver-binding-linux-riscv64-musl@npm:1.11.1": "5c8987f7dcaf38ef27ec67dcf118141502d5ac75d28429da6d1b7037f3e5a5351f32f55094472fde11784e65d01f1da4dafd7c0fdca28423fbc8de2c2c51d16c",
++  "@unrs/resolver-binding-linux-s390x-gnu@npm:1.11.1": "17aed6472880a82e5a05147a55efb6f0d968f5dcb584845addf89acec3824534ee741d4b162686124d17daf9131373c469c57843996a5ee2db4f1b1b55e1d11e",
++  "@unrs/resolver-binding-linux-x64-gnu@npm:1.11.1": "9495c08fc42f2d4a33e33c64adbcbf51588cd7ea07478eacb2e9143d955a760122440f4a3ac48b086cc2563ca2b2464d72ed0336fcc20c0a89ddc356f956eda8",
++  "@unrs/resolver-binding-linux-x64-musl@npm:1.11.1": "c84fadfee66eeebd16eb7cce7c4b5a1ec90260c724d0064111e9f43a1341ebfede61627cb68fd3a9735e4c10b25606fb472a4d13143cc569867b80d85c4a9824",
++  "@unrs/resolver-binding-wasm32-wasi@npm:1.11.1": "655a3990ed9b238e8f0c4858f87ca84bd3d81db300f7730c885162333055170e11207af7789ff38f619e261178718f6977729e42ce7978cc9e6ac7b6d93822d5",
++  "@unrs/resolver-binding-win32-arm64-msvc@npm:1.11.1": "983f800ff8b5181247a7d460ab5c9704cd425d0182e93290f69fb969d93efe17be6a27c22b97546d36e9a9d9aeda96d5f753bc938b3d9a00f32c10fc228ce5a9",
++  "@unrs/resolver-binding-win32-ia32-msvc@npm:1.11.1": "383d639e3b08fc9e4ba18127ef55610172d2d1d6adb83e1466fff2b223552384cdc6217051f749829e0c90a757ea5631e8c4ad2cfeb59bdee2bb033fbd526854",
++  "@unrs/resolver-binding-win32-x64-msvc@npm:1.11.1": "c862561f6495c0dbffb94d421e5727b25c1b61d98e22383bff23e6719a6c0125bb0b7df3be7220f5480bf54f5a605ea572f10fff1cce14fda24d42e396559940"
++}
+diff --git a/pkgs/by-name/gi/gitbeaker-cli/package.nix b/pkgs/by-name/gi/gitbeaker-cli/package.nix
+new file mode 100644
+index 000000000000..b57b3d596576
+--- /dev/null
++++ b/pkgs/by-name/gi/gitbeaker-cli/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nodejs,
++  gnutar,
++  makeBinaryWrapper,
++  yarn-berry_4,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gitbeaker-cli";
++  version = "43.7.0";
++
++  src = fetchFromGitHub {
++    owner = "jdalrymple";
++    repo = "gitbeaker";
++    tag = finalAttrs.version;
++    hash = "sha256-3g8VNOCyXxDg2xpLA66L57ASMhf0kWUp0a7a7FZouF8=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    yarn-berry_4.yarnBerryConfigHook
++    yarn-berry_4
++    makeBinaryWrapper
++    gnutar
++  ];
++
++  missingHashes = ./missing-hashes.json;
++
++  offlineCache = yarn-berry_4.fetchYarnBerryDeps {
++    inherit (finalAttrs) src missingHashes;
++    hash = "sha256-RwQ/Xi/BKZv6+tpIIZU9U9PZJXq3baZVEv3UNKyQ18o=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    yarn workspaces foreach -Rpt --from '@gitbeaker/*' run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mkdir -p $out/lib
++    cp -r packages $out/lib/packages
++    cp -r node_modules/ $out/lib/node_modules
++    # Remove dev dependencies
++    rm -rf $out/lib/node_modules/{.bin,tsup,typescript,@auto-it,@codecov,@swc,#types,@typescript-eslint,jest*,nx,prettier*,eslint*}
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    chmod +x $out/lib/node_modules/@gitbeaker/cli/dist/index.mjs
++    patchShebangs $out/lib/node_modules/@gitbeaker/cli/dist/index.mjs
++
++    makeWrapper $out/lib/node_modules/@gitbeaker/cli/dist/index.mjs $out/bin/gb \
++      --prefix PATH : ${lib.makeBinPath [ nodejs ]}
++
++    ln -s $out/bin/gb $out/bin/gitbeaker
++  '';
++
++  passthru.updateScript = ./update.sh;
++
++  meta = {
++    changelog = "https://github.com/jdalrymple/gitbeaker/releases/tag/${finalAttrs.version}";
++    description = "CLI Wrapper for the @gitbeaker/rest SDK";
++    homepage = "https://github.com/jdalrymple/gitbeaker";
++    maintainers = with lib.maintainers; [ pyrox0 ];
++    mainProgram = "gitbeaker";
++  };
++})
+diff --git a/pkgs/by-name/gi/gitbeaker-cli/update.sh b/pkgs/by-name/gi/gitbeaker-cli/update.sh
+new file mode 100755
+index 000000000000..e48b1549ce03
+--- /dev/null
++++ b/pkgs/by-name/gi/gitbeaker-cli/update.sh
+@@ -0,0 +1,27 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused jq nix bash coreutils nix-update yarn-berry_4.yarn-berry-fetcher
++
++set -eou pipefail
++
++PACKAGE_DIR=$(realpath "$(dirname "$0")")
++
++latestTag=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/jdalrymple/gitbeaker/releases/latest | jq --raw-output .tag_name)
++
++if [[ "$UPDATE_NIX_OLD_VERSION" == "$latestTag" ]]; then
++  echo "package is up-to-date: $UPDATE_NIX_OLD_VERSION"
++  exit 0
++fi
++
++nix-update "$UPDATE_NIX_PNAME" --version "$latestTag" || true
++
++HOME=$(mktemp -d)
++export HOME
++
++src=$(nix-build --no-link "$PWD" -A "$UPDATE_NIX_PNAME.src")
++WORKDIR=$(mktemp -d)
++cp --recursive --no-preserve=mode "$src/*" "$WORKDIR"
++pushd "$WORKDIR"
++yarn-berry-fetcher missing-hashes yarn.lock >"$PACKAGE_DIR/missing-hashes.json"
++popd
++
++nix-update "$UPDATE_NIX_PNAME" --version skip || true
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 469d083f020a..26007a2ff79c 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -40,6 +40,7 @@ mapAliases {
+     throw "@commitlint/config-conventional has been dropped, as it is a library and your JS project should lock it instead."; # added 2024-12-16
+   "@emacs-eask/cli" = pkgs.eask; # added 2023-08-17
+   "@forge/cli" = throw "@forge/cli was removed because it was broken"; # added 2023-09-20
++  "@gitbeaker/cli" = pkgs.gitbeaker-cli; # Added 2025-10-29
+   "@google/clasp" = pkgs.google-clasp; # Added 2023-05-07
+   "@maizzle/cli" = pkgs.maizzle; # added 2023-08-17
+   "@medable/mdctl-cli" = throw "@medable/mdctl-cli was removed because it was broken"; # added 2023-08-21
+diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
+index bfdee89b5730..15b30b90747d 100644
+--- a/pkgs/development/node-packages/main-programs.nix
++++ b/pkgs/development/node-packages/main-programs.nix
+@@ -10,7 +10,6 @@
+   "@angular/cli" = "ng";
+   "@babel/cli" = "babel";
+   "@commitlint/cli" = "commitlint";
+-  "@gitbeaker/cli" = "gitbeaker";
+   "@uppy/companion" = "companion";
+   "@webassemblyjs/repl-1.11.1" = "wasm";
+   "@webassemblyjs/wasm-strip" = "wasm-strip";
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index c6743bde031b..d52b3f54164c 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -76,7 +76,6 @@
+ , "forever"
+ , "fx"
+ , "gatsby-cli"
+-, "@gitbeaker/cli"
+ , "grunt-cli"
+ , "makam"
+ , "gulp"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index 886f6c396768..68a3997d4b52 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -2543,33 +2543,6 @@ let
+         sha512 = "GeWyHz8ao2gBiUW4OJnQDxXQnFgZQwwQk05t/CVVgNBN7/rK8XZ7xY6YhLVv9tH3VppWWmr9DCl3MwemB/i+Og==";
+       };
+     };
+-    "@gitbeaker/core-42.1.0" = {
+-      name = "_at_gitbeaker_slash_core";
+-      packageName = "@gitbeaker/core";
+-      version = "42.1.0";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/@gitbeaker/core/-/core-42.1.0.tgz";
+-        sha512 = "xoP3mUjiGyUdN+utmQ+wDh9r7b4bcf3wa8jxkDTZTiuyd7Tg+354nJhwBNBsq2vFfyQvONOyOT1hsFjTGbTpBA==";
+-      };
+-    };
+-    "@gitbeaker/requester-utils-42.1.0" = {
+-      name = "_at_gitbeaker_slash_requester-utils";
+-      packageName = "@gitbeaker/requester-utils";
+-      version = "42.1.0";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/@gitbeaker/requester-utils/-/requester-utils-42.1.0.tgz";
+-        sha512 = "q5NXy563UUM2AisM/V6Z3A92hIVQNMyx/VBj5Mg7gJkEtIYL+pEyibjIQxcq6nQ3bnj6bkM8NYguCs5tg7GR0Q==";
+-      };
+-    };
+-    "@gitbeaker/rest-42.1.0" = {
+-      name = "_at_gitbeaker_slash_rest";
+-      packageName = "@gitbeaker/rest";
+-      version = "42.1.0";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/@gitbeaker/rest/-/rest-42.1.0.tgz";
+-        sha512 = "7eSXktkUEF2O2A3F1cO/ZJ/3Mco4v59rptghzhrvjZryPcAxlYWxNJbuFtjc5bc0OnJW7i5AYfJSYvZQSh3gYg==";
+-      };
+-    };
+     "@grpc/grpc-js-1.13.0" = {
+       name = "_at_grpc_slash_grpc-js";
+       packageName = "@grpc/grpc-js";
+@@ -28790,15 +28763,6 @@ let
+         sha512 = "M7BAV6Rlcy5u+m6oPhAPFgJTzAioX/6B0DxyvDlo9l8+T3nLKbrczg2WLUyzd45L8RqfUMyGPzekbMvX2Ldkwg==";
+       };
+     };
+-    "picomatch-browser-2.2.6" = {
+-      name = "picomatch-browser";
+-      packageName = "picomatch-browser";
+-      version = "2.2.6";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/picomatch-browser/-/picomatch-browser-2.2.6.tgz";
+-        sha512 = "0ypsOQt9D4e3hziV8O4elD9uN0z/jtUEfxVRtNaAAtXIyUx9m/SzlO020i8YNL2aL/E6blOvvHQcin6HZlFy/w==";
+-      };
+-    };
+     "pid-port-1.0.2" = {
+       name = "pid-port";
+       packageName = "pid-port";
+@@ -30032,15 +29996,6 @@ let
+         sha512 = "Hrgsx+orqoygnmhFbKaHE6c296J+HTAQXoxEF6gNupROmmGJRoyzfG3ccAveqCBrwr/2yxQ5BVd/GTl5agOwSg==";
+       };
+     };
+-    "rate-limiter-flexible-4.0.1" = {
+-      name = "rate-limiter-flexible";
+-      packageName = "rate-limiter-flexible";
+-      version = "4.0.1";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/rate-limiter-flexible/-/rate-limiter-flexible-4.0.1.tgz";
+-        sha512 = "2/dGHpDFpeA0+755oUkW+EKyklqLS9lu0go9pDsbhqQjZcxfRyJ6LA4JI0+HAdZ2bemD/oOjUeZQB2lCZqXQfQ==";
+-      };
+-    };
+     "raw-body-2.4.1" = {
+       name = "raw-body";
+       packageName = "raw-body";
+@@ -34811,15 +34766,6 @@ let
+         sha512 = "ulAk51I9UVUyJgxlv9M6lFot2WP3e7t8Kz9+IS6D4rVba1tR9kON+Ey69f+1R4Q8cd45Lod6a4IcJIxnzGc/zA==";
+       };
+     };
+-    "sywac-1.3.0" = {
+-      name = "sywac";
+-      packageName = "sywac";
+-      version = "1.3.0";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/sywac/-/sywac-1.3.0.tgz";
+-        sha512 = "LDt2stNTp4bVPMgd70Jj9PWrSa4batl+bv+Ea5NLNGT7ufc4oQPtRfQ73wbddNV6RilaPqnEt6y1Wkm5FVTNEg==";
+-      };
+-    };
+     "table-3.8.3" = {
+       name = "table";
+       packageName = "table";
+@@ -38861,15 +38807,6 @@ let
+         sha512 = "RKW2aJZMXeMxVpnZ6bck+RswznaxmzdULiBr6KY7XkTnW8uvt0iT9H5DkHUChXrc+uurzwa0rVI16n/Xzjdz1w==";
+       };
+     };
+-    "xcase-2.0.1" = {
+-      name = "xcase";
+-      packageName = "xcase";
+-      version = "2.0.1";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/xcase/-/xcase-2.0.1.tgz";
+-        sha512 = "UmFXIPU+9Eg3E9m/728Bii0lAIuoc+6nbrNUKaRPJOFp91ih44qqGlWtxMB6kXFrRD6po+86ksHM5XHCfk6iPw==";
+-      };
+-    };
+     "xdg-app-paths-5.1.0" = {
+       name = "xdg-app-paths";
+       packageName = "xdg-app-paths";
+@@ -48852,58 +48789,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  "@gitbeaker/cli" = nodeEnv.buildNodePackage {
+-    name = "_at_gitbeaker_slash_cli";
+-    packageName = "@gitbeaker/cli";
+-    version = "42.1.0";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/@gitbeaker/cli/-/cli-42.1.0.tgz";
+-      sha512 = "+xKJs03M3Oh6k6mjTXvmyrNumMrOa8OIeJNxHOh8kJpVvmyFSFHVd6fldQhr3/mXDsKYxhPSh3qEhK8iJYej/w==";
+-    };
+-    dependencies = [
+-      sources."@gitbeaker/core-42.1.0"
+-      sources."@gitbeaker/requester-utils-42.1.0"
+-      sources."@gitbeaker/rest-42.1.0"
+-      sources."ansi-styles-4.3.0"
+-      sources."call-bind-apply-helpers-1.0.2"
+-      sources."call-bound-1.0.4"
+-      sources."chalk-4.1.2"
+-      sources."color-convert-2.0.1"
+-      sources."color-name-1.1.4"
+-      sources."dunder-proto-1.0.1"
+-      sources."es-define-property-1.0.1"
+-      sources."es-errors-1.3.0"
+-      sources."es-object-atoms-1.1.1"
+-      sources."function-bind-1.1.2"
+-      sources."get-intrinsic-1.3.0"
+-      sources."get-proto-1.0.1"
+-      sources."gopd-1.2.0"
+-      sources."has-flag-4.0.0"
+-      sources."has-symbols-1.1.0"
+-      sources."hasown-2.0.2"
+-      sources."math-intrinsics-1.1.0"
+-      sources."object-inspect-1.13.4"
+-      sources."picomatch-browser-2.2.6"
+-      sources."qs-6.14.0"
+-      sources."rate-limiter-flexible-4.0.1"
+-      sources."side-channel-1.1.0"
+-      sources."side-channel-list-1.0.0"
+-      sources."side-channel-map-1.0.1"
+-      sources."side-channel-weakmap-1.0.2"
+-      sources."supports-color-7.2.0"
+-      sources."sywac-1.3.0"
+-      sources."xcase-2.0.1"
+-    ];
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "CLI implementation of the GitLab API";
+-      homepage = "https://github.com/jdalrymple/gitbeaker#readme";
+-      license = "MIT";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   grunt-cli = nodeEnv.buildNodePackage {
+     name = "grunt-cli";
+     packageName = "grunt-cli";
