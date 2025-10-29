@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-commander: 8.0.4 -> 8.0.5
-Date: Wed, 29 Oct 2025 14:23:12 +0000
-Message-ID: <456317.c3461834044@nixpkgs.nixlore.dev>
-In-Reply-To: <456317@nixpkgs.nixlore.dev>
-References: <456317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 2.0.5.5160 -> 2.1.5.5216
+Date: Wed, 29 Oct 2025 14:29:14 +0000
+Message-ID: <456352.c3461874898@nixpkgs.nixlore.dev>
+In-Reply-To: <456352@nixpkgs.nixlore.dev>
+References: <456352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456317#issuecomment-3461834044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456352#issuecomment-3461874898
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,40 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 456317`
-Commit: [`abe4b2cb6b81879bacb84c4ad9e9a2315ca65efa`](https://github.com/NixOS/nixpkgs/commit/abe4b2cb6b81879bacb84c4ad9e9a2315ca65efa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abe4b2cb6b81879bacb84c4ad9e9a2315ca65efa..pull/456317/head))
-Merge: [`35324abe2331c67ae8ae79f02a20ee39b1578d3b`](https://github.com/NixOS/nixpkgs/commit/35324abe2331c67ae8ae79f02a20ee39b1578d3b)
+Command: `nixpkgs-review pr 456352`
+Commit: [`c744a05c0e75caa4df8fb2e16b4ea5a72829da97`](https://github.com/NixOS/nixpkgs/commit/c744a05c0e75caa4df8fb2e16b4ea5a72829da97) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c744a05c0e75caa4df8fb2e16b4ea5a72829da97..pull/456352/head))
+Merge: [`d1f96bee9a617c8f094e43d36f6aebef39201b7f`](https://github.com/NixOS/nixpkgs/commit/d1f96bee9a617c8f094e43d36f6aebef39201b7f)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908955021
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908951718
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- matrix-commander
-- matrix-commander.dist
+- prowlarr
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- matrix-commander
-- matrix-commander.dist
+- prowlarr
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :x: 1 package failed to build:
 
-- matrix-commander
-- matrix-commander.dist
+- prowlarr
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :x: 1 package failed to build:
 
-- matrix-commander
-- matrix-commander.dist
+- prowlarr
