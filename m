@@ -1,45 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clight-gui: fix build with CMake 4.0
-Date: Wed, 29 Oct 2025 15:00:04 +0000
-Message-ID: <456739.c3462058038@nixpkgs.nixlore.dev>
-In-Reply-To: <456739@nixpkgs.nixlore.dev>
-References: <456739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/postfix-tlspol: make tlsrpt depend on tlsrpt service
+Date: Wed, 29 Oct 2025 15:01:04 +0000
+Message-ID: <456744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456739#issuecomment-3462058038
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #456728.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 456739`
-Commit: [`a0639f4d27a282b2d5052fb75ef1f1d20db3c181`](https://github.com/NixOS/nixpkgs/commit/a0639f4d27a282b2d5052fb75ef1f1d20db3c181) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0639f4d27a282b2d5052fb75ef1f1d20db3c181..pull/456739/head))
-Merge: [`12578ad771c767bb66e7f4cb74180a792cba5d34`](https://github.com/NixOS/nixpkgs/commit/12578ad771c767bb66e7f4cb74180a792cba5d34)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/18912077391
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clight-gui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clight-gui
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/456744
+base-commit: 1119c3b03b00479bf950f6361dc072e000d376c6
