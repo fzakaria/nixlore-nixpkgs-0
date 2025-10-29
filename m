@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510281 -> 0.1.202510291
-Date: Wed, 29 Oct 2025 23:50:48 +0000
-Message-ID: <456836.c3465265779@nixpkgs.nixlore.dev>
-In-Reply-To: <456836@nixpkgs.nixlore.dev>
-References: <456836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] saga: fix build with cudaSupport
+Date: Wed, 29 Oct 2025 23:55:23 +0000
+Message-ID: <456840.c3465297472@nixpkgs.nixlore.dev>
+In-Reply-To: <456840@nixpkgs.nixlore.dev>
+References: <456840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456836#issuecomment-3465265779
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456840#issuecomment-3465297472
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 456836`
-Commit: `97d133f004f520188087e163b14ff22890f1eb28`
+Command: `nixpkgs-review pr 456840 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `8bf33a174a0d5071aae3d85a5281dab7fe910c7e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 2 packages built:
 
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+- nixpkgs-manual
+- saga
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- saga
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`
