@@ -1,15 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcosmicAppHook: include only fallback themes from settings
-Date: Wed, 29 Oct 2025 20:44:13 +0000
-Message-ID: <456711.c3463916515@nixpkgs.nixlore.dev>
-In-Reply-To: <456711@nixpkgs.nixlore.dev>
-References: <456711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.4.3 -> 1.4.4
+Date: Wed, 29 Oct 2025 20:44:17 +0000
+Message-ID: <456808.r3396146199@nixpkgs.nixlore.dev>
+In-Reply-To: <456808@nixpkgs.nixlore.dev>
+References: <456808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456711#issuecomment-3463916515
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456808#pullrequestreview-3396146199
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested a few applications manually.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
