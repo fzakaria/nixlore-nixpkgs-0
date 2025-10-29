@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.torch: 2.8.0 -> 2.9.0
-Date: Wed, 29 Oct 2025 22:38:05 +0000
-Message-ID: <456704.rc2475803994@nixpkgs.nixlore.dev>
-In-Reply-To: <456704.rc2475770148@nixpkgs.nixlore.dev>
-References: <456704@nixpkgs.nixlore.dev> <456704.rc2475770148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uproot: 5.6.7 -> 5.6.8
+Date: Wed, 29 Oct 2025 22:39:29 +0000
+Message-ID: <456820.r3396652720@nixpkgs.nixlore.dev>
+In-Reply-To: <456820@nixpkgs.nixlore.dev>
+References: <456820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456704#discussion_r2475803994
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456820#pullrequestreview-3396652720
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-> @@ -304,19 +304,6 @@ buildPythonPackage.override { inherit stdenv; } rec {
-> [...]
-> -      url = "https://github.com/pytorch/pytorch/commit/231c72240d80091f099c95e326d3600cba866eee.patch";
-> -      hash = "sha256-BBCjxzz2TUkx4nXRyRILA82kMwyb/4+C3eOtYqf5dhk=";
-> -    })
-> -
-> -    # Fixes GCC-14 compatibility on ARM
-> -    # Adapted from https://github.com/pytorch/pytorch/pull/157867
-> -    # TODO: remove at the next release
-> -    ./gcc-14-arm-compat.path
+Approved.
 
-Nice catch. Done.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
