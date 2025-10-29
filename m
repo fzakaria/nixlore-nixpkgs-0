@@ -1,48 +1,68 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "razahussain81238" <razahussain81238@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module Request: nixos/desktopManager/weston
-Date: Wed, 29 Oct 2025 08:08:04 +0000
-Message-ID: <456680@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] jj-fzf: 0.33.0 -> 0.34.0, fix missing runtime dependencies
+Date: Wed, 29 Oct 2025 08:08:20 +0000
+Message-ID: <456681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456680
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456681
+X-GitHub-Login: razahussain81238
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Description
 
-- Unstable (25.11)
+Fixes the jj-fzf package which was missing critical runtime dependencies and files. The current package only installs the main script, but jj-fzf requires several additional files to function properly.
 
-### Describe the proposed module
+## Changes
 
-This would install Weston as a desktop manager
+### Version Update
+- Bumped version from 0.33.0 to 0.34.0
 
-### Additional context
+### Added Missing Dependencies
+- **pandoc**: Required to generate man page during build
+- **python3**: Required by `lib/gen-message.py` helper script
+- **util-linux**: Provides `column` command used by the tool
 
-I specifically would like to use weston for nixos tests
+### Build Process Improvements
 
-### Notify maintainers
+#### postPatch Phase
+- Fixed shebangs in main scripts (version.sh, preflight.sh, jj-fzf)
+- Fixed shebangs in all lib/ directory scripts
+- Patched Makefile.mk to use absolute path for env instead of /usr/bin/env
 
+#### buildPhase
+- Added proper build phase to generate documentation
+- Runs `make doc/jj-fzf.1` to create manual page
 
+#### installPhase Enhancements
+- Installed preflight.sh helper script (sourced by main script)
+- Installed version.sh helper script (referenced by --version flag)
+- Installed complete lib/ directory with all helper scripts
+- Installed generated manual page to proper location ($out/share/man/man1/)
+
+#### Runtime Dependencies
+- Updated wrapProgram to include python3 and util-linux in PATH
+
+### Other Changes
+- Changed platforms from `platforms.all` to `platforms.unix` (more appropriate for shell scripts)
+
+## Testing
+
+Successfully built and tested locally with `nix build .#jj-fzf`. Build log shows:
+- All shebangs properly patched
+- Manual page generated successfully
+- All required files installed
+- No runtime errors
+
+## Impact
+
+Without these fixes, jj-fzf fails at runtime with errors about missing files (lib/setup.sh, preflight.sh, etc.).
+
+## CC
+
+@bbigras (current maintainer)
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/456680
+GitHub: https://github.com/NixOS/nixpkgs/pull/456681
+base-commit: 2d2d22929f9c4e1d603740af82edc9d2d41b847f
