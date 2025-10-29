@@ -1,23 +1,32 @@
 From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kismet: 2023-07-R2 -> 2025-09-R1 (+test fix)
-Date: Wed, 29 Oct 2025 16:04:17 +0000
-Message-ID: <455673.rc2474046458@nixpkgs.nixlore.dev>
-In-Reply-To: <455673.patch.1acaf6b89b35@nixpkgs.nixlore.dev>
-References: <455673@nixpkgs.nixlore.dev> <455673.patch.1acaf6b89b35@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 16:15:17 +0000
+Message-ID: <455673.c3462522990@nixpkgs.nixlore.dev>
+In-Reply-To: <455673@nixpkgs.nixlore.dev>
+References: <455673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673#discussion_r2474046458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673#issuecomment-3462522990
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kismet/package.nix b/pkgs/by-name/ki/kismet/package.nix
-> @@ -31,13 +34,13 @@
->  
->  stdenv.mkDerivation (finalPackage: {
->    pname = "kismet";
-> -  version = "2023-07-R2";
-> +  version = "2025-09-R1";
+## `nixpkgs-review` result
 
-FINALLY :rocket:  Ive been overriding this to unstable for years
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455673`
+Commit: `436ca6d2f146cbb4080b5bbd0cd7dcac097b703c`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- kismet
