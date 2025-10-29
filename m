@@ -1,53 +1,53 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccsync: init at 0.1.5
-Date: Wed, 29 Oct 2025 13:08:02 +0000
-Message-ID: <456721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccsync: init at 0.1.5
+Date: Wed, 29 Oct 2025 13:08:03 +0000
+Message-ID: <456721.patch.1be2fe74d673@nixpkgs.nixlore.dev>
+In-Reply-To: <456721@nixpkgs.nixlore.dev>
+References: <456721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456721/commits/1be2fe74d67383cded09438ff03fcb8ac220033f
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cc/ccsync/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/cc/ccsync/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456721
-base-commit: cdf8c826cd808a9709735aa7acecce745d1b33fc
+diff --git a/pkgs/by-name/cc/ccsync/package.nix b/pkgs/by-name/cc/ccsync/package.nix
+new file mode 100644
+index 000000000000..b07b1281e054
+--- /dev/null
++++ b/pkgs/by-name/cc/ccsync/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ccsync";
++  version = "0.1.5";
++
++  src = fetchFromGitHub {
++    owner = "onsails";
++    repo = "ccsync";
++    tag = "ccsync-v${finalAttrs.version}";
++    hash = "sha256-+Bcm7j5Z7KG1rvHF/oysci1WM7uvw8mDXcNhP4mtQBU=";
++  };
++
++  cargoHash = "sha256-/wL3/Cs4Z23TVqGtcnP3u2j0k4bwUntN9nrtAZDvCig=";
++
++  meta = {
++    description = "Sync your Claude Code agents, skills, and commands between global and project configurations";
++    homepage = "https://github.com/onsails/ccsync";
++    changelog = "https://github.com/onsails/ccsync/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    mainProgram = "ccsync";
++    maintainers = with lib.maintainers; [ onsails ];
++  };
++})
