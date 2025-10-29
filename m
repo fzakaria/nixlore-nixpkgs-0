@@ -1,16 +1,30 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_somo_1.1.0_=E2=86=92_1.3.0?=
-Date: Wed, 29 Oct 2025 02:26:33 +0000
-Message-ID: <456649.c3459375672@nixpkgs.nixlore.dev>
-In-Reply-To: <456649@nixpkgs.nixlore.dev>
-References: <456649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lerobot: 0.3.3 -> 0.4.0
+Date: Wed, 29 Oct 2025 02:27:58 +0000
+Message-ID: <456566.c3459377758@nixpkgs.nixlore.dev>
+In-Reply-To: <456566@nixpkgs.nixlore.dev>
+References: <456566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456649#issuecomment-3459375672
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456566#issuecomment-3459377758
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@itpropro This PR has been open for two months without a merge.
-I don't know the reason for the delay. If you consider this PR important, please provide your feedback in the PR. 🙏
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456566`
+Commit: `aaddc0615ca2931d3aff8620716af965739067c2`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.torchcodec
+- python312Packages.torchcodec.dist
+- python313Packages.torchcodec
+- python313Packages.torchcodec.dist
