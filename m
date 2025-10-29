@@ -1,15 +1,20 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpm2-pkcs11: 1.9.1 -> 1.9.2
-Date: Wed, 29 Oct 2025 21:47:44 +0000
-Message-ID: <456668.merged.1761774464@nixpkgs.nixlore.dev>
-In-Reply-To: <456668@nixpkgs.nixlore.dev>
-References: <456668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] tpm2-pkcs11: 1.9.1 -> 1.9.2
+Date: Wed, 29 Oct 2025 21:48:44 +0000
+Message-ID: <456827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456668
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456827
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79cc4442a118e89ab2c06b6d3c093368bf36b62e.
+Bot-based backport to `release-25.05`, triggered by a label in #456668.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456827
+base-commit: bcb8187ed6a7eec91ba11ba89db03f83c563053c
