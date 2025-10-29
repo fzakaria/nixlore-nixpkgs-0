@@ -1,77 +1,62 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] fetchgit: abstract and simplify revWithTag
-Date: Wed, 29 Oct 2025 15:30:48 +0000
-Message-ID: <456751.patch.076076e94631@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] fetchgit: pass tag directly and make overridable
+Date: Wed, 29 Oct 2025 15:30:49 +0000
+Message-ID: <456751.patch.dbf76b7c1bef@nixpkgs.nixlore.dev>
 In-Reply-To: <456751@nixpkgs.nixlore.dev>
 References: <456751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456751/commits/076076e946319c40a9f787dc0a148c6025d73906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456751/commits/dbf76b7c1befc9702c8ba81ef3f5448ba4642b1e
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgit/default.nix | 34 ++++++++++++-------------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+ pkgs/build-support/fetchgit/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index e3566f5627ee..80d56ff501ca 100644
+index 80d56ff501ca..9b6085f1c7fd 100644
 --- a/pkgs/build-support/fetchgit/default.nix
 +++ b/pkgs/build-support/fetchgit/default.nix
-@@ -20,6 +20,21 @@ let
-       appendShort = lib.optionalString ((builtins.match "[a-f0-9]*" rev) != null) "-${shortRev}";
-     in
-     "${lib.sources.urlToName url}${if append == "" then appendShort else append}";
-+
-+  getRevWithTag =
-+    {
-+      rev ? null,
-+      tag ? null,
-+    }:
-+    if tag != null && rev != null then
-+      throw "fetchgit requires one of either `rev` or `tag` to be provided (not both)."
-+    else if tag != null then
-+      "refs/tags/${tag}"
-+    else if rev != null then
-+      rev
-+    else
-+      # FIXME fetching HEAD if no rev or tag is provided is problematic at best
-+      "HEAD";
- in
+@@ -42,9 +42,6 @@ lib.makeOverridable (
+     constructDrv = stdenvNoCC.mkDerivation;
  
- lib.makeOverridable (
-@@ -120,23 +135,6 @@ lib.makeOverridable (
-         assert fetchTags -> leaveDotGit;
-         assert rootDir != "" -> !leaveDotGit;
- 
--        let
--          revWithTag =
--            let
--              warningMsg = "fetchgit requires one of either `rev` or `tag` to be provided (not both).";
--              otherIsNull = other: lib.assertMsg (other == null) warningMsg;
--            in
--            if tag != null then
--              assert (otherIsNull rev);
--              "refs/tags/${tag}"
--            else if rev != null then
--              assert (otherIsNull tag);
--              rev
--            else
--              # FIXME fetching HEAD if no rev or tag is provided is problematic at best
--              "HEAD";
--        in
+     excludeDrvArgNames = [
+-      # Passed via `passthru`
+-      "tag"
 -
-         if builtins.isString sparseCheckout then
-           # Changed to throw on 2023-06-04
-           throw
-@@ -178,7 +176,7 @@ lib.makeOverridable (
+       # Additional stdenv.mkDerivation arguments from derived fetchers.
+       "derivationArgs"
+ 
+@@ -65,7 +62,7 @@ lib.makeOverridable (
+           rev ? null,
+           name ? urlToName {
+             inherit url;
+-            rev = lib.revOrTag rev tag;
++            rev = lib.revOrTag rev finalAttrs.tag;
+             # when rootDir is specified, avoid invalidating the result when rev changes
+             append = if rootDir != "" then "-${lib.strings.sanitizeDerivationName rootDir}" else "";
+           },
+@@ -176,7 +173,11 @@ lib.makeOverridable (
                rootDir
                gitConfigFile
                ;
--            rev = revWithTag;
-+            rev = getRevWithTag { inherit tag rev; };
+-            rev = getRevWithTag { inherit tag rev; };
++            inherit tag;
++            rev = getRevWithTag {
++              inherit (finalAttrs) tag;
++              inherit rev;
++            };
  
              postHook =
                if netrcPhase == null then
+@@ -216,7 +217,6 @@ lib.makeOverridable (
+ 
+             passthru = {
+               gitRepoUrl = url;
+-              inherit tag;
+             }
+             // passthru;
+           }
