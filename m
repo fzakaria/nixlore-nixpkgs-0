@@ -1,22 +1,17 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vrcx: 2025.10.11 -> 2025.10.27
-Date: Wed, 29 Oct 2025 12:46:47 +0000
-Message-ID: <456168.rc2472888219@nixpkgs.nixlore.dev>
-In-Reply-To: <456168.rc2466260641@nixpkgs.nixlore.dev>
-References: <456168@nixpkgs.nixlore.dev> <456168.rc2466260641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGitHub: converge arguments that determines `useFetchGit`
+Date: Wed, 29 Oct 2025 12:54:54 +0000
+Message-ID: <456226.c3461378516@nixpkgs.nixlore.dev>
+In-Reply-To: <456226@nixpkgs.nixlore.dev>
+References: <456226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456168#discussion_r2472888219
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456226#issuecomment-3461378516
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -23877,6 +23877,7 @@
->      githubId = 49711232;
->      github = "ShyAssassin";
->      email = "ShyAssassin@assassin.dev";
-> +    keys = [ { fingerprint = "370E 8296 12AF D0E1 9A1A  88F6 AA81 2447 4716 E56D"; } ];
+@philiptaron I force pushed twice with only variable renaming changes, but got +0.8450% and -1.0678% CPU time changes before and after force-push, both claim to be p < 0.01.
 
-would it be acceptable to merge these two commits rather than creating a separate PR to update my pgp keys?
+I don't think the CI report's CPU time change is significant or the p-value trustworthy.
