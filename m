@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flying-carpet: 9.0.0 -> 9.0.6
-Date: Wed, 29 Oct 2025 18:45:07 +0000
-Message-ID: <456792.c3463223237@nixpkgs.nixlore.dev>
-In-Reply-To: <456792@nixpkgs.nixlore.dev>
-References: <456792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentrack: move to by-name, 2023.3.0 -> 2024.1.1-unstable-2025-10-29
+Date: Wed, 29 Oct 2025 18:46:35 +0000
+Message-ID: <456771.c3463233598@nixpkgs.nixlore.dev>
+In-Reply-To: <456771@nixpkgs.nixlore.dev>
+References: <456771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456792#issuecomment-3463223237
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456771#issuecomment-3463233598
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+Good point, I've cleaned up the diff a bit and bumped the version directly.
