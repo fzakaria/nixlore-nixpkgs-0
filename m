@@ -1,19 +1,29 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-pray: init at 0.1.14
-Date: Wed, 29 Oct 2025 05:46:12 +0000
-Message-ID: <456669.r3391766114@nixpkgs.nixlore.dev>
-In-Reply-To: <456669@nixpkgs.nixlore.dev>
-References: <456669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
+Date: Wed, 29 Oct 2025 05:46:38 +0000
+Message-ID: <456583.rc2471802328@nixpkgs.nixlore.dev>
+In-Reply-To: <456583.patch.5f4796e60ee1@nixpkgs.nixlore.dev>
+References: <456583@nixpkgs.nixlore.dev> <456583.patch.5f4796e60ee1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456669#pullrequestreview-3391766114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583#discussion_r2471802328
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wl/wl-shimeji/package.nix b/pkgs/by-name/wl/wl-shimeji/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  wayland,
+> +  wayland-scanner,
+> +  wayland-protocols,
+> +  libarchive,
+> +  uthash,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "wl-shimeji";
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+`name` is supposed to be an implicit attr, composed of `pname` and `version`
+```suggestion
+```
