@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 8.1.1 -> 8.2.2
-Date: Wed, 29 Oct 2025 21:09:49 +0000
-Message-ID: <455670.merged.1761772189@nixpkgs.nixlore.dev>
-In-Reply-To: <455670@nixpkgs.nixlore.dev>
-References: <455670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefisettings: 0-unstable-2024-11-28 -> 0-unstable-2025-07-29
+Date: Wed, 29 Oct 2025 21:16:18 +0000
+Message-ID: <456014.merged.1761772578@nixpkgs.nixlore.dev>
+In-Reply-To: <456014@nixpkgs.nixlore.dev>
+References: <456014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455670
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456014
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80d9a8838d5a56a34607304c00a1845f17cdf229.
+Merged into master as 480af89a4fe1e8ca0210a7c4fa85a60b9f885389.
