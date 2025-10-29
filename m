@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Wed, 29 Oct 2025 00:16:16 +0000
-Message-ID: <444217.rc2471412493@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 00:36:34 +0000
+Message-ID: <444217.rc2471436999@nixpkgs.nixlore.dev>
 In-Reply-To: <444217.rc2423133700@nixpkgs.nixlore.dev>
 References: <444217@nixpkgs.nixlore.dev> <444217.rc2423133700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2471412493
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2471436999
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    meta = meta // {
 > +      broken = stdenv.hostPlatform.isMsvc; # https://github.com/unageek/inari
 
-Can you write that as a short comment next to broken?
+Done.
