@@ -1,82 +1,51 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zizmor: 1.15.2 -> 1.16.1
-Date: Wed, 29 Oct 2025 14:52:24 +0000
-Message-ID: <455276.r3394041001@nixpkgs.nixlore.dev>
-In-Reply-To: <455276@nixpkgs.nixlore.dev>
-References: <455276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2025.09.22 -> 2025.10.23
+Date: Wed, 29 Oct 2025 16:03:18 +0000
+Message-ID: <455542.c3462463468@nixpkgs.nixlore.dev>
+In-Reply-To: <455542@nixpkgs.nixlore.dev>
+References: <455542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455276#pullrequestreview-3394041001
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455542#issuecomment-3462463468
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for update, LGTM again 👍
-```console
-> git checkout 061c55856b29b8b9360e14231a0986c7f85f1130
-> /tmp/pr-455276/results/zizmor-x86_64-linux/bin/zizmor .github
-🌈 zizmor v1.16.1
- INFO audit: zizmor: 🌈 completed .github/actions/checkout/action.yml
- INFO audit: zizmor: 🌈 completed .github/dependabot.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/backport.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/build.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/check.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/dismissed-review.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/edited.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/eval.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/labels.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/lint.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/merge-group.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/periodic-merge-24h.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/periodic-merge-6h.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/periodic-merge.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/pr.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/review-dismissed.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/reviewers.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/teams.yml
- INFO audit: zizmor: 🌈 completed .github/workflows/test.yml
-warning[dependabot-cooldown]: insufficient cooldown in Dependabot updates
- --> .github/dependabot.yml:3:5
-  |
-3 |   - package-ecosystem: "github-actions"
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing cooldown configuration
-  |
-  = note: audit confidence → High
-  = note: this finding has an auto-fix
-
-54 findings (53 suppressed, 1 fixable): 0 informational, 0 low, 1 medium, 0 high
-```
----
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 455276`
-Commit: `1c274bf581e6dc5b28a0ec33b4e7113e8ddb635c`
+Command: `nixpkgs-review pr 455542`
+Commit: [`657e4962bc97be0ee0446ce0653c7e63987cd244`](https://github.com/NixOS/nixpkgs/commit/657e4962bc97be0ee0446ce0653c7e63987cd244) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/657e4962bc97be0ee0446ce0653c7e63987cd244..pull/455542/head))
+Merge: [`d289396368f636a299da71342cea6d2bdb9b12e8`](https://github.com/NixOS/nixpkgs/commit/d289396368f636a299da71342cea6d2bdb9b12e8)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908984954
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- zizmor
+- clj-kondo
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- zizmor
+- clj-kondo
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- zizmor
+- clj-kondo
 
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- clj-kondo
