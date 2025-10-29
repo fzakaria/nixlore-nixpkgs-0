@@ -1,30 +1,15 @@
-From: "Morgan Jones" <me@numin.it>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tpm2-pkcs11-abrmd: init at 1.9.2
-Date: Wed, 29 Oct 2025 05:08:17 +0000
-Message-ID: <456668.patch.43ade2f51fab@nixpkgs.nixlore.dev>
-In-Reply-To: <456668@nixpkgs.nixlore.dev>
-References: <456668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harbor-cli: 0.0.13 -> 0.0.14
+Date: Wed, 29 Oct 2025 05:11:18 +0000
+Message-ID: <456558.merged.1761714678@nixpkgs.nixlore.dev>
+In-Reply-To: <456558@nixpkgs.nixlore.dev>
+References: <456558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456668/commits/43ade2f51fab344cfd27ee8ca4a20ea4ed8d6499
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456558
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tpm2-pkcs11-abrmd/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
- create mode 100644 pkgs/by-name/tp/tpm2-pkcs11-abrmd/package.nix
-
-diff --git a/pkgs/by-name/tp/tpm2-pkcs11-abrmd/package.nix b/pkgs/by-name/tp/tpm2-pkcs11-abrmd/package.nix
-new file mode 100644
-index 000000000000..ea2188da5a0b
---- /dev/null
-+++ b/pkgs/by-name/tp/tpm2-pkcs11-abrmd/package.nix
-@@ -0,0 +1,5 @@
-+{
-+  tpm2-pkcs11,
-+  ...
-+}@args:
-+tpm2-pkcs11.abrmd.override args
+Merged into master as d53b07225fbe7d27e9ab02499396972655578a29.
