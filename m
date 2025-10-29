@@ -1,27 +1,53 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kloak: init at 0.5.6-1 + module init
+Subject: [PATCH 1/1] faustfmt: init at unstable-2025-10-29
 Date: Wed, 29 Oct 2025 16:13:13 +0000
-Message-ID: <456709.rc2474107015@nixpkgs.nixlore.dev>
-In-Reply-To: <456709.patch.d6a6b4a82cf4@nixpkgs.nixlore.dev>
-References: <456709@nixpkgs.nixlore.dev> <456709.patch.d6a6b4a82cf4@nixpkgs.nixlore.dev>
+Message-ID: <456764.patch.b59b18e022d8@nixpkgs.nixlore.dev>
+In-Reply-To: <456764@nixpkgs.nixlore.dev>
+References: <456764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456709#discussion_r2474107015
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456764/commits/b59b18e022d8bbc360bfb97417349f9c72de62c1
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10367,6 +10367,12 @@
-> [...]
->      name = "hhydraa";
->    };
-> +  hydrafog = {
-> +    email = "surfinwave@proton.me";
-> +    github = "hydrafog";
-> +    githubId = 240524466;
-> +    name = "hydrafog";
-> +  };
+---
+ pkgs/by-name/fa/faustfmt/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/fa/faustfmt/package.nix
 
-you're off by 300 lines. see the failing CI's logs on how to quickly format this (except do not use `nix fmt`, cuz it'll copy all 5 GB of your Nixpkgs into the store, which is gonna be hella slow and IO-overloading)
+diff --git a/pkgs/by-name/fa/faustfmt/package.nix b/pkgs/by-name/fa/faustfmt/package.nix
+new file mode 100644
+index 000000000000..063eba2bf986
+--- /dev/null
++++ b/pkgs/by-name/fa/faustfmt/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "faustfmt";
++  version = "0-unstable-2025-10-29";
++
++  src = fetchFromGitHub {
++    owner = "grame-cncm";
++    repo = "faustfmt";
++    rev = "93a897a08f034b9a73397b0052a3391fcdb28fe9";
++    hash = "sha256-QZvzsWSrs5yXw7R89nz+hf/phdd6qBzp4CpjcnxbZEI=";
++  };
++
++  cargoHash = "sha256-uwBCy52juE3YcJoackhvrHjrvcoahbnDFg74p/X3ce8=";
++
++  meta = {
++    description = "Formatter for the Faust programming language, using Topiary";
++    homepage = "https://github.com/grame-cncm/faustfmt";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ magnetophon ];
++    mainProgram = "faustfmt";
++    platforms = lib.platforms.all;
++  };
++})
