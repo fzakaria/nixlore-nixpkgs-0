@@ -1,15 +1,16 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] macvim: 181 -> 182
-Date: Wed, 29 Oct 2025 08:48:21 +0000
-Message-ID: <455760.c3460412813@nixpkgs.nixlore.dev>
-In-Reply-To: <455760@nixpkgs.nixlore.dev>
-References: <455760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] javaPackages.compiler.openjdk21: 21.0.9+8 -> 21.0.9+10
+Date: Wed, 29 Oct 2025 09:02:21 +0000
+Message-ID: <455754.c3460457939@nixpkgs.nixlore.dev>
+In-Reply-To: <455754@nixpkgs.nixlore.dev>
+References: <455754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455760#issuecomment-3460412813
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455754#issuecomment-3460457939
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just pushed changes to remove some more of the stuff we don't need, to make it use the system-configured Xcode.app with an override point of `withXcodePath` (mostly so users can opt in to using the `darwin.xcode_*` packages if they want to), and to use `apple-sdk_14` since that appears to be the latest version that MacVim has version checks for.
+The diff for the temporary merge commit ceaeab6d0977d189349529c9ac64e54cf60ff353 is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
