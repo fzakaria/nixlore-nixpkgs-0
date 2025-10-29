@@ -1,50 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quodlibet: don't use Xine unnecessarily
-Date: Wed, 29 Oct 2025 17:57:37 +0000
-Message-ID: <456457.c3462886105@nixpkgs.nixlore.dev>
-In-Reply-To: <456457@nixpkgs.nixlore.dev>
-References: <456457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gst-python: disable tests on darwin
+Date: Wed, 29 Oct 2025 17:57:51 +0000
+Message-ID: <456547.c3462886970@nixpkgs.nixlore.dev>
+In-Reply-To: <456547@nixpkgs.nixlore.dev>
+References: <456547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456457#issuecomment-3462886105
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456547#issuecomment-3462886970
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I should just check myself, but is this rebased after https://github.com/NixOS/nixpkgs/pull/452540 was merged yesterday?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Compared to https://github.com/NixOS/nixpkgs/pull/452540#issuecomment-3452111730, this is consistent with solving the lingering problem identified there for python312 but not quite yet for python313 and surfacing an issue with cavalcade, but maybe this was just before #452540. Will search the [review build logs](https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/18910732572).
 
-Command: `nixpkgs-review pr 456457`
-Commit: `1264ad752974ebd80a99eb8b367d0c6bdf219f21`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- quodlibet
-- quodlibet-full
-- quodlibet-full.dist
-- quodlibet-full.doc
-- quodlibet-without-gst-plugins
-- quodlibet-without-gst-plugins.dist
-- quodlibet-without-gst-plugins.doc
-- quodlibet.dist
-- quodlibet.doc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- quodlibet
-- quodlibet-full
-- quodlibet-full.dist
-- quodlibet-full.doc
-- quodlibet-without-gst-plugins
-- quodlibet-without-gst-plugins.dist
-- quodlibet-without-gst-plugins.doc
-- quodlibet.dist
-- quodlibet.doc
+Related: #431181. See https://github.com/NixOS/nixpkgs/pull/431181/files#r2469119098 .
