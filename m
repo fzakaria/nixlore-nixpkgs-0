@@ -1,45 +1,54 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.4.8 -> 4.5.0
-Date: Wed, 29 Oct 2025 17:32:12 +0000
-Message-ID: <456735.c3462809703@nixpkgs.nixlore.dev>
-In-Reply-To: <456735@nixpkgs.nixlore.dev>
-References: <456735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protonvpn-gui: migrate to pkgs/by-name
+Date: Wed, 29 Oct 2025 17:34:05 +0000
+Message-ID: <456782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456735#issuecomment-3462809703
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456782
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small update:
-```diff
-diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
-index 7614aae7bc6c..48e0e7155f6f 100644
---- a/pkgs/servers/mastodon/default.nix
-+++ b/pkgs/servers/mastodon/default.nix
-@@ -80,9 +80,11 @@ stdenv.mkDerivation rec {
-       find public/assets -type f -regextype posix-extended -iregex '.*\.(css|html|js|json|svg)' \
-         -exec gzip --best --keep --force {} ';' \
-         -exec brotli --best --keep {} ';'
--
-+      find public/packs -type f -regextype posix-extended -iregex '.*\.(css|js|json|svg)' \
-+        -exec brotli --best --keep {} ';'
-+      find public/packs/emoji -maxdepth 1 -type f -name '*.json' \
-+        -exec gzip --best --keep --force {} ';'
-       gzip --best --keep public/packs/sw.js
--      brotli --best --keep public/packs/sw.js
 
-       runHook postBuild
-     '';
-@@ -124,6 +126,8 @@ stdenv.mkDerivation rec {
-     # Remove execute permissions
-     find public/emoji -type f ! -perm 0555 \
-       -exec chmod 0444 {} ';'
-+    find public -maxdepth 1 -type f ! -perm 0555 \
-+      -exec chmod 0444 {} ';'
+## Things done
 
-     # Create missing static gzip and brotli files
-     find public -maxdepth 1 -type f -regextype posix-extended -iregex '.*\.(js|txt)' \
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456782
+base-commit: e1a33b0febcaddba0425952cb99998cccdd8dcca
