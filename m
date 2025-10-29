@@ -1,17 +1,27 @@
-From: "MonaMayrhofer" <MonaMayrhofer@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> 0.12.2
-Date: Mon, 27 Oct 2025 17:45:13 +0000
-Message-ID: <428369.c3452571155@nixpkgs.nixlore.dev>
-In-Reply-To: <428369@nixpkgs.nixlore.dev>
-References: <428369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xapp-thumbnailers: init at 1.2.8
+Date: Wed, 29 Oct 2025 19:19:16 +0000
+Message-ID: <428135.rc2475021296@nixpkgs.nixlore.dev>
+In-Reply-To: <428135.patch.e653e35fb410@nixpkgs.nixlore.dev>
+References: <428135@nixpkgs.nixlore.dev> <428135.patch.e653e35fb410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#issuecomment-3452571155
-X-GitHub-Login: MonaMayrhofer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428135#discussion_r2475021296
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I rebased, i *think* it should be fine, I couldn't find any glaring mistakes - it has been a while since i ran the checks the last time so it could be I overlooked something this time...
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -25973,6 +25973,17 @@
+> [...]
+>      keys = [ { fingerprint = "7F3E EEAA EE66 93CC 8782  042A 7550 7BE2 56F4 0CED"; } ];
+>    };
+> +  thunze = {
+> +    name = "Tom Hunze";
+> +    github = "thunze";
+> +    githubId = 22795263;
+> +  };
+> +  thyol = {
 
-Also I don't know what the PR/prepare CI failure is telling me, so I would appreciate some help to fix that.
+This maintainer has been removed in the meantime.
