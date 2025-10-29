@@ -1,23 +1,25 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kismet: 2023-07-R2 -> 2025-09-R1 (+test fix)
-Date: Wed, 29 Oct 2025 16:23:47 +0000
-Message-ID: <455673.r3394587431@nixpkgs.nixlore.dev>
-In-Reply-To: <455673@nixpkgs.nixlore.dev>
-References: <455673@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 16:40:53 +0000
+Message-ID: <455673.rc2474220737@nixpkgs.nixlore.dev>
+In-Reply-To: <455673.rc2474046458@nixpkgs.nixlore.dev>
+References: <455673@nixpkgs.nixlore.dev> <455673.rc2474046458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673#pullrequestreview-3394587431
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455673#discussion_r2474220737
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ki/kismet/package.nix b/pkgs/by-name/ki/kismet/package.nix
+> @@ -31,13 +34,13 @@
+>  
+>  stdenv.mkDerivation (finalPackage: {
+>    pname = "kismet";
+> -  version = "2023-07-R2";
+> +  version = "2025-09-R1";
 
-I cant comment too much on the need for typechecking in the vmtest but its passing for me on `x86_64-linux`:
+Right? The newer features are pretty great:
 
-```
-$ nix run .#nixosTests.kismet.driver -L
-```
-
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+https://www.kismetwireless.net/posts/kismet-2025-09-r1/
