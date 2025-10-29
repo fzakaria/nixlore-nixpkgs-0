@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgsql-tools: init at 2.1.0
-Date: Tue, 28 Oct 2025 09:08:34 +0000
-Message-ID: <446268.merged.1761642514@nixpkgs.nixlore.dev>
-In-Reply-To: <446268@nixpkgs.nixlore.dev>
-References: <446268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec-firewall-bouncer: init module
+Date: Wed, 29 Oct 2025 06:09:10 +0000
+Message-ID: <446106.c3459993739@nixpkgs.nixlore.dev>
+In-Reply-To: <446106@nixpkgs.nixlore.dev>
+References: <446106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446268
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446106#issuecomment-3459993739
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 993a914142cbb682ca85d81f7adcf9637e003126.
+You could try posting it here to request a review: https://matrix.to/#/#review-requests:nixos.org
