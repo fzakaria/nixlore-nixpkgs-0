@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.05] Kernel updates for 2025-10-29
-Date: Wed, 29 Oct 2025 14:40:22 +0000
-Message-ID: <456737.merged.1761748822@nixpkgs.nixlore.dev>
-In-Reply-To: <456737@nixpkgs.nixlore.dev>
-References: <456737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bencher, bencher-console: init at 0.5.8
+Date: Wed, 29 Oct 2025 14:40:24 +0000
+Message-ID: <456672.c3461939472@nixpkgs.nixlore.dev>
+In-Reply-To: <456672@nixpkgs.nixlore.dev>
+References: <456672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456737
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456672#issuecomment-3461939472
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1119c3b03b00479bf950f6361dc072e000d376c6.
+> > i'm not sure there's a consensus on this, tbh. Putting it in two derivations is gonna compile a lot of things multiple times unnecessarily. That's why #440535 put it both in one derivation.
+> 
+> Maybe put a `packages` in the top level derivation for `bencher` that can be overridden?
+
+I `withCli` / `withApi` args, which seems to be the more canonical way in nixpkgs.
