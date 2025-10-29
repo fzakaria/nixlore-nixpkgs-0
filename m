@@ -1,64 +1,53 @@
-From: "Daniel Fahey" <daniel.fahey@pm.me>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonmail-bridge-gui: add Qt 6.10 compatibility patches
-Date: Wed, 29 Oct 2025 15:45:38 +0000
-Message-ID: <456754.patch.e14ef4809f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <456754@nixpkgs.nixlore.dev>
-References: <456754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gluon-firmware-selector: init at 0-unstable-2025-10-19
+Date: Wed, 29 Oct 2025 15:45:42 +0000
+Message-ID: <456755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456754/commits/e14ef4809f9e88d688b509445c10a1f2709aaf6a
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456755
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/456408
----
- .../pr/protonmail-bridge-gui/package.nix       | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/pr/protonmail-bridge-gui/package.nix b/pkgs/by-name/pr/protonmail-bridge-gui/package.nix
-index d8d87b4909b2..483c09a3210e 100644
---- a/pkgs/by-name/pr/protonmail-bridge-gui/package.nix
-+++ b/pkgs/by-name/pr/protonmail-bridge-gui/package.nix
-@@ -12,8 +12,12 @@
-   gtest,
-   sentry-native,
-   protonmail-bridge,
-+  fetchpatch2,
- }:
- 
-+let
-+  guiSourcePath = "internal/frontend/bridge-gui";
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "protonmail-bridge-gui";
- 
-@@ -22,6 +26,18 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # Use `gtest` from Nixpkgs to allow an offline build
-     ./use-nix-googletest.patch
-+    # fix: qt6_generate_deploy_app_script deprecated keyword
-+    (fetchpatch2 {
-+      url = "https://github.com/daniel-fahey/proton-bridge/commit/9b282369523ce2aabcf95369a2ed3867efb5a4ac.patch?full_index=1";
-+      relative = guiSourcePath;
-+      hash = "sha256-CGBelsplAqLI+6GtDR+VELfVsLoHPN0324gfZ3obKpI=";
-+    })
-+    # fix: make libQt6WaylandEglClientHwIntegration conditional for Qt 6.10
-+    (fetchpatch2 {
-+      url = "https://github.com/daniel-fahey/proton-bridge/commit/7823fe4904186253798fc633724988d43dd642e0.patch?full_index=1";
-+      relative = guiSourcePath;
-+      hash = "sha256-2heMfZdXLL8/uyM0jZ860Jw76c+gHtc0G6pWmIRCONY=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
-@@ -44,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sentry-native
-   ];
- 
--  sourceRoot = "${finalAttrs.src.name}/internal/frontend/bridge-gui";
-+  sourceRoot = "${finalAttrs.src.name}/${guiSourcePath}";
- 
-   postPatch = ''
-     # Bypass `vcpkg` by deleting lines that `include` BridgeSetup.cmake
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456755
+base-commit: ddf56acbeb53825b79b82c13a657806774bfd137
