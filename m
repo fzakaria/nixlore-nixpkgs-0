@@ -1,15 +1,15 @@
-From: "noisesfromspace" <noisesfromspace@users.noreply.github.com>
+From: "Zerodya" <Zerodya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citrix_workspace: installation not wokring anymore due to removed 'webkitgtk_4_0' dependency
-Date: Wed, 29 Oct 2025 10:09:12 +0000
-Message-ID: <454151.c3460709281@nixpkgs.nixlore.dev>
-In-Reply-To: <454151@nixpkgs.nixlore.dev>
-References: <454151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprfreeze: init at 1.2.0
+Date: Wed, 29 Oct 2025 14:50:37 +0000
+Message-ID: <454367.c3462004624@nixpkgs.nixlore.dev>
+In-Reply-To: <454367@nixpkgs.nixlore.dev>
+References: <454367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454151#issuecomment-3460709281
-X-GitHub-Login: noisesfromspace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454367#issuecomment-3462004624
+X-GitHub-Login: Zerodya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Citrix [is just putting a bandaid on it](https://docs.citrix.com/en-us/citrix-workspace-app-for-linux/system-requirements#ubuntu-2404-webkit2gtk-dependency-resolution). Let's hope they find the willpower to properly update their dependencies, looking at their recent security debacles it would surprise me though.
+@h7x4 Done. Is this okay?
