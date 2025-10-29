@@ -1,15 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlpage: 0.38.0 -> 0.39.0
-Date: Wed, 29 Oct 2025 00:24:10 +0000
-Message-ID: <456355.c3459166079@nixpkgs.nixlore.dev>
-In-Reply-To: <456355@nixpkgs.nixlore.dev>
-References: <456355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.legacy-cgi: 2.6.3 -> 2.6.4
+Date: Wed, 29 Oct 2025 00:24:19 +0000
+Message-ID: <456237.merged.1761697459@nixpkgs.nixlore.dev>
+In-Reply-To: <456237@nixpkgs.nixlore.dev>
+References: <456237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456355#issuecomment-3459166079
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456237
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging as 565dfe693fc396d19325bb579a2bfa6f0da806d5.
