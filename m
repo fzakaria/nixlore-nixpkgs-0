@@ -1,19 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.2 -> 3.0.0-beta.3
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-10-22 -> 0-unstable-2025-10-29
 Date: Wed, 29 Oct 2025 03:24:43 +0000
-Message-ID: <456658.r3391544964@nixpkgs.nixlore.dev>
-In-Reply-To: <456658@nixpkgs.nixlore.dev>
-References: <456658@nixpkgs.nixlore.dev>
+Message-ID: <456660.c3459471706@nixpkgs.nixlore.dev>
+In-Reply-To: <456660@nixpkgs.nixlore.dev>
+References: <456660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456658#pullrequestreview-3391544964
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456660#issuecomment-3459471706
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ccicnce113424 <ccicnce113424@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
