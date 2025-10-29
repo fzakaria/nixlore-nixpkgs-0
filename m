@@ -1,60 +1,39 @@
-From: =?utf-8?q?=E2=9C=BF_corey?= <corey@x64.co>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Wed, 29 Oct 2025 17:41:14 +0000
-Message-ID: <456785.patch.9ae0bae5a214@nixpkgs.nixlore.dev>
-In-Reply-To: <456785@nixpkgs.nixlore.dev>
-References: <456785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] default.nix: fix typo
+Date: Wed, 29 Oct 2025 17:42:15 +0000
+Message-ID: <456786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456785/commits/9ae0bae5a214a556bc08f32de7756ba1f41f34bc
-X-GitHub-Login: stackptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456786
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Rafael Ieda <60272+iedame@users.noreply.github.com>
----
- pkgs/by-name/tr/transmissionic/package.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+Nix 2.6.0 is *still* not allowed.
 
-diff --git a/pkgs/by-name/tr/transmissionic/package.nix b/pkgs/by-name/tr/transmissionic/package.nix
-index 067fe87a0460..bd9079e1be53 100644
---- a/pkgs/by-name/tr/transmissionic/package.nix
-+++ b/pkgs/by-name/tr/transmissionic/package.nix
-@@ -3,14 +3,14 @@
-   buildNpmPackage,
-   fetchFromGitHub,
- }:
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "transmissionic";
--  version = "v1.8.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "6c65726f79";
-     repo = "Transmissionic";
--    rev = version;
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-ROJljJuNqViNs2axQppxpbDByDL82yhbGIDDV9UQeZ8=";
-   };
- 
-@@ -26,13 +26,11 @@ buildNpmPackage rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Remote for Transmission Daemon";
-     homepage = "https://github.com/6c65726f79/Transmissionic";
--    license = licenses.mit;
--    maintainers = with maintainers; [
--      stackptr
--    ];
--    platforms = platforms.all;
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.stackptr ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456786
+base-commit: ddf56acbeb53825b79b82c13a657806774bfd137
