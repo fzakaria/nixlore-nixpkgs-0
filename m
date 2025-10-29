@@ -1,39 +1,112 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "lapkowski" <lapkowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kea: 3.0.1 -> 3.0.2
-Date: Wed, 29 Oct 2025 23:58:38 +0000
-Message-ID: <456855.patch.760e51de1ae0@nixpkgs.nixlore.dev>
-In-Reply-To: <456855@nixpkgs.nixlore.dev>
-References: <456855@nixpkgs.nixlore.dev>
+Subject: Build failure: fooyin
+Date: Wed, 29 Oct 2025 23:59:01 +0000
+Message-ID: <456856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456855/commits/760e51de1ae079b093f9f635bcec195e01021c72
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456856
+X-GitHub-Login: lapkowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.2
+### Nixpkgs version
 
-Fixes: CVE-2025-11232
+- Unstable (25.11)
+
+### Steps to reproduce
+
+1. Build fooyin:
+`nix-build https://github.com/NixOS/nixpkgs/archive/master.tar.gz --attr fooyin`
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+[ 83%] Building CXX object src/plugins/tageditor/CMakeFiles/tageditor.dir/tageditorview.cpp.o
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:126:17: error: ‘QElapsedTimer’ was not declared in this scope; did you mean ‘QBasicTimer’?
+  126 |     std::vector<QElapsedTimer> m_lastPeakTimers;
+      |                 ^~~~~~~~~~~~~
+      |                 QBasicTimer
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:126:30: error: template argument 1 is invalid
+  126 |     std::vector<QElapsedTimer> m_lastPeakTimers;
+      |                              ^
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:126:30: error: template argument 2 is invalid
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:126:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+  126 |     std::vector<QElapsedTimer> m_lastPeakTimers;
+      |          ^~~~~~~~~~~~~~~~~~~~~
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:149:5: error: ‘QElapsedTimer’ does not name a type; did you mean ‘QBasicTimer’?
+  149 |     QElapsedTimer m_elapsedTimer;
+      |     ^~~~~~~~~~~~~
+      |     QBasicTimer
+/build/source/src/plugins/vumeter/vumeterwidget.cpp: In member function ‘void Fooyin::VuMeter::VuMeterWidgetPrivate::reset()’:
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:185:27: error: ‘m_lastPeakTimers’ was not declared in this scope
+  185 |     std::ranges::for_each(m_lastPeakTimers, &QElapsedTimer::start);
+      |                           ^~~~~~~~~~~~~~~~
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:185:46: error: ‘QElapsedTimer’ has not been declared
+  185 |     std::ranges::for_each(m_lastPeakTimers, &QElapsedTimer::start);
+      |                                              ^~~~~~~~~~~~~
+/build/source/src/plugins/vumeter/vumeterwidget.cpp: In member function ‘void Fooyin::VuMeter::VuMeterWidgetPrivate::calculatePeak()’:
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:226:32: error: ‘m_elapsedTimer’ was not declared in this scope; did you mean ‘elapsedTime’?
+  226 |     const qint64 elapsedTime = m_elapsedTimer.restart();
+      |                                ^~~~~~~~~~~~~~
+      |                                elapsedTime
+/build/source/src/plugins/vumeter/vumeterwidget.cpp: In member function ‘void Fooyin::VuMeter::VuMeterWidgetPrivate::updateChannelLevels(int, qint64, qint64, float, bool&)’:
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:260:23: error: ‘m_lastPeakTimers’ was not declared in this scope
+  260 |     auto& peakTimer = m_lastPeakTimers.at(channel);
+      |                       ^~~~~~~~~~~~~~~~
+/build/source/src/plugins/vumeter/vumeterwidget.cpp: In member function ‘void Fooyin::VuMeter::VuMeterWidgetPrivate::playStateChanged(Fooyin::Player::PlayState)’:
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:586:13: error: ‘m_elapsedTimer’ was not declared in this scope
+  586 |             m_elapsedTimer.start();
+      |             ^~~~~~~~~~~~~~
+/build/source/src/plugins/vumeter/vumeterwidget.cpp: In member function ‘void Fooyin::VuMeter::VuMeterWidget::renderBuffer(const Fooyin::AudioBuffer&)’:
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:661:8: error: ‘class Fooyin::VuMeter::VuMeterWidgetPrivate’ has no member named ‘m_lastPeakTimers’
+  661 |     p->m_lastPeakTimers.resize(channels);
+      |        ^~~~~~~~~~~~~~~~
+/build/source/src/plugins/vumeter/vumeterwidget.cpp: In lambda function:
+/build/source/src/plugins/vumeter/vumeterwidget.cpp:709:20: error: ‘class Fooyin::VuMeter::VuMeterWidgetPrivate’ has no member named ‘m_lastPeakTimers’
+  709 |                 p->m_lastPeakTimers.at(i).start();
+      |                    ^~~~~~~~~~~~~~~~
+```
+### Additional context
+
+Seems to be related to this issue: https://github.com/fooyin/fooyin/issues/724
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.49, NixOS, 25.11 (Xantusia), 25.11.20251002.7df7ff7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/9v6qa656sq3xc58vkxslqy646p0ajj61-source`
+
+### Notify maintainers
+
+@peterhoeg
+
 ---
- pkgs/by-name/ke/kea/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ke/kea/package.nix b/pkgs/by-name/ke/kea/package.nix
-index 18754620d86f..c2017262a9e5 100644
---- a/pkgs/by-name/ke/kea/package.nix
-+++ b/pkgs/by-name/ke/kea/package.nix
-@@ -29,11 +29,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kea";
--  version = "3.0.1"; # only even minor versions are stable
-+  version = "3.0.2"; # only even minor versions are stable
- 
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/kea/${finalAttrs.version}/kea-${finalAttrs.version}.tar.xz";
--    hash = "sha256-7IT+xLt/a50VqC51Wlcek0jrTW+8Yrs/bxKWzXokxWY=";
-+    hash = "sha256-KfTkT6SPYv4VFY0XQR4ANJYgMlDbezRZwsecCfN5pUE=";
-   };
- 
-   patches = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456856
