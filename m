@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] First-class GitHub team reviews (reverted)
-Date: Wed, 29 Oct 2025 13:12:50 +0000
-Message-ID: <456481.rc2472971118@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 13:16:47 +0000
+Message-ID: <456481.rc2472985635@nixpkgs.nixlore.dev>
 In-Reply-To: <456481.rc2472846852@nixpkgs.nixlore.dev>
 References: <456481@nixpkgs.nixlore.dev> <456481.rc2472846852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456481#discussion_r2472971118
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456481#discussion_r2472985635
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  teams = byTeam;
 > +}
 
-Also note that the draft for https://github.com/NixOS/nixpkgs/pull/451168 currently uses `maintainers.json` to allow maintainers to merge stuff. So this is very relevant.
-
-(although this is a part that I would like to change in general, both for that draft as well as for the reviewer requests)
+Ah yeah you're right, nice catch, didn't see the other use of the `maintainer` variable, will fix
