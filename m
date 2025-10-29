@@ -1,29 +1,33 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Wed, 29 Oct 2025 18:55:10 +0000
-Message-ID: <456521.rc2474826236@nixpkgs.nixlore.dev>
-In-Reply-To: <456521.patch.baabd9c99291@nixpkgs.nixlore.dev>
-References: <456521@nixpkgs.nixlore.dev> <456521.patch.baabd9c99291@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 18:55:51 +0000
+Message-ID: <456521.rc2474832427@nixpkgs.nixlore.dev>
+In-Reply-To: <456521.patch.b4ae554d4de8@nixpkgs.nixlore.dev>
+References: <456521@nixpkgs.nixlore.dev> <456521.patch.b4ae554d4de8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#discussion_r2474826236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#discussion_r2474832427
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pt/pterodactyl-wings/package.nix b/pkgs/by-name/pt/pterodactyl-wings/package.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/nixos/modules/services/web-apps/pterodactyl-panel.nix b/nixos/modules/services/web-apps/pterodactyl-panel.nix
+> @@ -0,0 +1,626 @@
 > [...]
-> +  pname = "wings";
-> +  version = "1.11.13";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "pterodactyl";
-> +    repo = "wings";
-> +    tag = "v${finalAttrs.version}";
-> +    sha256 = "sha256-UpYUHWM2J8nH+srdKSpFQEaPx2Rj2+YdphV8jJXcoBU=";
+> +  setupScript = pkgs.writeShellApplication {
+> +    name = "pterodactyl-panel-setup";
+> +    runtimeInputs = [
+> +      pkgs.coreutils
+> +      pkgs.replace-secret
+> +      php
+> +    ];
 
 ```suggestion
-    hash = "sha256-UpYUHWM2J8nH+srdKSpFQEaPx2Rj2+YdphV8jJXcoBU=";
+    runtimeInputs = with pkgs; [
+      coreutils
+      replace-secret
+      php
+    ];
 ```
