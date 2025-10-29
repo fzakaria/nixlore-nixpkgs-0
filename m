@@ -1,27 +1,23 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Wed, 29 Oct 2025 00:36:34 +0000
-Message-ID: <444217.rc2471436999@nixpkgs.nixlore.dev>
-In-Reply-To: <444217.rc2423133700@nixpkgs.nixlore.dev>
-References: <444217@nixpkgs.nixlore.dev> <444217.rc2423133700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia: build from source on aarch64-darwin
+Date: Wed, 29 Oct 2025 13:21:13 +0000
+Message-ID: <444056.c3461487098@nixpkgs.nixlore.dev>
+In-Reply-To: <444056@nixpkgs.nixlore.dev>
+References: <444056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2471436999
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444056#issuecomment-3461487098
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphest/package.nix b/pkgs/by-name/gr/graphest/package.nix
-> @@ -0,0 +1,216 @@
-> [...]
-> +      "--skip"
-> +      "graph_tests::examples::t_8c9209237ba04e67a715382c7bcbf5e0"
-> +      "--skip"
-> +      "graph_tests::examples::t_d2a0e9e88c41406a80a266d78f6dc7a5"
-> +    ];
-> +
-> +    meta = meta // {
-> +      broken = stdenv.hostPlatform.isMsvc; # https://github.com/unageek/inari
+@NickCao @thomasjm
 
-Done.
+I rebased onto master (incorporating the change fixing CMake 4), added a patch for 1.12, and changed the existing patches to fix the issue in libblastrampoline instead of LinearAlgebra.jl (that way other users of LBT will also get the fix). I incorporated @thomasjm's changes from #434986 with some edits to pass lint and make it slightly more idiomatic.
+
+I get the following error for versions of Julia using LLVM 15; this doesn't seem to be a Darwin-specific issue since it wasn't present before I rebased—I think it's an issue compiling with a newer version of clang. imo this should not be a blocker for this PR specifically.
+```
+.../llvm-julia-15.0.7-10/llvm/tools/sancov/sancov.cpp:535:42: error: chosen constructor is explicit in copy-initialization
+|     return SpecialCaseList::createOrDie({{ClIgnorelist}},
+```
