@@ -1,34 +1,22 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "schromp" <schromp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.10.0 -> 24.11.0
-Date: Wed, 29 Oct 2025 21:56:44 +0000
-Message-ID: <456829.patch.467a36d9f029@nixpkgs.nixlore.dev>
-In-Reply-To: <456829@nixpkgs.nixlore.dev>
-References: <456829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
+Date: Wed, 29 Oct 2025 21:58:10 +0000
+Message-ID: <456702.c3464293607@nixpkgs.nixlore.dev>
+In-Reply-To: <456702@nixpkgs.nixlore.dev>
+References: <456702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456829/commits/467a36d9f02926bf8388b62eb82f0e6234b40851
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#issuecomment-3464293607
+X-GitHub-Login: schromp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6d9b8d6cfb4596ffb627df9da72d26b35aa87468)
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Some simplification might be possible but is upstream using gtk3 or gtk4? 
+> (Seems like upstream is using gtk3 - https://github.com/deadlock-mod-manager/deadlock-mod-manager/blob/13ef4c52bd81f283a026f4762be084ac20e4d5e2/apps/desktop/Cargo.lock#L1878)
+> 
+> Also yours double-wraps as mentioned, and it's missing some bits like installing the icon + desktop file.
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index fa5529bed3c3..edd134a55ca1 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "24.10.0";
--  sha256 = "f17e36cb2cc8c34a9215ba57b55ce791b102e293432ed47ad63cbaf15f78678f";
-+  version = "24.11.0";
-+  sha256 = "cf9c906d46446471f955b1f2c6ace8a461501d82d27e1ae8595dcb3b0e2c312a";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Are you sure? I used it regularly for a week and all my launchers picked it up like the files were there. Though i cant check because ill be away from my pc until sunday
+
+The double wrap was necessary because i didnt get the program to pick up the dependency otherwise. I would be happy to know if there is another solution though
