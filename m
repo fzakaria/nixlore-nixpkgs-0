@@ -1,139 +1,137 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] selectdefaultapplication: migrate to pkgs/by-name
-Date: Wed, 29 Oct 2025 03:12:07 +0000
-Message-ID: <456661.patch.c2fe9c63a8a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] qjournalctl: migrate to pkgs/by-name
+Date: Wed, 29 Oct 2025 03:12:08 +0000
+Message-ID: <456661.patch.4950b3c98d53@nixpkgs.nixlore.dev>
 In-Reply-To: <456661@nixpkgs.nixlore.dev>
 References: <456661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456661/commits/c2fe9c63a8a783c1da7becf8165e9cf31c919c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456661/commits/4950b3c98d53db5d3f30ac3dfae55f399186342a
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/selectdefaultapplication/default.nix | 47 -------------------
- .../se/selectdefaultapplication/package.nix   | 45 ++++++++++++++++++
+ .../system/qjournalctl/default.nix            | 46 -------------------
+ pkgs/by-name/qj/qjournalctl/package.nix       | 44 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 45 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/misc/selectdefaultapplication/default.nix
- create mode 100644 pkgs/by-name/se/selectdefaultapplication/package.nix
+ 3 files changed, 44 insertions(+), 48 deletions(-)
+ delete mode 100644 pkgs/applications/system/qjournalctl/default.nix
+ create mode 100644 pkgs/by-name/qj/qjournalctl/package.nix
 
-diff --git a/pkgs/applications/misc/selectdefaultapplication/default.nix b/pkgs/applications/misc/selectdefaultapplication/default.nix
+diff --git a/pkgs/applications/system/qjournalctl/default.nix b/pkgs/applications/system/qjournalctl/default.nix
 deleted file mode 100644
-index 46868edc6fe6..000000000000
---- a/pkgs/applications/misc/selectdefaultapplication/default.nix
+index 4e4bbafa37ad..000000000000
+--- a/pkgs/applications/system/qjournalctl/default.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,46 +0,0 @@
 -{
--  stdenv,
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  qmake,
 -  qtbase,
+-  qmake,
+-  pkg-config,
+-  libssh,
 -  wrapQtAppsHook,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "selectdefaultapplication";
--  version = "unstable-2021-08-12";
+-stdenv.mkDerivation rec {
+-  pname = "qjournalctl";
+-  version = "0.6.4";
 -
 -  src = fetchFromGitHub {
--    owner = "sandsmark";
--    repo = "selectdefaultapplication";
--    rev = "c752df6ba8caceeef54bcf6527f1bccc2ca8202a";
--    sha256 = "C/70xpt6RoQNIlAjSJhOCyheolK4Xp6RiSZmeqMP4fw=";
+-    owner = "pentix";
+-    repo = "qjournalctl";
+-    rev = "v${version}";
+-    sha256 = "sha256-anNNzqjbIaQI+MAwwMwzy6v4SKqi4u9F5IbFBErm4q8=";
 -  };
+-
+-  postPatch = ''
+-    substituteInPlace qjournalctl.pro --replace /usr/ $out/
+-  '';
 -
 -  nativeBuildInputs = [
 -    qmake
+-    pkg-config
 -    wrapQtAppsHook
 -  ];
--  buildInputs = [ qtbase ];
 -
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    cp selectdefaultapplication $out/bin
--
--    install -Dm644 -t "$out/share/applications" selectdefaultapplication.desktop
--    install -Dm644 -t "$out/share/icons/hicolor/48x48/apps" selectdefaultapplication.png
--
--    runHook postInstall
--  '';
+-  buildInputs = [
+-    libssh
+-    qtbase
+-  ];
 -
 -  meta = with lib; {
--    description = "Very simple application that lets you define default applications on Linux in a sane way";
--    mainProgram = "selectdefaultapplication";
--    homepage = "https://github.com/sandsmark/selectdefaultapplication";
--    maintainers = with maintainers; [ nsnelson ];
--    license = licenses.gpl2;
--    platforms = platforms.linux;
+-    description = "Qt-based graphical user interface for systemd's journalctl command";
+-    mainProgram = "qjournalctl";
+-    homepage = "https://github.com/pentix/qjournalctl";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ romildo ];
 -  };
 -}
-diff --git a/pkgs/by-name/se/selectdefaultapplication/package.nix b/pkgs/by-name/se/selectdefaultapplication/package.nix
+diff --git a/pkgs/by-name/qj/qjournalctl/package.nix b/pkgs/by-name/qj/qjournalctl/package.nix
 new file mode 100644
-index 000000000000..8670d4949d2c
+index 000000000000..85fd6af3fe6d
 --- /dev/null
-+++ b/pkgs/by-name/se/selectdefaultapplication/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/qj/qjournalctl/package.nix
+@@ -0,0 +1,44 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
++  pkg-config,
++  libssh,
 +  libsForQt5,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "selectdefaultapplication";
-+  version = "unstable-2021-08-12";
++stdenv.mkDerivation rec {
++  pname = "qjournalctl";
++  version = "0.6.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "sandsmark";
-+    repo = "selectdefaultapplication";
-+    rev = "c752df6ba8caceeef54bcf6527f1bccc2ca8202a";
-+    sha256 = "C/70xpt6RoQNIlAjSJhOCyheolK4Xp6RiSZmeqMP4fw=";
++    owner = "pentix";
++    repo = "qjournalctl";
++    rev = "v${version}";
++    sha256 = "sha256-anNNzqjbIaQI+MAwwMwzy6v4SKqi4u9F5IbFBErm4q8=";
 +  };
++
++  postPatch = ''
++    substituteInPlace qjournalctl.pro --replace /usr/ $out/
++  '';
 +
 +  nativeBuildInputs = [
 +    libsForQt5.qmake
++    pkg-config
 +    libsForQt5.wrapQtAppsHook
 +  ];
-+  buildInputs = [ libsForQt5.qtbase ];
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp selectdefaultapplication $out/bin
-+
-+    install -Dm644 -t "$out/share/applications" selectdefaultapplication.desktop
-+    install -Dm644 -t "$out/share/icons/hicolor/48x48/apps" selectdefaultapplication.png
-+
-+    runHook postInstall
-+  '';
++  buildInputs = [
++    libssh
++    libsForQt5.qtbase
++  ];
 +
 +  meta = with lib; {
-+    description = "Very simple application that lets you define default applications on Linux in a sane way";
-+    mainProgram = "selectdefaultapplication";
-+    homepage = "https://github.com/sandsmark/selectdefaultapplication";
-+    maintainers = with maintainers; [ nsnelson ];
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
++    description = "Qt-based graphical user interface for systemd's journalctl command";
++    mainProgram = "qjournalctl";
++    homepage = "https://github.com/pentix/qjournalctl";
++    license = licenses.gpl3Only;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ romildo ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db18aee81b21..fcdf19681d64 100644
+index fcdf19681d64..7e2cf4d6e68c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3954,8 +3954,6 @@ with pkgs;
+@@ -3857,8 +3857,6 @@ with pkgs;
  
-   segger-jlink-headless = callPackage ../by-name/se/segger-jlink/package.nix { headless = true; };
+   qlcplus = libsForQt5.callPackage ../applications/misc/qlcplus { };
  
--  selectdefaultapplication = libsForQt5.callPackage ../applications/misc/selectdefaultapplication { };
+-  qjournalctl = libsForQt5.callPackage ../applications/system/qjournalctl { };
 -
-   semgrep = python3.pkgs.toPythonApplication python3.pkgs.semgrep;
-   inherit (semgrep.passthru) semgrep-core;
+   qjoypad = libsForQt5.callPackage ../tools/misc/qjoypad { };
  
+   qmarkdowntextedit = libsForQt5.callPackage ../development/libraries/qmarkdowntextedit { };
