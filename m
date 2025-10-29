@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdxgen: 11.0.3 -> 11.10.0
-Date: Wed, 29 Oct 2025 21:13:38 +0000
-Message-ID: <456196.merged.1761772418@nixpkgs.nixlore.dev>
-In-Reply-To: <456196@nixpkgs.nixlore.dev>
-References: <456196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.10.0 -> 24.11.0
+Date: Wed, 29 Oct 2025 21:15:53 +0000
+Message-ID: <456528.merged.1761772553@nixpkgs.nixlore.dev>
+In-Reply-To: <456528@nixpkgs.nixlore.dev>
+References: <456528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456196
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456528
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72e7d31715505dca9619139e3d655773e052e6ed.
+Merged into master as 9eb6483c60733f96e36c823943f97eacb9bb2d60.
