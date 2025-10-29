@@ -1,39 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] default.nix: fix typo
-Date: Wed, 29 Oct 2025 17:42:15 +0000
-Message-ID: <456786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] default.nix: fix typo
+Date: Wed, 29 Oct 2025 17:42:16 +0000
+Message-ID: <456786.patch.e32b9df95b90@nixpkgs.nixlore.dev>
+In-Reply-To: <456786@nixpkgs.nixlore.dev>
+References: <456786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456786/commits/e32b9df95b90e3b471193b4f2410737e8d1e8a7a
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix 2.6.0 is *still* not allowed.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456786
-base-commit: ddf56acbeb53825b79b82c13a657806774bfd137
+diff --git a/default.nix b/default.nix
+index 5f759c13014d..747bdf57e74f 100644
+--- a/default.nix
++++ b/default.nix
+@@ -9,7 +9,7 @@ if missingFeatures != [ ] then
+     This version of Nixpkgs requires an implementation of Nix with the following features:
+     - ${builtins.concatStringsSep "\n- " missingFeatures}
+ 
+-    Your are evaluating with Nix ${builtins.nixVersion or "(too old to know)"}, please upgrade:
++    You are evaluating with Nix ${builtins.nixVersion or "(too old to know)"}, please upgrade:
+ 
+     - If you are running NixOS, `nixos-rebuild' can be used to upgrade your system.
+ 
