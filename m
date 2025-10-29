@@ -1,21 +1,32 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gst-python: disable tests on darwin
-Date: Wed, 29 Oct 2025 18:45:37 +0000
-Message-ID: <456547.c3463226656@nixpkgs.nixlore.dev>
-In-Reply-To: <456547@nixpkgs.nixlore.dev>
-References: <456547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
+Date: Wed, 29 Oct 2025 18:53:51 +0000
+Message-ID: <456521.rc2474814444@nixpkgs.nixlore.dev>
+In-Reply-To: <456521.patch.33fdacd46232@nixpkgs.nixlore.dev>
+References: <456521@nixpkgs.nixlore.dev> <456521.patch.33fdacd46232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456547#issuecomment-3463226656
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#discussion_r2474814444
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`beets` builds fine, but I can't build `cavalcade` because `unity-test` fails, but that doesn't depend on `gst-python` (I don't think?) and isn't cauesd by this PR (I don't think)? Probably related to the recent LLVM upgrade.
+> diff --git a/nixos/modules/services/misc/pterodactyl-wings.nix b/nixos/modules/services/misc/pterodactyl-wings.nix
+> @@ -0,0 +1,404 @@
+> [...]
+> +  };
+> +
+> +  setupScript = pkgs.writeShellApplication {
+> +    name = "pterodactyl-wings-setup";
+> +    runtimeInputs = [
+> +      pkgs.coreutils
+> +      pkgs.replace-secret
+> +    ];
 
-```
-unity-test> tests/test_unity_doubles.c:1079:5: error: implicit conversion when passing 'const void *' to parameter of type 'const UNITY_DOUBLE *' (aka 'const double *') is not permitted in C++ [-Werror,-Wimplicit-void-ptr-cast]
-unity-test>  1079 |     TEST_ASSERT_EACH_EQUAL_DOUBLE(1.0, p0, 1);
-unity-test>       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```suggestion
+    runtimeInputs = with pkgs; [
+      coreutils
+      replace-secret
+    ];
 ```
