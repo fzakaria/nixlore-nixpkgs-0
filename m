@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sagemaker-core: 1.0.59 -> 1.0.61
-Date: Wed, 29 Oct 2025 18:41:51 +0000
-Message-ID: <456796.patch.f8cff71e534a@nixpkgs.nixlore.dev>
-In-Reply-To: <456796@nixpkgs.nixlore.dev>
-References: <456796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flying-carpet: 9.0.0 -> 9.0.6
+Date: Wed, 29 Oct 2025 18:44:46 +0000
+Message-ID: <456792.r3395398753@nixpkgs.nixlore.dev>
+In-Reply-To: <456792@nixpkgs.nixlore.dev>
+References: <456792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456796/commits/f8cff71e534ac9c0428ce018872f3551649e09c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456792#pullrequestreview-3395398753
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sagemaker-core/default.nix b/pkgs/development/python-modules/sagemaker-core/default.nix
-index 9ca4fbc2431a..b7c084fcd143 100644
---- a/pkgs/development/python-modules/sagemaker-core/default.nix
-+++ b/pkgs/development/python-modules/sagemaker-core/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker-core";
--  version = "1.0.59";
-+  version = "1.0.61";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "sagemaker-core";
-     tag = "v${version}";
--    hash = "sha256-h+59FAadpOX9BFl3bnGTDmNOn3oQuPvKyxgfTQ+62g4=";
-+    hash = "sha256-RTobN/YZm9YC/wFw1990ZHm8XUqO54LYFG4H++qqSxI=";
-   };
- 
-   build-system = [
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
