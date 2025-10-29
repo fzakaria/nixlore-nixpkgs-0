@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typescript-go: 0-unstable-2025-10-22 -> 0-unstable-2025-10-29
-Date: Wed, 29 Oct 2025 03:06:29 +0000
-Message-ID: <456660.patch.3c138e076486@nixpkgs.nixlore.dev>
-In-Reply-To: <456660@nixpkgs.nixlore.dev>
-References: <456660@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] various: migrate to pkgs/by-name
+Date: Wed, 29 Oct 2025 03:11:56 +0000
+Message-ID: <456661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456660/commits/3c138e076486122420c37775045b421a9a69c309
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456661
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typescript-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bulk migration of various packages to `pkgs/by-name` that use `libsForQt5.callPackage`.
 
-diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
-index 92b1ad63fdf7..9835f8f89062 100644
---- a/pkgs/by-name/ty/typescript-go/package.nix
-+++ b/pkgs/by-name/ty/typescript-go/package.nix
-@@ -10,13 +10,13 @@ let
- in
- buildGoModule {
-   pname = "typescript-go";
--  version = "0-unstable-2025-10-22";
-+  version = "0-unstable-2025-10-29";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "typescript-go";
--    rev = "42241ec50d438ce9ef1f2b90a7b2cdd1bfa5f51d";
--    hash = "sha256-5vm9ht3nZ3ELODN+J5PfAOWrxIUCyvsIxbf29geSYrA=";
-+    rev = "6642b0a33b7fbea3594e8c243d9323a1ad945202";
-+    hash = "sha256-kvG21V9prb+Brg2wPaXwzd4eEfNE6VfYn8st3hsCsco=";
-     fetchSubmodules = false;
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456661
+base-commit: af985b42dc29ac0dd6b601c339bfa6f6e3cabed9
