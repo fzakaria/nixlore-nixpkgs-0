@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.icalendar: build offline documentation
-Date: Tue, 28 Oct 2025 22:28:04 +0000
-Message-ID: <449545.merged.1761690484@nixpkgs.nixlore.dev>
-In-Reply-To: <449545@nixpkgs.nixlore.dev>
-References: <449545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add header `Alt-Svc` for http3
+Date: Wed, 29 Oct 2025 00:15:06 +0000
+Message-ID: <449454.c3459146455@nixpkgs.nixlore.dev>
+In-Reply-To: <449454@nixpkgs.nixlore.dev>
+References: <449454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449545
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449454#issuecomment-3459146455
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1c5a367a0b4b78e33466e756449ace2e67ea8b9.
+https://github.com/NixOS/nixpkgs/pull/275484
