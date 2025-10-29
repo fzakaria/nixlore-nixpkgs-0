@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] openbao: 2.3.2 -> 2.4.3
-Date: Wed, 29 Oct 2025 01:45:19 +0000
-Message-ID: <455570.merged.1761702319@nixpkgs.nixlore.dev>
-In-Reply-To: <455570@nixpkgs.nixlore.dev>
-References: <455570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: disable on darwin (tests failure)
+Date: Wed, 29 Oct 2025 01:46:03 +0000
+Message-ID: <455868.c3459300972@nixpkgs.nixlore.dev>
+In-Reply-To: <455868@nixpkgs.nixlore.dev>
+References: <455868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455570
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455868#issuecomment-3459300972
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 30d90d6a34c9aaa7f65de2c5670ee89ad5f8334e.
+I agree. Disabling `sbcl` would disable other packages that work perfectly fine on Darwin that depend on it (e.g. `binwalk`). Perhaps just tests on Darwin could be disabled?
+
+For now here is an overlay that makes the latest version `sbcl` package work on Darwin by disabling tests:
+
+```nix
+final: prev: {
+  sbcl = final.wrapLisp {
+    pkg = prev.sbcl.overrideAttrs (_: {
+      doCheck = false;
+    });
+    faslExt = "fasl";
+    flags = [
+      "--dynamic-space-size"
+      "3000"
+    ];
+  };
+}
+```
