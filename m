@@ -1,91 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hass-nabucasa: 1.1.1 -> 1.5.1
-Date: Wed, 29 Oct 2025 23:57:49 +0000
-Message-ID: <456854.patch.34fa70c61a5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sentence-stream: 1.2.0 -> 1.2.1
+Date: Wed, 29 Oct 2025 23:57:50 +0000
+Message-ID: <456854.patch.556cfd235ebd@nixpkgs.nixlore.dev>
 In-Reply-To: <456854@nixpkgs.nixlore.dev>
 References: <456854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456854/commits/34fa70c61a5c83574928300a1fa3bb8c0ddac1c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456854/commits/556cfd235ebdac2c7636563635f08db8e75be60d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nabucasa/hass-nabucasa/compare/1.1.1...1.5.1
+Diff: https://github.com/OHF-Voice/sentence-stream/compare/v1.2.0...v1.2.1
 
-Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.1.2
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.2.0
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.3.0
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.4.0
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.5.0
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.5.1
+Changelog: https://github.com/OHF-Voice/sentence-stream/blob/v1.2.1/CHANGELOG.md
 ---
- .../python-modules/hass-nabucasa/default.nix      | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../python-modules/sentence-stream/default.nix         | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index e231e8ab6013..16b874cc9ce8 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -9,6 +9,7 @@
-   cryptography,
-   fetchFromGitHub,
-   freezegun,
-+  josepy,
-   pycognito,
-   pyjwt,
-   pytest-aiohttp,
-@@ -20,13 +21,15 @@
-   setuptools,
-   snitun,
-   syrupy,
-+  voluptuous,
-   webrtc-models,
-   xmltodict,
-+  yarl,
- }:
+diff --git a/pkgs/development/python-modules/sentence-stream/default.nix b/pkgs/development/python-modules/sentence-stream/default.nix
+index 76d9d6bd2e49..0695dd4d9e6f 100644
+--- a/pkgs/development/python-modules/sentence-stream/default.nix
++++ b/pkgs/development/python-modules/sentence-stream/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "1.1.1";
-+  version = "1.5.1";
+   pname = "sentence-stream";
+-  version = "1.2.0";
++  version = "1.2.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -35,7 +38,7 @@ buildPythonPackage rec {
-     owner = "nabucasa";
-     repo = "hass-nabucasa";
-     tag = version;
--    hash = "sha256-4wqlV3stqbraiDBp/g5XNMiUR8SsmGggqXlq6MXXgbM=";
-+    hash = "sha256-BYRVr8YWYG+6vmCFCEJH0v2s+EpefDxmcBMHkXHRCrA=";
+   src = fetchFromGitHub {
+     owner = "OHF-Voice";
+     repo = "sentence-stream";
+     tag = "v${version}";
+-    hash = "sha256-xGxgGOl8PM5Nc7ApeiRKdaKeoxsc/a7oBF+Ld+vtYDo=";
++    hash = "sha256-KCKOiY2x+gj02PR0ps2e5Ei6o17tk5ujgCTr3/fkV0Y=";
    };
  
-   postPatch = ''
-@@ -58,11 +61,14 @@ buildPythonPackage rec {
-     attrs
-     ciso8601
-     cryptography
-+    josepy
-     pycognito
-     pyjwt
-     sentence-stream
-     snitun
-+    voluptuous
-     webrtc-models
-+    yarl
+   build-system = [
+@@ -28,10 +28,6 @@ buildPythonPackage rec {
+     regex
    ];
  
-   nativeCheckInputs = [
-@@ -75,11 +81,6 @@ buildPythonPackage rec {
-     xmltodict
-   ];
- 
--  disabledTests = [
--    # mock time 10800s (3h) vs 43200s (12h)
--    "test_subscription_reconnection_handler_renews_and_starts"
+-  pythonRelaxDeps = [
+-    "regex"
 -  ];
 -
-   pythonImportsCheck = [ "hass_nabucasa" ];
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytestCheckHook
+@@ -42,7 +38,7 @@ buildPythonPackage rec {
+   ];
  
-   meta = with lib; {
+   meta = {
+-    description = "A small sentence splitter for text streams";
++    description = "Small sentence splitter for text streams";
+     homepage = "https://github.com/OHF-Voice/sentence-stream";
+     changelog = "https://github.com/OHF-Voice/sentence-stream/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
