@@ -1,39 +1,60 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledfx: 2.0.111 -> 2.1.0
-Date: Wed, 29 Oct 2025 00:29:47 +0000
-Message-ID: <456585.c3459177911@nixpkgs.nixlore.dev>
-In-Reply-To: <456585@nixpkgs.nixlore.dev>
-References: <456585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ciscoPacketTracer{7,8}: mark as vulnerable
+Date: Wed, 29 Oct 2025 00:31:09 +0000
+Message-ID: <456622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456585#issuecomment-3459177911
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456622
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes https://github.com/NixOS/nixpkgs/pull/452755#issuecomment-3415698028.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This library can be seen in the fixup phase, it's coming from the .deb src:
+```
+ciscoPacketTracer8-unwrapped> shrinking /nix/store/3fwc2x69d0xgdxjmiqvfi8nvmwaj2ag7-ciscoPacketTracer8-unwrapped/opt/pt/bin/libQt5WebEngineCore.so.5
+ciscoPacketTracer8-unwrapped> shrinking /nix/store/3fwc2x69d0xgdxjmiqvfi8nvmwaj2ag7-ciscoPacketTracer8-unwrapped/opt/pt/bin/libQt5WebEngineWidgets.so.5
+```
+## Things done
 
-Command: `nixpkgs-review pr 456585`
-Commit: [`e1426a5d767d8dcea3a258c9c0c8521a60d036d8`](https://github.com/NixOS/nixpkgs/commit/e1426a5d767d8dcea3a258c9c0c8521a60d036d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1426a5d767d8dcea3a258c9c0c8521a60d036d8..pull/456585/head))
-Merge: [`2380049906891029bbc23dcfcca5ac528052cd7d`](https://github.com/NixOS/nixpkgs/commit/2380049906891029bbc23dcfcca5ac528052cd7d)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18893145370
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- ledfx
-- ledfx.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ledfx
-- ledfx.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/456622
+base-commit: 1c3d5f4e01f0b18b508be644d9d6a196fb7ed1f5
