@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python-aliases: cleanup and keep sorted
-Date: Wed, 29 Oct 2025 12:10:32 +0000
-Message-ID: <456439.merged.1761739832@nixpkgs.nixlore.dev>
-In-Reply-To: <456439@nixpkgs.nixlore.dev>
-References: <456439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic: disable libcosmicAppHook includeSettings by default
+Date: Wed, 29 Oct 2025 12:13:33 +0000
+Message-ID: <456211.c3461200370@nixpkgs.nixlore.dev>
+In-Reply-To: <456211@nixpkgs.nixlore.dev>
+References: <456211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456439
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456211#issuecomment-3461200370
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c3e5911dd59ed82bf2f5e7145b146ef9fbf85c8.
+@kajusnau @HeitorAugustoLN 
+Has a good approach in  #456711 to keep the theme from settings.
