@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic: disable libcosmicAppHook includeSettings by default
-Date: Wed, 29 Oct 2025 10:21:44 +0000
-Message-ID: <456211.c3460761070@nixpkgs.nixlore.dev>
-In-Reply-To: <456211@nixpkgs.nixlore.dev>
-References: <456211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/facter: fix conflict with `readOnlyPkgs`
+Date: Wed, 29 Oct 2025 10:25:46 +0000
+Message-ID: <456076.c3460779020@nixpkgs.nixlore.dev>
+In-Reply-To: <456076@nixpkgs.nixlore.dev>
+References: <456076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456211#issuecomment-3460761070
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456076#issuecomment-3460779020
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given what @a-kenji said it sounds like maybe the default libcosmicAppHook just doesn't need cosmic-settings in it.
+@railwhale let me know if you hit a wall and need help.
