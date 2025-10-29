@@ -1,78 +1,55 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "mmfallacy" <mmfallacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib/modules: attribute set lazyness differs from language
-Date: Wed, 29 Oct 2025 13:37:17 +0000
-Message-ID: <456724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.maple-nvim: init at 2025-08-02
+Date: Wed, 29 Oct 2025 13:39:12 +0000
+Message-ID: <456725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456724
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456725
+X-GitHub-Login: mmfallacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Errors are contained in the attribute name while the nix language is lazy in terms of attribute values.
-I don't really understand why the module system (by design) eagerly needs to evaluate the value.
+Add [maple.nvim](https://github.com/forest-nvim/maple.nvim). Maple.nvim is a notes plugin for Neovim which allows you to have global, and project based notes directly in Neovim
 
-Because that means one cannot access the parent, if there is an error in a child, even if the child itself could defer throwing via native attribute-value lazyness.
+## Things done
 
-Minimal reproducer
-```nix
-evalModules {
-        modules = [
-          {
-            options.foo = mkOption {  };
-          }
-        ];
-      };
-```
-Expected behavior:
-```nix
-# eval.config
-{
-  foo = <Error: The option `foo' was accessed but has no value defined. Try setting the option>
-}
-```
-Actual behavior
+- Built on platform:
+  - [/] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Instead of just the *attribute-value* it seems the module system adds the error to the `name` of the attribute
-```nix
-# eval.config
-<Error: The option `foo' was accessed but has no value defined. Try setting the option>
-```
-### Here are my notes, how the error propagates
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-`mergedValue` contains the error from `mergeDefinitions`  which propagates to config as follows:
-```nix
-# mergeDefinitions 
-mergedValue =
-      if isDefined then
-        # .... elided
-      else
-        throw
-          "The option `${showOption loc}' was accessed but has no value defined. Try setting the option.";
-```
-```nix
-# evalOptionValue (simplified)
-option.value = addErrorContext "while evaluating the option `${showOption loc}':" mergedValue;
-```
-```nix
-# top-level
-config = mapAttrsRecursiveCond (v: !isOption v) (_: v: v.value) options;
-```
-```
-mapAttrsRecursiveCond =
-    cond: f: set:
-    let
-      recurse =
-        path:
-        mapAttrs (
-          name: value:
-          # <- isAttrs value is eagerly checked !!
-          if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
-        );
-    in
-    recurse [ ] set;
-``
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/456724
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456725
+base-commit: 8fa7158775504a9692727603bf4328657de9b9e2
