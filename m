@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 141.0.7390.122 -> 142.0.7444.59
+Subject: [PATCH 1/1] pdm: 2.26.0 -> 2.26.1
 Date: Wed, 29 Oct 2025 21:13:10 +0000
-Message-ID: <456731.c3464068380@nixpkgs.nixlore.dev>
-In-Reply-To: <456731@nixpkgs.nixlore.dev>
-References: <456731@nixpkgs.nixlore.dev>
+Message-ID: <456818.patch.6f0eab3f4e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <456818@nixpkgs.nixlore.dev>
+References: <456818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456731#issuecomment-3464068380
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456818/commits/6f0eab3f4e8a900e9feb20c5d36c38261c7157e2
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+---
+ pkgs/by-name/pd/pdm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-456731-to-release-25.05 origin/release-25.05
-cd .worktree/backport-456731-to-release-25.05
-git switch --create backport-456731-to-release-25.05
-git cherry-pick -x 94c9beebbfa424a327c2ffdc0205c8d7914dcf32
-```
+diff --git a/pkgs/by-name/pd/pdm/package.nix b/pkgs/by-name/pd/pdm/package.nix
+index 2cbbbca78b31..c5270506f9e4 100644
+--- a/pkgs/by-name/pd/pdm/package.nix
++++ b/pkgs/by-name/pd/pdm/package.nix
+@@ -30,7 +30,7 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "pdm";
+-  version = "2.26.0";
++  version = "2.26.1";
+   pyproject = true;
+ 
+   disabled = python.pkgs.pythonOlder "3.8";
+@@ -39,7 +39,7 @@ python.pkgs.buildPythonApplication rec {
+     owner = "pdm-project";
+     repo = "pdm";
+     tag = version;
+-    hash = "sha256-Ici9XFUgtlk5yBYckZGE64KFUvA0UdX+9wo7CfaRrLI=";
++    hash = "sha256-ObBZoX5RwO7cf0zzOQ0aTWklq/Zzgh0DFLM9qxZHk8I=";
+   };
+ 
+   pythonRelaxDeps = [ "hishel" ];
