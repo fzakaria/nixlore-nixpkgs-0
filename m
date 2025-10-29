@@ -1,19 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdxgen: 11.0.3 -> 11.10.0
-Date: Wed, 29 Oct 2025 00:24:30 +0000
-Message-ID: <456196.r3391310197@nixpkgs.nixlore.dev>
-In-Reply-To: <456196@nixpkgs.nixlore.dev>
-References: <456196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-10-20 -> 11.7-unstable-2025-10-26
+Date: Wed, 29 Oct 2025 00:25:20 +0000
+Message-ID: <456075.merged.1761697520@nixpkgs.nixlore.dev>
+In-Reply-To: <456075@nixpkgs.nixlore.dev>
+References: <456075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456196#pullrequestreview-3391310197
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456075
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+Merged into master as 572e18622500d4c9f4f7e8b00d042cd42dfe83b6.
