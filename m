@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpm2-pkcs11: 1.9.1 -> 1.9.2
-Date: Wed, 29 Oct 2025 06:54:44 +0000
-Message-ID: <456668.c3460094285@nixpkgs.nixlore.dev>
-In-Reply-To: <456668@nixpkgs.nixlore.dev>
-References: <456668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: use correct package for user namespace support
+Date: Wed, 29 Oct 2025 07:14:51 +0000
+Message-ID: <456568.r3391960442@nixpkgs.nixlore.dev>
+In-Reply-To: <456568@nixpkgs.nixlore.dev>
+References: <456568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456668#issuecomment-3460094285
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456568#pullrequestreview-3391960442
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tpm2-software/tpm2-pkcs11/releases/tag/1.9.2
+Approved.
 
-Backport to fix a memory leak and other bugs.
+Reviewed-by: frederictobiasc <frederictobiasc@users.noreply.github.com>
