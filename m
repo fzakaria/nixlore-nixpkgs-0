@@ -1,19 +1,15 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "mochienya" <mochienya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] systemdgenie: 0.99.0 -> 0.99.0-unstable-2025-10-11
-Date: Wed, 29 Oct 2025 02:33:28 +0000
-Message-ID: <451085.r3391480439@nixpkgs.nixlore.dev>
-In-Reply-To: <451085@nixpkgs.nixlore.dev>
-References: <451085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add mochienya
+Date: Wed, 29 Oct 2025 03:00:46 +0000
+Message-ID: <451372.c3459431162@nixpkgs.nixlore.dev>
+In-Reply-To: <451372@nixpkgs.nixlore.dev>
+References: <451372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451085#pullrequestreview-3391480439
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451372#issuecomment-3459431162
+X-GitHub-Login: mochienya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: HHR2020 <HHR2020@users.noreply.github.com>
+Having some troubles getting git to do what I want, still working on it
