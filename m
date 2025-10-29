@@ -1,153 +1,126 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] aitrack: migrate to pkgs/by-name
-Date: Wed, 29 Oct 2025 03:11:57 +0000
-Message-ID: <456661.patch.3e5c72a676d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] qtrvsim: migrate to pkgs/by-name
+Date: Wed, 29 Oct 2025 03:11:58 +0000
+Message-ID: <456661.patch.6ccdbd9acc0d@nixpkgs.nixlore.dev>
 In-Reply-To: <456661@nixpkgs.nixlore.dev>
 References: <456661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456661/commits/3e5c72a676d3131b5f9b43409012222170d00af6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456661/commits/6ccdbd9acc0dd312b552e997c0579d37bc7655b7
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/aitrack/default.nix | 54 ----------------------
- pkgs/by-name/ai/aitrack/package.nix        | 52 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 52 insertions(+), 56 deletions(-)
- delete mode 100644 pkgs/applications/misc/aitrack/default.nix
- create mode 100644 pkgs/by-name/ai/aitrack/package.nix
+ .../computer-architecture/qtrvsim/default.nix | 40 -------------------
+ pkgs/by-name/qt/qtrvsim/package.nix           | 39 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 39 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/science/computer-architecture/qtrvsim/default.nix
+ create mode 100644 pkgs/by-name/qt/qtrvsim/package.nix
 
-diff --git a/pkgs/applications/misc/aitrack/default.nix b/pkgs/applications/misc/aitrack/default.nix
+diff --git a/pkgs/applications/science/computer-architecture/qtrvsim/default.nix b/pkgs/applications/science/computer-architecture/qtrvsim/default.nix
 deleted file mode 100644
-index 7fa8e8e9d610..000000000000
---- a/pkgs/applications/misc/aitrack/default.nix
+index 19e76f532765..000000000000
+--- a/pkgs/applications/science/computer-architecture/qtrvsim/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
--  stdenv,
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  pkg-config,
--  qmake,
+-  cmake,
 -  wrapQtAppsHook,
--  opencv,
--  spdlog,
--  onnxruntime,
--  qtx11extras,
+-  qtbase,
 -}:
--stdenv.mkDerivation {
--  pname = "aitrack";
--  version = "0.6.5";
+-
+-stdenv.mkDerivation rec {
+-  pname = "QtRVSim";
+-  version = "0.9.8";
 -
 -  src = fetchFromGitHub {
--    owner = "mdk97";
--    repo = "aitrack-linux";
--    rev = "00bcca9b685abf3a19e4eab653198ca2b1895ae4";
--    sha256 = "sha256-pPvYVLUPYdjtJKdxqZI+JN7OZ4xw9gZ3baYTnJUSTGE=";
+-    owner = "cvut";
+-    repo = "qtrvsim";
+-    tag = "v${version}";
+-    sha256 = "sha256-+EpPDA2+mBTdQjq6i9TN11yeXqvJA28JtmdNihM1a/U=";
 -  };
 -
 -  nativeBuildInputs = [
--    pkg-config
--    qmake
+-    cmake
 -    wrapQtAppsHook
 -  ];
 -
--  buildInputs = [
--    opencv
--    spdlog
--    qtx11extras
--    onnxruntime
--  ];
--
--  postPatch = ''
--    substituteInPlace Client/src/Main.cpp \
--      --replace "/usr/share/" "$out/share/"
--  '';
--
--  postInstall = ''
--    install -Dt $out/bin aitrack
--    install -Dt $out/share/aitrack/models models/*
--  '';
+-  buildInputs = [ qtbase ];
 -
 -  meta = with lib; {
--    description = "6DoF Head tracking software";
--    mainProgram = "aitrack";
--    maintainers = with maintainers; [ ck3d ];
--    platforms = platforms.linux;
--    license = licenses.mit;
+-    description = "RISC-V CPU simulator for education purposes";
+-    longDescription = ''
+-      RISC-V CPU simulator for education purposes with pipeline and cache visualization.
+-      Developed at FEE CTU for computer architecture classes.
+-    '';
+-    homepage = "https://github.com/cvut/qtrvsim";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ jdupak ];
+-    mainProgram = "qtrvsim_gui";
 -  };
 -}
-diff --git a/pkgs/by-name/ai/aitrack/package.nix b/pkgs/by-name/ai/aitrack/package.nix
+diff --git a/pkgs/by-name/qt/qtrvsim/package.nix b/pkgs/by-name/qt/qtrvsim/package.nix
 new file mode 100644
-index 000000000000..75543c9ffa9f
+index 000000000000..52f3379e2057
 --- /dev/null
-+++ b/pkgs/by-name/ai/aitrack/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/qt/qtrvsim/package.nix
+@@ -0,0 +1,39 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  pkg-config,
-+  opencv,
-+  spdlog,
-+  onnxruntime,
++  cmake,
 +  libsForQt5,
 +}:
-+stdenv.mkDerivation {
-+  pname = "aitrack";
-+  version = "0.6.5";
++
++stdenv.mkDerivation rec {
++  pname = "QtRVSim";
++  version = "0.9.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "mdk97";
-+    repo = "aitrack-linux";
-+    rev = "00bcca9b685abf3a19e4eab653198ca2b1895ae4";
-+    sha256 = "sha256-pPvYVLUPYdjtJKdxqZI+JN7OZ4xw9gZ3baYTnJUSTGE=";
++    owner = "cvut";
++    repo = "qtrvsim";
++    tag = "v${version}";
++    sha256 = "sha256-+EpPDA2+mBTdQjq6i9TN11yeXqvJA28JtmdNihM1a/U=";
 +  };
 +
 +  nativeBuildInputs = [
-+    pkg-config
-+    libsForQt5.qmake
++    cmake
 +    libsForQt5.wrapQtAppsHook
 +  ];
 +
-+  buildInputs = [
-+    opencv
-+    spdlog
-+    libsForQt5.qtx11extras
-+    onnxruntime
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Client/src/Main.cpp \
-+      --replace "/usr/share/" "$out/share/"
-+  '';
-+
-+  postInstall = ''
-+    install -Dt $out/bin aitrack
-+    install -Dt $out/share/aitrack/models models/*
-+  '';
++  buildInputs = [ libsForQt5.qtbase ];
 +
 +  meta = with lib; {
-+    description = "6DoF Head tracking software";
-+    mainProgram = "aitrack";
-+    maintainers = with maintainers; [ ck3d ];
-+    platforms = platforms.linux;
-+    license = licenses.mit;
++    description = "RISC-V CPU simulator for education purposes";
++    longDescription = ''
++      RISC-V CPU simulator for education purposes with pipeline and cache visualization.
++      Developed at FEE CTU for computer architecture classes.
++    '';
++    homepage = "https://github.com/cvut/qtrvsim";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = with maintainers; [ jdupak ];
++    mainProgram = "qtrvsim_gui";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e163d061a653..636f1331465a 100644
+index 636f1331465a..e8213ae1a10f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14631,8 +14631,6 @@ with pkgs;
+@@ -14374,8 +14374,6 @@ with pkgs;
  
-   swift-corelibs-libdispatch = swiftPackages.Dispatch;
+   qmake2cmake = python3Packages.callPackage ../tools/misc/qmake2cmake { };
  
--  aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
+-  qtrvsim = libsForQt5.callPackage ../applications/science/computer-architecture/qtrvsim { };
 -
-   tidal-dl = python3Packages.callPackage ../tools/audio/tidal-dl { };
- 
-   duden = python3Packages.toPythonApplication python3Packages.duden;
+   sail-riscv = callPackage ../applications/virtualization/sail-riscv {
+     inherit (ocamlPackages) sail;
+   };
