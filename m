@@ -1,21 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/desktopManager/weston
-Date: Wed, 29 Oct 2025 10:20:14 +0000
-Message-ID: <456680.c3460754315@nixpkgs.nixlore.dev>
-In-Reply-To: <456680@nixpkgs.nixlore.dev>
-References: <456680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-21 -> GE-Proton10-23
+Date: Wed, 29 Oct 2025 10:21:06 +0000
+Message-ID: <456592.r3392585837@nixpkgs.nixlore.dev>
+In-Reply-To: <456592@nixpkgs.nixlore.dev>
+References: <456592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456680#issuecomment-3460754315
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456592#pullrequestreview-3392585837
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What you want for tests might be quite different from what a general
-purpose Weston module would be.  Here's a test I have that uses Weston:
+Approved.
 
-https://spectrum-os.org/git/spectrum/tree/release/checks/wayland/default.nix
-
-For example, in this test I have no need for a display manager — Weston
-just starts immediately as root.
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
