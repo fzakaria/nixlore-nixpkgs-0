@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] necesse-server: 1.0.1-20510020 -> 1.0.2-20563267
-Date: Wed, 29 Oct 2025 20:17:45 +0000
-Message-ID: <456791.closed.1761769065@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 20:17:47 +0000
+Message-ID: <456791.reopened.1761769067@nixpkgs.nixlore.dev>
 In-Reply-To: <456791@nixpkgs.nixlore.dev>
 References: <456791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
