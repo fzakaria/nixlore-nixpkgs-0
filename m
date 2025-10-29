@@ -1,27 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lerobot: 0.3.3 -> 0.4.0
-Date: Wed, 29 Oct 2025 09:16:19 +0000
-Message-ID: <456566.rc2472247385@nixpkgs.nixlore.dev>
-In-Reply-To: <456566@nixpkgs.nixlore.dev>
-References: <456566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igv: 2.19.6 -> 2.19.7
+Date: Wed, 29 Oct 2025 09:17:36 +0000
+Message-ID: <456631.c3460520144@nixpkgs.nixlore.dev>
+In-Reply-To: <456631@nixpkgs.nixlore.dev>
+References: <456631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456566#discussion_r2472247385
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456631#issuecomment-3460520144
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +  dontUseCmakeConfigure = true;
-> +
-> +  dependencies = [
-> +    torch
-> +  ];
-> +
-> +  env = {
-> +    # TODO (@GaetanLepage) I'm not sure which license we are supposedly violating here.
-
-hmm, what do we need to resolve this ?
+@NixOS/nixpkgs-merge-bot merge
