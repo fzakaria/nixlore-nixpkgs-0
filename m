@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.9.8 -> 1.9.9
-Date: Wed, 29 Oct 2025 02:07:31 +0000
-Message-ID: <456630.c3459331266@nixpkgs.nixlore.dev>
-In-Reply-To: <456630@nixpkgs.nixlore.dev>
-References: <456630@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.mingwW64.libxcb
+Date: Wed, 29 Oct 2025 02:08:30 +0000
+Message-ID: <456644.c3459332746@nixpkgs.nixlore.dev>
+In-Reply-To: <456644@nixpkgs.nixlore.dev>
+References: <456644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456630#issuecomment-3459331266
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456644#issuecomment-3459332746
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+FWIW this skips over the warning:
+
+```nix
+  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-incompatible-pointer-types" ];
+```
