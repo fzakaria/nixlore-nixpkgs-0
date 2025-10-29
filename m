@@ -1,8 +1,8 @@
 From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.9 -> 3.3.10
-Date: Wed, 29 Oct 2025 21:45:53 +0000
-Message-ID: <456793.closed.1761774353@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 21:45:57 +0000
+Message-ID: <456793.reopened.1761774357@nixpkgs.nixlore.dev>
 In-Reply-To: <456793@nixpkgs.nixlore.dev>
 References: <456793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
