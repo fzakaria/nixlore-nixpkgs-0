@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.209.6 -> 0.209.7
-Date: Wed, 29 Oct 2025 09:27:54 +0000
-Message-ID: <456639.merged.1761730074@nixpkgs.nixlore.dev>
-In-Reply-To: <456639@nixpkgs.nixlore.dev>
-References: <456639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.mingwW64.libxcb: fix build
+Date: Wed, 29 Oct 2025 09:32:52 +0000
+Message-ID: <456656.r3392399043@nixpkgs.nixlore.dev>
+In-Reply-To: <456656@nixpkgs.nixlore.dev>
+References: <456656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456639
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456656#pullrequestreview-3392399043
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc5b44588f0934334410430bc00c9d401ade0311.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
