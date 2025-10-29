@@ -1,36 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
-Date: Wed, 29 Oct 2025 06:48:39 +0000
-Message-ID: <456583.rc2471907311@nixpkgs.nixlore.dev>
-In-Reply-To: <456583.patch.5f4796e60ee1@nixpkgs.nixlore.dev>
-References: <456583@nixpkgs.nixlore.dev> <456583.patch.5f4796e60ee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] mysql80: 8.0.43 -> 8.0.44, mysql84: 8.4.6 -> 8.4.7
+Date: Wed, 29 Oct 2025 06:49:21 +0000
+Message-ID: <456674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583#discussion_r2471907311
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-shimeji/package.nix b/pkgs/by-name/wl/wl-shimeji/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    let
-> +      python = python3.withPackages (ps: with ps; [ pillow ]);
-> +    in
-> +    ''
-> +      DESTDIR=$out PREFIX="" make install
-> +      mkdir -p $dev
-> +      mv $out/include $dev
-> +      cat <<EOF > $out/share/systemd/user/wl_shimeji.service
+Bot-based backport to `release-25.05`, triggered by a label in #454338.
 
-```suggestion
-  postInstall =
-    let
-      python = python3.withPackages (ps: with ps; [ pillow ]);
-    in
-    ''
-      cat <<EOF > $out/share/systemd/user/wl_shimeji.service
-```
-1. `installPhase` already runs `make install` by default, except with more flags (if you need to customize them, use `installFlags`), this snippet belongs to `postInstall`
-2. `mkDerivation` can handle .dev and .lib outputs automagically
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456674
+base-commit: 1f12c8011e59aca25db5cbf000735089a51874ea
