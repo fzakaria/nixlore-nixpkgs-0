@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: add maintainer iedame
-Date: Wed, 29 Oct 2025 20:47:00 +0000
-Message-ID: <455123.r3396159273@nixpkgs.nixlore.dev>
-In-Reply-To: <455123@nixpkgs.nixlore.dev>
-References: <455123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] djv: 2.0.8-unstable-2021-07-31 -> 3.1.1
+Date: Wed, 29 Oct 2025 21:15:34 +0000
+Message-ID: <455551.c3464080866@nixpkgs.nixlore.dev>
+In-Reply-To: <455551@nixpkgs.nixlore.dev>
+References: <455551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455123#pullrequestreview-3396159273
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455551#issuecomment-3464080866
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Git conflict.
