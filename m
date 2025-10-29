@@ -1,17 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 6821 -> 6869
-Date: Wed, 29 Oct 2025 00:03:31 +0000
-Message-ID: <456619.r3391277148@nixpkgs.nixlore.dev>
-In-Reply-To: <456619@nixpkgs.nixlore.dev>
-References: <456619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: hardcode meta.description to a string
+Date: Wed, 29 Oct 2025 00:05:53 +0000
+Message-ID: <456618.r3391281387@nixpkgs.nixlore.dev>
+In-Reply-To: <456618@nixpkgs.nixlore.dev>
+References: <456618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456619#pullrequestreview-3391277148
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456618#pullrequestreview-3391281387
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Pull Request Overview
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Copilot reviewed 25 out of 25 changed files in this pull request and generated no new comments.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
