@@ -1,55 +1,43 @@
-From: "lajp" <lajp@users.noreply.github.com>
+From: =?utf-8?q?Luukas_P=C3=B6rtfors?= <lajp@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: remove icewm taskbar
-Date: Wed, 29 Oct 2025 15:47:25 +0000
-Message-ID: <456757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: remove icewm taskbar
+Date: Wed, 29 Oct 2025 15:47:26 +0000
+Message-ID: <456757.patch.3dbb5b9eb649@nixpkgs.nixlore.dev>
+In-Reply-To: <456757@nixpkgs.nixlore.dev>
+References: <456757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456757/commits/3dbb5b9eb6494736886b04ad2a8b9d20415d9dc1
 X-GitHub-Login: lajp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Disabled iceWM task bar in x11 common tests. The bar contains utilization graphs and a clock, which makes screen shot outputs non-deterministic
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Matias Zwinger <matias@zwinger.fi>
 ---
+ nixos/tests/common/x11.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456757
-base-commit: ddf56acbeb53825b79b82c13a657806774bfd137
+diff --git a/nixos/tests/common/x11.nix b/nixos/tests/common/x11.nix
+index 3d4b2fb71105..16bdbfa7ae24 100644
+--- a/nixos/tests/common/x11.nix
++++ b/nixos/tests/common/x11.nix
+@@ -15,8 +15,15 @@
+   services.displayManager.defaultSession = lib.mkDefault "none+icewm";
+   services.xserver.windowManager.icewm.enable = true;
+ 
+-  # Help with OCR
+-  environment.etc."icewm/theme".text = ''
+-    Theme="gtk2/default.theme"
+-  '';
++  environment.etc = {
++    # Help with OCR
++    "icewm/theme".text = ''
++      Theme="gtk2/default.theme"
++    '';
++    # Remove task bar to avoid non-determinism
++    "icewm/preferences".text = ''
++      ShowTaskBar=0
++    '';
++  };
++
+ }
