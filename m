@@ -1,15 +1,20 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readest: 0.9.88 -> 0.9.91
-Date: Wed, 29 Oct 2025 16:07:16 +0000
-Message-ID: <456423.c3462484247@nixpkgs.nixlore.dev>
-In-Reply-To: <456423@nixpkgs.nixlore.dev>
-References: <456423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add CUDA changes to 25.11 release notes
+Date: Wed, 29 Oct 2025 16:12:08 +0000
+Message-ID: <456510.c3462507948@nixpkgs.nixlore.dev>
+In-Reply-To: <456510@nixpkgs.nixlore.dev>
+References: <456510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456423#issuecomment-3462484247
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456510#issuecomment-3462507948
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changelog pop-up on open still shows 0.9.90 for me. However, about shows 0.9.91.
+> but when providing config.nixpkgs.config to a NixOS configuration we only get recursive attribute set updates (
+>
+> https://github.com/NixOS/nixpkgs/blob/095db24086fe02173d26755777bf1748c80fbc6c/nixos/modules/misc/nixpkgs.nix#L44
+> so it's last entry wins.
+
+😩 😩 😩 god yes true
