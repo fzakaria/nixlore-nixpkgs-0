@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdjson: 4.0.7 -> 4.1.0
-Date: Wed, 29 Oct 2025 00:10:50 +0000
-Message-ID: <456399.merged.1761696650@nixpkgs.nixlore.dev>
-In-Reply-To: <456399@nixpkgs.nixlore.dev>
-References: <456399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python313Packages.paddlepaddle: 3.0.0 -> 3.2.0
+Date: Wed, 29 Oct 2025 00:15:04 +0000
+Message-ID: <456329.rc2471411234@nixpkgs.nixlore.dev>
+In-Reply-To: <456329.rc2471384165@nixpkgs.nixlore.dev>
+References: <456329@nixpkgs.nixlore.dev> <456329.rc2471384165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456399
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456329#discussion_r2471411234
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64f174a74b6591145d772d941170acb1893c1829.
+> diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
+> @@ -75,40 +84,47 @@ buildPythonPackage {
+> [...]
+> +      ''
+> +    )
+> +    + ''
+> +      substituteInPlace $out/bin/paddle \
+> +        --replace-fail "/bin/bash" "${lib.getExe bash}" \
+> +        --replace-fail "python -"  "${lib.getExe (python.withPackages (ps: with ps; [ distutils ]))} -"
+> +      sed -i '/# Check python lib installed or not./,/^fi$/d' $out/bin/paddle
+> +      sed -i 's/^INSTALLED_VERSION=.*/INSTALLED_VERSION="3.2.0"/' $out/bin/paddle
+
+--replace-fail doesn't seem to work, INSTALLED_VERSION= appears twice
