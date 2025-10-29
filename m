@@ -1,32 +1,61 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.triton: 3.4.0 -> 3.5.0
-Date: Wed, 29 Oct 2025 13:34:03 +0000
-Message-ID: <455822.c3461553912@nixpkgs.nixlore.dev>
-In-Reply-To: <455822@nixpkgs.nixlore.dev>
-References: <455822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {pev,readpe}: pev 0-unstable-2020-05-23 -> readpe 0.85.1
+Date: Wed, 29 Oct 2025 14:08:08 +0000
+Message-ID: <455657.c3461738373@nixpkgs.nixlore.dev>
+In-Reply-To: <455657@nixpkgs.nixlore.dev>
+References: <455657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455822#issuecomment-3461553912
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455657#issuecomment-3461738373
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SomeoneSerge any idea how to build `lld` from `triton-llvm`? It is required here: https://github.com/triton-lang/triton/blob/c3c476f357f1e9768ea4e45aa5c17528449ab9ef/third_party/amd/CMakeLists.txt#L6
+## `nixpkgs-review` result
 
-Currently fails because of the mismatched `lld` (coming from the main `llvmPackages`) and `llvm` (i.e. `triton-llvm`):
-```
-CMake Error at /nix/store/7mim0xq6y45jvjiqy21wg2mbkj7lj8fs-lld-21.1.2-dev/lib/cmake/lld/LLDConfig.cmake:7 (find_package):
-  Could not find a configuration file for package "LLVM" that exactly matches
-  requested version "21.1.2".
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-  The following configuration files were considered but not accepted:
+Command: `nixpkgs-review pr 455657`
+Commit: [`c907edd80c89bb517a352ef6eb5e8b93c8fc9230`](https://github.com/NixOS/nixpkgs/commit/c907edd80c89bb517a352ef6eb5e8b93c8fc9230) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c907edd80c89bb517a352ef6eb5e8b93c8fc9230..pull/455657/head))
+Merge: [`108140b06146fe2aa1801f51ada456681099ba5a`](https://github.com/NixOS/nixpkgs/commit/108140b06146fe2aa1801f51ada456681099ba5a)
 
-    /nix/store/qvfvimzav3wsjhx218bfsrzcy5gyzndl-triton-llvm-22.0.0-unstable-2025-07-15/lib/cmake/llvm/LLVMConfig.cmake, version: 22.0.0git
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908892937
 
-Call Stack (most recent call first):
-  third_party/amd/CMakeLists.txt:6 (find_package)
+---
+### `x86_64-linux`
 
+  :fast_forward: 1 package blacklisted:
 
--- Configuring incomplete, errors occurred!
-```
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- readpe
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- readpe
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
