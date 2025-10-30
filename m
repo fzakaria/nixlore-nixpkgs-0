@@ -1,15 +1,18 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "pfmephisto" <pfmephisto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 141.0.7390.122 -> 142.0.7444.59
-Date: Thu, 30 Oct 2025 08:28:41 +0000
-Message-ID: <456822.merged.1761812921@nixpkgs.nixlore.dev>
-In-Reply-To: <456822@nixpkgs.nixlore.dev>
-References: <456822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorch: init at 2.9.0
+Date: Thu, 30 Oct 2025 08:30:18 +0000
+Message-ID: <456693.c3466644100@nixpkgs.nixlore.dev>
+In-Reply-To: <456693@nixpkgs.nixlore.dev>
+References: <456693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456822
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456693#issuecomment-3466644100
+X-GitHub-Login: pfmephisto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d08460f3fa30df2e597bf6ed3c73aa77928dc703.
+> Squash all your commits into one, new packages are supposed to be added in one go (also, why not add yourself as a maintainer?)
+
+Yes I am gonna squash everything when I take it out of draft status. Was just hoping on getting feedback by sharing it early.
+I'm happy to add my self as maintainer though I'm not sure I'm the best person for it, but I can learn on the job :stuck_out_tongue_winking_eye:
