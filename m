@@ -1,15 +1,17 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta: de-dupe maintainers list
-Date: Thu, 30 Oct 2025 22:30:05 +0000
-Message-ID: <456956.c3470484868@nixpkgs.nixlore.dev>
-In-Reply-To: <456956@nixpkgs.nixlore.dev>
-References: <456956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.linode-api: 5.37.0 -> 5.38.0
+Date: Thu, 30 Oct 2025 22:30:10 +0000
+Message-ID: <457047.r3401872785@nixpkgs.nixlore.dev>
+In-Reply-To: <457047@nixpkgs.nixlore.dev>
+References: <457047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456956#issuecomment-3470484868
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457047#pullrequestreview-3401872785
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some prior art on the perils of `lib.unique`: https://github.com/NixOS/nixpkgs/pull/410782.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
