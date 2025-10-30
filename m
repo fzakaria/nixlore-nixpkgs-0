@@ -1,38 +1,59 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/pr: retry for 422 in prepare
-Date: Thu, 30 Oct 2025 12:23:08 +0000
-Message-ID: <456980.patch.089a29e00f34@nixpkgs.nixlore.dev>
-In-Reply-To: <456980@nixpkgs.nixlore.dev>
-References: <456980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] rcu: 4.0.29 -> 4.0.30
+Date: Thu, 30 Oct 2025 12:29:32 +0000
+Message-ID: <456981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456980/commits/089a29e00f3462249d5db5da297eec133e82be4f
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456981
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently tried to increase retries to 3 to fix the 422 "Sorry, this
-diff is taking too long to generate" errors that appear frequently as of
-late. Little did I know that, this specific status code would not be
-retried by default. Thus, try again.
----
- .github/workflows/pr.yml | 5 +++++
- 1 file changed, 5 insertions(+)
+(cherry picked from commit 1aeb6c7b28cbe66337ab85af9408656579e8a981)
 
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 1ba548a4c44e..56017f0b4943 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -42,6 +42,11 @@ jobs:
-         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-         with:
-           retries: 3
-+          # The default for this includes code 422, which happens regularly for us when comparing commits:
-+          #   422 - Server Error: Sorry, this diff is taking too long to generate.
-+          # Listing all other values from here to effectively remove 422:
-+          #   https://github.com/octokit/plugin-retry.js/blob/9a2443746c350b3beedec35cf26e197ea318a261/src/index.ts#L14
-+          retry-exempt-status-codes: 400,401,403,404
-           script: |
-             require('./ci/github-script/prepare.js')({
-               github,
+Dropped the comment for the python3Packages pinning, since that pin doesn't exist in the stable branch.
+
+Manual backport of #456926.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456981
+base-commit: d31b0e444efa3288db62cfe0fcae9bb3a89fc3fd
