@@ -1,43 +1,57 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefer-remote-fetch: fix fetchurl eval
-Date: Thu, 30 Oct 2025 20:53:52 +0000
-Message-ID: <457086.rc2479491789@nixpkgs.nixlore.dev>
-In-Reply-To: <457086.patch.bd107d4d8fef@nixpkgs.nixlore.dev>
-References: <457086@nixpkgs.nixlore.dev> <457086.patch.bd107d4d8fef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minio: 2025-09-07T16-13-09Z -> 2025-10-15T17-29-55Z
+Date: Thu, 30 Oct 2025 20:56:55 +0000
+Message-ID: <457090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457086#discussion_r2479491789
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457090
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/prefer-remote-fetch/default.nix b/pkgs/build-support/prefer-remote-fetch/default.nix
-> @@ -22,6 +22,8 @@ self: super: {
->    fetchrepoproject = args: super.fetchrepoproject ({ preferLocalBuild = false; } // args);
->    fetchs3 = args: super.fetchs3 ({ preferLocalBuild = false; } // args);
->    fetchsvn = args: super.fetchsvn ({ preferLocalBuild = false; } // args);
-> -  fetchurl = args: super.fetchurl ({ preferLocalBuild = false; } // args);
-> +  fetchurl = args: super.fetchurl (super.lib.extends
-> +    (super.lib.toExtension { preferLocalBuild = args.preferLocalBuild or false; })
-> +    (super.lib.toFunction args));
+Security issue: https://github.com/minio/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z
 
-Sorry, I forgot to consider that `args` might be a function when writing `args.prefenLocalBuild or false`.
-It should be
+Resolves #456825
 
-```suggestion
-  fetchurl = fpArgs: super.fetchurl (super.lib.extends
-    (finalAttrs: args: { preferLocalBuild = args.preferLocalBuild or false; })
-    (super.lib.toFunction fpArgs));
-```
+## Things done
 
-Or,
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```suggestion
-  fetchurl = lib.extendMkDerivation {
-    constructDrv = previous.fetchurl;
-    extendDrvArgs = finalAttrs: args: { preferLocalBuild = args.preferLocalBuild or false; };
-  }
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-The latter handles the `__functionArgs` automatically.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457090
+base-commit: 90f7478762d1068a1cb063291d32f1aabf448aac
