@@ -1,42 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.affine-gaps: 0.2.3 -> 0.2.4
-Date: Thu, 30 Oct 2025 16:51:33 +0000
-Message-ID: <457040.patch.3ad5ed948434@nixpkgs.nixlore.dev>
-In-Reply-To: <457040@nixpkgs.nixlore.dev>
-References: <457040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librechat: v0.7.9 -> v0.8.0
+Date: Thu, 30 Oct 2025 16:54:16 +0000
+Message-ID: <457011.c3469027612@nixpkgs.nixlore.dev>
+In-Reply-To: <457011@nixpkgs.nixlore.dev>
+References: <457011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457040/commits/3ad5ed9484347f646eded224be750ab5533daccc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457011#issuecomment-3469027612
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gata-bio/affine-gaps/compare/v0.2.3...v0.2.4
+General functionality is working.
 
-Changelog: https://github.com/gata-bio/affine-gaps/releases/tag/v0.2.4
----
- pkgs/development/python-modules/affine-gaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Previously broken functionality is still broken, non blocking
 
-diff --git a/pkgs/development/python-modules/affine-gaps/default.nix b/pkgs/development/python-modules/affine-gaps/default.nix
-index ac5bce042918..a71d94b2ac93 100644
---- a/pkgs/development/python-modules/affine-gaps/default.nix
-+++ b/pkgs/development/python-modules/affine-gaps/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "affine-gaps";
--  version = "0.2.3";
-+  version = "0.2.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gata-bio";
-     repo = "affine-gaps";
-     tag = "v${version}";
--    hash = "sha256-GP6Ahp1LQYnKp9V7jDEeFsntMC9Qav5kWm+5bSldtyM=";
-+    hash = "sha256-WMH2wUqzA196FSe2TpfslQVW0PGwk7lGMRSKyfCG9rg=";
-   };
- 
-   build-system = [ hatchling ];
+`[handleAbortError] AI response error; aborting request: ENOENT: no such file or directory, open '/nix/store/g32lwdpqinksfmdqjax8bn78ynl9f1bz-librechat-0.8.0/lib/node_modules/LibreChat/client/public/images/68bec3f34a953876a97a1eb7/3eb5a9d9-ded9-479e-91d0-fef8c8a1a1da__parrot1.png'`
