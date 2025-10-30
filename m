@@ -1,15 +1,24 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rcu: 4.0.29 -> 4.0.30
-Date: Thu, 30 Oct 2025 08:21:25 +0000
-Message-ID: <456926.merged.1761812485@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 08:22:13 +0000
+Message-ID: <456926.c3466617339@nixpkgs.nixlore.dev>
 In-Reply-To: <456926@nixpkgs.nixlore.dev>
 References: <456926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456926
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456926#issuecomment-3466617339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c16d94e2063333b6fc6d0b82b5b2456e973e311e.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-456926-to-release-25.05 origin/release-25.05
+cd .worktree/backport-456926-to-release-25.05
+git switch --create backport-456926-to-release-25.05
+git cherry-pick -x 1aeb6c7b28cbe66337ab85af9408656579e8a981
+```
