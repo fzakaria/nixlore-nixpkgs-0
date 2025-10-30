@@ -1,27 +1,68 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaleido: enable tests on darwin
-Date: Thu, 30 Oct 2025 12:10:48 +0000
-Message-ID: <456269.rc2477870161@nixpkgs.nixlore.dev>
-In-Reply-To: <456269.rc2476098904@nixpkgs.nixlore.dev>
-References: <456269@nixpkgs.nixlore.dev> <456269.rc2476098904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minhtml: 0.16.4 -> 0.18.1
+Date: Thu, 30 Oct 2025 12:16:43 +0000
+Message-ID: <456236.r3399320583@nixpkgs.nixlore.dev>
+In-Reply-To: <456236@nixpkgs.nixlore.dev>
+References: <456236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456269#discussion_r2477870161
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456236#pullrequestreview-3399320583
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kaleido/tests.nix b/pkgs/development/python-modules/kaleido/tests.nix
-> @@ -1,15 +1,19 @@
-> [...]
-> -  pandas,
->    kaleido,
->  }:
->  
-> +# NOTE: This prints warnings:
-> +#     /nix/store/...-tests.py:11: DeprecationWarning:
-> +#     Support for Kaleido versions less than 1.0.0 is deprecated and will be removed after September 2025.
-> +#     Please upgrade Kaleido to version 1.0.0 or greater (`pip install 'kaleido>=1.0.0'` or `pip install 'plotly[kaleido]'`).
+Approved.
 
-Eh, this one is kind of relevant. #455432 should be merged ideally before branch-off
+LGTM 👍
+```console
+> ./minhtml-x86_64-linux/bin/minhtml --help | head
+minhtml 0.18.1
+Extremely fast and smart HTML + JS + CSS minifier
+
+USAGE:
+    minhtml [FLAGS] [OPTIONS] [inputs]...
+
+FLAGS:
+        --allow-noncompliant-unquoted-attribute-values
+            Allow unquoted attribute values in the output to contain characters prohibited by the [WHATWG
+            specification](https://html.spec.whatwg.org/multipage/syntax.html#attributes-2). These will still be parsed
+```
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456236`
+Commit: `5516393ce39a2ba847def97dc7bf23dcb27cf014`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minhtml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minhtml
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- minhtml
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- minhtml
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
