@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
-Date: Thu, 30 Oct 2025 11:46:57 +0000
-Message-ID: <456839.rc2477783893@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 11:48:40 +0000
+Message-ID: <456839.rc2477792609@nixpkgs.nixlore.dev>
 In-Reply-To: <456839.rc2477004925@nixpkgs.nixlore.dev>
 References: <456839@nixpkgs.nixlore.dev> <456839.rc2477004925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477783893
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477792609
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  ++ lib.optionals withOpenCL [
 > +    "asahi" # Apple AGX
 
-I guess that no driver in the non-OpenCL parts of the lists depend on libclc or SPIRV-LLVM-Translator, which seems to be a good indicator of OpenCL & `mesa_clc` being involved in the build?
+Wouldn't that automatically be tested by building for BE targets?
