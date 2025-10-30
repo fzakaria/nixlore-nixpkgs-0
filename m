@@ -1,15 +1,15 @@
-From: "emenel" <emenel@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cudart-12.8.90.drv
-Date: Thu, 30 Oct 2025 15:27:34 +0000
-Message-ID: <456928.c3468600407@nixpkgs.nixlore.dev>
-In-Reply-To: <456928@nixpkgs.nixlore.dev>
-References: <456928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystfel: fix cmake4 error
+Date: Thu, 30 Oct 2025 15:27:58 +0000
+Message-ID: <457017.c3468602053@nixpkgs.nixlore.dev>
+In-Reply-To: <457017@nixpkgs.nixlore.dev>
+References: <457017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456928#issuecomment-3468600407
-X-GitHub-Login: emenel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457017#issuecomment-3468602053
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker any insight as to why it's trying to build for the wrong architecture?
+sub-issue of https://github.com/NixOS/nixpkgs/issues/445447
