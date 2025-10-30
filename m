@@ -1,72 +1,76 @@
-From: "kpbaks" <kristoffer.pbs@tuta.io>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commit-lsp: init at 0.2.1
-Date: Thu, 30 Oct 2025 18:47:45 +0000
-Message-ID: <457061.patch.0fd14cf34cde@nixpkgs.nixlore.dev>
-In-Reply-To: <457061@nixpkgs.nixlore.dev>
-References: <457061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solaar: 1.1.14 -> 1.1.16
+Date: Thu, 30 Oct 2025 18:49:10 +0000
+Message-ID: <457062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457061/commits/0fd14cf34cdecc190fec0fe3fdb16a9a2821f357
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457062
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commit-lsp/package.nix | 47 ++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/co/commit-lsp/package.nix
+Supersedes #454301. The issue mentioned in that PR is fixed in 1.1.16.
 
-diff --git a/pkgs/by-name/co/commit-lsp/package.nix b/pkgs/by-name/co/commit-lsp/package.nix
-new file mode 100644
-index 000000000000..527433ff2c6a
---- /dev/null
-+++ b/pkgs/by-name/co/commit-lsp/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  rustPlatform,
-+  pkg-config,
-+  openssl,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "commit-lsp";
-+  version = "0.2.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "texel-sensei";
-+    repo = "commit-lsp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AuBojf0NGcKos7J2ACbl0LLKXsfaLbGoSvAifZPysi4=";
-+  };
-+
-+  cargoHash = "sha256-u2Ts1az7+31jv8jKsSKmhxyhu5adLIe3WUjTzgZTMh0=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "LSP Server for providing linting and autocompletion inside of git commit messages";
-+    homepage = "https://github.com/texel-sensei/commit-lsp";
-+    changelog = "https://github.com/texel-sensei/commit-lsp/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ kpbaks ];
-+    mainProgram = "commit-lsp";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+@numkem Can you test this new version? If you device still has any problem, please report it upstream.
+
+## Things done
+
+Tested GUI and various mouse configuration with my mouse. It works correctly.
+
+### `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `8aa75380985f051bb33868030bc58e5c4b7e4c08`
+
+#### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- solaar.udev (logitech-udev-rules)
+- solaar
+- solaar.dist
+
+---
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457062
+base-commit: 45ebaee5d90bab997812235564af4cf5107bde89
