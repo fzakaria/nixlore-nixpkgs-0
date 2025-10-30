@@ -1,39 +1,29 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "simaotwx" <simaotwx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bolt-launcher: 0.20.2 -> 0.20.4
-Date: Thu, 30 Oct 2025 14:51:02 +0000
-Message-ID: <457008.patch.991da65d5694@nixpkgs.nixlore.dev>
-In-Reply-To: <457008@nixpkgs.nixlore.dev>
-References: <457008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librechat: 0.7.8 -> 0.7.9
+Date: Thu, 30 Oct 2025 14:52:42 +0000
+Message-ID: <456966.c3468428687@nixpkgs.nixlore.dev>
+In-Reply-To: <456966@nixpkgs.nixlore.dev>
+References: <456966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457008/commits/991da65d5694d551881d76db368d6f709f99da84
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456966#issuecomment-3468428687
+X-GitHub-Login: simaotwx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bolt-launcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
-index 5f3752338424..9519fcf01228 100644
---- a/pkgs/by-name/bo/bolt-launcher/package.nix
-+++ b/pkgs/by-name/bo/bolt-launcher/package.nix
-@@ -40,14 +40,14 @@ in
- let
-   bolt = stdenv.mkDerivation (finalAttrs: {
-     pname = "bolt-launcher";
--    version = "0.20.2";
-+    version = "0.20.4";
- 
-     src = fetchFromGitHub {
-       owner = "AdamCake";
-       repo = "bolt";
-       tag = finalAttrs.version;
-       fetchSubmodules = true;
--      hash = "sha256-FuBxZaTKGgaCqCiBEP5d0T44V7PQ4BNWJnckucqv+Cw=";
-+      hash = "sha256-/d6+2KDUpe3gOSoGDILYQXOKBmeV1yp7iUbUQAGWC0c=";
-     };
- 
-     nativeBuildInputs = [
+> npm error Error: ENOENT: no such file or directory, rename '/nix/var/nix/builds/nix-44831-2615041524/source/node_modules/.cache/mongodb-memory-server/mongodb-macos-arm64-7.0.14.tgz.downloading' -> '/nix/var/nix/builds/nix-44831-2615041524/source/node_modules/.cache/mongodb-memory-server/mongodb-macos-arm64-7.0.14.tgz'
+> npm error     at async Object.rename (node:internal/fs/promises:786:10)
+> npm error     at async WriteStream.<anonymous> (/nix/var/nix/builds/nix-44831-2615041524/source/node_modules/mongodb-memory-server-core/lib/util/MongoBinaryDownload.js:314:21) {
+> npm error   errno: -2,
+> npm error   code: 'ENOENT',
+> npm error   syscall: 'rename',
+> npm error   path: '/nix/var/nix/builds/nix-44831-2615041524/source/node_modules/.cache/mongodb-memory-server/mongodb-macos-arm64-7.0.14.tgz.downloading',
+> npm error   dest: '/nix/var/nix/builds/nix-44831-2615041524/source/node_modules/.cache/mongodb-memory-server/mongodb-macos-arm64-7.0.14.tgz'
+> npm error }
+> npm error
+> npm error Node.js v22.20.0
+> npm error A complete log of this run can be found in: /nix/var/nix/builds/nix-44831-2615041524/cache/_logs/2025-10-30T14_48_38_637Z-debug-0.log
+
+I'm not familiar with this, but to me it looks like it's unrelated to the librechat derivation?
