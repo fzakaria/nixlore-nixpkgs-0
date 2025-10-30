@@ -1,51 +1,18 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faustfmt: init at unstable-2025-10-29
-Date: Thu, 30 Oct 2025 20:07:51 +0000
-Message-ID: <456764.c3469897679@nixpkgs.nixlore.dev>
-In-Reply-To: <456764@nixpkgs.nixlore.dev>
-References: <456764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
+Date: Thu, 30 Oct 2025 20:11:00 +0000
+Message-ID: <456583.r3401435882@nixpkgs.nixlore.dev>
+In-Reply-To: <456583@nixpkgs.nixlore.dev>
+References: <456583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456764#issuecomment-3469897679
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583#pullrequestreview-3401435882
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 456764`
-Commit: [`b59b18e022d8bbc360bfb97417349f9c72de62c1`](https://github.com/NixOS/nixpkgs/commit/b59b18e022d8bbc360bfb97417349f9c72de62c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b59b18e022d8bbc360bfb97417349f9c72de62c1..pull/456764/head))
-Merge: [`234a16f7fb7340e3494eb26eb7219955b2ea918f`](https://github.com/NixOS/nixpkgs/commit/234a16f7fb7340e3494eb26eb7219955b2ea918f)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18953362165
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- faustfmt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- faustfmt
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- faustfmt
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- faustfmt
+looks like https://github.com/NixOS/nixpkgs/pull/456583#discussion_r2472013213
+was unresolved. The rest looks ready to me :D
