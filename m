@@ -1,17 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta: de-dupe maintainers list
-Date: Thu, 30 Oct 2025 22:23:37 +0000
-Message-ID: <456956.c3470472702@nixpkgs.nixlore.dev>
-In-Reply-To: <456956@nixpkgs.nixlore.dev>
-References: <456956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ttn-client: 1.2.2 -> 1.2.3
+Date: Thu, 30 Oct 2025 22:23:41 +0000
+Message-ID: <456747.merged.1761863021@nixpkgs.nixlore.dev>
+In-Reply-To: <456747@nixpkgs.nixlore.dev>
+References: <456747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456956#issuecomment-3470472702
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456747
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IIRC unique is very slow. Not sure this will be okay for check-meta's perf constraints.
-
-Indeed, it's O(n^2). There's a better way with `builtins.groupBy`, but I'm not sure how it will work out in practice.
+Merged into master as c63cd502c9a23405d40b6d74638d752f18494ebb.
