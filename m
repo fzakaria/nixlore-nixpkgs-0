@@ -1,46 +1,44 @@
-From: "kpbaks" <kristoffer.pbs@tuta.io>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kompose: install fish shell completions
-Date: Thu, 30 Oct 2025 18:22:07 +0000
-Message-ID: <457056.patch.5a60c1b199b7@nixpkgs.nixlore.dev>
-In-Reply-To: <457056@nixpkgs.nixlore.dev>
-References: <457056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aliases: remove hacky workaround for warnings on strings
+Date: Thu, 30 Oct 2025 18:24:28 +0000
+Message-ID: <457057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457056/commits/5a60c1b199b756d633255f24a848c4a8b5c7a461
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457057
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kompose/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+This causes confusing eval errors when not using these values (here: `system`) in a string interpolation context.
 
-diff --git a/pkgs/by-name/ko/kompose/package.nix b/pkgs/by-name/ko/kompose/package.nix
-index 45e6de428110..ed23efe96c56 100644
---- a/pkgs/by-name/ko/kompose/package.nix
-+++ b/pkgs/by-name/ko/kompose/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
-@@ -33,11 +34,11 @@ buildGoModule (finalAttrs: {
- 
-   checkFlags = [ "-short" ];
- 
--  postInstall = ''
--    for shell in bash zsh; do
--      $out/bin/kompose completion $shell > kompose.$shell
--      installShellCompletion kompose.$shell
--    done
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
-+      --bash <($out/bin/${finalAttrs.meta.mainProgram} completion bash) \
-+      --zsh <($out/bin/${finalAttrs.meta.mainProgram} completion zsh) \
-+      --fish <($out/bin/${finalAttrs.meta.mainProgram} completion fish)
-   '';
- 
-   passthru.tests.version = testers.testVersion {
+The change will potentially be noisy for nix search. If we want a deprecation period for this attribute instead of just throwing immediately, we will have to accept this, at least temporarily.
+
+Fixes https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2478979686.
+
+## Things done
+
+- [x] Tested in `nix repl`. It's a string. A real string.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457057
+base-commit: 81db794e66acb4f62b3d9a9704aa766d8cb7e83b
