@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdo: 8.3.1.1 -> 8.3.2.1
-Date: Thu, 30 Oct 2025 02:31:14 +0000
-Message-ID: <456877.patch.e75c92204150@nixpkgs.nixlore.dev>
-In-Reply-To: <456877@nixpkgs.nixlore.dev>
-References: <456877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmw: 0.49.0 -> 0.50.0
+Date: Thu, 30 Oct 2025 02:37:30 +0000
+Message-ID: <456832.c3465900986@nixpkgs.nixlore.dev>
+In-Reply-To: <456832@nixpkgs.nixlore.dev>
+References: <456832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456877/commits/e75c9220415065f45772e60bb9a50e539639fd15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456832#issuecomment-3465900986
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vd/vdo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Looks like 0.50 isn't fully released yet, but it's on RC2 phase. We should wait for the full release before distributing.
 
-diff --git a/pkgs/by-name/vd/vdo/package.nix b/pkgs/by-name/vd/vdo/package.nix
-index 64860aa4202d..4f143f3a7c12 100644
---- a/pkgs/by-name/vd/vdo/package.nix
-+++ b/pkgs/by-name/vd/vdo/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vdo";
--  version = "8.3.1.1";
-+  version = "8.3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "dm-vdo";
-     repo = "vdo";
-     rev = version;
--    hash = "sha256-6oX3ngsBPhE6XsMfliWw5Qzu3UosnsIFIAFRCqckU7U=";
-+    hash = "sha256-y3u9f17jMV9dwhfJrsW/GOqszVNvPLDyETfku1t3Djo=";
-   };
- 
-   nativeBuildInputs = [
+https://forum.openmw.org/viewtopic.php?p=75412&sid=b2c3d311a530ff720c13cd298b8e016e#p75412
+
+https://github.com/user-attachments/assets/b558315d-2327-4210-a49d-723d8cb654b5
+
+Hopefully the changelog and announcement will be released soon.
