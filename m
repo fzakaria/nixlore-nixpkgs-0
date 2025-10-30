@@ -1,55 +1,77 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Matthias Riegel" <service-github@verriegelt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] path-of-building: replace with rusty-path-of-building
-Date: Thu, 30 Oct 2025 12:30:32 +0000
-Message-ID: <456983@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.dfir_ntfs: init at 1.1.19
+Date: Thu, 30 Oct 2025 12:30:33 +0000
+Message-ID: <456982.patch.274c4e7b0445@nixpkgs.nixlore.dev>
+In-Reply-To: <456982@nixpkgs.nixlore.dev>
+References: <456982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456983
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456982/commits/274c4e7b0445d56a850932bb6c18698a338f0e59
+X-GitHub-Login: Kyubai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's so. Much. Better.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/dfir_ntfs/default.nix      | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dfir_ntfs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456983
-base-commit: 4400ebeee061152ff363f6b0e0a116fab1bcff8d
+diff --git a/pkgs/development/python-modules/dfir_ntfs/default.nix b/pkgs/development/python-modules/dfir_ntfs/default.nix
+new file mode 100644
+index 000000000000..28014bd95854
+--- /dev/null
++++ b/pkgs/development/python-modules/dfir_ntfs/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "dfir-ntfs";
++  version = "1.1.19";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "msuhanov";
++    repo = "dfir_ntfs";
++    tag = finalAttrs.version;
++    hash = "sha256-iZd8qFLm77Fv8iUAB5M75u9a3SSBHqUEtZ8CPq8g7Ps=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # vsc_mount requires llfuse, which was removed from nixpkgs
++  # https://github.com/msuhanov/dfir_ntfs/issues/15
++  postInstall = ''
++    rm $out/bin/vsc_mount
++  '';
++
++  meta = {
++    description = "NTFS/FAT parser for digital forensics & incident response";
++    homepage = "https://github.com/msuhanov/dfir_ntfs";
++    changelog = "https://github.com/msuhanov/dfir_ntfs/blob/${finalAttrs.version}/ChangeLog";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ kyubai ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 224d59140f13..30fea088c27b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4436,6 +4436,8 @@ self: super: with self; {
+ 
+   dfdiskcache = callPackage ../development/python-modules/dfdiskcache { };
+ 
++  dfir-ntfs = callPackage ../development/python-modules/dfir_ntfs { };
++
+   dftd4 = callPackage ../by-name/df/dftd4/python.nix {
+     inherit (pkgs) dftd4;
+   };
