@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
-Date: Thu, 30 Oct 2025 10:57:05 +0000
-Message-ID: <456839.rc2477529810@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 10:58:33 +0000
+Message-ID: <456839.rc2477536119@nixpkgs.nixlore.dev>
 In-Reply-To: <456839.rc2477004925@nixpkgs.nixlore.dev>
 References: <456839@nixpkgs.nixlore.dev> <456839.rc2477004925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477529810
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477536119
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  ++ lib.optionals withOpenCL [
 > +    "asahi" # Apple AGX
 
-Not sure I understand how you want this to be implemented. So two options - one for disabling OpenCL-using drivers from the default drivers list, and one for just the `rusticl` thing? With both of them defaulting to`isLittleEndian`?
+What does "OpenCL using drivers" even mean here, OpenCL is an API drivers expose, they don't _use_ it.
