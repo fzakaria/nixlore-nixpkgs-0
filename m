@@ -1,45 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] impression: 3.5.1 -> 3.5.3
-Date: Thu, 30 Oct 2025 01:37:38 +0000
-Message-ID: <456868.patch.a4dfd6777ec7@nixpkgs.nixlore.dev>
-In-Reply-To: <456868@nixpkgs.nixlore.dev>
-References: <456868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ical: 11.0.0 -> 11.1.0
+Date: Thu, 30 Oct 2025 01:38:29 +0000
+Message-ID: <456866.c3465789666@nixpkgs.nixlore.dev>
+In-Reply-To: <456866@nixpkgs.nixlore.dev>
+References: <456866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456868/commits/a4dfd6777ec709a745f69caea303fc4abf2fb84c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456866#issuecomment-3465789666
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/adhami3310/Impression/-/compare/v3.5.1...v3.5.3
----
- pkgs/by-name/im/impression/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/im/impression/package.nix b/pkgs/by-name/im/impression/package.nix
-index 99144834ec56..e7a57617c2d4 100644
---- a/pkgs/by-name/im/impression/package.nix
-+++ b/pkgs/by-name/im/impression/package.nix
-@@ -24,18 +24,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "impression";
--  version = "3.5.1";
-+  version = "3.5.3";
- 
-   src = fetchFromGitLab {
-     owner = "adhami3310";
-     repo = "Impression";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xSgH1k/K52sh3qcIHWyv/WgRX9sVWZAXm+OabWbbNJo=";
-+    hash = "sha256-kS2uWYwYNdgHF5NBPqvFlkFvnv7VTTqWG5Y2g282d24=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-cBaScjnhWW9nLFdeCuW7jzlJ8qZecc0FxjpJTRZJ6Lo=";
-+    hash = "sha256-j1fSzEGgKVp5iPvU+yoXFHrG7E6HsaNWk0Ofpr0SHzQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456866`
+Commit: `56d9ee22506ddf7314bb85ade68ee0d3e40ea185`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- home-assistant-component-tests.google
+- home-assistant-component-tests.husqvarna_automower
+- home-assistant-component-tests.local_calendar
+- home-assistant-component-tests.local_todo
+- home-assistant-component-tests.rainbird
+- home-assistant-component-tests.remote_calendar
+- python312Packages.aioautomower
+- python312Packages.aioautomower.dist
+- python312Packages.gcal-sync
+- python312Packages.gcal-sync.dist
+- python312Packages.ical
+- python312Packages.ical.dist
+- python312Packages.pyrainbird
+- python312Packages.pyrainbird.dist
+- python313Packages.aioautomower
+- python313Packages.aioautomower.dist
+- python313Packages.gcal-sync
+- python313Packages.gcal-sync.dist
+- python313Packages.ical
+- python313Packages.ical.dist
+- python313Packages.pyrainbird
+- python313Packages.pyrainbird.dist
