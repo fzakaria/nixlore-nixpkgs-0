@@ -1,15 +1,17 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvtop
-Date: Thu, 30 Oct 2025 09:10:32 +0000
-Message-ID: <456940.c3466797229@nixpkgs.nixlore.dev>
-In-Reply-To: <456940@nixpkgs.nixlore.dev>
-References: <456940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.anonymizer: fix maintainer pings
+Date: Thu, 30 Oct 2025 09:10:40 +0000
+Message-ID: <456938.r3398191196@nixpkgs.nixlore.dev>
+In-Reply-To: <456938@nixpkgs.nixlore.dev>
+References: <456938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456940#issuecomment-3466797229
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456938#pullrequestreview-3398191196
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker if you have some pointers or examples where to start. I can look at a PR. but all my attempts with cudaPackages seems broken so far.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
