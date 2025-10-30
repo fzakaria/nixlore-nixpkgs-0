@@ -1,16 +1,15 @@
-From: "karpfediem" <karpfediem@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mgmt: unstable-2022-10-24 -> 1.0.1
-Date: Thu, 30 Oct 2025 17:02:09 +0000
-Message-ID: <456777.c3469058353@nixpkgs.nixlore.dev>
-In-Reply-To: <456777@nixpkgs.nixlore.dev>
-References: <456777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-caffeine: 0-unstable-2025-10-22 -> 0-unstable-2025-10-29
+Date: Thu, 30 Oct 2025 17:02:11 +0000
+Message-ID: <456976.c3469058508@nixpkgs.nixlore.dev>
+In-Reply-To: <456976@nixpkgs.nixlore.dev>
+References: <456976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456777#issuecomment-3469058353
-X-GitHub-Login: karpfediem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456976#issuecomment-3469058508
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-something is really borked with the CI
-> Error: Unhandled error: HttpError: Server Error: Sorry, this diff is taking too long to generate.: {"resource":"Comparison","field":"diff","code":"not_available"}
+@NixOS/nixpkgs-merge-bot merge
