@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] aliases: adjust warnings
-Date: Thu, 30 Oct 2025 18:09:25 +0000
-Message-ID: <456527.rc2479053286@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 18:12:15 +0000
+Message-ID: <456527.rc2479060643@nixpkgs.nixlore.dev>
 In-Reply-To: <456527.rc2478979686@nixpkgs.nixlore.dev>
 References: <456527@nixpkgs.nixlore.dev> <456527.rc2478979686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479053286
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479060643
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      # we can do.
 > +      { __toString = lib.warn msg (lib.const v); }
 
-It's the same logic as `lib.warnOnInstantiate`; for `nix search`/`nix-env` yes. Any warning at the top level of the package set will always show for those, which is why `lib.warnOnInstantiate` was introduced. AIUI Nix decided this was a Nixpkgs bug although I don't see how we can really adequately work around it given the ugliness of these hacks. 
-
-This was the closest solution I could think of to maintain compatibility with existing users in string interpolation etc. without producing a warning on `nix search`.
-
-I'd say the options are
-
-1. Leave as is.
-2. Revert (and we'll have to decide between other options for next release).
-3. Remove the string case here and accept `nix search` getting noisier for a release until it throws.
-4. Turn it directly into a throw, which is more immediately breaking but less likely to result in a confusing error message. (`builtins.tryEval` and Hydra jobs being places where it could get quietly  weird still.)
+This has already landed in `unstable-small`. In case we can't agree on a solution soon-ish, I think reverting would be a good temporary fix to give time for further considerations.
+Other than that I'd prefer 3 over 4, but would definitely prefer those two over 1.
