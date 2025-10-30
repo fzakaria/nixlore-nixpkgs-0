@@ -1,29 +1,15 @@
-From: "Readf0x" <Readf0x@users.noreply.github.com>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
-Date: Thu, 30 Oct 2025 20:53:32 +0000
-Message-ID: <456583.rc2479491003@nixpkgs.nixlore.dev>
-In-Reply-To: <456583.rc2479375084@nixpkgs.nixlore.dev>
-References: <456583@nixpkgs.nixlore.dev> <456583.rc2479375084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.locust: 2.37.14 -> 2.42.1 (incl. upgrades of dependencies)
+Date: Thu, 30 Oct 2025 20:54:30 +0000
+Message-ID: <457006.c3470169910@nixpkgs.nixlore.dev>
+In-Reply-To: <457006@nixpkgs.nixlore.dev>
+References: <457006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583#discussion_r2479491003
-X-GitHub-Login: Readf0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457006#issuecomment-3470169910
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-shimeji/package.nix b/pkgs/by-name/wl/wl-shimeji/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  pname = "wl-shimeji";
-> +  version = "0.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "CluelessCatBurger";
-> +    repo = "wl_shimeji";
-> +    rev = "bf0150a313c3df271d249d3e14a17b48193f67e8";
-> +    hash = "sha256-ag3MHyyfo+2yZxPSBZgBsVZ4a6nLSv1KMUcYS34lIiM=";
-
-> and that's why version attr should be `0.0.2-unstable-DATE`
-
-Commit date, right? And what date format?
+Many thanks for the headsup. I have cherry-picked two out of three commits from the other merge request. https://github.com/r-ryantm/nixpkgs/commit/6d084df2e3fc1a3843c335eec245070b1586fd19 does not seem to work yet. @fabaff, would you maybe chime in?
