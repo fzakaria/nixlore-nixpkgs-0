@@ -1,19 +1,53 @@
-From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: incus: VM agent isn't currently running (>= 6.17) [incus-agent is not longer available]
-Date: Thu, 30 Oct 2025 15:39:42 +0000
-Message-ID: <457018.c3468657445@nixpkgs.nixlore.dev>
-In-Reply-To: <457018@nixpkgs.nixlore.dev>
-References: <457018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ty: 0.0.1-alpha.24 -> 0.0.1-alpha.25
+Date: Thu, 30 Oct 2025 15:40:47 +0000
+Message-ID: <457024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457018#issuecomment-3468657445
-X-GitHub-Login: dennisoderwald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457024
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you on 25.05 or 25.11? Your system metadata says 25.05, but stable doesn't have incus 6.17. Did you override virtualisation.incus.package on 25.05 to use incus from unstable? If so, that's an unsupported configuration as [#445389](https://github.com/NixOS/nixpkgs/pull/445389) also includes module changes.
+## Things done
 
-Thanks for your really quick response @adamcstephens! I'm on 25.05 (github:nixos/nixpkgs/nixos-25.05), but yes, I'm using Incus from unstable (github:nixos/nixpkgs/nixpkgs-unstable) because I needed the latest version for certain bug fixes. Is this a general problem or just a temporary conflict with https://github.com/NixOS/nixpkgs/pull/445389? I was not aware that it is generally not possible to combine packages from two sources.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-However, no error occurs during the build. Shouldn't it then terminate with an error?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457024
+base-commit: 7cc29e6348870a31d5a038dd5f8dc368878e2950
