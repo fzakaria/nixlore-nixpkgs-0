@@ -1,40 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.140.0 -> 1.141.0
-Date: Thu, 30 Oct 2025 10:10:22 +0000
-Message-ID: <456959.patch.34668b6cc074@nixpkgs.nixlore.dev>
-In-Reply-To: <456959@nixpkgs.nixlore.dev>
-References: <456959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] matrix-alertmanager-receiver: 2025.9.24 -> 2025.10.15
+Date: Thu, 30 Oct 2025 10:14:20 +0000
+Message-ID: <456960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456959/commits/34668b6cc0749346b362c4dc43b500a2175ff70c
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/element-hq/synapse/releases/tag/v1.141.0
----
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #452949.
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index 3335cb72067c..4ba829f3b248 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -14,14 +14,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.140.0";
-+  version = "1.141.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-nk1nOfJQOBgnlIAju+Q8+0Q0wTGaymhSQSdwecTJLUY=";
-+    hash = "sha256-trn5+OOtubOOjlOjJ7WCgeMz2IAsxurHvPQYg/RkEX4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456960
+base-commit: d31b0e444efa3288db62cfe0fcae9bb3a89fc3fd
