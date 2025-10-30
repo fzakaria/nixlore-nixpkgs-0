@@ -1,8 +1,8 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] SDL_compat: 1.2.68 -> 1.2.70
-Date: Thu, 30 Oct 2025 22:53:32 +0000
-Message-ID: <457112.closed.1761864812@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 22:53:34 +0000
+Message-ID: <457112.reopened.1761864814@nixpkgs.nixlore.dev>
 In-Reply-To: <457112@nixpkgs.nixlore.dev>
 References: <457112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
