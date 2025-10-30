@@ -1,57 +1,18 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] warp-plus: prefer versionCheckHook instead of testers.testVersion
-Date: Thu, 30 Oct 2025 06:20:42 +0000
-Message-ID: <456918.patch.eaa870433641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] warp-plus: 1.2.6-unstable-2025-09-13 -> 1.2.6-unstable-2025-10-28
+Date: Thu, 30 Oct 2025 06:21:42 +0000
+Message-ID: <456918.c3466282584@nixpkgs.nixlore.dev>
 In-Reply-To: <456918@nixpkgs.nixlore.dev>
 References: <456918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456918/commits/eaa870433641e2581921c56b8e0d38a797160dc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456918#issuecomment-3466282584
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add changelog entry in package meta
-
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/wa/warp-plus/package.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/wa/warp-plus/package.nix b/pkgs/by-name/wa/warp-plus/package.nix
-index f52fb5b94622..306d24e41939 100644
---- a/pkgs/by-name/wa/warp-plus/package.nix
-+++ b/pkgs/by-name/wa/warp-plus/package.nix
-@@ -4,8 +4,7 @@
-   fetchFromGitHub,
- 
-   nix-update-script,
--  testers,
--  warp-plus,
-+  versionCheckHook,
- }:
- 
- # fails with go 1.25, downgrade to 1.24
-@@ -45,15 +44,14 @@ buildGo124Module (finalAttrs: {
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
- 
--  passthru = {
--    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
--    tests.version = testers.testVersion {
--      package = warp-plus;
--      command = "warp-plus version";
--    };
--  };
-+  nativeCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
-   meta = {
-+    changelog = "https://github.com/bepass-org/warp-plus/releases";
-     description = "Warp + Psiphon, an anti censorship utility for Iran";
-     homepage = "https://github.com/bepass-org/warp-plus";
-     license = lib.licenses.mit;
+```
+nix build -f . warp-plus.passthru.tests --print-out-paths
+/nix/store/w8s01gj20crws1c3l99zz6a7zzy75yq5-warp-plus-1.2.6-unstable-2025-10-28-test-version
+```
