@@ -1,51 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.rooveterinaryinc.roo-cline: 3.28.16 -> 3.33.1
-Date: Wed, 29 Oct 2025 15:33:09 +0000
-Message-ID: <442338.c3462283331@nixpkgs.nixlore.dev>
-In-Reply-To: <442338@nixpkgs.nixlore.dev>
-References: <442338@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: davinci-resolve (failure to build tbb)
+Date: Thu, 30 Oct 2025 19:39:19 +0000
+Message-ID: <442409.c3469769412@nixpkgs.nixlore.dev>
+In-Reply-To: <442409@nixpkgs.nixlore.dev>
+References: <442409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442338#issuecomment-3462283331
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442409#issuecomment-3469769412
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 442338`
-Commit: [`de6efebb732600bb19da55d37bb325d2a7242119`](https://github.com/NixOS/nixpkgs/commit/de6efebb732600bb19da55d37bb325d2a7242119) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de6efebb732600bb19da55d37bb325d2a7242119..pull/442338/head))
-Merge: [`2bcc9a53bd87df2f2fcaa384ab7dceffdc475fc3`](https://github.com/NixOS/nixpkgs/commit/2bcc9a53bd87df2f2fcaa384ab7dceffdc475fc3)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18908980024
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.rooveterinaryinc.roo-cline
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.rooveterinaryinc.roo-cline
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.rooveterinaryinc.roo-cline
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.rooveterinaryinc.roo-cline
+https://github.com/NixOS/nixpkgs/pull/457069 removes tbb from the build closure.
