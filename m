@@ -1,56 +1,55 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuxvdmtool: init at 0-unstable-2026-01-26
-Date: Thu, 30 Oct 2025 20:08:52 +0000
-Message-ID: <457079.patch.bb72df39df62@nixpkgs.nixlore.dev>
-In-Reply-To: <457079@nixpkgs.nixlore.dev>
-References: <457079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/dep-scan: update vdb assets
+Date: Thu, 30 Oct 2025 20:09:15 +0000
+Message-ID: <457080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457079/commits/bb72df39df62d595129b759dc714033d4c2bc421
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457080
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuxvdmtool/package.nix | 31 ++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/tu/tuxvdmtool/package.nix
+From https://github.com/ngi-nix/ngipkgs/pull/1734#discussion_r2479354973
 
-diff --git a/pkgs/by-name/tu/tuxvdmtool/package.nix b/pkgs/by-name/tu/tuxvdmtool/package.nix
-new file mode 100644
-index 000000000000..6db9813050ee
---- /dev/null
-+++ b/pkgs/by-name/tu/tuxvdmtool/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "tuxvdmtool";
-+  version = "0-unstable-2026-01-26";
-+
-+  src = fetchFromGitHub {
-+    owner = "AsahiLinux";
-+    repo = "tuxvdmtool";
-+    rev = "9a23e6260db4f721ffcebba13b604c1fbeb9191b";
-+    hash = "sha256-Jo0lz3AEnaIKEpHSCTxQK/0jRdJR/a453PGXPAUJDXs=";
-+  };
-+
-+  cargoHash = "sha256-bnBtchG87ya7nlf20Zv3htnZDN5jv29DKY+8nx5CK5o=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Apple Silicon to Apple Silicon VDM utility";
-+    homepage = "https://github.com/AsahiLinux/tuxvdmtool";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "tuxvdmtool";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457080
+base-commit: 262333bca9b49964f8e3cad3af655466597c01d4
