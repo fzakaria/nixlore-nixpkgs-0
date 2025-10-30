@@ -1,15 +1,15 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ruby: openssl 3.6 incompatibility
-Date: Thu, 30 Oct 2025 23:50:11 +0000
-Message-ID: <456753.reopened.1761868211@nixpkgs.nixlore.dev>
-In-Reply-To: <456753@nixpkgs.nixlore.dev>
-References: <456753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homebridge-config-ui-x: fix meta.mainProgram
+Date: Thu, 30 Oct 2025 23:51:33 +0000
+Message-ID: <457005.c3470736193@nixpkgs.nixlore.dev>
+In-Reply-To: <457005@nixpkgs.nixlore.dev>
+References: <457005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456753
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457005#issuecomment-3470736193
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thanks for reviewing and merging!
