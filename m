@@ -1,74 +1,62 @@
-From: "Peter H. Hoeg" <peter@hoeg.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haruna: 1.4.0 -> 1.6.0
-Date: Thu, 30 Oct 2025 21:01:57 +0000
-Message-ID: <457091.patch.d45cc53ab353@nixpkgs.nixlore.dev>
-In-Reply-To: <457091@nixpkgs.nixlore.dev>
-References: <457091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zizmor: Use system jemalloc
+Date: Thu, 30 Oct 2025 21:02:14 +0000
+Message-ID: <457092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457091/commits/d45cc53ab353baa2e70827c81e459b8ec2bb1627
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457092
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/haruna/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+As of [v1.15](https://github.com/zizmorcore/zizmor/blob/de6ef65ba0a84dde3cfae7bd4624ce4dcafc42f4/docs/release-notes.md?plain=1#L94-L96), zizmor makes use of jemalloc on Linux/Darwin.
 
-diff --git a/pkgs/by-name/ha/haruna/package.nix b/pkgs/by-name/ha/haruna/package.nix
-index 467a6427dbeb..9da98a615246 100644
---- a/pkgs/by-name/ha/haruna/package.nix
-+++ b/pkgs/by-name/ha/haruna/package.nix
-@@ -4,21 +4,23 @@
-   fetchFromGitLab,
-   cmake,
-   ffmpeg-headless,
-+  kdsingleapplication,
-+  libass,
-   kdePackages,
-   pkg-config,
-   qt6,
-   yt-dlp,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "haruna";
--  version = "1.4.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitLab {
-     owner = "multimedia";
-     repo = "haruna";
--    rev = "v${version}";
--    hash = "sha256-7983qZ7c3i8Ilyvu36t02zeIcVO96PXGNLH3wq6JsvI=";
-+    rev = "v${finalAttrs.finalPackage.version}";
-+    hash = "sha256-pAFO6zclJNmHD91ady0vlnBg6ebSWMzJq7TZN/uBGnM=";
-     domain = "invent.kde.org";
-   };
- 
-@@ -34,6 +36,8 @@ stdenv.mkDerivation rec {
-     yt-dlp
- 
-     ffmpeg-headless
-+    kdsingleapplication
-+    libass
-     kdePackages.kconfig
-     kdePackages.kcoreaddons
-     kdePackages.kdeclarative
-@@ -55,6 +59,8 @@ stdenv.mkDerivation rec {
-     qt6.wrapQtAppsHook
-   ];
- 
-+  env.LANG = "C.UTF-8";
-+
-   meta = {
-     homepage = "https://invent.kde.org/multimedia/haruna";
-     description = "Open source video player built with Qt/QML and libmpv";
-@@ -73,4 +79,4 @@ stdenv.mkDerivation rec {
-     ];
-     mainProgram = "haruna";
-   };
--}
-+})
+jemalloc-sys hardcodes the build system's pagesize (https://github.com/NixOS/nixpkgs/issues/202863), making it incompatible with systems that don't have the standard 4k page size (such as Asahi Linux).
+```bash
+> zizmor
+<jemalloc>: Unsupported system page size
+<jemalloc>: Unsupported system page size
+memory allocation of 4 bytes failed
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457092
+base-commit: 871025441c701dbf2cd3a8c7b0e51cfa5a960bdb
