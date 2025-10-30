@@ -1,16 +1,15 @@
-From: "sapphire-arches" <sapphire-arches@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sby: 0.57 -> 0.58
-Date: Thu, 30 Oct 2025 05:40:48 +0000
-Message-ID: <456915.c3466207934@nixpkgs.nixlore.dev>
-In-Reply-To: <456915@nixpkgs.nixlore.dev>
-References: <456915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruijn: 0-unstable-2025-10-09 -> 0-unstable-2025-10-28
+Date: Thu, 30 Oct 2025 05:50:39 +0000
+Message-ID: <456913.merged.1761803439@nixpkgs.nixlore.dev>
+In-Reply-To: <456913@nixpkgs.nixlore.dev>
+References: <456913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456915#issuecomment-3466207934
-X-GitHub-Login: sapphire-arches
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456913
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #451484 (makes dropping boolector easier)
-Related: #418303 (cynthion depends on sby by way of luna-usb -> amaranth -> sby)
+Merged into master as 3701c6fea2ab016795d22a4e178c677fa5a71b0d.
