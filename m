@@ -1,44 +1,81 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] vaultwarden: 1.34.1 -> 1.34.2
-Date: Thu, 30 Oct 2025 21:04:04 +0000
-Message-ID: <457093.patch.2bd73686c86a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/tests/vaultwarden: fix
+Date: Thu, 30 Oct 2025 21:04:05 +0000
+Message-ID: <457093.patch.33eec5a352bf@nixpkgs.nixlore.dev>
 In-Reply-To: <457093@nixpkgs.nixlore.dev>
 References: <457093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457093/commits/2bd73686c86ab8dd660766c40d52912f6bcabef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457093/commits/33eec5a352bfc5d51e53296224253d0d05e838ba
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.34.2
-(cherry picked from commit e58d1953a43a2d881b605b5e3abe0bc6ddbeefba)
+(cherry picked from commit d624852d0cd426d4bfe311390463ccc7250585a6)
 ---
- pkgs/by-name/va/vaultwarden/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/vaultwarden.nix | 31 ++++++++++++-------------------
+ 1 file changed, 12 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
-index 7a15d8fc8b13..7f6e244dc1d2 100644
---- a/pkgs/by-name/va/vaultwarden/package.nix
-+++ b/pkgs/by-name/va/vaultwarden/package.nix
-@@ -19,16 +19,16 @@ in
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index b5e850ec4609..c4aa8ba1a323 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -53,45 +53,38 @@ let
+               driver = Firefox(options=options)
  
- rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.34.1";
-+  version = "1.34.2";
+               driver.implicitly_wait(20)
+-              driver.get('http://localhost:8080/#/register')
++              driver.get('http://localhost:8080/#/signup')
  
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     rev = version;
--    hash = "sha256-SVEQX+uAYb4/qFQZRm2khOi8ti76v3F5lRnUgoHk8wA=";
-+    hash = "sha256-hY1kAVkoNFwFrUUZGhPApTKuIPz07K337fDWOmbnWik=";
-   };
+               wait = WebDriverWait(driver, 10)
  
--  cargoHash = "sha256-Or259iQP89Ptf/XHpkHD08VDyCk/nQcFlyoKRUUQKt0=";
-+  cargoHash = "sha256-SDwpatqTzbM6vbuH7u7F5Xvg2p+XFV9m02jKKMEoEr8=";
+               wait.until(EC.title_contains("Vaultwarden Web"))
  
-   # used for "Server Installed" version in admin panel
-   env.VW_VERSION = version;
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_email').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#register-start_form_input_email').send_keys(
+                   '${userEmail}'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_name').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#register-start_form_input_name').send_keys(
+                   'A Cat'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_master-password').send_keys(
++              driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
++              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_new-password').send_keys(
+                   '${userPassword}'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_confirm-master-password').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_confirm-new-password').send_keys(
+                   '${userPassword}'
+               )
+-              if driver.find_element(By.CSS_SELECTOR, 'input#checkForBreaches').is_selected():
+-                  driver.find_element(By.CSS_SELECTOR, 'input#checkForBreaches').click()
++              if driver.find_element(By.XPATH, '//input[@formcontrolname="checkForBreaches"]').is_selected():
++                  driver.find_element(By.XPATH, '//input[@formcontrolname="checkForBreaches"]').click()
+ 
+               driver.find_element(By.XPATH, "//button[contains(., 'Create account')]").click()
+ 
+-              wait.until_not(EC.title_contains("Create account"))
+-
+-              driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
+-
+-              driver.find_element(By.XPATH, '//input[@type="password"]').send_keys(
+-                  '${userPassword}'
+-              )
+-              driver.find_element(By.XPATH, "//button[contains(., 'Log in with master password')]").click()
++              wait.until_not(EC.title_contains("Set a strong password"))
+ 
+-              click_when_unobstructed((By.CSS_SELECTOR, 'button#newItemDropdown'))
+-              driver.find_element(By.XPATH, "//button[contains(., 'Item')]").click()
++              click_when_unobstructed((By.XPATH, "//button[contains(., 'New item')]"))
+ 
+-              driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
++              driver.find_element(By.XPATH, '//input[@formcontrolname="name"]').send_keys(
+                   'secrets'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#loginPassword').send_keys(
++              driver.find_element(By.XPATH, '//input[@formcontrolname="password"]').send_keys(
+                   '${storedPassword}'
+               )
+ 
