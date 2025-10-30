@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruijn: 0-unstable-2025-10-09 -> 0-unstable-2025-10-28
-Date: Thu, 30 Oct 2025 05:50:39 +0000
-Message-ID: <456913.merged.1761803439@nixpkgs.nixlore.dev>
-In-Reply-To: <456913@nixpkgs.nixlore.dev>
-References: <456913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta: custom remediation messages
+Date: Thu, 30 Oct 2025 05:53:24 +0000
+Message-ID: <456908.c3466229695@nixpkgs.nixlore.dev>
+In-Reply-To: <456908@nixpkgs.nixlore.dev>
+References: <456908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456913
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456908#issuecomment-3466229695
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3701c6fea2ab016795d22a4e178c677fa5a71b0d.
+I’ll look at this tomorrow (hopefully), but from what I remember the original problems RFC implementation was superseded by #338267, which was blocked due to performance concerns. I’ve not looked at this PR, but that may be a concern raised here.
