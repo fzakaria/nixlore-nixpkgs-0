@@ -1,41 +1,15 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-browser: 14.5.8 -> 15.0
-Date: Thu, 30 Oct 2025 14:18:40 +0000
-Message-ID: <457001.patch.585e547f2540@nixpkgs.nixlore.dev>
-In-Reply-To: <457001@nixpkgs.nixlore.dev>
-References: <457001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: 14.5.8 -> 15.0
+Date: Thu, 30 Oct 2025 14:23:55 +0000
+Message-ID: <456901.merged.1761834235@nixpkgs.nixlore.dev>
+In-Reply-To: <456901@nixpkgs.nixlore.dev>
+References: <456901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457001/commits/585e547f254071ed9243adf9f6ab556005e0be06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456901
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/15.0
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index dae3483f249a..1496b01ddbe4 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "14.5.8";
-+  version = "15.0";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-82Y1QpnvXFKEXQtgUHCGh+2KYytbA+B1YwF0OtfvtSA=";
-+      hash = "sha256-BD5pnPeE3PZHJKNoJE46Gm6i+ksc7wdl9Eq7pWqB84g=";
-     };
-   };
- 
+Merged into master as 7622182f4a82eceaabb3b281a4a1df6b40a4c7c9.
