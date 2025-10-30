@@ -1,32 +1,51 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
-Date: Thu, 30 Oct 2025 21:15:48 +0000
-Message-ID: <456882.c3470276683@nixpkgs.nixlore.dev>
-In-Reply-To: <456882@nixpkgs.nixlore.dev>
-References: <456882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsidp: 0.0.4 -> 0.0.6, tsidp: add nix-update-script
+Date: Thu, 30 Oct 2025 21:19:03 +0000
+Message-ID: <457010.c3470291190@nixpkgs.nixlore.dev>
+In-Reply-To: <457010@nixpkgs.nixlore.dev>
+References: <457010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3470276683
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457010#issuecomment-3470291190
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I want to add that this is my first PR to nixpkgs. I'm very excited but a little nervous. Thank you guys for helping me out
+## `nixpkgs-review` result
 
-Welcome to the club.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+Command: `nixpkgs-review pr 457010`
+Commit: [`55a822390479a6fb3a946debe9fefcdd9bd72765`](https://github.com/NixOS/nixpkgs/commit/55a822390479a6fb3a946debe9fefcdd9bd72765) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55a822390479a6fb3a946debe9fefcdd9bd72765..pull/457010/head))
+Merge: [`4f27db5b6a6e1c1d288b3d2540d1c21ba5048744`](https://github.com/NixOS/nixpkgs/commit/4f27db5b6a6e1c1d288b3d2540d1c21ba5048744)
 
-especially https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/18954854522
 
-> Synced branch to master for no reason then added meta tag to mark aarch64 as broken <3
+---
+### `x86_64-linux`
 
-You can't have a merge commit in the branch you want merged in, from your branch you should instead use
-```
-git fetch upstream
-git rebase upstream/master
-```
-Also, "fix: code-cursor mark aarch64 as broken" is the wrong style of commit message for Nixpkgs, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions although it should be squashed with the update commit anyway.
+  :white_check_mark: 1 package built:
 
-Basically the commits on your branch for each PR need to be perfectly neat and tidy, I use `git rebase --interactive`, `git commit --fixup=<commit-hash>`, `git rebase --interactive --autosquash master`, and `git push --force`.
+- tsidp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tsidp
