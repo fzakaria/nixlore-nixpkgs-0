@@ -1,21 +1,15 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarts: 0.1.16-unstable -> 0.1.24
-Date: Thu, 30 Oct 2025 18:11:51 +0000
-Message-ID: <457050.r3400989552@nixpkgs.nixlore.dev>
-In-Reply-To: <457050@nixpkgs.nixlore.dev>
-References: <457050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vegehub: 0.1.25 -> 0.1.26
+Date: Thu, 30 Oct 2025 18:13:36 +0000
+Message-ID: <456878.merged.1761848016@nixpkgs.nixlore.dev>
+In-Reply-To: <456878@nixpkgs.nixlore.dev>
+References: <456878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457050#pullrequestreview-3400989552
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456878
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems to work too :)
-
-https://github.com/user-attachments/assets/6fae0b9c-d44a-4e5c-a91d-277fce32b9d8
-
-Reviewed-by: aciceri <aciceri@users.noreply.github.com>
+Merged into master as 1aa64c8cf92fec586ff68205ee60aacdc6395e35.
