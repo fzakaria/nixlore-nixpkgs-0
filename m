@@ -1,18 +1,48 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faustlsp: init at unstable-2025-10-29
-Date: Thu, 30 Oct 2025 17:32:35 +0000
-Message-ID: <456763.c3469212369@nixpkgs.nixlore.dev>
-In-Reply-To: <456763@nixpkgs.nixlore.dev>
-References: <456763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typespec: update fetcherVersion in pnpm.fetchDeps
+Date: Thu, 30 Oct 2025 17:35:24 +0000
+Message-ID: <457046.c3469226437@nixpkgs.nixlore.dev>
+In-Reply-To: <457046@nixpkgs.nixlore.dev>
+References: <457046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456763#issuecomment-3469212369
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457046#issuecomment-3469226437
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame not sure how to retrigger it.
-Maybe only maintainers can do that?
+## `nixpkgs-review` result
 
-https://github.com/user-attachments/assets/46bba94b-8b05-44ff-bb6b-b5c90d7f3f18
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457046`
+Commit: `04ac774406db687d894ecaa5365e66b666d1cf0d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typespec
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typespec
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typespec
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typespec
