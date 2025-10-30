@@ -1,17 +1,17 @@
-From: "mfenniak" <mfenniak@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos no longer boots since kernel 6.17
-Date: Thu, 30 Oct 2025 03:30:29 +0000
-Message-ID: <449939.c3465984109@nixpkgs.nixlore.dev>
-In-Reply-To: <449939@nixpkgs.nixlore.dev>
-References: <449939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-gitlab: 7.1.0 -> 8.1.0
+Date: Thu, 30 Oct 2025 07:23:34 +0000
+Message-ID: <449872.r3397760873@nixpkgs.nixlore.dev>
+In-Reply-To: <449872@nixpkgs.nixlore.dev>
+References: <449872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3465984109
-X-GitHub-Login: mfenniak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449872#pullrequestreview-3397760873
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect that the approach documented here for overriding the kernel and bisecting is still pretty close to correct, although it's been a couple years: https://mathieu.fenniak.net/bisecting-the-linux-kernel-with-nixos/  
+Approved.
 
-Assuming a typical RC schedule, 6.18.0 final would land about a month from now.
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
