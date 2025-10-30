@@ -1,12 +1,12 @@
 From: "sgrb" <sgrb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ghc: provide JavaScript CPP command for ghcjs build
-Date: Thu, 30 Oct 2025 11:16:33 +0000
-Message-ID: <456260.rc2477625641@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 11:27:36 +0000
+Message-ID: <456260.rc2477688609@nixpkgs.nixlore.dev>
 In-Reply-To: <456260.rc2476243931@nixpkgs.nixlore.dev>
 References: <456260@nixpkgs.nixlore.dev> <456260.rc2476243931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456260#discussion_r2477625641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456260#discussion_r2477688609
 X-GitHub-Login: sgrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "JavaScript CPP flags" "-E"
 > +    ''
 
-> What other packages besides ghcjs-base are worth double-checking on?
-
-I've tested building reflex with ghc-9.12 without this changes and it builds successfully. Seems to be ghc-9.10 specific
+Decided to restrict to  < 9.12 since this condition is less verbose
