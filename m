@@ -1,16 +1,22 @@
-From: "schromp" <schromp@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
-Date: Thu, 30 Oct 2025 14:11:25 +0000
-Message-ID: <456702.c3468226324@nixpkgs.nixlore.dev>
-In-Reply-To: <456702@nixpkgs.nixlore.dev>
-References: <456702@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cudart-12.8.90.drv
+Date: Thu, 30 Oct 2025 14:12:03 +0000
+Message-ID: <456928.c3468230852@nixpkgs.nixlore.dev>
+In-Reply-To: <456928@nixpkgs.nixlore.dev>
+References: <456928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#issuecomment-3468226324
-X-GitHub-Login: schromp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456928#issuecomment-3468230852
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think its because its a non standard layout of cargo workspaces and folders.
-In my derivation the one `cd` was enough to make it work if i remember correctly
+@alexander-drabik the error log shows your system being misconfigured or using the wrong package set: `hostPlatform.system = "i686-linux"`.
+
+@rldp @gu1u42 since #437723 CUDA packages require `config.cudaSupport` be enabled. For additional info about why it’s marked as broken, run with `--show-trace --trace-verbose`: it’ll print failed assertions immediately before the error message.
+
+See also:
+
+- #456510 
+- #456908
