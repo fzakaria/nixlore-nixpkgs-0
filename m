@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "schromp" <schromp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-public-proxy: 1.13.7 -> 1.14.1
-Date: Thu, 30 Oct 2025 14:10:56 +0000
-Message-ID: <456798.merged.1761833456@nixpkgs.nixlore.dev>
-In-Reply-To: <456798@nixpkgs.nixlore.dev>
-References: <456798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
+Date: Thu, 30 Oct 2025 14:11:25 +0000
+Message-ID: <456702.c3468226324@nixpkgs.nixlore.dev>
+In-Reply-To: <456702@nixpkgs.nixlore.dev>
+References: <456702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456798
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#issuecomment-3468226324
+X-GitHub-Login: schromp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69ac30242312b3fad48d2d840e203084dd682e7e.
+I think its because its a non standard layout of cargo workspaces and folders.
+In my derivation the one `cd` was enough to make it work if i remember correctly
