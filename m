@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fenics-ufl: 2025.2.0 -> 2025.2.1
-Date: Thu, 30 Oct 2025 18:57:35 +0000
-Message-ID: <457063.patch.151486a79616@nixpkgs.nixlore.dev>
-In-Reply-To: <457063@nixpkgs.nixlore.dev>
-References: <457063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 2.22.1 -> 2.23.0
+Date: Thu, 30 Oct 2025 19:02:09 +0000
+Message-ID: <457064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457063/commits/151486a79616181edaec5fd0be548bf1436602f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457064
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fenics-ufl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release Notes:
+https://github.com/timescale/timescaledb/releases/tag/2.23.0
 
-diff --git a/pkgs/development/python-modules/fenics-ufl/default.nix b/pkgs/development/python-modules/fenics-ufl/default.nix
-index b9d3f46547a3..3770d4feff56 100644
---- a/pkgs/development/python-modules/fenics-ufl/default.nix
-+++ b/pkgs/development/python-modules/fenics-ufl/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fenics-ufl";
--  version = "2025.2.0";
-+  version = "2025.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fenics";
-     repo = "ufl";
-     tag = finalAttrs.version;
--    hash = "sha256-REDjNiUM3bd166Pq92P9Yl4Ff9C9hFNjTWWO1FElHrU=";
-+    hash = "sha256-7hibe/oVueK5YORhA81641b5UcE4MVyQvgVD0Fngje4=";
-   };
- 
-   build-system = [
+Now with PG18 support.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457064
+base-commit: 1c3d5f4e01f0b18b508be644d9d6a196fb7ed1f5
