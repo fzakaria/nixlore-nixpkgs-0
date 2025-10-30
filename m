@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "emenel" <emenel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] tor-browser: 14.5.8 -> 15.0
-Date: Thu, 30 Oct 2025 15:27:14 +0000
-Message-ID: <457002.merged.1761838034@nixpkgs.nixlore.dev>
-In-Reply-To: <457002@nixpkgs.nixlore.dev>
-References: <457002@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cudart-12.8.90.drv
+Date: Thu, 30 Oct 2025 15:27:34 +0000
+Message-ID: <456928.c3468600407@nixpkgs.nixlore.dev>
+In-Reply-To: <456928@nixpkgs.nixlore.dev>
+References: <456928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457002
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456928#issuecomment-3468600407
+X-GitHub-Login: emenel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 03a9f6295fea5120d236de84d59ac507ce4acaf7.
+@ConnorBaker any insight as to why it's trying to build for the wrong architecture?
