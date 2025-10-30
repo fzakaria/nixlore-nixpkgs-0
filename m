@@ -1,28 +1,27 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.15.14 -> 0.15.18
-Date: Thu, 30 Oct 2025 01:06:39 +0000
-Message-ID: <456364.rc2476124620@nixpkgs.nixlore.dev>
-In-Reply-To: <456364.rc2468130643@nixpkgs.nixlore.dev>
-References: <456364@nixpkgs.nixlore.dev> <456364.rc2468130643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gst-python: disable tests on darwin
+Date: Thu, 30 Oct 2025 01:07:58 +0000
+Message-ID: <456547.rc2476125894@nixpkgs.nixlore.dev>
+In-Reply-To: <456547.patch.db781ef3e131@nixpkgs.nixlore.dev>
+References: <456547@nixpkgs.nixlore.dev> <456547.patch.db781ef3e131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456364#discussion_r2476124620
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456547#discussion_r2476125894
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -22,12 +22,12 @@ let
+> diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+> @@ -42,13 +45,6 @@ buildPythonPackage rec {
 > [...]
->    pname = "opencode";
-> -  version = "0.15.14";
-> +  version = "0.15.18";
->    src = fetchFromGitHub {
->      owner = "sst";
->      repo = "opencode";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-K7TmsJm11uDNjN3fUaapM1A01FmHUSfXMiqOzhLzRI8=";
+> -    # The analytics tests often timeout under load on Darwin (e.g. on Hydra), so remove them
+> -    substituteInPlace testsuite/meson.build --replace-fail \
+> -      "['Test analytics', 'test_analytics.py', ['gst-plugins-bad/gst-libs/gst/analytics', 'gst-plugins-base/gst-libs/gst/video']]," \
+> -      ""
+> -  '';
+> -
+>    # Python 2.x is not supported.
+>    disabled = !isPy3k;
 
-I know. Something isn't working out in my GHA. This PR schouldn't have been created.
-Thanks for the reference, I saw your elaborate setup there.
+I'm not sure we need these two lines anymore. The set of supported python 2.x packages here is tiny.
