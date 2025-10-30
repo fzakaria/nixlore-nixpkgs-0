@@ -1,15 +1,15 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: fix broken features by extracting details from upstream build
-Date: Thu, 30 Oct 2025 08:56:28 +0000
-Message-ID: <453530.c3466728202@nixpkgs.nixlore.dev>
-In-Reply-To: <453530@nixpkgs.nixlore.dev>
-References: <453530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adjustor: init at 3.11.8
+Date: Thu, 30 Oct 2025 10:39:27 +0000
+Message-ID: <453542.merged.1761820767@nixpkgs.nixlore.dev>
+In-Reply-To: <453542@nixpkgs.nixlore.dev>
+References: <453542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453530#issuecomment-3466728202
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453542
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH, I don't really want to waste more time fixing. The main function of the program (looking at your materials and using wishlists) works fine, so for now I'll leave it like this.
+Merged into master as 217be17a127b158ec93eca51bd87167077c2a7e6.
