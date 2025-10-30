@@ -1,108 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sirius902" <Sirius902@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mizani: 0.14.2 -> 0.14.3
-Date: Thu, 30 Oct 2025 22:42:07 +0000
-Message-ID: <457101.c3470515481@nixpkgs.nixlore.dev>
-In-Reply-To: <457101@nixpkgs.nixlore.dev>
-References: <457101@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_zfs=5Funstable_2.4.0-rc1_=E2=86=92_2.4.0-rc?= =?utf-8?q?3?=
+Date: Thu, 30 Oct 2025 22:46:11 +0000
+Message-ID: <457110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457101#issuecomment-3470515481
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457110
+X-GitHub-Login: Sirius902
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Package name
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+zfs_unstable
 
-Command: `nixpkgs-review pr 457101`
-Commit: `5a67943c16433463202323c46c7031175c6e37d1`
+### Version in unstable
 
----
-### `x86_64-linux`
+2.4.0-rc3
 
-  :white_check_mark: 20 packages built:
+### Version in stable
 
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.lida
-- python312Packages.lida.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.lida
-- python313Packages.lida.dist
-- python313Packages.mizani
-- python313Packages.mizani.dist
-- python313Packages.plotnine
-- python313Packages.plotnine.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
+2.4.0-rc1
+
+### Reasoning for backport
+
+Support for Linux kernel 6.16 has been dropped from stable nixpkgs and it is not possible to migrate to 6.17 with openzfs installed since support for Linux kernel 6.17 was not added until openzfs 2.4.0-rc2. Backporting the updates to match the unstable version would resolve this issue.
+
+### Notify maintainers
+
+@amarshall 
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 20 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.lida
-- python312Packages.lida.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.lida
-- python313Packages.lida.dist
-- python313Packages.mizani
-- python313Packages.mizani.dist
-- python313Packages.plotnine
-- python313Packages.plotnine.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.mizani
-- python313Packages.mizani.dist
-- python313Packages.plotnine
-- python313Packages.plotnine.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.mizani
-- python313Packages.mizani.dist
-- python313Packages.plotnine
-- python313Packages.plotnine.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/457110
