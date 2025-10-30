@@ -1,27 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gst-python: disable tests on darwin
-Date: Thu, 30 Oct 2025 19:29:44 +0000
-Message-ID: <456547.rc2479279925@nixpkgs.nixlore.dev>
-In-Reply-To: <456547.rc2478191194@nixpkgs.nixlore.dev>
-References: <456547@nixpkgs.nixlore.dev> <456547.rc2478191194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.0.7 -> 3.1.2
+Date: Thu, 30 Oct 2025 19:42:26 +0000
+Message-ID: <456058.c3469783802@nixpkgs.nixlore.dev>
+In-Reply-To: <456058@nixpkgs.nixlore.dev>
+References: <456058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456547#discussion_r2479279925
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456058#issuecomment-3469783802
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-> @@ -80,11 +76,26 @@ buildPythonPackage rec {
-> [...]
-> -  # TODO: Meson setup hook does not like buildPythonPackage
-> -  # https://github.com/NixOS/nixpkgs/issues/47390
-> -  installCheckPhase = "meson test --print-errorlogs";
-> +  # Tests are very flaky on Darwin.
-> +  # See: https://github.com/NixOS/nixpkgs/issues/454955
-> +  #
-> +  # Also disable tests when cross-compiling.
-> +  doCheck = !stdenv.hostPlatform.isDarwin && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-
-Done, PTAL?
+@NixOS/nixpkgs-merge-bot merge
