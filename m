@@ -1,45 +1,39 @@
 From: "Antonis Kotronakis" <mail@akotro.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tsidp: 0.0.4 -> 0.0.6
-Date: Thu, 30 Oct 2025 14:55:03 +0000
-Message-ID: <457010.patch.5eca02acb547@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tsidp: add nix-update-script
+Date: Thu, 30 Oct 2025 14:55:04 +0000
+Message-ID: <457010.patch.55a822390479@nixpkgs.nixlore.dev>
 In-Reply-To: <457010@nixpkgs.nixlore.dev>
 References: <457010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457010/commits/5eca02acb5472f6e8ff3ab87d19fa05b55c09bfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457010/commits/55a822390479a6fb3a946debe9fefcdd9bd72765
 X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tailscale/tsidp/compare/v0.0.4...v0.0.6
-
-Changelog: https://github.com/tailscale/tsidp/releases/tag/v0.0.6
 ---
- pkgs/by-name/ts/tsidp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ts/tsidp/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ts/tsidp/package.nix b/pkgs/by-name/ts/tsidp/package.nix
-index 8162f533ec07..478ea36e3cc9 100644
+index 478ea36e3cc9..5861a235bd75 100644
 --- a/pkgs/by-name/ts/tsidp/package.nix
 +++ b/pkgs/by-name/ts/tsidp/package.nix
-@@ -5,16 +5,16 @@
+@@ -2,6 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nix-update-script,
  }:
  buildGoModule (finalAttrs: {
    pname = "tsidp";
--  version = "0.0.4";
-+  version = "0.0.6";
+@@ -16,6 +17,8 @@ buildGoModule (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tsidp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u6dQORtB4eNEFLlouuFV5oxedSN1fZ31YkZavfU1F0U=";
-+    hash = "sha256-qOZJkCVAgR6xXZryysyFbf/P8zrLhe2iHYWFlIadiBM=";
-   };
+   vendorHash = "sha256-iBy+osK+2LdkTzXhrkSaB6nWpUCpr8VkxJTtcfVCFuw=";
  
--  vendorHash = "sha256-obtcJTg7V4ij3fGVmZMD7QQwKJX6K5PPslpM1XKCk9Q=";
-+  vendorHash = "sha256-iBy+osK+2LdkTzXhrkSaB6nWpUCpr8VkxJTtcfVCFuw=";
- 
++  passthru.updateScript = nix-update-script { };
++
    meta = {
      homepage = "https://github.com/tailscale/tsidp";
+     changelog = "https://github.com/tailscale/tsidp/releases/tag/v${finalAttrs.version}";
