@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] aliases: adjust warnings
-Date: Thu, 30 Oct 2025 18:04:51 +0000
-Message-ID: <456527.rc2479041642@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 18:06:26 +0000
+Message-ID: <456527.rc2479045519@nixpkgs.nixlore.dev>
 In-Reply-To: <456527.rc2478979686@nixpkgs.nixlore.dev>
 References: <456527@nixpkgs.nixlore.dev> <456527.rc2478979686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479041642
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479045519
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      # we can do.
 > +      { __toString = lib.warn msg (lib.const v); }
 
-> Yes, that's why I initially stumbled across this. If we don't restore the previous behavior, but with an additional warning ofc, I feel like we should at least add a entry to the change log as this is breaking.
-
-I wonder how realistic it is that anybody would actually be using `system` in a way that is **not** broken and thus the warning would make sense. If that's unlikely, then we might as well turn it into a `throw` immediately?
+I personally would be highly in favor of 2. Today I learned that `pkgs.system` was deprecated for quite some time already (thanks @leona-ya for the hint).
+A breaking change, to me, entirely defeats the purpose of adding a warning. In that case, we could just put a throw in there.
