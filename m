@@ -1,21 +1,55 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "sapphire-arches" <sapphire-arches@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.attrsets.getOutput: return package as-is when output is missing
-Date: Thu, 30 Oct 2025 05:39:30 +0000
-Message-ID: <456905.c3466205767@nixpkgs.nixlore.dev>
-In-Reply-To: <456905@nixpkgs.nixlore.dev>
-References: <456905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sby: 0.57 -> 0.58
+Date: Thu, 30 Oct 2025 05:39:33 +0000
+Message-ID: <456915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456905#issuecomment-3466205767
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456915
+X-GitHub-Login: sapphire-arches
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, but preventing propagation or shrinking closures by retrieving a specific output should be done by getting that specific output, not by failing to find it and using the `out` output, causing dev dependencies not to be brought in to the build environment by an implementation quirk of mkDerivation relying on getDev (I could have sworn it was written as `pkg.dev or pkg` at some point, which didn’t have this issue).
+Drops boolector since it is now archived and does not build with CMake4
 
-That’s also only with respect to build closures — outputs installed by default are a whole other thing.
+## Things done
 
-See https://github.com/ConnorBaker/cuda-packages/blob/main/pkgs/development/cuda-modules/doc/digressions/dependencies-and-outputs.md#stdenvmkderivation-prefers-the-dev-output
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-(I forgot I wrote up/complained about a bunch of stuff earlier, I should probably document it somewhere)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456915
+base-commit: 78dbaf35667ba1327c5be8f61107111076e10442
