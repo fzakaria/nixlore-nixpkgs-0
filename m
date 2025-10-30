@@ -1,21 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sentry-native: 0.11.3 -> 0.12.0
-Date: Thu, 30 Oct 2025 23:59:16 +0000
-Message-ID: <457118.r3402115058@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 23:59:26 +0000
+Message-ID: <457118.c3470747121@nixpkgs.nixlore.dev>
 In-Reply-To: <457118@nixpkgs.nixlore.dev>
 References: <457118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457118#pullrequestreview-3402115058
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457118#issuecomment-3470747121
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've checked https://github.com/getsentry/sentry-native/compare/0.11.3...0.12.0
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: daniel-fahey <daniel-fahey@users.noreply.github.com>
+Enabled Auto Merge (#306934)
