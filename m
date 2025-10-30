@@ -1,17 +1,19 @@
-From: "schromp" <schromp@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
-Date: Thu, 30 Oct 2025 09:13:54 +0000
-Message-ID: <456702.c3466816190@nixpkgs.nixlore.dev>
-In-Reply-To: <456702@nixpkgs.nixlore.dev>
-References: <456702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aerc: improve filters' wrapping
+Date: Thu, 30 Oct 2025 09:14:56 +0000
+Message-ID: <456559.r3398218549@nixpkgs.nixlore.dev>
+In-Reply-To: <456559@nixpkgs.nixlore.dev>
+References: <456559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#issuecomment-3466816190
-X-GitHub-Login: schromp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456559#pullrequestreview-3398218549
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for adding me. My bad for not providing the information.
+Approved.
 
-You seem to be defining the build and install phase yourself. In my derivation that wasnt necessary because the tauri hook already did most of that stuff. Is there a reason i havent figured out yet why you are doing this?
+tested on `x86_64-linux`
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
