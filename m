@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a distrobox package without the /nix mount
-Date: Thu, 30 Oct 2025 12:10:50 +0000
-Message-ID: <456971.c3467692491@nixpkgs.nixlore.dev>
-In-Reply-To: <456971@nixpkgs.nixlore.dev>
-References: <456971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
+Date: Thu, 30 Oct 2025 12:20:39 +0000
+Message-ID: <456839.rc2477895855@nixpkgs.nixlore.dev>
+In-Reply-To: <456839.rc2477004925@nixpkgs.nixlore.dev>
+References: <456839@nixpkgs.nixlore.dev> <456839.rc2477004925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456971#issuecomment-3467692491
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477895855
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should simply be an argument `withNixMount ? true,`, Not separate files
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -68,20 +69,27 @@
+>      "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
+>      "virgl" # QEMU virtualized GPU (aka VirGL)
+>      "zink" # generic OpenGL over Vulkan, experimental
+> +  ]
+> +  ++ lib.optionals withOpenCL [
+> +    "asahi" # Apple AGX
+
+I got mesa working with this PR of mine: https://github.com/NixOS/nixpkgs/pull/444749
