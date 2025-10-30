@@ -1,13 +1,13 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jj-fzf: 0.33.0 -> 0.34.0, refactor by using upstream makefile
-Date: Thu, 30 Oct 2025 04:52:04 +0000
-Message-ID: <456893.c3466123882@nixpkgs.nixlore.dev>
-In-Reply-To: <456893@nixpkgs.nixlore.dev>
-References: <456893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: 14.5.8 -> 15.0
+Date: Thu, 30 Oct 2025 04:53:07 +0000
+Message-ID: <456901.c3466125276@nixpkgs.nixlore.dev>
+In-Reply-To: <456901@nixpkgs.nixlore.dev>
+References: <456901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456893#issuecomment-3466123882
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456901#issuecomment-3466125276
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 456893`
-Commit: [`e945ddb9e444554b806ddefa31ff58ba10ed37ec`](https://github.com/NixOS/nixpkgs/commit/e945ddb9e444554b806ddefa31ff58ba10ed37ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e945ddb9e444554b806ddefa31ff58ba10ed37ec..pull/456893/head))
-Merge: [`d536911545d9e8869e7cef30163964af5204fea1`](https://github.com/NixOS/nixpkgs/commit/d536911545d9e8869e7cef30163964af5204fea1)
+Command: `nixpkgs-review pr 456901`
+Commit: [`739a492e55476adb2319333e4c9e24630ee00025`](https://github.com/NixOS/nixpkgs/commit/739a492e55476adb2319333e4c9e24630ee00025) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/739a492e55476adb2319333e4c9e24630ee00025..pull/456901/head))
+Merge: [`a193843890b4030401d28c0cf363df81d2d42b14`](https://github.com/NixOS/nixpkgs/commit/a193843890b4030401d28c0cf363df81d2d42b14)
 
-Logs: https://github.com/yapxuan/nixpkgs-review-gha/actions/runs/18930127371
+Logs: https://github.com/c4patino/nixpkgs-review-gha/actions/runs/18930101200
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- jj-fzf
+- tor-browser
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
