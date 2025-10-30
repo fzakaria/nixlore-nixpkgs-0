@@ -1,26 +1,34 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: cleanup common-config after 5.4 drop
-Date: Thu, 30 Oct 2025 22:49:01 +0000
-Message-ID: <456924.c3470554938@nixpkgs.nixlore.dev>
-In-Reply-To: <456924@nixpkgs.nixlore.dev>
-References: <456924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
+Date: Thu, 30 Oct 2025 22:49:24 +0000
+Message-ID: <456882.c3470557112@nixpkgs.nixlore.dev>
+In-Reply-To: <456882@nixpkgs.nixlore.dev>
+References: <456882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456924#issuecomment-3470554938
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3470557112
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure about how to generate + diff easily; the configure step seems to be inside the whole kernel derivation and there is no externally available expression to get it.
-
-Eg, `nix eval .#linuxPackages_5_10.kernel.commonStructuredConfig` does get the config and is an input for generic.nix but it includes everything (even things that would not match)
-
-I think I feel ok with no-rebuild of a kernel + 0 rebuild count
-
-Tested the following not resulting in a rebuild:
-
-```
-nix build .#linuxPackages_5_10.kernel
-nix build .#linuxPackages_5_14.kernel
+Remedial overlay:
+```nix
+      nixpkgs.overlays = [
+        (final: prev: {
+          code-cursor = prev.code-cursor.overrideAttrs (oldAttrs: rec {
+            pname = "cursor";
+            version = "2.0.43";
+            src = prev.appimageTools.extract {
+              inherit pname version;
+              src = prev.fetchurl {
+                # curl -s https://api2.cursor.sh/updates/api/download/stable/linux-x64/cursor | jq
+                url = "https://downloads.cursor.com/production/8e4da76ad196925accaa169efcae28c45454cce3/linux/x64/Cursor-2.0.43-x86_64.AppImage";
+                hash = "sha256-ok+7uBlI9d3a5R5FvMaWlbPM6tX2eCse7jZ7bmlPExY=";
+              };
+            };
+            sourceRoot = "${pname}-${version}-extracted/usr/share/cursor";
+          });
+        })
+      ];
 ```
