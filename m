@@ -1,27 +1,29 @@
-From: "Readf0x" <Readf0x@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
-Date: Thu, 30 Oct 2025 21:04:56 +0000
-Message-ID: <456583.rc2479516245@nixpkgs.nixlore.dev>
-In-Reply-To: <456583.rc2479375084@nixpkgs.nixlore.dev>
-References: <456583@nixpkgs.nixlore.dev> <456583.rc2479375084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] warp-plus: 1.2.6-unstable-2025-09-13 -> 1.2.6-unstable-2025-10-28
+Date: Thu, 30 Oct 2025 21:06:21 +0000
+Message-ID: <456918.rc2479519066@nixpkgs.nixlore.dev>
+In-Reply-To: <456918.rc2479429015@nixpkgs.nixlore.dev>
+References: <456918@nixpkgs.nixlore.dev> <456918.rc2479429015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583#discussion_r2479516245
-X-GitHub-Login: Readf0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456918#discussion_r2479519066
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-shimeji/package.nix b/pkgs/by-name/wl/wl-shimeji/package.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/by-name/wa/warp-plus/package.nix b/pkgs/by-name/wa/warp-plus/package.nix
+> @@ -1,30 +1,32 @@
 > [...]
-> +  pname = "wl-shimeji";
-> +  version = "0.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "CluelessCatBurger";
-> +    repo = "wl_shimeji";
-> +    rev = "bf0150a313c3df271d249d3e14a17b48193f67e8";
-> +    hash = "sha256-ag3MHyyfo+2yZxPSBZgBsVZ4a6nLSv1KMUcYS34lIiM=";
+> +    hash = "sha256-T0YTxQ7iciv5i7lw+bU00B6iYquzBwzYkAlOGZiKeWc=";
+>    };
+>  
+>    vendorHash = "sha256-GmxiQk50iQoH2J/qUVvl9RBz6aIQp8RURqTzrl6NdCY=";
+>  
+>    ldflags = [
+>      "-s"
+>      "-w"
 
-I've updated the version attr to `0.0.2-unstable-2025-10-28`
+They do reduce the binary size somewhat. like for eg. issue2md package before removing `-s -w` ldflags was 6027224 bytes, after removing these flags its 6523272. increased by around 8%
+
+So overall, for all the go binaries in nixpkgs the savings will not be negligible with these flags enabled.
