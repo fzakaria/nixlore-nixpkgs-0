@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-toolbox: 1.0.11 -> 1.2.8
-Date: Sat, 25 Oct 2025 09:18:21 +0000
-Message-ID: <438369.merged.1761383901@nixpkgs.nixlore.dev>
-In-Reply-To: <438369@nixpkgs.nixlore.dev>
-References: <438369@nixpkgs.nixlore.dev>
+Subject: Re: incus: package update restarts all instances
+Date: Thu, 30 Oct 2025 15:09:42 +0000
+Message-ID: <438214.c3468513306@nixpkgs.nixlore.dev>
+In-Reply-To: <438214@nixpkgs.nixlore.dev>
+References: <438214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438369
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438214#issuecomment-3468513306
+X-GitHub-Login: dennisoderwald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c72d8b90a6c97b239c3ae16a54e05840dea7a59d.
+I just performed a “nix flake update” and all containers from Incus were restarted, but the version remained the same. I suspect that this is related to https://github.com/NixOS/nixpkgs/pull/446389 Is it intentional that all containers are then restarted?
