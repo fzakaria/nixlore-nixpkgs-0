@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unciv: 4.18.10 -> 4.18.11
-Date: Thu, 30 Oct 2025 22:59:40 +0000
-Message-ID: <457108.c3470620710@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 22:59:50 +0000
+Message-ID: <457108.c3470622104@nixpkgs.nixlore.dev>
 In-Reply-To: <457108@nixpkgs.nixlore.dev>
 References: <457108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457108#issuecomment-3470620710
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457108#issuecomment-3470622104
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Enabled Auto Merge (#306934)
