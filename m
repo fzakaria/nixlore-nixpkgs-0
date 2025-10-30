@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] python3Packages.{langchain,langgraph}*: bump to 1.0.x; bump anthropic, google-ai-generative-language, instructor, jiter, openai, and openai-agents
-Date: Thu, 30 Oct 2025 09:56:31 +0000
-Message-ID: <455030.c3467055980@nixpkgs.nixlore.dev>
-In-Reply-To: <455030@nixpkgs.nixlore.dev>
-References: <455030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-25.05 iteration 5 - 2025-10-22
+Date: Thu, 30 Oct 2025 11:39:05 +0000
+Message-ID: <454871.c3467575957@nixpkgs.nixlore.dev>
+In-Reply-To: <454871@nixpkgs.nixlore.dev>
+References: <454871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030#issuecomment-3467055980
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871#issuecomment-3467575957
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Formatting issue: https://github.com/NixOS/nixpkgs/actions/runs/18936613741/job/54064918395
+@orivej (.meta.maintainers): any idea what to do about this build?
+- [x] `nixDependencies.aws-sdk-cpp.x86_64-darwin`
+https://hydra.nixos.org/build/311151442#tabs-buildsteps
+As Nix depends on it, it's pretty important even though failing on x86_64-darwin only.
+
+  Uh, succeeded after at least 5 retries, so I'm ticking it but it's pretty annoying.
