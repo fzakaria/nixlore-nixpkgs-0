@@ -1,88 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyglet: 2.0.10 -> 2.1.9
-Date: Thu, 30 Oct 2025 06:23:15 +0000
-Message-ID: <456919.patch.506f06214cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <456919@nixpkgs.nixlore.dev>
-References: <456919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] warp-plus: 1.2.6-unstable-2025-08-13 -> 1.2.6-unstable-2025-10-28
+Date: Thu, 30 Oct 2025 06:29:15 +0000
+Message-ID: <456920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456919/commits/506f06214cd20e79eba0fb5259a08c1cce35242e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456920
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyglet/pyglet/compare/v2.0.10...v2.1.9
+Manual backport of #443825 and #456918 
 
-Changelog: https://github.com/pyglet/pyglet/blob/v2.1.9/RELEASE_NOTES
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?rgh-link-date=2025-10-05T08%3A53%3A44Z#changes-acceptable-for-releases).
+  - Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- .../python-modules/pyglet/default.nix         | 26 +++++++++++--------
- 1 file changed, 15 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyglet/default.nix b/pkgs/development/python-modules/pyglet/default.nix
-index ecf741205aea..8cd0c81b9280 100644
---- a/pkgs/development/python-modules/pyglet/default.nix
-+++ b/pkgs/development/python-modules/pyglet/default.nix
-@@ -2,9 +2,8 @@
-   lib,
-   stdenv,
-   buildPythonPackage,
--  fetchPypi,
--  unzip,
--  pythonOlder,
-+  fetchFromGitHub,
-+  flit-core,
-   libGL,
-   libGLU,
-   xorg,
-@@ -22,15 +21,15 @@
- }:
- 
- buildPythonPackage rec {
--  version = "2.0.10";
--  format = "setuptools";
-+  version = "2.1.9";
-   pname = "pyglet";
--  disabled = pythonOlder "3.6";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-JCvrGzvWfFvr3+W6EexWtpathrUMbn8qMX+NeDJWuck=";
--    extension = "zip";
-+  src = fetchFromGitHub {
-+    owner = "pyglet";
-+    repo = "pyglet";
-+    tag = "v${version}";
-+    hash = "sha256-hdLqtSvtsj6dcpTxFAs2UO27gkUAlsdjsi624ucpGU8=";
-   };
- 
-   # find_library doesn't reliably work with nix (https://github.com/NixOS/nixpkgs/issues/7307).
-@@ -77,6 +76,10 @@ buildPythonPackage rec {
-                   path = '${xorg.libXi}/lib/libXi${ext}'
-               elif name == 'Xinerama':
-                   path = '${xorg.libXinerama}/lib/libXinerama${ext}'
-+              elif name == 'Xrandr':
-+                  path = '${lib.getLib xorg.libXrandr}/lib/libXrandr${ext}'
-+              elif name == 'Xrender':
-+                  path = '${lib.getLib xorg.libXrender}/lib/libXrender${ext}'
-               elif name == 'Xxf86vm':
-                   path = '${xorg.libXxf86vm}/lib/libXxf86vm${ext}'
-               elif name == 'harfbuzz':
-@@ -115,7 +118,7 @@ buildPythonPackage rec {
-       EOF
-     '';
- 
--  nativeBuildInputs = [ unzip ];
-+  build-system = [ flit-core ];
- 
-   # needs GL set up which isn't really possible in a build environment even in headless mode.
-   # tests do run and pass in nix-shell, however.
-@@ -140,6 +143,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "http://www.pyglet.org/";
-+    changelog = "https://github.com/pyglet/pyglet/blob/${src.tag}/RELEASE_NOTES";
-     description = "Cross-platform windowing and multimedia library";
-     license = lib.licenses.bsd3;
-     # The patch needs adjusting for other platforms.
+GitHub: https://github.com/NixOS/nixpkgs/pull/456920
+base-commit: 9ce071dca794b9af9f92d2ada054b6d6d6e4f652
