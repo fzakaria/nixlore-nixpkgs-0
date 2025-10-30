@@ -1,37 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] ddccontrol: no with lib; in meta
-Date: Thu, 30 Oct 2025 16:14:09 +0000
-Message-ID: <457031.patch.14059021c5b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] ddccontrol: use tag in src
+Date: Thu, 30 Oct 2025 16:14:10 +0000
+Message-ID: <457031.patch.18cdb6a885be@nixpkgs.nixlore.dev>
 In-Reply-To: <457031@nixpkgs.nixlore.dev>
 References: <457031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457031/commits/14059021c5b6c312f73eb187a7246e6293af0548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457031/commits/18cdb6a885bed141244f8621acb055b4f6abc870
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dd/ddccontrol/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dd/ddccontrol/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/dd/ddccontrol/package.nix b/pkgs/by-name/dd/ddccontrol/package.nix
-index 864381aa4d47..b3805617058e 100644
+index b3805617058e..8906257a387c 100644
 --- a/pkgs/by-name/dd/ddccontrol/package.nix
 +++ b/pkgs/by-name/dd/ddccontrol/package.nix
-@@ -53,11 +53,11 @@ stdenv.mkDerivation rec {
-     intltoolize --force
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Program used to control monitor parameters by software";
-     homepage = "https://github.com/ddccontrol/ddccontrol";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ pakhfn ];
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "ddccontrol";
+     repo = "ddccontrol";
+-    rev = version;
++    tag = version;
+     sha256 = "sha256-qyD6i44yH3EufIW+LA/LBMW20Tejb49zvsDfv6YFD6c=";
    };
- }
+ 
