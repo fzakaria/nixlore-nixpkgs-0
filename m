@@ -1,42 +1,84 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vegehub: 0.1.25 -> 0.1.26
-Date: Thu, 30 Oct 2025 02:39:34 +0000
-Message-ID: <456878.patch.1df02b655997@nixpkgs.nixlore.dev>
-In-Reply-To: <456878@nixpkgs.nixlore.dev>
-References: <456878@nixpkgs.nixlore.dev>
+Subject: darwin: stdenv manpages aren't available on devshells
+Date: Thu, 30 Oct 2025 02:41:39 +0000
+Message-ID: <456879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456878/commits/1df02b65599769a7be56579dc123aa9cd0b28ca0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456879
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Thulrus/VegeHubPyPiLib/compare/V0.1.25...V0.1.26
+### Nixpkgs version
 
-Changelog: https://github.com/Thulrus/VegeHubPyPiLib/releases/tag/V0.1.26
+- Unstable (25.11)
+
+### Describe the bug
+
+manpages for all the darwin-specific stdenv stuff, like binutils such as `otool`, `lipo` or libc functions and sycalls, aren't available inside of devshells.
+
+This requires you to leave the nix environment, type `man {thing}`, then come back, or look them up online - both very annoying options.
+
+### Steps to reproduce
+
+- `nix develop` to a shell with the default `stdenv` (e.g: `pkgs.mkShell`)
+- `man otool` - 'No manual entry for otool'
+- `man write` - 'No manual entry for write'
+
+### Expected behaviour
+
+The manpages are properly propagated/installed
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+I'm using the vanilla MacOS `man` from `/usr/bin/man`
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.0.0, macOS 26.0.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+
+
 ---
- pkgs/development/python-modules/vegehub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vegehub/default.nix b/pkgs/development/python-modules/vegehub/default.nix
-index a110601dbac3..5ec7c0d89948 100644
---- a/pkgs/development/python-modules/vegehub/default.nix
-+++ b/pkgs/development/python-modules/vegehub/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "vegehub";
--  version = "0.1.25";
-+  version = "0.1.26";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Thulrus";
-     repo = "VegeHubPyPiLib";
-     tag = "V${version}";
--    hash = "sha256-jdD+vYcnrwPVJhVBVvB7ULcD1KrOudUC2K/agxHLnwY=";
-+    hash = "sha256-OrHUT1WchsaoPNFBZn74jpihd8I/R1RB0+KZRKg9Zrs=";
-   };
- 
-   postPatch = ''
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456879
