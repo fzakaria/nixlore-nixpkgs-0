@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leon-erd" <leon-erd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mymake: 2.3.6 -> 2.4.1
-Date: Thu, 30 Oct 2025 21:59:37 +0000
-Message-ID: <457102.patch.ef4f6b99e3ab@nixpkgs.nixlore.dev>
-In-Reply-To: <457102@nixpkgs.nixlore.dev>
-References: <457102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] autoraise: add custom compile flags
+Date: Thu, 30 Oct 2025 22:00:24 +0000
+Message-ID: <457103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457102/commits/ef4f6b99e3ab4416e621a03ecee356b954e11ec6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457103
+X-GitHub-Login: leon-erd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mymake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/my/mymake/package.nix b/pkgs/by-name/my/mymake/package.nix
-index d30ec4f40f85..9d7907a58b51 100644
---- a/pkgs/by-name/my/mymake/package.nix
-+++ b/pkgs/by-name/my/mymake/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mymake";
--  version = "2.3.6";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "fstromback";
-     repo = "mymake";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UQjvxdOvD9O6TrzBFJwh3CistDGZM9HZbcwVPx1n4+A=";
-+    hash = "sha256-FVY6Ep6619W3fMDRYdU/FdnltNUahkY33aVhz8kXEGU=";
-   };
- 
-   buildPhase = ''
+Added the ability to include the custom compile flags as documented in https://github.com/sbmpost/AutoRaise.
+Closes https://github.com/NixOS/nixpkgs/issues/393384
+@NickHu
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457103
+base-commit: 62978ff367e8a3ab15222df0834d330717c71421
