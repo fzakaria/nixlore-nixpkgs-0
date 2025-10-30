@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] aliases: adjust warnings
-Date: Thu, 30 Oct 2025 17:58:59 +0000
-Message-ID: <456527.rc2479026881@nixpkgs.nixlore.dev>
-In-Reply-To: <456527.rc2478979686@nixpkgs.nixlore.dev>
-References: <456527@nixpkgs.nixlore.dev> <456527.rc2478979686@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 18:00:58 +0000
+Message-ID: <456527.rc2479031398@nixpkgs.nixlore.dev>
+In-Reply-To: <456527.rc2478989242@nixpkgs.nixlore.dev>
+References: <456527@nixpkgs.nixlore.dev> <456527.rc2478989242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479026881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479031398
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # we can do.
 > +      { __toString = lib.warn msg (lib.const v); }
 
-> `builtins.mapAttrs (name: _: self.packages.${final.system}.${name}) pseudoPkgs;`
-
-The current solution would only work with `.${toString final.system}`, I think. Ofc, that's pointless, because we want to show the warning to a mysterious error, for which the user needs to fix it first to see the warning.
+I think that would be the same as just putting the warning directly onto the string.
