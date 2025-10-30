@@ -1,24 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bentalexanderhaase" <bentalexanderhaase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
-Date: Thu, 30 Oct 2025 09:55:35 +0000
-Message-ID: <456839.rc2477220902@nixpkgs.nixlore.dev>
-In-Reply-To: <456839.rc2477004925@nixpkgs.nixlore.dev>
-References: <456839@nixpkgs.nixlore.dev> <456839.rc2477004925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update winbox version and hashes in package.nix
+Date: Thu, 30 Oct 2025 09:55:56 +0000
+Message-ID: <456941.c3467052529@nixpkgs.nixlore.dev>
+In-Reply-To: <456941@nixpkgs.nixlore.dev>
+References: <456941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477220902
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456941#issuecomment-3467052529
+X-GitHub-Login: bentalexanderhaase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -68,20 +69,27 @@
->      "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
->      "virgl" # QEMU virtualized GPU (aka VirGL)
->      "zink" # generic OpenGL over Vulkan, experimental
-> +  ]
-> +  ++ lib.optionals withOpenCL [
-> +    "asahi" # Apple AGX
+> The package is already up to date on the unstable branch (latest PR #454235). To update it on the release branch, you must first make a backport PR to release-25.05. However, I will let others explain this to you in more detail, but remember that you should not make a PR to any branch other than the unstable branch to modify a package.
 
-Disabling `withOpenCL` should not disable drivers that depend on this. I'd rather have a separate `platformHasCLC` flag or something.
+Ahh I have missed that :thinking:
+
+There is no `winbox` pakage in the unstable package list https://search.nixos.org/packages?channel=unstable&query=winbox which got me to my PR. So I guess this can be closed with no further action necessary.
+
+https://github.com/user-attachments/assets/764ccfc4-9b84-4feb-8440-d15aaaa47684
