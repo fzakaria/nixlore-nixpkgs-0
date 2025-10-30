@@ -1,69 +1,55 @@
-From: "Boris Nagaev" <bnagaev@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] electrum: init pyproject
-Date: Thu, 30 Oct 2025 03:07:49 +0000
-Message-ID: <456881.patch.b80435486ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <456881@nixpkgs.nixlore.dev>
-References: <456881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.19.2 -> 2.19.3
+Date: Thu, 30 Oct 2025 03:08:28 +0000
+Message-ID: <456850.c3465946838@nixpkgs.nixlore.dev>
+In-Reply-To: <456850@nixpkgs.nixlore.dev>
+References: <456850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456881/commits/b80435486ea08b09b6a07cb79aa33e639e74456f
-X-GitHub-Login: starius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456850#issuecomment-3465946838
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to the PEP 517 build pipeline so we rely on the native
-build system rather than the deprecated setuptools path.
-Use pythonRelaxDepsHook to ease upstream's strict version pins
-and keep protobuf available at runtime.
----
- pkgs/applications/misc/electrum/default.nix | 23 +++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index f52536212af6..8a55b89bf897 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -24,14 +24,24 @@ in
- python3.pkgs.buildPythonApplication rec {
-   pname = "electrum";
-   version = "4.6.2";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchurl {
-     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
-     hash = "sha256-ZrwzAeeMNrs6KzLGDg5oBF7E+GGLYCVczO6R18TKRuE=";
-   };
- 
--  build-system = [ protobuf ] ++ lib.optionals enableQt [ wrapQtAppsHook ];
-+  build-system = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  nativeBuildInputs = [
-+    protobuf
-+    python3.pkgs.pythonRelaxDepsHook
-+  ]
-+  ++ lib.optionals enableQt [
-+    wrapQtAppsHook
-+  ];
-   buildInputs = lib.optional (stdenv.hostPlatform.isLinux && enableQt) qtwayland;
- 
-   dependencies =
-@@ -73,6 +83,15 @@ python3.pkgs.buildPythonApplication rec {
-       qdarkstyle
-     ];
- 
-+  pythonRelaxDeps = [
-+    "attrs"
-+    "dnspython"
-+  ];
-+
-+  pythonRemoveDeps = [
-+    "protobuf"
-+  ];
-+
-   checkInputs =
-     with python3.pkgs;
-     lib.optionals enableQt [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456850`
+Commit: [`3c128fa7c5f762fc41fcc3e7b01a4bac9261d065`](https://github.com/NixOS/nixpkgs/commit/3c128fa7c5f762fc41fcc3e7b01a4bac9261d065) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c128fa7c5f762fc41fcc3e7b01a4bac9261d065..pull/456850/head))
+Merge: [`cb41effb40f120c187716c5ed03f461bfecfefbd`](https://github.com/NixOS/nixpkgs/commit/cb41effb40f120c187716c5ed03f461bfecfefbd)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18927860704
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- paperless-ngx
+- paperless-ngx.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- paperless-ngx
+- paperless-ngx.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- paperless-ngx
+- paperless-ngx.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- paperless-ngx
+- paperless-ngx.dist
