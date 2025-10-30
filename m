@@ -1,17 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fetch{url,zip,git}: restructure with `lib.extendMkDerivation`
-Date: Thu, 30 Oct 2025 19:34:11 +0000
-Message-ID: <455994.c3469751285@nixpkgs.nixlore.dev>
-In-Reply-To: <455994@nixpkgs.nixlore.dev>
-References: <455994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] all-packages: do not export lib functions from pkgs
+Date: Thu, 30 Oct 2025 19:53:36 +0000
+Message-ID: <455775.rc2479338053@nixpkgs.nixlore.dev>
+In-Reply-To: <455775.patch.03bb7d81954d@nixpkgs.nixlore.dev>
+References: <455775@nixpkgs.nixlore.dev> <455775.patch.03bb7d81954d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994#issuecomment-3469751285
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455775#discussion_r2479338053
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's one is understandable. It can be reproduced simply by `{ } // (finalAttrs: { })`.
+> diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+> @@ -1,9 +1,13 @@
+> [...]
+> +    stdenv
+> +    callPackage
+> +    config
+> +    lib
+> +    ;
+> +in
+>  {
+> -  inherit (pkgs) openjfx17 openjfx21 openjfx23;
 
-By the way, thank you for letting me know that people could wrap build helpers this way in their overlays. This means that we shouldn't rely on the `lib.functionArgs fetchgit` to exclude `fetchgit`-related arguments for `fetchFromGitHub`. (I once considered to do so when implementing #456226, but abandoned this idea before opening that PR.)
+This removal doesn't look right.
