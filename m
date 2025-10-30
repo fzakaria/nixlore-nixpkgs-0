@@ -1,41 +1,56 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quodlibet: disable known flaky test
-Date: Thu, 30 Oct 2025 01:11:55 +0000
-Message-ID: <456864.c3465750044@nixpkgs.nixlore.dev>
-In-Reply-To: <456864@nixpkgs.nixlore.dev>
-References: <456864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.83.120 -> 1.84.132
+Date: Thu, 30 Oct 2025 01:14:55 +0000
+Message-ID: <456865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456864#issuecomment-3465750044
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456865
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://community.brave.app/t/release-channel-1-84-132/644886
+version bump
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 456864`
-Commit: `3083e3b442c0dc27af2a6bb1c77941e71c17362a`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 15 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- quodlibet
-- quodlibet-full
-- quodlibet-full.dist
-- quodlibet-full.doc
-- quodlibet-without-gst-plugins
-- quodlibet-without-gst-plugins.dist
-- quodlibet-without-gst-plugins.doc
-- quodlibet-xine
-- quodlibet-xine-full
-- quodlibet-xine-full.dist
-- quodlibet-xine-full.doc
-- quodlibet-xine.dist
-- quodlibet-xine.doc
-- quodlibet.dist
-- quodlibet.doc
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456865
+base-commit: c684eaafac283f75c1f19d766df686145fa2c710
