@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
-Date: Thu, 30 Oct 2025 11:34:35 +0000
-Message-ID: <456839.rc2477722931@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 11:35:50 +0000
+Message-ID: <456839.rc2477728189@nixpkgs.nixlore.dev>
 In-Reply-To: <456839.rc2477004925@nixpkgs.nixlore.dev>
 References: <456839@nixpkgs.nixlore.dev> <456839.rc2477004925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477722931
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477728189
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  ++ lib.optionals withOpenCL [
 > +    "asahi" # Apple AGX
 
-And put behind an option like with `withValgrind` presumably. So is the current approach fine then, and we're just arguing about what `withOpenCLDrivers` (or whatever it should be called, based on whether the `rusticl` thing on its own also fails ig) will default to now?
+I don't think it needs an explicit option even, I'd rather just have it magically disappear on the right platforms and not be overrideable.
