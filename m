@@ -1,55 +1,43 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Jo" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check-meta: de-dupe maintainers list
-Date: Thu, 30 Oct 2025 09:53:05 +0000
-Message-ID: <456956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check-meta: de-dupe maintainers list
+Date: Thu, 30 Oct 2025 09:53:06 +0000
+Message-ID: <456956.patch.791bdb741662@nixpkgs.nixlore.dev>
+In-Reply-To: <456956@nixpkgs.nixlore.dev>
+References: <456956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456956/commits/791bdb7416623f4d2621dc1e394306e7d6d849c3
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This makes it so that the maintainers list is not unneccery filled with dupelicated entriy caused by addition of adding team members.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/stdenv/generic/check-meta.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456956
-base-commit: 677d6805e258d30b9ab05f68e694d4c46400a31c
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index c59e92e114ea..90eb661c3952 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -34,6 +34,7 @@ let
+     toList
+     isList
+     elem
++    unique
+     ;
+ 
+   inherit (lib.meta)
+@@ -667,8 +668,9 @@ let
+       # Maintainers should be inclusive of teams.
+       # Note that there may be external consumers of this API (repology, for instance) -
+       # if you add a new maintainer or team attribute please ensure that this expectation is still met.
+-      maintainers =
+-        attrs.meta.maintainers or [ ] ++ concatMap (team: team.members or [ ]) attrs.meta.teams or [ ];
++      maintainers = unique (
++        attrs.meta.maintainers or [ ] ++ concatMap (team: team.members or [ ]) attrs.meta.teams or [ ]
++      );
+ 
+       identifiers =
+         let
