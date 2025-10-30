@@ -1,15 +1,16 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdrpp: fix darwin build & server mode, add options, simplify
-Date: Thu, 30 Oct 2025 07:32:42 +0000
-Message-ID: <452963.c3466461749@nixpkgs.nixlore.dev>
-In-Reply-To: <452963@nixpkgs.nixlore.dev>
-References: <452963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.9.24 -> 2025.10.15
+Date: Thu, 30 Oct 2025 10:14:21 +0000
+Message-ID: <452949.c3467152950@nixpkgs.nixlore.dev>
+In-Reply-To: <452949@nixpkgs.nixlore.dev>
+References: <452949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452963#issuecomment-3466461749
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452949#issuecomment-3467152950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased atop master due to conflicts from #450737
+Successfully created backport PR for `release-25.05`:
+- #456960
