@@ -1,17 +1,22 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] all-packages: do not export lib functions from pkgs
-Date: Thu, 30 Oct 2025 16:12:16 +0000
-Message-ID: <455775.rc2478707004@nixpkgs.nixlore.dev>
-In-Reply-To: <455775.patch.03bb7d81954d@nixpkgs.nixlore.dev>
-References: <455775@nixpkgs.nixlore.dev> <455775.patch.03bb7d81954d@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 16:14:35 +0000
+Message-ID: <455775.rc2478714182@nixpkgs.nixlore.dev>
+In-Reply-To: <455775.patch.94ed560a9511@nixpkgs.nixlore.dev>
+References: <455775@nixpkgs.nixlore.dev> <455775.patch.94ed560a9511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455775#discussion_r2478707004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455775#discussion_r2478714182
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -5,9 +5,6 @@
+>    config,
+>    buildPackages,
+>    callPackage,
+> -  makeOverridable,
 
-A `let` block here with select `inherits` would help reduce the diffs here to nothing.
+Checked, this input parameter wasn't used.
