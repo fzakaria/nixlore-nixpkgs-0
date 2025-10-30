@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add MDIO tools and netlink out-of-tree kernel module
-Date: Thu, 30 Oct 2025 17:11:22 +0000
-Message-ID: <456896.rc2478897373@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 17:11:57 +0000
+Message-ID: <456896.rc2478899246@nixpkgs.nixlore.dev>
 In-Reply-To: <456896.rc2477846093@nixpkgs.nixlore.dev>
 References: <456896@nixpkgs.nixlore.dev> <456896.rc2477846093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456896#discussion_r2478897373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456896#discussion_r2478899246
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = mdio-tools.src;
 
-Oh, then just inherit src. :)
+(I think it's good to include the kernel version too — I hadn't seen Ma27's comment when I wrote mine.)
