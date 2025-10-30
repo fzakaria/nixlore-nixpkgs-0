@@ -1,60 +1,104 @@
-From: "simaotwx" <simaotwx@users.noreply.github.com>
+From: "Simao Gomes Viana" <simao.gomes@toowoxx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] librechat: v0.7.9 -> v0.8.0
-Date: Thu, 30 Oct 2025 14:56:02 +0000
-Message-ID: <457011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] librechat: 0.7.8 -> 0.7.9
+Date: Thu, 30 Oct 2025 14:56:03 +0000
+Message-ID: <457011.patch.22f6fb046d36@nixpkgs.nixlore.dev>
+In-Reply-To: <457011@nixpkgs.nixlore.dev>
+References: <457011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457011/commits/22f6fb046d369beba316834d265786fa4baedff4
 X-GitHub-Login: simaotwx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #456966
-Updated LibreChat from 0.7.9 to 0.8.0. The branch also contains the update from 0.7.8 to 0.7.9.
-Had to patch package.json/package-lock.json to accomodate a fix related to @testing-library/react.
-Tested locally by building from nixpkgs and deploying on a machine.
-The patch related to log files has been removed due to it being fixed upstream.
-They now handle the log dir detection in a more sophisticated way.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../by-name/li/librechat/0004-logs-v079.patch | 26 +++++++++++++++++++
+ pkgs/by-name/li/librechat/package.nix         | 20 +++++++++++---
+ 2 files changed, 42 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/li/librechat/0004-logs-v079.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457011
-base-commit: 8d367039497180eeab73cb17da2ffa57b4176348
+diff --git a/pkgs/by-name/li/librechat/0004-logs-v079.patch b/pkgs/by-name/li/librechat/0004-logs-v079.patch
+new file mode 100644
+index 000000000000..db30388675a5
+--- /dev/null
++++ b/pkgs/by-name/li/librechat/0004-logs-v079.patch
+@@ -0,0 +1,26 @@
++diff --git a/packages/data-schemas/src/config/meiliLogger.ts b/packages/data-schemas/src/config/meiliLogger.ts
++index 0d4d39475..c38560d35 100644
++--- a/packages/data-schemas/src/config/meiliLogger.ts
+++++ b/packages/data-schemas/src/config/meiliLogger.ts
++@@ -2,7 +2,7 @@ import path from 'path';
++ import winston from 'winston';
++ import 'winston-daily-rotate-file';
++ 
++-const logDir = path.join(__dirname, '..', '..', '..', 'api', 'logs');
+++const logDir = path.join('.', 'logs');
++ 
++ const { NODE_ENV, DEBUG_LOGGING = 'false' } = process.env;
++ 
++diff --git a/packages/data-schemas/src/config/winston.ts b/packages/data-schemas/src/config/winston.ts
++index 7e5287296..dd68614bc 100644
++--- a/packages/data-schemas/src/config/winston.ts
+++++ b/packages/data-schemas/src/config/winston.ts
++@@ -3,7 +3,7 @@ import winston from 'winston';
++ import 'winston-daily-rotate-file';
++ import { redactFormat, redactMessage, debugTraverse, jsonTruncateFormat } from './parsers';
++ 
++-const logDir = path.join(__dirname, '..', '..', '..', 'api', 'logs');
+++const logDir = path.join('.', 'logs');
++ 
++ const { NODE_ENV, DEBUG_LOGGING, CONSOLE_JSON, DEBUG_CONSOLE } = process.env;
++ 
+diff --git a/pkgs/by-name/li/librechat/package.nix b/pkgs/by-name/li/librechat/package.nix
+index ba5b361880a9..792cb7fde3b5 100644
+--- a/pkgs/by-name/li/librechat/package.nix
++++ b/pkgs/by-name/li/librechat/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "librechat";
+-  version = "0.7.8";
++  version = "0.7.9";
+ 
+   src = fetchFromGitHub {
+     owner = "danny-avila";
+     repo = "LibreChat";
+     tag = "v${version}";
+-    hash = "sha256-bo26EzpRjE2hbbx6oUo0tDsLMdVpWcazCIzA5sm5L34=";
++    hash = "sha256-0HEb8tFpiTjfN+RpwizK5POWsz5cRicSdZwYPmUaLDA=";
+   };
+ 
+   patches = [
+@@ -35,9 +35,13 @@ buildNpmPackage rec {
+     # directory as well. Again, we patch this to be relative to the current working
+     # directory instead.
+     ./0003-upload-paths.patch
++    # Since 0.7.9, there are two more files that try to write logs to the package
++    # directory. We patch the log directory to target the current working directory
++    # instead for these two as well.
++    ./0004-logs-v079.patch
+   ];
+ 
+-  npmDepsHash = "sha256-knmS2I6AiSdV2bSnNBThbVHdkpk6iXiRuk4adciDK1M=";
++  npmDepsHash = "sha256-tOxanPXry52lD39xlT6rqKVF+Pk6m3FpTv/8wctKAWY=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -52,7 +56,15 @@ buildNpmPackage rec {
+   makeCacheWritable = true;
+ 
+   npmBuildScript = "frontend";
+-  npmPruneFlags = [ "--omit=dev" ];
++  npmPruneFlags = [ "--production" ];
++
++  # For reasons beyond my understanding, the api directory disappears after the build finishes.
++  # Hence, starting LibreChat fails with a "module not found" error due to a broken symlink.
++  # This is a fixup that copies the missing files to the appropriate location.
++  preFixup = ''
++    mkdir -p $out/lib/node_modules/LibreChat/packages/api
++    cp -R packages/api/dist/. $out/lib/node_modules/LibreChat/packages/api
++  '';
+ 
+   passthru = {
+     updateScript = nix-update-script {
