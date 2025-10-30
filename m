@@ -1,24 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
-Date: Thu, 30 Oct 2025 11:43:14 +0000
-Message-ID: <456839.rc2477768178@nixpkgs.nixlore.dev>
-In-Reply-To: <456839.rc2477004925@nixpkgs.nixlore.dev>
-References: <456839@nixpkgs.nixlore.dev> <456839.rc2477004925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postfixadmin: init at 4.0.1
+Date: Thu, 30 Oct 2025 11:43:25 +0000
+Message-ID: <456758.merged.1761824605@nixpkgs.nixlore.dev>
+In-Reply-To: <456758@nixpkgs.nixlore.dev>
+References: <456758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477768178
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456758
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -68,20 +69,27 @@
->      "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
->      "virgl" # QEMU virtualized GPU (aka VirGL)
->      "zink" # generic OpenGL over Vulkan, experimental
-> +  ]
-> +  ++ lib.optionals withOpenCL [
-> +    "asahi" # Apple AGX
-
-What would that test, exactly?
+Merged into master as ca193bc814004b1bd83d70bedbcb3e6a24fbbffd.
