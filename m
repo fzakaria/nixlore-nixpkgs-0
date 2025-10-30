@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "corps-fini" <corps-fini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropping Flutter 3.24
-Date: Thu, 30 Oct 2025 18:23:23 +0000
-Message-ID: <436998.closed.1761848603@nixpkgs.nixlore.dev>
-In-Reply-To: <436998@nixpkgs.nixlore.dev>
-References: <436998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: make RuntimeDirectory instanced
+Date: Thu, 30 Oct 2025 20:39:51 +0000
+Message-ID: <436857.c3470052270@nixpkgs.nixlore.dev>
+In-Reply-To: <436857@nixpkgs.nixlore.dev>
+References: <436857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436998
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436857#issuecomment-3470052270
+X-GitHub-Login: corps-fini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/437667.
