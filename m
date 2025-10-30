@@ -1,17 +1,15 @@
-From: "n0rc" <n0rc@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] necesse-server: 1.0.1-20510020 -> 1.0.2-20563267
-Date: Thu, 30 Oct 2025 01:20:31 +0000
-Message-ID: <456860.r3397097283@nixpkgs.nixlore.dev>
-In-Reply-To: <456860@nixpkgs.nixlore.dev>
-References: <456860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-storage-azcopy: 10.30.1 -> 10.31.0
+Date: Thu, 30 Oct 2025 01:22:57 +0000
+Message-ID: <456623.merged.1761787377@nixpkgs.nixlore.dev>
+In-Reply-To: <456623@nixpkgs.nixlore.dev>
+References: <456623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456860#pullrequestreview-3397097283
-X-GitHub-Login: n0rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456623
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: n0rc <n0rc@users.noreply.github.com>
+Merged into master as b315e9fb8803135933d8f5510f292385f71f2264.
