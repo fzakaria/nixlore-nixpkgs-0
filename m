@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyspelling: 2.11 -> 2.12
-Date: Thu, 30 Oct 2025 22:23:29 +0000
-Message-ID: <457054.r3401857507@nixpkgs.nixlore.dev>
-In-Reply-To: <457054@nixpkgs.nixlore.dev>
-References: <457054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta: de-dupe maintainers list
+Date: Thu, 30 Oct 2025 22:23:37 +0000
+Message-ID: <456956.c3470472702@nixpkgs.nixlore.dev>
+In-Reply-To: <456956@nixpkgs.nixlore.dev>
+References: <456956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457054#pullrequestreview-3401857507
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456956#issuecomment-3470472702
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> IIRC unique is very slow. Not sure this will be okay for check-meta's perf constraints.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Indeed, it's O(n^2). There's a better way with `builtins.groupBy`, but I'm not sure how it will work out in practice.
