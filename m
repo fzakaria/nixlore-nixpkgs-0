@@ -1,56 +1,63 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] floorp-bin: 12.3.3 -> 12.4.0
-Date: Thu, 30 Oct 2025 16:40:27 +0000
-Message-ID: <457037.patch.86a2ea4ea3e3@nixpkgs.nixlore.dev>
-In-Reply-To: <457037@nixpkgs.nixlore.dev>
-References: <457037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] config.{allow,block}listedLicenses: fixups
+Date: Thu, 30 Oct 2025 16:44:03 +0000
+Message-ID: <457038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457037/commits/86a2ea4ea3e36b6d83d62dbbdbcee8da251fbc88
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457038
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://blog.floorp.app/en/release/12.4.0.html
+As title.
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
+Hot-fix for #456994.
+
+Ideally this wouldn't cause infinite recursion, but I don't have the bandwidth to investigate that right now. Using `types.raw` is fine (that's the default for values which don't have an option here) and lets us keep the module documentation.
+
+Additionally, introduces module options for `blacklistedLicenses` and `whitelistedLicenses` through `mkRenamedOptionModuleWith`, continuing the work started in #114127 by creating warnings when used in future releases. This also reverts the unintentional breaking change introduced by https://github.com/NixOS/nixpkgs/commit/f5deefd4631e6062a2b84c62f1eb6d0c1a8e4ccfc which removed usage of `blacklistedLicenses` and `whitelistedLicenses` from `check-meta.nix`.
+
+EDIT: `mkRenamedOptionModuleWith` is incompatible with `types.raw` when the aliased module supplies a default because `types.raw` prevents merging: https://github.com/NixOS/nixpkgs/pull/457038#issuecomment-3474599126.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../fl/floorp-bin-unwrapped/sources.json       | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-index d58ae3701fb3..e8fad96e96e2 100644
---- a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-+++ b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-@@ -1,21 +1,21 @@
- {
--  "version": "12.3.3",
-+  "version": "12.4.0",
-   "sources": {
-     "aarch64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.3.3/floorp-linux-aarch64.tar.xz",
--      "sha256": "ad2a957493f2ad9aea294ca0322c6b744f6c1188fbefbd772c0a5c0e65832456"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.4.0/floorp-linux-aarch64.tar.xz",
-+      "sha256": "a9ac6e381a828715f9595430c1eaab40d1e6b73c11a6ab2f3a6e75829e2ac7c6"
-     },
-     "x86_64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.3.3/floorp-linux-x86_64.tar.xz",
--      "sha256": "9bcbfadbae583cdd8a45ab3735fa08e0f613151645fc8ae5ee716cbb6140b76c"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.4.0/floorp-linux-x86_64.tar.xz",
-+      "sha256": "454098dbda9a4b22dd77f189f6b6f7833bdc6247363a8b487e5f0f3c9741dbc0"
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.3.3/floorp-macOS-universal.dmg",
--      "sha256": "0f9c3d2efe228f63c8f7c95aae19eee137f2a4ddfa980cdedf0d1da4fc4a975c"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.4.0/floorp-macOS-universal.dmg",
-+      "sha256": "80fc3499394aea7a44175f2359866e5471213ca03d21e69cde81ebf4ff0d5ae7"
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.3.3/floorp-macOS-universal.dmg",
--      "sha256": "0f9c3d2efe228f63c8f7c95aae19eee137f2a4ddfa980cdedf0d1da4fc4a975c"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.4.0/floorp-macOS-universal.dmg",
-+      "sha256": "80fc3499394aea7a44175f2359866e5471213ca03d21e69cde81ebf4ff0d5ae7"
-     }
-   }
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457038
+base-commit: 588eb4011b1cd81dbc92ce5de33985972f3f139e
