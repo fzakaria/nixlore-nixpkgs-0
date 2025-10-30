@@ -1,31 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tmdbsimple: 2.9.2-unstable-2025-01-07 -> 2.9.1
-Date: Thu, 30 Oct 2025 20:15:14 +0000
-Message-ID: <457082.patch.66e250381d3b@nixpkgs.nixlore.dev>
-In-Reply-To: <457082@nixpkgs.nixlore.dev>
-References: <457082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] devilutionx: 1.5.4 -> 1.5.5
+Date: Thu, 30 Oct 2025 20:17:00 +0000
+Message-ID: <457083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457082/commits/66e250381d3b4908ef1c3f1200c3c5dcc7eb08b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457083
+X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tmdbsimple/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Update to [1.5.5](https://github.com/diasurgical/DevilutionX/releases/tag/1.5.5)
 
-diff --git a/pkgs/development/python-modules/tmdbsimple/default.nix b/pkgs/development/python-modules/tmdbsimple/default.nix
-index d629e66ac1ce..62bc15089725 100644
---- a/pkgs/development/python-modules/tmdbsimple/default.nix
-+++ b/pkgs/development/python-modules/tmdbsimple/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "tmdbsimple";
--  version = "2.9.2-unstable-2025-01-07";
-+  version = "2.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457083
+base-commit: 60bd8034a1a8ec548238d0be79626158bac2244c
