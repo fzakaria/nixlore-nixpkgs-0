@@ -1,15 +1,16 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "jetpham" <jetpham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.locust: 2.37.14 -> 2.42.1 (incl. upgrades of dependencies)
-Date: Thu, 30 Oct 2025 20:54:30 +0000
-Message-ID: <457006.c3470169910@nixpkgs.nixlore.dev>
-In-Reply-To: <457006@nixpkgs.nixlore.dev>
-References: <457006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
+Date: Thu, 30 Oct 2025 20:54:35 +0000
+Message-ID: <456882.c3470170585@nixpkgs.nixlore.dev>
+In-Reply-To: <456882@nixpkgs.nixlore.dev>
+References: <456882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457006#issuecomment-3470169910
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3470170585
+X-GitHub-Login: jetpham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks for the headsup. I have cherry-picked two out of three commits from the other merge request. https://github.com/r-ryantm/nixpkgs/commit/6d084df2e3fc1a3843c335eec245070b1586fd19 does not seem to work yet. @fabaff, would you maybe chime in?
+I opened an issue on the Cursor forms:
+https://forum.cursor.com/t/broken-download-link-for-aarch64-appimage-for-version-2-0-34/140048
