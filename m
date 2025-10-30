@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyspelling: 2.11 -> 2.12
-Date: Thu, 30 Oct 2025 18:14:58 +0000
-Message-ID: <457054.patch.dd61e1cd3f80@nixpkgs.nixlore.dev>
-In-Reply-To: <457054@nixpkgs.nixlore.dev>
-References: <457054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haraka: init at 3.1.1
+Date: Thu, 30 Oct 2025 18:18:10 +0000
+Message-ID: <457035.rc2479075772@nixpkgs.nixlore.dev>
+In-Reply-To: <457035.patch.877acc8cb6e5@nixpkgs.nixlore.dev>
+References: <457035@nixpkgs.nixlore.dev> <457035.patch.877acc8cb6e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457054/commits/dd61e1cd3f808d2c240f9b2ac7e8495a2c6a0cb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457035#discussion_r2479075772
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyspelling/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ha/haraka/package.nix b/pkgs/by-name/ha/haraka/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  dontNpmBuild = true;
+> +
+> +  nativeBuildInputs = [
+> +    python3
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Fast, highly extensible, and event driven SMTP server";
 
-diff --git a/pkgs/development/python-modules/pyspelling/default.nix b/pkgs/development/python-modules/pyspelling/default.nix
-index f5674995960f..b441e1893743 100644
---- a/pkgs/development/python-modules/pyspelling/default.nix
-+++ b/pkgs/development/python-modules/pyspelling/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyspelling";
--  version = "2.11";
-+  version = "2.12";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-lMxu+pecJneWAa1mb42Yat9S0kezEzN61nqscWN0nQ4=";
-+    hash = "sha256-ezl5EeRrf6fBBWsoZ8AugVR/yNALvNhEZWVd8j5J26o=";
-   };
- 
-   build-system = [
+```suggestion
+  meta = {
+    changelog = "https://github.com/haraka/Haraka/blob/${src.rev}/Changes.md";
+    description = "Fast, highly extensible, and event driven SMTP server";
+```
