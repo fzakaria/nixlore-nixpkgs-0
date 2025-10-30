@@ -1,61 +1,57 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] warp-plus: use go_1_24
-Date: Thu, 30 Oct 2025 06:20:41 +0000
-Message-ID: <456918.patch.14b11b6a9cb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] warp-plus: prefer versionCheckHook instead of testers.testVersion
+Date: Thu, 30 Oct 2025 06:20:42 +0000
+Message-ID: <456918.patch.eaa870433641@nixpkgs.nixlore.dev>
 In-Reply-To: <456918@nixpkgs.nixlore.dev>
 References: <456918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456918/commits/14b11b6a9cb214136bb0d3fc6c2a41e3bf4ffa5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456918/commits/eaa870433641e2581921c56b8e0d38a797160dc9
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop -w from ldflags because -s already implies -w
-Move to finalAttrs pattern
+add changelog entry in package meta
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/wa/warp-plus/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/wa/warp-plus/package.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/wa/warp-plus/package.nix b/pkgs/by-name/wa/warp-plus/package.nix
-index 5257c82f64d1..f52fb5b94622 100644
+index f52fb5b94622..306d24e41939 100644
 --- a/pkgs/by-name/wa/warp-plus/package.nix
 +++ b/pkgs/by-name/wa/warp-plus/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo124Module,
+@@ -4,8 +4,7 @@
    fetchFromGitHub,
  
    nix-update-script,
-@@ -8,7 +8,9 @@
-   warp-plus,
+-  testers,
+-  warp-plus,
++  versionCheckHook,
  }:
  
--buildGoModule rec {
-+# fails with go 1.25, downgrade to 1.24
-+# error tls.ConnectionState: struct field count mismatch: 17 vs 16
-+buildGo124Module (finalAttrs: {
-   pname = "warp-plus";
-   version = "1.2.6-unstable-2025-10-28";
+ # fails with go 1.25, downgrade to 1.24
+@@ -45,15 +44,14 @@ buildGo124Module (finalAttrs: {
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
  
-@@ -23,8 +25,7 @@ buildGoModule rec {
+-  passthru = {
+-    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+-    tests.version = testers.testVersion {
+-      package = warp-plus;
+-      command = "warp-plus version";
+-    };
+-  };
++  nativeCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
  
-   ldflags = [
-     "-s"
--    "-w"
--    "-X main.version=${version}"
-+    "-X main.version=${finalAttrs.version}"
-   ];
- 
-   patches = [
-@@ -59,4 +60,4 @@ buildGoModule rec {
-     maintainers = with lib.maintainers; [ phanirithvij ];
-     mainProgram = "warp-plus";
-   };
--}
-+})
+   meta = {
++    changelog = "https://github.com/bepass-org/warp-plus/releases";
+     description = "Warp + Psiphon, an anti censorship utility for Iran";
+     homepage = "https://github.com/bepass-org/warp-plus";
+     license = lib.licenses.mit;
