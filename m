@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.iamdata: 0.1.202510291 -> 0.1.202510301
-Date: Thu, 30 Oct 2025 22:25:53 +0000
-Message-ID: <457072.r3401864924@nixpkgs.nixlore.dev>
-In-Reply-To: <457072@nixpkgs.nixlore.dev>
-References: <457072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.488 -> 3.2.489
+Date: Thu, 30 Oct 2025 22:26:15 +0000
+Message-ID: <457074.r3401865758@nixpkgs.nixlore.dev>
+In-Reply-To: <457074@nixpkgs.nixlore.dev>
+References: <457074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457072#pullrequestreview-3401864924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457074#pullrequestreview-3401865758
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
