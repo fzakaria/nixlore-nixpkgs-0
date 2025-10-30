@@ -1,24 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
-Date: Thu, 30 Oct 2025 11:48:40 +0000
-Message-ID: <456839.rc2477792609@nixpkgs.nixlore.dev>
-In-Reply-To: <456839.rc2477004925@nixpkgs.nixlore.dev>
-References: <456839@nixpkgs.nixlore.dev> <456839.rc2477004925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows/eval: upload maintainer list of all packages as artifact
+Date: Thu, 30 Oct 2025 11:53:27 +0000
+Message-ID: <456965.c3467633627@nixpkgs.nixlore.dev>
+In-Reply-To: <456965@nixpkgs.nixlore.dev>
+References: <456965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477792609
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456965#issuecomment-3467633627
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -68,20 +69,27 @@
->      "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
->      "virgl" # QEMU virtualized GPU (aka VirGL)
->      "zink" # generic OpenGL over Vulkan, experimental
-> +  ]
-> +  ++ lib.optionals withOpenCL [
-> +    "asahi" # Apple AGX
-
-Wouldn't that automatically be tested by building for BE targets?
+The final artifact upload still fails with `Warning: No files were found with the provided path: combined/maintainers.json. No artifacts will be uploaded.`. I have no idea why. Everything else should work fine.
