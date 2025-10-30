@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pretix: 2025.8.0 -> 2025.9.0
-Date: Thu, 30 Oct 2025 21:40:38 +0000
-Message-ID: <457049.merged.1761860438@nixpkgs.nixlore.dev>
-In-Reply-To: <457049@nixpkgs.nixlore.dev>
-References: <457049@nixpkgs.nixlore.dev>
+Subject: Re: incus: VM agent isn't currently running (>= 6.17) [incus-agent is not longer available]
+Date: Thu, 30 Oct 2025 21:46:28 +0000
+Message-ID: <457018.c3470389063@nixpkgs.nixlore.dev>
+In-Reply-To: <457018@nixpkgs.nixlore.dev>
+References: <457018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457049
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457018#issuecomment-3470389063
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e64ed2a0e8a54c543b1ad5cbd40440b1acbcaac.
+We could do a better job of back porting non LTS releases, but I’ve let that slip. It’s time consuming to validate a release, they come out monthly, and I’d rather it get stale than risk breaking because something was different in stable. 
+
+If it matters to you, you could cherry pick all the backport commits and open a PR. I’d probably skip the agent split PR and just focus on version bumps.
