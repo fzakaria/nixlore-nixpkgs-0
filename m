@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] all-packages: do not export lib functions from pkgs
-Date: Thu, 30 Oct 2025 19:54:44 +0000
-Message-ID: <455775.rc2479340549@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 19:55:13 +0000
+Message-ID: <455775.rc2479341975@nixpkgs.nixlore.dev>
 In-Reply-To: <455775.patch.94ed560a9511@nixpkgs.nixlore.dev>
 References: <455775@nixpkgs.nixlore.dev> <455775.patch.94ed560a9511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455775#discussion_r2479340549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455775#discussion_r2479341975
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,8 @@ Content-Transfer-Encoding: 8bit
 >  # - Update linux_latest_hardened when the patches become available
 >  
 > -with linuxKernel;
+> -
+>  let
+> +  inherit (lib) recurseIntoAttrs;
 
-This change (while welcome) is off-topic in this commit.
+Why pull in `recurseIntoAttrs` and not `dontRecurseIntoAttrs` (changed below)?
