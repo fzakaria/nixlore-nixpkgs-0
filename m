@@ -1,588 +1,449 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] udisks: move to pkgs/by-name
-Date: Thu, 30 Oct 2025 01:49:37 +0000
-Message-ID: <456869.patch.772dc221ae01@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] udisks2: turn into alias
+Date: Thu, 30 Oct 2025 01:49:38 +0000
+Message-ID: <456869.patch.702ded4de3c9@nixpkgs.nixlore.dev>
 In-Reply-To: <456869@nixpkgs.nixlore.dev>
 References: <456869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456869/commits/772dc221ae01f5de99f24d55b3692178937ddf6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456869/commits/702ded4de3c915bcbb49c82ad11388efa743873a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ud/udisks/fix-paths.patch        |  69 +++++++
- pkgs/by-name/ud/udisks/force-path.patch       |  17 ++
- pkgs/by-name/ud/udisks/package.nix            | 168 ++++++++++++++++++
- pkgs/os-specific/linux/udisks/2-default.nix   | 168 ------------------
- pkgs/os-specific/linux/udisks/fix-paths.patch |  69 -------
- .../os-specific/linux/udisks/force-path.patch |  17 --
- pkgs/top-level/all-packages.nix               |   3 +-
- 7 files changed, 255 insertions(+), 256 deletions(-)
- create mode 100644 pkgs/by-name/ud/udisks/fix-paths.patch
- create mode 100644 pkgs/by-name/ud/udisks/force-path.patch
- create mode 100644 pkgs/by-name/ud/udisks/package.nix
- delete mode 100644 pkgs/os-specific/linux/udisks/2-default.nix
- delete mode 100644 pkgs/os-specific/linux/udisks/fix-paths.patch
- delete mode 100644 pkgs/os-specific/linux/udisks/force-path.patch
+ nixos/modules/services/hardware/udisks2.nix                   | 2 +-
+ nixos/modules/services/misc/devmon.nix                        | 2 +-
+ pkgs/applications/misc/cubocore-packages/libcsys/default.nix  | 4 ++--
+ pkgs/by-name/bu/budgie-control-center/package.nix             | 4 ++--
+ pkgs/by-name/ca/cantata/package.nix                           | 4 ++--
+ pkgs/by-name/gn/gnome-control-center/package.nix              | 4 ++--
+ pkgs/by-name/gn/gnome-disk-utility/package.nix                | 4 ++--
+ pkgs/by-name/gv/gvfs/package.nix                              | 4 ++--
+ pkgs/by-name/me/mediawriter/package.nix                       | 4 ++--
+ pkgs/by-name/sp/spaceFM/package.nix                           | 4 ++--
+ pkgs/by-name/ud/udiskie/package.nix                           | 4 ++--
+ pkgs/by-name/us/usermount/package.nix                         | 4 ++--
+ pkgs/by-name/vi/vifm/package.nix                              | 4 ++--
+ pkgs/desktops/enlightenment/enlightenment/default.nix         | 4 ++--
+ pkgs/desktops/mate/mate-control-center/default.nix            | 4 ++--
+ pkgs/desktops/mate/mate-utils/default.nix                     | 4 ++--
+ pkgs/desktops/pantheon/apps/elementary-monitor/default.nix    | 4 ++--
+ .../pantheon/apps/switchboard-plugs/about/default.nix         | 4 ++--
+ pkgs/top-level/aliases.nix                                    | 1 +
+ pkgs/top-level/all-packages.nix                               | 4 +---
+ 20 files changed, 36 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/by-name/ud/udisks/fix-paths.patch b/pkgs/by-name/ud/udisks/fix-paths.patch
-new file mode 100644
-index 000000000000..76d44b96d551
---- /dev/null
-+++ b/pkgs/by-name/ud/udisks/fix-paths.patch
-@@ -0,0 +1,69 @@
-+diff --git a/data/80-udisks2.rules b/data/80-udisks2.rules
-+index ca802cce..bfd1c29e 100644
-+--- a/data/80-udisks2.rules
-++++ b/data/80-udisks2.rules
-+@@ -17,9 +17,9 @@ ENV{DM_UDEV_DISABLE_OTHER_RULES_FLAG}=="?*", GOTO="udisks_probe_end"
-+ #
-+ # TODO: file bug against mdadm(8) to have --export-prefix option that can be used with e.g. UDISKS_MD_MEMBER
-+ #
-+-SUBSYSTEM=="block", ENV{ID_FS_USAGE}=="raid", ENV{ID_FS_TYPE}=="linux_raid_member", ENV{UDISKS_MD_MEMBER_LEVEL}=="", IMPORT{program}="/bin/sh -c '/sbin/mdadm --examine --export $tempnode | /bin/sed s/^MD_/UDISKS_MD_MEMBER_/g'"
-++SUBSYSTEM=="block", ENV{ID_FS_USAGE}=="raid", ENV{ID_FS_TYPE}=="linux_raid_member", ENV{UDISKS_MD_MEMBER_LEVEL}=="", IMPORT{program}="@sh@ -c '@mdadm@ --examine --export $tempnode | @sed@ s/^MD_/UDISKS_MD_MEMBER_/g'"
-+
-+-SUBSYSTEM=="block", KERNEL=="md*", ENV{DEVTYPE}!="partition", IMPORT{program}="/bin/sh -c '/sbin/mdadm --detail --export $tempnode | /bin/sed s/^MD_/UDISKS_MD_/g'"
-++SUBSYSTEM=="block", KERNEL=="md*", ENV{DEVTYPE}!="partition", IMPORT{program}="@sh@ -c '@mdadm@ --detail --export $tempnode | @sed@ s/^MD_/UDISKS_MD_/g'"
-+
-+ LABEL="udisks_probe_end"
-+
-+diff --git a/src/tests/test.c b/src/tests/test.c
-+index 3ddbdf2c..a87f960a 100644
-+--- a/src/tests/test.c
-++++ b/src/tests/test.c
-+@@ -71,7 +71,7 @@ test_spawned_job_successful (void)
-+ {
-+   UDisksSpawnedJob *job;
-+
-+-  job = udisks_spawned_job_new ("/bin/true", NULL, getuid (), geteuid (), NULL, NULL);
-++  job = udisks_spawned_job_new ("@true@", NULL, getuid (), geteuid (), NULL, NULL);
-+   udisks_spawned_job_start (job);
-+   _g_assert_signal_received (job, "completed", G_CALLBACK (on_completed_expect_success), NULL);
-+   g_object_unref (job);
-+@@ -84,10 +84,10 @@ test_spawned_job_failure (void)
-+ {
-+   UDisksSpawnedJob *job;
-+
-+-  job = udisks_spawned_job_new ("/bin/false", NULL, getuid (), geteuid (), NULL, NULL);
-++  job = udisks_spawned_job_new ("@false@", NULL, getuid (), geteuid (), NULL, NULL);
-+   udisks_spawned_job_start (job);
-+   _g_assert_signal_received (job, "completed", G_CALLBACK (on_completed_expect_failure),
-+-                             (gpointer) "Command-line `/bin/false' exited with non-zero exit status 1: ");
-++                             (gpointer) "Command-line `@false@' exited with non-zero exit status 1: ");
-+   g_object_unref (job);
-+ }
-+
-+@@ -119,7 +119,7 @@ test_spawned_job_cancelled_at_start (void)
-+
-+   cancellable = g_cancellable_new ();
-+   g_cancellable_cancel (cancellable);
-+-  job = udisks_spawned_job_new ("/bin/true", NULL, getuid (), geteuid (), NULL, cancellable);
-++  job = udisks_spawned_job_new ("@true@", NULL, getuid (), geteuid (), NULL, cancellable);
-+   udisks_spawned_job_start (job);
-+   _g_assert_signal_received (job, "completed", G_CALLBACK (on_completed_expect_failure),
-+                              (gpointer) "Operation was cancelled (g-io-error-quark, 19)");
-+@@ -144,7 +144,7 @@ test_spawned_job_cancelled_midway (void)
-+   GCancellable *cancellable;
-+
-+   cancellable = g_cancellable_new ();
-+-  job = udisks_spawned_job_new ("/bin/sleep 0.5", NULL, getuid (), geteuid (), NULL, cancellable);
-++  job = udisks_spawned_job_new ("@sleep@ 0.5", NULL, getuid (), geteuid (), NULL, cancellable);
-+   udisks_spawned_job_start (job);
-+   g_timeout_add (10, on_timeout, cancellable); /* 10 msec */
-+   _g_assert_signal_received (job, "completed", G_CALLBACK (on_completed_expect_failure),
-+@@ -197,7 +197,7 @@ test_spawned_job_premature_termination (void)
-+ {
-+   UDisksSpawnedJob *job;
-+
-+-  job = udisks_spawned_job_new ("/bin/sleep 1000", NULL, getuid (), geteuid (), NULL, NULL /* GCancellable */);
-++  job = udisks_spawned_job_new ("@sleep@ 1000", NULL, getuid (), geteuid (), NULL, NULL /* GCancellable */);
-+   udisks_spawned_job_start (job);
-+   g_object_unref (job);
-+ }
-diff --git a/pkgs/by-name/ud/udisks/force-path.patch b/pkgs/by-name/ud/udisks/force-path.patch
-new file mode 100644
-index 000000000000..741f53544bee
---- /dev/null
-+++ b/pkgs/by-name/ud/udisks/force-path.patch
-@@ -0,0 +1,17 @@
-+diff --git a/src/main.c b/src/main.c
-+index b4dbf9e0..3171fa34 100644
-+--- a/src/main.c
-++++ b/src/main.c
-+@@ -144,8 +144,7 @@ main (int    argc,
-+       g_setenv("G_MESSAGES_DEBUG", "udisks", FALSE);
-+     }
-+ 
-+-  if (g_getenv ("PATH") == NULL)
-+-    g_setenv ("PATH", "/usr/bin:/bin:/usr/sbin:/sbin", TRUE);
-++  g_setenv ("PATH", "@path@", TRUE);
-+ 
-+   udisks_notice ("udisks daemon version %s starting", PACKAGE_VERSION);
-+ 
-+-- 
-+2.33.1
-+
-diff --git a/pkgs/by-name/ud/udisks/package.nix b/pkgs/by-name/ud/udisks/package.nix
-new file mode 100644
-index 000000000000..0514dac00904
---- /dev/null
-+++ b/pkgs/by-name/ud/udisks/package.nix
-@@ -0,0 +1,168 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  replaceVars,
-+  pkg-config,
-+  gnused,
-+  autoreconfHook,
-+  gtk-doc,
-+  acl,
-+  systemd,
-+  glib,
-+  libatasmart,
-+  polkit,
-+  coreutils,
-+  bash,
-+  which,
-+  expat,
-+  libxslt,
-+  docbook_xsl,
-+  util-linux,
-+  mdadm,
-+  libgudev,
-+  libblockdev,
-+  parted,
-+  gobject-introspection,
-+  docbook_xml_dtd_412,
-+  docbook_xml_dtd_43,
-+  xfsprogs,
-+  f2fs-tools,
-+  dosfstools,
-+  e2fsprogs,
-+  btrfs-progs,
-+  exfat,
-+  nilfs-utils,
-+  ntfs3g,
-+  nixosTests,
-+  udevCheckHook,
-+  libiscsi,
-+  libconfig,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "udisks";
-+  version = "2.10.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "storaged-project";
-+    repo = "udisks";
-+    tag = "udisks-${version}";
-+    hash = "sha256-W0vZY6tYxAJbqxNF3F6F6J6h6XxLT+Fon+LqR6jwFUQ=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "man"
-+    "dev"
-+  ]
-+  ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "devdoc";
-+
-+  patches = [
-+    (replaceVars ./fix-paths.patch {
-+      false = "${coreutils}/bin/false";
-+      mdadm = "${mdadm}/bin/mdadm";
-+      sed = "${gnused}/bin/sed";
-+      sh = "${bash}/bin/sh";
-+      sleep = "${coreutils}/bin/sleep";
-+      true = "${coreutils}/bin/true";
-+    })
-+    (replaceVars ./force-path.patch {
-+      path = lib.makeBinPath [
-+        btrfs-progs
-+        coreutils
-+        dosfstools
-+        e2fsprogs
-+        exfat
-+        f2fs-tools
-+        nilfs-utils
-+        xfsprogs
-+        ntfs3g
-+        parted
-+        util-linux
-+      ];
-+    })
-+  ];
-+
-+  strictDeps = true;
-+  # pkg-config had to be in both to find gtk-doc and gobject-introspection
-+  depsBuildBuild = [ pkg-config ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    which
-+    gobject-introspection
-+    pkg-config
-+    gtk-doc
-+    libxslt
-+    docbook_xml_dtd_412
-+    docbook_xml_dtd_43
-+    docbook_xsl
-+    udevCheckHook
-+  ];
-+
-+  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
-+    substituteInPlace udisks/udisksclient.c \
-+      --replace 'defined( __GNUC_PREREQ)' 1 \
-+      --replace '__GNUC_PREREQ(4,6)' 1
-+  '';
-+
-+  buildInputs = [
-+    expat
-+    libgudev
-+    libblockdev
-+    acl
-+    systemd
-+    glib
-+    libatasmart
-+    polkit
-+    util-linux
-+    libiscsi
-+    libconfig
-+  ];
-+
-+  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
-+
-+  configureFlags = [
-+    (lib.enableFeature (stdenv.buildPlatform == stdenv.hostPlatform) "gtk-doc")
-+    "--sysconfdir=/etc"
-+    "--localstatedir=/var"
-+    "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-+    "--with-udevdir=$(out)/lib/udev"
-+    "--with-tmpfilesdir=no"
-+    "--enable-all-modules"
-+    "--enable-btrfs"
-+    "--enable-lvm2"
-+    "--enable-smart"
-+  ];
-+
-+  makeFlags = [
-+    "INTROSPECTION_GIRDIR=$(dev)/share/gir-1.0"
-+    "INTROSPECTION_TYPELIBDIR=$(out)/lib/girepository-1.0"
-+  ];
-+
-+  installFlags = [
-+    "sysconfdir=${placeholder "out"}/etc"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    inherit libblockdev;
-+    tests.vm = nixosTests.udisks2;
-+  };
-+
-+  meta = {
-+    description = "Daemon, tools and libraries to access and manipulate disks, storage devices and technologies";
-+    homepage = "https://www.freedesktop.org/wiki/Software/udisks/";
-+    license = with lib.licenses; [
-+      lgpl2Plus
-+      gpl2Plus
-+    ]; # lgpl2Plus for the library, gpl2Plus for the tools & daemon
-+    maintainers = with lib.maintainers; [ johnazoidberg ];
-+    teams = [ lib.teams.freedesktop ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-deleted file mode 100644
-index 0514dac00904..000000000000
---- a/pkgs/os-specific/linux/udisks/2-default.nix
-+++ /dev/null
-@@ -1,168 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  replaceVars,
--  pkg-config,
--  gnused,
--  autoreconfHook,
--  gtk-doc,
--  acl,
--  systemd,
--  glib,
--  libatasmart,
--  polkit,
--  coreutils,
--  bash,
--  which,
--  expat,
--  libxslt,
--  docbook_xsl,
--  util-linux,
--  mdadm,
--  libgudev,
--  libblockdev,
--  parted,
--  gobject-introspection,
--  docbook_xml_dtd_412,
--  docbook_xml_dtd_43,
--  xfsprogs,
--  f2fs-tools,
--  dosfstools,
--  e2fsprogs,
--  btrfs-progs,
--  exfat,
--  nilfs-utils,
--  ntfs3g,
--  nixosTests,
--  udevCheckHook,
--  libiscsi,
--  libconfig,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "udisks";
--  version = "2.10.2";
--
--  src = fetchFromGitHub {
--    owner = "storaged-project";
--    repo = "udisks";
--    tag = "udisks-${version}";
--    hash = "sha256-W0vZY6tYxAJbqxNF3F6F6J6h6XxLT+Fon+LqR6jwFUQ=";
--  };
--
--  outputs = [
--    "out"
--    "man"
--    "dev"
--  ]
--  ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "devdoc";
--
--  patches = [
--    (replaceVars ./fix-paths.patch {
--      false = "${coreutils}/bin/false";
--      mdadm = "${mdadm}/bin/mdadm";
--      sed = "${gnused}/bin/sed";
--      sh = "${bash}/bin/sh";
--      sleep = "${coreutils}/bin/sleep";
--      true = "${coreutils}/bin/true";
--    })
--    (replaceVars ./force-path.patch {
--      path = lib.makeBinPath [
--        btrfs-progs
--        coreutils
--        dosfstools
--        e2fsprogs
--        exfat
--        f2fs-tools
--        nilfs-utils
--        xfsprogs
--        ntfs3g
--        parted
--        util-linux
--      ];
--    })
--  ];
--
--  strictDeps = true;
--  # pkg-config had to be in both to find gtk-doc and gobject-introspection
--  depsBuildBuild = [ pkg-config ];
--  nativeBuildInputs = [
--    autoreconfHook
--    which
--    gobject-introspection
--    pkg-config
--    gtk-doc
--    libxslt
--    docbook_xml_dtd_412
--    docbook_xml_dtd_43
--    docbook_xsl
--    udevCheckHook
--  ];
--
--  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
--    substituteInPlace udisks/udisksclient.c \
--      --replace 'defined( __GNUC_PREREQ)' 1 \
--      --replace '__GNUC_PREREQ(4,6)' 1
--  '';
--
--  buildInputs = [
--    expat
--    libgudev
--    libblockdev
--    acl
--    systemd
--    glib
--    libatasmart
--    polkit
--    util-linux
--    libiscsi
--    libconfig
--  ];
--
--  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
--
--  configureFlags = [
--    (lib.enableFeature (stdenv.buildPlatform == stdenv.hostPlatform) "gtk-doc")
--    "--sysconfdir=/etc"
--    "--localstatedir=/var"
--    "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
--    "--with-udevdir=$(out)/lib/udev"
--    "--with-tmpfilesdir=no"
--    "--enable-all-modules"
--    "--enable-btrfs"
--    "--enable-lvm2"
--    "--enable-smart"
--  ];
--
--  makeFlags = [
--    "INTROSPECTION_GIRDIR=$(dev)/share/gir-1.0"
--    "INTROSPECTION_TYPELIBDIR=$(out)/lib/girepository-1.0"
--  ];
--
--  installFlags = [
--    "sysconfdir=${placeholder "out"}/etc"
--  ];
--
--  enableParallelBuilding = true;
--
--  doCheck = true;
--  doInstallCheck = true;
--
--  passthru = {
--    inherit libblockdev;
--    tests.vm = nixosTests.udisks2;
--  };
--
--  meta = {
--    description = "Daemon, tools and libraries to access and manipulate disks, storage devices and technologies";
--    homepage = "https://www.freedesktop.org/wiki/Software/udisks/";
--    license = with lib.licenses; [
--      lgpl2Plus
--      gpl2Plus
--    ]; # lgpl2Plus for the library, gpl2Plus for the tools & daemon
--    maintainers = with lib.maintainers; [ johnazoidberg ];
--    teams = [ lib.teams.freedesktop ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/os-specific/linux/udisks/fix-paths.patch b/pkgs/os-specific/linux/udisks/fix-paths.patch
-deleted file mode 100644
-index 76d44b96d551..000000000000
---- a/pkgs/os-specific/linux/udisks/fix-paths.patch
-+++ /dev/null
-@@ -1,69 +0,0 @@
--diff --git a/data/80-udisks2.rules b/data/80-udisks2.rules
--index ca802cce..bfd1c29e 100644
----- a/data/80-udisks2.rules
--+++ b/data/80-udisks2.rules
--@@ -17,9 +17,9 @@ ENV{DM_UDEV_DISABLE_OTHER_RULES_FLAG}=="?*", GOTO="udisks_probe_end"
-- #
-- # TODO: file bug against mdadm(8) to have --export-prefix option that can be used with e.g. UDISKS_MD_MEMBER
-- #
---SUBSYSTEM=="block", ENV{ID_FS_USAGE}=="raid", ENV{ID_FS_TYPE}=="linux_raid_member", ENV{UDISKS_MD_MEMBER_LEVEL}=="", IMPORT{program}="/bin/sh -c '/sbin/mdadm --examine --export $tempnode | /bin/sed s/^MD_/UDISKS_MD_MEMBER_/g'"
--+SUBSYSTEM=="block", ENV{ID_FS_USAGE}=="raid", ENV{ID_FS_TYPE}=="linux_raid_member", ENV{UDISKS_MD_MEMBER_LEVEL}=="", IMPORT{program}="@sh@ -c '@mdadm@ --examine --export $tempnode | @sed@ s/^MD_/UDISKS_MD_MEMBER_/g'"
--
---SUBSYSTEM=="block", KERNEL=="md*", ENV{DEVTYPE}!="partition", IMPORT{program}="/bin/sh -c '/sbin/mdadm --detail --export $tempnode | /bin/sed s/^MD_/UDISKS_MD_/g'"
--+SUBSYSTEM=="block", KERNEL=="md*", ENV{DEVTYPE}!="partition", IMPORT{program}="@sh@ -c '@mdadm@ --detail --export $tempnode | @sed@ s/^MD_/UDISKS_MD_/g'"
--
-- LABEL="udisks_probe_end"
--
--diff --git a/src/tests/test.c b/src/tests/test.c
--index 3ddbdf2c..a87f960a 100644
----- a/src/tests/test.c
--+++ b/src/tests/test.c
--@@ -71,7 +71,7 @@ test_spawned_job_successful (void)
-- {
--   UDisksSpawnedJob *job;
--
---  job = udisks_spawned_job_new ("/bin/true", NULL, getuid (), geteuid (), NULL, NULL);
--+  job = udisks_spawned_job_new ("@true@", NULL, getuid (), geteuid (), NULL, NULL);
--   udisks_spawned_job_start (job);
--   _g_assert_signal_received (job, "completed", G_CALLBACK (on_completed_expect_success), NULL);
--   g_object_unref (job);
--@@ -84,10 +84,10 @@ test_spawned_job_failure (void)
-- {
--   UDisksSpawnedJob *job;
--
---  job = udisks_spawned_job_new ("/bin/false", NULL, getuid (), geteuid (), NULL, NULL);
--+  job = udisks_spawned_job_new ("@false@", NULL, getuid (), geteuid (), NULL, NULL);
--   udisks_spawned_job_start (job);
--   _g_assert_signal_received (job, "completed", G_CALLBACK (on_completed_expect_failure),
---                             (gpointer) "Command-line `/bin/false' exited with non-zero exit status 1: ");
--+                             (gpointer) "Command-line `@false@' exited with non-zero exit status 1: ");
--   g_object_unref (job);
-- }
--
--@@ -119,7 +119,7 @@ test_spawned_job_cancelled_at_start (void)
--
--   cancellable = g_cancellable_new ();
--   g_cancellable_cancel (cancellable);
---  job = udisks_spawned_job_new ("/bin/true", NULL, getuid (), geteuid (), NULL, cancellable);
--+  job = udisks_spawned_job_new ("@true@", NULL, getuid (), geteuid (), NULL, cancellable);
--   udisks_spawned_job_start (job);
--   _g_assert_signal_received (job, "completed", G_CALLBACK (on_completed_expect_failure),
--                              (gpointer) "Operation was cancelled (g-io-error-quark, 19)");
--@@ -144,7 +144,7 @@ test_spawned_job_cancelled_midway (void)
--   GCancellable *cancellable;
--
--   cancellable = g_cancellable_new ();
---  job = udisks_spawned_job_new ("/bin/sleep 0.5", NULL, getuid (), geteuid (), NULL, cancellable);
--+  job = udisks_spawned_job_new ("@sleep@ 0.5", NULL, getuid (), geteuid (), NULL, cancellable);
--   udisks_spawned_job_start (job);
--   g_timeout_add (10, on_timeout, cancellable); /* 10 msec */
--   _g_assert_signal_received (job, "completed", G_CALLBACK (on_completed_expect_failure),
--@@ -197,7 +197,7 @@ test_spawned_job_premature_termination (void)
-- {
--   UDisksSpawnedJob *job;
--
---  job = udisks_spawned_job_new ("/bin/sleep 1000", NULL, getuid (), geteuid (), NULL, NULL /* GCancellable */);
--+  job = udisks_spawned_job_new ("@sleep@ 1000", NULL, getuid (), geteuid (), NULL, NULL /* GCancellable */);
--   udisks_spawned_job_start (job);
--   g_object_unref (job);
-- }
-diff --git a/pkgs/os-specific/linux/udisks/force-path.patch b/pkgs/os-specific/linux/udisks/force-path.patch
-deleted file mode 100644
-index 741f53544bee..000000000000
---- a/pkgs/os-specific/linux/udisks/force-path.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--diff --git a/src/main.c b/src/main.c
--index b4dbf9e0..3171fa34 100644
----- a/src/main.c
--+++ b/src/main.c
--@@ -144,8 +144,7 @@ main (int    argc,
--       g_setenv("G_MESSAGES_DEBUG", "udisks", FALSE);
--     }
-- 
---  if (g_getenv ("PATH") == NULL)
---    g_setenv ("PATH", "/usr/bin:/bin:/usr/sbin:/sbin", TRUE);
--+  g_setenv ("PATH", "@path@", TRUE);
-- 
--   udisks_notice ("udisks daemon version %s starting", PACKAGE_VERSION);
-- 
---- 
--2.33.1
--
+diff --git a/nixos/modules/services/hardware/udisks2.nix b/nixos/modules/services/hardware/udisks2.nix
+index cbde9ca600d0..02edf5c8c259 100644
+--- a/nixos/modules/services/hardware/udisks2.nix
++++ b/nixos/modules/services/hardware/udisks2.nix
+@@ -25,7 +25,7 @@ in
+ 
+       enable = lib.mkEnableOption "udisks2, a DBus service that allows applications to query and manipulate storage devices";
+ 
+-      package = lib.mkPackageOption pkgs "udisks2" { };
++      package = lib.mkPackageOption pkgs "udisks" { };
+ 
+       mountOnMedia = lib.mkOption {
+         type = lib.types.bool;
+diff --git a/nixos/modules/services/misc/devmon.nix b/nixos/modules/services/misc/devmon.nix
+index 7bf801c6a4f5..64b356daae00 100644
+--- a/nixos/modules/services/misc/devmon.nix
++++ b/nixos/modules/services/misc/devmon.nix
+@@ -22,7 +22,7 @@ in
+       path = [
+         pkgs.udevil
+         pkgs.procps
+-        pkgs.udisks2
++        pkgs.udisks
+         pkgs.which
+       ];
+       serviceConfig.ExecStart = "${pkgs.udevil}/bin/devmon";
+diff --git a/pkgs/applications/misc/cubocore-packages/libcsys/default.nix b/pkgs/applications/misc/cubocore-packages/libcsys/default.nix
+index 0a028ddb8351..6948ca925f1e 100644
+--- a/pkgs/applications/misc/cubocore-packages/libcsys/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/libcsys/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
+-  udisks2,
++  udisks,
+   qt6,
+   cmake,
+   ninja,
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     qt6.qtbase
+-    udisks2
++    udisks
+   ];
+ 
+   dontWrapQtApps = true;
+diff --git a/pkgs/by-name/bu/budgie-control-center/package.nix b/pkgs/by-name/bu/budgie-control-center/package.nix
+index b638f9246ba0..0ac083351767 100644
+--- a/pkgs/by-name/bu/budgie-control-center/package.nix
++++ b/pkgs/by-name/bu/budgie-control-center/package.nix
+@@ -61,7 +61,7 @@
+   shared-mime-info,
+   testers,
+   tzdata,
+-  udisks2,
++  udisks,
+   upower,
+   webp-pixbuf-loader,
+   wrapGAppsHook3,
+@@ -145,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+     networkmanager
+     polkit
+     samba
+-    udisks2
++    udisks
+     upower
+   ];
+ 
+diff --git a/pkgs/by-name/ca/cantata/package.nix b/pkgs/by-name/ca/cantata/package.nix
+index 35482d168b9d..7f64c6c1d881 100644
+--- a/pkgs/by-name/ca/cantata/package.nix
++++ b/pkgs/by-name/ca/cantata/package.nix
+@@ -32,7 +32,7 @@
+   libmtp,
+   withOnlineServices ? true,
+   withDevices ? true,
+-  udisks2,
++  udisks,
+   withDynamic ? true,
+   withHttpServer ? true,
+   withLibVlc ? true,
+@@ -156,7 +156,7 @@ let
+     {
+       names = [ "UDISKS2" ];
+       enable = withUdisks;
+-      pkgs = [ udisks2 ];
++      pkgs = [ udisks ];
+     }
+   ];
+ 
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 2d5710716277..9b54758a8489 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -63,7 +63,7 @@
+   tinysparql,
+   localsearch,
+   tzdata,
+-  udisks2,
++  udisks,
+   upower,
+   wayland-scanner,
+   libepoxy,
+@@ -147,7 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
+     samba
+     tinysparql
+     localsearch # for search locations dialog
+-    udisks2
++    udisks
+     upower
+     # For animations in Mouse panel.
+     gst_all_1.gst-plugins-base
+diff --git a/pkgs/by-name/gn/gnome-disk-utility/package.nix b/pkgs/by-name/gn/gnome-disk-utility/package.nix
+index 5231521e2431..5d0e571627ae 100644
+--- a/pkgs/by-name/gn/gnome-disk-utility/package.nix
++++ b/pkgs/by-name/gn/gnome-disk-utility/package.nix
+@@ -24,7 +24,7 @@
+   ninja,
+   pkg-config,
+   systemd,
+-  udisks2,
++  udisks,
+   wrapGAppsHook3,
+   xz,
+ }:
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+     libpwquality
+     libsecret
+     systemd
+-    udisks2
++    udisks
+     xz
+   ];
+ 
+diff --git a/pkgs/by-name/gv/gvfs/package.nix b/pkgs/by-name/gv/gvfs/package.nix
+index e1d23355789c..e8e383077aee 100644
+--- a/pkgs/by-name/gv/gvfs/package.nix
++++ b/pkgs/by-name/gv/gvfs/package.nix
+@@ -11,7 +11,7 @@
+   glib,
+   udevSupport ? stdenv.hostPlatform.isLinux,
+   libgudev,
+-  udisks2,
++  udisks,
+   libgcrypt,
+   libcap,
+   polkit,
+@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals udevSupport [
+     libgudev
+-    udisks2
++    udisks
+     fuse3
+     libcdio
+     samba
+diff --git a/pkgs/by-name/me/mediawriter/package.nix b/pkgs/by-name/me/mediawriter/package.nix
+index 4f6cee140794..fdcf965a896c 100644
+--- a/pkgs/by-name/me/mediawriter/package.nix
++++ b/pkgs/by-name/me/mediawriter/package.nix
+@@ -6,7 +6,7 @@
+   cmake,
+   fetchFromGitHub,
+   qt6,
+-  udisks2,
++  udisks,
+   xz,
+ }:
+ 
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     qt6.qtbase
+     qt6.qtdeclarative
+     qt6.qtsvg
+-    udisks2
++    udisks
+     xz
+   ];
+ 
+diff --git a/pkgs/by-name/sp/spaceFM/package.nix b/pkgs/by-name/sp/spaceFM/package.nix
+index e7180c74a156..7a00979d9b47 100644
+--- a/pkgs/by-name/sp/spaceFM/package.nix
++++ b/pkgs/by-name/sp/spaceFM/package.nix
+@@ -16,7 +16,7 @@
+   ifuseSupport ? false,
+   ifuse ? null,
+   lsof,
+-  udisks2,
++  udisks,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
+     ffmpegthumbnailer
+     jmtpfs
+     lsof
+-    udisks2
++    udisks
+   ]
+   ++ (lib.optionals ifuseSupport [ ifuse ]);
+   # Introduced because ifuse doesn't build due to CVEs in libplist
+diff --git a/pkgs/by-name/ud/udiskie/package.nix b/pkgs/by-name/ud/udiskie/package.nix
+index 1fa8d58a5c8c..eeb66d548513 100644
+--- a/pkgs/by-name/ud/udiskie/package.nix
++++ b/pkgs/by-name/ud/udiskie/package.nix
+@@ -9,7 +9,7 @@
+   libnotify,
+   librsvg,
+   python3Packages,
+-  udisks2,
++  udisks,
+   wrapGAppsHook3,
+   testers,
+   udiskie,
+@@ -54,7 +54,7 @@ python3Packages.buildPythonApplication rec {
+     libappindicator-gtk3
+     libnotify
+     librsvg # SVG icons
+-    udisks2
++    udisks
+   ];
+ 
+   dependencies = with python3Packages; [
+diff --git a/pkgs/by-name/us/usermount/package.nix b/pkgs/by-name/us/usermount/package.nix
+index 3c8478000037..f1d02de14496 100644
+--- a/pkgs/by-name/us/usermount/package.nix
++++ b/pkgs/by-name/us/usermount/package.nix
+@@ -5,7 +5,7 @@
+   pkg-config,
+   dbus,
+   libnotify,
+-  udisks2,
++  udisks,
+   gdk-pixbuf,
+ }:
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+   buildInputs = [
+     dbus
+     libnotify
+-    udisks2
++    udisks
+     gdk-pixbuf
+   ];
+ 
+diff --git a/pkgs/by-name/vi/vifm/package.nix b/pkgs/by-name/vi/vifm/package.nix
+index 542cd901e8c6..b7b828443966 100644
+--- a/pkgs/by-name/vi/vifm/package.nix
++++ b/pkgs/by-name/vi/vifm/package.nix
+@@ -13,7 +13,7 @@
+   # adds support for handling removable media (vifm-media). Linux only!
+   mediaSupport ? false,
+   python3 ? null,
+-  udisks2 ? null,
++  udisks ? null,
+   lib ? null,
+   gitUpdater,
+ }:
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+   postFixup =
+     let
+       path = lib.makeBinPath [
+-        udisks2
++        udisks
+         (python3.withPackages (p: [ p.dbus-python ]))
+       ];
+ 
+diff --git a/pkgs/desktops/enlightenment/enlightenment/default.nix b/pkgs/desktops/enlightenment/enlightenment/default.nix
+index 8521e6ff85cd..cbbe5d32c719 100644
+--- a/pkgs/desktops/enlightenment/enlightenment/default.nix
++++ b/pkgs/desktops/enlightenment/enlightenment/default.nix
+@@ -14,7 +14,7 @@
+   libexif,
+   pam,
+   xkeyboard_config,
+-  udisks2,
++  udisks,
+   waylandSupport ? false,
+   wayland-protocols,
+   xwayland,
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     libexif
+     pam
+     xkeyboard_config
+-    udisks2 # for removable storage mounting/unmounting
++    udisks # for removable storage mounting/unmounting
+   ]
+   ++ lib.optional bluetoothSupport bluez5 # for bluetooth configuration and control
+   ++ lib.optional pulseSupport libpulseaudio # for proper audio device control and redirection
+diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
+index 4a4126538b12..0ff0deef6bc3 100644
+--- a/pkgs/desktops/mate/mate-control-center/default.nix
++++ b/pkgs/desktops/mate/mate-control-center/default.nix
+@@ -28,7 +28,7 @@
+   mate-menus,
+   mate-panel,
+   mate-settings-daemon,
+-  udisks2,
++  udisks,
+   systemd,
+   hicolor-icon-theme,
+   wrapGAppsHook3,
+@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
+     mate-menus
+     mate-panel # for org.mate.panel schema, see m-c-c#678
+     mate-settings-daemon
+-    udisks2
++    udisks
+     systemd
+   ];
+ 
+diff --git a/pkgs/desktops/mate/mate-utils/default.nix b/pkgs/desktops/mate/mate-utils/default.nix
+index ced2cfb68fb5..ac75a4848548 100644
+--- a/pkgs/desktops/mate/mate-utils/default.nix
++++ b/pkgs/desktops/mate/mate-utils/default.nix
+@@ -12,7 +12,7 @@
+   libgtop,
+   libcanberra-gtk3,
+   inkscape,
+-  udisks2,
++  udisks,
+   mate-desktop,
+   mate-panel,
+   hicolor-icon-theme,
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+     libgtop
+     libcanberra-gtk3
+     libxml2
+-    udisks2
++    udisks
+     mate-desktop
+     mate-panel
+     hicolor-icon-theme
+diff --git a/pkgs/desktops/pantheon/apps/elementary-monitor/default.nix b/pkgs/desktops/pantheon/apps/elementary-monitor/default.nix
+index 0bcd1ea66166..bc03018529f3 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-monitor/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-monitor/default.nix
+@@ -22,7 +22,7 @@
+   linuxPackages,
+   live-chart,
+   pciutils,
+-  udisks2,
++  udisks,
+   wingpanel,
+   nix-update-script,
+ }:
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+     linuxPackages.nvidia_x11.settings.libXNVCtrl
+     live-chart
+     pciutils
+-    udisks2
++    udisks
+     wingpanel
+   ];
+ 
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
+index 91d7fb794fb0..fe14c2553960 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
+@@ -19,7 +19,7 @@
+   packagekit,
+   polkit,
+   switchboard,
+-  udisks2,
++  udisks,
+   fwupd,
+   appstream,
+   elementary-settings-daemon,
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+     packagekit
+     polkit
+     switchboard
+-    udisks2
++    udisks
+   ];
+ 
+   passthru = {
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ba2b7755c455..47bc57b53499 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1524,6 +1524,7 @@ mapAliases {
+   uade123 = throw "'uade123' has been renamed to/replaced by 'uade'"; # Converted to throw 2025-10-27
+   uae = throw "'uae' has been removed due to lack of upstream maintenance. Consider using 'fsuae' instead."; # Added 2025-06-11
+   ubuntu_font_family = throw "'ubuntu_font_family' has been renamed to/replaced by 'ubuntu-classic'"; # Converted to throw 2025-10-27
++  udisks2 = udisks; # added 2025-10-30
+   unicap = throw "'unicap' has been removed because it is unmaintained"; # Added 2025-05-17
+   unifi-poller = throw "'unifi-poller' has been renamed to/replaced by 'unpoller'"; # Converted to throw 2025-10-27
+   unzoo = throw "'unzoo' has been removed since it is unmaintained upstream and doesn't compile with newer versions of GCC anymore"; # Removed 2025-05-24
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27a3db1de03a..5c32a5a4f265 100644
+index 5c32a5a4f265..47d28220b825 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10337,8 +10337,7 @@ with pkgs;
+@@ -1419,7 +1419,7 @@ with pkgs;
+ 
+   vifm-full = vifm.override {
+     mediaSupport = true;
+-    inherit lib udisks2 python3;
++    inherit lib udisks python3;
+   };
+ 
+   xfe = callPackage ../by-name/xf/xfe/package.nix {
+@@ -10337,8 +10337,6 @@ with pkgs;
      util-linux = util-linuxMinimal;
    };
  
--  udisks2 = callPackage ../os-specific/linux/udisks/2-default.nix { };
--  udisks = udisks2;
-+  udisks2 = udisks;
- 
+-  udisks2 = udisks;
+-
    usbrelay = callPackage ../os-specific/linux/usbrelay { };
    usbrelayd = callPackage ../os-specific/linux/usbrelay/daemon.nix { };
+ 
