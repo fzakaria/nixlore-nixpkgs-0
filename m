@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Thu, 30 Oct 2025 13:34:06 +0000
-Message-ID: <451168.rc2478128737@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 13:40:45 +0000
+Message-ID: <451168.rc2478160182@nixpkgs.nixlore.dev>
 In-Reply-To: <451168.rc2423199671@nixpkgs.nixlore.dev>
 References: <451168@nixpkgs.nixlore.dev> <451168.rc2423199671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2478128737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2478160182
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,15 @@ Content-Transfer-Encoding: 8bit
 > -name: Labels
 > +name: Bot
 
-> Re b): my preference would be to continue using the merge-bot app to merge PRs. I understand why this causes issues with (things like) ratelimits, though.
-> 
-> Don't we already deal with having multiple tokens (ci, owner, gh-actions) in some other workflows, though?
-> 
-> If we're only using the merge-bot for the actual enqueue mutation, then I doubt we'll need to worry too much about its effect on ratelimits for now.
+> I don’t associate the nixpkgs-ci account adjusting labels with the word “bot” at all. I only thought of the merge bot when seeing this – and of course those are two separate names, actually. Labels being adjusted by a job called “Bot” isn’t intuitive to me.
 
-I agree that ratelimits are unlikely to be a concern for the merge-bot part.
+Odd. This is a very intuitive association for me. ofborg was handling the labels earlier, ofborg is a bot. We have implemented our own bot, GHA based. GitHub shows these apps as `nixpkgs-ci[bot]` - it even renders that little `bot` tag.
 
-Handling a second token would introduce complexity that I would like to avoid. The labeler/bot/lifecycle/whatever workflow would have to deal with two tokens at the same time - which is something that is not natively supported by `actions/github-script`. We'd have to roll our own. I'm not a fan of rolling my own token handling when it's not needed - especially for a token with these permissions.
+https://github.com/user-attachments/assets/c5918711-0a2e-4529-9b97-ef23f81b46f2
+https://github.com/user-attachments/assets/9d32f904-7f1e-42f5-b66a-7c675423ba7c
 
-By now, I think it's entirely fine to have these merges appear as done by `nixpkgs-ci[bot]`. The automated github team syncs appear the same way, see https://github.com/NixOS/nixpkgs/pull/456477/commits/1bf1e79f7dca5d9877f28aaa282ae9d3e0915910.
+I think "bot" is actually the *correct* term from a GitHub perspective here.
+
+Yes, we have *some* bot activity in other workflows, such as periodic merges, reviewer requests (as of now, I eventually want to move them to the "bot" workflow as well), backports, team sync. But realistically, after doing the merge-bot part, *most* of what the bot does is in that one workflow.
+
+I'd be happy to rename the other workflows to add a `bot-` prefix, so that it's clear we have all the "automation" stuff named that way.
