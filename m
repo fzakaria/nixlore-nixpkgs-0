@@ -1,38 +1,38 @@
 From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] victorialogs: relax go.mod and modules.txt to go major.minor version
-Date: Thu, 30 Oct 2025 20:08:15 +0000
-Message-ID: <457078.patch.7226be4fe689@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] victorialogs: 1.36.1 -> 1.38.0
+Date: Thu, 30 Oct 2025 20:08:16 +0000
+Message-ID: <457078.patch.d0bd881a6006@nixpkgs.nixlore.dev>
 In-Reply-To: <457078@nixpkgs.nixlore.dev>
 References: <457078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457078/commits/7226be4fe6892959e6668677f13c401bb8d34a90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457078/commits/d0bd881a600612c032344c75eeac1d41029b1fad
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/victorialogs/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/vi/victorialogs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index 922fda1e26b8..8bac57a848ef 100644
+index 8bac57a848ef..db4f7c868503 100644
 --- a/pkgs/by-name/vi/victorialogs/package.nix
 +++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -34,12 +34,9 @@ buildGoModule (finalAttrs: {
-     ++ lib.optionals withVlAgent [ "app/vlagent" ];
+@@ -10,13 +10,13 @@
  
-   postPatch = ''
--    # Allow older go versions
--    substituteInPlace go.mod \
--      --replace-fail "go 1.25.2" "go ${finalAttrs.passthru.go.version}"
--
--    substituteInPlace vendor/modules.txt \
--      --replace-fail "go 1.25.0" "go ${finalAttrs.passthru.go.version}"
-+    # Relax go version to major.minor
-+    sed -i -E 's/^(go[[:space:]]+[[:digit:]]+\.[[:digit:]]+)\.[[:digit:]]+$/\1/' go.mod
-+    sed -i -E 's/^(go[[:space:]]+[[:digit:]]+\.[[:digit:]]+)\.[[:digit:]]+$/\1/' vendor/modules.txt
-   '';
+ buildGoModule (finalAttrs: {
+   pname = "VictoriaLogs";
+-  version = "1.36.1";
++  version = "1.38.0";
  
-   ldflags = [
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaLogs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TZhgZ8x1ESXrNMU6Sa4cQMurTZ+obD/JqqIJFJ18KOA=";
++    hash = "sha256-UosxxeTZzM/f2rqUdMqPxHgnu57/dUc/X7gFOySy+M4=";
+   };
+ 
+   vendorHash = null;
