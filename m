@@ -1,57 +1,46 @@
-From: "leon-erd" <leon-erd@users.noreply.github.com>
+From: "Leon Erd" <leon.erd@zollsoft.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autoraise: add custom compile flags
-Date: Thu, 30 Oct 2025 22:00:24 +0000
-Message-ID: <457103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] autoraise: add custom compile flags
+Date: Thu, 30 Oct 2025 22:00:25 +0000
+Message-ID: <457103.patch.816d1fb436ba@nixpkgs.nixlore.dev>
+In-Reply-To: <457103@nixpkgs.nixlore.dev>
+References: <457103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457103/commits/816d1fb436ba4f71eda155bdd352d560e00f4219
 X-GitHub-Login: leon-erd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added the ability to include the custom compile flags as documented in https://github.com/sbmpost/AutoRaise.
-Closes https://github.com/NixOS/nixpkgs/issues/393384
-@NickHu
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/au/autoraise/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457103
-base-commit: 62978ff367e8a3ab15222df0834d330717c71421
+diff --git a/pkgs/by-name/au/autoraise/package.nix b/pkgs/by-name/au/autoraise/package.nix
+index 769543e4e567..d06ce96ae87c 100644
+--- a/pkgs/by-name/au/autoraise/package.nix
++++ b/pkgs/by-name/au/autoraise/package.nix
+@@ -3,6 +3,10 @@
+   stdenv,
+   fetchFromGitHub,
+   apple-sdk,
++
++  enableExperimentalFocusFirst ? false,
++  enableOldActivationMethod ? false,
++  enableAlternativeTaskSwitcher ? false,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "autoraise";
+@@ -21,7 +25,11 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     runHook preBuild
+-    $CXX -std=c++03 -fobjc-arc -D"NS_FORMAT_ARGUMENT(A)=" -D"SKYLIGHT_AVAILABLE=1" -o AutoRaise AutoRaise.mm -framework AppKit -framework SkyLight
++    $CXX -std=c++03 -fobjc-arc -D"NS_FORMAT_ARGUMENT(A)=" -D"SKYLIGHT_AVAILABLE=1" \
++      ${lib.optionalString enableExperimentalFocusFirst "-DEXPERIMENTAL_FOCUS_FIRST"} \
++      ${lib.optionalString enableOldActivationMethod "-DOLD_ACTIVATION_METHOD"} \
++      ${lib.optionalString enableAlternativeTaskSwitcher "-DALTERNATIVE_TASK_SWITCHER"} \
++      -o AutoRaise AutoRaise.mm -framework AppKit -framework SkyLight
+     bash create-app-bundle.sh
+     runHook postBuild
+   '';
