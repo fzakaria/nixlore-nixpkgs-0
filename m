@@ -1,21 +1,27 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.locust: 2.37.14 -> 2.42.1 (incl. upgrades of dependencies)
-Date: Thu, 30 Oct 2025 16:59:10 +0000
-Message-ID: <457006.c3469046081@nixpkgs.nixlore.dev>
-In-Reply-To: <457006@nixpkgs.nixlore.dev>
-References: <457006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add MDIO tools and netlink out-of-tree kernel module
+Date: Thu, 30 Oct 2025 17:01:18 +0000
+Message-ID: <456896.rc2478865971@nixpkgs.nixlore.dev>
+In-Reply-To: <456896.rc2477846905@nixpkgs.nixlore.dev>
+References: <456896@nixpkgs.nixlore.dev> <456896.rc2477846905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457006#issuecomment-3469046081
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456896#discussion_r2478865971
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this PR is superseding #448754, I suggest that the three additional commits made on that PR be cherry-picked into yours to ensure that the changes made get implemented.
+> diff --git a/pkgs/os-specific/linux/mdio-netlink/default.nix b/pkgs/os-specific/linux/mdio-netlink/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  version = mdio-tools.version;
+> +
+> +  src = mdio-tools.src;
+> +  sourceRoot = "source/kernel";
+> +
+> +  nativeBuildInputs = kernel.moduleBuildDependencies;
+> +
+> +  hardeningDisable = [ "pic" ];
 
-The commits by fabaff:
-- Activate the tests for the package.
-- Add the changelog to the 'meta'.
-- Update the homepage in the `meta`
-- Add `pythonImportsCheck` to the package.
+It was indeed not needed, thanks!
