@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_session-desktop_1.15.2_=E2=86=92_1.16.10?=
-Date: Wed, 29 Oct 2025 11:57:08 +0000
-Message-ID: <445153.closed.1761739028@nixpkgs.nixlore.dev>
-In-Reply-To: <445153@nixpkgs.nixlore.dev>
-References: <445153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustnet: init at 1.2.0
+Date: Thu, 30 Oct 2025 02:32:36 +0000
+Message-ID: <445289.c3465893338@nixpkgs.nixlore.dev>
+In-Reply-To: <445289@nixpkgs.nixlore.dev>
+References: <445289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445153
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445289#issuecomment-3465893338
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+btw @domcyrus I found the environment "missing" variables, in case you are curious 😁
+
+```
+  env = {
+    LIBBPF_SYS_LIBRARY_PATH = "${libbpf}/lib";
+    LIBBPF_SYS_INCLUDE_PATH = "${libbpf}/include";
+  };
+```
+https://github.com/NixOS/nixpkgs/pull/445289/files#diff-e3ceecb7f4c3c63f8ee1db63ce16e4e3fda014c1a1fa37df06fa759820ede444R44-R48
