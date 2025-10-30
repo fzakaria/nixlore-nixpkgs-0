@@ -1,17 +1,15 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tts-mod-vault: init at 1.3.0
-Date: Thu, 30 Oct 2025 21:09:42 +0000
-Message-ID: <447885.c3470249573@nixpkgs.nixlore.dev>
-In-Reply-To: <447885@nixpkgs.nixlore.dev>
-References: <447885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysmart: 1.4.1 -> 1.4.2
+Date: Thu, 30 Oct 2025 23:21:30 +0000
+Message-ID: <447806.merged.1761866490@nixpkgs.nixlore.dev>
+In-Reply-To: <447806@nixpkgs.nixlore.dev>
+References: <447806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447885#issuecomment-3470249573
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447806
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Feel free to open a PR to fix this
-
-Oh dang, thank you. In terms of Nix styling convention, is there a preference between dashes and underscores or is it left up to contributor preference?
+Merged into master as e62e02eb0a9c5c82231c030d5037d0e89bbe4a40.
