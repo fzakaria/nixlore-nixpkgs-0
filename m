@@ -1,8 +1,8 @@
 From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ruby: openssl 3.6 incompatibility
-Date: Thu, 30 Oct 2025 23:10:05 +0000
-Message-ID: <456753.reopened.1761865805@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 23:15:14 +0000
+Message-ID: <456753.closed.1761866114@nixpkgs.nixlore.dev>
 In-Reply-To: <456753@nixpkgs.nixlore.dev>
 References: <456753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
