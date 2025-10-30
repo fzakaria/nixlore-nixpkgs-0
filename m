@@ -1,15 +1,15 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gst-python: extend test timeout interval
-Date: Thu, 30 Oct 2025 00:36:43 +0000
-Message-ID: <456853.c3465588698@nixpkgs.nixlore.dev>
-In-Reply-To: <456853@nixpkgs.nixlore.dev>
-References: <456853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] necesse-server: 1.0.1-20510020 -> 1.0.2-20563267
+Date: Thu, 30 Oct 2025 00:42:36 +0000
+Message-ID: <456791.c3465637073@nixpkgs.nixlore.dev>
+In-Reply-To: <456791@nixpkgs.nixlore.dev>
+References: <456791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456853#issuecomment-3465588698
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456791#issuecomment-3465637073
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you think of the more radical approach to #454955 in #456547 ?
+@NixOS/nixpkgs-merge-bot merge
