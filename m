@@ -1,19 +1,16 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "arrowd81" <arrowd81@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2025.2 -> 2025.2.4
-Date: Thu, 30 Oct 2025 08:43:39 +0000
-Message-ID: <455348.rc2476895715@nixpkgs.nixlore.dev>
-In-Reply-To: <455348.rc2476771974@nixpkgs.nixlore.dev>
-References: <455348@nixpkgs.nixlore.dev> <455348.rc2476771974@nixpkgs.nixlore.dev>
+Subject: Re: systemd bootloop bug which could brick some devices
+Date: Thu, 30 Oct 2025 09:10:14 +0000
+Message-ID: <455398.c3466795199@nixpkgs.nixlore.dev>
+In-Reply-To: <455398@nixpkgs.nixlore.dev>
+References: <455398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455348#discussion_r2476895715
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455398#issuecomment-3466795199
+X-GitHub-Login: arrowd81
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/bin/versions.json b/pkgs/applications/editors/jetbrains/bin/versions.json
-
-A RustRover update was not available when this PR was created. It is included in the next update PR which is currently waiting for reviews. Unfortunately I can't test it right now, but if people do I'm sure it will be merged soon:
-
-https://github.com/NixOS/nixpkgs/pull/456553
+I fixed it by switching to grub
+I think it's much cleaner as you can group older generations together anyways
