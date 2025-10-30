@@ -1,17 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/rke2: merge code with nixos/k3s
-Date: Thu, 30 Oct 2025 11:33:11 +0000
-Message-ID: <447847.c3467547977@nixpkgs.nixlore.dev>
-In-Reply-To: <447847@nixpkgs.nixlore.dev>
-References: <447847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eigen: 3.4.0-unstable-2022-05-19 -> 3.4.1, clean
+Date: Thu, 30 Oct 2025 16:30:21 +0000
+Message-ID: <447997.r3400570551@nixpkgs.nixlore.dev>
+In-Reply-To: <447997@nixpkgs.nixlore.dev>
+References: <447997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447847#issuecomment-3467547977
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447997#pullrequestreview-3400570551
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please merge @zimbatm @Mic92 @marcusramberg 
+Approved.
 
-This change improves both, the k3s and especially the rke2 module. It got thoroughly reviewed and I think no further reviews come in at this point.
+LGTM! Thanks :)
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
