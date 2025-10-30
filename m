@@ -1,19 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] all-packages: do not export lib functions from pkgs
-Date: Thu, 30 Oct 2025 15:07:04 +0000
-Message-ID: <455775.r3400147037@nixpkgs.nixlore.dev>
-In-Reply-To: <455775@nixpkgs.nixlore.dev>
-References: <455775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkcut: 2.1.6 -> 2.1.7
+Date: Thu, 30 Oct 2025 15:16:06 +0000
+Message-ID: <455925.c3468546015@nixpkgs.nixlore.dev>
+In-Reply-To: <455925@nixpkgs.nixlore.dev>
+References: <455925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455775#pullrequestreview-3400147037
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455925#issuecomment-3468546015
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I skimmed over the changes and it looks pretty good. 0 rebuilds is a sign this should indeed be ready.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Command: `nixpkgs-review pr 455925`
+Commit: `7b74d9b4996955c6ed4c97a9c1e6e850a05c4811`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- inkcut
+- inkcut.dist
+- inkscape-extensions.inkcut
