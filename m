@@ -1,18 +1,28 @@
-From: "pfmephisto" <pfmephisto@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtorch: init at 2.9.0
-Date: Thu, 30 Oct 2025 08:30:18 +0000
-Message-ID: <456693.c3466644100@nixpkgs.nixlore.dev>
-In-Reply-To: <456693@nixpkgs.nixlore.dev>
-References: <456693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faustfmt: init at unstable-2025-10-29
+Date: Thu, 30 Oct 2025 08:32:57 +0000
+Message-ID: <456764.c3466652461@nixpkgs.nixlore.dev>
+In-Reply-To: <456764@nixpkgs.nixlore.dev>
+References: <456764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456693#issuecomment-3466644100
-X-GitHub-Login: pfmephisto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456764#issuecomment-3466652461
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Squash all your commits into one, new packages are supposed to be added in one go (also, why not add yourself as a maintainer?)
+## `nixpkgs-review` result
 
-Yes I am gonna squash everything when I take it out of draft status. Was just hoping on getting feedback by sharing it early.
-I'm happy to add my self as maintainer though I'm not sure I'm the best person for it, but I can learn on the job :stuck_out_tongue_winking_eye:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456764`
+Commit: `b59b18e022d8bbc360bfb97417349f9c72de62c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- faustfmt
+- nixpkgs-manual
