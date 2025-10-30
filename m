@@ -1,18 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fmoda3" <fmoda3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
-Date: Thu, 30 Oct 2025 15:02:25 +0000
-Message-ID: <456702.r3399938620@nixpkgs.nixlore.dev>
-In-Reply-To: <456702@nixpkgs.nixlore.dev>
-References: <456702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homebridge-config-ui-x: fix meta.mainProgram
+Date: Thu, 30 Oct 2025 15:06:24 +0000
+Message-ID: <457005.c3468497977@nixpkgs.nixlore.dev>
+In-Reply-To: <457005@nixpkgs.nixlore.dev>
+References: <457005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#pullrequestreview-3399938620
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457005#issuecomment-3468497977
+X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Sorry about the large number of changes. Hopefully this'll be the last round
-I didn't format this either, so you might need to `nix fmt` or whatever.
+Thanks for catching this!
