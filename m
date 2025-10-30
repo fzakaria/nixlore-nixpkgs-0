@@ -1,44 +1,44 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta: de-dupe maintainers list
-Date: Thu, 30 Oct 2025 20:51:29 +0000
-Message-ID: <456956.rc2479486328@nixpkgs.nixlore.dev>
-In-Reply-To: <456956.patch.791bdb741662@nixpkgs.nixlore.dev>
-References: <456956@nixpkgs.nixlore.dev> <456956.patch.791bdb741662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
+Date: Thu, 30 Oct 2025 20:52:02 +0000
+Message-ID: <456882.c3470149026@nixpkgs.nixlore.dev>
+In-Reply-To: <456882@nixpkgs.nixlore.dev>
+References: <456882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456956#discussion_r2479486328
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3470149026
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -667,8 +668,9 @@ let
->        # Maintainers should be inclusive of teams.
->        # Note that there may be external consumers of this API (repology, for instance) -
->        # if you add a new maintainer or team attribute please ensure that this expectation is still met.
-> -      maintainers =
-> -        attrs.meta.maintainers or [ ] ++ concatMap (team: team.members or [ ]) attrs.meta.teams or [ ];
-> +      maintainers = unique (
-> +        attrs.meta.maintainers or [ ] ++ concatMap (team: team.members or [ ]) attrs.meta.teams or [ ]
-> +      );
+> Are we able to still get this to merge somehow for the other targets and leave the arch64 target at the oldest supported version?
 
-Since `githubId` is required, we should be able to accomplish this without using `unique`.
-
-Sketch, untested:
-
-```suggestion
-  maintainers =
-    let
-      maintainerToNameValuePair = maintainer: {
-        name = toString maintainer.githubId;
-        value = maintainer;
-      };
-      maintainers = map maintainerToNameValuePair (attrs.meta.maintainers or [ ]);
-      teams = concatMap (team: map maintainerToNameValuePair (team.members or [ ])) (
-        attrs.meta.teams or [ ]
-      );
-      result = listToAttrs maintainers // listToAttrs teams;
-    in
-    attrValues result;
+Could just mark `"aarch64-linux"` as [broken](https://nixos.org/manual/nixpkgs/unstable/#var-meta-broken) with a comment above like:
+```nix
+  meta = {
+  # ...
+  # Unable to fetch the aarch64 Linux AppImage see https://github.com/NixOS/nixpkgs/pull/456882 
+  broken = stdenv.hostPlatform.system == "aarch64-linux";
+  # ...
+  };
 ```
+
+btw:
+```bash
+curl -s https://api2.cursor.sh/updates/api/download/stable/linux-arm64/cursor | jq
+```
+returns
+```json
+{
+  "downloadUrl": "https://downloads.cursor.com/production/8e4da76ad196925accaa169efcae28c45454cce3/linux/arm64/Cursor-2.0.43-aarch64.AppImage",
+  "rehUrl": "https://cursor.blob.core.windows.net/remote-releases/8e4da76ad196925accaa169efcae28c45454cce0/vscode-reh-linux-arm64.tar.gz",
+  "debUrl": "https://downloads.cursor.com/production/8e4da76ad196925accaa169efcae28c45454cce3/linux/arm64/deb/arm64/deb/cursor_2.0.43_arm64.deb",
+  "rpmUrl": "https://downloads.cursor.com/production/8e4da76ad196925accaa169efcae28c45454cce3/linux/arm64/rpm/aarch64/cursor-2.0.43.el8.aarch64.rpm",
+  "version": "2.0.43",
+  "commitSha": "8e4da76ad196925accaa169efcae28c45454cce3"
+}
+```
+(2.0.43 is released, still can't get the Linux ARM64 AppImage, 😅)
+
+@aspauldingcode @Prince213 https://github.com/delafthi/nixpkgs-update-gha might be of interest, it's "designed for maintainers of fast-moving packages that receive updates more frequently than the standard nixpkgs automation can handle".
