@@ -1,32 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
-Date: Thu, 30 Oct 2025 10:23:08 +0000
-Message-ID: <456583.rc2477364007@nixpkgs.nixlore.dev>
-In-Reply-To: <456583.rc2476870787@nixpkgs.nixlore.dev>
-References: <456583@nixpkgs.nixlore.dev> <456583.rc2476870787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add MDIO tools and netlink out-of-tree kernel module
+Date: Thu, 30 Oct 2025 10:25:34 +0000
+Message-ID: <456896.rc2477375523@nixpkgs.nixlore.dev>
+In-Reply-To: <456896.patch.9bdf1311eeae@nixpkgs.nixlore.dev>
+References: <456896@nixpkgs.nixlore.dev> <456896.patch.9bdf1311eeae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583#discussion_r2477364007
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456896#discussion_r2477375523
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-shimeji/package.nix b/pkgs/by-name/wl/wl-shimeji/package.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/os-specific/linux/mdio-netlink/default.nix b/pkgs/os-specific/linux/mdio-netlink/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +  pname = "shimejictl";
-> +  version = "0.0.2";
+> +  stdenv,
+> +  kernel,
+> +  mdio-tools,
+> +}:
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "CluelessCatBurger";
-> +    repo = "wl_shimeji";
-> +    rev = "bf0150a313c3df271d249d3e14a17b48193f67e8";
-> +    hash = "sha256-KuqKzIU8AYz/0/1++b8EuefLOoHF5oQELG1py7cI+rw=";
+> +stdenv.mkDerivation {
+> +  pname = "mdio-netlink";
+> +  version = mdio-tools.version;
 
-PREFIX better belongs to `makeFlags` or, if it's only for installing, `installFlags`
-```nix
-  makeFlags = [
-    "PREFIX=$(out)"
-  ];
-```
+I know that this is more inconsistent than I'd like, but can you add `kernel.version` as a suffix, please?
