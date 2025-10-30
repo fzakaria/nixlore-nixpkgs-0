@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] saga: fix build with cudaSupport
+Subject: Re: [PATCH 0/1] postgresqlPackages.anonymizer: fix maintainer pings
 Date: Thu, 30 Oct 2025 09:15:21 +0000
-Message-ID: <456840.merged.1761815721@nixpkgs.nixlore.dev>
-In-Reply-To: <456840@nixpkgs.nixlore.dev>
-References: <456840@nixpkgs.nixlore.dev>
+Message-ID: <456938.merged.1761815721@nixpkgs.nixlore.dev>
+In-Reply-To: <456938@nixpkgs.nixlore.dev>
+References: <456938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456840
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456938
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab6bef563839d68a2746a7a0efa0f5f30313bd5b.
+Merged into master as 8a71ce6e01b6ff89767861dc0d278342f2da4e4a.
