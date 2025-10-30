@@ -1,29 +1,31 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.19.1 -> 2025.20
-Date: Thu, 30 Oct 2025 14:45:51 +0000
-Message-ID: <456638.c3468393969@nixpkgs.nixlore.dev>
-In-Reply-To: <456638@nixpkgs.nixlore.dev>
-References: <456638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
+Date: Thu, 30 Oct 2025 14:46:13 +0000
+Message-ID: <456702.rc2478399802@nixpkgs.nixlore.dev>
+In-Reply-To: <456702.r3399938620@nixpkgs.nixlore.dev>
+References: <456702@nixpkgs.nixlore.dev> <456702.r3399938620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456638#issuecomment-3468393969
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#discussion_r2478399802
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/de/deadlock-modmanager/package.nix b/pkgs/by-name/de/deadlock-modmanager/package.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +    homepage = "https://github.com/Stormix/deadlock-modmanager";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [
+> +      mistyttm
+> +      schromp
+> +    ];
+> +    platforms = lib.platforms.linux;
+> +    mainProgram = pname;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+    mainProgram = "deadlock-mod-manager";
+```
 
-Command: `nixpkgs-review pr 456638`
-Commit: `6cb23ce3fc955910cba9d0f257c7389ae6c316be`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- shader-slang
-- shader-slang.dev
-- shader-slang.doc
+because this no longer makes sense to use `pname` when using `finalAttrs`. And the binary is called `deadlock-mod-manager` - extra dash.
