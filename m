@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 2.5.0 -> 2.6.0
-Date: Thu, 30 Oct 2025 12:57:00 +0000
-Message-ID: <456838.merged.1761829020@nixpkgs.nixlore.dev>
-In-Reply-To: <456838@nixpkgs.nixlore.dev>
-References: <456838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.overriding: refactor and allow non-bool expected value
+Date: Thu, 30 Oct 2025 12:58:03 +0000
+Message-ID: <456848.r3399376465@nixpkgs.nixlore.dev>
+In-Reply-To: <456848@nixpkgs.nixlore.dev>
+References: <456848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456838
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456848#pullrequestreview-3399376465
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 843859a08e114403f44aaf5b996b44c38094aa46.
+Much better! I had the same thought of "why isn't `expr` compared with `expected` like in other tests" when I looked at this test.
+
+Some thoughts/ideas/suggestions below to discuss, but nothing blocking:
