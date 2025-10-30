@@ -1,18 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keras: 3.11.3 -> 3.12.0
-Date: Thu, 30 Oct 2025 15:58:12 +0000
-Message-ID: <456297.c3468747794@nixpkgs.nixlore.dev>
-In-Reply-To: <456297@nixpkgs.nixlore.dev>
-References: <456297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: Avoid usdt on macos entirely
+Date: Thu, 30 Oct 2025 16:37:46 +0000
+Message-ID: <456256.rc2478798207@nixpkgs.nixlore.dev>
+In-Reply-To: <456256.rc2474422144@nixpkgs.nixlore.dev>
+References: <456256@nixpkgs.nixlore.dev> <456256.rc2474422144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456297#issuecomment-3468747794
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456256#discussion_r2478798207
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fixes [CVE-2025-12058](https://github.com/advisories/GHSA-mq84-hjqx-cwf2) and CVE-2025-12060. Is it possible to backport on stable?
+> diff --git a/pkgs/by-name/ca/cargo-nextest/package.nix b/pkgs/by-name/ca/cargo-nextest/package.nix
+> @@ -16,6 +17,10 @@ rustPlatform.buildRustPackage rec {
+>      hash = "sha256-DY/FNtlNQg9Ym6PKo6UqSuWzGC3cDhbNU6MKTDxIaU4=";
+>    };
+>  
+> +  patches = lib.optionals stdenv.isDarwin [
 
-Thanks for the heads up!
-Opened https://github.com/NixOS/nixpkgs/pull/457029.
+Thanks, will add.
