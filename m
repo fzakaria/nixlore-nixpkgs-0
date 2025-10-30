@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: 0.13.0-unstable-2025-10-23 -> 0.13.0-unstable-2025-10-27
-Date: Thu, 30 Oct 2025 22:22:28 +0000
-Message-ID: <456880.merged.1761862948@nixpkgs.nixlore.dev>
-In-Reply-To: <456880@nixpkgs.nixlore.dev>
-References: <456880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyspelling: 2.11 -> 2.12
+Date: Thu, 30 Oct 2025 22:23:29 +0000
+Message-ID: <457054.r3401857507@nixpkgs.nixlore.dev>
+In-Reply-To: <457054@nixpkgs.nixlore.dev>
+References: <457054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457054#pullrequestreview-3401857507
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d69b34ccb9c70ed5a615742bab129aba2a0f2c65.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
