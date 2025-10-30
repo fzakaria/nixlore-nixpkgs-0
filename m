@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.iamdata: 0.1.202510291 -> 0.1.202510301
-Date: Thu, 30 Oct 2025 22:30:01 +0000
-Message-ID: <457072.merged.1761863401@nixpkgs.nixlore.dev>
-In-Reply-To: <457072@nixpkgs.nixlore.dev>
-References: <457072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.488 -> 3.2.489
+Date: Thu, 30 Oct 2025 22:30:17 +0000
+Message-ID: <457074.merged.1761863417@nixpkgs.nixlore.dev>
+In-Reply-To: <457074@nixpkgs.nixlore.dev>
+References: <457074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457074
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be9eb197ef8cbf3058a7d44135679b9593a9a572.
+Merged into master as 4159ba01b4e5ce848c3aba75ed0add42f59ce752.
