@@ -1,19 +1,37 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kgraphviewer: fix build with CMake 4
-Date: Thu, 30 Oct 2025 18:34:17 +0000
-Message-ID: <456230.c3469505550@nixpkgs.nixlore.dev>
-In-Reply-To: <456230@nixpkgs.nixlore.dev>
-References: <456230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.0.7 -> 3.1.2
+Date: Thu, 30 Oct 2025 18:35:58 +0000
+Message-ID: <456058.c3469518912@nixpkgs.nixlore.dev>
+In-Reply-To: <456058@nixpkgs.nixlore.dev>
+References: <456058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456230#issuecomment-3469505550
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456058#issuecomment-3469518912
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for clarity, this PR fixes the kgraphviewer build itself, but the massif-visualizer build fails because its dependencies are failing:
+## `nixpkgs-review` result
 
-> To fix the `nix build .#massif-visualizer` evaluation, this PR needs to be stacked on top of https://github.com/NixOS/nixpkgs/pull/455240 and https://github.com/NixOS/nixpkgs/pull/456230.
->
-> -- https://github.com/NixOS/nixpkgs/pull/456231#issue-3557401174
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456058`
+Commit: [`234ff061e0008d06213a439d8d873431a2ca7292`](https://github.com/NixOS/nixpkgs/commit/234ff061e0008d06213a439d8d873431a2ca7292) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/234ff061e0008d06213a439d8d873431a2ca7292..pull/456058/head))
+Merge: [`00037c9f5d861faf3cab5cd98ffa9cbc97a2e711`](https://github.com/NixOS/nixpkgs/commit/00037c9f5d861faf3cab5cd98ffa9cbc97a2e711)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/18950964088
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
