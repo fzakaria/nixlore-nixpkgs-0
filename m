@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] aliases: adjust warnings
-Date: Thu, 30 Oct 2025 18:00:58 +0000
-Message-ID: <456527.rc2479031398@nixpkgs.nixlore.dev>
-In-Reply-To: <456527.rc2478989242@nixpkgs.nixlore.dev>
-References: <456527@nixpkgs.nixlore.dev> <456527.rc2478989242@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 18:01:17 +0000
+Message-ID: <456527.rc2479032165@nixpkgs.nixlore.dev>
+In-Reply-To: <456527.rc2478979686@nixpkgs.nixlore.dev>
+References: <456527@nixpkgs.nixlore.dev> <456527.rc2478979686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479031398
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479032165
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # we can do.
 > +      { __toString = lib.warn msg (lib.const v); }
 
-I think that would be the same as just putting the warning directly onto the string.
+Yes, that's why I initially stumbled across this. If we don't restore the previous behavior, but with an additional warning ofc, I feel like we should at least add a entry to the change log as this is breaking.
