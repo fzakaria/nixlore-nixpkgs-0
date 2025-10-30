@@ -1,1823 +1,1407 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "alexander-drabik" <alexander-drabik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] asciidoctor-with-extensions: move to by-name
-Date: Thu, 30 Oct 2025 07:28:14 +0000
-Message-ID: <456927.patch.001cb3b681f8@nixpkgs.nixlore.dev>
-In-Reply-To: <456927@nixpkgs.nixlore.dev>
-References: <456927@nixpkgs.nixlore.dev>
+Subject: Build failure: cudart-12.8.90.drv
+Date: Thu, 30 Oct 2025 07:28:16 +0000
+Message-ID: <456928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456927/commits/001cb3b681f82b74ebb98abacfbba2f9f1a881dd
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456928
+X-GitHub-Login: alexander-drabik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../as/asciidoctor-with-extensions/Gemfile    |  13 +
- .../asciidoctor-with-extensions/Gemfile.lock  | 145 ++++
- .../as/asciidoctor-with-extensions/gemset.nix | 660 ++++++++++++++++++
- .../asciidoctor-with-extensions/package.nix   |  46 ++
- .../asciidoctor-with-extensions/Gemfile       |  13 -
- .../asciidoctor-with-extensions/Gemfile.lock  | 145 ----
- .../asciidoctor-with-extensions/default.nix   |  46 --
- .../asciidoctor-with-extensions/gemset.nix    | 660 ------------------
- pkgs/top-level/all-packages.nix               |   2 -
- 9 files changed, 864 insertions(+), 866 deletions(-)
- create mode 100644 pkgs/by-name/as/asciidoctor-with-extensions/Gemfile
- create mode 100644 pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock
- create mode 100644 pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix
- create mode 100644 pkgs/by-name/as/asciidoctor-with-extensions/package.nix
- delete mode 100644 pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile
- delete mode 100644 pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
- delete mode 100644 pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix
- delete mode 100644 pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile
-new file mode 100644
-index 000000000000..a13c8e6750bc
---- /dev/null
-+++ b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile
-@@ -0,0 +1,13 @@
-+source 'https://rubygems.org'
-+gem 'asciidoctor'
-+gem 'asciidoctor-bibtex'
-+gem 'asciidoctor-diagram'
-+gem 'asciidoctor-epub3'
-+gem 'asciidoctor-html5s'
-+gem 'asciidoctor-multipage'
-+gem 'asciidoctor-pdf'
-+gem 'asciidoctor-reducer'
-+gem 'asciidoctor-revealjs'
-+gem 'coderay'
-+gem 'pygments.rb'
-+gem 'rouge'
-diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock
-new file mode 100644
-index 000000000000..cc72aec9ea67
---- /dev/null
-+++ b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock
-@@ -0,0 +1,145 @@
-+GEM
-+  remote: https://rubygems.org/
-+  specs:
-+    Ascii85 (1.1.1)
-+    addressable (2.8.7)
-+      public_suffix (>= 2.0.2, < 7.0)
-+    afm (0.2.2)
-+    asciidoctor (2.0.23)
-+    asciidoctor-bibtex (0.9.0)
-+      asciidoctor (~> 2.0)
-+      bibtex-ruby (~> 6.1)
-+      citeproc-ruby (~> 1)
-+      csl-styles (~> 1)
-+      latex-decode (~> 0.2)
-+    asciidoctor-diagram (2.3.1)
-+      asciidoctor (>= 1.5.7, < 3.x)
-+      asciidoctor-diagram-ditaamini (~> 1.0)
-+      asciidoctor-diagram-plantuml (~> 1.2021)
-+      rexml
-+    asciidoctor-diagram-batik (1.17)
-+    asciidoctor-diagram-ditaamini (1.0.3)
-+    asciidoctor-diagram-plantuml (1.2024.6)
-+      asciidoctor-diagram-batik (~> 1.17)
-+    asciidoctor-epub3 (2.1.3)
-+      asciidoctor (~> 2.0)
-+      gepub (>= 1.0.0, <= 1.0.15)
-+      mime-types (~> 3.0)
-+      sass
-+    asciidoctor-html5s (0.5.1)
-+      asciidoctor (>= 1.5.7, < 3.0)
-+      thread_safe (~> 0.3.4)
-+    asciidoctor-multipage (0.0.19)
-+      asciidoctor (>= 2.0.11, < 2.1)
-+    asciidoctor-pdf (2.3.19)
-+      asciidoctor (~> 2.0)
-+      concurrent-ruby (~> 1.1)
-+      matrix (~> 0.4)
-+      prawn (~> 2.4.0)
-+      prawn-icon (~> 3.0.0)
-+      prawn-svg (~> 0.34.0)
-+      prawn-table (~> 0.2.0)
-+      prawn-templates (~> 0.1.0)
-+      treetop (~> 1.6.0)
-+      ttfunk (~> 1.7.0)
-+    asciidoctor-reducer (1.0.6)
-+      asciidoctor (~> 2.0)
-+    asciidoctor-revealjs (5.1.0)
-+      asciidoctor (>= 2.0.0, < 3.0.0)
-+    bibtex-ruby (6.1.0)
-+      latex-decode (~> 0.0)
-+      racc (~> 1.7)
-+    citeproc (1.0.10)
-+      namae (~> 1.0)
-+    citeproc-ruby (1.1.14)
-+      citeproc (~> 1.0, >= 1.0.9)
-+      csl (~> 1.6)
-+    coderay (1.1.3)
-+    concurrent-ruby (1.3.4)
-+    csl (1.6.0)
-+      namae (~> 1.0)
-+      rexml
-+    csl-styles (1.0.1.11)
-+      csl (~> 1.0)
-+    css_parser (1.19.1)
-+      addressable
-+    ffi (1.17.0)
-+    gepub (1.0.15)
-+      nokogiri (>= 1.8.2, < 2.0)
-+      rubyzip (> 1.1.1, < 2.4)
-+    hashery (2.1.2)
-+    latex-decode (0.4.0)
-+    logger (1.6.1)
-+    matrix (0.4.2)
-+    mime-types (3.6.0)
-+      logger
-+      mime-types-data (~> 3.2015)
-+    mime-types-data (3.2024.1001)
-+    mini_portile2 (2.8.7)
-+    namae (1.2.0)
-+      racc (~> 1.7)
-+    nokogiri (1.16.7)
-+      mini_portile2 (~> 2.8.2)
-+      racc (~> 1.4)
-+    pdf-core (0.9.0)
-+    pdf-reader (2.12.0)
-+      Ascii85 (~> 1.0)
-+      afm (~> 0.2.1)
-+      hashery (~> 2.0)
-+      ruby-rc4
-+      ttfunk
-+    polyglot (0.3.5)
-+    prawn (2.4.0)
-+      pdf-core (~> 0.9.0)
-+      ttfunk (~> 1.7)
-+    prawn-icon (3.0.0)
-+      prawn (>= 1.1.0, < 3.0.0)
-+    prawn-svg (0.34.2)
-+      css_parser (~> 1.6)
-+      matrix (~> 0.4.2)
-+      prawn (>= 0.11.1, < 3)
-+      rexml (~> 3.2)
-+    prawn-table (0.2.2)
-+      prawn (>= 1.3.0, < 3.0.0)
-+    prawn-templates (0.1.2)
-+      pdf-reader (~> 2.0)
-+      prawn (~> 2.2)
-+    public_suffix (6.0.1)
-+    pygments.rb (3.0.0)
-+    racc (1.8.1)
-+    rb-fsevent (0.11.2)
-+    rb-inotify (0.11.1)
-+      ffi (~> 1.0)
-+    rexml (3.3.9)
-+    rouge (4.4.0)
-+    ruby-rc4 (0.1.5)
-+    rubyzip (2.3.2)
-+    sass (3.7.4)
-+      sass-listen (~> 4.0.0)
-+    sass-listen (4.0.0)
-+      rb-fsevent (~> 0.9, >= 0.9.4)
-+      rb-inotify (~> 0.9, >= 0.9.7)
-+    thread_safe (0.3.6)
-+    treetop (1.6.12)
-+      polyglot (~> 0.3)
-+    ttfunk (1.7.0)
-+
-+PLATFORMS
-+  ruby
-+
-+DEPENDENCIES
-+  asciidoctor
-+  asciidoctor-bibtex
-+  asciidoctor-diagram
-+  asciidoctor-epub3
-+  asciidoctor-html5s
-+  asciidoctor-multipage
-+  asciidoctor-pdf
-+  asciidoctor-reducer
-+  asciidoctor-revealjs
-+  coderay
-+  pygments.rb
-+  rouge
-+
-+BUNDLED WITH
-+   2.5.22
-diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix b/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix
-new file mode 100644
-index 000000000000..6eae05955d11
---- /dev/null
-+++ b/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix
-@@ -0,0 +1,660 @@
-+{
-+  addressable = {
-+    dependencies = [ "public_suffix" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0cl2qpvwiffym62z991ynks7imsm87qmgxf0yfsmlwzkgi9qcaa6";
-+      type = "gem";
-+    };
-+    version = "2.8.7";
-+  };
-+  afm = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "06kj9hgd0z8pj27bxp2diwqh6fv7qhwwm17z64rhdc4sfn76jgn8";
-+      type = "gem";
-+    };
-+    version = "0.2.2";
-+  };
-+  Ascii85 = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1c62cx96r0v265mywnlik43qx0wf6bjbzl54qa47x6dzjg861mvk";
-+      type = "gem";
-+    };
-+    version = "1.1.1";
-+  };
-+  asciidoctor = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1wyxgwmnz9bw377r3lba26b090hbsq9qnbw8575a1prpy83qh82j";
-+      type = "gem";
-+    };
-+    version = "2.0.23";
-+  };
-+  asciidoctor-bibtex = {
-+    dependencies = [
-+      "asciidoctor"
-+      "bibtex-ruby"
-+      "citeproc-ruby"
-+      "csl-styles"
-+      "latex-decode"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "16l7s926h6cjzy4y582sf3x32l4w10klmdnphxi7p4g6d8vhb61y";
-+      type = "gem";
-+    };
-+    version = "0.9.0";
-+  };
-+  asciidoctor-diagram = {
-+    dependencies = [
-+      "asciidoctor"
-+      "asciidoctor-diagram-ditaamini"
-+      "asciidoctor-diagram-plantuml"
-+      "rexml"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1214scxm36k409gfy3wilfqx3akrm52r530zmra6cmmf6d22c5q4";
-+      type = "gem";
-+    };
-+    version = "2.3.1";
-+  };
-+  asciidoctor-diagram-batik = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0220xqxmkmimxmhsqhlbr0hslijvnhzdds3s6h6fxbxqrrmm0jrl";
-+      type = "gem";
-+    };
-+    version = "1.17";
-+  };
-+  asciidoctor-diagram-ditaamini = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "13h65bfbq7hc7z3kqn0m28w9c6ap7fikpjcvsdga6jg01slb4c56";
-+      type = "gem";
-+    };
-+    version = "1.0.3";
-+  };
-+  asciidoctor-diagram-plantuml = {
-+    dependencies = [ "asciidoctor-diagram-batik" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "173mp5vnzvn3yv9fw0p66rsbxaip9lhphw22yn19l62d1drlmhia";
-+      type = "gem";
-+    };
-+    version = "1.2024.6";
-+  };
-+  asciidoctor-epub3 = {
-+    dependencies = [
-+      "asciidoctor"
-+      "gepub"
-+      "mime-types"
-+      "sass"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1yn2nhr7fr5rx7fn0nhw44gf7iampiy53bw59agpfl7h2dyazjll";
-+      type = "gem";
-+    };
-+    version = "2.1.3";
-+  };
-+  asciidoctor-html5s = {
-+    dependencies = [
-+      "asciidoctor"
-+      "thread_safe"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1zfbfcqyrsk8bnd526ang3b4j3m5pbns7x3fdxarrm8vv1qplss1";
-+      type = "gem";
-+    };
-+    version = "0.5.1";
-+  };
-+  asciidoctor-multipage = {
-+    dependencies = [ "asciidoctor" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1hjqqiibqrmx0147m8b372s57rmhixmpxgv4kwdpnkqbkqgykh7i";
-+      type = "gem";
-+    };
-+    version = "0.0.19";
-+  };
-+  asciidoctor-pdf = {
-+    dependencies = [
-+      "asciidoctor"
-+      "concurrent-ruby"
-+      "matrix"
-+      "prawn"
-+      "prawn-icon"
-+      "prawn-svg"
-+      "prawn-table"
-+      "prawn-templates"
-+      "treetop"
-+      "ttfunk"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1ybkw3xjv75xsc0wbwg76bk83sfspr50k2phshpvh9ynchli8jh3";
-+      type = "gem";
-+    };
-+    version = "2.3.19";
-+  };
-+  asciidoctor-reducer = {
-+    dependencies = [ "asciidoctor" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1fbrk97mdn26zk118dav2ckyiw6kgrlbkkhdcasawsl42hj16slw";
-+      type = "gem";
-+    };
-+    version = "1.0.6";
-+  };
-+  asciidoctor-revealjs = {
-+    dependencies = [ "asciidoctor" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0jgazcfzn577xlichfj0rvci0fayp63xcng11ss9mmwqgk48ri53";
-+      type = "gem";
-+    };
-+    version = "5.1.0";
-+  };
-+  bibtex-ruby = {
-+    dependencies = [
-+      "latex-decode"
-+      "racc"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1ggx2j1gi46f1a6p45l1abk3nryfg1pj0cdlyrnilnqqpr1cfc96";
-+      type = "gem";
-+    };
-+    version = "6.1.0";
-+  };
-+  citeproc = {
-+    dependencies = [ "namae" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "13vl5sjmksk5a8kjcqnjxh7kn9gn1n4f9p1rvqfgsfhs54p0m6l2";
-+      type = "gem";
-+    };
-+    version = "1.0.10";
-+  };
-+  citeproc-ruby = {
-+    dependencies = [
-+      "citeproc"
-+      "csl"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0a8ahyhhmdinl4kcyv51r74ipnclmfyz4zjv366dns8v49n5vkk3";
-+      type = "gem";
-+    };
-+    version = "1.1.14";
-+  };
-+  coderay = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0jvxqxzply1lwp7ysn94zjhh57vc14mcshw1ygw14ib8lhc00lyw";
-+      type = "gem";
-+    };
-+    version = "1.1.3";
-+  };
-+  concurrent-ruby = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0chwfdq2a6kbj6xz9l6zrdfnyghnh32si82la1dnpa5h75ir5anl";
-+      type = "gem";
-+    };
-+    version = "1.3.4";
-+  };
-+  csl = {
-+    dependencies = [
-+      "namae"
-+      "rexml"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0n8iqmzvvqy2b1wfr4c7yj28x4z3zgm36628y8ybl49dgnmjycrk";
-+      type = "gem";
-+    };
-+    version = "1.6.0";
-+  };
-+  csl-styles = {
-+    dependencies = [ "csl" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0l29qlk7i74088fpba5iqhhgiqkj7glcmc42nbmvgqysx577nag8";
-+      type = "gem";
-+    };
-+    version = "1.0.1.11";
-+  };
-+  css_parser = {
-+    dependencies = [ "addressable" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "17i0fn99kswvfps8r698zw2cr16rc98xdrl0d26y36rv3vhdqh0r";
-+      type = "gem";
-+    };
-+    version = "1.19.1";
-+  };
-+  ffi = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "07139870npj59jnl8vmk39ja3gdk3fb5z9vc0lf32y2h891hwqsi";
-+      type = "gem";
-+    };
-+    version = "1.17.0";
-+  };
-+  gepub = {
-+    dependencies = [
-+      "nokogiri"
-+      "rubyzip"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "08fny807zd4700f263ckc76bladjipsniyk3clv8a7x76x3fqshx";
-+      type = "gem";
-+    };
-+    version = "1.0.15";
-+  };
-+  hashery = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0qj8815bf7q6q7llm5rzdz279gzmpqmqqicxnzv066a020iwqffj";
-+      type = "gem";
-+    };
-+    version = "2.1.2";
-+  };
-+  latex-decode = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1y5xn3zwghpqr6lvs4s0mn5knms8zw3zk7jb58zkkiagb386nq72";
-+      type = "gem";
-+    };
-+    version = "0.4.0";
-+  };
-+  logger = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0lwncq2rf8gm79g2rcnnyzs26ma1f4wnfjm6gs4zf2wlsdz5in9s";
-+      type = "gem";
-+    };
-+    version = "1.6.1";
-+  };
-+  matrix = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1h2cgkpzkh3dd0flnnwfq6f3nl2b1zff9lvqz8xs853ssv5kq23i";
-+      type = "gem";
-+    };
-+    version = "0.4.2";
-+  };
-+  mime-types = {
-+    dependencies = [
-+      "logger"
-+      "mime-types-data"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0r34mc3n7sxsbm9mzyzy8m3dvq7pwbryyc8m452axkj0g2axnwbg";
-+      type = "gem";
-+    };
-+    version = "3.6.0";
-+  };
-+  mime-types-data = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "06dbn0j13jwdrmlvrjd50mxqrjlkh3lvxp0afh4glyzbliqvqpsd";
-+      type = "gem";
-+    };
-+    version = "3.2024.1001";
-+  };
-+  mini_portile2 = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1q1f2sdw3y3y9mnym9dhjgsjr72sq975cfg5c4yx7gwv8nmzbvhk";
-+      type = "gem";
-+    };
-+    version = "2.8.7";
-+  };
-+  namae = {
-+    dependencies = [ "racc" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "17fmp6p74ai2w984xayv3kz2nh44w81hqqvn4cfrim3g115wwh9m";
-+      type = "gem";
-+    };
-+    version = "1.2.0";
-+  };
-+  nokogiri = {
-+    dependencies = [
-+      "mini_portile2"
-+      "racc"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "15gysw8rassqgdq3kwgl4mhqmrgh7nk2qvrcqp4ijyqazgywn6gq";
-+      type = "gem";
-+    };
-+    version = "1.16.7";
-+  };
-+  pdf-core = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1fz0yj4zrlii2j08kaw11j769s373ayz8jrdhxwwjzmm28pqndjg";
-+      type = "gem";
-+    };
-+    version = "0.9.0";
-+  };
-+  pdf-reader = {
-+    dependencies = [
-+      "Ascii85"
-+      "afm"
-+      "hashery"
-+      "ruby-rc4"
-+      "ttfunk"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0n0pp7blk3np3fqsb54l34fsamrww80cp3dhlhskfayg7542mrv1";
-+      type = "gem";
-+    };
-+    version = "2.12.0";
-+  };
-+  polyglot = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1bqnxwyip623d8pr29rg6m8r0hdg08fpr2yb74f46rn1wgsnxmjr";
-+      type = "gem";
-+    };
-+    version = "0.3.5";
-+  };
-+  prawn = {
-+    dependencies = [
-+      "pdf-core"
-+      "ttfunk"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1g9avv2rprsjisdk137s9ljr05r7ajhm78hxa1vjsv0jyx22f1l2";
-+      type = "gem";
-+    };
-+    version = "2.4.0";
-+  };
-+  prawn-icon = {
-+    dependencies = [ "prawn" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1xdnjik5zinnkjavmybbh2s52wzcpb8hzaqckiv0mxp0vs0x9j6s";
-+      type = "gem";
-+    };
-+    version = "3.0.0";
-+  };
-+  prawn-svg = {
-+    dependencies = [
-+      "css_parser"
-+      "matrix"
-+      "prawn"
-+      "rexml"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "143sfwadbdrgi57am8ikalryjijdyl82h2sdc1cns3wl6b9pkzxg";
-+      type = "gem";
-+    };
-+    version = "0.34.2";
-+  };
-+  prawn-table = {
-+    dependencies = [ "prawn" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1nxd6qmxqwl850icp18wjh5k0s3amxcajdrkjyzpfgq0kvilcv9k";
-+      type = "gem";
-+    };
-+    version = "0.2.2";
-+  };
-+  prawn-templates = {
-+    dependencies = [
-+      "pdf-reader"
-+      "prawn"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1w9irn3rllm992c6j7fsx81gg539i7yy8zfddyw7q53hnlys0yhi";
-+      type = "gem";
-+    };
-+    version = "0.1.2";
-+  };
-+  public_suffix = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0vqcw3iwby3yc6avs1vb3gfd0vcp2v7q310665dvxfswmcf4xm31";
-+      type = "gem";
-+    };
-+    version = "6.0.1";
-+  };
-+  "pygments.rb" = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "14xhvfnj188pypy6pxj29hrn60pznv6dc4ycdgyd6jv2d769wwj1";
-+      type = "gem";
-+    };
-+    version = "3.0.0";
-+  };
-+  racc = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0byn0c9nkahsl93y9ln5bysq4j31q8xkf2ws42swighxd4lnjzsa";
-+      type = "gem";
-+    };
-+    version = "1.8.1";
-+  };
-+  rb-fsevent = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1zmf31rnpm8553lqwibvv3kkx0v7majm1f341xbxc0bk5sbhp423";
-+      type = "gem";
-+    };
-+    version = "0.11.2";
-+  };
-+  rb-inotify = {
-+    dependencies = [ "ffi" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0vmy8xgahixcz6hzwy4zdcyn2y6d6ri8dqv5xccgzc1r292019x0";
-+      type = "gem";
-+    };
-+    version = "0.11.1";
-+  };
-+  rexml = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1j9p66pmfgxnzp76ksssyfyqqrg7281dyi3xyknl3wwraaw7a66p";
-+      type = "gem";
-+    };
-+    version = "3.3.9";
-+  };
-+  rouge = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0r0b48945hakgy0y7lg6h1bb7pkfz8jqd0r6777f80ij3sansvbs";
-+      type = "gem";
-+    };
-+    version = "4.4.0";
-+  };
-+  ruby-rc4 = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "00vci475258mmbvsdqkmqadlwn6gj9m01sp7b5a3zd90knil1k00";
-+      type = "gem";
-+    };
-+    version = "0.1.5";
-+  };
-+  rubyzip = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0grps9197qyxakbpw02pda59v45lfgbgiyw48i0mq9f2bn9y6mrz";
-+      type = "gem";
-+    };
-+    version = "2.3.2";
-+  };
-+  sass = {
-+    dependencies = [ "sass-listen" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0p95lhs0jza5l7hqci1isflxakz83xkj97lkvxl919is0lwhv2w0";
-+      type = "gem";
-+    };
-+    version = "3.7.4";
-+  };
-+  sass-listen = {
-+    dependencies = [
-+      "rb-fsevent"
-+      "rb-inotify"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0xw3q46cmahkgyldid5hwyiwacp590zj2vmswlll68ryvmvcp7df";
-+      type = "gem";
-+    };
-+    version = "4.0.0";
-+  };
-+  thread_safe = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0nmhcgq6cgz44srylra07bmaw99f5271l0dpsvl5f75m44l0gmwy";
-+      type = "gem";
-+    };
-+    version = "0.3.6";
-+  };
-+  treetop = {
-+    dependencies = [ "polyglot" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0adc8qblz8ii668r3rksjx83p675iryh52rvdvysimx2hkbasj7d";
-+      type = "gem";
-+    };
-+    version = "1.6.12";
-+  };
-+  ttfunk = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "15iaxz9iak5643bq2bc0jkbjv8w2zn649lxgvh5wg48q9d4blw13";
-+      type = "gem";
-+    };
-+    version = "1.7.0";
-+  };
-+}
-diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/package.nix b/pkgs/by-name/as/asciidoctor-with-extensions/package.nix
-new file mode 100644
-index 000000000000..1c21d8238659
---- /dev/null
-+++ b/pkgs/by-name/as/asciidoctor-with-extensions/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  bundlerApp,
-+  bundlerUpdateScript,
-+  makeWrapper,
-+  withJava ? true,
-+  jre, # Used by asciidoctor-diagram for ditaa and PlantUML
-+}:
-+
-+let
-+  path = lib.makeBinPath (lib.optional withJava jre);
-+in
-+bundlerApp rec {
-+  pname = "asciidoctor";
-+  gemdir = ./.;
-+
-+  exes = [
-+    "asciidoctor"
-+    "asciidoctor-epub3"
-+    "asciidoctor-multipage"
-+    "asciidoctor-pdf"
-+    "asciidoctor-reducer"
-+    "asciidoctor-revealjs"
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postBuild = lib.optionalString (path != "") (
-+    lib.concatMapStrings (exe: ''
-+      wrapProgram $out/bin/${exe} \
-+        --prefix PATH : ${path}
-+    '') exes
-+  );
-+
-+  passthru = {
-+    updateScript = bundlerUpdateScript "asciidoctor-with-extensions";
-+  };
-+
-+  meta = with lib; {
-+    description = "Faster Asciidoc processor written in Ruby, with many extensions enabled";
-+    homepage = "https://asciidoctor.org/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ doronbehar ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile
-deleted file mode 100644
-index a13c8e6750bc..000000000000
---- a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile
-+++ /dev/null
-@@ -1,13 +0,0 @@
--source 'https://rubygems.org'
--gem 'asciidoctor'
--gem 'asciidoctor-bibtex'
--gem 'asciidoctor-diagram'
--gem 'asciidoctor-epub3'
--gem 'asciidoctor-html5s'
--gem 'asciidoctor-multipage'
--gem 'asciidoctor-pdf'
--gem 'asciidoctor-reducer'
--gem 'asciidoctor-revealjs'
--gem 'coderay'
--gem 'pygments.rb'
--gem 'rouge'
-diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
-deleted file mode 100644
-index cc72aec9ea67..000000000000
---- a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
-+++ /dev/null
-@@ -1,145 +0,0 @@
--GEM
--  remote: https://rubygems.org/
--  specs:
--    Ascii85 (1.1.1)
--    addressable (2.8.7)
--      public_suffix (>= 2.0.2, < 7.0)
--    afm (0.2.2)
--    asciidoctor (2.0.23)
--    asciidoctor-bibtex (0.9.0)
--      asciidoctor (~> 2.0)
--      bibtex-ruby (~> 6.1)
--      citeproc-ruby (~> 1)
--      csl-styles (~> 1)
--      latex-decode (~> 0.2)
--    asciidoctor-diagram (2.3.1)
--      asciidoctor (>= 1.5.7, < 3.x)
--      asciidoctor-diagram-ditaamini (~> 1.0)
--      asciidoctor-diagram-plantuml (~> 1.2021)
--      rexml
--    asciidoctor-diagram-batik (1.17)
--    asciidoctor-diagram-ditaamini (1.0.3)
--    asciidoctor-diagram-plantuml (1.2024.6)
--      asciidoctor-diagram-batik (~> 1.17)
--    asciidoctor-epub3 (2.1.3)
--      asciidoctor (~> 2.0)
--      gepub (>= 1.0.0, <= 1.0.15)
--      mime-types (~> 3.0)
--      sass
--    asciidoctor-html5s (0.5.1)
--      asciidoctor (>= 1.5.7, < 3.0)
--      thread_safe (~> 0.3.4)
--    asciidoctor-multipage (0.0.19)
--      asciidoctor (>= 2.0.11, < 2.1)
--    asciidoctor-pdf (2.3.19)
--      asciidoctor (~> 2.0)
--      concurrent-ruby (~> 1.1)
--      matrix (~> 0.4)
--      prawn (~> 2.4.0)
--      prawn-icon (~> 3.0.0)
--      prawn-svg (~> 0.34.0)
--      prawn-table (~> 0.2.0)
--      prawn-templates (~> 0.1.0)
--      treetop (~> 1.6.0)
--      ttfunk (~> 1.7.0)
--    asciidoctor-reducer (1.0.6)
--      asciidoctor (~> 2.0)
--    asciidoctor-revealjs (5.1.0)
--      asciidoctor (>= 2.0.0, < 3.0.0)
--    bibtex-ruby (6.1.0)
--      latex-decode (~> 0.0)
--      racc (~> 1.7)
--    citeproc (1.0.10)
--      namae (~> 1.0)
--    citeproc-ruby (1.1.14)
--      citeproc (~> 1.0, >= 1.0.9)
--      csl (~> 1.6)
--    coderay (1.1.3)
--    concurrent-ruby (1.3.4)
--    csl (1.6.0)
--      namae (~> 1.0)
--      rexml
--    csl-styles (1.0.1.11)
--      csl (~> 1.0)
--    css_parser (1.19.1)
--      addressable
--    ffi (1.17.0)
--    gepub (1.0.15)
--      nokogiri (>= 1.8.2, < 2.0)
--      rubyzip (> 1.1.1, < 2.4)
--    hashery (2.1.2)
--    latex-decode (0.4.0)
--    logger (1.6.1)
--    matrix (0.4.2)
--    mime-types (3.6.0)
--      logger
--      mime-types-data (~> 3.2015)
--    mime-types-data (3.2024.1001)
--    mini_portile2 (2.8.7)
--    namae (1.2.0)
--      racc (~> 1.7)
--    nokogiri (1.16.7)
--      mini_portile2 (~> 2.8.2)
--      racc (~> 1.4)
--    pdf-core (0.9.0)
--    pdf-reader (2.12.0)
--      Ascii85 (~> 1.0)
--      afm (~> 0.2.1)
--      hashery (~> 2.0)
--      ruby-rc4
--      ttfunk
--    polyglot (0.3.5)
--    prawn (2.4.0)
--      pdf-core (~> 0.9.0)
--      ttfunk (~> 1.7)
--    prawn-icon (3.0.0)
--      prawn (>= 1.1.0, < 3.0.0)
--    prawn-svg (0.34.2)
--      css_parser (~> 1.6)
--      matrix (~> 0.4.2)
--      prawn (>= 0.11.1, < 3)
--      rexml (~> 3.2)
--    prawn-table (0.2.2)
--      prawn (>= 1.3.0, < 3.0.0)
--    prawn-templates (0.1.2)
--      pdf-reader (~> 2.0)
--      prawn (~> 2.2)
--    public_suffix (6.0.1)
--    pygments.rb (3.0.0)
--    racc (1.8.1)
--    rb-fsevent (0.11.2)
--    rb-inotify (0.11.1)
--      ffi (~> 1.0)
--    rexml (3.3.9)
--    rouge (4.4.0)
--    ruby-rc4 (0.1.5)
--    rubyzip (2.3.2)
--    sass (3.7.4)
--      sass-listen (~> 4.0.0)
--    sass-listen (4.0.0)
--      rb-fsevent (~> 0.9, >= 0.9.4)
--      rb-inotify (~> 0.9, >= 0.9.7)
--    thread_safe (0.3.6)
--    treetop (1.6.12)
--      polyglot (~> 0.3)
--    ttfunk (1.7.0)
--
--PLATFORMS
--  ruby
--
--DEPENDENCIES
--  asciidoctor
--  asciidoctor-bibtex
--  asciidoctor-diagram
--  asciidoctor-epub3
--  asciidoctor-html5s
--  asciidoctor-multipage
--  asciidoctor-pdf
--  asciidoctor-reducer
--  asciidoctor-revealjs
--  coderay
--  pygments.rb
--  rouge
--
--BUNDLED WITH
--   2.5.22
-diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix b/pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix
-deleted file mode 100644
-index 1c21d8238659..000000000000
---- a/pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{
--  lib,
--  bundlerApp,
--  bundlerUpdateScript,
--  makeWrapper,
--  withJava ? true,
--  jre, # Used by asciidoctor-diagram for ditaa and PlantUML
--}:
--
--let
--  path = lib.makeBinPath (lib.optional withJava jre);
--in
--bundlerApp rec {
--  pname = "asciidoctor";
--  gemdir = ./.;
--
--  exes = [
--    "asciidoctor"
--    "asciidoctor-epub3"
--    "asciidoctor-multipage"
--    "asciidoctor-pdf"
--    "asciidoctor-reducer"
--    "asciidoctor-revealjs"
--  ];
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  postBuild = lib.optionalString (path != "") (
--    lib.concatMapStrings (exe: ''
--      wrapProgram $out/bin/${exe} \
--        --prefix PATH : ${path}
--    '') exes
--  );
--
--  passthru = {
--    updateScript = bundlerUpdateScript "asciidoctor-with-extensions";
--  };
--
--  meta = with lib; {
--    description = "Faster Asciidoc processor written in Ruby, with many extensions enabled";
--    homepage = "https://asciidoctor.org/";
--    license = licenses.mit;
--    maintainers = with maintainers; [ doronbehar ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix b/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
-deleted file mode 100644
-index 6eae05955d11..000000000000
---- a/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
-+++ /dev/null
-@@ -1,660 +0,0 @@
--{
--  addressable = {
--    dependencies = [ "public_suffix" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0cl2qpvwiffym62z991ynks7imsm87qmgxf0yfsmlwzkgi9qcaa6";
--      type = "gem";
--    };
--    version = "2.8.7";
--  };
--  afm = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "06kj9hgd0z8pj27bxp2diwqh6fv7qhwwm17z64rhdc4sfn76jgn8";
--      type = "gem";
--    };
--    version = "0.2.2";
--  };
--  Ascii85 = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1c62cx96r0v265mywnlik43qx0wf6bjbzl54qa47x6dzjg861mvk";
--      type = "gem";
--    };
--    version = "1.1.1";
--  };
--  asciidoctor = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1wyxgwmnz9bw377r3lba26b090hbsq9qnbw8575a1prpy83qh82j";
--      type = "gem";
--    };
--    version = "2.0.23";
--  };
--  asciidoctor-bibtex = {
--    dependencies = [
--      "asciidoctor"
--      "bibtex-ruby"
--      "citeproc-ruby"
--      "csl-styles"
--      "latex-decode"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "16l7s926h6cjzy4y582sf3x32l4w10klmdnphxi7p4g6d8vhb61y";
--      type = "gem";
--    };
--    version = "0.9.0";
--  };
--  asciidoctor-diagram = {
--    dependencies = [
--      "asciidoctor"
--      "asciidoctor-diagram-ditaamini"
--      "asciidoctor-diagram-plantuml"
--      "rexml"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1214scxm36k409gfy3wilfqx3akrm52r530zmra6cmmf6d22c5q4";
--      type = "gem";
--    };
--    version = "2.3.1";
--  };
--  asciidoctor-diagram-batik = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0220xqxmkmimxmhsqhlbr0hslijvnhzdds3s6h6fxbxqrrmm0jrl";
--      type = "gem";
--    };
--    version = "1.17";
--  };
--  asciidoctor-diagram-ditaamini = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "13h65bfbq7hc7z3kqn0m28w9c6ap7fikpjcvsdga6jg01slb4c56";
--      type = "gem";
--    };
--    version = "1.0.3";
--  };
--  asciidoctor-diagram-plantuml = {
--    dependencies = [ "asciidoctor-diagram-batik" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "173mp5vnzvn3yv9fw0p66rsbxaip9lhphw22yn19l62d1drlmhia";
--      type = "gem";
--    };
--    version = "1.2024.6";
--  };
--  asciidoctor-epub3 = {
--    dependencies = [
--      "asciidoctor"
--      "gepub"
--      "mime-types"
--      "sass"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1yn2nhr7fr5rx7fn0nhw44gf7iampiy53bw59agpfl7h2dyazjll";
--      type = "gem";
--    };
--    version = "2.1.3";
--  };
--  asciidoctor-html5s = {
--    dependencies = [
--      "asciidoctor"
--      "thread_safe"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1zfbfcqyrsk8bnd526ang3b4j3m5pbns7x3fdxarrm8vv1qplss1";
--      type = "gem";
--    };
--    version = "0.5.1";
--  };
--  asciidoctor-multipage = {
--    dependencies = [ "asciidoctor" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1hjqqiibqrmx0147m8b372s57rmhixmpxgv4kwdpnkqbkqgykh7i";
--      type = "gem";
--    };
--    version = "0.0.19";
--  };
--  asciidoctor-pdf = {
--    dependencies = [
--      "asciidoctor"
--      "concurrent-ruby"
--      "matrix"
--      "prawn"
--      "prawn-icon"
--      "prawn-svg"
--      "prawn-table"
--      "prawn-templates"
--      "treetop"
--      "ttfunk"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1ybkw3xjv75xsc0wbwg76bk83sfspr50k2phshpvh9ynchli8jh3";
--      type = "gem";
--    };
--    version = "2.3.19";
--  };
--  asciidoctor-reducer = {
--    dependencies = [ "asciidoctor" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1fbrk97mdn26zk118dav2ckyiw6kgrlbkkhdcasawsl42hj16slw";
--      type = "gem";
--    };
--    version = "1.0.6";
--  };
--  asciidoctor-revealjs = {
--    dependencies = [ "asciidoctor" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0jgazcfzn577xlichfj0rvci0fayp63xcng11ss9mmwqgk48ri53";
--      type = "gem";
--    };
--    version = "5.1.0";
--  };
--  bibtex-ruby = {
--    dependencies = [
--      "latex-decode"
--      "racc"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1ggx2j1gi46f1a6p45l1abk3nryfg1pj0cdlyrnilnqqpr1cfc96";
--      type = "gem";
--    };
--    version = "6.1.0";
--  };
--  citeproc = {
--    dependencies = [ "namae" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "13vl5sjmksk5a8kjcqnjxh7kn9gn1n4f9p1rvqfgsfhs54p0m6l2";
--      type = "gem";
--    };
--    version = "1.0.10";
--  };
--  citeproc-ruby = {
--    dependencies = [
--      "citeproc"
--      "csl"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0a8ahyhhmdinl4kcyv51r74ipnclmfyz4zjv366dns8v49n5vkk3";
--      type = "gem";
--    };
--    version = "1.1.14";
--  };
--  coderay = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0jvxqxzply1lwp7ysn94zjhh57vc14mcshw1ygw14ib8lhc00lyw";
--      type = "gem";
--    };
--    version = "1.1.3";
--  };
--  concurrent-ruby = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0chwfdq2a6kbj6xz9l6zrdfnyghnh32si82la1dnpa5h75ir5anl";
--      type = "gem";
--    };
--    version = "1.3.4";
--  };
--  csl = {
--    dependencies = [
--      "namae"
--      "rexml"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0n8iqmzvvqy2b1wfr4c7yj28x4z3zgm36628y8ybl49dgnmjycrk";
--      type = "gem";
--    };
--    version = "1.6.0";
--  };
--  csl-styles = {
--    dependencies = [ "csl" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0l29qlk7i74088fpba5iqhhgiqkj7glcmc42nbmvgqysx577nag8";
--      type = "gem";
--    };
--    version = "1.0.1.11";
--  };
--  css_parser = {
--    dependencies = [ "addressable" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "17i0fn99kswvfps8r698zw2cr16rc98xdrl0d26y36rv3vhdqh0r";
--      type = "gem";
--    };
--    version = "1.19.1";
--  };
--  ffi = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "07139870npj59jnl8vmk39ja3gdk3fb5z9vc0lf32y2h891hwqsi";
--      type = "gem";
--    };
--    version = "1.17.0";
--  };
--  gepub = {
--    dependencies = [
--      "nokogiri"
--      "rubyzip"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "08fny807zd4700f263ckc76bladjipsniyk3clv8a7x76x3fqshx";
--      type = "gem";
--    };
--    version = "1.0.15";
--  };
--  hashery = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0qj8815bf7q6q7llm5rzdz279gzmpqmqqicxnzv066a020iwqffj";
--      type = "gem";
--    };
--    version = "2.1.2";
--  };
--  latex-decode = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1y5xn3zwghpqr6lvs4s0mn5knms8zw3zk7jb58zkkiagb386nq72";
--      type = "gem";
--    };
--    version = "0.4.0";
--  };
--  logger = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0lwncq2rf8gm79g2rcnnyzs26ma1f4wnfjm6gs4zf2wlsdz5in9s";
--      type = "gem";
--    };
--    version = "1.6.1";
--  };
--  matrix = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1h2cgkpzkh3dd0flnnwfq6f3nl2b1zff9lvqz8xs853ssv5kq23i";
--      type = "gem";
--    };
--    version = "0.4.2";
--  };
--  mime-types = {
--    dependencies = [
--      "logger"
--      "mime-types-data"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0r34mc3n7sxsbm9mzyzy8m3dvq7pwbryyc8m452axkj0g2axnwbg";
--      type = "gem";
--    };
--    version = "3.6.0";
--  };
--  mime-types-data = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "06dbn0j13jwdrmlvrjd50mxqrjlkh3lvxp0afh4glyzbliqvqpsd";
--      type = "gem";
--    };
--    version = "3.2024.1001";
--  };
--  mini_portile2 = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1q1f2sdw3y3y9mnym9dhjgsjr72sq975cfg5c4yx7gwv8nmzbvhk";
--      type = "gem";
--    };
--    version = "2.8.7";
--  };
--  namae = {
--    dependencies = [ "racc" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "17fmp6p74ai2w984xayv3kz2nh44w81hqqvn4cfrim3g115wwh9m";
--      type = "gem";
--    };
--    version = "1.2.0";
--  };
--  nokogiri = {
--    dependencies = [
--      "mini_portile2"
--      "racc"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "15gysw8rassqgdq3kwgl4mhqmrgh7nk2qvrcqp4ijyqazgywn6gq";
--      type = "gem";
--    };
--    version = "1.16.7";
--  };
--  pdf-core = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1fz0yj4zrlii2j08kaw11j769s373ayz8jrdhxwwjzmm28pqndjg";
--      type = "gem";
--    };
--    version = "0.9.0";
--  };
--  pdf-reader = {
--    dependencies = [
--      "Ascii85"
--      "afm"
--      "hashery"
--      "ruby-rc4"
--      "ttfunk"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0n0pp7blk3np3fqsb54l34fsamrww80cp3dhlhskfayg7542mrv1";
--      type = "gem";
--    };
--    version = "2.12.0";
--  };
--  polyglot = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1bqnxwyip623d8pr29rg6m8r0hdg08fpr2yb74f46rn1wgsnxmjr";
--      type = "gem";
--    };
--    version = "0.3.5";
--  };
--  prawn = {
--    dependencies = [
--      "pdf-core"
--      "ttfunk"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1g9avv2rprsjisdk137s9ljr05r7ajhm78hxa1vjsv0jyx22f1l2";
--      type = "gem";
--    };
--    version = "2.4.0";
--  };
--  prawn-icon = {
--    dependencies = [ "prawn" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1xdnjik5zinnkjavmybbh2s52wzcpb8hzaqckiv0mxp0vs0x9j6s";
--      type = "gem";
--    };
--    version = "3.0.0";
--  };
--  prawn-svg = {
--    dependencies = [
--      "css_parser"
--      "matrix"
--      "prawn"
--      "rexml"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "143sfwadbdrgi57am8ikalryjijdyl82h2sdc1cns3wl6b9pkzxg";
--      type = "gem";
--    };
--    version = "0.34.2";
--  };
--  prawn-table = {
--    dependencies = [ "prawn" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1nxd6qmxqwl850icp18wjh5k0s3amxcajdrkjyzpfgq0kvilcv9k";
--      type = "gem";
--    };
--    version = "0.2.2";
--  };
--  prawn-templates = {
--    dependencies = [
--      "pdf-reader"
--      "prawn"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1w9irn3rllm992c6j7fsx81gg539i7yy8zfddyw7q53hnlys0yhi";
--      type = "gem";
--    };
--    version = "0.1.2";
--  };
--  public_suffix = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0vqcw3iwby3yc6avs1vb3gfd0vcp2v7q310665dvxfswmcf4xm31";
--      type = "gem";
--    };
--    version = "6.0.1";
--  };
--  "pygments.rb" = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "14xhvfnj188pypy6pxj29hrn60pznv6dc4ycdgyd6jv2d769wwj1";
--      type = "gem";
--    };
--    version = "3.0.0";
--  };
--  racc = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0byn0c9nkahsl93y9ln5bysq4j31q8xkf2ws42swighxd4lnjzsa";
--      type = "gem";
--    };
--    version = "1.8.1";
--  };
--  rb-fsevent = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1zmf31rnpm8553lqwibvv3kkx0v7majm1f341xbxc0bk5sbhp423";
--      type = "gem";
--    };
--    version = "0.11.2";
--  };
--  rb-inotify = {
--    dependencies = [ "ffi" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0vmy8xgahixcz6hzwy4zdcyn2y6d6ri8dqv5xccgzc1r292019x0";
--      type = "gem";
--    };
--    version = "0.11.1";
--  };
--  rexml = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1j9p66pmfgxnzp76ksssyfyqqrg7281dyi3xyknl3wwraaw7a66p";
--      type = "gem";
--    };
--    version = "3.3.9";
--  };
--  rouge = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0r0b48945hakgy0y7lg6h1bb7pkfz8jqd0r6777f80ij3sansvbs";
--      type = "gem";
--    };
--    version = "4.4.0";
--  };
--  ruby-rc4 = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "00vci475258mmbvsdqkmqadlwn6gj9m01sp7b5a3zd90knil1k00";
--      type = "gem";
--    };
--    version = "0.1.5";
--  };
--  rubyzip = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0grps9197qyxakbpw02pda59v45lfgbgiyw48i0mq9f2bn9y6mrz";
--      type = "gem";
--    };
--    version = "2.3.2";
--  };
--  sass = {
--    dependencies = [ "sass-listen" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0p95lhs0jza5l7hqci1isflxakz83xkj97lkvxl919is0lwhv2w0";
--      type = "gem";
--    };
--    version = "3.7.4";
--  };
--  sass-listen = {
--    dependencies = [
--      "rb-fsevent"
--      "rb-inotify"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0xw3q46cmahkgyldid5hwyiwacp590zj2vmswlll68ryvmvcp7df";
--      type = "gem";
--    };
--    version = "4.0.0";
--  };
--  thread_safe = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0nmhcgq6cgz44srylra07bmaw99f5271l0dpsvl5f75m44l0gmwy";
--      type = "gem";
--    };
--    version = "0.3.6";
--  };
--  treetop = {
--    dependencies = [ "polyglot" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0adc8qblz8ii668r3rksjx83p675iryh52rvdvysimx2hkbasj7d";
--      type = "gem";
--    };
--    version = "1.6.12";
--  };
--  ttfunk = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "15iaxz9iak5643bq2bc0jkbjv8w2zn649lxgvh5wg48q9d4blw13";
--      type = "gem";
--    };
--    version = "1.7.0";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8bd0575e7cc6..3de7756e4209 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2299,8 +2299,6 @@ with pkgs;
-     enableExtraPlugins = true;
-   };
- 
--  asciidoctor-with-extensions = callPackage ../tools/typesetting/asciidoctor-with-extensions { };
--
-   b2sum = callPackage ../tools/security/b2sum {
-     inherit (llvmPackages) openmp;
-   };
+- Unstable (25.11)
+
+### Steps to reproduce
+
+I didn't really change anything, I just have a package using cuda (davinci-resolve), which has worked previously. I also have nixpkgs.config.cudaSupport = true;
+I have my configuration set up on flake
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+error:
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1691:14:
+         1690|         zipAttrsWith (
+         1691|           n: values:
+             |              ^
+         1692|           let
+
+       … while calling the 'head' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1696:13:
+         1695|           if length values == 1 || pred here (elemAt values 1) (head values) then
+         1696|             head values
+             |             ^
+         1697|           else
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1188:17:
+         1187|         mapAttrs (
+         1188|           name: value:
+             |                 ^
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1189:85:
+         1188|           name: value:
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+             |                                                                                     ^
+         1190|         );
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:275:71:
+          274|           # For definitions that have an associated option
+          275|           declaredConfig = mapAttrsRecursiveCond (v: !isOption v) (_: v: v.value) options;
+             |                                                                       ^
+          276|
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1118:7:
+         1117|     // {
+         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |       ^
+         1119|       inherit (res.defsFinal') highestPrio;
+
+       … while evaluating the option `system.build.toplevel':
+
+       … while evaluating the attribute 'mergedValue'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1166:5:
+         1165|     # Type-check the remaining definitions, and merge them. Or throw if no definitions.
+         1166|     mergedValue =
+             |     ^
+         1167|       if isDefined then
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1167:7:
+         1166|     mergedValue =
+         1167|       if isDefined then
+             |       ^
+         1168|         if type.merge ? v2 then
+
+       … while evaluating the attribute 'values'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1160:9:
+         1159|       {
+         1160|         values = defsSorted;
+             |         ^
+         1161|         inherit (defsFiltered) highestPrio;
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1154:11:
+         1153|           # Avoid sorting if we don't have to.
+         1154|           if any (def: def.value._type or "" == "order") defsFiltered.values then
+             |           ^
+         1155|             sortProperties defsFiltered.values
+
+       … while calling the 'any' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1154:14:
+         1153|           # Avoid sorting if we don't have to.
+         1154|           if any (def: def.value._type or "" == "order") defsFiltered.values then
+             |              ^
+         1155|             sortProperties defsFiltered.values
+
+       … while evaluating the attribute 'values'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1331:7:
+         1330|     {
+         1331|       values = concatMap (def: if getPrio def == highestPrio then [ (strip def) ] else [ ]) defs;
+             |       ^
+         1332|       inherit highestPrio;
+
+       … while calling the 'concatMap' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1331:16:
+         1330|     {
+         1331|       values = concatMap (def: if getPrio def == highestPrio then [ (strip def) ] else [ ]) defs;
+             |                ^
+         1332|       inherit highestPrio;
+
+       … while calling the 'concatMap' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1134:26:
+         1133|         # Process mkMerge and mkIf properties.
+         1134|         defsNormalized = concatMap (
+             |                          ^
+         1135|           m:
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1135:11:
+         1134|         defsNormalized = concatMap (
+         1135|           m:
+             |           ^
+         1136|           map (
+
+       … while calling the 'map' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1136:11:
+         1135|           m:
+         1136|           map (
+             |           ^
+         1137|             value:
+
+       … while evaluating definitions from `/nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/activation/top-level.nix':
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1145:80:
+         1144|               }
+         1145|           ) (addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
+             |                                                                                ^
+         1146|         ) defs;
+
+       … while calling 'dischargeProperties'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1282:5:
+         1281|   dischargeProperties =
+         1282|     def:
+             |     ^
+         1283|     if def._type or "" == "merge" then
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1283:5:
+         1282|     def:
+         1283|     if def._type or "" == "merge" then
+             |     ^
+         1284|       concatMap dischargeProperties def.contents
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:805:21:
+          804|             inherit (module) file;
+          805|             inherit value;
+             |                     ^
+          806|           }) module.config
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/activation/top-level.nix:83:26:
+           82|   # Handle assertions and warnings
+           83|   baseSystemAssertWarn = lib.asserts.checkAssertWarn config.assertions config.warnings baseSystem;
+             |                          ^
+           84|
+
+       … while calling 'checkAssertWarn'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/asserts.nix:193:27:
+          192|   checkAssertWarn =
+          193|     assertions: warnings: val:
+             |                           ^
+          194|     let
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/asserts.nix:200:7:
+          199|     else
+          200|       showWarnings warnings val;
+             |       ^
+          201|
+
+       … while calling 'showWarnings'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/trivial.nix:982:28:
+          981|
+          982|   showWarnings = warnings: res: lib.foldr (w: x: warn w x) res warnings;
+             |                            ^
+          983|
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/trivial.nix:982:33:
+          981|
+          982|   showWarnings = warnings: res: lib.foldr (w: x: warn w x) res warnings;
+             |                                 ^
+          983|
+
+       … while calling 'foldr'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/lists.nix:139:14:
+          138|   foldr =
+          139|     op: nul: list:
+             |              ^
+          140|     let
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/lists.nix:144:5:
+          143|     in
+          144|     fold' 0;
+             |     ^
+          145|
+
+       … while calling 'fold''
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/lists.nix:142:15:
+          141|       len = length list;
+          142|       fold' = n: if n == len then nul else op (elemAt list n) (fold' (n + 1));
+             |               ^
+          143|     in
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/lists.nix:142:18:
+          141|       len = length list;
+          142|       fold' = n: if n == len then nul else op (elemAt list n) (fold' (n + 1));
+             |                  ^
+          143|     in
+
+       … while calling the 'length' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/lists.nix:141:13:
+          140|     let
+          141|       len = length list;
+             |             ^
+          142|       fold' = n: if n == len then nul else op (elemAt list n) (fold' (n + 1));
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/activation/top-level.nix:83:72:
+           82|   # Handle assertions and warnings
+           83|   baseSystemAssertWarn = lib.asserts.checkAssertWarn config.assertions config.warnings baseSystem;
+             |                                                                        ^
+           84|
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1188:17:
+         1187|         mapAttrs (
+         1188|           name: value:
+             |                 ^
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1189:85:
+         1188|           name: value:
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+             |                                                                                     ^
+         1190|         );
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:275:71:
+          274|           # For definitions that have an associated option
+          275|           declaredConfig = mapAttrsRecursiveCond (v: !isOption v) (_: v: v.value) options;
+             |                                                                       ^
+          276|
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1118:7:
+         1117|     // {
+         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |       ^
+         1119|       inherit (res.defsFinal') highestPrio;
+
+       … while evaluating the option `warnings':
+
+       (10 duplicate frames omitted)
+
+       … while evaluating definitions from `/nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/boot/systemd.nix':
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1145:80:
+         1144|               }
+         1145|           ) (addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
+             |                                                                                ^
+         1146|         ) defs;
+
+       … while calling 'dischargeProperties'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1282:5:
+         1281|   dischargeProperties =
+         1282|     def:
+             |     ^
+         1283|     if def._type or "" == "merge" then
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1283:5:
+         1282|     def:
+         1283|     if def._type or "" == "merge" then
+             |     ^
+         1284|       concatMap dischargeProperties def.contents
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:805:21:
+          804|             inherit (module) file;
+          805|             inherit value;
+             |                     ^
+          806|           }) module.config
+
+       … while calling the 'concatLists' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/boot/systemd.nix:494:7:
+          493|       in
+          494|       concatLists (
+             |       ^
+          495|         mapAttrsToList (
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/boot/systemd.nix:496:17:
+          495|         mapAttrsToList (
+          496|           name: service:
+             |                 ^
+          497|           let
+
+       … while calling the 'concatLists' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/boot/systemd.nix:502:11:
+          501|           in
+          502|           concatLists [
+             |           ^
+          503|             (optional (type == "oneshot" && (restart == "always" || restart == "on-success"))
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/boot/systemd.nix:503:14:
+          502|           concatLists [
+          503|             (optional (type == "oneshot" && (restart == "always" || restart == "on-success"))
+             |              ^
+          504|               "Service '${name}.service' with 'Type=oneshot' cannot have 'Restart=always' or 'Restart=on-success'"
+
+       … while calling 'optional'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/lists.nix:777:20:
+          776|   */
+          777|   optional = cond: elem: if cond then [ elem ] else [ ];
+             |                    ^
+          778|
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/lists.nix:777:26:
+          776|   */
+          777|   optional = cond: elem: if cond then [ elem ] else [ ];
+             |                          ^
+          778|
+
+       … in the left operand of the AND (&&) operator
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/boot/systemd.nix:503:42:
+          502|           concatLists [
+          503|             (optional (type == "oneshot" && (restart == "always" || restart == "on-success"))
+             |                                          ^
+          504|               "Service '${name}.service' with 'Type=oneshot' cannot have 'Restart=always' or 'Restart=on-success'"
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/nixos/modules/system/boot/systemd.nix:498:20:
+          497|           let
+          498|             type = service.serviceConfig.Type or "";
+             |                    ^
+          499|             restart = service.serviceConfig.Restart or "no";
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1188:17:
+         1187|         mapAttrs (
+         1188|           name: value:
+             |                 ^
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1189:85:
+         1188|           name: value:
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+             |                                                                                     ^
+         1190|         );
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:275:71:
+          274|           # For definitions that have an associated option
+          275|           declaredConfig = mapAttrsRecursiveCond (v: !isOption v) (_: v: v.value) options;
+             |                                                                       ^
+          276|
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1118:7:
+         1117|     // {
+         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |       ^
+         1119|       inherit (res.defsFinal') highestPrio;
+
+       … while evaluating the option `systemd.services.home-manager-alex.serviceConfig':
+
+       … while evaluating the attribute 'mergedValue'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1166:5:
+         1165|     # Type-check the remaining definitions, and merge them. Or throw if no definitions.
+         1166|     mergedValue =
+             |     ^
+         1167|       if isDefined then
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/types.nix:847:17:
+          846|                 headError = checkDefsForError check loc defs;
+          847|                 value = mapAttrs (
+             |                 ^
+          848|                   n: v:
+
+       … while calling the 'mapAttrs' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/types.nix:847:25:
+          846|                 headError = checkDefsForError check loc defs;
+          847|                 value = mapAttrs (
+             |                         ^
+          848|                   n: v:
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/types.nix:841:21:
+          840|                     # Meaning it is less lazy
+          841|                     filterAttrs (n: v: v.optionalValue ? value) (
+             |                     ^
+          842|                       zipAttrsWith (name: defs: mergeDefinitions (loc ++ [ name ]) elemType defs) (pushPositions defs)
+
+       … while calling 'filterAttrs'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:663:23:
+          662|   */
+          663|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+             |                       ^
+          664|
+
+       … while calling the 'removeAttrs' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:663:28:
+          662|   */
+          663|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+             |                            ^
+          664|
+
+       … while calling the 'filter' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:663:45:
+          662|   */
+          663|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+             |                                             ^
+          664|
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:663:53:
+          662|   */
+          663|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+             |                                                     ^
+          664|
+
+       … in the argument of the not operator
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:663:60:
+          662|   */
+          663|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+             |                                                            ^
+          664|
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:663:60:
+          662|   */
+          663|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+             |                                                            ^
+          664|
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/types.nix:841:37:
+          840|                     # Meaning it is less lazy
+          841|                     filterAttrs (n: v: v.optionalValue ? value) (
+             |                                     ^
+          842|                       zipAttrsWith (name: defs: mergeDefinitions (loc ++ [ name ]) elemType defs) (pushPositions defs)
+
+       … while evaluating the attribute 'optionalValue'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1227:5:
+         1226|
+         1227|     optionalValue = if isDefined then { value = mergedValue; } else { };
+             |     ^
+         1228|   };
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1227:21:
+         1226|
+         1227|     optionalValue = if isDefined then { value = mergedValue; } else { };
+             |                     ^
+         1228|   };
+
+       (8 duplicate frames omitted)
+
+       … while evaluating definitions from `/nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/nixos':
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1145:80:
+         1144|               }
+         1145|           ) (addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
+             |                                                                                ^
+         1146|         ) defs;
+
+       … while calling 'dischargeProperties'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1282:5:
+         1281|   dischargeProperties =
+         1282|     def:
+             |     ^
+         1283|     if def._type or "" == "merge" then
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1283:5:
+         1282|     def:
+         1283|     if def._type or "" == "merge" then
+             |     ^
+         1284|       concatMap dischargeProperties def.contents
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/types.nix:791:15:
+          790|               inherit (def) file;
+          791|               value = v;
+             |               ^
+          792|             }) def.value
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'home-manager-generation'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'home-manager-generation'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'home-manager-files'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'home-manager-files'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while calling the 'concatStringsSep' builtin
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix:360:13:
+          359|           ''
+          360|           + lib.concatStrings (
+             |             ^
+          361|             lib.mapAttrsToList (n: v: ''
+
+       … while calling anonymous lambda
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix:361:36:
+          360|           + lib.concatStrings (
+          361|             lib.mapAttrsToList (n: v: ''
+             |                                    ^
+          362|               insertFile ${
+
+       … from call site
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix:363:17:
+          362|               insertFile ${
+          363|                 lib.escapeShellArgs [
+             |                 ^
+          364|                   (sourceStorePath v)
+
+       … while calling 'concatMapStringsSep'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/strings.nix:261:13:
+          260|   concatMapStringsSep =
+          261|     sep: f: list:
+             |             ^
+          262|     concatStringsSep sep (map f list);
+
+       … while calling the 'concatStringsSep' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/strings.nix:262:5:
+          261|     sep: f: list:
+          262|     concatStringsSep sep (map f list);
+             |     ^
+          263|
+
+       … while calling 'escapeShellArg'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/strings.nix:1201:5:
+         1200|   escapeShellArg =
+         1201|     arg:
+             |     ^
+         1202|     let
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/strings.nix:1205:5:
+         1204|     in
+         1205|     if match "[[:alnum:],._+:@%/-]+" string == null then
+             |     ^
+         1206|       "'${replaceString "'" "'\\''" string}'"
+
+       … while calling the 'match' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/strings.nix:1205:8:
+         1204|     in
+         1205|     if match "[[:alnum:],._+:@%/-]+" string == null then
+             |        ^
+         1206|       "'${replaceString "'" "'\\''" string}'"
+
+       … while evaluating the second argument passed to builtins.match
+
+       … while calling the 'toString' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/strings.nix:1203:16:
+         1202|     let
+         1203|       string = toString arg;
+             |                ^
+         1204|     in
+
+       … from call site
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix:364:20:
+          363|                 lib.escapeShellArgs [
+          364|                   (sourceStorePath v)
+             |                    ^
+          365|                   v.target
+
+       … while calling 'sourceStorePath'
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix:20:5:
+           19|   sourceStorePath =
+           20|     file:
+             |     ^
+           21|     let
+
+       … while evaluating a branch condition
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix:25:5:
+           24|     in
+           25|     if builtins.hasContext sourcePath then
+             |     ^
+           26|       file.source
+
+       … while calling the 'hasContext' builtin
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix:25:8:
+           24|     in
+           25|     if builtins.hasContext sourcePath then
+             |        ^
+           26|       file.source
+
+       … while evaluating the argument passed to builtins.hasContext
+
+       … while calling the 'toString' builtin
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix:22:20:
+           21|     let
+           22|       sourcePath = toString file.source;
+             |                    ^
+           23|       sourceName = config.lib.strings.storeFileName (baseNameOf sourcePath);
+
+       … from call site
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix:22:29:
+           21|     let
+           22|       sourcePath = toString file.source;
+             |                             ^
+           23|       sourceName = config.lib.strings.storeFileName (baseNameOf sourcePath);
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1188:17:
+         1187|         mapAttrs (
+         1188|           name: value:
+             |                 ^
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1189:85:
+         1188|           name: value:
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+             |                                                                                     ^
+         1190|         );
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:275:71:
+          274|           # For definitions that have an associated option
+          275|           declaredConfig = mapAttrsRecursiveCond (v: !isOption v) (_: v: v.value) options;
+             |                                                                       ^
+          276|
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1118:7:
+         1117|     // {
+         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |       ^
+         1119|       inherit (res.defsFinal') highestPrio;
+
+       … while evaluating the option `home-manager.users.alex.home.file."/home/alex/.config/fontconfig/conf.d/10-hm-fonts.conf".source':
+
+       (10 duplicate frames omitted)
+
+       … while evaluating definitions from `/nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/files.nix':
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1145:80:
+         1144|               }
+         1145|           ) (addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
+             |                                                                                ^
+         1146|         ) defs;
+
+       … while calling 'dischargeProperties'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1282:5:
+         1281|   dischargeProperties =
+         1282|     def:
+             |     ^
+         1283|     if def._type or "" == "merge" then
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1286:7:
+         1285|     else if def._type or "" == "if" then
+         1286|       if isBool def.condition then
+             |       ^
+         1287|         if def.condition then dischargeProperties def.content else [ ]
+
+       … while calling the 'isBool' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1286:10:
+         1285|     else if def._type or "" == "if" then
+         1286|       if isBool def.condition then
+             |          ^
+         1287|         if def.condition then dischargeProperties def.content else [ ]
+
+       … while evaluating the attribute 'condition'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1442:13:
+         1441|     _type = "if";
+         1442|     inherit condition content;
+             |             ^
+         1443|   };
+
+       … from call site
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/lib/file-type.nix:145:28:
+          144|             target = mkDefault name;
+          145|             source = mkIf (config.text != null) (
+             |                            ^
+          146|               mkDefault (
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1188:17:
+         1187|         mapAttrs (
+         1188|           name: value:
+             |                 ^
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1189:85:
+         1188|           name: value:
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+             |                                                                                     ^
+         1190|         );
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:275:71:
+          274|           # For definitions that have an associated option
+          275|           declaredConfig = mapAttrsRecursiveCond (v: !isOption v) (_: v: v.value) options;
+             |                                                                       ^
+          276|
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1118:7:
+         1117|     // {
+         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |       ^
+         1119|       inherit (res.defsFinal') highestPrio;
+
+       … while evaluating the option `home-manager.users.alex.home.file."/home/alex/.config/fontconfig/conf.d/10-hm-fonts.conf".text':
+
+       (10 duplicate frames omitted)
+
+       … while evaluating definitions from `/nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/misc/xdg.nix':
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1145:80:
+         1144|               }
+         1145|           ) (addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
+             |                                                                                ^
+         1146|         ) defs;
+
+       … while calling 'dischargeProperties'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1282:5:
+         1281|   dischargeProperties =
+         1282|     def:
+             |     ^
+         1283|     if def._type or "" == "merge" then
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1283:5:
+         1282|     def:
+         1283|     if def._type or "" == "merge" then
+             |     ^
+         1284|       concatMap dischargeProperties def.contents
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:805:21:
+          804|             inherit (module) file;
+          805|             inherit value;
+             |                     ^
+          806|           }) module.config
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:805:21:
+          804|             inherit (module) file;
+          805|             inherit value;
+             |                     ^
+          806|           }) module.config
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1188:17:
+         1187|         mapAttrs (
+         1188|           name: value:
+             |                 ^
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1189:85:
+         1188|           name: value:
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+             |                                                                                     ^
+         1190|         );
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:275:71:
+          274|           # For definitions that have an associated option
+          275|           declaredConfig = mapAttrsRecursiveCond (v: !isOption v) (_: v: v.value) options;
+             |                                                                       ^
+          276|
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1118:7:
+         1117|     // {
+         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |       ^
+         1119|       inherit (res.defsFinal') highestPrio;
+
+       … while evaluating the option `home-manager.users.alex.xdg.configFile."fontconfig/conf.d/10-hm-fonts.conf".text':
+
+       (10 duplicate frames omitted)
+
+       … while evaluating definitions from `/nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/misc/fontconfig.nix':
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1145:80:
+         1144|               }
+         1145|           ) (addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
+             |                                                                                ^
+         1146|         ) defs;
+
+       … while calling 'dischargeProperties'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1282:5:
+         1281|   dischargeProperties =
+         1282|     def:
+             |     ^
+         1283|     if def._type or "" == "merge" then
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1283:5:
+         1282|     def:
+         1283|     if def._type or "" == "merge" then
+             |     ^
+         1284|       concatMap dischargeProperties def.contents
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:805:21:
+          804|             inherit (module) file;
+          805|             inherit value;
+             |                     ^
+          806|           }) module.config
+
+       … from call site
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/misc/fontconfig.nix:342:33:
+          341|       lib.nameValuePair "fontconfig/conf.d/${builtins.toString config.priority}-hm-${config.label}.conf" {
+          342|         inherit (config) enable text;
+             |                                 ^
+          343|         source = lib.mkIf (config.source != null) config.source;
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1188:17:
+         1187|         mapAttrs (
+         1188|           name: value:
+             |                 ^
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/attrsets.nix:1189:85:
+         1188|           name: value:
+         1189|           if isAttrs value && cond value then recurse (path ++ [ name ]) value else f (path ++ [ name ]) value
+             |                                                                                     ^
+         1190|         );
+
+       … while calling anonymous lambda
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:275:71:
+          274|           # For definitions that have an associated option
+          275|           declaredConfig = mapAttrsRecursiveCond (v: !isOption v) (_: v: v.value) options;
+             |                                                                       ^
+          276|
+
+       … while evaluating the attribute 'value'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/modules.nix:1118:7:
+         1117|     // {
+         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |       ^
+         1119|       inherit (res.defsFinal') highestPrio;
+
+       … while evaluating the option `home-manager.users.alex.fonts.fontconfig.configFile.fonts.text':
+
+       (15 duplicate frames omitted)
+
+       … from call site
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/misc/fontconfig.nix:256:18:
+          255|           source = null; # Set the source as null explicitly so that it cannot be overwritten by mistake by a user
+          256|           text = mkFontconfigConf ''
+             |                  ^
+          257|             <description>Add fonts in the Nix user profile</description>
+
+       … while calling 'mkFontconfigConf'
+         at /nix/store/f9244ams07w6miywgkx5j3aabib1a6yv-source/modules/misc/fontconfig.nix:240:28:
+          239|       let
+          240|         mkFontconfigConf = conf: ''
+             |                            ^
+          241|           <?xml version='1.0'?>
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'home-manager-path'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'passAsFile' of derivation 'home-manager-path'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/trivial-builders/default.nix:81:9:
+           80|         inherit buildCommand name;
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+             |         ^
+           82|       }
+
+       … while evaluating the attribute 'passAsFile'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:113:9:
+          112|         # XXX: The size is somewhat arbitrary
+          113|         passAsFile = if builtins.stringLength pkgs >= 128 * 1024 then [ "pkgs" ] else [ ];
+             |         ^
+          114|       }
+
+       … while evaluating a branch condition
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:113:22:
+          112|         # XXX: The size is somewhat arbitrary
+          113|         passAsFile = if builtins.stringLength pkgs >= 128 * 1024 then [ "pkgs" ] else [ ];
+             |                      ^
+          114|       }
+
+       … in the argument of the not operator
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:113:52:
+          112|         # XXX: The size is somewhat arbitrary
+          113|         passAsFile = if builtins.stringLength pkgs >= 128 * 1024 then [ "pkgs" ] else [ ];
+             |                                                    ^
+          114|       }
+
+       … while calling the 'lessThan' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:113:52:
+          112|         # XXX: The size is somewhat arbitrary
+          113|         passAsFile = if builtins.stringLength pkgs >= 128 * 1024 then [ "pkgs" ] else [ ];
+             |                                                    ^
+          114|       }
+
+       … while calling the 'stringLength' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:113:25:
+          112|         # XXX: The size is somewhat arbitrary
+          113|         passAsFile = if builtins.stringLength pkgs >= 128 * 1024 then [ "pkgs" ] else [ ];
+             |                         ^
+          114|       }
+
+       … while calling the 'toJSON' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:108:16:
+          107|           ;
+          108|         pkgs = builtins.toJSON chosenOutputs;
+             |                ^
+          109|         extraPathsFrom = lib.optional includeClosures (writeClosure pathsForClosure);
+
+       … while evaluating list element at index 9
+
+       … while evaluating attribute 'paths'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:68:7:
+           67|     chosenOutputs = map (drv: {
+           68|       paths =
+             |       ^
+           69|         # First add the usual output(s): respect if user has chosen explicitly,
+
+       … while evaluating list element at index 0
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:68:7:
+           67|     chosenOutputs = map (drv: {
+           68|       paths =
+             |       ^
+           69|         # First add the usual output(s): respect if user has chosen explicitly,
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'davinci-resolve-studio-20.2.2'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'davinci-resolve-studio-20.2.2'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'davinci-resolve-studio-20.2.2-bwrap'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'text' of derivation 'davinci-resolve-studio-20.2.2-bwrap'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/trivial-builders/default.nix:129:13:
+          128|           inherit
+          129|             text
+             |             ^
+          130|             executable
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/build-fhsenv-bubblewrap/default.nix:326:43:
+          325|
+          326|   bin = writeShellScript "${name}-bwrap" (bwrapCmd {
+             |                                           ^
+          327|     initArgs = ''"$@"'';
+
+       … while calling 'bwrapCmd'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/build-fhsenv-bubblewrap/default.nix:175:5:
+          174|   bwrapCmd =
+          175|     {
+             |     ^
+          176|       initArgs ? "",
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'davinci-resolve-studio-20.2.2-fhsenv-rootfs'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'exportReferencesGraph' of derivation 'davinci-resolve-studio-20.2.2-fhsenv-rootfs'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix:214:9:
+          213|         __structuredAttrs = true;
+          214|         exportReferencesGraph.graph = lib.concatMap (p: p.paths) allPaths;
+             |         ^
+          215|         inherit
+
+       … while evaluating attribute 'graph'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix:214:9:
+          213|         __structuredAttrs = true;
+          214|         exportReferencesGraph.graph = lib.concatMap (p: p.paths) allPaths;
+             |         ^
+          215|         inherit
+
+       … while evaluating list element at index 56
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix:214:9:
+          213|         __structuredAttrs = true;
+          214|         exportReferencesGraph.graph = lib.concatMap (p: p.paths) allPaths;
+             |         ^
+          215|         inherit
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'davinci-resolve-studio-20.2.2'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'nativeBuildInputs' of derivation 'davinci-resolve-studio-20.2.2'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:593:13:
+          592|             depsBuildBuild = elemAt (elemAt dependencies 0) 0;
+          593|             nativeBuildInputs = elemAt (elemAt dependencies 0) 1;
+             |             ^
+          594|             depsBuildTarget = elemAt (elemAt dependencies 0) 2;
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'appimage-run'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'appimage-run'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'appimage-run-init'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'text' of derivation 'appimage-run-init'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/trivial-builders/default.nix:129:13:
+          128|           inherit
+          129|             text
+             |             ^
+          130|             executable
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'appimage-run-fhs'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'appimage-run-fhs'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/build-fhsenv-chroot/env.nix:279:3:
+          278|   inherit nativeBuildInputs;
+          279|   buildCommand = ''
+             |   ^
+          280|     mkdir -p $out
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'appimage-run-usr-multi'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'passAsFile' of derivation 'appimage-run-usr-multi'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/trivial-builders/default.nix:81:9:
+           80|         inherit buildCommand name;
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+             |         ^
+           82|       }
+
+       (6 duplicate frames omitted)
+
+       … while evaluating list element at index 62
+
+       … while evaluating attribute 'paths'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:68:7:
+           67|     chosenOutputs = map (drv: {
+           68|       paths =
+             |       ^
+           69|         # First add the usual output(s): respect if user has chosen explicitly,
+
+       … while evaluating list element at index 0
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/build-support/buildenv/default.nix:68:7:
+           67|     chosenOutputs = map (drv: {
+           68|       paths =
+             |       ^
+           69|         # First add the usual output(s): respect if user has chosen explicitly,
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'onetbb-2022.2.0'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'buildInputs' of derivation 'onetbb-2022.2.0'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:596:13:
+          595|             depsHostHost = elemAt (elemAt dependencies 1) 0;
+          596|             buildInputs = elemAt (elemAt dependencies 1) 1;
+             |             ^
+          597|             depsTargetTarget = elemAt (elemAt dependencies 2) 0;
+
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'hwloc-2.12.2'
+         whose name attribute is located at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'buildInputs' of derivation 'hwloc-2.12.2'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/make-derivation.nix:596:13:
+          595|             depsHostHost = elemAt (elemAt dependencies 1) 0;
+          596|             buildInputs = elemAt (elemAt dependencies 1) 1;
+             |             ^
+          597|             depsTargetTarget = elemAt (elemAt dependencies 2) 0;
+
+       … in the condition of the assert statement
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/lib/customisation.nix:413:15:
+          412|             outPath =
+          413|               assert condition;
+             |               ^
+          414|               drv.${outputName}.outPath;
+
+       … while evaluating the attribute 'handled'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/check-meta.nix:749:9:
+          748|         # or, alternatively, just output a warning message.
+          749|         handled = (
+             |         ^
+          750|           if valid == "yes" then
+
+       … from call site
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/check-meta.nix:753:14:
+          752|           else if valid == "no" then
+          753|             (handleEvalIssue { inherit meta attrs; } { inherit (validity) reason errormsg; })
+             |              ^
+          754|           else if valid == "warn" then
+
+       … while calling 'handleEvalIssue'
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/check-meta.nix:316:5:
+          315|     { meta, attrs }:
+          316|     {
+             |     ^
+          317|       reason,
+
+       … while calling the 'throw' builtin
+         at /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/stdenv/generic/check-meta.nix:333:5:
+          332|     in
+          333|     handler msg;
+             |     ^
+          334|
+
+       error: Package ‘cuda_cudart-12.8.90’ in /nix/store/jd3y5kfy3ywv9lc229nz8vxqbrcyv93d-source/pkgs/development/cuda-modules/generic-builders/manifest.nix:323 is not available on the requested hostPlatform:
+         hostPlatform.system = "i686-linux"
+         package.meta.platforms = [
+           "aarch64-linux"
+           "x86_64-linux"
+         ]
+         package.meta.badPlatforms = [
+           "aarch64-linux"
+           "x86_64-linux"
+         ]
+       , refusing to evaluate.
+
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.51, NixOS, 25.11 (Xantusia), 25.11.20251007.c9b6fb7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/cqn6pzzwv7vmwis42mlzxvr1bdm7d1ff-nixpkgs/nixpkgs`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/456928
