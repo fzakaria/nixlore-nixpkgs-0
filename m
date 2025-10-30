@@ -1,17 +1,49 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.attrsets.getOutput: return package as-is when output is missing
-Date: Thu, 30 Oct 2025 05:23:50 +0000
-Message-ID: <456905.c3466179638@nixpkgs.nixlore.dev>
-In-Reply-To: <456905@nixpkgs.nixlore.dev>
-References: <456905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-plus: 1.2.6-unstable-2025-09-13 -> 1.2.6-unstable-2025-10-28
+Date: Thu, 30 Oct 2025 05:24:08 +0000
+Message-ID: <456807.c3466180194@nixpkgs.nixlore.dev>
+In-Reply-To: <456807@nixpkgs.nixlore.dev>
+References: <456807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456905#issuecomment-3466179638
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456807#issuecomment-3466180194
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit hazy (haven't slept the night) but I'm having second thoughts, even though I remember [being convinced earlier](https://github.com/NixOS/nixpkgs/pull/437723/files#r2466784947): https://github.com/NixOS/nixpkgs/pull/437723/files#r2476449474.
+## `nixpkgs-review` result
 
-In addition to there being a smaller solution for opencv, I think not letting `mkDerivation` choose `dev` is, partly, intended behaviour: e.g. when trying to prevent propagation and shrink closures... waiting for other opinions
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456807`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18930605845
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- warp-plus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- warp-plus
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- warp-plus
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- warp-plus
