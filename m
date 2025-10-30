@@ -1,21 +1,15 @@
-From: "sehe" <sehe@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.55.1559 -> 2.56.1582
-Date: Thu, 30 Oct 2025 23:41:05 +0000
-Message-ID: <457020.r3402094599@nixpkgs.nixlore.dev>
-In-Reply-To: <457020@nixpkgs.nixlore.dev>
-References: <457020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluetui: 0.6 -> 0.7.1 and lla: 0.4.2 -> 0.5.0
+Date: Thu, 30 Oct 2025 23:41:33 +0000
+Message-ID: <456858.c3470722046@nixpkgs.nixlore.dev>
+In-Reply-To: <456858@nixpkgs.nixlore.dev>
+References: <456858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457020#pullrequestreview-3402094599
-X-GitHub-Login: sehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456858#issuecomment-3470722046
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on my end.
-
-Consider including the url to release notes (https://community.roonlabs.com/t/roon-2-56-and-arc-1-70-are-live/308822') in the future
-
-Reviewed-by: sehe <sehe@users.noreply.github.com>
+The lla version bump is already being merged by #456535. In general please look for existing automated bump PRs, and avoid creating one PR that affects multiple unrelated packages.
