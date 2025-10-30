@@ -1,19 +1,27 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.warp-lang: 1.9.0 -> 1.9.1, fix build
-Date: Thu, 30 Oct 2025 04:30:47 +0000
-Message-ID: <456471.c3466092080@nixpkgs.nixlore.dev>
-In-Reply-To: <456471@nixpkgs.nixlore.dev>
-References: <456471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add CUDA changes to 25.11 release notes
+Date: Thu, 30 Oct 2025 05:12:37 +0000
+Message-ID: <456510.rc2476439434@nixpkgs.nixlore.dev>
+In-Reply-To: <456510.rc2474359448@nixpkgs.nixlore.dev>
+References: <456510@nixpkgs.nixlore.dev> <456510.rc2474359448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456471#issuecomment-3466092080
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456510#discussion_r2476439434
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker Thanks! You’re right. It was caused by the fact that I hadn’t enabled `cudaSupport` yet. It works now, although I still think the message is a bit confusing.
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -16,6 +16,16 @@
+> [...]
+> +  - CUDA 13 is now available.
+> +  - Creation of CUDA package sets has been rewritten to remove module system evaluation.
+> +  - More packages provided by NVIDIA as binary archives (also called redistributables) are now available.
+> +  - Packages which fail to evaluate and depend on CUDA packages can produce helpful diagnostic messages during evaluation when `--show-trace --trace-verbose` are used.
+> +  - Package expressions are being updated to support building against older releases (where appropriate) to support out-of-tree consumers like [cuda-legacy](https://github.com/nixos-cuda/cuda-legacy).
+> +  - `_cuda.lib.licenses` was created to introduce several NVIDIA licenses new to Nixpkgs and used almost entirely within the CUDA package set.
+> +  - `_cuda.lib.getRedistSystem` had an API change to accommodate a new dependency on CUDA version.
+> +  - Many members of the CUDA package set are now marked as broken if `config.cudaSupport` is not set. This change was made to prevent the common mistake of using CUDA tooling to build a CUDA application but forgetting to enable `config.cudaSupport`, resulting in an application which supports CUDA and dependencies which do not.
 
-I’ll run a `nixpkgs-review` for the unit tests later. It’s a bit tricky to do right now since Torch just got upgraded and the cache is missing.
-
-**Update**: about message #456908
+I'm thinking... in principle, the unsafe behaviour can be achieved OOT using overlays instead of the extra config 🤔
