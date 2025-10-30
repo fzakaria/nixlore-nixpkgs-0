@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pretix.plugins.zugferd: 2.5.0 -> 2.6.0
-Date: Thu, 30 Oct 2025 17:56:46 +0000
-Message-ID: <457049.patch.01359dd192f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.sentry-sdk: 2.39.0 -> 2.43.0
+Date: Thu, 30 Oct 2025 17:56:47 +0000
+Message-ID: <457049.patch.3e82e012cb05@nixpkgs.nixlore.dev>
 In-Reply-To: <457049@nixpkgs.nixlore.dev>
 References: <457049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457049/commits/01359dd192f461a99cd66aa30da489595a01a36b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457049/commits/3e82e012cb05e4c8897c12d600d8a683e227c9e8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretix/pretix-zugferd/compare/v2.5.0...v2.6.0
+https://github.com/getsentry/sentry-python/blob/2.43.0/CHANGELOG.md
 ---
- pkgs/by-name/pr/pretix/plugins/zugferd/package.nix | 4 ++--
+ pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
-index a606f3480c8e..915c2f2028fb 100644
---- a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
-+++ b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
+index 736cc627d4b6..0745d055e92a 100644
+--- a/pkgs/development/python-modules/sentry-sdk/default.nix
++++ b/pkgs/development/python-modules/sentry-sdk/default.nix
+@@ -67,14 +67,14 @@
  
  buildPythonPackage rec {
-   pname = "pretix-zugferd";
--  version = "2.5.0";
-+  version = "2.6.0";
+   pname = "sentry-sdk";
+-  version = "2.39.0";
++  version = "2.43.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pretix";
-     repo = "pretix-zugferd";
-     rev = "v${version}";
--    hash = "sha256-Qy/yfinj5EGjzhJmiczOSIP/GsTZabFt8e6Ki4AaN6w=";
-+    hash = "sha256-yBlbHhiA+Tk1IHnFqYxu0hrQHWQP8LrLHgzu9+OHyN4=";
+     owner = "getsentry";
+     repo = "sentry-python";
+     tag = version;
+-    hash = "sha256-2M5Uvo8dl6hOqY13Eqjo4aKFySdlqEO8BHrPxZ/l+fw=";
++    hash = "sha256-ua/ojnyKZXnc1li65EMmPzhmY2Pu8B7A/NXlBzzPyRQ=";
    };
  
    postPatch = ''
