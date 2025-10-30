@@ -1,15 +1,23 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wineasio: add wineasio-settings, meta.changelog
-Date: Wed, 29 Oct 2025 20:48:07 +0000
-Message-ID: <437706.merged.1761770887@nixpkgs.nixlore.dev>
-In-Reply-To: <437706@nixpkgs.nixlore.dev>
-References: <437706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
+Date: Thu, 30 Oct 2025 05:20:30 +0000
+Message-ID: <437723.rc2476449474@nixpkgs.nixlore.dev>
+In-Reply-To: <437723.rc2402954884@nixpkgs.nixlore.dev>
+References: <437723@nixpkgs.nixlore.dev> <437723.rc2402954884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437706
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#discussion_r2476449474
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6686f8e54152615e7ea2a90c323f8689b1e554fc.
+> diff --git a/pkgs/by-name/ac/actiona/package.nix b/pkgs/by-name/ac/actiona/package.nix
+> @@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    buildInputs = [
+>      bluez
+>      libnotify
+> -    opencv
+> +    (opencv.cxxdev or opencv)
+
+Wait, on a closer look, this should be `getFirstOutput [ "cxxdev" "dev" ]`
