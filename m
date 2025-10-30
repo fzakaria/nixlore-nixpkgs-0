@@ -1,15 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluetui: 0.6 -> 0.7.1 and lla: 0.4.2 -> 0.5.0
-Date: Thu, 30 Oct 2025 23:41:33 +0000
-Message-ID: <456858.c3470722046@nixpkgs.nixlore.dev>
-In-Reply-To: <456858@nixpkgs.nixlore.dev>
-References: <456858@nixpkgs.nixlore.dev>
+Subject: Re: incus: VM agent isn't currently running (>= 6.17) [incus-agent is not longer available]
+Date: Thu, 30 Oct 2025 23:44:57 +0000
+Message-ID: <457018.c3470726822@nixpkgs.nixlore.dev>
+In-Reply-To: <457018@nixpkgs.nixlore.dev>
+References: <457018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456858#issuecomment-3470722046
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457018#issuecomment-3470726822
+X-GitHub-Login: dennisoderwald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The lla version bump is already being merged by #456535. In general please look for existing automated bump PRs, and avoid creating one PR that affects multiple unrelated packages.
+Thank you, Adam, for giving this some more thought.
+
+> If it matters to you, you could cherry pick all the backport commits and open a PR. I’d probably skip the agent split PR and just focus on version bumps.
+
+I'm afraid that this exceeds my knowledge of NixOS and possible courses of action at this point in time. I am currently evaluating whether I can simply do without the Incus Agent temporarily. From my point of view, this only affects Web SSH and the ability to jump into the VMs. Or am I overlooking something?
