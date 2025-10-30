@@ -1,32 +1,43 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redu: disable nightly
-Date: Thu, 30 Oct 2025 16:56:52 +0000
-Message-ID: <457041.patch.8cad8c58059f@nixpkgs.nixlore.dev>
-In-Reply-To: <457041@nixpkgs.nixlore.dev>
-References: <457041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
+Date: Thu, 30 Oct 2025 16:57:33 +0000
+Message-ID: <456583.rc2478854603@nixpkgs.nixlore.dev>
+In-Reply-To: <456583.patch.5f4796e60ee1@nixpkgs.nixlore.dev>
+References: <456583@nixpkgs.nixlore.dev> <456583.patch.5f4796e60ee1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457041/commits/8cad8c58059f7855eb65971854447891e6884bff
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583#discussion_r2478854603
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not needed since 0.2.13 release
----
- pkgs/by-name/re/redu/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/by-name/wl/wl-shimeji/package.nix b/pkgs/by-name/wl/wl-shimeji/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    which
+> +    python3
+> +    makeWrapper
+> +  ];
+> +  buildInputs = [
+> +    wayland
+> +    libarchive
+> +  ];
 
-diff --git a/pkgs/by-name/re/redu/package.nix b/pkgs/by-name/re/redu/package.nix
-index fc117ebaa136..6d27b9b7a05a 100644
---- a/pkgs/by-name/re/redu/package.nix
-+++ b/pkgs/by-name/re/redu/package.nix
-@@ -18,8 +18,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-ZUA9zmWzPvyFmqQFW3ShnQRqG3TODN7K8Ex1jrOZxd0=";
- 
--  env.RUSTC_BOOTSTRAP = 1;
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+if you enable `strictDeps`, you'll see that you get some of these wrong: `wayland*` and Libarchive are all used as libraries, not as executables
+```suggestion
+  nativeBuildInputs = [
+    pkg-config
+    which
+    python3
+  ];
+  buildInputs = [
+    wayland
+    wayland-protocols
+    wayland-scanner
+    uthash
+    libarchive
+    (python3.withPackages (ps: [ ps.pillow ]))
+  ];
+```
+\+ Python env in `buildInputs` will be needed by `patchShebangs`, so you don't need `makeWrapper`
