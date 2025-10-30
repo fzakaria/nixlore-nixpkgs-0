@@ -1,8 +1,8 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Fix Windows pthread handling
-Date: Thu, 30 Oct 2025 19:18:07 +0000
-Message-ID: <457066.closed.1761851887@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 19:18:12 +0000
+Message-ID: <457066.reopened.1761851892@nixpkgs.nixlore.dev>
 In-Reply-To: <457066@nixpkgs.nixlore.dev>
 References: <457066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
