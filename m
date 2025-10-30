@@ -1,64 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ivandimitrov8080" <ivandimitrov8080@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ical: 11.0.0 -> 11.1.0
-Date: Thu, 30 Oct 2025 01:31:40 +0000
-Message-ID: <456866.patch.56d9ee22506d@nixpkgs.nixlore.dev>
-In-Reply-To: <456866@nixpkgs.nixlore.dev>
-References: <456866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages-libre: restore
+Date: Thu, 30 Oct 2025 01:32:28 +0000
+Message-ID: <456867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456866/commits/56d9ee22506ddf7314bb85ade68ee0d3e40ea185
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456867
+X-GitHub-Login: ivandimitrov8080
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/allenporter/ical/compare/11.0.0...11.1.0
+This brings back the `linuxPackages-libre` and `linuxPackages_latest-libre`. Please don't throw away a perfectly good kernel :)
 
-Changelog: https://github.com/allenporter/ical/releases/tag/11.1.0
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/ical/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
-index 88dee1d87ced..3380f34e20ee 100644
---- a/pkgs/development/python-modules/ical/default.nix
-+++ b/pkgs/development/python-modules/ical/default.nix
-@@ -5,11 +5,9 @@
-   fetchFromGitHub,
-   freezegun,
-   tzdata,
--  pyparsing,
-   pydantic,
-   pytest-benchmark,
-   pytestCheckHook,
--  pythonOlder,
-   python-dateutil,
-   setuptools,
-   syrupy,
-@@ -17,16 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "ical";
--  version = "11.0.0";
-+  version = "11.1.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.11";
--
-   src = fetchFromGitHub {
-     owner = "allenporter";
-     repo = "ical";
-     tag = version;
--    hash = "sha256-jn4xPwnJ/RQNTItYv4QY54UejayI0MmDhKZtg2lkpr8=";
-+    hash = "sha256-NpE+YHVgaUBR9MzC+zXwqalCwSjF/f+NH/k0S/JusiI=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -35,7 +31,6 @@ buildPythonPackage rec {
-     python-dateutil
-     tzdata
-     pydantic
--    pyparsing
-   ];
- 
-   nativeCheckInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456867
+base-commit: 13a46d30060fdbfedafb049a213e9e0f0d8c9414
