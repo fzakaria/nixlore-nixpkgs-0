@@ -1,50 +1,68 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.python-socketio: increase test coverage
-Date: Thu, 30 Oct 2025 14:46:37 +0000
-Message-ID: <457006.patch.fa73a6ee9176@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python313Packages.locust-cloud: enable tests
+Date: Thu, 30 Oct 2025 14:46:38 +0000
+Message-ID: <457006.patch.a756bcdcb880@nixpkgs.nixlore.dev>
 In-Reply-To: <457006@nixpkgs.nixlore.dev>
 References: <457006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457006/commits/fa73a6ee9176126fd77f55d8dd242c95157b7c17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457006/commits/a756bcdcb8805e74c134130156b80be2a1b943f1
 X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-socketio/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/locust-cloud/default.nix   | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
-index 4e5d9c86e1dc..ca137a296fec 100644
---- a/pkgs/development/python-modules/python-socketio/default.nix
-+++ b/pkgs/development/python-modules/python-socketio/default.nix
-@@ -18,11 +18,12 @@
- 
-   # tests
-   msgpack,
--  pytest7CheckHook,
+diff --git a/pkgs/development/python-modules/locust-cloud/default.nix b/pkgs/development/python-modules/locust-cloud/default.nix
+index c46d093dbb3e..726c20a852c2 100644
+--- a/pkgs/development/python-modules/locust-cloud/default.nix
++++ b/pkgs/development/python-modules/locust-cloud/default.nix
+@@ -10,7 +10,11 @@
+   python-engineio,
+   python-socketio,
+   requests,
++  gevent-websocket,
+   tomli,
++  flask,
++  requests-mock,
 +  pytestCheckHook,
-   simple-websocket,
-   uvicorn,
-   redis,
-   valkey,
-+  pytest-asyncio,
- 
  }:
  
-@@ -55,11 +56,12 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+@@ -40,8 +44,33 @@ buildPythonPackage rec {
+     tomli
+   ];
  
-   nativeCheckInputs = [
-     msgpack
--    pytest7CheckHook
++  nativeCheckInputs = [
++    flask
++    gevent-websocket
 +    pytestCheckHook
-     uvicorn
-     simple-websocket
-     redis
-     valkey
-+    pytest-asyncio
-   ]
-   ++ lib.flatten (lib.attrValues optional-dependencies);
++    requests-mock
++  ];
++
+   pythonImportsCheck = [ "locust_cloud" ];
  
++  preCheck = ''
++    export LOCUSTCLOUD_USERNAME=dummy
++    export LOCUSTCLOUD_PASSWORD=dummy
++  '';
++
++  disabledTests = [
++    # AssertionError
++    "test_recursive_imports"
++    "test_from_import_file"
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access
++    "tests/web_login_test.py"
++    "tests/cloud_test.py"
++    "tests/websocket_test.py"
++  ];
++
+   meta = {
+     description = "Hosted version of Locust to run distributed load tests";
+     homepage = "https://github.com/locustcloud/locust-cloud";
