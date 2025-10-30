@@ -1,27 +1,37 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Thu, 30 Oct 2025 13:42:12 +0000
-Message-ID: <456521.rc2478166655@nixpkgs.nixlore.dev>
-In-Reply-To: <456521.rc2478084163@nixpkgs.nixlore.dev>
-References: <456521@nixpkgs.nixlore.dev> <456521.rc2478084163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gst-python: disable tests on darwin
+Date: Thu, 30 Oct 2025 13:48:24 +0000
+Message-ID: <456547.rc2478191194@nixpkgs.nixlore.dev>
+In-Reply-To: <456547.patch.db781ef3e131@nixpkgs.nixlore.dev>
+References: <456547@nixpkgs.nixlore.dev> <456547.patch.db781ef3e131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#discussion_r2478166655
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456547#discussion_r2478191194
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pterodactyl-panel.nix b/nixos/modules/services/web-apps/pterodactyl-panel.nix
-> @@ -0,0 +1,621 @@
+> diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+> @@ -80,11 +76,26 @@ buildPythonPackage rec {
 > [...]
-> +    package = lib.mkPackageOption pkgs "pterodactyl-panel" { };
-> +
-> +    phpPackage = lib.mkOption {
-> +      type = lib.types.package;
-> +      readOnly = true;
-> +      default = php;
-> +      description = "The PHP package to use";
-> +    };
+> -  # TODO: Meson setup hook does not like buildPythonPackage
+> -  # https://github.com/NixOS/nixpkgs/issues/47390
+> -  installCheckPhase = "meson test --print-errorlogs";
+> +  # Tests are very flaky on Darwin.
+> +  # See: https://github.com/NixOS/nixpkgs/issues/454955
+> +  #
+> +  # Also disable tests when cross-compiling.
+> +  doCheck = !stdenv.hostPlatform.isDarwin && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
-Probably want to leave it as it is now and we'll see if someone else chimes in.
+Are you sure that `doCheck` should be explicitly disabled when cross compiling?
+
+Without performing the actual compilation, without this PR applied, I ran:
+
+```bash
+for install in "Install" ""; do
+   nix eval --json -Lf. pkgsCross.armv7l-hf-multiplatform.python3.pkgs.gst-python.do${install}Check | jq .
+done
+```
+
+And got `false` for both commands.
