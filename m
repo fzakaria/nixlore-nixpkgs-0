@@ -1,67 +1,59 @@
-From: "Zaechus" <zaechus@pm.me>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] devilutionx: 1.5.4 -> 1.5.5
-Date: Thu, 30 Oct 2025 20:17:01 +0000
-Message-ID: <457083.patch.c83e7752ddc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] devilutionx, smpq, stormlib: add cmake fix
+Date: Thu, 30 Oct 2025 20:17:02 +0000
+Message-ID: <457083.patch.296e29eb9ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <457083@nixpkgs.nixlore.dev>
 References: <457083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457083/commits/c83e7752ddc66d26587fbe98dc72190c7020b354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457083/commits/296e29eb9ffd1c04ea7914c474e7092ecb8be190
 X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/devilutionx/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/by-name/de/devilutionx/package.nix | 4 ++++
+ pkgs/by-name/sm/smpq/package.nix        | 1 +
+ pkgs/by-name/st/stormlib/package.nix    | 1 +
+ 3 files changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/de/devilutionx/package.nix b/pkgs/by-name/de/devilutionx/package.nix
-index a3f8d21ba257..cf9ff5ebb9a3 100644
+index cf9ff5ebb9a3..a65c8c68011d 100644
 --- a/pkgs/by-name/de/devilutionx/package.nix
 +++ b/pkgs/by-name/de/devilutionx/package.nix
-@@ -12,7 +12,9 @@
-   SDL2_image,
-   SDL_audiolib,
-   simpleini,
-+  flac,
-   fmt,
-+  libogg,
-   libpng,
-   libtiff,
-   libwebp,
-@@ -45,20 +47,20 @@ let
-     owner = "diasurgical";
-     repo = "libzt";
-     fetchSubmodules = true;
--    rev = "d6c6a069a5041a3e89594c447ced3f15d77618b8";
--    sha256 = "sha256-ttRJLfaGHzhS4jd8db7BNPWROCti3ZxuRouqsL/M5ew=";
-+    rev = "1a9d83b8c4c2bdcd7ea6d8ab1dd2771b16eb4e13";
-+    sha256 = "sha256-/A77ZM4s+br1hYa0OBdjXcWXUXYG+GiEYcW8VB+UJHo=";
-   };
- in
+@@ -76,6 +76,10 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "@assets@" "$out/share/diasurgical/devilutionx/"
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "devilutionx";
--  version = "1.5.4";
-+  version = "1.5.5";
++  cmakeFlags = [
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+diff --git a/pkgs/by-name/sm/smpq/package.nix b/pkgs/by-name/sm/smpq/package.nix
+index 817b2077d04b..0048797bfe04 100644
+--- a/pkgs/by-name/sm/smpq/package.nix
++++ b/pkgs/by-name/sm/smpq/package.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "diasurgical";
-     repo = "devilutionX";
-     tag = finalAttrs.version;
--    hash = "sha256-F23MTe7vMOgIBH6qm7X1+8gIMmN9E+d/GZnFsQZt2cM=";
-+    hash = "sha256-XfHpKERYZ+VCeWx95568FEEZ4UZg3Z4abA8mG4kHjy0=";
-   };
+   cmakeFlags = [
+     (lib.cmakeBool "WITH_KDE" false)
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+   ];
  
-   patches = [ ./add-nix-share-path-to-mpq-search.patch ];
-@@ -83,7 +85,9 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/by-name/st/stormlib/package.nix b/pkgs/by-name/st/stormlib/package.nix
+index cf7f4d7ebcf2..99a4ee90d9af 100644
+--- a/pkgs/by-name/st/stormlib/package.nix
++++ b/pkgs/by-name/st/stormlib/package.nix
+@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+     (lib.cmakeBool "WITH_LIBTOMCRYPT" true)
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+   ];
  
-   buildInputs = [
-     bzip2
-+    flac
-     fmt
-+    libogg
-     libpng
-     libtiff
-     libwebp
+   strictDeps = true;
