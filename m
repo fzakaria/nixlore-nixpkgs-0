@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.streamlit: 1.50.0 -> 1.51.0
-Date: Thu, 30 Oct 2025 02:05:58 +0000
-Message-ID: <456876.patch.a74985906f82@nixpkgs.nixlore.dev>
-In-Reply-To: <456876@nixpkgs.nixlore.dev>
-References: <456876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify/darwin: 1.2.74.477 -> 1.2.75.510
+Date: Thu, 30 Oct 2025 02:13:04 +0000
+Message-ID: <456871.c3465853087@nixpkgs.nixlore.dev>
+In-Reply-To: <456871@nixpkgs.nixlore.dev>
+References: <456871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456876/commits/a74985906f825105733e48344922ea30cc7757a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456871#issuecomment-3465853087
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/streamlit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
-index fd34995f750e..fc155688f46a 100644
---- a/pkgs/development/python-modules/streamlit/default.nix
-+++ b/pkgs/development/python-modules/streamlit/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "streamlit";
--  version = "1.50.0";
-+  version = "1.51.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-hyIdVoqsWFJ0oF7xijeLA98zK5PggQP//PPNhNhSr0Y=";
-+    hash = "sha256-HnQqnAtpj0Zsb1v1jTM77aWh++jeZgdDl2eRtcFEbvY=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456871`
+Commit: [`719539150783ed7bb2460203d5efce8ea3ed055f`](https://github.com/NixOS/nixpkgs/commit/719539150783ed7bb2460203d5efce8ea3ed055f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/719539150783ed7bb2460203d5efce8ea3ed055f..pull/456871/head))
+Merge: [`8d4bbcbba5fc40ca1a7ec18e60743a5a8be79951`](https://github.com/NixOS/nixpkgs/commit/8d4bbcbba5fc40ca1a7ec18e60743a5a8be79951)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18927535524
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- spotify
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- spotify
