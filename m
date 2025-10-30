@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coffea: 2025.7.3 -> 2025.10.2
-Date: Thu, 30 Oct 2025 13:15:10 +0000
-Message-ID: <444915.closed.1761830110@nixpkgs.nixlore.dev>
-In-Reply-To: <444915@nixpkgs.nixlore.dev>
-References: <444915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doas: add package option
+Date: Thu, 30 Oct 2025 23:20:57 +0000
+Message-ID: <444629.merged.1761866457@nixpkgs.nixlore.dev>
+In-Reply-To: <444629@nixpkgs.nixlore.dev>
+References: <444629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444915
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444629
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5b1cba1d4a84dc7a8f589b79e5bad120c5ef181d.
