@@ -1,19 +1,15 @@
-From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: incus: VM agent isn't currently running (>= 6.17) [incus-agent is not longer available]
-Date: Thu, 30 Oct 2025 23:44:57 +0000
-Message-ID: <457018.c3470726822@nixpkgs.nixlore.dev>
-In-Reply-To: <457018@nixpkgs.nixlore.dev>
-References: <457018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.attrsets.getOutput: return package as-is when output is missing
+Date: Thu, 30 Oct 2025 23:46:53 +0000
+Message-ID: <456905.c3470729590@nixpkgs.nixlore.dev>
+In-Reply-To: <456905@nixpkgs.nixlore.dev>
+References: <456905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457018#issuecomment-3470726822
-X-GitHub-Login: dennisoderwald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456905#issuecomment-3470729590
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, Adam, for giving this some more thought.
-
-> If it matters to you, you could cherry pick all the backport commits and open a PR. I’d probably skip the agent split PR and just focus on version bumps.
-
-I'm afraid that this exceeds my knowledge of NixOS and possible courses of action at this point in time. I am currently evaluating whether I can simply do without the Incus Agent temporarily. From my point of view, this only affects Web SSH and the ability to jump into the VMs. Or am I overlooking something?
+Well, looks like bootstrap depends on the fallback to `out` instead of returning the package back unchanged and with this PR contains references which is isn't allowed to 🫠
