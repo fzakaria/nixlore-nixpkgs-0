@@ -1,12 +1,12 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] monophony: 3.4.2 -> 4.1.1
-Date: Thu, 30 Oct 2025 19:02:48 +0000
-Message-ID: <451380.rc2479215567@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 19:04:24 +0000
+Message-ID: <451380.rc2479218961@nixpkgs.nixlore.dev>
 In-Reply-To: <451380.rc2479191231@nixpkgs.nixlore.dev>
 References: <451380@nixpkgs.nixlore.dev> <451380.rc2479191231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451380#discussion_r2479215567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451380#discussion_r2479218961
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    gstreamer
 > -  ]);
 
-Oh, interesting. I guess this is all non-gnome issues, as I don't have that on mine. Fixing rn.
+Think I've fixed, can you try?
