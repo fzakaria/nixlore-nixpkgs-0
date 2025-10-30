@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/pr: retry for 422 in prepare
-Date: Thu, 30 Oct 2025 13:49:16 +0000
-Message-ID: <456980.merged.1761832156@nixpkgs.nixlore.dev>
-In-Reply-To: <456980@nixpkgs.nixlore.dev>
-References: <456980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] workflows/pr: retry for 422 in prepare
+Date: Thu, 30 Oct 2025 13:50:26 +0000
+Message-ID: <456993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456980
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7ffa5d96b3a1df4c10391623208e367b2c8538e.
+Bot-based backport to `release-25.05`, triggered by a label in #456980.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/456993
+base-commit: fc2ba10c4f0e1d4cda694e730769c563c2145745
