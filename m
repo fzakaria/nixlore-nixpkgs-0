@@ -1,17 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.24.7 -> 1.25.0
-Date: Thu, 30 Oct 2025 20:40:15 +0000
-Message-ID: <456859.r3401555081@nixpkgs.nixlore.dev>
-In-Reply-To: <456859@nixpkgs.nixlore.dev>
-References: <456859@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ath9k-htc-blobless-firmware-unstable
+Date: Thu, 30 Oct 2025 20:40:22 +0000
+Message-ID: <456743.c3470056802@nixpkgs.nixlore.dev>
+In-Reply-To: <456743@nixpkgs.nixlore.dev>
+References: <456743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456859#pullrequestreview-3401555081
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456743#issuecomment-3470056802
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Enzime <Enzime@users.noreply.github.com>
+fixed in https://github.com/NixOS/nixpkgs/pull/457087
