@@ -1,13 +1,13 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] aliases: adjust warnings
-Date: Thu, 30 Oct 2025 18:02:51 +0000
-Message-ID: <456527.rc2479036442@nixpkgs.nixlore.dev>
-In-Reply-To: <456527.rc2478989242@nixpkgs.nixlore.dev>
-References: <456527@nixpkgs.nixlore.dev> <456527.rc2478989242@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 18:04:51 +0000
+Message-ID: <456527.rc2479041642@nixpkgs.nixlore.dev>
+In-Reply-To: <456527.rc2478979686@nixpkgs.nixlore.dev>
+References: <456527@nixpkgs.nixlore.dev> <456527.rc2478979686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479036442
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456527#discussion_r2479041642
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      # we can do.
 > +      { __toString = lib.warn msg (lib.const v); }
 
-Probably. I haven't tested this for compatibility with nix search. But this "fix" feels a bit dirty indeed ^^
+> Yes, that's why I initially stumbled across this. If we don't restore the previous behavior, but with an additional warning ofc, I feel like we should at least add a entry to the change log as this is breaking.
+
+I wonder how realistic it is that anybody would actually be using `system` in a way that is **not** broken and thus the warning would make sense. If that's unlikely, then we might as well turn it into a `throw` immediately?
