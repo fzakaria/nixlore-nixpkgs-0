@@ -1,55 +1,55 @@
-From: "jhgalino" <jhgalino@users.noreply.github.com>
+From: "John Henry Galino" <github@jhgalino.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] distrobox: add argument to remove /nix mount
-Date: Thu, 30 Oct 2025 13:12:11 +0000
-Message-ID: <456988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distrobox: add argument to remove the /nix mount
+Date: Thu, 30 Oct 2025 13:12:12 +0000
+Message-ID: <456988.patch.865eaa8d5278@nixpkgs.nixlore.dev>
+In-Reply-To: <456988@nixpkgs.nixlore.dev>
+References: <456988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456988/commits/865eaa8d5278372fdad31ee7dffdbb3b487d7e10
 X-GitHub-Login: jhgalino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a parameter to the `distrobox` package that lets you skip mounting `/nix` by default to new distroboxes.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Installing a separate Nix in a distrobox is impossible currently
+in NixOS because the distrobox package mounts the host's /nix
+directory as the container's /nix by default. This change lets
+users choose if they want to have their /nix mounted by default
+or not.
 ---
+ pkgs/by-name/di/distrobox/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456988
-base-commit: d9376b2b549e33e71553901d7678461193f4d163
+diff --git a/pkgs/by-name/di/distrobox/package.nix b/pkgs/by-name/di/distrobox/package.nix
+index 8946a7355b9c..1fff55cb26cb 100644
+--- a/pkgs/by-name/di/distrobox/package.nix
++++ b/pkgs/by-name/di/distrobox/package.nix
+@@ -4,8 +4,8 @@
+   fetchFromGitHub,
+   makeWrapper,
+   wget,
++  withNixMount ? true,
+ }:
+-
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "distrobox";
+   version = "1.8.2.0";
+@@ -40,8 +40,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     wrapProgram "$out/bin/distrobox-generate-entry" \
+       --prefix PATH ":" ${lib.makeBinPath [ wget ]}
+ 
+-    mkdir -p $out/share/distrobox
+-    echo 'container_additional_volumes="/nix:/nix"' > $out/share/distrobox/distrobox.conf
++    ${
++      if withNixMount then
++        ''
++          mkdir -p $out/share/distrobox
++          echo 'container_additional_volumes="/nix:/nix"' > $out/share/distrobox/distrobox.conf
++        ''
++      else
++        ""
++    }
+   '';
+ 
+   meta = with lib; {
