@@ -1,19 +1,15 @@
 From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.octopus_energy: 17.0.3 -> 17.1.0
-Date: Thu, 30 Oct 2025 08:16:47 +0000
-Message-ID: <456787.r3397930988@nixpkgs.nixlore.dev>
-In-Reply-To: <456787@nixpkgs.nixlore.dev>
-References: <456787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.mingwW64.libxcb: fix build
+Date: Thu, 30 Oct 2025 08:19:41 +0000
+Message-ID: <456656.merged.1761812381@nixpkgs.nixlore.dev>
+In-Reply-To: <456656@nixpkgs.nixlore.dev>
+References: <456656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456787#pullrequestreview-3397930988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456656
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changelog and update LGTM
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Merged into master as da061e11e8f2065f4614301b692e2f168d739cca.
