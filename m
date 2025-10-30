@@ -1,73 +1,41 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.buildRustPackage: Fix Windows pthread handling
-Date: Thu, 30 Oct 2025 19:14:48 +0000
-Message-ID: <457066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.buildRustPackage: Fix Windows pthread handling
+Date: Thu, 30 Oct 2025 19:14:49 +0000
+Message-ID: <457066.patch.7bbeceb22809@nixpkgs.nixlore.dev>
+In-Reply-To: <457066@nixpkgs.nixlore.dev>
+References: <457066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457066/commits/7bbeceb22809e0613c846796ab8cf755e4a112f0
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-rustc has no way to know how to read the derivations in `buildInputs`, so this actually tells it to use `windows.pthreads` when cross-compiling for Mingw.
-
-Before:
-```bash
-> nom build -f. pkgsCross.mingwW64.ripgrep
-...
-> Failure
-```
-A linker error about not being able to find `-L:libpthread.a`
-
-After
-```bash
-> nom build -f. pkgsCross.mingwW64.ripgre
-...
-> ✔ ripgrep-x86_64-w64-mingw32-15.1.0 ⏱ 19s
-```
-I see this at work as well. To compile any non-trivial application I must manually add this to RUSTFLAGS.
-
-Note there are impurities when cross-compiling for MinGW that may allow the `before` build to succeed. I've not been able to figure out when. But the after case always works.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/rust/build-rust-package/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457066
-base-commit: 93fd89651f490b1d0b669f21b0463dc2b1130861
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 7efbc8a9ea36..e71aba65a9e6 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -81,6 +81,9 @@ lib.extendMkDerivation {
+     lib.optionalAttrs (stdenv.hostPlatform.isDarwin && buildType == "debug") {
+       RUSTFLAGS = "-C split-debuginfo=packed " + (args.RUSTFLAGS or "");
+     }
++    // lib.optionalAttrs (stdenv.hostPlatform.isMinGW) {
++      RUSTFLAGS = "-L native=${windows.pthreads}/lib" + (args.RUSTFLAGS or "");
++    }
+     // {
+       cargoDeps =
+         if cargoVendorDir != null then
+@@ -139,8 +142,6 @@ lib.extendMkDerivation {
+           cargo
+         ];
+ 
+-      buildInputs = buildInputs ++ lib.optionals stdenv.hostPlatform.isMinGW [ windows.pthreads ];
+-
+       patches = cargoPatches ++ patches;
+ 
+       PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
