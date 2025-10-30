@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: drop darwin workarounds for infrec
-Date: Thu, 30 Oct 2025 13:22:08 +0000
-Message-ID: <456131.c3467973890@nixpkgs.nixlore.dev>
-In-Reply-To: <456131@nixpkgs.nixlore.dev>
-References: <456131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.smtml: 0.12.0 -> 0.13.0
+Date: Thu, 30 Oct 2025 13:25:05 +0000
+Message-ID: <456420.r3399611284@nixpkgs.nixlore.dev>
+In-Reply-To: <456420@nixpkgs.nixlore.dev>
+References: <456420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456131#issuecomment-3467973890
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456420#pullrequestreview-3399611284
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any objections to merging this, @emilazy, @reckenrode?
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
