@@ -1,34 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.24 -> 0.0.1-alpha.25
-Date: Thu, 30 Oct 2025 16:20:34 +0000
-Message-ID: <457024.c3468861940@nixpkgs.nixlore.dev>
-In-Reply-To: <457024@nixpkgs.nixlore.dev>
-References: <457024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.6.5.5215 -> 6.6.6.5306
+Date: Thu, 30 Oct 2025 16:21:59 +0000
+Message-ID: <456891.c3468870159@nixpkgs.nixlore.dev>
+In-Reply-To: <456891@nixpkgs.nixlore.dev>
+References: <456891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457024#issuecomment-3468861940
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456891#issuecomment-3468870159
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Nope, it's still there.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457024`
-Commit: `4354cf9f7bc121d5e37a84bb1cb79cb73c24a7ba`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ty
+https://github.com/user-attachments/assets/2a5300da-7092-4529-8ead-aa35aec05371
