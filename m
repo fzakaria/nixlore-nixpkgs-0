@@ -2,14 +2,14 @@ From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.openai: 1.101.0 -> 2.6.0
 Date: Thu, 30 Oct 2025 17:34:13 +0000
-Message-ID: <447050.c3469220065@nixpkgs.nixlore.dev>
+Message-ID: <447050.closed.1761845653@nixpkgs.nixlore.dev>
 In-Reply-To: <447050@nixpkgs.nixlore.dev>
 References: <447050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447050#issuecomment-3469220065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447050
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec, thanks!
+Closed without merging.
