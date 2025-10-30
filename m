@@ -1,68 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] nixos/ddccontrol: enable hardware.i2c and mention its group
-Date: Thu, 30 Oct 2025 16:14:08 +0000
-Message-ID: <457031@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] ddccontrol: no with lib; in meta
+Date: Thu, 30 Oct 2025 16:14:09 +0000
+Message-ID: <457031.patch.14059021c5b6@nixpkgs.nixlore.dev>
+In-Reply-To: <457031@nixpkgs.nixlore.dev>
+References: <457031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457031/commits/14059021c5b6c312f73eb187a7246e6293af0548
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other commits in this PR (purely semantics)
-
-- **ddccontrol: no with lib; in meta**
-- **ddccontrol: use tag in src**
-- **ddccontrol: use finalAttrs pattern**
-- **ddccontrol: add doronbehar as co-maintainer**
-- **ddccontrol-db: no with lib; in meta**
-- **ddccontrol-db: add doronbehar as co-maintainer**
-- **ddccontrol-db: use finalAttrs pattern**
-- **ddccontrol-db: use tag in src**
-
-See also:
-
-https://discourse.nixos.org/t/brightness-control-of-external-monitors-with-ddcci-backlight/8639/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dd/ddccontrol/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457031
-base-commit: a3c5320303de81866df9192942df61edf964afc3
+diff --git a/pkgs/by-name/dd/ddccontrol/package.nix b/pkgs/by-name/dd/ddccontrol/package.nix
+index 864381aa4d47..b3805617058e 100644
+--- a/pkgs/by-name/dd/ddccontrol/package.nix
++++ b/pkgs/by-name/dd/ddccontrol/package.nix
+@@ -53,11 +53,11 @@ stdenv.mkDerivation rec {
+     intltoolize --force
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Program used to control monitor parameters by software";
+     homepage = "https://github.com/ddccontrol/ddccontrol";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ pakhfn ];
+   };
+ }
