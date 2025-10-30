@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 2.22.1 -> 2.23.0
-Date: Thu, 30 Oct 2025 19:02:09 +0000
-Message-ID: <457064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.timescaledb: 2.22.1 -> 2.23.0
+Date: Thu, 30 Oct 2025 19:02:10 +0000
+Message-ID: <457064.patch.47a38d48a339@nixpkgs.nixlore.dev>
+In-Reply-To: <457064@nixpkgs.nixlore.dev>
+References: <457064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457064/commits/47a38d48a3390b9e367a78054a50fdacf2c11004
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Release Notes:
 https://github.com/timescale/timescaledb/releases/tag/2.23.0
-
-Now with PG18 support.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457064
-base-commit: 1c3d5f4e01f0b18b508be644d9d6a196fb7ed1f5
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index 207e1577328c..4b81f42b68ba 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -13,13 +13,13 @@
+ 
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
+-  version = "2.22.1";
++  version = "2.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "timescale";
+     repo = "timescaledb";
+     tag = finalAttrs.version;
+-    hash = "sha256-SEuxHbSxgTC4Uk6nnznVzUqvoZMGgF+KSMNzkYfgfpI=";
++    hash = "sha256-wgRaWxGr48p8xMc+yOQEN196KAKyptMCk/UFKn23cos=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -101,13 +101,6 @@ postgresqlBuildExtension (finalAttrs: {
+     maintainers = with lib.maintainers; [ kirillrdy ];
+     platforms = postgresql.meta.platforms;
+     license = with lib.licenses; if enableUnfree then tsl else asl20;
+-    broken =
+-      lib.versionOlder postgresql.version "15"
+-      ||
+-        # PostgreSQL 18 support issue upstream: https://github.com/timescale/timescaledb/issues/8233
+-        # Check after next package update.
+-        lib.warnIf (finalAttrs.version != "2.22.1") "Is postgresql18Packages.timescaledb still broken?" (
+-          lib.versionAtLeast postgresql.version "18"
+-        );
++    broken = lib.versionOlder postgresql.version "15";
+   };
+ })
