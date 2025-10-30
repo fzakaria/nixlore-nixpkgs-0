@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] aerc: improve filters' wrapping
-Date: Thu, 30 Oct 2025 13:18:55 +0000
-Message-ID: <456991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aerc: improve filters' wrapping
+Date: Thu, 30 Oct 2025 13:18:56 +0000
+Message-ID: <456559.c3467958469@nixpkgs.nixlore.dev>
+In-Reply-To: <456559@nixpkgs.nixlore.dev>
+References: <456559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456559#issuecomment-3467958469
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #456559.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456991
-base-commit: fc2ba10c4f0e1d4cda694e730769c563c2145745
+Successfully created backport PR for `release-25.05`:
+- #456991
