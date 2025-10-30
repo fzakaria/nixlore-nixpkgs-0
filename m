@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cudart-12.8.90.drv
-Date: Thu, 30 Oct 2025 19:37:46 +0000
-Message-ID: <456928.c3469764722@nixpkgs.nixlore.dev>
-In-Reply-To: <456928@nixpkgs.nixlore.dev>
-References: <456928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faustlsp: init at unstable-2025-10-29
+Date: Thu, 30 Oct 2025 19:38:43 +0000
+Message-ID: <456763.c3469767472@nixpkgs.nixlore.dev>
+In-Reply-To: <456763@nixpkgs.nixlore.dev>
+References: <456763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456928#issuecomment-3469764722
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456763#issuecomment-3469767472
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for davinci-resolve build with `config.cudaSupport = true`: https://github.com/NixOS/nixpkgs/pull/457069
+You can close and re-open the PR and it will start the CI checks again.
