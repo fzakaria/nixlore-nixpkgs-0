@@ -1,15 +1,27 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nemorosa: init at 0.3.0
-Date: Thu, 30 Oct 2025 10:29:27 +0000
-Message-ID: <451915.c3467228166@nixpkgs.nixlore.dev>
-In-Reply-To: <451915@nixpkgs.nixlore.dev>
-References: <451915@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 10:30:21 +0000
+Message-ID: <451915.rc2477401634@nixpkgs.nixlore.dev>
+In-Reply-To: <451915.patch.32257c8e85cc@nixpkgs.nixlore.dev>
+References: <451915@nixpkgs.nixlore.dev> <451915.patch.32257c8e85cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451915#issuecomment-3467228166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451915#discussion_r2477401634
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient ping.
+> diff --git a/pkgs/by-name/ne/nemorosa/package.nix b/pkgs/by-name/ne/nemorosa/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  python3Packages,
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "nemorosa";
+> +  version = "0.2.1";
+
+v0.3.0 has been released.
