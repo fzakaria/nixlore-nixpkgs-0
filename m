@@ -1,19 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] workflows/eval: upload maintainer list of all packages as artifact
-Date: Thu, 30 Oct 2025 12:43:52 +0000
-Message-ID: <456965.c3467807958@nixpkgs.nixlore.dev>
-In-Reply-To: <456965@nixpkgs.nixlore.dev>
-References: <456965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.overriding: refactor and allow non-bool expected value
+Date: Thu, 30 Oct 2025 12:45:58 +0000
+Message-ID: <456848.rc2477964303@nixpkgs.nixlore.dev>
+In-Reply-To: <456848.patch.ffca1c4197f5@nixpkgs.nixlore.dev>
+References: <456848@nixpkgs.nixlore.dev> <456848.patch.ffca1c4197f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456965#issuecomment-3467807958
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456848#discussion_r2477964303
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The final artifact upload still fails with `Warning: No files were found with the provided path: combined/maintainers.json. No artifacts will be uploaded.`. I have no idea why. Everything else should work fine.
+> diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+> @@ -309,14 +309,34 @@ let
+> [...]
+> +    echo "ERROR: tests.overriding: Encountering failed tests." >&2
+> +    for testName in "''${!testResults[@]}"; do
+> +      if [[ -z "''${testResults[$testName]}" ]]; then
+> +        echo "- $testName" >&2
+> +      fi
+> +    done
+> +    echo "To inspect the expected and actual result, " >&2
+> +    echo "  evaluate tests.overriding.failures (for failed tests) or tests.overriding.tests.\''${testName} (for any test)." >&2
 
-Ah, my bad: The `compare` job always run with the trusted CI code from the target branch, so the `combine` step will not respect the maintainers file, yet. This will work after merge.
+It feels redundant to have two options here, I think it'd be simpler to drop the `failures` passthru:
 
-The reason this is happening is that the `compare` step actually pulls out the maintainer data from nixpkgs right now. Once we replace this with this new maintainer map approach, we should be able to run combine and compare from the untrusted checkout (similar to how we do it for the main eval steps). This will give us a much more consistent Test workflow without these odd failures. Security-wise, this is fine: This code runs in the sandbox and even if it was to escape, the only privilege this workflow has is to write status checks to the checklist.
+```suggestion
+    echo "  evaluate tests.overriding.tests.\''${testName}." >&2
+```
+
+Also, we can avoid the `\$` by using a single-quoted string. This would also allow quoting code with `` ` ``:
+
+```suggestion
+    echo '  evaluate `tests.overriding.tests.''${testName}`.' >&2
+```
