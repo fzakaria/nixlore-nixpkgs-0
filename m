@@ -1,27 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
-Date: Thu, 30 Oct 2025 20:39:33 +0000
-Message-ID: <456583.rc2479457863@nixpkgs.nixlore.dev>
-In-Reply-To: <456583.rc2479375084@nixpkgs.nixlore.dev>
-References: <456583@nixpkgs.nixlore.dev> <456583.rc2479375084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] importNpmLock: fix handling of git url
+Date: Thu, 30 Oct 2025 20:39:53 +0000
+Message-ID: <456663.c3470052522@nixpkgs.nixlore.dev>
+In-Reply-To: <456663@nixpkgs.nixlore.dev>
+References: <456663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583#discussion_r2479457863
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456663#issuecomment-3470052522
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-shimeji/package.nix b/pkgs/by-name/wl/wl-shimeji/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  pname = "wl-shimeji";
-> +  version = "0.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "CluelessCatBurger";
-> +    repo = "wl_shimeji";
-> +    rev = "bf0150a313c3df271d249d3e14a17b48193f67e8";
-> +    hash = "sha256-ag3MHyyfo+2yZxPSBZgBsVZ4a6nLSv1KMUcYS34lIiM=";
+I've noticed a few other issues:
 
-and that's why version attr should be `0.0.2-unstable-DATE`
+1. Using a directory for a package's source causes npm to skip fetching transitive dependencies, presumably because it expects the user to have installed deps directly. I worked around that by packing it into a tgz using runCommand which bypasses the issue.
+
+2. `buildNpmPackage` with `importNpmLock` fails when running `npm purge` in the install phase. Since package(-lock).json has already been replaced back, it attemps to download one of the dependencies and fails because it's not in the cache.  I changed that logic to replace it within $out instead.
+
+3. If a package's direct dependency is also mentioned in `overrides`, installing the patched package.json file will fail with EOVERRIDE because the value in overrides differs from the one in the dependencies (see the overrides test). Since this section is only used for generating the lock file, removing it from the patched package.json file works correctly.
