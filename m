@@ -1,49 +1,60 @@
-From: "Aryeh Hillman" <aryeh@aryeh.fun>
+From: "mateowoetam" <mateowoetam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update instructions for Nix remote builder connection
-Date: Thu, 30 Oct 2025 22:55:21 +0000
-Message-ID: <457114.patch.84a11ebe4220@nixpkgs.nixlore.dev>
-In-Reply-To: <457114@nixpkgs.nixlore.dev>
-References: <457114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_servo_0-unstable-2025-07-30_=E2=86=92_0.0.1?=
+Date: Thu, 30 Oct 2025 22:55:36 +0000
+Message-ID: <457115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457114/commits/84a11ebe4220d8d575b9fd634c9b8d3f65778ced
-X-GitHub-Login: abhillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457115
+X-GitHub-Login: mateowoetam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clarify instructions for connecting to the default remote builder and add information on SSH access.
----
- doc/packages/darwin-builder.section.md | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/doc/packages/darwin-builder.section.md b/doc/packages/darwin-builder.section.md
-index fb71a78d6eb3..da46e0ee8f7d 100644
---- a/doc/packages/darwin-builder.section.md
-+++ b/doc/packages/darwin-builder.section.md
-@@ -64,13 +64,15 @@ builders = ssh-ng://builder@linux-builder ${ARCH}-linux /etc/nix/builder_ed25519
- builders-use-substitutes = true
- ```
- 
--To allow Nix to connect to a remote builder not running on port 22, you will also need to create a new file at `/etc/ssh/ssh_config.d/100-linux-builder.conf`:
-+To allow Nix to connect to the default remote builder, which does not run on port 22, you will also need to create a new file at `/etc/ssh/ssh_config.d/100-linux-builder.conf`:
- 
- ```
- Host linux-builder
-   Hostname localhost
-   HostKeyAlias linux-builder
-   Port 31022
-+  User builder
-+  IdentityFile /etc/nix/builder_ed25519
- ```
- 
- … and then restart your Nix daemon to apply the change:
-@@ -79,6 +81,8 @@ Host linux-builder
- $ sudo launchctl kickstart -k system/org.nixos.nix-daemon
- ```
- 
-+Note that if the builder is running and you have created the above ssh conf file, you can ssh into the builder with `sudo ssh builder@linux-builder`.
-+
- ## Example flake usage {#sec-darwin-builder-example-flake}
- 
- ```nix
+- Stable (25.05)
+
+### Package name
+
+servo
+
+### Upstream version
+
+0.0.1
+
+### Nixpkgs version
+
+0-unstable-2025-07-30
+
+### Changelog
+
+https://github.com/servo/servo/releases
+
+### Additional context
+
+For the first time ever, servo has made a tagged release and would be nice to have it.
+
+### Notify maintainers
+
+
+@supinie 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457115
