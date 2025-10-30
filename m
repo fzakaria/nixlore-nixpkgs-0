@@ -1,56 +1,36 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itsycal: 0.15.6 -> 0.15.7
-Date: Thu, 30 Oct 2025 03:34:03 +0000
-Message-ID: <456888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itsycal: 0.15.6 -> 0.15.7
+Date: Thu, 30 Oct 2025 03:34:04 +0000
+Message-ID: <456888.patch.ea8eccdc1962@nixpkgs.nixlore.dev>
+In-Reply-To: <456888@nixpkgs.nixlore.dev>
+References: <456888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456888/commits/ea8eccdc196221f2199506dc05b575ed8f54190b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump for itsycal.
-Changelog (unfortunately not updated yet): https://www.mowglii.com/itsycal/versionhistory
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/it/itsycal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456888
-base-commit: 2a8557a28d0c8b8317221df42121999bb76fe475
+diff --git a/pkgs/by-name/it/itsycal/package.nix b/pkgs/by-name/it/itsycal/package.nix
+index 5c212cf10109..b60ea425eb6b 100644
+--- a/pkgs/by-name/it/itsycal/package.nix
++++ b/pkgs/by-name/it/itsycal/package.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "itsycal";
+-  version = "0.15.6";
++  version = "0.15.7";
+ 
+   src = fetchzip {
+     url = "https://itsycal.s3.amazonaws.com/Itsycal-${finalAttrs.version}.zip";
+-    hash = "sha256-e1h81Lsi9mC/3HfUbCk9JkLztGZSVRG6NeQb9voPDk0=";
++    hash = "sha256-0JQ7fZ0cZM8DnAODZQKzUQEHQGhkNvV+0NY10Ef7MEw=";
+   };
+ 
+   installPhase = ''
