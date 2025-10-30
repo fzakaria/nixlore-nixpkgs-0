@@ -1,37 +1,39 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tempo: add kashw2 as maintainer
-Date: Thu, 30 Oct 2025 04:38:43 +0000
-Message-ID: <456900.patch.d23307103575@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tempo: 2.8.2 -> 2.9.0
+Date: Thu, 30 Oct 2025 04:38:44 +0000
+Message-ID: <456900.patch.4f43ba9a4400@nixpkgs.nixlore.dev>
 In-Reply-To: <456900@nixpkgs.nixlore.dev>
 References: <456900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456900/commits/d2330710357546ab874511176052fcd543a0716c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456900/commits/4f43ba9a4400c4c349ec07a322407ebcd143bc46
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tempo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/te/tempo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/te/tempo/package.nix b/pkgs/by-name/te/tempo/package.nix
-index 2f52cb8cbe7e..3ef7d7d18681 100644
+index 3ef7d7d18681..688b2bf3d036 100644
 --- a/pkgs/by-name/te/tempo/package.nix
 +++ b/pkgs/by-name/te/tempo/package.nix
-@@ -39,11 +39,11 @@ buildGoModule (finalAttrs: {
+@@ -7,14 +7,14 @@
  
-   passthru.updateScript = nix-update-script { };
+ buildGoModule (finalAttrs: {
+   pname = "tempo";
+-  version = "2.8.2";
++  version = "2.9.0";
  
--  meta = with lib; {
-+  meta = {
-     description = "High volume, minimal dependency trace storage";
-     changelog = "https://github.com/grafana/tempo/releases/tag/v${finalAttrs.version}";
--    license = licenses.asl20;
-+    license = lib.licenses.asl20;
-     homepage = "https://grafana.com/oss/tempo/";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.kashw2 ];
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "tempo";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-mROhsqbCwPulxtg3pHVZi8FmW9PrYzGPdE0ajVvzRBY=";
++    hash = "sha256-98qK+U1SltwTdeNH+MXVU9ql9Be2tMOYZ9W3dEqBqAI=";
    };
- })
+ 
+   vendorHash = null;
