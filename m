@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Udisks: out-of-bounds read in udisks daemon
-Date: Thu, 30 Oct 2025 01:47:01 +0000
-Message-ID: <456717.reopened.1761788821@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 01:47:03 +0000
+Message-ID: <456717.closed.1761788823@nixpkgs.nixlore.dev>
 In-Reply-To: <456717@nixpkgs.nixlore.dev>
 References: <456717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
