@@ -1,15 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.letpot: 0.6.2 -> 0.6.3
-Date: Thu, 30 Oct 2025 18:09:30 +0000
-Message-ID: <456873.merged.1761847770@nixpkgs.nixlore.dev>
-In-Reply-To: <456873@nixpkgs.nixlore.dev>
-References: <456873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarts: 0.1.16-unstable -> 0.1.24
+Date: Thu, 30 Oct 2025 18:09:31 +0000
+Message-ID: <457050.c3469383965@nixpkgs.nixlore.dev>
+In-Reply-To: <457050@nixpkgs.nixlore.dev>
+References: <457050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456873
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457050#issuecomment-3469383965
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0077962aedcf5981736676d363a3b052f5417c5b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457050`
+Commit: `59e76717eaa398d4c1dc44def16cdde2fd91049a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tarts
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tarts
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tarts
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tarts
