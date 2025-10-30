@@ -1,27 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcosmicAppHook: include only fallback themes from settings
-Date: Thu, 30 Oct 2025 06:42:56 +0000
-Message-ID: <456711.rc2476601863@nixpkgs.nixlore.dev>
-In-Reply-To: <456711.patch.5ae966b9dcdf@nixpkgs.nixlore.dev>
-References: <456711@nixpkgs.nixlore.dev> <456711.patch.5ae966b9dcdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.209.7 -> 0.210.4
+Date: Thu, 30 Oct 2025 06:44:03 +0000
+Message-ID: <456870.r3397668173@nixpkgs.nixlore.dev>
+In-Reply-To: <456870@nixpkgs.nixlore.dev>
+References: <456870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456711#discussion_r2476601863
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456870#pullrequestreview-3397668173
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libcosmicAppHook/package.nix b/pkgs/by-name/li/libcosmicAppHook/package.nix
-> @@ -44,8 +45,16 @@ makeSetupHook {
-> [...]
->    substitutions = {
-> -    fallbackXdgDirs = "${lib.optionalString includeSettings "${targetPackages.cosmic-settings}/share:"}${targetPackages.cosmic-icons}/share";
-> -
-> +    fallbackXdgDirs =
-> +      let
-> +        fallbackThemes = runCommand "cosmic-fallback-themes" { } ''
-> +          mkdir -p $out/share/cosmic
-> +          cp -r ${targetPackages.cosmic-settings}/share/cosmic/* $out/share/cosmic
+Approved.
 
-Why not symlink to save disk space?
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
