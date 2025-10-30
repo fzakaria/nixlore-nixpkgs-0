@@ -1,31 +1,15 @@
-From: "epompeii" <epompeii@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bencher, bencher-console: init at 0.5.8
-Date: Thu, 30 Oct 2025 02:20:03 +0000
-Message-ID: <456672.c3465868825@nixpkgs.nixlore.dev>
-In-Reply-To: <456672@nixpkgs.nixlore.dev>
-References: <456672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmw: 0.49.0 -> 0.50.0
+Date: Thu, 30 Oct 2025 02:23:52 +0000
+Message-ID: <456832.c3465875167@nixpkgs.nixlore.dev>
+In-Reply-To: <456832@nixpkgs.nixlore.dev>
+References: <456832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456672#issuecomment-3465868825
-X-GitHub-Login: epompeii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456832#issuecomment-3465875167
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to have just the Bencher CLI (`bencher`) be the default install?
-
-The Bencher CLI is by far the most commonly installed tool in the suite. Even for those running pure FOSS/self-hosted instances of Bencher, they will install the Bencher CLI hundreds if not thousands of times more than the API or Console server.
-
-I would love to keep this step as simple as possible for [the CLI install guide](https://bencher.dev/docs/how-to/install-cli/).
-
-Would it then be possible to have the API server and Console server be independently opt-in?
-This would allow folks to put the API server and  Console server on different hosts as needed.
-
-Are there any blockers you've run into getting Bencher to build for all of these platforms?
-
-- x86_64-linux
-- aarch64-linux
-- x86_64-darwin
-- aarch64-darwin
-
-All of these platforms should be supported.
+Looks like 0.50 isn't fully released yet, but it's on RC2 phase. We should wait for the full release before distributing.
