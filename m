@@ -1,15 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: uv 0.9.5 -> 0.9.6
-Date: Thu, 30 Oct 2025 22:51:31 +0000
-Message-ID: <456899.closed.1761864691@nixpkgs.nixlore.dev>
-In-Reply-To: <456899@nixpkgs.nixlore.dev>
-References: <456899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [release-25.05] python3Packages.keras: 3.9.2 -> 3.11.3, backport security patches
+Date: Thu, 30 Oct 2025 22:52:58 +0000
+Message-ID: <457029.c3470578717@nixpkgs.nixlore.dev>
+In-Reply-To: <457029@nixpkgs.nixlore.dev>
+References: <457029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457029#issuecomment-3470578717
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> There are quite a few breaking changes between these releases?
+
+Yes :/
+What would you suggest? Keeping the current version, with the breach, or bumping the package?
