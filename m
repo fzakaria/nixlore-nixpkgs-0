@@ -1,31 +1,38 @@
-From: "arexon" <arexonreal@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcpelauncher-client: fix sdl3 audio
-Date: Thu, 30 Oct 2025 15:12:31 +0000
-Message-ID: <457014.patch.97b472ac81ae@nixpkgs.nixlore.dev>
-In-Reply-To: <457014@nixpkgs.nixlore.dev>
-References: <457014@nixpkgs.nixlore.dev>
+Subject: Libtiff: libtiff write-what-where
+Date: Thu, 30 Oct 2025 15:15:49 +0000
+Message-ID: <457015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457014/commits/97b472ac81aebe063277541fe6f3d270089ba43e
-X-GitHub-Login: arexon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457015
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcpelauncher-client/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- [CVE-2025-9900](https://nvd.nist.gov/vuln/detail/CVE-2025-9900)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0002)
+- affected package maintainers: cc `@autra`, `@nh2`, `@l0b0`, `@willcohen`, `@balsoft`
 
-diff --git a/pkgs/by-name/mc/mcpelauncher-client/package.nix b/pkgs/by-name/mc/mcpelauncher-client/package.nix
-index 598fe0b50c14..386a94f1721a 100644
---- a/pkgs/by-name/mc/mcpelauncher-client/package.nix
-+++ b/pkgs/by-name/mc/mcpelauncher-client/package.nix
-@@ -98,7 +98,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "USE_OWN_CURL" false)
-     (lib.cmakeBool "ENABLE_DEV_PATHS" false)
-     (lib.cmakeFeature "GAMEWINDOW_SYSTEM" "GLFW")
--    (lib.cmakeBool "USE_SDL3_AUDIO" false)
-+    (lib.cmakeBool "SDL3_VENDORED" false)
-     (lib.cmakeBool "BUILD_WEBVIEW" withQtWebview)
-     (lib.cmakeBool "XAL_WEBVIEW_USE_CLI" (!withQtWebview))
-     (lib.cmakeBool "XAL_WEBVIEW_USE_QT" withQtWebview)
+## Description
+
+A flaw was found in Libtiff. This vulnerability is a "write-what-where" condition, triggered when the library processes a specially crafted TIFF image file.
+
+By providing an abnormally large image height value in the file's metadata, an attacker can trick the library into writing attacker-controlled color data to an arbitrary memory location. This memory corruption can be exploited to cause a denial of service (application crash) or to achieve arbitrary code execution with the permissions of the user.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack vector (AV): NETWORK
+- Attack complexity (AC): LOW
+- Privileges required (PR): NONE
+- User interaction (UI): REQUIRED
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): HIGH
+- Integrity impact (I): HIGH
+- Availability impact (A): HIGH
+
+Affected packages
+- `libtiff` (4.7.0@nixos-25.05, 4.7.0@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457015
