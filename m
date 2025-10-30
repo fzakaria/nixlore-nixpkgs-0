@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lla: 0.4.2 -> 0.5.0
-Date: Thu, 30 Oct 2025 23:44:38 +0000
-Message-ID: <456535.merged.1761867878@nixpkgs.nixlore.dev>
-In-Reply-To: <456535@nixpkgs.nixlore.dev>
-References: <456535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.05] nextcloud32: init at 32.0.1
+Date: Thu, 30 Oct 2025 23:57:16 +0000
+Message-ID: <456156.c3470744130@nixpkgs.nixlore.dev>
+In-Reply-To: <456156@nixpkgs.nixlore.dev>
+References: <456156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456535
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456156#issuecomment-3470744130
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 422c3f79ab9c5624b7001aed60d024764b03d1f8.
+Shouldn't we also backport https://github.com/NixOS/nixpkgs/pull/421813 ?
