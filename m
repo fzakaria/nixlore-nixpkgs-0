@@ -1,27 +1,36 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
-Date: Thu, 30 Oct 2025 11:23:45 +0000
-Message-ID: <456882.rc2477667639@nixpkgs.nixlore.dev>
-In-Reply-To: <456882.patch.86c0e22c9c6d@nixpkgs.nixlore.dev>
-References: <456882@nixpkgs.nixlore.dev> <456882.patch.86c0e22c9c6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
+Date: Thu, 30 Oct 2025 11:26:50 +0000
+Message-ID: <456839.rc2477684513@nixpkgs.nixlore.dev>
+In-Reply-To: <456839.rc2477004925@nixpkgs.nixlore.dev>
+References: <456839@nixpkgs.nixlore.dev> <456839.rc2477004925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#discussion_r2477667639
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2477684513
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -16,20 +16,20 @@ let
-> [...]
-> -      hash = "sha256-nhDDdXE5/m9uASiQUJ4GHfApkzkf9ju5b8s0h6BhpjQ=";
-> +      url = "https://downloads.cursor.com/production/3fa438a81d579067162dd8767025b788454e6f93/linux/x64/Cursor-2.0.38-x86_64.AppImage";
-> +      hash = "sha256-HD+8OytWJrWgMy8PVo2+X7b5UdL6fBQpw7XRH+lvzDA=";
->      };
->      aarch64-linux = fetchurl {
-> -      url = "https://downloads.cursor.com/production/9675251a06b1314d50ff34b0cbe5109b78f848cd/linux/arm64/Cursor-1.7.52-aarch64.AppImage";
-> -      hash = "sha256-96zL0pmcrEyDEy8oW2qWk6RM8XGE4Gd2Aa3Hhq0qvk0=";
-> +      url = "https://downloads.cursor.com/production/3fa438a81d579067162dd8767025b788454e6f93/linux/arm64/Cursor-2.0.38-aarch64.AppImage";
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -68,20 +69,27 @@
+>      "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
+>      "virgl" # QEMU virtualized GPU (aka VirGL)
+>      "zink" # generic OpenGL over Vulkan, experimental
+> +  ]
+> +  ++ lib.optionals withOpenCL [
+> +    "asahi" # Apple AGX
 
-Link appears to be broken as mentioned in the PR comments
+See links in the OP.
+
+In `meson.build`, there is a list called `with_driver_using_cl` that checks for the drivers put behind the `withOpenCL` optionals here, and requires `libclc` & co when any of them is enabled.
+
+This makes mesa compile & run `mesa_clc` during the build to generate some OpenCL SPIR-V files (as SPIRV-LLVM-Translator labels them) for these drivers. Which fails, because somewhere in this mess (likely SPIRV-LLVM-Translator itself) are some endianness bugs:
+```
+[426/5051] Generating src/asahi/libagx/libagx.spv with a custom command
+FAILED: [code=1] src/asahi/libagx/libagx.spv 
+/build/source/build/src/compiler/clc/mesa_clc -o src/asahi/libagx/libagx.spv --depfile src/asahi/libagx/libagx_shaders.h.d ../src/asahi/libagx/compression.cl ../src/asahi/libagx/copy.cl ../src/asahi/libagx/draws.cl ../src/asahi/libagx/geometry.cl ../src/asahi/libagx/query.cl ../src/asahi/libagx/tessellation.cl ../src/asahi/libagx/tessellator.cl ../src/asahi/libagx/texture.cl ../src/asahi/libagx/helper.cl -- -I/build/source/include -I/build/source/src/compiler/libcl -I/build/source/src/asahi/libagx/. -I/build/source/src/asahi/libagx/../../ -I/build/source/src/asahi/libagx/shaders -I/build/source/build/src/asahi/libagx/../genxml -fmacro-prefix-map=../= -cl-std=cl2.0 -D__OPENCL_VERSION__=200 -DHAVE___BUILTIN_FFS -DHAVE___BUILTIN_CLZ
+(file=input,line=0,column=0,index=7): Invalid extended instruction import 'nepOs.LC'
+(file=input,line=0,column=0,index=0): Failed to build module 1 out of 9.
+```
+(`nepOs.LC` is supposed to be `OpenCL.std`)
