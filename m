@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dbt-common: 1.28.0-unstable-2025-08-14 -> 1.36.0-unstable-2025-11-10; add updateScript
-Date: Wed, 29 Oct 2025 21:54:51 +0000
-Message-ID: <444827.c3464275401@nixpkgs.nixlore.dev>
-In-Reply-To: <444827@nixpkgs.nixlore.dev>
-References: <444827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doas: add package option
+Date: Thu, 30 Oct 2025 01:19:36 +0000
+Message-ID: <444629.c3465761486@nixpkgs.nixlore.dev>
+In-Reply-To: <444629@nixpkgs.nixlore.dev>
+References: <444629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444827#issuecomment-3464275401
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444629#issuecomment-3465761486
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I just rebased, as although this didn't have a merge conflict, it conflicted with the removal of rec in 90e7159c559021ac4f4cc1222000f08a91feff69.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5998
