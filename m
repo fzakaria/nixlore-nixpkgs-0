@@ -1,34 +1,51 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-shimeji: init at 0.0.2-unstable-2025-10-28
-Date: Thu, 30 Oct 2025 20:06:50 +0000
-Message-ID: <456583.rc2479375084@nixpkgs.nixlore.dev>
-In-Reply-To: <456583.patch.5f4796e60ee1@nixpkgs.nixlore.dev>
-References: <456583@nixpkgs.nixlore.dev> <456583.patch.5f4796e60ee1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faustfmt: init at unstable-2025-10-29
+Date: Thu, 30 Oct 2025 20:07:51 +0000
+Message-ID: <456764.c3469897679@nixpkgs.nixlore.dev>
+In-Reply-To: <456764@nixpkgs.nixlore.dev>
+References: <456764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456583#discussion_r2479375084
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456764#issuecomment-3469897679
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-shimeji/package.nix b/pkgs/by-name/wl/wl-shimeji/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  pname = "wl-shimeji";
-> +  version = "0.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "CluelessCatBurger";
-> +    repo = "wl_shimeji";
-> +    rev = "bf0150a313c3df271d249d3e14a17b48193f67e8";
-> +    hash = "sha256-ag3MHyyfo+2yZxPSBZgBsVZ4a6nLSv1KMUcYS34lIiM=";
+## `nixpkgs-review` result
 
-why not use the `0.0.2` tag?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```diff
--    rev = "bf0150a313c3df271d249d3e14a17b48193f67e8";
--    hash = "sha256-ag3MHyyfo+2yZxPSBZgBsVZ4a6nLSv1KMUcYS34lIiM=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-1r/dJ4cZ87MQiE+kxpHaBesOkWvyJyvMWOPn2XKDVWA=";
-```
+Command: `nixpkgs-review pr 456764`
+Commit: [`b59b18e022d8bbc360bfb97417349f9c72de62c1`](https://github.com/NixOS/nixpkgs/commit/b59b18e022d8bbc360bfb97417349f9c72de62c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b59b18e022d8bbc360bfb97417349f9c72de62c1..pull/456764/head))
+Merge: [`234a16f7fb7340e3494eb26eb7219955b2ea918f`](https://github.com/NixOS/nixpkgs/commit/234a16f7fb7340e3494eb26eb7219955b2ea918f)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18953362165
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- faustfmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- faustfmt
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- faustfmt
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- faustfmt
