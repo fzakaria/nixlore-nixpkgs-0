@@ -1,34 +1,29 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] homebridge-config-ui-x: fix meta.mainProgram
-Date: Thu, 30 Oct 2025 14:45:02 +0000
-Message-ID: <457005.patch.9e595e99b828@nixpkgs.nixlore.dev>
-In-Reply-To: <457005@nixpkgs.nixlore.dev>
-References: <457005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.19.1 -> 2025.20
+Date: Thu, 30 Oct 2025 14:45:51 +0000
+Message-ID: <456638.c3468393969@nixpkgs.nixlore.dev>
+In-Reply-To: <456638@nixpkgs.nixlore.dev>
+References: <456638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457005/commits/9e595e99b828ec0eb1f1ed1ce15b4d58f179f757
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456638#issuecomment-3468393969
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-$out/bin currently contains only this executable.
+## `nixpkgs-review` result
 
-ref: https://github.com/homebridge/homebridge-config-ui-x/blob/v5.6.0/package.json#L54-L56
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456638`
+Commit: `6cb23ce3fc955910cba9d0f257c7389ae6c316be`
+
 ---
- pkgs/by-name/ho/homebridge-config-ui-x/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/ho/homebridge-config-ui-x/package.nix b/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
-index 7f5ec18f49ea..d2546ae30c22 100644
---- a/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
-+++ b/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
-@@ -64,7 +64,7 @@ buildNpmPackage (finalAttrs: {
-     description = "Configure Homebridge, monitor and backup from a browser";
-     homepage = "https://github.com/homebridge/homebridge-config-ui-x";
-     license = lib.licenses.mit;
--    mainProgram = "homebridge-config-ui-x";
-+    mainProgram = "hb-service";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = with lib.maintainers; [ fmoda3 ];
-     # Works on darwin when not in sandbox because it downloads a prebuilt binary
+  :white_check_mark: 3 packages built:
+
+- shader-slang
+- shader-slang.dev
+- shader-slang.doc
