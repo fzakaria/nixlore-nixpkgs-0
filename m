@@ -1,13 +1,13 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 2506-1 -> 2509-1
-Date: Thu, 30 Oct 2025 16:20:04 +0000
-Message-ID: <457032.c3468858677@nixpkgs.nixlore.dev>
-In-Reply-To: <457032@nixpkgs.nixlore.dev>
-References: <457032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.24 -> 0.0.1-alpha.25
+Date: Thu, 30 Oct 2025 16:20:34 +0000
+Message-ID: <457024.c3468861940@nixpkgs.nixlore.dev>
+In-Reply-To: <457024@nixpkgs.nixlore.dev>
+References: <457024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457032#issuecomment-3468858677
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457024#issuecomment-3468861940
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 457032`
-Commit: `23515ff9424c224b7cec73c32473018203bdd147`
+Command: `nixpkgs-review pr 457024`
+Commit: `4354cf9f7bc121d5e37a84bb1cb79cb73c24a7ba`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- polkadot
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
