@@ -1,38 +1,21 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libtiff: libtiff write-what-where
-Date: Thu, 30 Oct 2025 15:15:49 +0000
-Message-ID: <457015@nixpkgs.nixlore.dev>
+Subject: Re: Regression: infinite recursion when passing a function to nixpkgs' config arg
+Date: Thu, 30 Oct 2025 15:16:23 +0000
+Message-ID: <456994.c3468547349@nixpkgs.nixlore.dev>
+In-Reply-To: <456994@nixpkgs.nixlore.dev>
+References: <456994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457015
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456994#issuecomment-3468547349
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-9900](https://nvd.nist.gov/vuln/detail/CVE-2025-9900)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0002)
-- affected package maintainers: cc `@autra`, `@nh2`, `@l0b0`, `@willcohen`, `@balsoft`
+I thought I had fixed this...
 
-## Description
+From what I remember, setting the type to `types.raw` instead of `types.listOf (types.attrsOf types.anything)` allowed evaluation to succeed, as did removing the options entirely.
 
-A flaw was found in Libtiff. This vulnerability is a "write-what-where" condition, triggered when the library processes a specially crafted TIFF image file.
+I'll make a PR to change the type back to `types.raw` in the interim (which is what it would be without an option; see the `freeformType` attribute in `pkgs/top-level/config.nix`.
 
-By providing an abnormally large image height value in the file's metadata, an attacker can trick the library into writing attacker-controlled color data to an arbitrary memory location. This memory corruption can be exploited to cause a denial of service (application crash) or to achieve arbitrary code execution with the permissions of the user.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
-- CVSS version: 3.1
-- Attack vector (AV): NETWORK
-- Attack complexity (AC): LOW
-- Privileges required (PR): NONE
-- User interaction (UI): REQUIRED
-- Scope (S): UNCHANGED
-- Confidentiality impact (C): HIGH
-- Integrity impact (I): HIGH
-- Availability impact (A): HIGH
-
-Affected packages
-- `libtiff` (4.7.0@nixos-25.05, 4.7.0@nixos-unstable)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/457015
+CC @infinisil -- any idea why this would cause infinite recursion? Presence or absence of packages at the top level of the package set shouldn't be conditioned on something like license, right?
