@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fetch{url,zip,git}: restructure with `lib.extendMkDerivation`
-Date: Thu, 30 Oct 2025 20:43:08 +0000
-Message-ID: <455994.c3470078482@nixpkgs.nixlore.dev>
-In-Reply-To: <455994@nixpkgs.nixlore.dev>
-References: <455994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1n1: add option to build with chainloading support
+Date: Thu, 30 Oct 2025 21:46:41 +0000
+Message-ID: <455587.merged.1761860801@nixpkgs.nixlore.dev>
+In-Reply-To: <455587@nixpkgs.nixlore.dev>
+References: <455587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455994#issuecomment-3470078482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455587
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll tried to fix this in #457086
+Merged into master as 5355cbdb4b5071abba7ab85adcf5dd99cdbfc747.
