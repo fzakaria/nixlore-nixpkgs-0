@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vegehub: 0.1.25 -> 0.1.26
-Date: Thu, 30 Oct 2025 18:05:21 +0000
-Message-ID: <456878.c3469368919@nixpkgs.nixlore.dev>
-In-Reply-To: <456878@nixpkgs.nixlore.dev>
-References: <456878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.watergate-local-api: 2024.4.1 -> 2025.1.0
+Date: Thu, 30 Oct 2025 18:05:33 +0000
+Message-ID: <456875.c3469369565@nixpkgs.nixlore.dev>
+In-Reply-To: <456875@nixpkgs.nixlore.dev>
+References: <456875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456878#issuecomment-3469368919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456875#issuecomment-3469369565
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 456878`
-Commit: `1df02b65599769a7be56579dc123aa9cd0b28ca0`
+Command: `nixpkgs-review pr 456875`
+Commit: `16a364eb66e5ccbc3640ba644e4ae146ac68dd6b`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.vegehub
-- python312Packages.vegehub
-- python312Packages.vegehub.dist
-- python313Packages.vegehub
-- python313Packages.vegehub.dist
+- home-assistant-component-tests.watergate
+- python312Packages.watergate-local-api
+- python312Packages.watergate-local-api.dist
+- python313Packages.watergate-local-api
+- python313Packages.watergate-local-api.dist
