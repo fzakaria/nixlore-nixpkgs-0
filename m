@@ -1,31 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haraka: init at 3.1.1
-Date: Thu, 30 Oct 2025 18:18:10 +0000
-Message-ID: <457035.rc2479075772@nixpkgs.nixlore.dev>
-In-Reply-To: <457035.patch.877acc8cb6e5@nixpkgs.nixlore.dev>
-References: <457035@nixpkgs.nixlore.dev> <457035.patch.877acc8cb6e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakehttp: init at 0.9.18
+Date: Thu, 30 Oct 2025 18:20:00 +0000
+Message-ID: <457016.rc2479080669@nixpkgs.nixlore.dev>
+In-Reply-To: <457016.patch.27ea5b1a4615@nixpkgs.nixlore.dev>
+References: <457016@nixpkgs.nixlore.dev> <457016.patch.27ea5b1a4615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457035#discussion_r2479075772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457016#discussion_r2479080669
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/haraka/package.nix b/pkgs/by-name/ha/haraka/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/fa/fakehttp/package.nix b/pkgs/by-name/fa/fakehttp/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  dontNpmBuild = true;
+> +  doInstallCheck = true;
 > +
-> +  nativeBuildInputs = [
-> +    python3
-> +  ];
+> +  passthru.passthru.updateScript = nix-update-script { };
 > +
-> +  meta = with lib; {
-> +    description = "Fast, highly extensible, and event driven SMTP server";
+> +  meta = {
+> +    description = "Obfuscate all your TCP connections into HTTP protocol";
+> +    homepage = "https://github.com/MikeWang000000/FakeHTTP";
+> +    license = lib.licenses.gpl3Only;
 
 ```suggestion
-  meta = {
-    changelog = "https://github.com/haraka/Haraka/blob/${src.rev}/Changes.md";
-    description = "Fast, highly extensible, and event driven SMTP server";
+    license = lib.licenses.gpl3Plus;
 ```
