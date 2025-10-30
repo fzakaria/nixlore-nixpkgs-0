@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.aiohttp
-Date: Thu, 30 Oct 2025 17:10:28 +0000
-Message-ID: <456948.c3469097092@nixpkgs.nixlore.dev>
-In-Reply-To: <456948@nixpkgs.nixlore.dev>
-References: <456948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] aerc: improve filters' wrapping
+Date: Thu, 30 Oct 2025 17:10:34 +0000
+Message-ID: <456991.r3400736932@nixpkgs.nixlore.dev>
+In-Reply-To: <456991@nixpkgs.nixlore.dev>
+References: <456991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456948#issuecomment-3469097092
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456991#pullrequestreview-3400736932
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You specified x86_64-linux and didn't say anything about staging. I don't wanna deal with your useless bug report.
+Approved.
+
+eh, i didn't change anything Aerc- or Darwin-specific, so it should be fine
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
