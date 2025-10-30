@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.vegehub: 0.1.25 -> 0.1.26
-Date: Thu, 30 Oct 2025 02:39:33 +0000
-Message-ID: <456878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.vegehub: 0.1.25 -> 0.1.26
+Date: Thu, 30 Oct 2025 02:39:34 +0000
+Message-ID: <456878.patch.1df02b655997@nixpkgs.nixlore.dev>
+In-Reply-To: <456878@nixpkgs.nixlore.dev>
+References: <456878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456878/commits/1df02b65599769a7be56579dc123aa9cd0b28ca0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Thulrus/VegeHubPyPiLib/compare/V0.1.25...V0.1.26
 
 Changelog: https://github.com/Thulrus/VegeHubPyPiLib/releases/tag/V0.1.26
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/vegehub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/456878
-base-commit: 8d42228a0de7c23b012e2f7dd963425a372e1b0e
+diff --git a/pkgs/development/python-modules/vegehub/default.nix b/pkgs/development/python-modules/vegehub/default.nix
+index a110601dbac3..5ec7c0d89948 100644
+--- a/pkgs/development/python-modules/vegehub/default.nix
++++ b/pkgs/development/python-modules/vegehub/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "vegehub";
+-  version = "0.1.25";
++  version = "0.1.26";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Thulrus";
+     repo = "VegeHubPyPiLib";
+     tag = "V${version}";
+-    hash = "sha256-jdD+vYcnrwPVJhVBVvB7ULcD1KrOudUC2K/agxHLnwY=";
++    hash = "sha256-OrHUT1WchsaoPNFBZn74jpihd8I/R1RB0+KZRKg9Zrs=";
+   };
+ 
+   postPatch = ''
