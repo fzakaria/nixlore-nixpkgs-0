@@ -1,15 +1,15 @@
-From: "n0rc" <n0rc@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] necesse-server: 1.0.1-20510020 -> 1.0.2-20563267
-Date: Thu, 30 Oct 2025 00:42:36 +0000
-Message-ID: <456791.c3465637073@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 00:42:51 +0000
+Message-ID: <456791.c3465639171@nixpkgs.nixlore.dev>
 In-Reply-To: <456791@nixpkgs.nixlore.dev>
 References: <456791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456791#issuecomment-3465637073
-X-GitHub-Login: n0rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456791#issuecomment-3465639171
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Enabled Auto Merge (#306934)
