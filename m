@@ -1,42 +1,30 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1480 -> 3.0.1481
-Date: Thu, 30 Oct 2025 19:49:15 +0000
-Message-ID: <457075.patch.aa57b7b2193c@nixpkgs.nixlore.dev>
-In-Reply-To: <457075@nixpkgs.nixlore.dev>
-References: <457075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.1.0 -> 2.2.1
+Date: Thu, 30 Oct 2025 19:50:27 +0000
+Message-ID: <457059.c3469808629@nixpkgs.nixlore.dev>
+In-Reply-To: <457059@nixpkgs.nixlore.dev>
+References: <457059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457075/commits/aa57b7b2193c5943918b9d2dc4d62181f6937d85
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457059#issuecomment-3469808629
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.0.1480...3.0.1481
+## `nixpkgs-review` result
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1481/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457059`
+Commit: `c55e22a3d5b53196ecd16faf51dcf0ea838af32e`
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index a32685a3aef7..7a90fa7d3d55 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1480";
-+  version = "3.0.1481";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-5ArEEnuokneSV5JtLZjRHcuOtes40wxuk3r6aW7db8s=";
-+    hash = "sha256-bqfF1Z1hrFT2HR5At5v9gKWdKY/OEHTCBgGPo4LnStE=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 4 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
