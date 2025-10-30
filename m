@@ -1,22 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cudart-12.8.90.drv
-Date: Thu, 30 Oct 2025 14:12:03 +0000
-Message-ID: <456928.c3468230852@nixpkgs.nixlore.dev>
-In-Reply-To: <456928@nixpkgs.nixlore.dev>
-References: <456928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librechat: 0.7.8 -> 0.7.9
+Date: Thu, 30 Oct 2025 14:12:54 +0000
+Message-ID: <456966.c3468234723@nixpkgs.nixlore.dev>
+In-Reply-To: <456966@nixpkgs.nixlore.dev>
+References: <456966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456928#issuecomment-3468230852
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456966#issuecomment-3468234723
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexander-drabik the error log shows your system being misconfigured or using the wrong package set: `hostPlatform.system = "i686-linux"`.
-
-@rldp @gu1u42 since #437723 CUDA packages require `config.cudaSupport` be enabled. For additional info about why it’s marked as broken, run with `--show-trace --trace-verbose`: it’ll print failed assertions immediately before the error message.
-
-See also:
-
-- #456510 
-- #456908
+I'm actually running 0.8.0-rc2 myself but wanted to test drive it more before submitting the update. That's been two months ago, running without issues, so admittedly I just forgot about it.
