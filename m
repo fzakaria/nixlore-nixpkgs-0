@@ -1,20 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thomas-zahner" <thomas-zahner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-25.05 iteration 5 - 2025-10-22
-Date: Thu, 30 Oct 2025 11:39:05 +0000
-Message-ID: <454871.c3467575957@nixpkgs.nixlore.dev>
-In-Reply-To: <454871@nixpkgs.nixlore.dev>
-References: <454871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lychee: 0.20.1 -> 0.21.0
+Date: Thu, 30 Oct 2025 15:11:22 +0000
+Message-ID: <454979.rc2478495170@nixpkgs.nixlore.dev>
+In-Reply-To: <454979.rc2476025875@nixpkgs.nixlore.dev>
+References: <454979@nixpkgs.nixlore.dev> <454979.rc2476025875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871#issuecomment-3467575957
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454979#discussion_r2478495170
+X-GitHub-Login: thomas-zahner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej (.meta.maintainers): any idea what to do about this build?
-- [x] `nixDependencies.aws-sdk-cpp.x86_64-darwin`
-https://hydra.nixos.org/build/311151442#tabs-buildsteps
-As Nix depends on it, it's pretty important even though failing on x86_64-darwin only.
+> diff --git a/pkgs/by-name/ly/lychee/package.nix b/pkgs/by-name/ly/lychee/package.nix
+> @@ -1,37 +1,57 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "lycheeverse";
+>      repo = "lychee";
+>      rev = "lychee-v${version}";
+> -    hash = "sha256-yHIj45RfQch4y+V4Ht7cDMcg5MECejxsbjuE345I/to=";
+> +    hash = "sha256-zV3EVFFYU9fR5gXPTyYudE8rgAW3eDjOF3sTJMuXzh4=";
+> +    leaveDotGit = true; # used by lychee to determine latest commit date at build time
 
-  Uh, succeeded after at least 5 retries, so I'm ticking it but it's pretty annoying.
+Thanks for fixing :+1:
