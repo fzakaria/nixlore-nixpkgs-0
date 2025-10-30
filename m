@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages-libre: restore
-Date: Thu, 30 Oct 2025 07:04:11 +0000
-Message-ID: <456867.r3397714297@nixpkgs.nixlore.dev>
-In-Reply-To: <456867@nixpkgs.nixlore.dev>
-References: <456867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastd-exporter: init at 0-unstable-2024-04-09
+Date: Thu, 30 Oct 2025 07:07:04 +0000
+Message-ID: <456749.c3466389598@nixpkgs.nixlore.dev>
+In-Reply-To: <456749@nixpkgs.nixlore.dev>
+References: <456749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456867#pullrequestreview-3397714297
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456749#issuecomment-3466389598
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-It was a perfectly unmaintained kernel.
-
-👎 from my side
+@NixOS/nixpkgs-merge-bot merge
