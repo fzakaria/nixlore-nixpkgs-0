@@ -1,17 +1,24 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cudart-12.8.90.drv
-Date: Thu, 30 Oct 2025 15:31:34 +0000
-Message-ID: <456928.c3468620776@nixpkgs.nixlore.dev>
-In-Reply-To: <456928@nixpkgs.nixlore.dev>
-References: <456928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
+Date: Thu, 30 Oct 2025 15:31:50 +0000
+Message-ID: <456839.rc2478568374@nixpkgs.nixlore.dev>
+In-Reply-To: <456839.rc2477004925@nixpkgs.nixlore.dev>
+References: <456839@nixpkgs.nixlore.dev> <456839.rc2477004925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456928#issuecomment-3468620776
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#discussion_r2478568374
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope :/
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -68,20 +69,27 @@
+>      "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
+>      "virgl" # QEMU virtualized GPU (aka VirGL)
+>      "zink" # generic OpenGL over Vulkan, experimental
+> +  ]
+> +  ++ lib.optionals withOpenCL [
+> +    "asahi" # Apple AGX
 
-I’d suggest trying to build it off the attribute set rather than as part of a NixOS configuration and see what happens.
+I tried my PR again, and I can build mesa with almost all drivers enabled for ppc32 while having OpenCL disabled, only the 2 intel vulkan drivers are broken, but it works when i disable them.
