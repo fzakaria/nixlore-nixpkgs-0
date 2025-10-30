@@ -1,15 +1,15 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] monophony: 3.4.2 -> 4.1.1
-Date: Thu, 30 Oct 2025 18:20:32 +0000
-Message-ID: <451380.c3469424096@nixpkgs.nixlore.dev>
+Date: Thu, 30 Oct 2025 18:22:05 +0000
+Message-ID: <451380.c3469430346@nixpkgs.nixlore.dev>
 In-Reply-To: <451380@nixpkgs.nixlore.dev>
 References: <451380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451380#issuecomment-3469424096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451380#issuecomment-3469430346
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind, the drop got messed up, one moment.
+Fixed; ready for merge.
