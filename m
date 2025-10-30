@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pretix.plugins.mollie: 2.4.1 -> 2.5.0
-Date: Thu, 30 Oct 2025 17:56:45 +0000
-Message-ID: <457049.patch.511218fa7d8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pretix.plugins.zugferd: 2.5.0 -> 2.6.0
+Date: Thu, 30 Oct 2025 17:56:46 +0000
+Message-ID: <457049.patch.01359dd192f4@nixpkgs.nixlore.dev>
 In-Reply-To: <457049@nixpkgs.nixlore.dev>
 References: <457049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457049/commits/511218fa7d8b8d3c0676603c5eefb6593d5e7e95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457049/commits/01359dd192f461a99cd66aa30da489595a01a36b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretix/pretix-mollie/compare/v2.4.1...v2.5.0
+https://github.com/pretix/pretix-zugferd/compare/v2.5.0...v2.6.0
 ---
- pkgs/by-name/pr/pretix/plugins/mollie/package.nix | 4 ++--
+ pkgs/by-name/pr/pretix/plugins/zugferd/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/mollie/package.nix b/pkgs/by-name/pr/pretix/plugins/mollie/package.nix
-index 1e5b148b0981..037a94a8fde5 100644
---- a/pkgs/by-name/pr/pretix/plugins/mollie/package.nix
-+++ b/pkgs/by-name/pr/pretix/plugins/mollie/package.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
+index a606f3480c8e..915c2f2028fb 100644
+--- a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
++++ b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "pretix-mollie";
--  version = "2.4.1";
-+  version = "2.5.0";
+   pname = "pretix-zugferd";
+-  version = "2.5.0";
++  version = "2.6.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretix";
-     repo = "pretix-mollie";
-     tag = "v${version}";
--    hash = "sha256-YdBDYpxKqb0UOkSU6zEYoLAtlUbkfDHUTIA538ILbjk=";
-+    hash = "sha256-lQ1y6w7zP0sy67jf5+K6584DP10LAZqo1hLsHF3H2UA=";
+     repo = "pretix-zugferd";
+     rev = "v${version}";
+-    hash = "sha256-Qy/yfinj5EGjzhJmiczOSIP/GsTZabFt8e6Ki4AaN6w=";
++    hash = "sha256-yBlbHhiA+Tk1IHnFqYxu0hrQHWQP8LrLHgzu9+OHyN4=";
    };
  
-   build-system = [
+   postPatch = ''
