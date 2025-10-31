@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyenphase: 2.3.1 -> 2.4.1
-Date: Fri, 31 Oct 2025 17:09:10 +0000
-Message-ID: <457298.c3474049856@nixpkgs.nixlore.dev>
-In-Reply-To: <457298@nixpkgs.nixlore.dev>
-References: <457298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.denonavr: 1.1.2 -> 1.2.0
+Date: Fri, 31 Oct 2025 17:09:21 +0000
+Message-ID: <457299.c3474050737@nixpkgs.nixlore.dev>
+In-Reply-To: <457299@nixpkgs.nixlore.dev>
+References: <457299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457298#issuecomment-3474049856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457299#issuecomment-3474050737
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 457298`
-Commit: `f46561f77b261ae6427d5d52724e81788c46dc79`
+Command: `nixpkgs-review pr 457299`
+Commit: `9f34c83f272d6ec392a1c3dc1ebeb41f36fea2f7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.enphase_envoy
-- python312Packages.pyenphase
-- python312Packages.pyenphase.dist
-- python312Packages.python-jsonpath
-- python312Packages.python-jsonpath.dist
-- python313Packages.pyenphase
-- python313Packages.pyenphase.dist
-- python313Packages.python-jsonpath
-- python313Packages.python-jsonpath.dist
+- home-assistant-component-tests.denonavr
+- python312Packages.denonavr
+- python312Packages.denonavr.dist
+- python313Packages.denonavr
+- python313Packages.denonavr.dist
