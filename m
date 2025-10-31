@@ -1,93 +1,85 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/64] python3Packages.plumlightpad: drop
-Date: Fri, 31 Oct 2025 22:50:46 +0000
-Message-ID: <457380.patch.6bcfd28cbdd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/64] python3Packages.pyownet: drop
+Date: Fri, 31 Oct 2025 22:50:47 +0000
+Message-ID: <457380.patch.13fcf00cad56@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/6bcfd28cbdd14d26a91884e53100b6316b5384af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/13fcf00cad569741297a62fea243dcd0d3d9353f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plumlightpad/default.nix   | 41 -------------------
+ .../python-modules/pyownet/default.nix        | 33 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/plumlightpad/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 35 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyownet/default.nix
 
-diff --git a/pkgs/development/python-modules/plumlightpad/default.nix b/pkgs/development/python-modules/plumlightpad/default.nix
+diff --git a/pkgs/development/python-modules/pyownet/default.nix b/pkgs/development/python-modules/pyownet/default.nix
 deleted file mode 100644
-index b6d40f5f007b..000000000000
---- a/pkgs/development/python-modules/plumlightpad/default.nix
+index 2542877ef0e5..000000000000
+--- a/pkgs/development/python-modules/pyownet/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,33 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  setuptools,
--  requests,
--  standard-telnetlib,
--  pytestCheckHook,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "plumlightpad";
--  version = "0.0.11";
--  pyproject = true;
+-  pname = "pyownet";
+-  version = "0.10.0.post1";
+-
+-  format = "setuptools";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-5J+kk/fn45v/1WIsBuq6o7hivXkCaJ1Of7BLRf10rCk=";
+-    sha256 = "4f2fa4471c2f806b35090bdc6c092305c6eded3ff3736f8b586d35bdb157de62";
 -  };
 -
--  build-system = [ setuptools ];
+-  postPatch = ''
+-    sed -i '/use_2to3/d' setup.py
+-  '';
 -
--  dependencies = [
--    requests
--    standard-telnetlib
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  # Package has no tests
+-  # tests access network
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "plumlightpad" ];
+-  pythonImportsCheck = [ "pyownet.protocol" ];
 -
--  meta = {
--    description = "A python package that interacts with the Plum Lightpad";
--    homepage = "https://github.com/heathbar/plum-lightpad-python";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.jamiemagee ];
+-  meta = with lib; {
+-    description = "Python OWFS client library (owserver protocol)";
+-    homepage = "https://github.com/miccoli/pyownet";
+-    license = licenses.lgpl3Plus;
+-    maintainers = with maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 912f98d9518d..58ddb268b0c8 100644
+index 58ddb268b0c8..02685beb6740 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -283,6 +283,7 @@ mapAliases {
-   pdfminer = throw "'pdfminer' has been renamed to/replaced by 'pdfminer-six'"; # Converted to throw 2025-10-29
-   pep257 = throw "'pep257' has been renamed to/replaced by 'pydocstyle'"; # Converted to throw 2025-10-29
-   percol = throw "percol has been removed because it hasn't been updated since 2019"; # added 2025-05-25
-+  plumlightpad = throw "plumlightpad has been removed because the API was shut down"; # added 2025-11-04
-   Polygon3 = throw "'Polygon3' has been renamed to/replaced by 'polygon3'"; # Converted to throw 2025-10-29
-   posix_ipc = throw "'posix_ipc' has been renamed to/replaced by 'posix-ipc'"; # Converted to throw 2025-10-29
-   postgrest-py = postgrest; # added 2025-08-29
+@@ -320,6 +320,7 @@ mapAliases {
+   pymelcloud = throw "'pymelcloud' has been renamed to/replaced by 'python-melcloud'"; # Converted to throw 2025-10-29
+   PyMVGLive = throw "'PyMVGLive' has been renamed to/replaced by 'pymvglive'"; # Converted to throw 2025-10-29
+   pymyq = throw "'pymyq' has been renamed to/replaced by 'python-myq'"; # Converted to throw 2025-10-29
++  pyownet = throw "pyownet was removed because Home Assistant switched to aio-ownet"; # added 2025-10-31
+   pypcap = throw "pypcap has been removed because it is broken and unmaintained upstream."; # added 2025-06-18
+   pyqldb = throw "pyqldb has been removed, because the underlying service is reaching end of support"; # added 2025-07-30
+   pyqt5_sip = throw "'pyqt5_sip' has been renamed to/replaced by 'pyqt5-sip'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f19c80be8b30..f774668b8c04 100644
+index f774668b8c04..144a21d28d81 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12070,8 +12070,6 @@ self: super: with self; {
+@@ -13842,8 +13842,6 @@ self: super: with self; {
  
-   plumbum = callPackage ../development/python-modules/plumbum { };
+   pyowm = callPackage ../development/python-modules/pyowm { };
  
--  plumlightpad = callPackage ../development/python-modules/plumlightpad { };
+-  pyownet = callPackage ../development/python-modules/pyownet { };
 -
-   pluthon = callPackage ../development/python-modules/pluthon { };
+   pyoxigraph = callPackage ../development/python-modules/pyoxigraph { };
  
-   plux = callPackage ../development/python-modules/plux { };
+   pypager = callPackage ../development/python-modules/pypager { };
