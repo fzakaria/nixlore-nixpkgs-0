@@ -1,15 +1,15 @@
-From: "jetpham" <jetpham@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
-Date: Fri, 31 Oct 2025 03:15:02 +0000
-Message-ID: <456882.c3471142569@nixpkgs.nixlore.dev>
-In-Reply-To: <456882@nixpkgs.nixlore.dev>
-References: <456882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: 14.5.8 -> 15.0
+Date: Fri, 31 Oct 2025 03:17:40 +0000
+Message-ID: <457001.merged.1761880660@nixpkgs.nixlore.dev>
+In-Reply-To: <457001@nixpkgs.nixlore.dev>
+References: <457001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3471142569
-X-GitHub-Login: jetpham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457001
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might as well, I'll add those
+Merged into master as a7fc11be66bdfb5cdde611ee5ce381c183da8386.
