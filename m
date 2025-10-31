@@ -1,58 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] djv: 2.0.8-unstable-2021-07-31 -> 3.1.1
-Date: Fri, 31 Oct 2025 21:41:09 +0000
-Message-ID: <455551.c3474977528@nixpkgs.nixlore.dev>
-In-Reply-To: <455551@nixpkgs.nixlore.dev>
-References: <455551@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 21:42:51 +0000
+Message-ID: <455551.rc2482750419@nixpkgs.nixlore.dev>
+In-Reply-To: <455551.patch.01c95078d95d@nixpkgs.nixlore.dev>
+References: <455551@nixpkgs.nixlore.dev> <455551.patch.01c95078d95d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455551#issuecomment-3474977528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455551#discussion_r2482750419
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/tl/tlrender/package.nix b/pkgs/by-name/tl/tlrender/package.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +    owner = "darbyjohnston";
+> +    repo = "tlRender";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-TxiDZtMvNmrV1FKXZnekCZHnr/eCWZlsP6VJRnaoWg4=";
+> +  };
+> +
+> +  patches = [
+> +    ./minizip-ng-4.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 455551`
-Commit: `8280a272060111fb8fe91552884d5839706035f8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- djv
-- feather-tk
-- nativefiledialog-extended
-- nativefiledialog-extended.dev
-- tlrender
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- djv
-- feather-tk
-- nativefiledialog-extended
-- nativefiledialog-extended.dev
-- tlrender
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nativefiledialog-extended
-- nativefiledialog-extended.dev
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nativefiledialog-extended
-- nativefiledialog-extended.dev
+Consider adding a short comment providing context.
