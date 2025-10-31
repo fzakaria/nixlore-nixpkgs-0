@@ -1,15 +1,15 @@
-From: "mgrrx" <mgrrx@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow disabling the sudoers rule of SSM
-Date: Fri, 31 Oct 2025 11:09:01 +0000
-Message-ID: <447125.c3472561218@nixpkgs.nixlore.dev>
-In-Reply-To: <447125@nixpkgs.nixlore.dev>
-References: <447125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snowflake-core: 1.7.0 -> 1.8.0
+Date: Fri, 31 Oct 2025 16:50:19 +0000
+Message-ID: <447224.merged.1761929419@nixpkgs.nixlore.dev>
+In-Reply-To: <447224@nixpkgs.nixlore.dev>
+References: <447224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447125#issuecomment-3472561218
-X-GitHub-Login: mgrrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447224
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can I get a review for this simple change? @SuperSandro2000 or @arianvp I have no clue how to continue here
+Merged into master as 89eb3a5491bc572946b92fa47ebca6db0325a57d.
