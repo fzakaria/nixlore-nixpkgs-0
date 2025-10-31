@@ -1,25 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "jetpham" <jetpham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] config.{allow,block}listedLicenses: fixups
-Date: Fri, 31 Oct 2025 03:22:13 +0000
-Message-ID: <457038.rc2480061014@nixpkgs.nixlore.dev>
-In-Reply-To: <457038.rc2479884795@nixpkgs.nixlore.dev>
-References: <457038@nixpkgs.nixlore.dev> <457038.rc2479884795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
+Date: Fri, 31 Oct 2025 03:28:00 +0000
+Message-ID: <456882.c3471178502@nixpkgs.nixlore.dev>
+In-Reply-To: <456882@nixpkgs.nixlore.dev>
+References: <456882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457038#discussion_r2480061014
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3471178502
+X-GitHub-Login: jetpham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -235,7 +235,10 @@ let
->          `allowUnfree` is enabled. It is not a generic allowlist for all types of licenses.
->        '';
->        default = [ ];
-> -      type = types.listOf (types.attrsOf types.anything);
-> +      # NOTE: The type should be `types.listOf (types.attrsOf types.anything)` -- however, this causes infinite
-> +      # recursion when `config` is a function for reasons which aren't immediately clear.
-> +      # For now, we use types.raw, the same type used by `freeformType`.
+I realize I might have made a mistake with naming the branch update-cursor-2.0.38. But, I couldn't figure out a way to fix it without breaking this PR. in the future I might name the fork branch something more generic and then have the PR name be more specific.
 
-That would make sense for why `config.allowAliases` cannot depend on `pkgs`, but that doesn't make sense for licenses (the value of which should not add or remove packages, but determine whether they evaluate).
+But yeah I updated to use the most recent update
