@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add maintainer info and descope: init at 1.7.11
-Date: Fri, 31 Oct 2025 09:53:48 +0000
-Message-ID: <454651.c3472213391@nixpkgs.nixlore.dev>
-In-Reply-To: <454651@nixpkgs.nixlore.dev>
-References: <454651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsplist, plistcpp: fix build with cmake4
+Date: Fri, 31 Oct 2025 10:02:54 +0000
+Message-ID: <455004.merged.1761904974@nixpkgs.nixlore.dev>
+In-Reply-To: <455004@nixpkgs.nixlore.dev>
+References: <455004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454651#issuecomment-3472213391
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455004
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please organize commits history and pr title
+Merged into master as 271a9b88fa5235fffe36463667ff8ff0d5b04bfb.
