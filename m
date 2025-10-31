@@ -1,25 +1,17 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "ede1998" <ede1998@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] protonvpn-gui: 4.9.7 -> 4.12.0
-Date: Fri, 31 Oct 2025 19:57:50 +0000
-Message-ID: <456599.rc2482531051@nixpkgs.nixlore.dev>
-In-Reply-To: <456599.rc2479810885@nixpkgs.nixlore.dev>
-References: <456599@nixpkgs.nixlore.dev> <456599.rc2479810885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kgeotag: 1.8.0-unstable-2025-07-25 -> 1.8.0-unstable-2025-11-01 (fix crash on startup)
+Date: Fri, 31 Oct 2025 19:57:52 +0000
+Message-ID: <456815.c3474701521@nixpkgs.nixlore.dev>
+In-Reply-To: <456815@nixpkgs.nixlore.dev>
+References: <456815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599#discussion_r2482531051
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456815#issuecomment-3474701521
+X-GitHub-Login: ede1998
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/proton-vpn-local-agent/default.nix b/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
-> @@ -49,8 +50,8 @@ buildPythonPackage rec {
->      runHook preInstall
->  
->      # manually install the python binding
-> -    mkdir -p $out/${python.sitePackages}/proton/vpn/
-> -    cp ./target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/libpython_proton_vpn_local_agent.so $out/${python.sitePackages}/proton/vpn/local_agent.so
-> +    ${python.interpreter} scripts/build_wheel.py
-> +    ${python.interpreter} -m pip install --no-deps --prefix=$out ./target/*.whl
+> Can you propose a fix upstream instead so the file is installed correctly?
 
-I'm not exactly sure if that work with the default installPhase since the build directory is not exactly an expected one.
+Done -> https://invent.kde.org/graphics/kgeotag/-/merge_requests/26
