@@ -1,23 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "omentic" <omentic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gerrit: Enable RemoveIPC hardening in service config
-Date: Thu, 30 Oct 2025 11:16:49 +0000
-Message-ID: <449210.c3467461486@nixpkgs.nixlore.dev>
-In-Reply-To: <449210@nixpkgs.nixlore.dev>
-References: <449210@nixpkgs.nixlore.dev>
+Subject: Re: nixos/immich: triggers duplicate login in graphical session
+Date: Fri, 31 Oct 2025 06:38:22 +0000
+Message-ID: <449255.c3471521888@nixpkgs.nixlore.dev>
+In-Reply-To: <449255@nixpkgs.nixlore.dev>
+References: <449255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449210#issuecomment-3467461486
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449255#issuecomment-3471521888
+X-GitHub-Login: omentic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli yes we had some discussions long ago about this - there was probably some agreement that redundancy here isn't ideal
-
-not specific to `gerrit` but other software can require loosening the hardening applied under some circumstances... adding redundant hardening options makes that more difficult for the user
-
-> The intention is just to document that it's enabled. Should I rephrase the description?
-
-i guess what this boils down to saying is "personally at one point i didn't understand this well enough and now i do so i want to share this understanding with everyone else" which is an admirable goal... but if we extend that to every time someone doesn't understand something it doesn't scale - nixos users who administer servers absolutely require this sort of `systemd` knowledge so maybe the `gerrit` package isn't the best place to have it
-
-@felixsinger i am not aware of a nixos focused resource which explains the most common used features of `systemd` in nixos... maybe this is something you would be interested in working on? i bet it would be useful to a number of people... does that sound like a reasonable alternative to this PR?
+I went back to set up Immich again recently after updating the rest of my system. I triggered the same or a similar database mismatch issue from my building + disabling + rebuilding, but did not encounter the buggy login behavior. I think this may have been a more general issue with how some login process that interfaces with systemd services was interacting with repeatedly crashing services. In any case, I can no longer reproduce this and I suspect it's gone for good, so I'm closing.
