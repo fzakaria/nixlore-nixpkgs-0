@@ -1,36 +1,30 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tailscale: `tailscaled-autoconnect.service` prevents `multi-user.target` from reaching "active" state when server errors
-Date: Wed, 29 Oct 2025 15:20:26 +0000
-Message-ID: <430756.c3462193557@nixpkgs.nixlore.dev>
-In-Reply-To: <430756@nixpkgs.nixlore.dev>
-References: <430756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocrypt: 1.48 -> 1.49
+Date: Fri, 31 Oct 2025 17:17:41 +0000
+Message-ID: <430820.rc2482168243@nixpkgs.nixlore.dev>
+In-Reply-To: <430820.rc2255735763@nixpkgs.nixlore.dev>
+References: <430820@nixpkgs.nixlore.dev> <430820.rc2255735763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430756#issuecomment-3462193557
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430820#discussion_r2482168243
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  use cases where tailscaled-autoconnect.service should block for more than a few seconds
+> diff --git a/pkgs/by-name/pi/picocrypt/package.nix b/pkgs/by-name/pi/picocrypt/package.nix
+> @@ -15,22 +15,21 @@
+> [...]
+>    sourceRoot = "${finalAttrs.src.name}/src";
+>  
+> -  vendorHash = "sha256-HvtQFoAK4+DX2Mwzf5f39tTnxJcH7Dox/otlvPVczeA=";
+> +  vendorHash = "sha256-0fEy/YuZa7dENfL3y+NN4SLWYwOLmXqHHJEiU37AkX4=";
+>  
+>    ldflags = [
+>      "-s"
+> -    "-w"
 
-- the machine has an auth key but needs to be approved in the admin console manually
-- joining a new wifi, allowing time to enter the password
+I think the best and current reference for nixpkgs is here: :bowing_man: 
 
----
-
-The service might  be better suited to move from `multi-user.target` to `network-online`.  I've been using this on my servers,  you might try it on your laptop.  It should let the desktop start while waiting for tailscale in the background without fiddling with `TimeoutStartSec`.
-
-```nix
-    systemd.services.tailscaled-autoconnect = {
-      after = lib.mkForce [
-        "network-online.target"
-        "tailscaled.service"
-      ];
-      wantedBy = lib.mkForce [ "network-online.target" ];
-      wants = lib.mkForce [
-        "network-online.target"
-        "tailscaled.service"
-      ];
-    };
-```
+* `https://github.com/NixOS/nixpkgs/issues/346380`
+* `https://github.com/NixOS/nixpkgs/pull/456918#discussion_r2480371032`
