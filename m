@@ -1,58 +1,78 @@
-From: "DisguisedPigeon" <DisguisedPigeon@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix swap creation failure
-Date: Fri, 31 Oct 2025 20:08:29 +0000
-Message-ID: <457346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] idris2: 0.7.0 -> 0.8.0
+Date: Fri, 31 Oct 2025 20:08:30 +0000
+Message-ID: <457345.patch.4d0853953370@nixpkgs.nixlore.dev>
+In-Reply-To: <457345@nixpkgs.nixlore.dev>
+References: <457345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457346
-X-GitHub-Login: DisguisedPigeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457345/commits/4d08539533708f83f27a4198b855b0315369f7f7
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To ensure correct swap creation and avoid [the system being stuck on boot](https://discourse.nixos.org/t/swapfile-start-fails-on-reboot/35512), It creates the directory beforehand
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/id/idris2/package.nix |  4 ++--
+ pkgs/by-name/id/idris2/tests.nix   | 12 ++++++------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@arianvp
-@elvishjerricco
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457346
-base-commit: 433a3d2b04ecf297fe890597d33bbd52acfb3475
+diff --git a/pkgs/by-name/id/idris2/package.nix b/pkgs/by-name/id/idris2/package.nix
+index 1b296d002c1f..f119eb143e4c 100644
+--- a/pkgs/by-name/id/idris2/package.nix
++++ b/pkgs/by-name/id/idris2/package.nix
+@@ -11,12 +11,12 @@ let
+     in
+     {
+       # Compiler version & repo
+-      idris2-version = "0.7.0";
++      idris2-version = "0.8.0";
+       idris2-src = fetchFromGitHub {
+         owner = "idris-lang";
+         repo = "Idris2";
+         rev = "v${self.idris2-version}";
+-        hash = "sha256-VwveX3fZfrxEsytpbOc5Tm6rySpLFhTt5132J6rmrmM=";
++        hash = "sha256-MvFNSPpgONSTjACH3HGWEiNgz9aAeBPmyQwFe21+fe0=";
+       };
+       # Prelude libraries
+       mkPrelude = callPackage ./mkPrelude.nix { }; # Build helper
+diff --git a/pkgs/by-name/id/idris2/tests.nix b/pkgs/by-name/id/idris2/tests.nix
+index 152b055ceefd..079ac6edc614 100644
+--- a/pkgs/by-name/id/idris2/tests.nix
++++ b/pkgs/by-name/id/idris2/tests.nix
+@@ -149,9 +149,9 @@ in
+     transformBuildIdrisOutput = pkg: pkg.library { withSource = false; };
+     expectedTree = ''
+       `-- lib
+-          `-- idris2-0.7.0
++          `-- idris2-${idris2.version}
+               `-- pkg-0
+-                  |-- 2023090800
++                  |-- 2025081600
+                   |   |-- Main.ttc
+                   |   `-- Main.ttm
+                   `-- pkg.ipkg
+@@ -186,9 +186,9 @@ in
+     transformBuildIdrisOutput = pkg: pkg.library { withSource = true; };
+     expectedTree = ''
+       `-- lib
+-          `-- idris2-0.7.0
++          `-- idris2-${idris2.version}
+               `-- pkg-0
+-                  |-- 2023090800
++                  |-- 2025081600
+                   |   |-- Main.ttc
+                   |   `-- Main.ttm
+                   |-- Main.idr
+@@ -224,9 +224,9 @@ in
+     transformBuildIdrisOutput = pkg: pkg.library'.withSource;
+     expectedTree = ''
+       `-- lib
+-          `-- idris2-0.7.0
++          `-- idris2-${idris2.version}
+               `-- pkg-0
+-                  |-- 2023090800
++                  |-- 2025081600
+                   |   |-- Main.ttc
+                   |   `-- Main.ttm
+                   |-- Main.idr
