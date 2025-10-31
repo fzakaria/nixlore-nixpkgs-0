@@ -1,33 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-clock-panel: 2.1.9 -> 3.2.2
-Date: Fri, 31 Oct 2025 14:24:34 +0000
-Message-ID: <457256.patch.8f99b8c4cd54@nixpkgs.nixlore.dev>
-In-Reply-To: <457256@nixpkgs.nixlore.dev>
-References: <457256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorscan: Remove -Werror to fix darwin builds
+Date: Fri, 31 Oct 2025 14:24:36 +0000
+Message-ID: <457251.c3473327903@nixpkgs.nixlore.dev>
+In-Reply-To: <457251@nixpkgs.nixlore.dev>
+References: <457251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457256/commits/8f99b8c4cd54cf1e41805b5802adc3d2da94386a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457251#issuecomment-3473327903
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-clock-panel/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
-index 0be2c8c210ec..0b9b3b062202 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-clock-panel";
--  version = "2.1.9";
--  zipHash = "sha256-awc1bA3MHg0z7HDzqhhWOymVPeEsOHUdxX0xneOd7kY=";
-+  version = "3.2.2";
-+  zipHash = "sha256-VjOg6qJXxhDAl8xYWD9ZZSNqSELMoREuyv+LX5xFOgM=";
-   meta = {
-     description = "Clock panel for Grafana";
-     license = lib.licenses.mit;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457251`
+Commit: `7deaa22e9c6b63d95f5ff01c7dc7e30d2d262023`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- nixpkgs-manual
+- noseyparker
+- python312Packages.pyperscan
+- python312Packages.pyperscan.dist
+- python313Packages.pyperscan
+- python313Packages.pyperscan.dist
+- rspamd
+- rspamd-trainer
+- rspamd-trainer.dist
+- secretscanner
+- suricata
+- unblob
+- unblob.dist
+- vectorscan
+
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- nixpkgs-manual
+- noseyparker
+- python312Packages.pyperscan
+- python312Packages.pyperscan.dist
+- python313Packages.pyperscan
+- python313Packages.pyperscan.dist
+- unblob
+- unblob.dist
+- vectorscan
