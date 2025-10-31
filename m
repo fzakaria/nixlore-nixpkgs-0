@@ -1,12 +1,12 @@
 From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postgresql: expose callPackage
-Date: Fri, 31 Oct 2025 10:33:06 +0000
-Message-ID: <457116.rc2480947124@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 10:33:51 +0000
+Message-ID: <457116.rc2480950467@nixpkgs.nixlore.dev>
 In-Reply-To: <457116.rc2480721486@nixpkgs.nixlore.dev>
 References: <457116@nixpkgs.nixlore.dev> <457116.rc2480721486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457116#discussion_r2480947124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457116#discussion_r2480950467
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +- `buildPgrxExtension`, extending `mkDerivation`q for pgrx (rust) extensions
 > +- `postgresqlTestExtension`, an helper to test these extensions on a postgresql instance.
 
-Yes, but if I'm not mistaken, postgresqlPackages.callPackage is still needed to provide the correct `postgresql` value, right?
+But indeed, it's the general callPackage that provides this function. This is still technically correct here, I guess?
