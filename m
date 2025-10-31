@@ -1,16 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chez: 10.2.0 -> 10.3.0
-Date: Fri, 31 Oct 2025 15:11:40 +0000
-Message-ID: <457263.c3473521639@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 15:11:51 +0000
+Message-ID: <457263.c3473522577@nixpkgs.nixlore.dev>
 In-Reply-To: <457263@nixpkgs.nixlore.dev>
 References: <457263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457263#issuecomment-3473521639
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457263#issuecomment-3473522577
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @NixOS/nixpkgs-merge-bot merge
-Works on my machine
+Enabled Auto Merge (#306934)
