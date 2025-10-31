@@ -1,17 +1,27 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.11.0 -> 10.11.1
-Date: Fri, 31 Oct 2025 10:20:57 +0000
-Message-ID: <456124.c3472344990@nixpkgs.nixlore.dev>
-In-Reply-To: <456124@nixpkgs.nixlore.dev>
-References: <456124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-credsubst: init at 0.1.0
+Date: Fri, 31 Oct 2025 10:32:11 +0000
+Message-ID: <456232.rc2480943472@nixpkgs.nixlore.dev>
+In-Reply-To: <456232.rc2480810895@nixpkgs.nixlore.dev>
+References: <456232@nixpkgs.nixlore.dev> <456232.rc2480810895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456124#issuecomment-3472344990
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456232#discussion_r2480943472
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any chance to get this merged soon-ish? @minijackson @jojosch @purcell
+> diff --git a/pkgs/by-name/sy/systemd-credsubst/package.nix b/pkgs/by-name/sy/systemd-credsubst/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "systemd-credsubst";
+> +  version = "0.1.0";
+> +  src = fetchFromGitHub {
+> +    owner = "yaxitech";
+> +    repo = "systemd-credsubst";
+> +    rev = "v${version}";
 
-Fine with me, but I don't have merge rights myself.
+Thanks, done!
