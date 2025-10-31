@@ -1,17 +1,20 @@
-From: "jetpham" <jetpham@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
-Date: Fri, 31 Oct 2025 03:28:00 +0000
-Message-ID: <456882.c3471178502@nixpkgs.nixlore.dev>
-In-Reply-To: <456882@nixpkgs.nixlore.dev>
-References: <456882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.monai-deploy: mark broken
+Date: Fri, 31 Oct 2025 03:37:37 +0000
+Message-ID: <456849.c3471193253@nixpkgs.nixlore.dev>
+In-Reply-To: <456849@nixpkgs.nixlore.dev>
+References: <456849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3471178502
-X-GitHub-Login: jetpham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456849#issuecomment-3471193253
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I realize I might have made a mistake with naming the branch update-cursor-2.0.38. But, I couldn't figure out a way to fix it without breaking this PR. in the future I might name the fork branch something more generic and then have the PR name be more specific.
+## `nixpkgs-review` result
 
-But yeah I updated to use the most recent update
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456849`
+Commit: `de7d5d6aa5ee2234cabf8a85b68430a788f34136`
