@@ -1,25 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/labels: set maintainer labels from latest maintainer map
-Date: Fri, 31 Oct 2025 23:16:45 +0000
-Message-ID: <457243.rc2482932939@nixpkgs.nixlore.dev>
-In-Reply-To: <457243.rc2482913326@nixpkgs.nixlore.dev>
-References: <457243@nixpkgs.nixlore.dev> <457243.rc2482913326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.asyncwhois: 1.1.10 -> 1.1.12
+Date: Fri, 31 Oct 2025 23:16:48 +0000
+Message-ID: <457388.c3475192505@nixpkgs.nixlore.dev>
+In-Reply-To: <457388@nixpkgs.nixlore.dev>
+References: <457388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457243#discussion_r2482932939
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457388#issuecomment-3475192505
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -39,10 +39,6 @@ jobs:
->    update:
->      runs-on: ubuntu-24.04-arm
->      if: github.event_name != 'schedule' || github.repository_owner == 'NixOS'
-> -    env:
-> -      # TODO: Remove after 2026-03-04, when Node 24 becomes the default.
-> -      # https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
-> -      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+## `nixpkgs-review` result
 
-Yes, `intersection()` is the only Node24 feature at this stage. I just introduced both again on the latest push in #451168. I'll still keep the removal + re-addition, to keep track of *why* (aka which commit) this was introduced (again).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457388`
+Commit: `31494ac98d315cedd0c26bd3380988ea770bc518`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.asyncwhois
+- python312Packages.asyncwhois.dist
+- python313Packages.asyncwhois
+- python313Packages.asyncwhois.dist
