@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.tailscale_tailscale: 0.23.0 -> 0.24.0
-Date: Fri, 31 Oct 2025 00:29:09 +0000
-Message-ID: <457126.merged.1761870549@nixpkgs.nixlore.dev>
-In-Reply-To: <457126@nixpkgs.nixlore.dev>
-References: <457126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_zen: 6.17.2 -> 6.17.6
+Date: Fri, 31 Oct 2025 00:31:44 +0000
+Message-ID: <457129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457126
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457129
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21a53c3fe1b8c61910888e4acf07b9cbb34899d7.
+Bot-based backport to `release-25.05`, triggered by a label in #457051.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457129
+base-commit: 4bced3b6f362ac7144155e4f39ab13dcb31609d7
