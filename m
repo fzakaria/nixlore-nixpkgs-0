@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.3.5 -> 3.3.6
-Date: Fri, 31 Oct 2025 10:08:27 +0000
-Message-ID: <457042.merged.1761905307@nixpkgs.nixlore.dev>
-In-Reply-To: <457042@nixpkgs.nixlore.dev>
-References: <457042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentrack: move to by-name, 2023.3.0 -> 2024.1.1-unstable-2025-10-29
+Date: Fri, 31 Oct 2025 10:11:13 +0000
+Message-ID: <456771.merged.1761905473@nixpkgs.nixlore.dev>
+In-Reply-To: <456771@nixpkgs.nixlore.dev>
+References: <456771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457042
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d0a6fa73860ee9e700eb17bb392bbd198722fea.
+Merged into master as c7f963fb87d58c2243d4410a878fd646212f58ba.
