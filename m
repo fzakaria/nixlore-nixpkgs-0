@@ -1,40 +1,32 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsebcli: 3.25.1 -> 3.25.2
-Date: Fri, 31 Oct 2025 09:34:22 +0000
-Message-ID: <457196.patch.6b79c98c5a75@nixpkgs.nixlore.dev>
-In-Reply-To: <457196@nixpkgs.nixlore.dev>
-References: <457196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs: pass `lib` to config function
+Date: Fri, 31 Oct 2025 09:34:32 +0000
+Message-ID: <457120.c3472128340@nixpkgs.nixlore.dev>
+In-Reply-To: <457120@nixpkgs.nixlore.dev>
+References: <457120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457196/commits/6b79c98c5a7508c3598dcca4f5bf549a7c10fbcf
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457120#issuecomment-3472128340
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aws/aws-elastic-beanstalk-cli/blob/3.25.2/CHANGES.rst
----
- pkgs/by-name/aw/awsebcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
-index 951ffa898bce..e8df0f738cdc 100644
---- a/pkgs/by-name/aw/awsebcli/package.nix
-+++ b/pkgs/by-name/aw/awsebcli/package.nix
-@@ -25,14 +25,14 @@ in
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "awsebcli";
--  version = "3.25.1";
-+  version = "3.25.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-elastic-beanstalk-cli";
-     tag = version;
--    hash = "sha256-objIzpYMyuFjEc85H9dXhQez3MZfNu3lWSWm6+E2iJs=";
-+    hash = "sha256-6PeOn0owjEjTWdEwgXILiGq+6T5GBBc61viiG5GNeYo=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457120`
+Commit: `4faedbf5e1a4954e4a995be9c8eda0777912a479`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
