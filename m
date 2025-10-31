@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vkquake
-Date: Fri, 31 Oct 2025 22:37:19 +0000
-Message-ID: <455050.closed.1761950239@nixpkgs.nixlore.dev>
-In-Reply-To: <455050@nixpkgs.nixlore.dev>
-References: <455050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beeper: 4.1.253 -> 4.1.289 and fix beeper appimage url
+Date: Fri, 31 Oct 2025 22:41:44 +0000
+Message-ID: <454724.c3475095874@nixpkgs.nixlore.dev>
+In-Reply-To: <454724@nixpkgs.nixlore.dev>
+References: <454724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455050
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454724#issuecomment-3475095874
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you! I will let the update script pick up the next cycle
