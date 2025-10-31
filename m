@@ -1,48 +1,55 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyclone-scheme: fix cross compilation
-Date: Fri, 31 Oct 2025 18:13:18 +0000
-Message-ID: <457318.patch.b1e1468adc00@nixpkgs.nixlore.dev>
-In-Reply-To: <457318@nixpkgs.nixlore.dev>
-References: <457318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mpris-server: drop
+Date: Fri, 31 Oct 2025 18:15:36 +0000
+Message-ID: <457319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457318/commits/b1e1468adc000430ff855ed3f2aab8c0a872665a
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457319
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyclone-scheme/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Drop mpris-server as it's no longer used, see https://github.com/NixOS/nixpkgs/pull/451380#discussion_r2480846053.
 
-diff --git a/pkgs/by-name/cy/cyclone-scheme/package.nix b/pkgs/by-name/cy/cyclone-scheme/package.nix
-index ee9618ae9a16..0a47d6ea3c1d 100644
---- a/pkgs/by-name/cy/cyclone-scheme/package.nix
-+++ b/pkgs/by-name/cy/cyclone-scheme/package.nix
-@@ -25,7 +25,11 @@ let
- 
-     buildInputs = [ libck ];
- 
--    makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+    makeFlags = [
-+      "PREFIX=${placeholder "out"}"
-+      "AR:=$(AR)"
-+      "RANLIB:=$(RANLIB)"
-+    ];
-   };
- in
- stdenv.mkDerivation {
-@@ -45,7 +49,11 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ libck ];
- 
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+    "AR:=$(AR)"
-+    "RANLIB:=$(RANLIB)"
-+  ];
- 
-   meta = {
-     homepage = "https://justinethier.github.io/cyclone/";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457319
+base-commit: 2a53fd22da942943ca3045728d175d5e08de94b4
