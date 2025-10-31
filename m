@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysmart: 1.4.1 -> 1.4.2
-Date: Thu, 30 Oct 2025 23:21:30 +0000
-Message-ID: <447806.merged.1761866490@nixpkgs.nixlore.dev>
-In-Reply-To: <447806@nixpkgs.nixlore.dev>
-References: <447806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tts-mod-vault: init at 1.3.0
+Date: Fri, 31 Oct 2025 02:02:02 +0000
+Message-ID: <447885.c3471004186@nixpkgs.nixlore.dev>
+In-Reply-To: <447885@nixpkgs.nixlore.dev>
+References: <447885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447806
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447885#issuecomment-3471004186
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e62e02eb0a9c5c82231c030d5037d0e89bbe4a40.
+Dashes are prefered, but for things like the main program, if it comes out one way from the compiler, based on the config in the upstream repo, its common practice not to change that. 
+
+So the idea seems to be to use dashes when you have to choose, and stick with whatever is the default when you dont have to choose. 
+
+@Eschguy
