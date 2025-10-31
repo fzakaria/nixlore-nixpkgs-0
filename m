@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: expose callPackage
-Date: Fri, 31 Oct 2025 09:41:48 +0000
-Message-ID: <457116.r3403302408@nixpkgs.nixlore.dev>
-In-Reply-To: <457116@nixpkgs.nixlore.dev>
-References: <457116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.14.2 -> 0.14.3
+Date: Fri, 31 Oct 2025 09:45:25 +0000
+Message-ID: <457190.r3403363021@nixpkgs.nixlore.dev>
+In-Reply-To: <457190@nixpkgs.nixlore.dev>
+References: <457190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457116#pullrequestreview-3403302408
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457190#pullrequestreview-3403363021
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
