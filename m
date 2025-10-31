@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elkhound: fix build with cmake4
-Date: Fri, 31 Oct 2025 10:07:25 +0000
-Message-ID: <454162.merged.1761905245@nixpkgs.nixlore.dev>
-In-Reply-To: <454162@nixpkgs.nixlore.dev>
-References: <454162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h3, h3_3: fix build with cmake4
+Date: Fri, 31 Oct 2025 14:24:28 +0000
+Message-ID: <454194.c3473327422@nixpkgs.nixlore.dev>
+In-Reply-To: <454194@nixpkgs.nixlore.dev>
+References: <454194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454162
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454194#issuecomment-3473327422
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 108e5bf969204b181ae4378d769b4b6d37e282c8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2618
