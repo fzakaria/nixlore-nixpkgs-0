@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle-completion: 1.6.0 -> 9.3.0
-Date: Fri, 31 Oct 2025 10:16:48 +0000
-Message-ID: <457202.patch.960da78ae26d@nixpkgs.nixlore.dev>
-In-Reply-To: <457202@nixpkgs.nixlore.dev>
-References: <457202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.90.0 -> 1.91.0
+Date: Fri, 31 Oct 2025 10:19:37 +0000
+Message-ID: <457185.c3472338886@nixpkgs.nixlore.dev>
+In-Reply-To: <457185@nixpkgs.nixlore.dev>
+References: <457185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457202/commits/960da78ae26d1b79a0f387c5e2663f44b8fb5587
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457185#issuecomment-3472338886
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gradle-completion/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Getting a rustc build failure on x86_64-linux :thinking: 
 
-diff --git a/pkgs/by-name/gr/gradle-completion/package.nix b/pkgs/by-name/gr/gradle-completion/package.nix
-index 67c9555f9bb7..0f23e1576f64 100644
---- a/pkgs/by-name/gr/gradle-completion/package.nix
-+++ b/pkgs/by-name/gr/gradle-completion/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gradle-completion";
--  version = "1.6.0";
-+  version = "9.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "gradle";
-     repo = "gradle-completion";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HY/woUOzkRVb6ekIaQrY1+5pKxd5+cpG74+xqzpkazs=";
-+    hash = "sha256-kmjlEO0MI7+OwZqgwkv5z8iX1iAZDiIpqevoeb1sDUU=";
-   };
- 
-   nativeBuildInputs = [
+```
+   Compiling clap_derive v4.5.18
+   Compiling serde_derive v1.0.215
+   Compiling bstr v1.10.0
+   Compiling globset v0.4.15
+   Compiling opener v0.8.2
+   Compiling ignore v0.4.23
+   Compiling clap v4.5.20
+   Compiling clap_complete v4.5.37
+   Compiling build_helper v0.1.0 (/build/rustc-1.91.0-src/src/build_helper)
+    Finished `dev` profile [unoptimized] target(s) in 17.96s
+WARNING: The `change-id` is missing in the `bootstrap.toml`. This means that you will not be able to track the major changes made to the bootstrap configura>
+NOTE: to silence this warning, add `change-id = 146435` or `change-id = "ignore"` at the top of `bootstrap.toml`
+
+thread 'main' (1745) panicked at src/bootstrap/src/core/sanity.rs:341:17:
+Clang is required to build C code for Wasm targets, got `gcc` instead
+this is because compiler-builtins is configured to build C source. Either ensure Clang is used, or adjust this configuration.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Build completed unsuccessfully in 0:00:18
+make: *** [Makefile:19: all] Error 1
+```
