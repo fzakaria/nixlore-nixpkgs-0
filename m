@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyfa: 2.64.2 -> 2.65.0dev1
-Date: Fri, 31 Oct 2025 12:12:16 +0000
-Message-ID: <457222.patch.f93eab236138@nixpkgs.nixlore.dev>
-In-Reply-To: <457222@nixpkgs.nixlore.dev>
-References: <457222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: add extraNixpkgsConfig argument
+Date: Fri, 31 Oct 2025 12:14:21 +0000
+Message-ID: <457204.rc2481216482@nixpkgs.nixlore.dev>
+In-Reply-To: <457204.patch.0d5f9e66414c@nixpkgs.nixlore.dev>
+References: <457204@nixpkgs.nixlore.dev> <457204.patch.0d5f9e66414c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457222/commits/f93eab236138e8b4973c4fbc527808dafef741ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457204#discussion_r2481216482
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyfa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+> @@ -117,6 +121,7 @@ let
+>            --arg attrpathFile "${attrpathFile}" \
+>            --arg systems "[ \"$system\" ]" \
+>            --arg includeBroken ${lib.boolToString includeBroken} \
+> +          --argstr extraNixpkgsConfig "${builtins.toJSON extraNixpkgsConfig}" \
 
-diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-index c505bdb229b2..79b93f2b87a4 100644
---- a/pkgs/by-name/py/pyfa/package.nix
-+++ b/pkgs/by-name/py/pyfa/package.nix
-@@ -10,7 +10,7 @@
-   copyDesktopItems,
- }:
- let
--  version = "2.64.2";
-+  version = "2.65.0dev1";
- in
- python3Packages.buildPythonApplication rec {
-   inherit version;
-@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "pyfa-org";
-     repo = "Pyfa";
-     tag = "v${version}";
--    hash = "sha256-82zXMcIQPXTjMnKwhfpkm2apwDXLwKpbyglah6yHz/E=";
-+    hash = "sha256-xP/YrHg/XF2UWqXwkDMbsZv+NlRjxoaZhYJJbMuZiRE=";
-   };
- 
-   desktopItems = [
+This will suffer from string escapes, better to do:
+
+```suggestion
+          --argstr extraNixpkgsConfig ${lib.escapeShellArg (builtins.toJSON extraNixpkgsConfig)} \
+```
+
+Or pass the JSON string in as an env var using `lib.toShellVars`.
