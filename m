@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: add extraNixpkgsConfig argument
-Date: Fri, 31 Oct 2025 10:53:12 +0000
-Message-ID: <457204.rc2481016452@nixpkgs.nixlore.dev>
-In-Reply-To: <457204.rc2480980520@nixpkgs.nixlore.dev>
-References: <457204@nixpkgs.nixlore.dev> <457204.rc2480980520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prefer-remote-fetch: fix fetchurl eval
+Date: Fri, 31 Oct 2025 10:55:20 +0000
+Message-ID: <457086.r3403700471@nixpkgs.nixlore.dev>
+In-Reply-To: <457086@nixpkgs.nixlore.dev>
+References: <457086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457204#discussion_r2481016452
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457086#pullrequestreview-3403700471
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+Wow, this is convoluted.
 
-Done.
+Is there a test for these derivation mutators (a phrase I just made up) @SuperSandro2000 that I should run to make sure it's not broken?
