@@ -1,15 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maptool: 1.18.5 -> 1.18.6
-Date: Fri, 31 Oct 2025 05:25:11 +0000
-Message-ID: <457155.merged.1761888311@nixpkgs.nixlore.dev>
-In-Reply-To: <457155@nixpkgs.nixlore.dev>
-References: <457155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pydicom: add missing pydicom[pixeldata] optdepends
+Date: Fri, 31 Oct 2025 05:29:44 +0000
+Message-ID: <457143.rc2480205246@nixpkgs.nixlore.dev>
+In-Reply-To: <457143.patch.569dba35bb41@nixpkgs.nixlore.dev>
+References: <457143@nixpkgs.nixlore.dev> <457143.patch.569dba35bb41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457155
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457143#discussion_r2480205246
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a17812337159427b21cf9802f47d26d5488ac02f.
+> diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
+> @@ -46,8 +48,9 @@ buildPythonPackage rec {
+>      pixeldata = [
+>        pillow
+>        pyjpegls
+> -      #pylibjpeg.optional-dependencies.openjpeg # infinite recursion
+> -      #pylibjpeg.optional-dependencies.rle # infinite recursion
+> +      pylibjpeg
+> +      pylibjpeg.optional-dependencies.openjpeg
+> +      pylibjpeg.optional-dependencies.rle
+
+```suggestion
+```
