@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] djv: 2.0.8-unstable-2021-07-31 -> 3.1.1
-Date: Fri, 31 Oct 2025 21:43:04 +0000
-Message-ID: <455551.rc2482750814@nixpkgs.nixlore.dev>
-In-Reply-To: <455551.patch.01c95078d95d@nixpkgs.nixlore.dev>
-References: <455551@nixpkgs.nixlore.dev> <455551.patch.01c95078d95d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-node-exporter: 1.9.1 -> 1.10.0
+Date: Fri, 31 Oct 2025 21:47:08 +0000
+Message-ID: <455239.merged.1761947228@nixpkgs.nixlore.dev>
+In-Reply-To: <455239@nixpkgs.nixlore.dev>
+References: <455239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455551#discussion_r2482750814
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455239
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tlrender/package.nix b/pkgs/by-name/tl/tlrender/package.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +  enableStb ? true,
-> +  enablePng ? true,
-> +  enableOpenexr ? true,
-> +  enableFfmpeg ? true,
-> +  enableUsd ? false,
-> +  # enableBmd ? false, # Blackmagic Design
-> +  # enableQt6 ? false,
-> +  # enableQt5 ? false,
-
-Are they supposed to stay?
+Merged into master as c36e83f59ec3937730e7fb586a71c552245bac4f.
