@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/61] python312Packages.mypy-boto3-savingsplans: 1.40.58 -> 1.40.64
-Date: Fri, 31 Oct 2025 23:10:16 +0000
-Message-ID: <457387.patch.a8b9bb1f025f@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/61] python312Packages.mypy-boto3-schemas: 1.40.19 -> 1.40.63
+Date: Fri, 31 Oct 2025 23:10:17 +0000
+Message-ID: <457387.patch.40660dc4b26a@nixpkgs.nixlore.dev>
 In-Reply-To: <457387@nixpkgs.nixlore.dev>
 References: <457387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457387/commits/a8b9bb1f025f340f083e5aede3c23bdc6d145dd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457387/commits/40660dc4b26a9987101700317b64752a331cb000
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 2e87fe728959..3178647b44c8 100644
+index 3178647b44c8..799c1d73db8d 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1201,8 +1201,8 @@ in
-       "sha256-QbpaTAAmqvN4Vo6vq3U25bcYLgTGZUTvgaxl6BGbxZQ=";
+@@ -1209,8 +1209,8 @@ in
+       "sha256-ckZ45QZgelh3hVVmMrxdFO0I9qRs8f4EmmRizHB8MVk=";
  
-   mypy-boto3-savingsplans =
--    buildMypyBoto3Package "savingsplans" "1.40.58"
--      "sha256-hwVYt4TCYXK6G8N0x52swjdf/k1roNzwRhYl8JO4VM0=";
-+    buildMypyBoto3Package "savingsplans" "1.40.64"
-+      "sha256-o9l8b3o+Z+ft+t5UBUleHbOfHexY6UBUo10ko6Ru/IA=";
+   mypy-boto3-schemas =
+-    buildMypyBoto3Package "schemas" "1.40.19"
+-      "sha256-cNAGZVXZKDxfU1x92cBHYa2MlVFCaFTVENt3pbsYpcY=";
++    buildMypyBoto3Package "schemas" "1.40.63"
++      "sha256-QV0qMR8NdhDx4WR3okTGpYvkosZfD3QslmegvvPyvZQ=";
  
-   mypy-boto3-scheduler =
-     buildMypyBoto3Package "scheduler" "1.40.60"
+   mypy-boto3-sdb =
+     buildMypyBoto3Package "sdb" "1.40.0"
