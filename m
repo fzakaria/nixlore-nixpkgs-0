@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tmuxPlugins.nord: plugin doesn't load if /bin/sh is not bash
-Date: Sun, 19 Oct 2025 05:08:42 +0000
-Message-ID: <429284.c3419221457@nixpkgs.nixlore.dev>
-In-Reply-To: <429284@nixpkgs.nixlore.dev>
-References: <429284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
+Date: Fri, 31 Oct 2025 16:38:51 +0000
+Message-ID: <429189.rc2482060541@nixpkgs.nixlore.dev>
+In-Reply-To: <429189.rc2238902173@nixpkgs.nixlore.dev>
+References: <429189@nixpkgs.nixlore.dev> <429189.rc2238902173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429284#issuecomment-3419221457
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#discussion_r2482060541
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/tests/nixos-test-driver/multi-os.nix b/nixos/tests/nixos-test-driver/multi-os.nix
+> @@ -0,0 +1,79 @@
+> +{ lib, hostPkgs, ... }:
+> +
+> +let
+> +
+> +  nixThePlanet = builtins.getFlake "github:MatthewCroughan/NixThePlanet/c9d159dc2e0049e7b250a767a3a01def52c3412b";
+> +
+> +   # no specific commit in particular
+> +  nix-darwin = builtins.getFlake "github:nix-darwin/nix-darwin/e04a388232d9a6ba56967ce5b53a8a6f713cdfcf";
 
-https://discourse.nixos.org/t/tmux-config-not-being-sourced/71002/9
+Is there an open issue about nix-darwin refractor to allow this to happen without flakes?
