@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomat: init at 2.3.0
-Date: Fri, 31 Oct 2025 18:46:18 +0000
-Message-ID: <457284.c3474439737@nixpkgs.nixlore.dev>
-In-Reply-To: <457284@nixpkgs.nixlore.dev>
-References: <457284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.raspyrfm-client: 1.2.8 -> 1.2.9
+Date: Fri, 31 Oct 2025 18:48:19 +0000
+Message-ID: <457285.c3474449155@nixpkgs.nixlore.dev>
+In-Reply-To: <457285@nixpkgs.nixlore.dev>
+References: <457285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457284#issuecomment-3474439737
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457285#issuecomment-3474449155
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6003
+Sorry about that! I was updating a bunch of packages that are needed for Home Assistant 2025.11.0 and wanted to get those into master so that we have a good overview of what's left to do. I'll wait longer next time.
