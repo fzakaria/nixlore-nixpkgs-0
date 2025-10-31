@@ -1,15 +1,15 @@
-From: "DrTeagle" <DrTeagle@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_uwsm_0.24.1=E2=86=92_0.24.2?=
-Date: Fri, 31 Oct 2025 22:37:28 +0000
-Message-ID: <457374.closed.1761950248@nixpkgs.nixlore.dev>
-In-Reply-To: <457374@nixpkgs.nixlore.dev>
-References: <457374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-lancache-prefill: 3.3.0 -> 3.4.0
+Date: Fri, 31 Oct 2025 22:37:35 +0000
+Message-ID: <457208.merged.1761950255@nixpkgs.nixlore.dev>
+In-Reply-To: <457208@nixpkgs.nixlore.dev>
+References: <457208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457374
-X-GitHub-Login: DrTeagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457208
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f693e8c733b5396f3833e9c9fef4559fb01d2cfe.
