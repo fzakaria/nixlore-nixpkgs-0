@@ -1,88 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/64] python3Packages.meteo-lt-pkg: init at 0.2.4
-Date: Fri, 31 Oct 2025 22:50:20 +0000
-Message-ID: <457380.patch.b06c6a621243@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/64] python3Packages.opower: 0.15.8 -> 0.15.9
+Date: Fri, 31 Oct 2025 22:50:21 +0000
+Message-ID: <457380.patch.065e6f3cd62a@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/b06c6a621243dce3c0d39a65c941bcec811f7047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/065e6f3cd62adf5f990ac9b68fcc365393fbb821
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/meteo-lt-pkg/default.nix   | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/meteo-lt-pkg/default.nix
+Diff: https://github.com/tronikos/opower/compare/v0.15.8...v0.15.9
 
-diff --git a/pkgs/development/python-modules/meteo-lt-pkg/default.nix b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-new file mode 100644
-index 000000000000..dd1639485fce
---- /dev/null
-+++ b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "meteo-lt-pkg";
-+  version = "0.2.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Brunas";
-+    repo = "meteo_lt-pkg";
-+    tag = "v${version}";
-+    hash = "sha256-OjIBgIOSJ65ryIF4D/UUUa1Oq0sPkKnaQEJeviimqhE=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohttp
-+  ];
-+
-+  pythonImportsCheck = [ "meteo_lt" ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # tests contact api.meteo.lt
-+    "test_get_forecast"
-+    "test_get_nearest_place"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/Brunas/meteo_lt-pkg/blob/${src.tag}/CHANGELOG.md";
-+    description = "Meteo.Lt weather forecast package";
-+    homepage = "https://github.com/Brunas/meteo_lt-pkg";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c19ebe93f949..ec631830f08f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9334,6 +9334,8 @@ self: super: with self; {
+Changelog: https://github.com/tronikos/opower/releases/tag/v0.15.9
+---
+ pkgs/development/python-modules/opower/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
+index 31cf3259a85c..e67ddad254fb 100644
+--- a/pkgs/development/python-modules/opower/default.nix
++++ b/pkgs/development/python-modules/opower/default.nix
+@@ -15,14 +15,14 @@
  
-   metawear = callPackage ../development/python-modules/metawear { };
+ buildPythonPackage rec {
+   pname = "opower";
+-  version = "0.15.8";
++  version = "0.15.9";
+   pyproject = true;
  
-+  meteo-lt-pkg = callPackage ../development/python-modules/meteo-lt-pkg { };
-+
-   meteoalertapi = callPackage ../development/python-modules/meteoalertapi { };
+   src = fetchFromGitHub {
+     owner = "tronikos";
+     repo = "opower";
+     tag = "v${version}";
+-    hash = "sha256-JauglgXrzfznyst0UdG8KyAXyzjnUkK7TJVdGhp0PVk=";
++    hash = "sha256-Hqn43KFmte3/zn+f35cxNSLjQ3f7ySPQSVWwMCeQ2Go=";
+   };
  
-   meteocalc = callPackage ../development/python-modules/meteocalc { };
+   build-system = [ setuptools ];
