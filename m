@@ -1,15 +1,15 @@
-From: "KunyaKud" <KunyaKud@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hydrus: 643 -> 644
-Date: Fri, 31 Oct 2025 19:55:29 +0000
-Message-ID: <456615.c3474696278@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 19:55:39 +0000
+Message-ID: <456615.c3474696644@nixpkgs.nixlore.dev>
 In-Reply-To: <456615@nixpkgs.nixlore.dev>
 References: <456615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456615#issuecomment-3474696278
-X-GitHub-Login: KunyaKud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456615#issuecomment-3474696644
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Enabled Auto Merge (#306934)
