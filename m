@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.17.2 -> 6.17.6
-Date: Fri, 31 Oct 2025 00:30:44 +0000
-Message-ID: <457051.merged.1761870644@nixpkgs.nixlore.dev>
-In-Reply-To: <457051@nixpkgs.nixlore.dev>
-References: <457051@nixpkgs.nixlore.dev>
+Subject: Re: Arbitary Code execution in Keras load_model()
+Date: Fri, 31 Oct 2025 00:31:39 +0000
+Message-ID: <457019.closed.1761870699@nixpkgs.nixlore.dev>
+In-Reply-To: <457019@nixpkgs.nixlore.dev>
+References: <457019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457051
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457019
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9376b2b549e33e71553901d7678461193f4d163.
+Closed.
