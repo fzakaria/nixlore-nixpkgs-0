@@ -1,16 +1,19 @@
-From: "NicoWeio" <NicoWeio@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aw-watcher-media-player: init at 1.1.1
-Date: Fri, 31 Oct 2025 00:35:09 +0000
-Message-ID: <456584.c3470830011@nixpkgs.nixlore.dev>
-In-Reply-To: <456584@nixpkgs.nixlore.dev>
-References: <456584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gensgs: drop
+Date: Fri, 31 Oct 2025 00:35:25 +0000
+Message-ID: <456750.r3402169400@nixpkgs.nixlore.dev>
+In-Reply-To: <456750@nixpkgs.nixlore.dev>
+References: <456750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456584#issuecomment-3470830011
-X-GitHub-Login: NicoWeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456750#pullrequestreview-3402169400
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot, but isn't this already covered by #406459? 
-I'm tired, I might be missing something. :)
+Approved.
+
+Combo
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
