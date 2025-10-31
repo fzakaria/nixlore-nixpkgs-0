@@ -1,31 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/labels: set maintainer labels from latest maintainer map
-Date: Fri, 31 Oct 2025 23:36:44 +0000
-Message-ID: <457243.rc2482964234@nixpkgs.nixlore.dev>
-In-Reply-To: <457243.rc2482878939@nixpkgs.nixlore.dev>
-References: <457243@nixpkgs.nixlore.dev> <457243.rc2482878939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.polaris-mqtt: 1.0.10 -> 1.0.11
+Date: Fri, 31 Oct 2025 23:39:45 +0000
+Message-ID: <457379.merged.1761953985@nixpkgs.nixlore.dev>
+In-Reply-To: <457379@nixpkgs.nixlore.dev>
+References: <457379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457243#discussion_r2482964234
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457379
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
-> @@ -3,9 +3,93 @@ module.exports = async ({ github, context, core, dry }) => {
-> [...]
-> +          'utf-8',
-> +        ),
-> +      )
-> +    }
-> +
-> +    // We get here when none of the 10 commits we looked at contained a maintainer map.
-> +    // The master branch is our last fallback.
-> +    if (branch === 'master') throw new Error('No maintainer map found.')
-
-Ah, that makes sense.
-
-I think my eyes had glazed over before I read how `getMaintainerMap` is actually invoked (with the fallback branch supplied as its argument).
-
-Maybe the comment talking specifically about "master" instead of `branch` threw me off?
+Merged into master as ee84126c9407b7b7b495cd03b913b472bd4de11c.
