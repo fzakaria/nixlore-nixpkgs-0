@@ -1,15 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openai: 1.101.0 -> 2.6.0
-Date: Thu, 30 Oct 2025 17:34:13 +0000
-Message-ID: <447050.closed.1761845653@nixpkgs.nixlore.dev>
-In-Reply-To: <447050@nixpkgs.nixlore.dev>
-References: <447050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modules: remove with lib
+Date: Fri, 31 Oct 2025 23:15:11 +0000
+Message-ID: <446700.c3475188830@nixpkgs.nixlore.dev>
+In-Reply-To: <446700@nixpkgs.nixlore.dev>
+References: <446700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447050
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446700#issuecomment-3475188830
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6008
