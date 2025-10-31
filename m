@@ -1,21 +1,48 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iso-image: add support for `boot.loader.efi.installDeviceTree`
-Date: Fri, 31 Oct 2025 08:28:57 +0000
-Message-ID: <439700.c3471840424@nixpkgs.nixlore.dev>
-In-Reply-To: <439700@nixpkgs.nixlore.dev>
-References: <439700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspellDicts.en*: 2018.04.16 -> 2020.12.07
+Date: Fri, 31 Oct 2025 08:46:51 +0000
+Message-ID: <439750.c3471925799@nixpkgs.nixlore.dev>
+In-Reply-To: <439750@nixpkgs.nixlore.dev>
+References: <439750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439700#issuecomment-3471840424
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439750#issuecomment-3471925799
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jmbaur So, to summarize, the suggestion is mainly to rename the option to `boot.loader.loadDeviceTree` and share it among boot loader implementations that support device trees?
+## `nixpkgs-review` result
 
-One issue I see is the default value for the option. The default for `systemd-boot` is not the correct default for all boot loaders. In particular, I'm thinking of `generic-extlinux-compatible`. Unlike `systemd-boot` (and presumably `grub`), we set up `generic-extlinux-compatible` with a whole *directory* of DTBs that u-boot can choose from at runtime. The fact that `systemd-boot` needs a specific one specified is why it requires `hardware.deviceTree.name` to be set.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So I think really the default for the option should be `false`, and each boot loader module should include its own `config.boot.loader.loadDeviceTree = lib.mkDefault ...` setting according to what it actually supports. And finally, we probably want to avoid scenarios where `loadDeviceTree` is set to `true` but the boot loader doesn't support it. We can fix that by adding a hidden and internal option like `boot.loader.supportsLoadingDeviceTree` that the boot loader modules set to `true`, and an assertion on `config.boot.loader.loadDeviceTree -> config.boot.loader.supportsLoadingDeviceTree`.
+Command: `nixpkgs-review pr 439750`
+Commit: `36aa1d3696c1b736d349379c26bb35f68fecb2e2`
 
-#403746 and #446563 will both need adjusting, of course.
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pulsar
+
+  :white_check_mark: 18 packages built:
+
+- hunspellDicts.en-au (hunspellDicts.en_AU)
+- hunspellDicts.en-au-large (hunspellDicts.en_AU-large)
+- hunspellDicts.en-ca (hunspellDicts.en_CA)
+- hunspellDicts.en-ca-large (hunspellDicts.en_CA-large)
+- hunspellDicts.en-gb-ise (hunspellDicts.en_GB-ise)
+- hunspellDicts.en-gb-ize (hunspellDicts.en_GB-ize)
+- hunspellDicts.en-gb-large (hunspellDicts.en_GB-large)
+- hunspellDicts.en-us (hunspellDicts.en_US)
+- hunspellDicts.en-us-large (hunspellDicts.en_US-large)
+- ibus-engines.typing-booster
+- python312Packages.doit-py
+- python312Packages.doit-py.dist
+- python313Packages.doit-py
+- python313Packages.doit-py.dist
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
