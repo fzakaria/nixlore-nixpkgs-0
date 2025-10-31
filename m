@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typespec: update fetcherVersion in pnpm.fetchDeps
-Date: Fri, 31 Oct 2025 10:34:34 +0000
-Message-ID: <457046.merged.1761906874@nixpkgs.nixlore.dev>
-In-Reply-To: <457046@nixpkgs.nixlore.dev>
-References: <457046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] path-of-building: replace with rusty-path-of-building
+Date: Fri, 31 Oct 2025 10:37:32 +0000
+Message-ID: <456983.merged.1761907052@nixpkgs.nixlore.dev>
+In-Reply-To: <456983@nixpkgs.nixlore.dev>
+References: <456983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457046
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456983
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 537eb92db48a2d4ce0b419e3ef2d314cb0c66b3a.
+Merged into master as 2c37dd53b8c42186b422862bb019dc8bd76e23b8.
