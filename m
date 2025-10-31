@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchgha: init at 2.4.2
-Date: Fri, 31 Oct 2025 20:10:47 +0000
-Message-ID: <453872.c3474732885@nixpkgs.nixlore.dev>
-In-Reply-To: <453872@nixpkgs.nixlore.dev>
-References: <453872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] funkwhale: init dependencies
+Date: Fri, 31 Oct 2025 20:16:10 +0000
+Message-ID: <453976.c3474747033@nixpkgs.nixlore.dev>
+In-Reply-To: <453976@nixpkgs.nixlore.dev>
+References: <453976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453872#issuecomment-3474732885
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976#issuecomment-3474747033
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Keep PRs coming :)
+> Can you try with the latest changes?
+
+Everything seems to be [building fine](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18983461880/job/54221484085#step:9:30) on `aarch64-darwin`, but on `x86_64-darwin` [the build never finishes](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18983461880/job/54221484089), as [mentioned, above](https://github.com/NixOS/nixpkgs/pull/453976#issuecomment-3439131943).
