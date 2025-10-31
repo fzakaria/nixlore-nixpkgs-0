@@ -1,32 +1,36 @@
-From: "jmsuen" <jmsuen@users.noreply.github.com>
+From: "Jenmin Suen" <jenmin.suen@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/syncthing-discovery: init
-Date: Fri, 31 Oct 2025 07:13:38 +0000
-Message-ID: <457175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jmsuen
+Date: Fri, 31 Oct 2025 07:13:39 +0000
+Message-ID: <457175.patch.9c324c390ed5@nixpkgs.nixlore.dev>
+In-Reply-To: <457175@nixpkgs.nixlore.dev>
+References: <457175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457175/commits/9c324c390ed58ed59e2d4febf5d42bebbe34a598
 X-GitHub-Login: jmsuen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new NixOS module for the [Syncthing discovery server](https://docs.syncthing.net/users/stdiscosrv.html).  [Syncthing](https://syncthing.net/) users can use this to build their own discovery servers and find peers on the network.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/457175
-base-commit: 353000dddc3072441e71f548ce0a359a6b79f63e
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3197d3c90b29..80d789799389 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12280,6 +12280,13 @@
+     githubId = 8900;
+     name = "Johan Magnus Jonsson";
+   };
++  jmsuen = {
++   name = "Jenmin Suen";
++   email = "jenmin.suen@outlook.com";
++   github = "jmsuen";
++   githubId = 85784679;
++   keys = [{ fingerprint = "557A E33E 80F7 697F 68E0  0C18 A15D 9620 FC95 0747"; }];
++  };
+   JManch = {
+     email = "jmanch@protonmail.com";
+     github = "JManch";
