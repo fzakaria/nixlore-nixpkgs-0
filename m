@@ -1,19 +1,17 @@
-From: "KunyaKud" <KunyaKud@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 643 -> 644
-Date: Fri, 31 Oct 2025 01:42:57 +0000
-Message-ID: <456615.r3402285210@nixpkgs.nixlore.dev>
-In-Reply-To: <456615@nixpkgs.nixlore.dev>
-References: <456615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
+Date: Fri, 31 Oct 2025 01:47:29 +0000
+Message-ID: <456702.r3402290113@nixpkgs.nixlore.dev>
+In-Reply-To: <456702@nixpkgs.nixlore.dev>
+References: <456702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456615#pullrequestreview-3402285210
-X-GitHub-Login: KunyaKud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#pullrequestreview-3402290113
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Launches and works as expected
-
-Reviewed-by: KunyaKud <KunyaKud@users.noreply.github.com>
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
