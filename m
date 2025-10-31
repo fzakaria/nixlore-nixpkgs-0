@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.speechbrain: fix build with torchaudio 2.9
-Date: Fri, 31 Oct 2025 23:27:42 +0000
-Message-ID: <457376.merged.1761953262@nixpkgs.nixlore.dev>
-In-Reply-To: <457376@nixpkgs.nixlore.dev>
-References: <457376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boinc: 8.2.5 -> 8.2.6
+Date: Fri, 31 Oct 2025 23:32:19 +0000
+Message-ID: <457122.merged.1761953539@nixpkgs.nixlore.dev>
+In-Reply-To: <457122@nixpkgs.nixlore.dev>
+References: <457122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457376
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457122
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4edf51d86982e204e7ea8502215f1a175891019.
+Merged into master as 7d3344b9b4ab985951c974522f52623eee6f6982.
