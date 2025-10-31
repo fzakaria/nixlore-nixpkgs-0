@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SergioRibera" <SergioRibera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electrum: fix building, update 4.6.0 -> 4.6.2
-Date: Fri, 31 Oct 2025 18:24:13 +0000
-Message-ID: <456881.c3474331365@nixpkgs.nixlore.dev>
-In-Reply-To: <456881@nixpkgs.nixlore.dev>
-References: <456881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpelauncher-client: fix sdl3 audio
+Date: Fri, 31 Oct 2025 18:44:59 +0000
+Message-ID: <457014.r3405678188@nixpkgs.nixlore.dev>
+In-Reply-To: <457014@nixpkgs.nixlore.dev>
+References: <457014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456881#issuecomment-3474331365
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457014#pullrequestreview-3405678188
+X-GitHub-Login: SergioRibera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2619
+Tested on Wayland, works fine
+
+Reviewed-by: SergioRibera <SergioRibera@users.noreply.github.com>
