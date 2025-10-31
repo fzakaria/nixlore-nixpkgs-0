@@ -1,44 +1,60 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/64] python3Packages.zha-quirks: 0.0.146 -> 0.0.148
-Date: Fri, 31 Oct 2025 22:50:35 +0000
-Message-ID: <457380.patch.a1676f835fc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/64] python3Packages.zigpy: 0.83.0 -> 0.86.0
+Date: Fri, 31 Oct 2025 22:50:36 +0000
+Message-ID: <457380.patch.814911e62210@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/a1676f835fc7ec4523cce4b46929d7d95e975011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/814911e62210a07b23d3f0d785fd38f244e4493c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zha-device-handlers/compare/0.0.146...0.0.148
+Diff: https://github.com/zigpy/zigpy/compare/0.83.0...0.86.0
 
-Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.147
-           https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.148
+Changelog: https://github.com/zigpy/zigpy/releases/tag/0.86.0
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zigpy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 51bc73a53586..f4a8808bc500 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index 6cbe00e62e68..c82046c81f4e 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
 @@ -13,7 +13,7 @@
+   freezegun,
+   frozendict,
+   jsonschema,
+-  pyserial-asyncio,
++  pyserial-asyncio-fast,
+   pytest-asyncio_0,
+   pytest-timeout,
+   pytestCheckHook,
+@@ -25,14 +25,14 @@
  
  buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "0.0.146";
-+  version = "0.0.148";
+   pname = "zigpy";
+-  version = "0.83.0";
++  version = "0.86.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "zha-device-handlers";
+     repo = "zigpy";
      tag = version;
--    hash = "sha256-eXT0intSWAYQ/DlIEIZDbv805aQCLXYXpvhWjnd3EVA=";
-+    hash = "sha256-A2+pBLPexQLMDE/feQ7mQ1bbzGBAXs/5GktOVn2D2JM=";
+-    hash = "sha256-rgri4aga8qTlcURypCHY1YjClz5lpQpwxd3cAG2VoOo=";
++    hash = "sha256-PROJKC8ZxAZ8zZR4if33553qtp7i9y58LPr1d1gCXVQ=";
    };
  
    postPatch = ''
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+     cryptography
+     frozendict
+     jsonschema
+-    pyserial-asyncio
++    pyserial-asyncio-fast
+     typing-extensions
+     voluptuous
+   ]
