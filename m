@@ -1,55 +1,35 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] node2nix: Prefer util-linux over removed utillinux alias
-Date: Fri, 31 Oct 2025 00:25:12 +0000
-Message-ID: <457128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] node2nix: Prefer util-linux over removed utillinux alias
+Date: Fri, 31 Oct 2025 00:25:13 +0000
+Message-ID: <457128.patch.eb8fd9e9beb2@nixpkgs.nixlore.dev>
+In-Reply-To: <457128@nixpkgs.nixlore.dev>
+References: <457128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457128/commits/eb8fd9e9beb2f4d6c7f573b212d99d62ae22ca43
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/svanderburg/node2nix/pull/336
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
+ pkgs/development/node-packages/overrides.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457128
-base-commit: 4e46bf6ff026a8c475aad2fc2878dcf1bb4120df
+diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+index 805f464bd465..11de513ca79e 100644
+--- a/pkgs/development/node-packages/overrides.nix
++++ b/pkgs/development/node-packages/overrides.nix
+@@ -147,6 +147,11 @@ final: prev: {
+             url = "https://github.com/svanderburg/node2nix/commit/31c308bba5f39ea0105f66b9f40dbe57fed7a292.patch";
+             hash = "sha256-DdNRteonMvyffPh0uo0lUbsohKYnyqv0QcD9vjN6aXE=";
+           })
++          # Prefer util-linux over removed utillinux alias - PR svanderburg/node2nix#336
++          (fetchpatch {
++            url = "https://github.com/svanderburg/node2nix/commit/ef5dc43e15d13129a9ddf6164c7bc2800a25792e.patch";
++            hash = "sha256-ByIA0oQmEfb4PyVwGEtrR3NzWiy1YCn1FPdSKNDkNCw=";
++          })
+         ];
+       in
+       ''
