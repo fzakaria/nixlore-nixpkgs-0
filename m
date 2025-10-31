@@ -1,49 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
-Date: Fri, 31 Oct 2025 19:30:06 +0000
-Message-ID: <456882.c3474616340@nixpkgs.nixlore.dev>
-In-Reply-To: <456882@nixpkgs.nixlore.dev>
-References: <456882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypugjs: 5.12.0 -> 6.0.1
+Date: Fri, 31 Oct 2025 19:31:56 +0000
+Message-ID: <456939.merged.1761939116@nixpkgs.nixlore.dev>
+In-Reply-To: <456939@nixpkgs.nixlore.dev>
+References: <456939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3474616340
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456939
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 456882`
-Commit: [`ec1a087b3a9128a3bd627325d35ba4581eafbf55`](https://github.com/NixOS/nixpkgs/commit/ec1a087b3a9128a3bd627325d35ba4581eafbf55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec1a087b3a9128a3bd627325d35ba4581eafbf55..pull/456882/head))
-Merge: [`628618d6f5f8c8d73fd8bf2349ceb9f8add9d490`](https://github.com/NixOS/nixpkgs/commit/628618d6f5f8c8d73fd8bf2349ceb9f8add9d490)
-
-Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/18982928267
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- code-cursor
-- code-cursor-fhs
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
+Merged into master as df783fc20895963597ebf9cc1fce54a50acc5873.
