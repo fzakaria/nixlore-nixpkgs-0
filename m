@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-desktop: 1.7.14 -> 1.7.15, mark as broken on darwin
-Date: Fri, 31 Oct 2025 12:01:09 +0000
-Message-ID: <456852.merged.1761912069@nixpkgs.nixlore.dev>
-In-Reply-To: <456852@nixpkgs.nixlore.dev>
-References: <456852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saleae-logic-2: 2.4.29 -> 2.4.36
+Date: Fri, 31 Oct 2025 12:24:46 +0000
+Message-ID: <456925.r3404031792@nixpkgs.nixlore.dev>
+In-Reply-To: <456925@nixpkgs.nixlore.dev>
+References: <456925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456852
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456925#pullrequestreview-3404031792
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62978ff367e8a3ab15222df0834d330717c71421.
+Approved.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
