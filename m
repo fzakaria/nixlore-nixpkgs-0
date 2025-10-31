@@ -1,24 +1,20 @@
-From: "corps-fini" <corps-fini@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/anubis: add support for a dedicated RuntimeDirectory per instance
-Date: Fri, 31 Oct 2025 21:18:19 +0000
-Message-ID: <437667.rc2482699830@nixpkgs.nixlore.dev>
-In-Reply-To: <437667.rc2480630683@nixpkgs.nixlore.dev>
-References: <437667@nixpkgs.nixlore.dev> <437667.rc2480630683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
+Date: Fri, 31 Oct 2025 22:04:12 +0000
+Message-ID: <437723.c3475023082@nixpkgs.nixlore.dev>
+In-Reply-To: <437723@nixpkgs.nixlore.dev>
+References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437667#discussion_r2482699830
-X-GitHub-Login: corps-fini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#issuecomment-3475023082
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/anubis.nix b/nixos/modules/services/networking/anubis.nix
-> @@ -245,6 +269,25 @@ in
->    };
-> 
->    config = lib.mkIf (enabledInstances != { }) {
-> +    warnings = [
-> +      "RuntimeDirectory is going to be migrated from `anubis` to `anubis/anubis-<instance name>`, update BIND and METRICS_BIND to ${runtimeDirectoryPrefix "<instance name>"} if using unix sockets"
-> +    ];
+The @NixOS/cuda-maintainers have decided to revert the changes surrounding `config`:
 
-See https://github.com/NixOS/nixpkgs/pull/457355.
+- #457338
+- #457220
+
+@emilazy @wolfgangwalther @jopejoe1 if you have any questions or concerns about the CUDA packaging, we’re more than happy to schedule time to hear them!
