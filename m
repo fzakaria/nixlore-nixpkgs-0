@@ -1,38 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/64] python3Packages.home-connect-async: 0.8.2 -> 0.8.3
-Date: Fri, 31 Oct 2025 22:51:01 +0000
-Message-ID: <457380.patch.32a4cbdc7a32@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/64] home-assistant-custom-components.home_connect_alt: 1.3.0-b1 -> 1.3.2
+Date: Fri, 31 Oct 2025 22:51:02 +0000
+Message-ID: <457380.patch.f46f86ec8e22@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/32a4cbdc7a326c5ad22d6a7d4581d948936526e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/f46f86ec8e226ebae27ec7e241bc527a9f6cdbc5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/ekutner/home-connect-hass/releases/tag/1.3.1
+https://github.com/ekutner/home-connect-hass/releases/tag/1.3.2
 ---
- .../development/python-modules/home-connect-async/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-components/home_connect_alt/package.nix           | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/home-connect-async/default.nix b/pkgs/development/python-modules/home-connect-async/default.nix
-index dec2083d0248..283eae7a23a4 100644
---- a/pkgs/development/python-modules/home-connect-async/default.nix
-+++ b/pkgs/development/python-modules/home-connect-async/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix b/pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix
+index 437966685e95..ad47b44e5655 100644
+--- a/pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix
+@@ -8,18 +8,19 @@
+ buildHomeAssistantComponent rec {
+   owner = "ekutner";
+   domain = "home_connect_alt";
+-  version = "1.3.0-b1";
++  version = "1.3.2";
  
- buildPythonPackage rec {
-   pname = "home-connect-async";
--  version = "0.8.2";
-+  version = "0.8.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "home_connect_async";
-     inherit version;
--    hash = "sha256-npVMEiwclKr9HR2M03GNkyJULeLEE9BAnIw8Zoy98nQ=";
-+    hash = "sha256-G+mHXNbqU0pgqpvGfKmn6CrwZOhRG76m57eHimgN17s=";
+   src = fetchFromGitHub {
+     owner = "ekutner";
+     repo = "home-connect-hass";
+     tag = version;
+-    hash = "sha256-jWrVHwMdzjG0gHWl1NS6WAzdmlmS20BUmh6HzplsGgw=";
++    hash = "sha256-t5Af58HgYVMZki/93t63X2JPXDJm7PPt84yGj7MJKkE=";
    };
  
-   build-system = [
+   dependencies = [ home-connect-async ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/ekutner/home-connect-hass/releases/tag/${src.tag}";
+     description = "Alternative (and improved) Home Connect integration for Home Assistant";
+     homepage = "https://github.com/ekutner/home-connect-hass";
+     maintainers = with maintainers; [ kranzes ];
