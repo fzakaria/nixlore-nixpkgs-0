@@ -1,39 +1,63 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-tiny-icons: unstable-2023-11-06 -> 0-unstable-2025-10-30
-Date: Fri, 31 Oct 2025 13:49:33 +0000
-Message-ID: <457246.patch.8f227144a695@nixpkgs.nixlore.dev>
-In-Reply-To: <457246@nixpkgs.nixlore.dev>
-References: <457246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.uv-build: decouple from uv
+Date: Fri, 31 Oct 2025 13:51:29 +0000
+Message-ID: <457247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457246/commits/8f227144a695162d36f8e18f0262c9ae32becf99
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457247
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/super-tiny-icons/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Only 1k / 10k rebuilds come solely from `home-assistant`'s dependency on `uv`.
 
-diff --git a/pkgs/by-name/su/super-tiny-icons/package.nix b/pkgs/by-name/su/super-tiny-icons/package.nix
-index 5e1d283264f7..d1dd4eca5722 100644
---- a/pkgs/by-name/su/super-tiny-icons/package.nix
-+++ b/pkgs/by-name/su/super-tiny-icons/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "super-tiny-icons";
--  version = "unstable-2023-11-06";
-+  version = "0-unstable-2025-10-30";
- 
-   src = fetchFromGitHub {
-     owner = "edent";
-     repo = "SuperTinyIcons";
--    rev = "888f449af8fb8df93241204e99fece85b9d225a5";
--    hash = "sha256-L/7CEvG0NPbF8+ysiEHPiPnCMAW3cUu/e3XwtatRdbg=";
-+    rev = "621ddf6c231d142cccaa411c3c29001404550624";
-+    hash = "sha256-qx3Z64id5kv/OrfEqI77ovGf2X4uHt6wlZrlUo8Nnb0=";
-   };
- 
-   installPhase = ''
+The remainder likely stems from `python3Packages.cryptography`'s transitive dependency on
+`python3Packages.uv-build` via `python3Packages.cryptography-vector`'s `build-system`.
+
+The remaining occurrences in the file are in `passthru.tests` and `meta.{changelog,license}`,
+so nothing that would influence rebuilds.
+
+CC @mweinelt
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457247
+base-commit: 51a53f3edab80b6443fbf5bd6c57e99e7847b1cf
