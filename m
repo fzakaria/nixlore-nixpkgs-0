@@ -1,55 +1,53 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-10-28 -> 0-unstable-2025-10-30
-Date: Fri, 31 Oct 2025 03:44:37 +0000
-Message-ID: <457142.c3471206948@nixpkgs.nixlore.dev>
-In-Reply-To: <457142@nixpkgs.nixlore.dev>
-References: <457142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pbrt: 2018-08-15 -> 2023-09-03
+Date: Fri, 31 Oct 2025 03:53:07 +0000
+Message-ID: <457145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457142#issuecomment-3471206948
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457145
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 457142`
-Commit: [`61d98ccbeda09d820473e53d5fe09f279472c9c2`](https://github.com/NixOS/nixpkgs/commit/61d98ccbeda09d820473e53d5fe09f279472c9c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61d98ccbeda09d820473e53d5fe09f279472c9c2..pull/457142/head))
-Merge: [`b7123fc201097a72918935daf14eb64b8d2a424b`](https://github.com/NixOS/nixpkgs/commit/b7123fc201097a72918935daf14eb64b8d2a424b)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/18961856685
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- models-dev
-- opencode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- models-dev
-- opencode
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- models-dev
-- opencode
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- models-dev
-- opencode
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457145
+base-commit: a7fc11be66bdfb5cdde611ee5ce381c183da8386
