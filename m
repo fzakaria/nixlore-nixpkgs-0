@@ -1,17 +1,25 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: fix venv creation
-Date: Fri, 31 Oct 2025 00:12:13 +0000
-Message-ID: <442540.c3470768140@nixpkgs.nixlore.dev>
-In-Reply-To: <442540@nixpkgs.nixlore.dev>
-References: <442540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.python-bsblan: 2.2.5 -> 3.0.0
+Date: Fri, 31 Oct 2025 16:09:48 +0000
+Message-ID: <442121.rc2481956449@nixpkgs.nixlore.dev>
+In-Reply-To: <442121.patch.c42dc87aa33b@nixpkgs.nixlore.dev>
+References: <442121@nixpkgs.nixlore.dev> <442121.patch.c42dc87aa33b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442540#issuecomment-3470768140
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442121#discussion_r2481956449
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This broke python313.tests.nixenv and I'm not sure if that's expected.
+> diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
+> @@ -20,7 +20,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "python-bsblan";
+> -  version = "2.2.5";
+> +  version = "3.0.0";
 
-Thats expected behavior. now python3.withPackages (ps : []) should have base_prefix=prefix = ${python3.withPackages (ps : [])}
+```suggestion
+  version = "3.1.0";
+```
