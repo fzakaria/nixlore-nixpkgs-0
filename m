@@ -1,52 +1,45 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.super-collections: 0.5.4 -> 0.6.2
-Date: Fri, 31 Oct 2025 13:29:40 +0000
-Message-ID: <457242.patch.a0ac0db99956@nixpkgs.nixlore.dev>
-In-Reply-To: <457242@nixpkgs.nixlore.dev>
-References: <457242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/github-script/labels: set maintainer labels from latest maintainer map
+Date: Fri, 31 Oct 2025 13:33:12 +0000
+Message-ID: <457243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457242/commits/a0ac0db99956d5be100e57682154a1bed1cfe6cb
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457243
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/super-collections/default.nix            | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Instead of setting the maintainer-related labels based entirely on Eval results, this uses the new maintainer map from the target branch. This allows labeling PRs correctly, that had been created *before* a contributor became a maintainer of the respective package.
 
-diff --git a/pkgs/development/python-modules/super-collections/default.nix b/pkgs/development/python-modules/super-collections/default.nix
-index edd693d512ad..b33a228292f3 100644
---- a/pkgs/development/python-modules/super-collections/default.nix
-+++ b/pkgs/development/python-modules/super-collections/default.nix
-@@ -6,18 +6,19 @@
-   hjson,
-   pytestCheckHook,
-   rich,
-+  pyyaml,
- }:
- 
- buildPythonPackage rec {
-   pname = "super-collections";
--  version = "0.5.4";
-+  version = "0.6.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fralau";
-     repo = "super-collections";
-     tag = "v${version}";
--    hash = "sha256-gp5BREoa1oHGm1ymDlIdlLTqyIvB0RmkNLYDJssI3VE=";
-+    hash = "sha256-7QW5cL+TZlPX8ZMNNH+xZSGNIGr8Cy2jP1oSWy5tKaY=";
-   };
- 
-   build-system = [
-@@ -31,6 +32,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-     rich
-+    pyyaml
-   ];
- 
-   pythonImportsCheck = [
+This is the first thing to use #456965. It's not a huge feature in itself, the effect will possibly be a few more labels set, but it introduces more machinery that I need later, i.e. the fetching of the maintainer map into the labels script with caching, handling of queue bypasses etc.
+
+I do like that the `githubAuthorId` argument to `ci/eval` goes away - the eval result of a commit should really not depend on which PR this is part of, or even who created that PR. IIRC, this should make `ci/eval` free of GitHub and only based on git, in principle.
+
+## Things done
+
+- [x] Tested locally.
+- [x] Tested in the test-org for the new artifact with `packages.json`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457243
+base-commit: 98a82bc3126ce5798b29460c544dd6b9e9330474
