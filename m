@@ -1,15 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmtfs: init at 1.1.1
-Date: Fri, 31 Oct 2025 10:29:16 +0000
-Message-ID: <457181.c3472385708@nixpkgs.nixlore.dev>
-In-Reply-To: <457181@nixpkgs.nixlore.dev>
-References: <457181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: expose callPackage
+Date: Fri, 31 Oct 2025 10:33:06 +0000
+Message-ID: <457116.rc2480947124@nixpkgs.nixlore.dev>
+In-Reply-To: <457116.rc2480721486@nixpkgs.nixlore.dev>
+References: <457116@nixpkgs.nixlore.dev> <457116.rc2480721486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457181#issuecomment-3472385708
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457116#discussion_r2480947124
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can submit multiple packages in one PR if you want, so that they're merged simultaneously
+> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+> @@ -354,6 +354,59 @@ self: super: {
+> [...]
+>  ```
+>  
+> +You can add a custom postgresql extension to an environment by calling `postgresqlPackages.callPackage` on the derivation.
+> +In addition to the correct postgresql package, `callPackage` will provide additional functions to build those extensions:
+> +
+> +- `postgresqlBuildExtension`, extending `mkDerivation` for C and sql extensions
+> +- `buildPgrxExtension`, extending `mkDerivation`q for pgrx (rust) extensions
+> +- `postgresqlTestExtension`, an helper to test these extensions on a postgresql instance.
+
+Yes, but if I'm not mistaken, postgresqlPackages.callPackage is still needed to provide the correct `postgresql` value, right?
