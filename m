@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethersync: 0.8.0 -> teamtype: 0.9.0; update editor plugins
-Date: Fri, 31 Oct 2025 13:26:01 +0000
-Message-ID: <456770.rc2481414970@nixpkgs.nixlore.dev>
-In-Reply-To: <456770.patch.c9a798a92686@nixpkgs.nixlore.dev>
-References: <456770@nixpkgs.nixlore.dev> <456770.patch.c9a798a92686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcan: 0.6.3.3 -> 0.7.0.1; add ngi team
+Date: Fri, 31 Oct 2025 13:29:27 +0000
+Message-ID: <456745.merged.1761917367@nixpkgs.nixlore.dev>
+In-Reply-To: <456745@nixpkgs.nixlore.dev>
+References: <456745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456770#discussion_r2481414970
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456745
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix
-
-Seems like you forgot to rename this file
+Merged into master as a20b1df49e4a6bed9e1f1fdd0d4b608f8f2ee0ea.
