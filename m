@@ -1,27 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Fri, 31 Oct 2025 18:12:22 +0000
-Message-ID: <451168.rc2482299852@nixpkgs.nixlore.dev>
-In-Reply-To: <451168.rc2423200754@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev> <451168.rc2423200754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: 3.4.2 -> 4.1.1
+Date: Fri, 31 Oct 2025 18:18:18 +0000
+Message-ID: <451380.rc2482314409@nixpkgs.nixlore.dev>
+In-Reply-To: <451380.rc2480846053@nixpkgs.nixlore.dev>
+References: <451380@nixpkgs.nixlore.dev> <451380.rc2480846053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2482299852
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451380#discussion_r2482314409
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/submitted-review.yml b/.github/workflows/submitted-review.yml
-> @@ -0,0 +1,80 @@
-> [...]
-> +defaults:
-> +  run:
-> +    shell: bash
-> +
-> +jobs:
-> +  # The `bot` workflow reacts to comments with @NixOS/nixpkgs-merge-bot references, but might only
-> +  # pick up a comment after 10 minutes or so. To give the user instant feedback, this job adds
-> +  # a reaction to these comments.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -257,6 +257,7 @@ mapAliases {
+>    mkdocs-macros = mkdocs-macros-plugin; # added 2025-09-02
+>    mkdocs-minify = throw "'mkdocs-minify' has been renamed to/replaced by 'mkdocs-minify-plugin'"; # Converted to throw 2025-10-29
+>    mne-python = throw "'mne-python' has been renamed to/replaced by 'mne'"; # Converted to throw 2025-10-29
+> +  mpris-server = throw "mpris-server was removed because it is unused"; # added 2025-10-30
 
-The logic in comment.yml and review.yml is now not duplicated anymore.
+Created new PR, see https://github.com/NixOS/nixpkgs/pull/457319.
