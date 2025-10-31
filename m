@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: add extraNixpkgsConfig argument
-Date: Fri, 31 Oct 2025 23:49:24 +0000
-Message-ID: <457204.merged.1761954564@nixpkgs.nixlore.dev>
-In-Reply-To: <457204@nixpkgs.nixlore.dev>
-References: <457204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ci/eval: add extraNixpkgsConfig argument
+Date: Fri, 31 Oct 2025 23:50:22 +0000
+Message-ID: <457393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457204
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457393
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9df093d16d23e65b1a831ba02d55fd4a5fa09df.
+Bot-based backport to `release-25.05`, triggered by a label in #457204.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457393
+base-commit: 264dab13df018f0619ddb58fde4d38d97b88d97b
