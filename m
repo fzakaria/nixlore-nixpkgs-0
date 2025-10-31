@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.22.0 -> 1.23.0
-Date: Fri, 31 Oct 2025 03:11:04 +0000
-Message-ID: <456914.c3471131783@nixpkgs.nixlore.dev>
-In-Reply-To: <456914@nixpkgs.nixlore.dev>
-References: <456914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: 14.5.8 -> 15.0
+Date: Fri, 31 Oct 2025 03:13:24 +0000
+Message-ID: <457001.r3402410760@nixpkgs.nixlore.dev>
+In-Reply-To: <457001@nixpkgs.nixlore.dev>
+References: <457001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456914#issuecomment-3471131783
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457001#pullrequestreview-3402410760
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-456914-to-release-25.05 origin/release-25.05
-cd .worktree/backport-456914-to-release-25.05
-git switch --create backport-456914-to-release-25.05
-git cherry-pick -x 44fb977bd4fa9e3ca0b9126077ec64fd5f818583
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457001`
+Commit: `585e547f254071ed9243adf9f6ab556005e0be06`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad-browser
+
+https://github.com/user-attachments/assets/c76882eb-1749-41fd-8f39-a73e5e7c423d
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
