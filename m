@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] warp-plus: 1.2.6-unstable-2025-09-13 -> 1.2.6-unstable-2025-10-28
-Date: Fri, 31 Oct 2025 09:12:14 +0000
-Message-ID: <456918.c3472033493@nixpkgs.nixlore.dev>
-In-Reply-To: <456918@nixpkgs.nixlore.dev>
-References: <456918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] warp-plus: 1.2.6-unstable-2025-08-13 -> 1.2.6-unstable-2025-10-28
+Date: Fri, 31 Oct 2025 09:13:47 +0000
+Message-ID: <456920.c3472039695@nixpkgs.nixlore.dev>
+In-Reply-To: <456920@nixpkgs.nixlore.dev>
+References: <456920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456918#issuecomment-3472033493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456920#issuecomment-3472039695
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,9 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 456918`
+Command: `nixpkgs-review pr 456920`
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18967762750
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18967779843
 
 ---
 ### `x86_64-linux`
