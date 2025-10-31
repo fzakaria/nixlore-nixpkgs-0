@@ -1,15 +1,15 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [25.05] Hardened Linux kernel updates 2025-10-28
-Date: Fri, 31 Oct 2025 15:36:11 +0000
-Message-ID: <456440.c3473639293@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 15:38:50 +0000
+Message-ID: <456440.c3473650774@nixpkgs.nixlore.dev>
 In-Reply-To: <456440@nixpkgs.nixlore.dev>
 References: <456440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456440#issuecomment-3473639293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456440#issuecomment-3473650774
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking the build failures
+`-Werror=designated-init` is the only error
