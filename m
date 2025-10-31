@@ -1,17 +1,22 @@
-From: "ede1998" <ede1998@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kgeotag: 1.8.0-unstable-2025-07-25 -> 1.8.0-unstable-2025-11-01 (fix crash on startup)
-Date: Fri, 31 Oct 2025 19:57:52 +0000
-Message-ID: <456815.c3474701521@nixpkgs.nixlore.dev>
-In-Reply-To: <456815@nixpkgs.nixlore.dev>
-References: <456815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] protonvpn-gui: 4.9.7 -> 4.12.0
+Date: Fri, 31 Oct 2025 20:00:00 +0000
+Message-ID: <456599.rc2482535027@nixpkgs.nixlore.dev>
+In-Reply-To: <456599.rc2479809165@nixpkgs.nixlore.dev>
+References: <456599@nixpkgs.nixlore.dev> <456599.rc2479809165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456815#issuecomment-3474701521
-X-GitHub-Login: ede1998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599#discussion_r2482535027
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you propose a fix upstream instead so the file is installed correctly?
+> diff --git a/pkgs/development/python-modules/proton-vpn-local-agent/default.nix b/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
+> @@ -38,6 +38,7 @@ buildPythonPackage rec {
+>      cargo
+>      rustPlatform.cargoSetupHook
+>      rustPlatform.cargoBuildHook
+> +    python.pkgs.pip
 
-Done -> https://invent.kde.org/graphics/kgeotag/-/merge_requests/26
+Not exactly sure how can the default installPhase can be leveraged to install the wheel.
