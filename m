@@ -1,56 +1,57 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus: 6.17.0 -> 6.18.0
-Date: Fri, 31 Oct 2025 15:37:27 +0000
-Message-ID: <457279.patch.e2016ca6f846@nixpkgs.nixlore.dev>
-In-Reply-To: <457279@nixpkgs.nixlore.dev>
-References: <457279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyswitchbot: 0.72.0 -> 0.72.1
+Date: Fri, 31 Oct 2025 15:39:01 +0000
+Message-ID: <457280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457279/commits/e2016ca6f846a3bc822852b925c30ea0d648870d
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457280
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lxc/incus/releases/tag/v6.18.0
----
- pkgs/by-name/in/incus/generic.nix | 9 +++++++++
- pkgs/by-name/in/incus/package.nix | 6 +++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+Diff: https://github.com/Danielhiversen/pySwitchbot/compare/0.72.0...0.72.1
 
-diff --git a/pkgs/by-name/in/incus/generic.nix b/pkgs/by-name/in/incus/generic.nix
-index 8082c909b00f..364d4a7017a1 100644
---- a/pkgs/by-name/in/incus/generic.nix
-+++ b/pkgs/by-name/in/incus/generic.nix
-@@ -158,7 +158,16 @@ buildGoModule (finalAttrs: {
-       --zsh <($out/bin/incus completion zsh)
- 
-     mkdir -p $agent_loader/bin $agent_loader/etc/systemd/system $agent_loader/lib/udev/rules.d
-+  ''
-+  + lib.optionalString (lib.versionOlder finalAttrs.version "6.18") ''
-     cp internal/server/instance/drivers/agent-loader/incus-agent{,-setup} $agent_loader/bin/
-+  ''
-+  + lib.optionalString (lib.versionAtLeast finalAttrs.version "6.18") ''
-+    # the agent_loader output is used by virtualisation.incus.agent
-+    cp internal/server/instance/drivers/agent-loader/incus-agent-linux $agent_loader/bin/incus-agent
-+    cp internal/server/instance/drivers/agent-loader/incus-agent-setup-linux $agent_loader/bin/incus-agent-setup
-+  ''
-+  + ''
-     chmod +x $agent_loader/bin/incus-agent{,-setup}
-     patchShebangs $agent_loader/bin/incus-agent{,-setup}
-     cp internal/server/instance/drivers/agent-loader/systemd/incus-agent.service $agent_loader/etc/systemd/system/
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index 91998acb2f21..b170d0f2b26f 100644
---- a/pkgs/by-name/in/incus/package.nix
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  hash = "sha256-QtsdKXgf995FzMxSHYz8LupECeRA2nriz9Bb3S0epKY=";
--  version = "6.17.0";
--  vendorHash = "sha256-5BQFoiutNuvFu+oA3ZpD8w8qtrf7l/B5b3eHwSEfzBU=";
-+  hash = "sha256-XJp0Loaj3FFygyiIkSaMl4T0KmkNt7xtyU4nz++6yHs=";
-+  version = "6.18.0";
-+  vendorHash = "sha256-ySNeO06x8FzCH29EHbO3/ASVNSXTviyeULFrVoQwxcw=";
-   patches = [ ];
-   nixUpdateExtraArgs = [
-     "--override-filename=pkgs/by-name/in/incus/package.nix"
+Changelog: https://github.com/Danielhiversen/pySwitchbot/releases/tag/0.72.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457280
+base-commit: b1bf0af2477c6831a29490cced1bb7237b0b814b
