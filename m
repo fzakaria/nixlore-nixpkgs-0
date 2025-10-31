@@ -1,20 +1,17 @@
-From: "Bricklou" <Bricklou@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.99 -> 142.0.3595.53
-Date: Fri, 31 Oct 2025 17:56:40 +0000
-Message-ID: <457310.c3474204147@nixpkgs.nixlore.dev>
-In-Reply-To: <457310@nixpkgs.nixlore.dev>
-References: <457310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prefer-remote-fetch: use override instead of knowledge of build helper internals
+Date: Fri, 31 Oct 2025 17:56:57 +0000
+Message-ID: <457313.c3474204838@nixpkgs.nixlore.dev>
+In-Reply-To: <457313@nixpkgs.nixlore.dev>
+References: <457313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457310#issuecomment-3474204147
-X-GitHub-Login: Bricklou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457313#issuecomment-3474204838
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anyone encounter this issue, or is it just me ?
-```sh
-/nix/store/j4gqk1bm7qzw7m12wa1pj24wq92r5dza-microsoft-edge-142.0.3595.53/bin/microsoft-edge
-[1031/185528.833775:ERROR:third_party/crashpad/crashpad/util/process/process_memory_range.cc:75] read out of range
-fish: Job 1, '/nix/store/j4gqk1bm7qzw7m12wa1p…' terminated by signal SIGTRAP (Déroutement de suivi/point d'arrêt)
-```
+I am wondering if setting `preferLocalBuild` for these is worth it at all… I guess it can save a round‐trip transfer due to the shortcomings of the remote builder protocol. In general I am sceptical of these kinds of heuristic flags that seem to cause trouble for remote builds as often as they help them. (Though this one not as much as `allowSubstitutes`, which is such a poor idea that Nix has a feature specifically to ignore it, and which I believe we should just remove across the tree.)
+
+Edit: Well, no, actually, I don’t think it saves a round‐trip at all, it’s just a choice between uploading and downloading, right? When they’re symmetric it shouldn’t matter, and when they’re asymmetric download is pretty much invariably faster. So the only time you’d want `preferLocalBuild` on fetchers seems to be when you have a connection with fast upload but are using a remote builder that has slow upload. I’d much more often expect the reverse.
