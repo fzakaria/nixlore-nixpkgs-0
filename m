@@ -1,15 +1,19 @@
-From: "no1melman" <no1melman@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt6801: kernel build errors in 6.17.5
-Date: Fri, 31 Oct 2025 15:22:51 +0000
-Message-ID: <457272.c3473574514@nixpkgs.nixlore.dev>
-In-Reply-To: <457272@nixpkgs.nixlore.dev>
-References: <457272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: 5.0.8 -> 5.0.9
+Date: Fri, 31 Oct 2025 15:23:00 +0000
+Message-ID: <457141.r3404799612@nixpkgs.nixlore.dev>
+In-Reply-To: <457141@nixpkgs.nixlore.dev>
+References: <457141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457272#issuecomment-3473574514
-X-GitHub-Login: no1melman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457141#pullrequestreview-3404799612
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has happened before with #430466
+Approved.
+
+Slurm failure is unrelated. Slurm tests works after rebase to latest master.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
