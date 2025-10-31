@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs/npm: nodejs's util.h shadows util.h from the macOS sdk (breaks node-pty)
-Date: Fri, 31 Oct 2025 22:15:54 +0000
-Message-ID: <457238.c3475053668@nixpkgs.nixlore.dev>
-In-Reply-To: <457238@nixpkgs.nixlore.dev>
-References: <457238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-auth-oauthlib: 1.2.2 -> 1.2.3
+Date: Fri, 31 Oct 2025 22:16:11 +0000
+Message-ID: <457321.merged.1761948971@nixpkgs.nixlore.dev>
+In-Reply-To: <457321@nixpkgs.nixlore.dev>
+References: <457321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457238#issuecomment-3475053668
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457321
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder what non-Nix node-gyp builds do to not run into this, argh.
+Merged into master as 09b6436a989c19fd00dbc4df5919676b01b33a5b.
