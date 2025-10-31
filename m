@@ -1,15 +1,32 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mateowoetam" <mateowoetam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 141.0.7390.122 -> 142.0.7444.59
-Date: Fri, 31 Oct 2025 01:49:25 +0000
-Message-ID: <457134.merged.1761875365@nixpkgs.nixlore.dev>
-In-Reply-To: <457134@nixpkgs.nixlore.dev>
-References: <457134@nixpkgs.nixlore.dev>
+Subject: Request: Calamares FileSystemType Chooser
+Date: Fri, 31 Oct 2025 01:49:51 +0000
+Message-ID: <457135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457134
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457135
+X-GitHub-Login: mateowoetam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd7c6b09fc470be8a780bb2d966146e69cf1a1ec.
+I'd like to propose that the Calamares installer allows users to choose the file system type without having to go for the 'Manual Partitioning' option. This would make it easier for users to install NixOS with other file systems other than ext4.
+I propose something like this:
+
+https://github.com/user-attachments/assets/c8f54934-58fe-4c58-962f-6d375d8d6cc7
+
+I mainly want to be able to choose btrfs on the installer without having to go into the manual partitioning just to do that. Also, if you do decide to add btrfs I would appreciate it if it did the file system with subvolumes.
+
+@vlinkz
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457135
