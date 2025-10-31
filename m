@@ -1,15 +1,15 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/82] rPackages.tomledit: fix build (#457914)
-Date: Fri, 31 Oct 2025 23:06:07 +0000
-Message-ID: <457385.patch.a5481fcaaa13@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/82] rPackages.h3o: fix build (#457917)
+Date: Fri, 31 Oct 2025 23:06:08 +0000
+Message-ID: <457385.patch.097f64c6cdd9@nixpkgs.nixlore.dev>
 In-Reply-To: <457385@nixpkgs.nixlore.dev>
 References: <457385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457385/commits/a5481fcaaa138c9037a149754932b92a035e8d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457385/commits/097f64c6cdd94771d582b9ecbb083c6dfea798cf
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a5481fcaaa138c9037a149754932b92a035e8d1b is a merge and has no patch of its own.]
+[nixlore: commit 097f64c6cdd94771d582b9ecbb083c6dfea798cf is a merge and has no patch of its own.]
