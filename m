@@ -1,15 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.50.0 -> 0.53.0
-Date: Fri, 31 Oct 2025 10:01:00 +0000
-Message-ID: <457192.merged.1761904860@nixpkgs.nixlore.dev>
-In-Reply-To: <457192@nixpkgs.nixlore.dev>
-References: <457192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-container-registry: set `meta.mainProgram`
+Date: Fri, 31 Oct 2025 10:01:29 +0000
+Message-ID: <457199.r3403447433@nixpkgs.nixlore.dev>
+In-Reply-To: <457199@nixpkgs.nixlore.dev>
+References: <457199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457192
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457199#pullrequestreview-3403447433
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 800e9bbd2979fefbf9088ee4f90747d095a39300.
+Approved.
+
+For now merging this one, but introducing this level of breakage probably isn't a good idea at this time in the release cycle.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
