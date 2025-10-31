@@ -1,32 +1,20 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "Bricklou" <Bricklou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] xla: update deps hash for bazel_7 7.7.2
-Date: Fri, 31 Oct 2025 18:53:41 +0000
-Message-ID: <457326.patch.0db71539f9af@nixpkgs.nixlore.dev>
-In-Reply-To: <457326@nixpkgs.nixlore.dev>
-References: <457326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.99 -> 142.0.3595.53
+Date: Fri, 31 Oct 2025 18:55:30 +0000
+Message-ID: <457310.c3474484568@nixpkgs.nixlore.dev>
+In-Reply-To: <457310@nixpkgs.nixlore.dev>
+References: <457310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457326/commits/0db71539f9af001edc32ab1e1ff9ae15a6e25e7a
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457310#issuecomment-3474484568
+X-GitHub-Login: Bricklou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/xl/xla/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I am unable to reproduce, can you give more details? Do you use work account sync?
 
-diff --git a/pkgs/by-name/xl/xla/package.nix b/pkgs/by-name/xl/xla/package.nix
-index be6613dc87a7..d3cf842d2009 100644
---- a/pkgs/by-name/xl/xla/package.nix
-+++ b/pkgs/by-name/xl/xla/package.nix
-@@ -291,7 +291,7 @@ in
- 
-     sha256 =
-       {
--        cpu.x86_64-linux = "sha256-wbLvzCLpFw4+QF86zIBroAeFrwqUTe31aJV7tcjhSZE=";
-+        cpu.x86_64-linux = "sha256-txFSc68BkaHhF71IFs5ZTUnuedwH1uD0LYVdP43XeuQ=";
-         # This hash covers the selected manifests, not cudaCapabilities. Alternate
-         # manifests need a caller-supplied deps outputHash/outputHashAlgo override.
-         cuda.x86_64-linux = cudaHash;
+I just retried after putting my computer to sleep, and it now works without any issue. :thinking: 
+Obviously, i can't reproduce any more.
+
+Just to give more context, i have the habit to run my tests either with my normal user data dir, or with `--user-data-dir$(mktemp -d)`, and both crashed with the same error.
