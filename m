@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracefilegen: fix build with cmake4
-Date: Fri, 31 Oct 2025 10:08:27 +0000
-Message-ID: <453913.merged.1761905307@nixpkgs.nixlore.dev>
-In-Reply-To: <453913@nixpkgs.nixlore.dev>
-References: <453913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22: 22.20.0 -> 22.21.1
+Date: Fri, 31 Oct 2025 12:31:37 +0000
+Message-ID: <454030.c3472899697@nixpkgs.nixlore.dev>
+In-Reply-To: <454030@nixpkgs.nixlore.dev>
+References: <454030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453913
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454030#issuecomment-3472899697
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3886d6b6f6ed7a4639767134fde9674ea9e08d05.
+Hi @aduh95, I am trying to find nodejs_22 on unstable but can't seem to see it on nix search: https://search.nixos.org/packages?channel=unstable&query=nodejs_22
+
+Has the package been removed from unstable? Or does it go by another name?
