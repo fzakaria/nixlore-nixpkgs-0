@@ -1,27 +1,15 @@
 From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postgresql: expose callPackage
-Date: Fri, 31 Oct 2025 10:35:29 +0000
-Message-ID: <457116.rc2480956648@nixpkgs.nixlore.dev>
-In-Reply-To: <457116.rc2480749757@nixpkgs.nixlore.dev>
-References: <457116@nixpkgs.nixlore.dev> <457116.rc2480749757@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 10:36:01 +0000
+Message-ID: <457116.c3472418692@nixpkgs.nixlore.dev>
+In-Reply-To: <457116@nixpkgs.nixlore.dev>
+References: <457116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457116#discussion_r2480956648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457116#issuecomment-3472418692
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-> @@ -354,6 +354,59 @@ self: super: {
-> [...]
->  ```
->  
-> +You can add a custom postgresql extension to an environment by calling `postgresqlPackages.callPackage` on the derivation.
-> +In addition to the correct postgresql package, `callPackage` will provide additional functions to build those extensions:
-> +
-> +- `postgresqlBuildExtension`, extending `mkDerivation` for C and sql extensions
-> +- `buildPgrxExtension`, extending `mkDerivation`q for pgrx (rust) extensions
-> +- `postgresqlTestExtension`, an helper to test these extensions on a postgresql instance.
-
-Sorry, I forgot that people in nixpkgs tends to review as soon as a push is made. I should push less often. This is fixed now.
+Updated. At the end, I wrote *more* doc to try and make things clearer.
