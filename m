@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {electron-source.electron_39,electron_39-bin,electron-chromedriver_39}: init at 39.0.0
-Date: Fri, 31 Oct 2025 07:49:23 +0000
-Message-ID: <456415.c3471671747@nixpkgs.nixlore.dev>
-In-Reply-To: <456415@nixpkgs.nixlore.dev>
-References: <456415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhythia: init at 0-oct31-2024
+Date: Fri, 31 Oct 2025 08:20:01 +0000
+Message-ID: <456538.c3471793754@nixpkgs.nixlore.dev>
+In-Reply-To: <456538@nixpkgs.nixlore.dev>
+References: <456538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456415#issuecomment-3471671747
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456538#issuecomment-3471793754
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also not sure whether it needs to be in the same PR, but we should look into removing electron_36 as it's EOL...
+> One thing though, the rhythia developers put a bunch of binary blobs into their repository (like the discord game sdk, which is AFAIK not free software), so should this be `allowUnfree`?
+
+You're right about this, I've fixed now. Thanks :)
