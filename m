@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reuse: 6.1.2 -> 6.2.0
-Date: Fri, 31 Oct 2025 14:30:10 +0000
-Message-ID: <457260.patch.688db3bd68c9@nixpkgs.nixlore.dev>
-In-Reply-To: <457260@nixpkgs.nixlore.dev>
-References: <457260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorscan: Remove -Werror to fix darwin builds
+Date: Fri, 31 Oct 2025 14:30:32 +0000
+Message-ID: <457251.r3404576576@nixpkgs.nixlore.dev>
+In-Reply-To: <457251@nixpkgs.nixlore.dev>
+References: <457251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457260/commits/688db3bd68c965ed3741274519fa035474e1fcd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457251#pullrequestreview-3404576576
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/reuse/default.nix b/pkgs/development/python-modules/reuse/default.nix
-index 1d1bcb8be32a..88457b0cd273 100644
---- a/pkgs/development/python-modules/reuse/default.nix
-+++ b/pkgs/development/python-modules/reuse/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "reuse";
--  version = "6.1.2";
-+  version = "6.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fsfe";
-     repo = "reuse-tool";
-     tag = "v${version}";
--    hash = "sha256-vWBM8bvzsMAT8ONmdx3qy00SPySLsBBXPOd3sgQs/ig=";
-+    hash = "sha256-J49RIt7MxnsMJqJAaGvYgUzXMHAT9/frMmrkhWXe5tQ=";
-   };
- 
-   outputs = [
+Reviewed-by: vlaci <vlaci@users.noreply.github.com>
