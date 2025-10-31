@@ -1,42 +1,88 @@
-From: "Frank Moda" <fmoda3@mac.com>
+From: "wetisobe" <wetisobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebridge: 1.11.0 -> 1.11.1
-Date: Fri, 31 Oct 2025 14:18:40 +0000
-Message-ID: <457255.patch.dccb65455139@nixpkgs.nixlore.dev>
-In-Reply-To: <457255@nixpkgs.nixlore.dev>
-References: <457255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-drivers: 4.16.0 -> 4.17.0
+Date: Fri, 31 Oct 2025 14:22:11 +0000
+Message-ID: <457250.c3473318567@nixpkgs.nixlore.dev>
+In-Reply-To: <457250@nixpkgs.nixlore.dev>
+References: <457250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457255/commits/dccb654551395f4ed32b1759affb716ec1dd4756
-X-GitHub-Login: fmoda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457250#issuecomment-3473318567
+X-GitHub-Login: wetisobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homebridge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/homebridge/package.nix b/pkgs/by-name/ho/homebridge/package.nix
-index 950cc87a715c..c57be458bbf2 100644
---- a/pkgs/by-name/ho/homebridge/package.nix
-+++ b/pkgs/by-name/ho/homebridge/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "homebridge";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "homebridge";
-     repo = "homebridge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-95wd3pVumz/KGZNjOHrSOUtI4vipeHRWK7D8e9Nzpyo=";
-+    hash = "sha256-E21HowCRD78MZW3+um6vN5/NLncF/bt9v/Tw+RYe5xM=";
-   };
- 
--  npmDepsHash = "sha256-fcahrKJXvEMosLbcZY6x/hklmAy4Dyf65xNfFPa4OpU=";
-+  npmDepsHash = "sha256-Da64zHwvX0W1viNhy4afr60onlWqbizaVox9Un6c65Y=";
- 
-   # Homebridge's clean phase attempts to install rimraf directly, which fails in nix builds
-   # rimraf is already in the declared dependencies, so we just don't need to do it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457250`
+Commit: `12012c345a1cc18c34f552de0e072346a113a5aa`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- linuxKernel.packages.linux_5_10.tuxedo-drivers
+- linuxKernel.packages.linux_5_15.tuxedo-drivers
+
+  :white_check_mark: 9 packages built:
+
+- linuxKernel.packages.linux_6_1.tuxedo-drivers
+- linuxPackages.tuxedo-drivers (linuxKernel.packages.linux_6_12.tuxedo-drivers)
+- linuxKernel.packages.linux_hardened.tuxedo-drivers (linuxKernel.packages.linux_6_12_hardened.tuxedo-drivers)
+- linuxPackages_latest.tuxedo-drivers (linuxKernel.packages.linux_6_17.tuxedo-drivers)
+- linuxKernel.packages.linux_6_6.tuxedo-drivers
+- linuxPackages_lqx.tuxedo-drivers (linuxKernel.packages.linux_lqx.tuxedo-drivers)
+- linuxPackages_xanmod.tuxedo-drivers (linuxKernel.packages.linux_xanmod.tuxedo-drivers)
+- linuxPackages_xanmod_latest.tuxedo-drivers (linuxKernel.packages.linux_xanmod_latest.tuxedo-drivers, linuxPackages_xanmod_stable.tuxedo-drivers)
+- linuxPackages_zen.tuxedo-drivers (linuxKernel.packages.linux_zen.tuxedo-drivers)
+
+---
+
+Error logs: `x86_64-linux`
+
+linuxKernel.packages.linux_5_10.tuxedo-drivers
+<pre>/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c: In function &#x27;tuxedo_nb05_power_profiles_probe&#x27;:
+/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c:331:9: warning: ISO C90 forbids mixed declarations and code [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wdeclaration-after-statement-Wdeclaration-after-statement8;;]
+  331 |         const struct platform_device_info pinfo = {
+      |         ^~~~~
+/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c: In function &#x27;tuxedo_nb05_power_profiles_remove&#x27;:
+/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c:360:9: error: implicit declaration of function &#x27;timer_delete&#x27;; did you mean &#x27;timer_reduce&#x27;? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Werror=implicit-function-declaration8;;]
+  360 |         timer_delete(&amp;profile_changed_timer);
+      |         ^~~~~~~~~~~~
+      |         timer_reduce
+/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c:361:9: warning: ISO C90 forbids mixed declarations and code [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wdeclaration-after-statement-Wdeclaration-after-statement8;;]
+  361 |         struct driver_data_t *driver_data = dev_get_drvdata(&amp;wdev-&gt;dev);
+      |         ^~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [/nix/store/gpw8mq9c00lfk5hl56czqkpb99f0krqs-linux-5.10.246-dev/lib/modules/5.10.246/source/scripts/Makefile.build:286: /build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.o] Error 1
+make[4]: *** [/nix/store/gpw8mq9c00lfk5hl56czqkpb99f0krqs-linux-5.10.246-dev/lib/modules/5.10.246/source/scripts/Makefile.build:503: /build/source/src/tuxedo_nb05] Error 2
+make[3]: *** [/nix/store/gpw8mq9c00lfk5hl56czqkpb99f0krqs-linux-5.10.246-dev/lib/modules/5.10.246/source/scripts/Makefile.build:503: /build/source/src] Error 2
+make[2]: *** [/nix/store/gpw8mq9c00lfk5hl56czqkpb99f0krqs-linux-5.10.246-dev/lib/modules/5.10.246/source/Makefile:1851: /build/source] Error 2
+make[1]: *** [/nix/store/gpw8mq9c00lfk5hl56czqkpb99f0krqs-linux-5.10.246-dev/lib/modules/5.10.246/source/Makefile:192: __sub-make] Error 2
+make[1]: Leaving directory &#x27;/nix/store/gpw8mq9c00lfk5hl56czqkpb99f0krqs-linux-5.10.246-dev/lib/modules/5.10.246/build&#x27;
+make: *** [Makefile:29: all] Error 2</pre>
+
+linuxKernel.packages.linux_5_15.tuxedo-drivers
+<pre>      |         ^~~
+/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c: In function &#x27;tuxedo_nb05_power_profiles_probe&#x27;:
+/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c:331:9: warning: ISO C90 forbids mixed declarations and code [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wdeclaration-after-statement-Wdeclaration-after-statement8;;]
+  331 |         const struct platform_device_info pinfo = {
+      |         ^~~~~
+/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c: In function &#x27;tuxedo_nb05_power_profiles_remove&#x27;:
+/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c:360:9: error: implicit declaration of function &#x27;timer_delete&#x27;; did you mean &#x27;timer_reduce&#x27;? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Werror=implicit-function-declaration8;;]
+  360 |         timer_delete(&amp;profile_changed_timer);
+      |         ^~~~~~~~~~~~
+      |         timer_reduce
+/build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c:361:9: warning: ISO C90 forbids mixed declarations and code [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wdeclaration-after-statement-Wdeclaration-after-statement8;;]
+  361 |         struct driver_data_t *driver_data = dev_get_drvdata(&amp;wdev-&gt;dev);
+      |         ^~~~~~
+cc1: some warnings being treated as errors
+make[4]: *** [/nix/store/wdh6zvrps55j5iskb9v6kzfkklk2bfds-linux-5.15.196-dev/lib/modules/5.15.196/source/scripts/Makefile.build:289: /build/source/src/tuxedo_nb05/tuxedo_nb05_power_profiles.o] Error 1
+make[3]: *** [/nix/store/wdh6zvrps55j5iskb9v6kzfkklk2bfds-linux-5.15.196-dev/lib/modules/5.15.196/source/scripts/Makefile.build:552: /build/source/src/tuxedo_nb05] Error 2
+make[2]: *** [/nix/store/wdh6zvrps55j5iskb9v6kzfkklk2bfds-linux-5.15.196-dev/lib/modules/5.15.196/source/scripts/Makefile.build:552: /build/source/src] Error 2
+make[1]: *** [/nix/store/wdh6zvrps55j5iskb9v6kzfkklk2bfds-linux-5.15.196-dev/lib/modules/5.15.196/source/Makefile:1926: /build/source] Error 2
+make[1]: Leaving directory &#x27;/nix/store/wdh6zvrps55j5iskb9v6kzfkklk2bfds-linux-5.15.196-dev/lib/modules/5.15.196/build&#x27;
+make: *** [Makefile:29: all] Error 2</pre>
