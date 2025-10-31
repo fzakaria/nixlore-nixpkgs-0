@@ -1,12 +1,12 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/82] rPackages.GRAB: add missing dep
-Date: Fri, 31 Oct 2025 23:05:54 +0000
-Message-ID: <457385.patch.5f62559abafb@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/82] rPackages.iClick: fix build
+Date: Fri, 31 Oct 2025 23:05:55 +0000
+Message-ID: <457385.patch.a27b7c2e8a56@nixpkgs.nixlore.dev>
 In-Reply-To: <457385@nixpkgs.nixlore.dev>
 References: <457385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457385/commits/5f62559abafbc8686e6e66393975af93138fb44d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457385/commits/a27b7c2e8a56b9bdc1b8c7dd26dcc8e3a1f11c60
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index e9f7fd443a7b..0b923a66c7b9 100644
+index e9f7fd443a7b..29d6799830b7 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1126,6 +1126,7 @@ let
-       fftw.dev
-       pkg-config
-     ];
-+    GRAB = [ pkgs.zlib.dev ];
-     jqr = [ pkgs.jq.out ];
-     kza = [ pkgs.pkg-config ];
-     igraph = with pkgs; [
+@@ -1531,6 +1531,7 @@ let
+     "gWidgets2tcltk"
+     "HiveR"
+     "ic50"
++    "iClick"
+     "iDynoR"
+     "iplots"
+     "likeLTD"
