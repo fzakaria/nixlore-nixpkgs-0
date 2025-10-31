@@ -1,15 +1,16 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Arbitary Code execution in Keras load_model()
-Date: Fri, 31 Oct 2025 00:31:39 +0000
-Message-ID: <457019.closed.1761870699@nixpkgs.nixlore.dev>
-In-Reply-To: <457019@nixpkgs.nixlore.dev>
-References: <457019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.17.2 -> 6.17.6
+Date: Fri, 31 Oct 2025 00:31:45 +0000
+Message-ID: <457051.c3470823404@nixpkgs.nixlore.dev>
+In-Reply-To: <457051@nixpkgs.nixlore.dev>
+References: <457051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457019
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457051#issuecomment-3470823404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.05`:
+- #457129
