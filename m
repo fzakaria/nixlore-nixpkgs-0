@@ -1,12 +1,12 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/82] rPackages.rbm25: fix build
-Date: Fri, 31 Oct 2025 23:06:18 +0000
-Message-ID: <457385.patch.33b22315cb2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/82] rPackages.socradata: fix build
+Date: Fri, 31 Oct 2025 23:06:19 +0000
+Message-ID: <457385.patch.4b9081ef79de@nixpkgs.nixlore.dev>
 In-Reply-To: <457385@nixpkgs.nixlore.dev>
 References: <457385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457385/commits/33b22315cb2c03728c528d1d5889353d326d2db7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457385/commits/4b9081ef79de6b56d70ca8a46f7f5e630298b8c6
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +17,25 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index c0c443f4fcc2..2e93880f32cf 100644
+index 2e93880f32cf..dd8345c41677 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -697,6 +697,10 @@ let
-     RAppArmor = [ pkgs.libapparmor ];
-     rapportools = [ pkgs.which ];
-     rapport = [ pkgs.which ];
-+    rbm25 = with pkgs; [
+@@ -855,6 +855,10 @@ let
+       cargo
+       rustc
+     ];
++    socratadata = with pkgs; [
 +      cargo
 +      rustc
 +    ];
-     rcdd = [ pkgs.gmp.dev ];
-     RcppCNPy = [ pkgs.zlib.dev ];
-     RcppGSL = [ pkgs.gsl ];
-@@ -1963,6 +1967,10 @@ let
-       '';
+     strawr = with pkgs; [ curl.dev ];
+     string2path = [ pkgs.cargo ];
+     terra = with pkgs; [
+@@ -1971,6 +1975,10 @@ let
+       postPatch = "patchShebangs configure";
      });
  
-+    rbm25 = old.rbm25.overrideAttrs (attrs: {
++    socratadata = old.socratadata.overrideAttrs (attrs: {
 +      postPatch = "patchShebangs configure";
 +    });
 +
