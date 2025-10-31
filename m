@@ -1,15 +1,17 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 25.9.4.58-stable -> 25.8.11.66-lts
-Date: Fri, 31 Oct 2025 15:47:03 +0000
-Message-ID: <456835.closed.1761925623@nixpkgs.nixlore.dev>
-In-Reply-To: <456835@nixpkgs.nixlore.dev>
-References: <456835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethersync: 0.8.0 -> teamtype: 0.9.0; update editor plugins
+Date: Fri, 31 Oct 2025 15:47:26 +0000
+Message-ID: <456770.rc2481889058@nixpkgs.nixlore.dev>
+In-Reply-To: <456770.rc2481414970@nixpkgs.nixlore.dev>
+References: <456770@nixpkgs.nixlore.dev> <456770.rc2481414970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456835
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456770#discussion_r2481889058
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix
+
+I am not seeing it, I renamed the file, no?
