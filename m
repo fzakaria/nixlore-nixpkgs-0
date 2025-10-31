@@ -1,27 +1,53 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: 12.1 -> 13
-Date: Fri, 31 Oct 2025 13:24:18 +0000
-Message-ID: <457234.rc2481408537@nixpkgs.nixlore.dev>
-In-Reply-To: <457234.patch.81b673c8d1d3@nixpkgs.nixlore.dev>
-References: <457234@nixpkgs.nixlore.dev> <457234.patch.81b673c8d1d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.super-collections: 0.5.4 -> 0.6.2
+Date: Fri, 31 Oct 2025 13:29:39 +0000
+Message-ID: <457242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457234#discussion_r2481408537
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457242
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/fractal/package.nix b/pkgs/by-name/fr/fractal/package.nix
-> @@ -55,16 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  '';
-> -
-> -  # Dirty approach to add patches after cargoSetupPostUnpackHook
-> -  # We should eventually use a cargo vendor patch hook instead
-> -  preConfigure = ''
-> -    pushd ../$(stripHash $cargoDeps)/glycin-2.*
-> -      patch -p3 < ${libglycin.passthru.glycinPathsPatch}
-> -    popd
+## Things done
 
-This shouldn't be necessary anymore as the store path is upstream: https://gitlab.gnome.org/GNOME/glycin/-/blob/2.0.4/glycin/src/sandbox.rs?ref_type=tags#L293-296
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457242
+base-commit: 312a22c734c18ba4575a5bf5ff7a694f6eaaac2a
