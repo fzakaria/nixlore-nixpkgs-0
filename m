@@ -1,27 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.76.0 -> 7.77.1
-Date: Fri, 31 Oct 2025 10:08:43 +0000
-Message-ID: <457111.c3472283939@nixpkgs.nixlore.dev>
-In-Reply-To: <457111@nixpkgs.nixlore.dev>
-References: <457111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-container-registry: set `meta.mainProgram`
+Date: Fri, 31 Oct 2025 10:08:45 +0000
+Message-ID: <457199.merged.1761905325@nixpkgs.nixlore.dev>
+In-Reply-To: <457199@nixpkgs.nixlore.dev>
+References: <457199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457111#issuecomment-3472283939
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457199
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457111`
-Commit: `09bc9da94bb3e7b9000ffb366943b8a53c12a852`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
+Merged into master as d7abb69a9f56a02bc1ab8b8a689b7c967a8a48ee.
