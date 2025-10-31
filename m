@@ -1,15 +1,17 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beeper: 4.1.253 -> 4.1.289 and fix beeper appimage url
-Date: Fri, 31 Oct 2025 22:41:44 +0000
-Message-ID: <454724.c3475095874@nixpkgs.nixlore.dev>
-In-Reply-To: <454724@nixpkgs.nixlore.dev>
-References: <454724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splitcode: 0.31.3 -> 0.31.4
+Date: Fri, 31 Oct 2025 22:53:54 +0000
+Message-ID: <454808.r3406447348@nixpkgs.nixlore.dev>
+In-Reply-To: <454808@nixpkgs.nixlore.dev>
+References: <454808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454724#issuecomment-3475095874
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454808#pullrequestreview-3406447348
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! I will let the update script pick up the next cycle
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
