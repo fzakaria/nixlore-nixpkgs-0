@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.140.0 -> 1.141.0
-Date: Fri, 31 Oct 2025 06:07:20 +0000
-Message-ID: <456959.c3471463337@nixpkgs.nixlore.dev>
-In-Reply-To: <456959@nixpkgs.nixlore.dev>
-References: <456959@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wayqt
+Date: Fri, 31 Oct 2025 06:35:36 +0000
+Message-ID: <457004.c3471516969@nixpkgs.nixlore.dev>
+In-Reply-To: <457004@nixpkgs.nixlore.dev>
+References: <457004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456959#issuecomment-3471463337
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457004#issuecomment-3471516969
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #457169
+duplicate of #455827
