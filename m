@@ -1,21 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.5 -> 0.9.6
-Date: Fri, 31 Oct 2025 00:40:05 +0000
-Message-ID: <456974.c3470844649@nixpkgs.nixlore.dev>
-In-Reply-To: <456974@nixpkgs.nixlore.dev>
-References: <456974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.attrsets.getOutput: return package as-is when output is missing
+Date: Fri, 31 Oct 2025 00:51:07 +0000
+Message-ID: <456905.c3470872921@nixpkgs.nixlore.dev>
+In-Reply-To: <456905@nixpkgs.nixlore.dev>
+References: <456905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456974#issuecomment-3470844649
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456905#issuecomment-3470872921
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Diff LGTM. Why's uv suddenly a major rebuild, due to uv-build?
-> 
-> IIRC, it's because it is a dependency of all `home-assistant` tests...
-
-That's at most 1k of your [10k+](https://github.com/NixOS/nixpkgs/actions/runs/18942828809) rebuilds, so I'm doubtful of that statement.
-
-The uv-build pep517 builder is simply becoming more prominent. The likely culprit is `python3Packages.cryptography`.
+This seems like another breaking change we ought not land at this stage in the release? Is this required for the CUDA update?
