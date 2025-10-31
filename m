@@ -1,44 +1,29 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.50.0 -> 0.53.0
-Date: Fri, 31 Oct 2025 09:15:52 +0000
-Message-ID: <457192.patch.cab1853414d6@nixpkgs.nixlore.dev>
-In-Reply-To: <457192@nixpkgs.nixlore.dev>
-References: <457192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs: pass `lib` to config function
+Date: Fri, 31 Oct 2025 09:28:36 +0000
+Message-ID: <457120.c3472104264@nixpkgs.nixlore.dev>
+In-Reply-To: <457120@nixpkgs.nixlore.dev>
+References: <457120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457192/commits/cab1853414d6de3ee962e2c4ef7f0f7a88a62783
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457120#issuecomment-3472104264
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Evaluating that pkgs argument requires computing the Nixpkgs fixpoint, which requires checking whether the derivations used in the Nixpkgs bootstrap have valid licenses.
+> 
+> Do you know where that happens specifically? I've got a suspicion that the infinite recursion is caused by the fact that attribute sets are strict in their keys and somewhere along the way during bootstrapping the presence or absence of a value depends on something that it shouldn't.
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 3be9b3d74537..32896d0b6a1b 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -14,18 +14,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.50.0";
-+  version = "0.53.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-8qNQ92VV0aog3USzeAMqWXws7kaQ//6/A/M85USTTXY=";
-+    hash = "sha256-sDL7gpq73RyyTgi97sxWDq6mhqQiYLyvSN76H8Pp3Uk=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-T6Zt5U2aCJWflwKzTbJXwK+BeE7L6IP4WAmISitrpRg=";
-+  cargoHash = "sha256-EXDvcCY1l2C/IVJLQtou11Lmcsrn8SBGCo8DexEjpbg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+I think it's more fundamental and difficult to fix than that :(
+
+Evaluating `pkgs` starts here: https://github.com/NixOS/nixpkgs/blob/08dacfca559e1d7da38f3cf05f1f45ee9bfd213c/pkgs/top-level/default.nix#L169-L182
+
+Based on the `--show-stack` output when I hit the recursion error, the package evaluation that is getting its licensed checked and triggering the infinite recursion is this one – checking binutils from stage1 of the bootstrap at the start of stage2.
+
+https://github.com/NixOS/nixpkgs/blob/08dacfca559e1d7da38f3cf05f1f45ee9bfd213c/pkgs/stdenv/linux/default.nix#L380
+
+I agree evaluating the keys in `pkgs` is the problem. I imagine having things set up so that we can work out all the names in `pkgs` without evaluating the bootstrap cycle would be very difficult to achieve, and I think it's correct that we check the licenses when evaluating the bootstrap cycle.
+
+I have the impression the reason NixOS modules get passed `lib` as well as `pkgs` is for essentially this same reason: the `lib` that gets passed is one that doesn't require the Nixpkgs bootstrap being evaluated. And therefore I strongly expect there's no fix here that just skips evaluating something that doesn't need to be evaluated.
