@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: 1.0-unstable-2025-10-27 -> 1.0-unstable-2025-10-30
-Date: Fri, 31 Oct 2025 19:44:47 +0000
-Message-ID: <457317.r3405899670@nixpkgs.nixlore.dev>
-In-Reply-To: <457317@nixpkgs.nixlore.dev>
-References: <457317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.215.0 -> 0.216.0
+Date: Fri, 31 Oct 2025 19:45:06 +0000
+Message-ID: <457131.merged.1761939906@nixpkgs.nixlore.dev>
+In-Reply-To: <457131@nixpkgs.nixlore.dev>
+References: <457131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457317#pullrequestreview-3405899670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457131
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 40d67b228e20e45da9e27ed23ded2f53e8cbd484.
