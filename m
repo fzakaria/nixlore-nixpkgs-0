@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
-Date: Fri, 31 Oct 2025 02:21:45 +0000
-Message-ID: <437723.rc2479980519@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 02:52:09 +0000
+Message-ID: <437723.rc2480011282@nixpkgs.nixlore.dev>
 In-Reply-To: <437723.rc2479885892@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev> <437723.rc2479885892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#discussion_r2479980519
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#discussion_r2480011282
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  allowlist = config.allowlistedLicenses;
 > +  blocklist = config.blocklistedLicenses;
 
-> reintroduce it after branch off
-
-With an `mkRenamedOption` for `{black,white}listedLicenses`
+In hindsight, I should have used `mkRenamedOption`. I did not do so because they are undocumented attributes.
