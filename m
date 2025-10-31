@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ionide.ionide-fsharp: 7.28.1 -> 7.28.3
-Date: Fri, 31 Oct 2025 15:59:06 +0000
-Message-ID: <457215.merged.1761926346@nixpkgs.nixlore.dev>
-In-Reply-To: <457215@nixpkgs.nixlore.dev>
-References: <457215@nixpkgs.nixlore.dev>
+Subject: Re: nodejs/npm: nodejs's util.h shadows util.h from the macOS sdk (breaks node-pty)
+Date: Fri, 31 Oct 2025 15:59:24 +0000
+Message-ID: <457238.c3473754755@nixpkgs.nixlore.dev>
+In-Reply-To: <457238@nixpkgs.nixlore.dev>
+References: <457238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457215
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457238#issuecomment-3473754755
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36912139c13fea43ea97164a4e1799a7fb425adf.
+Yes. but those patches can be removed with this trick and than it's less custom code. It's also not clear to me what the side-effect of this patch is.
