@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MXfive" <MXfive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.benqprojector: 0.1.8 -> 0.1.9
-Date: Thu, 30 Oct 2025 20:01:26 +0000
-Message-ID: <453077.closed.1761854486@nixpkgs.nixlore.dev>
-In-Reply-To: <453077@nixpkgs.nixlore.dev>
-References: <453077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2025-10-05 -> 0-unstable-2025-10-14
+Date: Fri, 31 Oct 2025 10:34:10 +0000
+Message-ID: <453067.c3472410347@nixpkgs.nixlore.dev>
+In-Reply-To: <453067@nixpkgs.nixlore.dev>
+References: <453067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453077
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453067#issuecomment-3472410347
+X-GitHub-Login: MXfive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000 @mimame Would you like help maintaining this package?  Happy to help test and review these.  This one here I already built and run on Darwin arm64 and Linux amd64, working fine FYI.
