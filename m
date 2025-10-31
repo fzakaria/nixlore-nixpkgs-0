@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "encodeous" <encodeous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cameractrls: 0.6.7 -> 0.6.8
-Date: Fri, 31 Oct 2025 01:31:49 +0000
-Message-ID: <454854.merged.1761874309@nixpkgs.nixlore.dev>
-In-Reply-To: <454854@nixpkgs.nixlore.dev>
-References: <454854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nylon-wg: init
+Date: Fri, 31 Oct 2025 02:05:07 +0000
+Message-ID: <454600.c3471008330@nixpkgs.nixlore.dev>
+In-Reply-To: <454600@nixpkgs.nixlore.dev>
+References: <454600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454854
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454600#issuecomment-3471008330
+X-GitHub-Login: encodeous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b976292fb39a449bcf410219e4cf0aa05a8b4d04.
+@Smephite just came across this. I'm not a nix user, but this is awesome! Let me know if you need any assistance.
