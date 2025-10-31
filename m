@@ -1,20 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.monai-deploy: mark broken
-Date: Fri, 31 Oct 2025 03:37:37 +0000
-Message-ID: <456849.c3471193253@nixpkgs.nixlore.dev>
-In-Reply-To: <456849@nixpkgs.nixlore.dev>
-References: <456849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakehttp: init at 0.9.18
+Date: Fri, 31 Oct 2025 04:24:09 +0000
+Message-ID: <457016.rc2480130305@nixpkgs.nixlore.dev>
+In-Reply-To: <457016.rc2479971212@nixpkgs.nixlore.dev>
+References: <457016@nixpkgs.nixlore.dev> <457016.rc2479971212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456849#issuecomment-3471193253
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457016#discussion_r2480130305
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fa/fakehttp/package.nix b/pkgs/by-name/fa/fakehttp/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  installFlags = [ "PREFIX=$(out)" ];
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  doInstallCheck = true;
+> +
+> +  passthru.passthru.updateScript = nix-update-script { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456849`
-Commit: `de7d5d6aa5ee2234cabf8a85b68430a788f34136`
+oh my...🤦sorry
