@@ -1,32 +1,35 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] libxlsxwriter: remove unneeded hardeningDisable
-Date: Fri, 31 Oct 2025 14:29:40 +0000
-Message-ID: <457259.patch.81c2fbdb78a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] libxlsxwriter: check pkg-config module version
+Date: Fri, 31 Oct 2025 14:29:41 +0000
+Message-ID: <457259.patch.945a5bf2bdb1@nixpkgs.nixlore.dev>
 In-Reply-To: <457259@nixpkgs.nixlore.dev>
 References: <457259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457259/commits/81c2fbdb78a912f5daa4e136a2c272eeb83e20ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457259/commits/945a5bf2bdb15ec02beb646f5d8d893550b5e82c
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxlsxwriter/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/li/libxlsxwriter/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/libxlsxwriter/package.nix b/pkgs/by-name/li/libxlsxwriter/package.nix
-index 45cae8187719..ed7d02343c0a 100644
+index ed7d02343c0a..5c3fab09b4fb 100644
 --- a/pkgs/by-name/li/libxlsxwriter/package.nix
 +++ b/pkgs/by-name/li/libxlsxwriter/package.nix
-@@ -49,9 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_TESTS" finalAttrs.doCheck)
+@@ -56,7 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
--  # TEST 428/429 worksheet:worksheet_table15 *** buffer overflow detected ***: terminated
--  hardeningDisable = [ "fortify3" ];
--
-   doCheck = true;
+   passthru = {
+-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      versionCheck = true;
++    };
++
+     updateScript = nix-update-script { };
+   };
  
-   nativeCheckInputs = [
