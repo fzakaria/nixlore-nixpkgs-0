@@ -1,42 +1,86 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/64] python3Packages.opower: 0.15.8 -> 0.15.9
-Date: Fri, 31 Oct 2025 22:50:21 +0000
-Message-ID: <457380.patch.065e6f3cd62a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/64] python3Packages.py-melissa-climate: 2.1.4 -> 3.0.2
+Date: Fri, 31 Oct 2025 22:50:22 +0000
+Message-ID: <457380.patch.b503f7297398@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/065e6f3cd62adf5f990ac9b68fcc365393fbb821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/b503f729739814c608c25ac6e7a7cf70f6e834ce
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tronikos/opower/compare/v0.15.8...v0.15.9
+Diff: https://github.com/kennedyshead/py-melissa-climate/compare/2.1.4...v3.0.2
 
-Changelog: https://github.com/tronikos/opower/releases/tag/v0.15.9
+Changelog: https://github.com/kennedyshead/py-melissa-climate/releases/tag/v3.0.0
+           https://github.com/kennedyshead/py-melissa-climate/releases/tag/v3.0.1
+           https://github.com/kennedyshead/py-melissa-climate/releases/tag/v3.0.2
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../py-melissa-climate/default.nix            | 27 +++++--------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 31cf3259a85c..e67ddad254fb 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/py-melissa-climate/default.nix b/pkgs/development/python-modules/py-melissa-climate/default.nix
+index dc66538400e2..f1167d2b04a4 100644
+--- a/pkgs/development/python-modules/py-melissa-climate/default.nix
++++ b/pkgs/development/python-modules/py-melissa-climate/default.nix
+@@ -4,52 +4,37 @@
+   fetchFromGitHub,
+   setuptools,
+   aiohttp,
+-  requests,
+-  requests-futures,
++  pytest-asyncio,
+   pytestCheckHook,
+-  mock,
+ }:
  
  buildPythonPackage rec {
-   pname = "opower";
--  version = "0.15.8";
-+  version = "0.15.9";
+   pname = "py-melissa-climate";
+-  version = "2.1.4";
++  version = "3.0.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tronikos";
-     repo = "opower";
-     tag = "v${version}";
--    hash = "sha256-JauglgXrzfznyst0UdG8KyAXyzjnUkK7TJVdGhp0PVk=";
-+    hash = "sha256-Hqn43KFmte3/zn+f35cxNSLjQ3f7ySPQSVWwMCeQ2Go=";
+     owner = "kennedyshead";
+     repo = "py-melissa-climate";
+-    tag = version;
+-    hash = "sha256-zYr+nKdO+lCLLYGSvY16MUs8TxbWcyaoQk9cwNQ704Y=";
++    tag = "v${version}";
++    hash = "sha256-VSKSa7K2fF6NMLN39HzkqK7/9vGHmmmPFw6mIiJNZ84=";
    };
  
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "setup_requires=['setuptools-markdown']," ""
+-  '';
+-
    build-system = [ setuptools ];
+ 
+   dependencies = [
+     aiohttp
+-    requests
+-    requests-futures
+   ];
+ 
+   nativeCheckInputs = [
+-    mock
++    pytest-asyncio
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    # Disable failing tests due to upstream bugs
+-    "test_have_connection"
+-    "test_send"
+-    "test_send_ok"
+-  ];
+-
+   pythonImportsCheck = [ "melissa" ];
+ 
+   meta = {
++    changelog = "https://github.com/kennedyshead/py-melissa-climate/releases/tag/${src.tag}";
+     description = "API wrapper for Melissa Climate";
+     homepage = "https://github.com/kennedyshead/py-melissa-climate";
+     license = lib.licenses.mit;
