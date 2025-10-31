@@ -1,19 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [25.05] Hardened Linux kernel updates 2025-10-28
-Date: Fri, 31 Oct 2025 13:17:05 +0000
-Message-ID: <456440.c3473052417@nixpkgs.nixlore.dev>
-In-Reply-To: <456440@nixpkgs.nixlore.dev>
-References: <456440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.willow: 1.11.0 -> 1.12.0
+Date: Fri, 31 Oct 2025 14:00:18 +0000
+Message-ID: <456216.rc2481528015@nixpkgs.nixlore.dev>
+In-Reply-To: <456216.rc2467153780@nixpkgs.nixlore.dev>
+References: <456216@nixpkgs.nixlore.dev> <456216.rc2467153780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456440#issuecomment-3473052417
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456216#discussion_r2481528015
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tested building these?  Because 5.10 and 5.15 broke down right now:
-https://hydra.nixos.org/job/nixos/release-25.05/nixpkgs.linuxKernel.kernels.linux_5_10_hardened.x86_64-linux
-https://hydra.nixos.org/job/nixos/release-25.05/nixpkgs.linuxKernel.kernels.linux_5_15_hardened.x86_64-linux
+> diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
+> @@ -16,7 +16,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "willow";
+> -  version = "1.11.0";
+> +  version = "1.12.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.9";
 
-EDIT: I don't need them.  These just jumped at me as mass failures (many jobs depending on them).
+Will fix later
