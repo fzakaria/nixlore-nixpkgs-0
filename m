@@ -1,30 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pydicom: add missing pydicom[pixeldata] optdepends
-Date: Fri, 31 Oct 2025 22:01:37 +0000
-Message-ID: <457143.rc2482778361@nixpkgs.nixlore.dev>
-In-Reply-To: <457143.patch.569dba35bb41@nixpkgs.nixlore.dev>
-References: <457143@nixpkgs.nixlore.dev> <457143.patch.569dba35bb41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update KunyaKud's email
+Date: Fri, 31 Oct 2025 22:03:16 +0000
+Message-ID: <457341.r3406319686@nixpkgs.nixlore.dev>
+In-Reply-To: <457341@nixpkgs.nixlore.dev>
+References: <457341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457143#discussion_r2482778361
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457341#pullrequestreview-3406319686
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
-> @@ -61,6 +64,12 @@ buildPythonPackage rec {
->  
->    passthru.pydicom-data = test_data;
->  
-> +  doCheck = false; # circular dependency
-> +
-> +  passthru.tests.pytest = pydicom.overridePythonAttrs (_: {
-> +    doCheck = true;
-> +  });
+Approved.
 
-```suggestion
-  passthru.tests.pytest = pydicom.overridePythonAttrs {
-    doCheck = true;
-  };
-```
+Reviewed-by: iedame <iedame@users.noreply.github.com>
