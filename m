@@ -1,39 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/64] python3Packages.python-bsblan: 2.2.5 -> 3.1.0
-Date: Fri, 31 Oct 2025 22:50:27 +0000
-Message-ID: <457380.patch.235995c481b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/64] python3Packages.python-citybikes: init at 0.3.3
+Date: Fri, 31 Oct 2025 22:50:28 +0000
+Message-ID: <457380.patch.4328c8f8f5ee@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/235995c481b446d8db84f8b2fbd6d2153619b7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/4328c8f8f5eec1eeda741a15dbdeb82928e911d0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-bsblan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-citybikes/default.nix              | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-citybikes/default.nix
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index fc09767f6dae..575c4be9b22a 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/python-citybikes/default.nix b/pkgs/development/python-modules/python-citybikes/default.nix
+new file mode 100644
+index 000000000000..dcba98e7295f
+--- /dev/null
++++ b/pkgs/development/python-modules/python-citybikes/default.nix
+@@ -0,0 +1,50 @@
++{
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  pytest-aiohttp,
++  pytest-asyncio,
++  pytestCheckHook,
++  requests,
++  responses,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "python-citybikes";
++  version = "0.3.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "eskerda";
++    repo = "python-citybikes";
++    tag = version;
++    hash = "sha256-it/QCUwNc6g88IrtMTS8wr/t4Apb2ovSheufOnu4fCM=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    aiohttp
++    requests
++  ];
++
++  pythonImportsCheck = [ "citybikes" ];
++
++  nativeCheckInputs = [
++    pytest-aiohttp
++    pytest-asyncio
++    pytestCheckHook
++    responses
++  ];
++
++  meta = {
++    description = "Client interface for the Citybikes API";
++    homepage = "https://github.com/eskerda/python-citybikes";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f8f0fc200956..89592daea8a9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14875,6 +14875,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "python-bsblan";
--  version = "2.2.5";
-+  version = "3.1.0";
-   pyproject = true;
+   python-cinderclient = callPackage ../development/python-modules/python-cinderclient { };
  
-   src = fetchFromGitHub {
-     owner = "liudger";
-     repo = "python-bsblan";
-     tag = "v${version}";
--    hash = "sha256-kPkKgjze3ohaIaDax3h66JWw5tY+3S0N+lPqXSFFcRY=";
-+    hash = "sha256-OIaUfrQMdFvDnONjpLRigzbHw6ZS3MA05BGatv63td4=";
-   };
++  python-citybikes = callPackage ../development/python-modules/python-citybikes { };
++
+   python-clementine-remote = callPackage ../development/python-modules/python-clementine-remote { };
  
-   postPatch = ''
+   python-codon-tables = callPackage ../development/python-modules/python-codon-tables { };
