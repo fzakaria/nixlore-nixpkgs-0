@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallia: 2.0.0a4 -> 2.0.0b2
-Date: Fri, 31 Oct 2025 23:10:17 +0000
-Message-ID: <455359.merged.1761952217@nixpkgs.nixlore.dev>
-In-Reply-To: <455359@nixpkgs.nixlore.dev>
-References: <455359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podofo_0_9: fix build with cmake4
+Date: Fri, 31 Oct 2025 23:26:56 +0000
+Message-ID: <455067.r3406574900@nixpkgs.nixlore.dev>
+In-Reply-To: <455067@nixpkgs.nixlore.dev>
+References: <455067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455067#pullrequestreview-3406574900
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74e39d90bfdb519081067e5837668d97d9bf8582.
+Approved.
+
+LGTM
+
+Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
