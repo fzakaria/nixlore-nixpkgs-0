@@ -1,57 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioamazondevices: 6.4.6 -> 6.5.5
-Date: Fri, 31 Oct 2025 05:39:28 +0000
-Message-ID: <457162.patch.55709782b574@nixpkgs.nixlore.dev>
-In-Reply-To: <457162@nixpkgs.nixlore.dev>
-References: <457162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit-lsp: init at 0.2.1
+Date: Fri, 31 Oct 2025 05:43:48 +0000
+Message-ID: <457061.rc2480224245@nixpkgs.nixlore.dev>
+In-Reply-To: <457061.patch.0fd14cf34cde@nixpkgs.nixlore.dev>
+References: <457061@nixpkgs.nixlore.dev> <457061.patch.0fd14cf34cde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457162/commits/55709782b5741719e2d3ad794a2cf9f78ad8692a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457061#discussion_r2480224245
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chemelli74/aioamazondevices/compare/v6.4.6...v6.5.5
+> diff --git a/pkgs/by-name/co/commit-lsp/package.nix b/pkgs/by-name/co/commit-lsp/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  meta = {
+> +    description = "LSP Server for providing linting and autocompletion inside of git commit messages";
+> +    homepage = "https://github.com/texel-sensei/commit-lsp";
+> +    changelog = "https://github.com/texel-sensei/commit-lsp/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ kpbaks ];
+> +    mainProgram = "commit-lsp";
+> +  };
 
-Changelog: https://github.com/chemelli74/aioamazondevices/blob/v6.5.5/CHANGELOG.md
----
- .../python-modules/aioamazondevices/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/texel-sensei/commit-lsp/blob/28c23cbb71eba9a2725aad7f94bd56b07bcb8b03/README.md?plain=1#L90-L92
 
-diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
-index b1153a351968..6c9153eb54d6 100644
---- a/pkgs/development/python-modules/aioamazondevices/default.nix
-+++ b/pkgs/development/python-modules/aioamazondevices/default.nix
-@@ -10,19 +10,19 @@
-   poetry-core,
-   pytest-cov-stub,
-   pytestCheckHook,
--  yarl,
-+  python-dateutil,
- }:
- 
- buildPythonPackage rec {
-   pname = "aioamazondevices";
--  version = "6.4.6";
-+  version = "6.5.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chemelli74";
-     repo = "aioamazondevices";
-     tag = "v${version}";
--    hash = "sha256-EjgZ/zmUSCaLDUmijYMCXvwpl4dWfjmTdlO5VLuzIHg=";
-+    hash = "sha256-6gAhrT37yiqF7w6g4J5DTb+gncVMIvaTBdfmGcEP8LY=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     colorlog
-     langcodes
-     orjson
--    yarl
-+    python-dateutil
-   ];
- 
-   pythonImportsCheck = [ "aioamazondevices" ];
+I suggest adding `meta.platforms`.
+
+For example:
+
+```suggestion
+  platforms = with lib.platforms; unix ++ windows;
+  };
+```
