@@ -1,86 +1,88 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/64] python3Packages.lunatone-rest-api-client: init at 0.5.3
-Date: Fri, 31 Oct 2025 22:50:19 +0000
-Message-ID: <457380.patch.30afac0b8a03@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/64] python3Packages.meteo-lt-pkg: init at 0.2.4
+Date: Fri, 31 Oct 2025 22:50:20 +0000
+Message-ID: <457380.patch.b06c6a621243@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/30afac0b8a034fea3d763d0b31cedb10a8312b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/b06c6a621243dce3c0d39a65c941bcec811f7047
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lunatone-rest-api-client/default.nix      | 47 +++++++++++++++++++
+ .../python-modules/meteo-lt-pkg/default.nix   | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/lunatone-rest-api-client/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/meteo-lt-pkg/default.nix
 
-diff --git a/pkgs/development/python-modules/lunatone-rest-api-client/default.nix b/pkgs/development/python-modules/lunatone-rest-api-client/default.nix
+diff --git a/pkgs/development/python-modules/meteo-lt-pkg/default.nix b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
 new file mode 100644
-index 000000000000..f80d2d7a20a0
+index 000000000000..dd1639485fce
 --- /dev/null
-+++ b/pkgs/development/python-modules/lunatone-rest-api-client/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  aiohttp,
 +  buildPythonPackage,
-+  fetchFromGitLab,
-+  hatchling,
++  fetchFromGitHub,
 +  lib,
-+  pydantic,
-+  pytest-aioresponses,
 +  pytest-asyncio,
 +  pytestCheckHook,
++  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lunatone-rest-api-client";
-+  version = "0.5.3";
++  pname = "meteo-lt-pkg";
++  version = "0.2.4";
 +  pyproject = true;
 +
-+  src = fetchFromGitLab {
-+    owner = "lunatone-public";
-+    repo = "lunatone-rest-api-client";
++  src = fetchFromGitHub {
++    owner = "Brunas";
++    repo = "meteo_lt-pkg";
 +    tag = "v${version}";
-+    hash = "sha256-pxoD4EAyBmNmTXrhXa+zpnkwrsC+9mervbXzgptSFVo=";
++    hash = "sha256-OjIBgIOSJ65ryIF4D/UUUa1Oq0sPkKnaQEJeviimqhE=";
 +  };
 +
-+  build-system = [ hatchling ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    aiohttp
-+    pydantic
 +  ];
 +
-+  pythonImportsCheck = [ "lunatone_rest_api_client" ];
++  pythonImportsCheck = [ "meteo_lt" ];
 +
 +  nativeCheckInputs = [
-+    pytest-aioresponses
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
++  disabledTests = [
++    # tests contact api.meteo.lt
++    "test_get_forecast"
++    "test_get_nearest_place"
++  ];
++
 +  meta = {
-+    changelog = "https://gitlab.com/lunatone-public/lunatone-rest-api-client/-/blob/${src.tag}/CHANGELOG.md";
-+    description = "Client library for accessing the Lunatone REST API";
-+    homepage = "https://gitlab.com/lunatone-public/lunatone-rest-api-client";
-+    license = lib.licenses.gpl3Only;
++    changelog = "https://github.com/Brunas/meteo_lt-pkg/blob/${src.tag}/CHANGELOG.md";
++    description = "Meteo.Lt weather forecast package";
++    homepage = "https://github.com/Brunas/meteo_lt-pkg";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d9287e3c6811..c19ebe93f949 100644
+index c19ebe93f949..ec631830f08f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8926,6 +8926,8 @@ self: super: with self; {
+@@ -9334,6 +9334,8 @@ self: super: with self; {
  
-   lunarcalendar = callPackage ../development/python-modules/lunarcalendar { };
+   metawear = callPackage ../development/python-modules/metawear { };
  
-+  lunatone-rest-api-client = callPackage ../development/python-modules/lunatone-rest-api-client { };
++  meteo-lt-pkg = callPackage ../development/python-modules/meteo-lt-pkg { };
 +
-   lupa = callPackage ../development/python-modules/lupa { };
+   meteoalertapi = callPackage ../development/python-modules/meteoalertapi { };
  
-   lupupy = callPackage ../development/python-modules/lupupy { };
+   meteocalc = callPackage ../development/python-modules/meteocalc { };
