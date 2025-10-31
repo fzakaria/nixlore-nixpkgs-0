@@ -1,39 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/64] home-assistant-custom-components.tuya_local: 2025.7.1 -> 2025.10.1
-Date: Fri, 31 Oct 2025 22:51:07 +0000
-Message-ID: <457380.patch.75a5976cdc30@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/64] python3Packages.clx-sdk-xms: fix version
+Date: Fri, 31 Oct 2025 22:51:08 +0000
+Message-ID: <457380.patch.ef40dbe1f72d@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/75a5976cdc30ced9600937767933bb471eebde09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/ef40dbe1f72d10872efc37413a47b7322d5b7f03
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/make-all/tuya-local/releases/tag/2025.10.1
 ---
- .../home-assistant/custom-components/tuya_local/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/clx-sdk-xms/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-index bdc71a79fbbc..a06fb92710f8 100644
---- a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "make-all";
-   domain = "tuya_local";
--  version = "2025.7.1";
-+  version = "2025.10.1";
+diff --git a/pkgs/development/python-modules/clx-sdk-xms/default.nix b/pkgs/development/python-modules/clx-sdk-xms/default.nix
+index dd5a56dfbca0..b2dcaa54c0d0 100644
+--- a/pkgs/development/python-modules/clx-sdk-xms/default.nix
++++ b/pkgs/development/python-modules/clx-sdk-xms/default.nix
+@@ -10,12 +10,13 @@
+ 
+ buildPythonPackage {
+   pname = "clx-sdk-xms";
+-  version = "0-unstable-2017-01-23";
++  version = "1.0.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "tuya-local";
-     tag = version;
--    hash = "sha256-RIvtz6f3Jj4INvL0JdL+EsFUoLoG9vQNn5iPq2nF26I=";
-+    hash = "sha256-Sqk6FBaEDp9KdcpKzWMeF6baqk7atbCtSRKTsQogwfo=";
+     owner = "clxcommunications";
+     repo = "sdk-xms-python";
++    # https://github.com/clxcommunications/sdk-xms-python/issues/4
+     rev = "8d629cd7bcaf91eaafee265a825e3c52191f1425";
+     hash = "sha256-qMR9OT+QAKZGwDuoZVAtfKD3PQB7rEU/iTRjgACVGBs=";
    };
- 
-   dependencies = [
