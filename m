@@ -1,78 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Disguised Pigeon" <rubcessis.unofficial@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] idris2: 0.7.0 -> 0.8.0
+Subject: [PATCH 1/2] nixos/swap: Check directory existence before creation
 Date: Fri, 31 Oct 2025 20:08:30 +0000
-Message-ID: <457345.patch.4d0853953370@nixpkgs.nixlore.dev>
-In-Reply-To: <457345@nixpkgs.nixlore.dev>
-References: <457345@nixpkgs.nixlore.dev>
+Message-ID: <457346.patch.bc2113e7e589@nixpkgs.nixlore.dev>
+In-Reply-To: <457346@nixpkgs.nixlore.dev>
+References: <457346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457345/commits/4d08539533708f83f27a4198b855b0315369f7f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457346/commits/bc2113e7e5895a94b1ff8175a630ddfeb48f1163
+X-GitHub-Login: DisguisedPigeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/id/idris2/package.nix |  4 ++--
- pkgs/by-name/id/idris2/tests.nix   | 12 ++++++------
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ nixos/modules/config/swap.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/id/idris2/package.nix b/pkgs/by-name/id/idris2/package.nix
-index 1b296d002c1f..f119eb143e4c 100644
---- a/pkgs/by-name/id/idris2/package.nix
-+++ b/pkgs/by-name/id/idris2/package.nix
-@@ -11,12 +11,12 @@ let
-     in
-     {
-       # Compiler version & repo
--      idris2-version = "0.7.0";
-+      idris2-version = "0.8.0";
-       idris2-src = fetchFromGitHub {
-         owner = "idris-lang";
-         repo = "Idris2";
-         rev = "v${self.idris2-version}";
--        hash = "sha256-VwveX3fZfrxEsytpbOc5Tm6rySpLFhTt5132J6rmrmM=";
-+        hash = "sha256-MvFNSPpgONSTjACH3HGWEiNgz9aAeBPmyQwFe21+fe0=";
-       };
-       # Prelude libraries
-       mkPrelude = callPackage ./mkPrelude.nix { }; # Build helper
-diff --git a/pkgs/by-name/id/idris2/tests.nix b/pkgs/by-name/id/idris2/tests.nix
-index 152b055ceefd..079ac6edc614 100644
---- a/pkgs/by-name/id/idris2/tests.nix
-+++ b/pkgs/by-name/id/idris2/tests.nix
-@@ -149,9 +149,9 @@ in
-     transformBuildIdrisOutput = pkg: pkg.library { withSource = false; };
-     expectedTree = ''
-       `-- lib
--          `-- idris2-0.7.0
-+          `-- idris2-${idris2.version}
-               `-- pkg-0
--                  |-- 2023090800
-+                  |-- 2025081600
-                   |   |-- Main.ttc
-                   |   `-- Main.ttm
-                   `-- pkg.ipkg
-@@ -186,9 +186,9 @@ in
-     transformBuildIdrisOutput = pkg: pkg.library { withSource = true; };
-     expectedTree = ''
-       `-- lib
--          `-- idris2-0.7.0
-+          `-- idris2-${idris2.version}
-               `-- pkg-0
--                  |-- 2023090800
-+                  |-- 2025081600
-                   |   |-- Main.ttc
-                   |   `-- Main.ttm
-                   |-- Main.idr
-@@ -224,9 +224,9 @@ in
-     transformBuildIdrisOutput = pkg: pkg.library'.withSource;
-     expectedTree = ''
-       `-- lib
--          `-- idris2-0.7.0
-+          `-- idris2-${idris2.version}
-               `-- pkg-0
--                  |-- 2023090800
-+                  |-- 2025081600
-                   |   |-- Main.ttc
-                   |   `-- Main.ttm
-                   |-- Main.idr
+diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+index bd4b9cd0475e..a482a3cb76fe 100644
+--- a/nixos/modules/config/swap.nix
++++ b/nixos/modules/config/swap.nix
+@@ -307,6 +307,7 @@ in
+                     chattr +C "$DEVICE" 2>/dev/null || true
+ 
+                     echo "Creating swap file using dd and mkswap."
++                    mkdir -p $(dirname $DEVICE)
+                     dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
+                     ${lib.optionalString (!sw.randomEncryption.enable) "mkswap ${sw.realDevice}"}
+                   fi
