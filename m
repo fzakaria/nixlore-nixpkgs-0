@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioautomower: 2.2.2 -> 2.5.0
-Date: Fri, 31 Oct 2025 05:45:05 +0000
-Message-ID: <454270.c3471426102@nixpkgs.nixlore.dev>
-In-Reply-To: <454270@nixpkgs.nixlore.dev>
-References: <454270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wooz: init at 0-unstable-2025-10-08
+Date: Fri, 31 Oct 2025 09:55:55 +0000
+Message-ID: <454447.c3472222752@nixpkgs.nixlore.dev>
+In-Reply-To: <454447@nixpkgs.nixlore.dev>
+References: <454447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454270#issuecomment-3471426102
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454447#issuecomment-3472222752
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-superseded by https://github.com/NixOS/nixpkgs/pull/457163
+need squash commits
