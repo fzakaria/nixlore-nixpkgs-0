@@ -1,58 +1,75 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itsycal: 0.15.7 -> 0.15.8
-Date: Fri, 31 Oct 2025 11:09:05 +0000
-Message-ID: <457210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itsycal: 0.15.7 -> 0.15.8
+Date: Fri, 31 Oct 2025 11:09:06 +0000
+Message-ID: <457210.patch.9773c37a2fad@nixpkgs.nixlore.dev>
+In-Reply-To: <457210@nixpkgs.nixlore.dev>
+References: <457210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457210/commits/9773c37a2fadbae2d1dd4c8fc9c3528829c7c987
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump for itsycal.
-Changelog: https://www.mowglii.com/itsycal/versionhistory
-
-Included an update script.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/it/itsycal/package.nix |  8 ++++++--
+ pkgs/by-name/it/itsycal/update.sh   | 20 ++++++++++++++++++++
+ 2 files changed, 26 insertions(+), 2 deletions(-)
+ create mode 100755 pkgs/by-name/it/itsycal/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457210
-base-commit: 2aa73d4c284599bf99d4dbb9b1ac6960c2be6aae
+diff --git a/pkgs/by-name/it/itsycal/package.nix b/pkgs/by-name/it/itsycal/package.nix
+index b60ea425eb6b..2f6c0ad48f17 100644
+--- a/pkgs/by-name/it/itsycal/package.nix
++++ b/pkgs/by-name/it/itsycal/package.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "itsycal";
+-  version = "0.15.7";
++  version = "0.15.8";
+ 
+   src = fetchzip {
+     url = "https://itsycal.s3.amazonaws.com/Itsycal-${finalAttrs.version}.zip";
+-    hash = "sha256-0JQ7fZ0cZM8DnAODZQKzUQEHQGhkNvV+0NY10Ef7MEw=";
++    hash = "sha256-zo77yCfIzb2ZmExJslQ64GPQqakXtiRmm0UYEgj+3eM=";
+   };
+ 
+   installPhase = ''
+@@ -22,6 +22,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    updateScript = ./update.sh;
++  };
++
+   meta = {
+     changelog = "https://www.mowglii.com/itsycal/versionhistory.html";
+     description = "Tiny menu bar calendar";
+diff --git a/pkgs/by-name/it/itsycal/update.sh b/pkgs/by-name/it/itsycal/update.sh
+new file mode 100755
+index 000000000000..cd176cc46860
+--- /dev/null
++++ b/pkgs/by-name/it/itsycal/update.sh
+@@ -0,0 +1,20 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl xq-xml common-updater-scripts
++
++set -eu
++
++ROOT="$(dirname "$(readlink -f "$0")")"
++NIX_DRV="$ROOT/package.nix"
++if [ ! -f "$NIX_DRV" ]; then
++  echo "ERROR: cannot find package.nix in $ROOT"
++  exit 1
++fi
++
++LATEST_VERSION="$(curl -Ls https://www.mowglii.com/itsycal/versionhistory.html | xq -m -q 'h4' -a 'id' | head -n1)"
++
++if [ -z "$LATEST_VERSION" ]; then
++    echo "ERROR: Failed to scrape the latest version."
++    exit 1
++fi
++
++update-source-version itsycal "$LATEST_VERSION" --file="$NIX_DRV"
