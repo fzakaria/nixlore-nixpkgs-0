@@ -1,49 +1,32 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/10]_libxlsxwriter:_add_pkg-config_pass=E2=80=90throug?= =?utf-8?q?h_test?=
-Date: Fri, 31 Oct 2025 14:29:39 +0000
-Message-ID: <457259.patch.647d8286c203@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] libxlsxwriter: remove unneeded hardeningDisable
+Date: Fri, 31 Oct 2025 14:29:40 +0000
+Message-ID: <457259.patch.81c2fbdb78a9@nixpkgs.nixlore.dev>
 In-Reply-To: <457259@nixpkgs.nixlore.dev>
 References: <457259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457259/commits/647d8286c203c0d5caa71874970afe53eef78e07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457259/commits/81c2fbdb78a912f5daa4e136a2c272eeb83e20ea
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxlsxwriter/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libxlsxwriter/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/by-name/li/libxlsxwriter/package.nix b/pkgs/by-name/li/libxlsxwriter/package.nix
-index 9a154606d29e..45cae8187719 100644
+index 45cae8187719..ed7d02343c0a 100644
 --- a/pkgs/by-name/li/libxlsxwriter/package.nix
 +++ b/pkgs/by-name/li/libxlsxwriter/package.nix
-@@ -8,6 +8,7 @@
-   openssl,
-   python3,
-   zlib,
-+  testers,
-   nix-update-script,
- }:
- 
-@@ -57,7 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
-     python3.pkgs.pytest
+@@ -49,9 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_TESTS" finalAttrs.doCheck)
    ];
  
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    updateScript = nix-update-script { };
-+  };
+-  # TEST 428/429 worksheet:worksheet_table15 *** buffer overflow detected ***: terminated
+-  hardeningDisable = [ "fortify3" ];
+-
+   doCheck = true;
  
-   meta = {
-     description = "C library for creating Excel XLSX files";
-@@ -66,5 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ dotlambda ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "xlsxwriter" ];
-   };
- })
+   nativeCheckInputs = [
