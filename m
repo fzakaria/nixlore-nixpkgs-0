@@ -1,19 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scion-bootstrapper: 0.0.7 -> 0.0.8-unstable-2024-11-28; small improvements
-Date: Fri, 31 Oct 2025 13:25:26 +0000
-Message-ID: <457023.r3404274143@nixpkgs.nixlore.dev>
-In-Reply-To: <457023@nixpkgs.nixlore.dev>
-References: <457023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethersync: 0.8.0 -> teamtype: 0.9.0; update editor plugins
+Date: Fri, 31 Oct 2025 13:26:01 +0000
+Message-ID: <456770.rc2481414970@nixpkgs.nixlore.dev>
+In-Reply-To: <456770.patch.c9a798a92686@nixpkgs.nixlore.dev>
+References: <456770@nixpkgs.nixlore.dev> <456770.patch.c9a798a92686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457023#pullrequestreview-3404274143
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456770#discussion_r2481414970
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix
 
-Looks good. Thank you .
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Seems like you forgot to rename this file
