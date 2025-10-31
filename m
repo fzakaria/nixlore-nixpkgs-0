@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.integrations_github: 6.7.3 -> 6.7.4
-Date: Fri, 31 Oct 2025 22:45:41 +0000
-Message-ID: <457373.merged.1761950741@nixpkgs.nixlore.dev>
-In-Reply-To: <457373@nixpkgs.nixlore.dev>
-References: <457373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.nix-paths: fix after upload of `nix` hackage package
+Date: Fri, 31 Oct 2025 22:46:46 +0000
+Message-ID: <457300.merged.1761950806@nixpkgs.nixlore.dev>
+In-Reply-To: <457300@nixpkgs.nixlore.dev>
+References: <457300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457373
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457300
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 906ea85efd5eed90869251e4a38de0d18bf9ed43.
+Merged into haskell-updates as 7e3e9864f48b4827ad7481fd3ac3db5e89d8714c.
