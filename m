@@ -1,28 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.0.29 -> 2.0.30
-Date: Fri, 31 Oct 2025 10:02:37 +0000
-Message-ID: <457198.c3472252868@nixpkgs.nixlore.dev>
-In-Reply-To: <457198@nixpkgs.nixlore.dev>
-References: <457198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "various: replace `systemd.services.<name>.{script,preStart}` with `ExecStart{,Pre}`"
+Date: Fri, 31 Oct 2025 10:03:53 +0000
+Message-ID: <457200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457198#issuecomment-3472252868
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457200
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Reverts NixOS/nixpkgs#448763
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457198`
-Commit: `f4965728453e79f4697e39a870cbd0746bf65936`
+Causes too much breakage, let's wait until next release
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/457200
+base-commit: 271a9b88fa5235fffe36463667ff8ff0d5b04bfb
