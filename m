@@ -1,33 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.saoudrizwan.claude-dev: 3.33.1 -> 3.35.0
-Date: Fri, 31 Oct 2025 14:49:32 +0000
-Message-ID: <457265.patch.c864ff8e662b@nixpkgs.nixlore.dev>
-In-Reply-To: <457265@nixpkgs.nixlore.dev>
-References: <457265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: migrate to by-name
+Date: Fri, 31 Oct 2025 14:49:46 +0000
+Message-ID: <457262.c3473429264@nixpkgs.nixlore.dev>
+In-Reply-To: <457262@nixpkgs.nixlore.dev>
+References: <457262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457265/commits/c864ff8e662be87ebd3c2af1bd017eef59cae176
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457262#issuecomment-3473429264
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/saoudrizwan.claude-dev/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-index 9cfd6d964706..c241ce3317ce 100644
---- a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-dev";
-     publisher = "saoudrizwan";
--    version = "3.33.1";
--    hash = "sha256-DSLRfzAL4jqj32XZOmGGSb/BBGEfzJ9fbkiSLLpaYM4=";
-+    version = "3.35.0";
-+    hash = "sha256-fPoSrpWHfDEGLbawTVV65MAQAXWUy6WTb7ijhKaoLvc=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 457262`
+Commit: [`44e6d480d280fd802d1feca0906b2cb0f0831f54`](https://github.com/NixOS/nixpkgs/commit/44e6d480d280fd802d1feca0906b2cb0f0831f54) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44e6d480d280fd802d1feca0906b2cb0f0831f54..pull/457262/head))
+Merge: [`ffb5098716beae636664d56b5a884b88634e6f1a`](https://github.com/NixOS/nixpkgs/commit/ffb5098716beae636664d56b5a884b88634e6f1a)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18975967336
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
