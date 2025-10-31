@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fakehttp: init at 0.9.18
-Date: Fri, 31 Oct 2025 02:13:49 +0000
-Message-ID: <457016.rc2479971927@nixpkgs.nixlore.dev>
-In-Reply-To: <457016.patch.27ea5b1a4615@nixpkgs.nixlore.dev>
-References: <457016@nixpkgs.nixlore.dev> <457016.patch.27ea5b1a4615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.attrsets.getOutput: return package as-is when output is missing
+Date: Fri, 31 Oct 2025 02:29:15 +0000
+Message-ID: <456905.c3471070483@nixpkgs.nixlore.dev>
+In-Reply-To: <456905@nixpkgs.nixlore.dev>
+References: <456905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457016#discussion_r2479971927
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456905#issuecomment-3471070483
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fakehttp/package.nix b/pkgs/by-name/fa/fakehttp/package.nix
+> Is this required for the CUDA update?
 
-`meta.changelog` is missing
+No, the update uses a simpler workaround. This PR comes up in the discussion of whether the workaround should have been necessary in the first place
