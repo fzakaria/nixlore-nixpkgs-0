@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] valkey: 8.1.4 -> 9.0.1
-Date: Fri, 31 Oct 2025 23:06:33 +0000
-Message-ID: <457386.patch.ad08e4c7100d@nixpkgs.nixlore.dev>
-In-Reply-To: <457386@nixpkgs.nixlore.dev>
-References: <457386@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/82] rPackages.tidypopgen: add missing dep
+Date: Fri, 31 Oct 2025 23:06:34 +0000
+Message-ID: <457385.patch.30be4f81d6c9@nixpkgs.nixlore.dev>
+In-Reply-To: <457385@nixpkgs.nixlore.dev>
+References: <457385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457386/commits/ad08e4c7100dc607350cc3b80ee1320ce35a476b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457385/commits/30be4f81d6c957ac936dc5972907eb8d2e706911
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/va/valkey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index bfa1a3a01e25..76959d63576b 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "8.1.4";
-+  version = "9.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-obtmiDobMs/POqYH5XjqpzmjVrEC6gUsTc1rREDJ8tw=";
-+    hash = "sha256-Y0jJIS2DSJWQJK0Uyzyb/WSHTE/uQZefRidf0hRQwNU=";
-   };
- 
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index b8a67f7a3cf3..27f2882c109f 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1281,6 +1281,7 @@ let
+       zlib.dev
+     ];
+     GrafGen = [ pkgs.zlib ];
++    tidypopgen = [ pkgs.zlib.dev ];
+     tikzDevice = with pkgs; [
+       which
+       texliveMedium
