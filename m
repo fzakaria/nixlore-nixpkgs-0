@@ -1,15 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: drop qt 6.10 patch
-Date: Fri, 31 Oct 2025 16:07:25 +0000
-Message-ID: <455193.c3473783047@nixpkgs.nixlore.dev>
-In-Reply-To: <455193@nixpkgs.nixlore.dev>
-References: <455193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdk: enable crypto support
+Date: Fri, 31 Oct 2025 16:15:14 +0000
+Message-ID: <455199.c3473816702@nixpkgs.nixlore.dev>
+In-Reply-To: <455199@nixpkgs.nixlore.dev>
+References: <455199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455193#issuecomment-3473783047
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455199#issuecomment-3473816702
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`melonDS` has been updated in https://github.com/NixOS/nixpkgs/pull/456485, which includes the upstream fix to build with Qt `6.10`. But, the patch hasn't been dropped, so I changed this PR to only drop the patch.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455199`
+Commit: `efa40191164bd19770c405d53425d1a8a9c44bb8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spdk
