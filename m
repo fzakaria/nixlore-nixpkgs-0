@@ -1,34 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: 2.1.1 -> 2.2.0
-Date: Fri, 31 Oct 2025 19:20:35 +0000
-Message-ID: <456986.c3474591433@nixpkgs.nixlore.dev>
-In-Reply-To: <456986@nixpkgs.nixlore.dev>
-References: <456986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-rs: 0.9.1 -> 0.9.2
+Date: Fri, 31 Oct 2025 19:20:52 +0000
+Message-ID: <457012.r3405822540@nixpkgs.nixlore.dev>
+In-Reply-To: <457012@nixpkgs.nixlore.dev>
+References: <457012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456986#issuecomment-3474591433
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457012#pullrequestreview-3405822540
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456986`
-Commit: `67828663188e45821fca276c92221b0f632f655a`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- fluffychat-web
-- fluffychat-web.pubcache
-
-  :white_check_mark: 3 packages built:
-
-- fluffychat
-- fluffychat.debug
-- fluffychat.pubcache
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
