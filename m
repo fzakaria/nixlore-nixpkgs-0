@@ -1,36 +1,24 @@
-From: "Joshua Peek" <josh@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.integrations_github: 6.7.3 -> 6.7.4
-Date: Fri, 31 Oct 2025 22:30:34 +0000
-Message-ID: <457373.patch.56c6ad83e30e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.integrations_github: 6.7.3 -> 6.7.4
+Date: Fri, 31 Oct 2025 22:30:43 +0000
+Message-ID: <457373.r3406390697@nixpkgs.nixlore.dev>
 In-Reply-To: <457373@nixpkgs.nixlore.dev>
 References: <457373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457373/commits/56c6ad83e30e6c04e48c8c9683a397b18f06e207
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457373#pullrequestreview-3406390697
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull Request Overview
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index dc65a78176e4..618512bdd217 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -741,11 +741,11 @@
-     "vendorHash": null
-   },
-   "integrations_github": {
--    "hash": "sha256-EjCL6RcTw+2uhfwgyiFRfsXYkkDHZqlSSzEcb4CRvIo=",
-+    "hash": "sha256-W7VO2HVP9XMEs0KBTBsyhkLfuTaqrxLSyR54SGTemG0=",
-     "homepage": "https://registry.terraform.io/providers/integrations/github",
-     "owner": "integrations",
-     "repo": "terraform-provider-github",
--    "rev": "v6.7.3",
-+    "rev": "v6.7.4",
-     "spdx": "MIT",
-     "vendorHash": null
-   },
+This PR updates the terraform-provider-github package from version 6.7.3 to 6.7.4, updating the corresponding hash for the new version.
+
+- Updated terraform-provider-github version from 6.7.3 to 6.7.4
+- Updated package hash to match the new version
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
