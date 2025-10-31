@@ -1,27 +1,51 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/journald: migrate to rfc42-style config
-Date: Fri, 31 Oct 2025 07:11:31 +0000
-Message-ID: <455499.rc2480351743@nixpkgs.nixlore.dev>
-In-Reply-To: <455499.patch.93111d719625@nixpkgs.nixlore.dev>
-References: <455499@nixpkgs.nixlore.dev> <455499.patch.93111d719625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shanggu-fonts: 1.022 -> 1.024
+Date: Fri, 31 Oct 2025 07:57:20 +0000
+Message-ID: <455548.r3402941144@nixpkgs.nixlore.dev>
+In-Reply-To: <455548@nixpkgs.nixlore.dev>
+References: <455548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455499#discussion_r2480351743
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455548#pullrequestreview-3402941144
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
-> @@ -103,22 +86,16 @@ in
-> [...]
-> -      '';
-> -    };
->    };
->  
->    config = {
-> +    warnings = lib.optional (cfg.extraConfig != "") ''
-> +      `services.journald.extraConfig` is deprecated and will be removed in NixOS 26.05. Consider migrating to `services.journald.settings.Journal` instead.
-> +    '';
+Approved.
 
-This should probably indicate where the bad definition is. See here for how this was done for invalid options in systemd initrd: https://github.com/NixOS/nixpkgs/blob/353000dddc3072441e71f548ce0a359a6b79f63e/nixos/modules/system/boot/systemd/initrd.nix#L432-L459
+Upstream provides OTF in addition to TTF.
+However, OTF support is not new to this update. LGTM 👍 .
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455548`
+Commit: `7e91af2e0fdf12f01c7a225ef82813fa14b30fd9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- shanggu-fonts
+- shanggu-fonts.mono
+- shanggu-fonts.round
+- shanggu-fonts.sans
+- shanggu-fonts.serif
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- shanggu-fonts
+- shanggu-fonts.mono
+- shanggu-fonts.round
+- shanggu-fonts.sans
+- shanggu-fonts.serif
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
