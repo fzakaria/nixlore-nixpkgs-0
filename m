@@ -1,65 +1,53 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmtfs: init at 1.1.1
-Date: Fri, 31 Oct 2025 07:54:26 +0000
-Message-ID: <457181.patch.23390cbe951c@nixpkgs.nixlore.dev>
-In-Reply-To: <457181@nixpkgs.nixlore.dev>
-References: <457181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] listmonk: fix missing altcha
+Date: Fri, 31 Oct 2025 08:04:16 +0000
+Message-ID: <457182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457181/commits/23390cbe951c46ef2ae442593a8a610f4c100d20
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457182
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/by-name/rm/rmtfs/package.nix | 39 +++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/rm/rmtfs/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/rm/rmtfs/package.nix b/pkgs/by-name/rm/rmtfs/package.nix
-new file mode 100644
-index 000000000000..6bbb802a1927
---- /dev/null
-+++ b/pkgs/by-name/rm/rmtfs/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  qrtr,
-+  udev,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rmtfs";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "linux-msm";
-+    repo = "rmtfs";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ehd8SbKNOpyVoF9oc7e5uYmJOHI+Q6woLyvwO8hhKEc=";
-+  };
-+
-+  buildInputs = [
-+    qrtr
-+    udev
-+  ];
-+
-+  makeFlags = [
-+    "prefix=$(out)"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Qualcomm Remote Filesystem Service Implementation";
-+    homepage = "https://github.com/linux-msm/rmtfs";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "rmtfs";
-+  };
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457182
+base-commit: 27bdcabd74757daccba0ba1ffeabe5ffee9eb616
