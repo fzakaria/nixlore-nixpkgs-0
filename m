@@ -1,32 +1,20 @@
-From: "mateowoetam" <mateowoetam@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request: Calamares FileSystemType Chooser
-Date: Fri, 31 Oct 2025 01:49:51 +0000
-Message-ID: <457135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] google-chrome: 141.0.7390.122 -> 142.0.7444.59
+Date: Fri, 31 Oct 2025 01:50:29 +0000
+Message-ID: <457136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457135
-X-GitHub-Login: mateowoetam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457136
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to propose that the Calamares installer allows users to choose the file system type without having to go for the 'Manual Partitioning' option. This would make it easier for users to install NixOS with other file systems other than ext4.
-I propose something like this:
+Bot-based backport to `release-25.05`, triggered by a label in #457134.
 
-https://github.com/user-attachments/assets/c8f54934-58fe-4c58-962f-6d375d8d6cc7
-
-I mainly want to be able to choose btrfs on the installer without having to go into the manual partitioning just to do that. Also, if you do decide to add btrfs I would appreciate it if it did the file system with subvolumes.
-
-@vlinkz
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/457135
+GitHub: https://github.com/NixOS/nixpkgs/pull/457136
+base-commit: 4bced3b6f362ac7144155e4f39ab13dcb31609d7
