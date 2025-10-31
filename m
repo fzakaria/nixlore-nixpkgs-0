@@ -1,15 +1,15 @@
-From: "savtrip" <savtrip@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.20.0 -> 22.21.1
-Date: Fri, 31 Oct 2025 13:31:56 +0000
-Message-ID: <454030.c3473111147@nixpkgs.nixlore.dev>
-In-Reply-To: <454030@nixpkgs.nixlore.dev>
-References: <454030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karing: init at 1.2.5.880
+Date: Fri, 31 Oct 2025 14:02:07 +0000
+Message-ID: <453818.merged.1761919327@nixpkgs.nixlore.dev>
+In-Reply-To: <453818@nixpkgs.nixlore.dev>
+References: <453818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454030#issuecomment-3473111147
-X-GitHub-Login: savtrip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453818
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks Antoine for the quick response and explanation, much appreciated.
+Merged into master as 121a8e9342ecd4d8d074e623e61ebbba44c0d5a3.
