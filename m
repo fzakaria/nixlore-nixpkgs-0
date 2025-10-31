@@ -1,35 +1,32 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.uv-build: passthru.updateScript is unnecessary
-Date: Fri, 31 Oct 2025 13:51:31 +0000
-Message-ID: <457247.patch.ddb979669adb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] uv: update updateScript comment
+Date: Fri, 31 Oct 2025 13:51:32 +0000
+Message-ID: <457247.patch.379e4a53fd11@nixpkgs.nixlore.dev>
 In-Reply-To: <457247@nixpkgs.nixlore.dev>
 References: <457247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457247/commits/ddb979669adb5eb8500188e84174f718cd2fa300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457247/commits/379e4a53fd11d8fd3d600e68058380415754fda0
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uv-build/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/uv/uv/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
-index 8b39bfbee075..e9111bd69b13 100644
---- a/pkgs/development/python-modules/uv-build/default.nix
-+++ b/pkgs/development/python-modules/uv-build/default.nix
-@@ -40,7 +40,11 @@ buildPythonPackage rec {
-   doCheck = false;
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 11a3d85cf615..98f9cd0eb5a5 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -62,7 +62,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   passthru = {
+     tests.uv-python = python3Packages.uv;
  
-   # Run the tests of a package built by `uv_build`.
--  passthru.tests.built-by-uv = callPackage ./built-by-uv.nix { inherit (pkgs) uv; };
-+  passthru = {
-+    tests.built-by-uv = callPackage ./built-by-uv.nix { inherit (pkgs) uv; };
-+
-+    # updateScript is not needed here, as updating is done on staging
-+  };
- 
-   meta = {
-     description = "Minimal build backend for uv";
+-    # Updating `uv` needs to be done on staging. Disabling r-ryantm update bot:
++    # Updating `uv` needs to be done on staging until the next staging branch-off.
++    # Disabling r-ryantm update bot:
+     # nixpkgs-update: no auto update
+     updateScript = nix-update-script { };
+   };
