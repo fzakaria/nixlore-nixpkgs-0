@@ -1,15 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.jeff-hykin.better-nix-syntax: 2.2.3 -> 2.3.0
-Date: Fri, 31 Oct 2025 02:44:19 +0000
-Message-ID: <457132.merged.1761878659@nixpkgs.nixlore.dev>
-In-Reply-To: <457132@nixpkgs.nixlore.dev>
-References: <457132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mullvad-browser: 14.5.8 -> 15.0
+Date: Fri, 31 Oct 2025 03:19:17 +0000
+Message-ID: <457139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457132
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457139
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89685a795710fd4d88e433f64008b3011b1ea4dd.
+Bot-based backport to `release-25.05`, triggered by a label in #457001.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457139
+base-commit: 920c648745f06046da7bc09823fbec337c5a8f56
