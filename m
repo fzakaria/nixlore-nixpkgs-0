@@ -1,31 +1,53 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/labels: set maintainer labels from latest maintainer map
-Date: Fri, 31 Oct 2025 23:21:36 +0000
-Message-ID: <457243.rc2482945877@nixpkgs.nixlore.dev>
-In-Reply-To: <457243.rc2482902400@nixpkgs.nixlore.dev>
-References: <457243@nixpkgs.nixlore.dev> <457243.rc2482902400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-cbindgen: 0.29.1 -> 0.29.2
+Date: Fri, 31 Oct 2025 23:22:07 +0000
+Message-ID: <457389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457243#discussion_r2482945877
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457389
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
-> @@ -177,21 +261,44 @@ module.exports = async ({ github, context, core, dry }) => {
-> [...]
-> +      try {
-> +        packages = JSON.parse(
-> +          await readFile(`${pull_number}/packages.json`, 'utf-8'),
-> +        )
-> +      } catch (e) {
-> +        if (e.code !== 'ENOENT') throw e
-> +        // TODO: Remove this fallback code once all old artifacts without packages.json
-> +        // have expired. This should be the case in ~ February 2026.
+## Things done
 
-Even in February 2026, there is an edge-case that could still *create* those old artifacts without packages.json: Re-opening an old PR from before we introduce this change now, having this PR conflicted, but not pushing to it.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-This has happened once with the same artifact - we used to return the maintainers.json file as an array, I think - now it is an object. When we removed the fallback code, this happened: https://github.com/NixOS/nixpkgs/pull/416089#issuecomment-3407938421 - note the odd 0, 1, 2 labels. Array indexes. This would resolved itself once the merge conflict is resolved, which should *normally* happen quite quickly after re-opening a PR. Not sure why nobody bothers to do so in this case.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I consider these edge enough to not worry about them, otherwise we'd have to keep the fallback stuff in forever.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457389
+base-commit: c9e62cb6727791c5e20980688cba3e607b13ecf7
