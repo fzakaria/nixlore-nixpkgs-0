@@ -1,81 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiovodafone: 1.2.1 -> 3.0.0
-Date: Fri, 31 Oct 2025 16:52:44 +0000
-Message-ID: <457304.patch.c0bcdad432f0@nixpkgs.nixlore.dev>
-In-Reply-To: <457304@nixpkgs.nixlore.dev>
-References: <457304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rucio: 38.4.0 -> 38.5.0
+Date: Fri, 31 Oct 2025 16:55:05 +0000
+Message-ID: <457212.merged.1761929705@nixpkgs.nixlore.dev>
+In-Reply-To: <457212@nixpkgs.nixlore.dev>
+References: <457212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457304/commits/c0bcdad432f096d3ad21a65e2401ca488b600f7d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457212
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chemelli74/aiovodafone/compare/v1.2.1...v3.0.0
-
-Changelog: https://github.com/chemelli74/aiovodafone/blob/v3.0.0/CHANGELOG.md
----
- .../python-modules/aiovodafone/default.nix       | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
-index 58544c789d9d..1d804579bae1 100644
---- a/pkgs/development/python-modules/aiovodafone/default.nix
-+++ b/pkgs/development/python-modules/aiovodafone/default.nix
-@@ -2,9 +2,11 @@
-   lib,
-   aiohttp,
-   beautifulsoup4,
--  colorlog,
-   buildPythonPackage,
-+  colorlog,
-+  cryptography,
-   fetchFromGitHub,
-+  orjson,
-   poetry-core,
-   pytest-cov-stub,
-   pytestCheckHook,
-@@ -13,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiovodafone";
--  version = "1.2.1";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -22,7 +24,7 @@ buildPythonPackage rec {
-     owner = "chemelli74";
-     repo = "aiovodafone";
-     tag = "v${version}";
--    hash = "sha256-i4zsOHauKPq2b9LfWd4HYe04oOambbibHfNrJLiSSYw=";
-+    hash = "sha256-JeMB7K2NURvMPgCZRNAFt9ThIu4LDq3WlmAXsgm1CKs=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -30,7 +32,9 @@ buildPythonPackage rec {
-   dependencies = [
-     aiohttp
-     beautifulsoup4
-+    cryptography
-     colorlog
-+    orjson
-   ];
- 
-   nativeCheckInputs = [
-@@ -40,11 +44,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "aiovodafone" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Library to control Vodafon Station";
-     homepage = "https://github.com/chemelli74/aiovodafone";
-     changelog = "https://github.com/chemelli74/aiovodafone/blob/${src.tag}/CHANGELOG.md";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-   };
- }
+Merged into master as 1ac47ab730ad51b228415830af91b4dafa47281b.
