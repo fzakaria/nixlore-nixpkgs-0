@@ -1,8 +1,8 @@
 From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zandronum: add desktop file
-Date: Fri, 31 Oct 2025 15:57:25 +0000
-Message-ID: <456766.closed.1761926245@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 15:57:28 +0000
+Message-ID: <456766.reopened.1761926248@nixpkgs.nixlore.dev>
 In-Reply-To: <456766@nixpkgs.nixlore.dev>
 References: <456766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
