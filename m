@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.bleak: enable darwin build
-Date: Fri, 31 Oct 2025 11:05:24 +0000
-Message-ID: <456511.rc2481056905@nixpkgs.nixlore.dev>
-In-Reply-To: <456511.rc2471398159@nixpkgs.nixlore.dev>
-References: <456511@nixpkgs.nixlore.dev> <456511.rc2471398159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.6.18 -> 3.7.6
+Date: Fri, 31 Oct 2025 12:13:20 +0000
+Message-ID: <456356.c3472819057@nixpkgs.nixlore.dev>
+In-Reply-To: <456356@nixpkgs.nixlore.dev>
+References: <456356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456511#discussion_r2481056905
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456356#issuecomment-3472819057
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyobjc-framework-CoreBluetooth/default.nix b/pkgs/development/python-modules/pyobjc-framework-CoreBluetooth/default.nix
-
-Right, `unittestCheckHook` instead of `pytestCheckHook` worked. Thanks. Added to the PR.
+Please fix your rebase. it seems that an unrelated commit was accidentally included. A simple way to resolve this would be to perform a hard reset to `master` and then `cherry-pick` the intended commit.
