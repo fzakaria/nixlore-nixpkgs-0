@@ -1,39 +1,62 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.nix-paths: provide pkgs.nix for libraryToolDepends
-Date: Fri, 31 Oct 2025 16:45:19 +0000
-Message-ID: <457300.patch.2d2cef06136b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.nix-paths:don't use build tools when cross compiling
+Date: Fri, 31 Oct 2025 16:45:20 +0000
+Message-ID: <457300.patch.966cfdba11af@nixpkgs.nixlore.dev>
 In-Reply-To: <457300@nixpkgs.nixlore.dev>
 References: <457300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457300/commits/2d2cef06136b00fad0048ab87a3992b9d4a109cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457300/commits/966cfdba11af513502b4874b2f6a1024ec418449
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Using build-tools is somewhat flawed since it relies on the host tools
+being executable at build time which is not always the case, e.g. when
+cross-compiling. The simplest solution (patching being the alternative)
+is to simply use the flag that makes nix-paths use PATH at runtime.
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../haskell-modules/configuration-common.nix  | 29 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 985ea3165e3d..215812ba99a8 100644
+index 215812ba99a8..1523e9b8f699 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -652,6 +652,16 @@ with haskellLib;
-   # https://github.com/awakesecurity/nix-graph/issues/5
-   nix-graph = doJailbreak super.nix-graph;
+@@ -654,13 +654,28 @@ with haskellLib;
  
-+  # Pass in `pkgs.nix` for the required tools. This means that overriding
-+  # them sort of works, but only if you override all instances.
-+  nix-paths = super.nix-paths.override {
-+    nix-build = pkgs.nix;
-+    nix-env = pkgs.nix;
-+    nix-hash = pkgs.nix;
-+    nix-instantiate = pkgs.nix;
-+    nix-store = pkgs.nix;
-+  };
-+
+   # Pass in `pkgs.nix` for the required tools. This means that overriding
+   # them sort of works, but only if you override all instances.
+-  nix-paths = super.nix-paths.override {
+-    nix-build = pkgs.nix;
+-    nix-env = pkgs.nix;
+-    nix-hash = pkgs.nix;
+-    nix-instantiate = pkgs.nix;
+-    nix-store = pkgs.nix;
+-  };
++  nix-paths =
++    if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
++      super.nix-paths.override {
++        nix-build = pkgs.nix;
++        nix-env = pkgs.nix;
++        nix-hash = pkgs.nix;
++        nix-instantiate = pkgs.nix;
++        nix-store = pkgs.nix;
++      }
++    else
++      # When cross-compiling, nix-paths won't be able to detect
++      # the path to the (host) tools at build time from PATH,
++      # so we instruct it to check at runtime.
++      enableCabalFlag "allow-relative-paths" (
++        super.nix-paths {
++          nix-build = null;
++          nix-env = null;
++          nix-hash = null;
++          nix-instantiate = null;
++          nix-store = null;
++        }
++      );
+ 
    # Fix `mv` not working on directories
    turtle = appendPatches [
-     (pkgs.fetchpatch {
