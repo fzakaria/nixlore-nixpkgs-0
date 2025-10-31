@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scikit-bio: 0.7.0 -> 0.7.1
-Date: Fri, 31 Oct 2025 19:39:59 +0000
-Message-ID: <457048.c3474652273@nixpkgs.nixlore.dev>
-In-Reply-To: <457048@nixpkgs.nixlore.dev>
-References: <457048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethersync: 0.8.0 -> teamtype: 0.9.0; update editor plugins
+Date: Fri, 31 Oct 2025 19:42:37 +0000
+Message-ID: <456770.r3405893755@nixpkgs.nixlore.dev>
+In-Reply-To: <456770@nixpkgs.nixlore.dev>
+References: <456770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457048#issuecomment-3474652273
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456770#pullrequestreview-3405893755
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-bio/scikit-bio/releases/tag/0.7.1.post1
+Approved.
+
+Looks good.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
