@@ -1,87 +1,70 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mealie: 3.2.1 -> 3.3.2
-Date: Fri, 31 Oct 2025 14:28:19 +0000
-Message-ID: <457258.patch.767c7deffead@nixpkgs.nixlore.dev>
-In-Reply-To: <457258@nixpkgs.nixlore.dev>
-References: <457258@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] libxlsxwriter: clean up and improve package
+Date: Fri, 31 Oct 2025 14:29:31 +0000
+Message-ID: <457259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457258/commits/767c7deffead94a0a60d0194c041e4ba7b2d1e97
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457259
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mealie-recipes/mealie/releases/tag/refs/tags/v3.3.2
----
- pkgs/by-name/me/mealie/mealie-frontend.nix | 15 +++++++--------
- pkgs/by-name/me/mealie/package.nix         |  4 ++--
- 2 files changed, 9 insertions(+), 10 deletions(-)
+- Use `finalAttrs` pattern,
+- ~remove use of `with lib;`,~
+- build using CMake,
+- build shared library,
+- split outputs,
+- enable DTOA library for floating‐point formatting,
+- use MD5 from OpenSSL,
+- provide update script,
+- add `pkg-config` pass‐through test, and
+- remove unneeded `hardeningDisable`.
 
-diff --git a/pkgs/by-name/me/mealie/mealie-frontend.nix b/pkgs/by-name/me/mealie/mealie-frontend.nix
-index e6781ce540fa..ab0071c564cb 100644
---- a/pkgs/by-name/me/mealie/mealie-frontend.nix
-+++ b/pkgs/by-name/me/mealie/mealie-frontend.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/frontend/yarn.lock";
--    hash = "sha256-e+3LCoOzfjSG4CjzOLXTcXGkmzNwFTLCrN0l5odOBMs=";
-+    hash = "sha256-vw7OtXRrASOac4J5j6X/U2kxZa9I9thecUUl6XOYz5w=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,6 +28,7 @@ stdenv.mkDerivation {
-     nodejs
-     (yarn.override { inherit nodejs; })
-     writableTmpDirAsHomeHook
-+    dart-sass
-   ];
- 
-   configurePhase = ''
-@@ -37,11 +38,11 @@ stdenv.mkDerivation {
- 
-     yarn config --offline set yarn-offline-mirror "$yarnOfflineCache"
-     fixup-yarn-lock yarn.lock
--    yarn install --frozen-lockfile --offline --no-progress --non-interactive
--    patchShebangs node_modules/
-+    yarn install --frozen-lockfile --offline --no-progress --non-interactive --ignore-scripts
-+    patchShebangs node_modules
- 
--    mkdir -p node_modules/sass-embedded/dist/lib/src/vendor/dart-sass
--    ln -s ${dart-sass}/bin/dart-sass node_modules/sass-embedded/dist/lib/src/vendor/dart-sass/sass
-+    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
-+      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
- 
-     runHook postConfigure
-   '';
-@@ -50,9 +51,7 @@ stdenv.mkDerivation {
-     runHook preBuild
- 
-     export NUXT_TELEMETRY_DISABLED=1
--    yarn --offline build
--    yarn --offline generate
--
-+    yarn --offline generate --env production
-     runHook postBuild
-   '';
- 
-diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-index 7a141243ed9c..821f833b530b 100644
---- a/pkgs/by-name/me/mealie/package.nix
-+++ b/pkgs/by-name/me/mealie/package.nix
-@@ -11,12 +11,12 @@
- }:
- 
- let
--  version = "3.2.1";
-+  version = "3.3.2";
-   src = fetchFromGitHub {
-     owner = "mealie-recipes";
-     repo = "mealie";
-     tag = "v${version}";
--    hash = "sha256-LIWubw+iO17giSvGCl5LzI429725sisp5u4Z4usJOGA=";
-+    hash = "sha256-iaddAIsrUH6g4KXuSTIulNVWOfy/IWg0Czs9JgDxXUk=";
-   };
- 
-   frontend = callPackage (import ./mealie-frontend.nix src version) { };
+I am not sure if adding OpenSSL to the closure is worth any potential performance or security benefits, but I doubt that there is any system without it.
+
+Building with CMake instead of plain GNU make makes installation more flexible, especially when splitting outputs.
+
+I was not able to reproduce the test failure with `hardeningEnable = [ "fortify3" ]` and therefore I assume that the underlying issue has been resolved.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] ~[NixOS tests] in [nixos/tests]~.
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] ~Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality~.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457259
+base-commit: da01ed9a43d607e61d35a0c060fe376a3f83ed62
