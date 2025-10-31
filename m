@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] First-class GitHub team reviews (reverted)
-Date: Fri, 31 Oct 2025 22:49:27 +0000
-Message-ID: <456481.rc2482852855@nixpkgs.nixlore.dev>
-In-Reply-To: <456481.rc2472846852@nixpkgs.nixlore.dev>
-References: <456481@nixpkgs.nixlore.dev> <456481.rc2472846852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] malt: 1.2.6 -> 1.4.1
+Date: Fri, 31 Oct 2025 23:06:03 +0000
+Message-ID: <456259.merged.1761951963@nixpkgs.nixlore.dev>
+In-Reply-To: <456259@nixpkgs.nixlore.dev>
+References: <456259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456481#discussion_r2482852855
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456259
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-> @@ -94,20 +95,43 @@ let
-> [...]
-> +    (lib.mapAttrs (_team: lib.map (pkg: pkg.packageName)))
-> +  ];
->  in
-> -packagesPerMaintainer
-> +{
-> +  users = byUser;
-> +  teams = byTeam;
-> +}
-
-Fixed now
+Merged into master as 1c03650bafc9e09618adbdc1a2e76b430a270db7.
