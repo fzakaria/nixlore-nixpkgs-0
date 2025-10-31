@@ -1,15 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-10-27 -> 0-unstable-2025-10-30
-Date: Fri, 31 Oct 2025 09:40:48 +0000
-Message-ID: <457194.merged.1761903648@nixpkgs.nixlore.dev>
-In-Reply-To: <457194@nixpkgs.nixlore.dev>
-References: <457194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: expose callPackage
+Date: Fri, 31 Oct 2025 09:40:56 +0000
+Message-ID: <457116.rc2480750398@nixpkgs.nixlore.dev>
+In-Reply-To: <457116.patch.30ba7d34a2c3@nixpkgs.nixlore.dev>
+References: <457116@nixpkgs.nixlore.dev> <457116.patch.30ba7d34a2c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457194
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457116#discussion_r2480750398
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 757b062770997b90b71d16b6ad50cf1dde2b5241.
+> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+> @@ -354,6 +354,59 @@ self: super: {
+> [...]
+> +  };
+> +  meta = {
+> +    platforms = postgresql.meta.platforms;
+> +    # other meta properties
+> +  };
+> +})
+> +```
+> +And build it with `callPackage`. For instance in a nixos config:
+
+```suggestion
+And build it with `callPackage`. For instance in a NixOS config:
+```
