@@ -1,21 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/facter: fix conflict with `readOnlyPkgs`
-Date: Fri, 31 Oct 2025 09:24:51 +0000
-Message-ID: <456076.c3472087793@nixpkgs.nixlore.dev>
-In-Reply-To: <456076@nixpkgs.nixlore.dev>
-References: <456076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.11.0 -> 10.11.1
+Date: Fri, 31 Oct 2025 09:48:38 +0000
+Message-ID: <456124.c3472184738@nixpkgs.nixlore.dev>
+In-Reply-To: <456124@nixpkgs.nixlore.dev>
+References: <456124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456076#issuecomment-3472087793
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456124#issuecomment-3472184738
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Feels super weird to even evaluate Facter in all systems in all setups by default.
-> 
-> I think (part of) the reason is `readOnlyPkgs` can only be used with flakes, whereas even on a non-flake system, you could generate and use a facter report.
-> 
-> I also just realised that most facter modules don't check if `hardware.facter.report` or `hardware.facter.reportPath` are set to their defaults (`{ }` and `null` respectively, which feels wrong to me. The exception is `hardware/facter/system.nix`, which does check `hardware.facter.report.system`.
-
-Good point. I will add more checks in the individual options for now on.
+Any chance to get this merged soon-ish? @minijackson @jojosch @purcell
