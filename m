@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] radian: 0.6.13 -> 0.6.15
-Date: Fri, 31 Oct 2025 22:41:10 +0000
-Message-ID: <453126.merged.1761950470@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 22:42:14 +0000
+Message-ID: <453126.c3475098358@nixpkgs.nixlore.dev>
 In-Reply-To: <453126@nixpkgs.nixlore.dev>
 References: <453126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453126
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453126#issuecomment-3475098358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e7f6033d9f0bf12a4ea58bc32736c1e775bff15.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-453126-to-release-25.05 origin/release-25.05
+cd .worktree/backport-453126-to-release-25.05
+git switch --create backport-453126-to-release-25.05
+git cherry-pick -x 4beb01a9cb7f3f5c65d0afa950d7a19d31b47118
+```
