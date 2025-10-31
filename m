@@ -1,91 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/64] python3Packages.hass-nabucasa: 1.1.1 -> 1.5.1
-Date: Fri, 31 Oct 2025 22:50:15 +0000
-Message-ID: <457380.patch.e61951caaff5@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/64] python3Packages.hassil: 3.2.0 -> 3.4.0
+Date: Fri, 31 Oct 2025 22:50:16 +0000
+Message-ID: <457380.patch.63bf16cfa700@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/e61951caaff58389eb678db193a55bfd82c45a2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/63bf16cfa7001d5a752aca57e38d8cdeb8e234fa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nabucasa/hass-nabucasa/compare/1.1.1...1.5.1
-
-Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.1.2
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.2.0
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.3.0
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.4.0
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.5.0
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.5.1
+https://github.com/home-assistant/hassil/blob/v3.4.0/CHANGELOG.md
 ---
- .../python-modules/hass-nabucasa/default.nix      | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/hassil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index e231e8ab6013..16b874cc9ce8 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -9,6 +9,7 @@
-   cryptography,
-   fetchFromGitHub,
-   freezegun,
-+  josepy,
-   pycognito,
-   pyjwt,
-   pytest-aiohttp,
-@@ -20,13 +21,15 @@
-   setuptools,
-   snitun,
-   syrupy,
-+  voluptuous,
-   webrtc-models,
-   xmltodict,
-+  yarl,
- }:
+diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
+index 7400218e1504..0f20119deaa0 100644
+--- a/pkgs/development/python-modules/hassil/default.nix
++++ b/pkgs/development/python-modules/hassil/default.nix
+@@ -16,7 +16,7 @@
  
+ let
+   pname = "hassil";
+-  version = "3.2.0";
++  version = "3.4.0";
+ in
  buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "1.1.1";
-+  version = "1.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -35,7 +38,7 @@ buildPythonPackage rec {
-     owner = "nabucasa";
-     repo = "hass-nabucasa";
-     tag = version;
--    hash = "sha256-4wqlV3stqbraiDBp/g5XNMiUR8SsmGggqXlq6MXXgbM=";
-+    hash = "sha256-BYRVr8YWYG+6vmCFCEJH0v2s+EpefDxmcBMHkXHRCrA=";
+   inherit pname version;
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "home-assistant";
+     repo = "hassil";
+     tag = "v${version}";
+-    hash = "sha256-X+VOcgOFcdb29VfJCfD1xBEqY/1qbfwViS/N9PsT2y8=";
++    hash = "sha256-rroljEJ0xXW15iKmW6C64+h8epNB6XJzKtylA/wKyWQ=";
    };
  
-   postPatch = ''
-@@ -58,11 +61,14 @@ buildPythonPackage rec {
-     attrs
-     ciso8601
-     cryptography
-+    josepy
-     pycognito
-     pyjwt
-     sentence-stream
-     snitun
-+    voluptuous
-     webrtc-models
-+    yarl
-   ];
- 
-   nativeCheckInputs = [
-@@ -75,11 +81,6 @@ buildPythonPackage rec {
-     xmltodict
-   ];
- 
--  disabledTests = [
--    # mock time 10800s (3h) vs 43200s (12h)
--    "test_subscription_reconnection_handler_renews_and_starts"
--  ];
--
-   pythonImportsCheck = [ "hass_nabucasa" ];
- 
-   meta = with lib; {
+   build-system = [ setuptools ];
