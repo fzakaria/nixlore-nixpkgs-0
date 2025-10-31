@@ -1,53 +1,76 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] bazel_7: 7.6.0 -> 7.7.2
-Date: Fri, 31 Oct 2025 18:53:29 +0000
-Message-ID: <457326@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] bazel_7: split patchelf invocations for bootstrap binary
+Date: Fri, 31 Oct 2025 18:53:30 +0000
+Message-ID: <457326.patch.ca80adaa301d@nixpkgs.nixlore.dev>
+In-Reply-To: <457326@nixpkgs.nixlore.dev>
+References: <457326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457326/commits/ca80adaa301d841401cf2ce87a0a69fea3f5bf9a
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+The prebuilt bootstrap binary is non-PIE. With patchelf 0.19.2,
+autoPatchelfHook setting both the interpreter and the RPATH in one
+invocation overlaps a read-only LOAD segment with .dynamic, so ld.so
+segfaults writing DT_DEBUG before bazel even starts. This only bites
+when the bazelDeps FOD has to be rebuilt, e.g. on a version bump.
 
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+Patch the RPATH and the interpreter in two separate passes instead.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+See https://github.com/NixOS/patchelf/issues/674
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
+ pkgs/by-name/ba/bazel_7/package.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457326
-base-commit: a4b6857a4585efbffee32e48810f6660ef1c2b7a
+diff --git a/pkgs/by-name/ba/bazel_7/package.nix b/pkgs/by-name/ba/bazel_7/package.nix
+index 13ea1b2659d0..e2ad6ac85830 100644
+--- a/pkgs/by-name/ba/bazel_7/package.nix
++++ b/pkgs/by-name/ba/bazel_7/package.nix
+@@ -9,7 +9,6 @@
+   fetchpatch,
+   writeShellApplication,
+   makeBinaryWrapper,
+-  autoPatchelfHook,
+   buildFHSEnv,
+   # this package (through the fixpoint glass)
+   # TODO probably still need for tests at some point
+@@ -133,8 +132,7 @@ let
+     nativeBuildInputs = defaultShellUtils;
+     buildInputs = [
+       stdenv.cc.cc
+-    ]
+-    ++ lib.optional (!stdenv.hostPlatform.isDarwin) autoPatchelfHook;
++    ];
+ 
+     dontUnpack = true;
+     dontPatch = true;
+@@ -149,10 +147,20 @@ let
+       runHook postInstall
+     '';
+ 
+-    postFixup = ''
+-      wrapProgram $out/bin/bazel \
+-        --prefix PATH : ${lib.makeBinPath nativeBuildInputs}
+-    '';
++    # The bootstrap binary is non-PIE (ET_EXEC). patchelf 0.19.2 corrupts the
++    # program headers of such binaries when the interpreter and the RPATH are
++    # set in a single invocation (as autoPatchelfHook does), leaving .dynamic
++    # mapped read-only and crashing ld.so. Patch them in two separate passes.
++    # See https://github.com/NixOS/patchelf/issues/674
++    postFixup =
++      lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++        patchelf --set-rpath ${lib.makeLibraryPath [ stdenv.cc.cc ]} $out/bin/bazel
++        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/bin/bazel
++      ''
++      + ''
++        wrapProgram $out/bin/bazel \
++          --prefix PATH : ${lib.makeBinPath nativeBuildInputs}
++      '';
+ 
+     meta.sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
