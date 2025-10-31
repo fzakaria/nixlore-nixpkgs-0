@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Bricklou" <Bricklou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laravel: 5.22.0 -> 5.23.0
-Date: Fri, 31 Oct 2025 17:50:28 +0000
-Message-ID: <457214.merged.1761933028@nixpkgs.nixlore.dev>
-In-Reply-To: <457214@nixpkgs.nixlore.dev>
-References: <457214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.99 -> 142.0.3595.53
+Date: Fri, 31 Oct 2025 17:56:40 +0000
+Message-ID: <457310.c3474204147@nixpkgs.nixlore.dev>
+In-Reply-To: <457310@nixpkgs.nixlore.dev>
+References: <457310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457214
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457310#issuecomment-3474204147
+X-GitHub-Login: Bricklou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92661251e05809a81dbcc341cba3c9dd4317ec44.
+Does anyone encounter this issue, or is it just me ?
+```sh
+/nix/store/j4gqk1bm7qzw7m12wa1pj24wq92r5dza-microsoft-edge-142.0.3595.53/bin/microsoft-edge
+[1031/185528.833775:ERROR:third_party/crashpad/crashpad/util/process/process_memory_range.cc:75] read out of range
+fish: Job 1, '/nix/store/j4gqk1bm7qzw7m12wa1p…' terminated by signal SIGTRAP (Déroutement de suivi/point d'arrêt)
+```
