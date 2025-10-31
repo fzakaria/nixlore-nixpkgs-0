@@ -1,53 +1,43 @@
-From: "Mathew Polzin" <mpolzin@workwithopal.com>
+From: "Disguised Pigeon" <rubcessis.unofficial@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] idris2Packages.idris2Lsp: 2024-01-21 -> 2025-09-10
+Subject: [PATCH 2/2] nixos/swap: Fix shellcheck issues
 Date: Fri, 31 Oct 2025 20:08:31 +0000
-Message-ID: <457345.patch.da61fd19169c@nixpkgs.nixlore.dev>
-In-Reply-To: <457345@nixpkgs.nixlore.dev>
-References: <457345@nixpkgs.nixlore.dev>
+Message-ID: <457346.patch.feee5345272b@nixpkgs.nixlore.dev>
+In-Reply-To: <457346@nixpkgs.nixlore.dev>
+References: <457346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457345/commits/da61fd19169ce364a6e088814e60128c254a04eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457346/commits/feee5345272bb3088c3b4281975e5de43ea26b37
+X-GitHub-Login: DisguisedPigeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/idris2/idris2-lsp.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/modules/config/swap.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/idris2/idris2-lsp.nix b/pkgs/development/compilers/idris2/idris2-lsp.nix
-index 68f7084df45e..388bcb77b3a3 100644
---- a/pkgs/development/compilers/idris2/idris2-lsp.nix
-+++ b/pkgs/development/compilers/idris2/idris2-lsp.nix
-@@ -22,24 +22,24 @@ let
-   inherit (idris2Packages) idris2Api;
-   lspLib = idris2Packages.buildIdris {
-     ipkgName = "lsp-lib";
--    version = "2024-01-21";
-+    version = "2025-08-14";
-     src = fetchFromGitHub {
-       owner = "idris-community";
-       repo = "LSP-lib";
--      rev = "03851daae0c0274a02d94663d8f53143a94640da";
--      hash = "sha256-ICW9oOOP70hXneJFYInuPY68SZTDw10dSxSPTW4WwWM=";
-+      rev = "ca77e80a392b8cfeee3aaeb150069957699cdb82";
-+      hash = "sha256-maXHx/OrflIdV7XPfDCRShUGZekLbLOSFQPHnL6DxnI=";
-     };
-     idrisLibraries = [ ];
-   };
+diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+index a482a3cb76fe..496ccb21e7c6 100644
+--- a/nixos/modules/config/swap.nix
++++ b/nixos/modules/config/swap.nix
+@@ -297,7 +297,7 @@ in
+               ${lib.optionalString (sw.size != null) ''
+                 currentSize=$(( $(stat -c "%s" "$DEVICE" 2>/dev/null || echo 0) / 1024 / 1024 ))
+                 if [[ ! -b "$DEVICE" && "${toString sw.size}" != "$currentSize" ]]; then
+-                  if [[ $(stat -f -c %T $(dirname "$DEVICE")) == "btrfs" ]]; then
++                  if [[ $(stat -f -c %T "$(dirname "$DEVICE")") == "btrfs" ]]; then
+                     # Use btrfs mkswapfile to speed up the creation of swapfile.
+                     rm -f "$DEVICE"
+                     btrfs filesystem mkswapfile --size "${toString sw.size}M" --uuid clear "$DEVICE"
+@@ -307,9 +307,9 @@ in
+                     chattr +C "$DEVICE" 2>/dev/null || true
  
-   lspPkg = idris2Packages.buildIdris {
-     ipkgName = "idris2-lsp";
--    version = "2024-01-21";
-+    version = "2025-09-10";
-     src = fetchFromGitHub {
-       owner = "idris-community";
-       repo = "idris2-lsp";
--      rev = "a77ef2d563418925aa274fa29f06880dde43f4ec";
--      hash = "sha256-zjfVfkpiQS9AdmTfq0hYRSelJq5Caa9VGTuFLtSvl5o=";
-+      rev = "81344545c134c8e7105ecf1fdd7a1caae6647035";
-+      hash = "sha256-uYmg9Jd98RiO5SpRFox2xNAxY4nocPuK//zxuaIi/DM=";
-     };
-     idrisLibraries = [
-       idris2Api
+                     echo "Creating swap file using dd and mkswap."
+-                    mkdir -p $(dirname $DEVICE)
++                    mkdir -p "$(dirname "$DEVICE")"
+                     dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
+-                    ${lib.optionalString (!sw.randomEncryption.enable) "mkswap ${sw.realDevice}"}
++                    ${lib.optionalString (!sw.randomEncryption.enable) "mkswap \"${sw.realDevice}\""}
+                   fi
+                 fi
+               ''}
