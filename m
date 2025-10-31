@@ -1,15 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anubis: 1.22.0 -> 1.23.0
-Date: Fri, 31 Oct 2025 03:09:37 +0000
-Message-ID: <456914.merged.1761880177@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2025 03:11:04 +0000
+Message-ID: <456914.c3471131783@nixpkgs.nixlore.dev>
 In-Reply-To: <456914@nixpkgs.nixlore.dev>
 References: <456914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456914
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456914#issuecomment-3471131783
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc5520003983b003c5a55967ae5bee709fa90688.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-456914-to-release-25.05 origin/release-25.05
+cd .worktree/backport-456914-to-release-25.05
+git switch --create backport-456914-to-release-25.05
+git cherry-pick -x 44fb977bd4fa9e3ca0b9126077ec64fd5f818583
+```
