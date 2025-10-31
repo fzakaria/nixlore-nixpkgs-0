@@ -1,46 +1,20 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.willow: 1.11.0 -> 1.12.0, update dependencies
-Date: Fri, 31 Oct 2025 21:52:15 +0000
-Message-ID: <457359.c3474999437@nixpkgs.nixlore.dev>
-In-Reply-To: <457359@nixpkgs.nixlore.dev>
-References: <457359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 141.0.7390.122-1 -> 142.0.7444.59-1
+Date: Fri, 31 Oct 2025 21:52:40 +0000
+Message-ID: <457363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457359#issuecomment-3474999437
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457363
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #457354.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457359`
-Commit: `5c76d81da278dfbfe7404df1a64ebf38d11c0ecf`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- python312Packages.wagtail
-- python312Packages.wagtail-factories
-- python312Packages.wagtail-factories.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
-- python312Packages.wagtail-modeladmin
-- python312Packages.wagtail-modeladmin.dist
-- python312Packages.wagtail.dist
-- python312Packages.willow
-- python312Packages.willow.dist
-- python313Packages.wagtail
-- python313Packages.wagtail-factories
-- python313Packages.wagtail-factories.dist
-- python313Packages.wagtail-localize
-- python313Packages.wagtail-localize.dist
-- python313Packages.wagtail-modeladmin
-- python313Packages.wagtail-modeladmin.dist
-- python313Packages.wagtail.dist
-- python313Packages.willow
-- python313Packages.willow.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/457363
+base-commit: 927c81edbc71b0738296ac45655ad5d396a896af
