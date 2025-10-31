@@ -1,105 +1,185 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] julia_112: init at 1.12.1
-Date: Fri, 31 Oct 2025 07:21:46 +0000
-Message-ID: <457176.patch.0a19f79c2ed8@nixpkgs.nixlore.dev>
-In-Reply-To: <457176@nixpkgs.nixlore.dev>
-References: <457176@nixpkgs.nixlore.dev>
+Subject: octavePackages.video: octave video package does not install __cap_ffmpeg_wrapper__.oct
+Date: Fri, 31 Oct 2025 07:23:49 +0000
+Message-ID: <457177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457176/commits/0a19f79c2ed8cb85a504a2f731505d4b99a2a828
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457177
+X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f99dc0652eb0110395c7629cfd4f2ee1531172ad)
----
- pkgs/development/compilers/julia/default.nix  |  9 +++++++
- pkgs/development/compilers/julia/generic.nix  |  5 ++++
- .../0001-skip-failing-and-flaky-tests.patch   | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 ++-
- 4 files changed, 41 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/julia/patches/1.12/0001-skip-failing-and-flaky-tests.patch
+### Nixpkgs version
 
-diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
-index c8c1a177d720..34cd1c57a29c 100644
---- a/pkgs/development/compilers/julia/default.nix
-+++ b/pkgs/development/compilers/julia/default.nix
-@@ -97,4 +97,13 @@ in
-       ];
-     }) { }
-   );
-+  julia_112 = wrapJulia (
-+    callPackage (import ./generic.nix {
-+      version = "1.12.1";
-+      hash = "sha256-iR0Wu5HIqU1aY1WoLBf6PCRY64kWDUKEQ6CyobhB6lI=";
-+      patches = [
-+        ./patches/1.12/0001-skip-failing-and-flaky-tests.patch
-+      ];
-+    }) { }
-+  );
- }
-diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
-index 469e0206514d..f1ef721d346c 100644
---- a/pkgs/development/compilers/julia/generic.nix
-+++ b/pkgs/development/compilers/julia/generic.nix
-@@ -60,6 +60,11 @@ stdenv.mkDerivation rec {
-     substituteInPlace deps/curl.mk \
-       --replace-fail 'cd $(dir $<) && $(TAR) jxf $(notdir $<)' \
-                      'cd $(dir $<) && $(TAR) jxf $(notdir $<) && sed -i "s|/usr/bin/env perl|${lib.getExe buildPackages.perl}|" curl-$(CURL_VER)/scripts/cd2nroff'
-+  ''
-+  + lib.optionalString (lib.versionAtLeast version "1.12") ''
-+    substituteInPlace deps/openssl.mk \
-+      --replace-fail 'cd $(dir $<) && $(TAR) -zxf $<' \
-+                     'cd $(dir $<) && $(TAR) -zxf $< && sed -i "s|/usr/bin/env perl|${lib.getExe buildPackages.perl}|" openssl-$(OPENSSL_VER)/Configure'
-   '';
- 
-   makeFlags = [
-diff --git a/pkgs/development/compilers/julia/patches/1.12/0001-skip-failing-and-flaky-tests.patch b/pkgs/development/compilers/julia/patches/1.12/0001-skip-failing-and-flaky-tests.patch
-new file mode 100644
-index 000000000000..4ab76c9fa642
---- /dev/null
-+++ b/pkgs/development/compilers/julia/patches/1.12/0001-skip-failing-and-flaky-tests.patch
-@@ -0,0 +1,25 @@
-+From e26b82d0c162b6c22b65b2a5d2cd03d98fd9f5d4 Mon Sep 17 00:00:00 2001
-+From: Sergey Volkov <taranarmo@gmail.com>
-+Date: Thu, 9 Oct 2025 13:00:31 +0200
-+Subject: [PATCH] disable failing and flaky tests
-+
-+---
-+ test/Makefile | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/test/Makefile b/test/Makefile
-+index 69b7ad1451..583e64a287 100644
-+--- a/test/Makefile
-++++ b/test/Makefile
-+@@ -30,7 +30,7 @@ default:
-+ 
-+ $(TESTS):
-+ 	@cd $(SRCDIR) && \
-+-	$(call PRINT_JULIA, $(call spawn,$(JULIA_EXECUTABLE)) --check-bounds=yes --startup-file=no --depwarn=error ./runtests.jl $@)
-++	$(call PRINT_JULIA, $(call spawn,$(JULIA_EXECUTABLE)) --check-bounds=yes --startup-file=no --depwarn=error ./runtests.jl --skip NetworkOptions REPL channels FileWatching ccall loading cmdlineargs Distributed precompile compileall $@)
-+ 
-+ $(addprefix revise-, $(TESTS)): revise-% :
-+ 	@cd $(SRCDIR) && \
-+-- 
-+2.51.0
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8a7df09fb7b2..cb5078d3beaf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5799,10 +5799,11 @@ with pkgs;
-     julia_19
-     julia_110
-     julia_111
-+    julia_112
-     ;
- 
-   julia-lts = julia_110-bin;
--  julia-stable = julia_111;
-+  julia-stable = julia_112;
-   julia = julia-stable;
- 
-   julia-lts-bin = julia_110-bin;
+- Stable (25.05)
+
+### Describe the bug
+
+octave packages video does most of the implementation in binary module `__cap_ffmpeg_wrapper__.oct` that does not appear in octave env nor in any place in /nix/store when using it with octaveFull.withPackages.
+
+```
+cat /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD
+
+autoload ("__octave_video_set_verbosity_level__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__ffmpeg_defines__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__cap_open__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__cap_get_properties__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__cap_grab_frame__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__cap_retrieve_frame__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__cap_close__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__writer_open__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__writer_get_properties__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__writer_write_frame__", "__cap_ffmpeg_wrapper__.oct");
+autoload ("__writer_close__", "__cap_ffmpeg_wrapper__.oct");
+
+...
+
+find /nix/store/ "-iname" '__cap_ffmpeg_wrapper__.oct'
+...
+nothing
+```
+
+### Steps to reproduce
+
+install octave with expression
+```
+octaveFull.withPackages (p: [ p.video ]);
+```
+
+### Expected behaviour
+
+video package is usable with binary module built inside store or any other way
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+octave:1> pkg load image
+error: package image is not installed
+error: called from
+    load_packages at line 47 column 7
+    pkg at line 639 column 7
+octave:2> pkg load video
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 2 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 3 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 4 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 5 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 6 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 7 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 8 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 9 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 10 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 11 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: autoload: '__cap_ffmpeg_wrapper__.oct' is not an absolute filename
+warning: called from
+    /nix/store/kp4j281mwp4sppz5bn6f8kn4lmbn2l55-octave-10.1.0-env/share/octave/octave_packages/video-2.1.3/PKG_ADD at line 12 column 1
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+octave:3>
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.55, NixOS, 25.05 (Warbler), 25.05.20251027.daf6dc4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/l6dvcwx15645vi6dj9i8b3h7w4dzai0p-source`
+```
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457177
