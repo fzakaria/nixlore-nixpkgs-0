@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtractor: 1.5.8 -> 1.5.11
-Date: Fri, 31 Oct 2025 12:36:59 +0000
-Message-ID: <457228.patch.350056b4b689@nixpkgs.nixlore.dev>
-In-Reply-To: <457228@nixpkgs.nixlore.dev>
-References: <457228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.05] workflows/eval: upload maintainer list of all packages as artifact
+Date: Fri, 31 Oct 2025 12:38:45 +0000
+Message-ID: <457216.merged.1761914325@nixpkgs.nixlore.dev>
+In-Reply-To: <457216@nixpkgs.nixlore.dev>
+References: <457216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457228/commits/350056b4b689d39ef5bc9178e29fa768feaaf0c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457216
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qt/qtractor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qt/qtractor/package.nix b/pkgs/by-name/qt/qtractor/package.nix
-index 570bb729c9d5..24699688fed1 100644
---- a/pkgs/by-name/qt/qtractor/package.nix
-+++ b/pkgs/by-name/qt/qtractor/package.nix
-@@ -30,11 +30,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qtractor";
--  version = "1.5.8";
-+  version = "1.5.11";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/qtractor/qtractor-${finalAttrs.version}.tar.gz";
--    hash = "sha256-nHN+bEfshFHBpmQLuQxffI7BcKigYpj3HzsFjGWlLtQ=";
-+    hash = "sha256-wXEsMuScYl+X5bNddnfwdlJpWUtenvNyQfAj9xZDXNg=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-25.05 as e9059702404a936f83460f9a9dae040df0159966.
