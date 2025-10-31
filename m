@@ -1,36 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] issue2md: add `ldflags`
-Date: Fri, 31 Oct 2025 12:15:26 +0000
-Message-ID: <457223.patch.da95be339451@nixpkgs.nixlore.dev>
-In-Reply-To: <457223@nixpkgs.nixlore.dev>
-References: <457223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.buildRedist: do not require `config.cudaSupport` to be enabled
+Date: Fri, 31 Oct 2025 12:16:06 +0000
+Message-ID: <457220.c3472828523@nixpkgs.nixlore.dev>
+In-Reply-To: <457220@nixpkgs.nixlore.dev>
+References: <457220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457223/commits/da95be33945199e317f18a47fda81879aa397aa0
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457220#issuecomment-3472828523
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context:
-- https://github.com/NixOS/nixpkgs/pull/456918#discussion_r2479429015
-- https://github.com/NixOS/nixpkgs/issues/346380
----
- pkgs/by-name/is/issue2md/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/is/issue2md/package.nix b/pkgs/by-name/is/issue2md/package.nix
-index 8ccd32577397..947f354f96e4 100644
---- a/pkgs/by-name/is/issue2md/package.nix
-+++ b/pkgs/by-name/is/issue2md/package.nix
-@@ -17,6 +17,10 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = null;
- 
-+  ldflags = [
-+    "-s"
-+  ];
-+
-   meta = {
-     description = "CLI tool to convert GitHub issue into Markdown file";
-     homepage = "https://github.com/bigwhite/issue2md";
+If merged, this directly affects https://github.com/NixOS/nixpkgs/pull/456510 and will therefore either necessitate a doc change (if https://github.com/NixOS/nixpkgs/pull/456510 is merged first), or a small revision.
