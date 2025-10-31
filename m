@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/64] home-assistant-custom-components.daikin_onecta: 4.2.8 -> 4.2.9
-Date: Fri, 31 Oct 2025 22:50:48 +0000
-Message-ID: <457380.patch.8a926d5c81f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/64] home-assistant-custom-components.xiaomi_miot: 1.1.0 -> 1.1.1
+Date: Fri, 31 Oct 2025 22:50:49 +0000
+Message-ID: <457380.patch.3e898b089780@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/8a926d5c81f217e8cfa51e0d94f19c9210bcfc72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/3e898b08978075a7d2afbaa359abd0d6fd6a0d3c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jwillemsen/daikin_onecta/tag/v4.2.9
+https://github.com/al-one/hass-xiaomi-miot/releases/tag/v1.1.1
 ---
- .../custom-components/daikin_onecta/package.nix               | 4 ++--
+ .../home-assistant/custom-components/xiaomi_miot/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-index 6f0f97508687..7698754f5ac2 100644
---- a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+index 3752430c2334..1bf1381bc89e 100644
+--- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+@@ -11,13 +11,13 @@
  buildHomeAssistantComponent rec {
-   owner = "jwillemsen";
-   domain = "daikin_onecta";
--  version = "4.2.8";
-+  version = "4.2.9";
+   owner = "al-one";
+   domain = "xiaomi_miot";
+-  version = "1.1.0";
++  version = "1.1.1";
  
    src = fetchFromGitHub {
-     owner = "jwillemsen";
-     repo = "daikin_onecta";
-     tag = "v${version}";
--    hash = "sha256-ozOJQDoE/t2FhnsVCnP+WCrFr/l19+onr488JN2fSE0=";
-+    hash = "sha256-bV+4nTRhtqSVBdaG3rCtIdTYhM4pqcQCtUQwsUhgcq0=";
+     owner = "al-one";
+     repo = "hass-xiaomi-miot";
+     rev = "v${version}";
+-    hash = "sha256-nTxi8bKelHbhs1ivmr+LGHLMrnlRUQYfy+ARHdeVM0Q=";
++    hash = "sha256-0B+rG2h2OMb363t0529/XjqZ9ORaT7XXk4qVyEAfNx8=";
    };
  
-   meta = {
+   dependencies = [
