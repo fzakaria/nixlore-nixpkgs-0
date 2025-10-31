@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql: expose a `postgresql.callPackage` function
-Date: Fri, 31 Oct 2025 18:58:29 +0000
-Message-ID: <456212.closed.1761937109@nixpkgs.nixlore.dev>
-In-Reply-To: <456212@nixpkgs.nixlore.dev>
-References: <456212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: 1.3.32 -> 1.3.33
+Date: Fri, 31 Oct 2025 19:19:25 +0000
+Message-ID: <456089.merged.1761938365@nixpkgs.nixlore.dev>
+In-Reply-To: <456089@nixpkgs.nixlore.dev>
+References: <456089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456212
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456089
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 63e3a95dd65ed19b627ba14044797899d77c8390.
