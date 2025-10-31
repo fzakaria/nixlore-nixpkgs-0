@@ -1,24 +1,15 @@
-From: "corps-fini" <corps-fini@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/anubis: add support for a dedicated RuntimeDirectory per instance
-Date: Fri, 31 Oct 2025 16:28:51 +0000
-Message-ID: <437667.rc2482018423@nixpkgs.nixlore.dev>
-In-Reply-To: <437667.rc2480630683@nixpkgs.nixlore.dev>
-References: <437667@nixpkgs.nixlore.dev> <437667.rc2480630683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] root: make rootcint and genreflex available again
+Date: Fri, 31 Oct 2025 16:55:05 +0000
+Message-ID: <437927.merged.1761929705@nixpkgs.nixlore.dev>
+In-Reply-To: <437927@nixpkgs.nixlore.dev>
+References: <437927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437667#discussion_r2482018423
-X-GitHub-Login: corps-fini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437927
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/anubis.nix b/nixos/modules/services/networking/anubis.nix
-> @@ -245,6 +269,25 @@ in
->    };
-> 
->    config = lib.mkIf (enabledInstances != { }) {
-> +    warnings = [
-> +      "RuntimeDirectory is going to be migrated from `anubis` to `anubis/anubis-<instance name>`, update BIND and METRICS_BIND to ${runtimeDirectoryPrefix "<instance name>"} if using unix sockets"
-> +    ];
-
-Right, I'll look into it.
+Merged into master as 2935c656286c2816832ea2fd3a40923671c50b0b.
