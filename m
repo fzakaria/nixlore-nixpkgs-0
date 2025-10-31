@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kap: init at 3.6.0
-Date: Fri, 31 Oct 2025 10:06:48 +0000
-Message-ID: <454431.c3472272969@nixpkgs.nixlore.dev>
-In-Reply-To: <454431@nixpkgs.nixlore.dev>
-References: <454431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elkhound: fix build with cmake4
+Date: Fri, 31 Oct 2025 10:07:25 +0000
+Message-ID: <454162.merged.1761905245@nixpkgs.nixlore.dev>
+In-Reply-To: <454162@nixpkgs.nixlore.dev>
+References: <454162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454431#issuecomment-3472272969
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454162
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'm not a macOS user. I have no problem.
+Merged into master as 108e5bf969204b181ae4378d769b4b6d37e282c8.
