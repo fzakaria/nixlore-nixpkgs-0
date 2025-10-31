@@ -1,80 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/64] python3Packages.solaredge-web: init at 0.0.1
-Date: Fri, 31 Oct 2025 22:50:33 +0000
-Message-ID: <457380.patch.a4ccb68d0150@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/64] python3Packages.zha: 0.0.73 -> 0.0.77
+Date: Fri, 31 Oct 2025 22:50:34 +0000
+Message-ID: <457380.patch.c7f902559448@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/a4ccb68d0150f96ba4c850247513845102b6c9b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/c7f902559448e7141244a787f4c8ed9e57a8d5fa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/solaredge-web/default.nix  | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/solaredge-web/default.nix
+Diff: https://github.com/zigpy/zha/compare/0.0.73...0.0.77
 
-diff --git a/pkgs/development/python-modules/solaredge-web/default.nix b/pkgs/development/python-modules/solaredge-web/default.nix
-new file mode 100644
-index 000000000000..32be69fb465a
---- /dev/null
-+++ b/pkgs/development/python-modules/solaredge-web/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "solaredge-web";
-+  version = "0.0.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Solarlibs";
-+    repo = "solaredge-web";
-+    tag = "v${version}";
-+    hash = "sha256-Vf/f5NDmjsKY8F5//8uAk+dJEaku94yjNaD2XyX7Vuk=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohttp
-+  ];
-+
-+  pythonImportsCheck = [ "solaredge_web" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/Solarlibs/solaredge-web/releases/tag/${src.tag}";
-+    description = "Library for fetching SolarEdge energy data for each inverter/string/module via the web API";
-+    homepage = "https://github.com/Solarlibs/solaredge-web";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 89592daea8a9..f19c80be8b30 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17265,6 +17265,8 @@ self: super: with self; {
+Changelog: https://github.com/zigpy/zha/releases/tag/0.0.74
+           https://github.com/zigpy/zha/releases/tag/0.0.75
+           https://github.com/zigpy/zha/releases/tag/0.0.76
+           https://github.com/zigpy/zha/releases/tag/0.0.77
+---
+ pkgs/development/python-modules/zha/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index 9f81fac849cd..23a02f7dab2c 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -22,7 +22,7 @@
  
-   solaredge-local = callPackage ../development/python-modules/solaredge-local { };
+ buildPythonPackage rec {
+   pname = "zha";
+-  version = "0.0.73";
++  version = "0.0.77";
+   pyproject = true;
  
-+  solaredge-web = callPackage ../development/python-modules/solaredge-web { };
-+
-   solarlog-cli = callPackage ../development/python-modules/solarlog-cli { };
+   disabled = pythonOlder "3.12";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha";
+     tag = version;
+-    hash = "sha256-ryriM4bVML81xJQYlL46rhlsc/WQh0T5LC+WB28T6AU=";
++    hash = "sha256-OtwfSt9KUs4oOCwnKygq/hDOXOhzhT3+KxxY/M9KAdU=";
+   };
  
-   solax = callPackage ../development/python-modules/solax { };
+   postPatch = ''
