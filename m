@@ -1,157 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pydicom: add missing pydicom[pixeldata] optdepends
-Date: Fri, 31 Oct 2025 19:48:21 +0000
-Message-ID: <457143.c3474676884@nixpkgs.nixlore.dev>
-In-Reply-To: <457143@nixpkgs.nixlore.dev>
-References: <457143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyang: 3.13.5 -> 3.13.6
+Date: Fri, 31 Oct 2025 19:48:45 +0000
+Message-ID: <457325.r3405909431@nixpkgs.nixlore.dev>
+In-Reply-To: <457325@nixpkgs.nixlore.dev>
+References: <457325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457143#issuecomment-3474676884
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457325#pullrequestreview-3405909431
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457143`
-Commit: `b2a97b006c6bd6dfc210c6d5d6f183ac4f9bdf66`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python312Packages.spyder
-- python312Packages.spyder.dist
-- python313Packages.spyder
-- python313Packages.spyder.dist
-- spyder
-- spyder.dist
-
-  :white_check_mark: 122 packages built:
-
-- expliot
-- expliot.dist
-- intensity-normalization (python313Packages.intensity-normalization)
-- intensity-normalization.dist (python313Packages.intensity-normalization.dist)
-- python312Packages.dcmstack
-- python312Packages.dcmstack.dist
-- python312Packages.deid
-- python312Packages.deid.dist
-- python312Packages.dicom-numpy
-- python312Packages.dicom-numpy.dist
-- python312Packages.dicom2nifti
-- python312Packages.dicom2nifti.dist
-- python312Packages.dicomweb-client
-- python312Packages.dicomweb-client.dist
-- python312Packages.dipy
-- python312Packages.dipy.dist
-- python312Packages.fslpy
-- python312Packages.fslpy.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-- python312Packages.highdicom
-- python312Packages.highdicom.dist
-- python312Packages.intensity-normalization
-- python312Packages.intensity-normalization.dist
-- python312Packages.nibabel
-- python312Packages.nibabel.dist
-- python312Packages.nilearn
-- python312Packages.nilearn.dist
-- python312Packages.nipy
-- python312Packages.nipy.dist
-- python312Packages.nipype
-- python312Packages.nipype.dist
-- python312Packages.nitime
-- python312Packages.nitime.dist
-- python312Packages.nitransforms
-- python312Packages.nitransforms.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
-- python312Packages.pybids
-- python312Packages.pybids.dist
-- python312Packages.pydicom
-- python312Packages.pydicom.dist
-- python312Packages.pylibjpeg
-- python312Packages.pylibjpeg-openjpeg
-- python312Packages.pylibjpeg-openjpeg.dist
-- python312Packages.pylibjpeg-rle
-- python312Packages.pylibjpeg-rle.dist
-- python312Packages.pylibjpeg.dist
-- python312Packages.pymedio
-- python312Packages.pymedio.dist
-- python312Packages.pynetdicom
-- python312Packages.pynetdicom.dist
-- python312Packages.pyorthanc
-- python312Packages.pyorthanc.dist
-- python312Packages.spyder-kernels
-- python312Packages.spyder-kernels.dist
-- python312Packages.templateflow
-- python312Packages.templateflow.dist
-- python312Packages.torchio
-- python312Packages.torchio.dist
-- python312Packages.trx-python
-- python312Packages.trx-python.dist
-- python312Packages.xnatpy
-- python312Packages.xnatpy.dist
-- python313Packages.dcmstack
-- python313Packages.dcmstack.dist
-- python313Packages.deid
-- python313Packages.deid.dist
-- python313Packages.dicom-numpy
-- python313Packages.dicom-numpy.dist
-- python313Packages.dicom2nifti
-- python313Packages.dicom2nifti.dist
-- python313Packages.dicomweb-client
-- python313Packages.dicomweb-client.dist
-- python313Packages.dipy
-- python313Packages.dipy.dist
-- python313Packages.fslpy
-- python313Packages.fslpy.dist
-- python313Packages.heudiconv
-- python313Packages.heudiconv.dist
-- python313Packages.highdicom
-- python313Packages.highdicom.dist
-- python313Packages.nibabel
-- python313Packages.nibabel.dist
-- python313Packages.nilearn
-- python313Packages.nilearn.dist
-- python313Packages.nipy
-- python313Packages.nipy.dist
-- python313Packages.nipype
-- python313Packages.nipype.dist
-- python313Packages.nitime
-- python313Packages.nitime.dist
-- python313Packages.nitransforms
-- python313Packages.nitransforms.dist
-- python313Packages.niworkflows
-- python313Packages.niworkflows.dist
-- python313Packages.pybids
-- python313Packages.pybids.dist
-- python313Packages.pydicom
-- python313Packages.pydicom.dist
-- python313Packages.pylibjpeg
-- python313Packages.pylibjpeg-openjpeg
-- python313Packages.pylibjpeg-openjpeg.dist
-- python313Packages.pylibjpeg-rle
-- python313Packages.pylibjpeg-rle.dist
-- python313Packages.pylibjpeg.dist
-- python313Packages.pymedio
-- python313Packages.pymedio.dist
-- python313Packages.pynetdicom
-- python313Packages.pynetdicom.dist
-- python313Packages.pyorthanc
-- python313Packages.pyorthanc.dist
-- python313Packages.spyder-kernels
-- python313Packages.spyder-kernels.dist
-- python313Packages.templateflow
-- python313Packages.templateflow.dist
-- python313Packages.torchio
-- python313Packages.torchio.dist
-- python313Packages.trx-python
-- python313Packages.trx-python.dist
-- python313Packages.xnatpy
-- python313Packages.xnatpy.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
