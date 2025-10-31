@@ -1,76 +1,56 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] bazel_7: split patchelf invocations for bootstrap binary
-Date: Fri, 31 Oct 2025 18:53:30 +0000
-Message-ID: <457326.patch.ca80adaa301d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] bazel_7: make bazelDeps deterministic on darwin
+Date: Fri, 31 Oct 2025 18:53:31 +0000
+Message-ID: <457326.patch.b6c32933e0aa@nixpkgs.nixlore.dev>
 In-Reply-To: <457326@nixpkgs.nixlore.dev>
 References: <457326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457326/commits/ca80adaa301d841401cf2ce87a0a69fea3f5bf9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457326/commits/b6c32933e0aa03528a675dea9e3980d6da0ca9ae
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The prebuilt bootstrap binary is non-PIE. With patchelf 0.19.2,
-autoPatchelfHook setting both the interpreter and the RPATH in one
-invocation overlaps a read-only LOAD segment with .dynamic, so ld.so
-segfaults writing DT_DEBUG before bazel even starts. This only bites
-when the bazelDeps FOD has to be rebuilt, e.g. on a version bump.
+rules_jvm_external vendors imported_maven_install.json as an absolute
+symlink into the build directory. On Linux that is always /build, but
+on Darwin the build directory has a random name per build, so the
+bazelDeps FOD hash differed on every build.
 
-Patch the RPATH and the interpreter in two separate passes instead.
-
-See https://github.com/NixOS/patchelf/issues/674
+Pin the link to the Linux path in bazelDeps, and re-point it at the
+actual source tree in the main build (a no-op on Linux, a fix for the
+previously dangling link on Darwin).
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ba/bazel_7/package.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/by-name/ba/bazel_7/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/ba/bazel_7/package.nix b/pkgs/by-name/ba/bazel_7/package.nix
-index 13ea1b2659d0..e2ad6ac85830 100644
+index e2ad6ac85830..bf956712f198 100644
 --- a/pkgs/by-name/ba/bazel_7/package.nix
 +++ b/pkgs/by-name/ba/bazel_7/package.nix
-@@ -9,7 +9,6 @@
-   fetchpatch,
-   writeShellApplication,
-   makeBinaryWrapper,
--  autoPatchelfHook,
-   buildFHSEnv,
-   # this package (through the fixpoint glass)
-   # TODO probably still need for tests at some point
-@@ -133,8 +132,7 @@ let
-     nativeBuildInputs = defaultShellUtils;
-     buildInputs = [
-       stdenv.cc.cc
--    ]
--    ++ lib.optional (!stdenv.hostPlatform.isDarwin) autoPatchelfHook;
-+    ];
+@@ -243,6 +243,13 @@ let
+         # see https://bazel.build/external/vendor#vendor-symlinks for more details
+         rm vendor_dir/bazel-external
  
-     dontUnpack = true;
-     dontPatch = true;
-@@ -149,10 +147,20 @@ let
-       runHook postInstall
-     '';
++        # rules_jvm_external records an absolute symlink into the build
++        # directory. That is always /build on Linux, but on Darwin it has a
++        # random name per build, making the output non-deterministic. Pin it
++        # to the Linux path; the main build re-points it at its own source.
++        ln -sfn /build/bazel_src/maven_install.json \
++          vendor_dir/rules_jvm_external~~maven~maven/imported_maven_install.json
++
+         runHook postBuild
+       '';
  
--    postFixup = ''
--      wrapProgram $out/bin/bazel \
--        --prefix PATH : ${lib.makeBinPath nativeBuildInputs}
--    '';
-+    # The bootstrap binary is non-PIE (ET_EXEC). patchelf 0.19.2 corrupts the
-+    # program headers of such binaries when the interpreter and the RPATH are
-+    # set in a single invocation (as autoPatchelfHook does), leaving .dynamic
-+    # mapped read-only and crashing ld.so. Patch them in two separate passes.
-+    # See https://github.com/NixOS/patchelf/issues/674
-+    postFixup =
-+      lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-+        patchelf --set-rpath ${lib.makeLibraryPath [ stdenv.cc.cc ]} $out/bin/bazel
-+        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/bin/bazel
-+      ''
-+      + ''
-+        wrapProgram $out/bin/bazel \
-+          --prefix PATH : ${lib.makeBinPath nativeBuildInputs}
-+      '';
- 
-     meta.sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
+@@ -591,6 +598,9 @@ stdenv.mkDerivation rec {
+     # Augment bundled repository_cache with our extra paths
+     mkdir vendor_dir
+     ${lndir}/bin/lndir ${bazelDeps}/vendor_dir vendor_dir
++    # See the matching comment in bazelDeps
++    ln -sfn "$PWD/bazel_src/maven_install.json" \
++      vendor_dir/rules_jvm_external~~maven~maven/imported_maven_install.json
+     rm vendor_dir/VENDOR.bazel
+     find vendor_dir -maxdepth 1 -type d -printf "pin(\"@@%P\")\n" > vendor_dir/VENDOR.bazel
+   '';
