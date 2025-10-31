@@ -1,31 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lora: 3.021 -> .3021
-Date: Fri, 31 Oct 2025 22:08:48 +0000
-Message-ID: <457366.patch.25e6e9dd08dd@nixpkgs.nixlore.dev>
-In-Reply-To: <457366@nixpkgs.nixlore.dev>
-References: <457366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 141.0.7390.122-1 -> 142.0.7444.59-1
+Date: Fri, 31 Oct 2025 22:10:58 +0000
+Message-ID: <457363.r3406339505@nixpkgs.nixlore.dev>
+In-Reply-To: <457363@nixpkgs.nixlore.dev>
+References: <457363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457366/commits/25e6e9dd08dd13b58378d7907ff076d9d5f2c1be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457363#pullrequestreview-3406339505
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lora/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/lo/lora/package.nix b/pkgs/by-name/lo/lora/package.nix
-index d8666f5b6a28..e28e67ad0b12 100644
---- a/pkgs/by-name/lo/lora/package.nix
-+++ b/pkgs/by-name/lo/lora/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "lora";
--  version = "3.021";
-+  version = ".3021";
- 
-   src = fetchFromGitHub {
-     owner = "cyrealtype";
+~~~ShellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/rks2xm3cwccpwrsq6z813ykm1psa4w5v-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457363`
+Commit: `3097d479c9a583380fa5811c51efa375a3e18461`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
