@@ -1,46 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/64] python3Packages.zha: 0.0.73 -> 0.0.77
-Date: Fri, 31 Oct 2025 22:50:34 +0000
-Message-ID: <457380.patch.c7f902559448@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/64] python3Packages.zha-quirks: 0.0.146 -> 0.0.148
+Date: Fri, 31 Oct 2025 22:50:35 +0000
+Message-ID: <457380.patch.a1676f835fc7@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/c7f902559448e7141244a787f4c8ed9e57a8d5fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380/commits/a1676f835fc7ec4523cce4b46929d7d95e975011
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zha/compare/0.0.73...0.0.77
+Diff: https://github.com/zigpy/zha-device-handlers/compare/0.0.146...0.0.148
 
-Changelog: https://github.com/zigpy/zha/releases/tag/0.0.74
-           https://github.com/zigpy/zha/releases/tag/0.0.75
-           https://github.com/zigpy/zha/releases/tag/0.0.76
-           https://github.com/zigpy/zha/releases/tag/0.0.77
+Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.147
+           https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.148
 ---
- pkgs/development/python-modules/zha/default.nix | 4 ++--
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
-index 9f81fac849cd..23a02f7dab2c 100644
---- a/pkgs/development/python-modules/zha/default.nix
-+++ b/pkgs/development/python-modules/zha/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 51bc73a53586..f4a8808bc500 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "zha";
--  version = "0.0.73";
-+  version = "0.0.77";
+   pname = "zha-quirks";
+-  version = "0.0.146";
++  version = "0.0.148";
    pyproject = true;
  
    disabled = pythonOlder "3.12";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "zha";
+     repo = "zha-device-handlers";
      tag = version;
--    hash = "sha256-ryriM4bVML81xJQYlL46rhlsc/WQh0T5LC+WB28T6AU=";
-+    hash = "sha256-OtwfSt9KUs4oOCwnKygq/hDOXOhzhT3+KxxY/M9KAdU=";
+-    hash = "sha256-eXT0intSWAYQ/DlIEIZDbv805aQCLXYXpvhWjnd3EVA=";
++    hash = "sha256-A2+pBLPexQLMDE/feQ7mQ1bbzGBAXs/5GktOVn2D2JM=";
    };
  
    postPatch = ''
