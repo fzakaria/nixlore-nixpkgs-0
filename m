@@ -1,57 +1,31 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "Jon Hermansen" <jon@jh86.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bison: force tests to run serially on FreeBSD
-Date: Fri, 31 Oct 2025 22:15:31 +0000
-Message-ID: <457368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bison: force tests to run serially on FreeBSD
+Date: Fri, 31 Oct 2025 22:15:32 +0000
+Message-ID: <457368.patch.7d16bb783cf8@nixpkgs.nixlore.dev>
+In-Reply-To: <457368@nixpkgs.nixlore.dev>
+References: <457368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457368/commits/7d16bb783cf816da0703830ea7cc94cd5b07e73a
 X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that the bison tests were a bit flaky when running on FreeBSD. Sometimes, anywhere from 2 to 7 tests would fail. Once I noticed that different tests were failing across runs, I set up the tests to run serially instead.
-
-This seems to help improve the reliability of the run, and doesn't effect Linux or Darwin, so I'm proposing this as a fix for now. I didn't investigate too much *why* the tests might fail, but I'd be happy to look into it :)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bi/bison/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457368
-base-commit: 491f93b4328b13fe11cf89d8633a8d9211edaa37
+diff --git a/pkgs/by-name/bi/bison/package.nix b/pkgs/by-name/bi/bison/package.nix
+index d1c015601320..6b5fbd750de3 100644
+--- a/pkgs/by-name/bi/bison/package.nix
++++ b/pkgs/by-name/bi/bison/package.nix
+@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [ m4 ];
+ 
+   enableParallelBuilding = true;
++  # tests are flaky / timing sensitive on FreeBSD
++  enableParallelChecking = !stdenv.hostPlatform.isFreeBSD;
+ 
+   # Normal check and install check largely execute the same test suite
+   doCheck = false;
