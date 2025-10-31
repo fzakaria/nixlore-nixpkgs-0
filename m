@@ -1,24 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.5 -> 0.9.6
-Date: Fri, 31 Oct 2025 08:54:45 +0000
-Message-ID: <456974.c3471960297@nixpkgs.nixlore.dev>
-In-Reply-To: <456974@nixpkgs.nixlore.dev>
-References: <456974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] warp-plus: 1.2.6-unstable-2025-09-13 -> 1.2.6-unstable-2025-10-28
+Date: Fri, 31 Oct 2025 09:12:14 +0000
+Message-ID: <456918.c3472033493@nixpkgs.nixlore.dev>
+In-Reply-To: <456918@nixpkgs.nixlore.dev>
+References: <456918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456974#issuecomment-3471960297
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456918#issuecomment-3472033493
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Diff LGTM. Why's uv suddenly a major rebuild, due to uv-build?
-> > 
-> > 
-> > IIRC, it's because it is a dependency of all `home-assistant` tests...
-> 
-> That's at most 1k of your [10k+](https://github.com/NixOS/nixpkgs/actions/runs/18942828809) rebuilds, so I'm doubtful of that statement.
-> 
-> The uv-build pep517 builder is simply becoming more prominent. The likely culprit is `python3Packages.cryptography`.
+## `nixpkgs-review` result
 
-You are right. This was the prominent reason at the beginning, but since then others came in.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 456918`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18967762750
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- warp-plus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- warp-plus
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- warp-plus
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- warp-plus
