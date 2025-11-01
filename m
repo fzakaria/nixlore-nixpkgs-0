@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "python3Packages.pycrdt-websocket: 0.15.5 -> 0.16.0"
-Date: Sat, 01 Nov 2025 19:31:24 +0000
-Message-ID: <457609.c3476729780@nixpkgs.nixlore.dev>
+Date: Sat, 01 Nov 2025 19:31:53 +0000
+Message-ID: <457609.c3476730809@nixpkgs.nixlore.dev>
 In-Reply-To: <457609@nixpkgs.nixlore.dev>
 References: <457609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457609#issuecomment-3476729780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457609#issuecomment-3476730809
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 457609`
 Commit: `02cd57c97af37620d10442241e666e123ab606eb`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 12 packages built:
 
