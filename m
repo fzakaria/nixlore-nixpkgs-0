@@ -1,17 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bison: force tests to run serially on FreeBSD
-Date: Sat, 01 Nov 2025 04:06:39 +0000
-Message-ID: <457368.r3406806523@nixpkgs.nixlore.dev>
-In-Reply-To: <457368@nixpkgs.nixlore.dev>
-References: <457368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiorussound: 4.8.2 -> 4.9.0
+Date: Sat, 01 Nov 2025 04:08:50 +0000
+Message-ID: <457439.c3475735360@nixpkgs.nixlore.dev>
+In-Reply-To: <457439@nixpkgs.nixlore.dev>
+References: <457439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457368#pullrequestreview-3406806523
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457439#issuecomment-3475735360
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457439`
+Commit: `daefd00c6c81c650798cc4f5b8e6f1976857bd61`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.russound_rio
+- python312Packages.aiorussound
+- python312Packages.aiorussound.dist
+- python313Packages.aiorussound
+- python313Packages.aiorussound.dist
