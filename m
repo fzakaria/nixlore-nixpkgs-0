@@ -1,47 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lgehr" <lgehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.91.5 -> 0.93.0
-Date: Sat, 01 Nov 2025 17:07:13 +0000
-Message-ID: <457581.patch.8a16eae65f4e@nixpkgs.nixlore.dev>
-In-Reply-To: <457581@nixpkgs.nixlore.dev>
-References: <457581@nixpkgs.nixlore.dev>
+Subject: nextcloud gpoddersync: Fails to build because pkg url 404's
+Date: Sat, 01 Nov 2025 17:10:38 +0000
+Message-ID: <457582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457581/commits/8a16eae65f4e7dda17d6b7c9ce566c7b5263e245
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457582
+X-GitHub-Login: lgehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index 09fa59d731d2..304ce55bbca0 100644
---- a/pkgs/by-name/te/terragrunt/package.nix
-+++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGo125Module (finalAttrs: {
-   pname = "terragrunt";
--  version = "0.91.5";
-+  version = "0.93.0";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "terragrunt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/XvqS3lTeoSuqF5NDcXmh2H60AOXn15jETKMUSaJx1w=";
-+    hash = "sha256-wi5Ff2wYPMgMMHZAJlq1v/UHjnRyNFbAy3IUYA+T5yI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -25,7 +25,7 @@ buildGo125Module (finalAttrs: {
-     make generate-mocks
-   '';
- 
--  vendorHash = "sha256-iMzoee3MkOgU0Or0F+FVxNs1g5+306W4vC5wOh61mzw=";
-+  vendorHash = "sha256-GLdUM5vlLO6B8ZCGiBAz5L32Wzr9eeYZxPtUc9MkjhE=";
- 
-   doCheck = false;
- 
+- Stable (25.05)
+
+### Describe the bug
+
+Hello,
+
+the nextcloud-gpodder (or gpoddersync) app for nextcloud can currently not be build.
+This is because the url is giving a 404. It is 
+`https://github.com/thrillfall/nextcloud-gpodder/releases/download/3.13.2/gpoddersync.tar.gz`
+and should be
+`https://github.com/thrillfall/nextcloud-gpodder/releases/download/3.13.2r/gpoddersync.tar.gz`
+
+This effects nextcloud version 30 and 31 `31.json` and `30.json` in `master` and `nixos-25.05`.
+
+### Steps to reproduce
+
+Try to build nextcloud with gpodder as extraApps
+
+### Expected behaviour
+
+nextcloud should build with gpoddersync
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41, NixOS, 25.05 (Warbler), 25.05.20251022.c8aa8cc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/9vlgmff04ygym3d24mci9ws579xibax1-source`
+
+### Notify maintainers
+
+@bachp @britter @dotlambda @Ma27 @provokateurin
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457582
