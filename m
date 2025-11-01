@@ -1,15 +1,29 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cpanel::JSON::XS before version 4.40 for Perl has an integer buffer overflow causing a segfault when parsing crafted JSON, enabling denial-of-service attacks or other unspecified impact
-Date: Sat, 01 Nov 2025 20:05:28 +0000
-Message-ID: <457616.closed.1762027528@nixpkgs.nixlore.dev>
-In-Reply-To: <457616@nixpkgs.nixlore.dev>
-References: <457616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oink: update service options to pass secrets via file
+Date: Sat, 01 Nov 2025 20:05:52 +0000
+Message-ID: <457573.rc2483895213@nixpkgs.nixlore.dev>
+In-Reply-To: <457573.patch.34870c39740f@nixpkgs.nixlore.dev>
+References: <457573@nixpkgs.nixlore.dev> <457573.patch.34870c39740f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457616
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457573#discussion_r2483895213
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/networking/oink.nix b/nixos/modules/services/networking/oink.nix
+> @@ -20,14 +20,38 @@ in
+> [...]
+>          type = lib.types.str;
+> -        description = "API key to use when modifying DNS records.";
+> +        default = "";
+> +        example = "1234567890";
+> +        description = ''
+> +          API key to use when modifying DNS records.
+> +
+> +          This option is deprecated. Use {option}`apiKeyFile` instead.
+
+I don't think this should be deprecated right now, just discouraged.
+
+Same thing below for secretApiKey
