@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox: migrate to by-name
-Date: Sat, 01 Nov 2025 23:05:27 +0000
-Message-ID: <457621.merged.1762038327@nixpkgs.nixlore.dev>
-In-Reply-To: <457621@nixpkgs.nixlore.dev>
-References: <457621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torch: fix ROCm build
+Date: Sat, 01 Nov 2025 23:06:02 +0000
+Message-ID: <457612.r3407819126@nixpkgs.nixlore.dev>
+In-Reply-To: <457612@nixpkgs.nixlore.dev>
+References: <457612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457621
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457612#pullrequestreview-3407819126
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a41512ab3dfdd0cdcdcdac95c26db990f60f4fb.
+Approved.
+
+Thank you!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
