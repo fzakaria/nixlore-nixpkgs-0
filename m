@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-mgmt-storage: 23.1.0 -> 24.0.0
-Date: Sat, 01 Nov 2025 15:32:48 +0000
-Message-ID: <457567.patch.9bb32eb3d8fc@nixpkgs.nixlore.dev>
-In-Reply-To: <457567@nixpkgs.nixlore.dev>
-References: <457567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/bot: request read permissions for members
+Date: Sat, 01 Nov 2025 15:34:02 +0000
+Message-ID: <457566.c3476465824@nixpkgs.nixlore.dev>
+In-Reply-To: <457566@nixpkgs.nixlore.dev>
+References: <457566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457567/commits/9bb32eb3d8fcd57651e070d7eb717ba48de0c380
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457566#issuecomment-3476465824
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@NixOS/org I'll need an org owner to help me out with the permissions of the nixpkgs-ci app here. The app now needs **read** permissions for the following:
+- Repository > Administration: read-only
+- Organization > Members: read-only
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-index 0176d99e4bf2..5c430ada7a18 100644
---- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-storage";
--  version = "23.1.0";
-+  version = "24.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_mgmt_storage";
-     inherit version;
--    hash = "sha256-K92SL5DJL4+QHnMtNGPZDO5mF8f3leDLRyROzQrpiyA=";
-+    hash = "sha256-sa4iXvh62oXynALkBhQKtYlShcpk3ivP5QtjHEgYozc=";
-   };
- 
-   build-system = [ setuptools ];
+This is to support the new GHA-based merge-bot, which needs to read team memberships of committers and maintainers teams. This was introduced in #451168 and currently labeling fails in all PRs.
