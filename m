@@ -1,15 +1,22 @@
-From: "jetpham" <jetpham@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
-Date: Sat, 01 Nov 2025 17:37:36 +0000
-Message-ID: <456882.c3476615036@nixpkgs.nixlore.dev>
-In-Reply-To: <456882@nixpkgs.nixlore.dev>
-References: <456882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electrum: fix building, update 4.6.0 -> 4.6.2
+Date: Sat, 01 Nov 2025 17:37:57 +0000
+Message-ID: <456881.rc2483810976@nixpkgs.nixlore.dev>
+In-Reply-To: <456881.patch.b80435486ea0@nixpkgs.nixlore.dev>
+References: <456881@nixpkgs.nixlore.dev> <456881.patch.b80435486ea0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3476615036
-X-GitHub-Login: jetpham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456881#discussion_r2483810976
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha you really got me with rtfd. Thank you
+> diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+> @@ -108,6 +128,7 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    # avoid homeless-shelter error in tests
+>    preCheck = ''
+> +    export PYTHONPATH=${python3.pkgs.protobuf}/${python3.sitePackages}:$PYTHONPATH
+
+Do we maybe need to put protofbuf into nativeCheckInputs?
