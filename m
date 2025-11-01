@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.99 -> 142.0.3595.53
-Date: Sat, 01 Nov 2025 09:10:26 +0000
-Message-ID: <457310.merged.1761988226@nixpkgs.nixlore.dev>
-In-Reply-To: <457310@nixpkgs.nixlore.dev>
-References: <457310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.elkm1-lib: 2.2.11 -> 2.2.12
+Date: Sat, 01 Nov 2025 09:11:26 +0000
+Message-ID: <457490.merged.1761988286@nixpkgs.nixlore.dev>
+In-Reply-To: <457490@nixpkgs.nixlore.dev>
+References: <457490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457310
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457490
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5cb1900d911fd30f6770b0d8406adb27bee8a45.
+Merged into master as 7a09851d935156507e7c26e4b064a2141d7da961.
