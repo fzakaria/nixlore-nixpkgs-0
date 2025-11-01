@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datalad: 1.2.2 -> 1.2.3
-Date: Sat, 01 Nov 2025 03:56:08 +0000
-Message-ID: <457438.patch.c2b6652aa3f3@nixpkgs.nixlore.dev>
-In-Reply-To: <457438@nixpkgs.nixlore.dev>
-References: <457438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.airthings-ble: 1.1.1 -> 1.2.0
+Date: Sat, 01 Nov 2025 03:56:47 +0000
+Message-ID: <457434.c3475723450@nixpkgs.nixlore.dev>
+In-Reply-To: <457434@nixpkgs.nixlore.dev>
+References: <457434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457438/commits/c2b6652aa3f31bd75317427554fc718e7b86b019
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457434#issuecomment-3475723450
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datalad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
-index 53a768445bc6..4eff6daf3a68 100644
---- a/pkgs/development/python-modules/datalad/default.nix
-+++ b/pkgs/development/python-modules/datalad/default.nix
-@@ -51,14 +51,14 @@
- 
- buildPythonPackage rec {
-   pname = "datalad";
--  version = "1.2.2";
-+  version = "1.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "datalad";
-     repo = "datalad";
-     tag = version;
--    hash = "sha256-OjWOWdfAQoCQzc2EH5hBhJ3G/Z62U9oRgv8tp23L/Qw=";
-+    hash = "sha256-VkHTX0j963N2HMwHoJv8M314SykXFB9u4eqIUDeJ+tw=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457434`
+Commit: `f1c4541375efa804f5b90fff4c1b68ce73d600b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.airthings_ble
+- python312Packages.airthings-ble
+- python312Packages.airthings-ble.dist
+- python313Packages.airthings-ble
+- python313Packages.airthings-ble.dist
