@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/bot: allow maintainers to merge backports
-Date: Sat, 01 Nov 2025 20:55:27 +0000
-Message-ID: <451324.c3476836938@nixpkgs.nixlore.dev>
-In-Reply-To: <451324@nixpkgs.nixlore.dev>
-References: <451324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodegen: 2.42.0 -> 2.44.1
+Date: Sat, 01 Nov 2025 21:26:36 +0000
+Message-ID: <451162.merged.1762032396@nixpkgs.nixlore.dev>
+In-Reply-To: <451162@nixpkgs.nixlore.dev>
+References: <451162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451324#issuecomment-3476836938
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451162
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OTOH, it is easy to expand later but potentially scary if other ways we extend the merge bot and automated PRs combine unexpectedly.
+Merged into master as ba036d848fa2a280fef3fa3af73f1c6d241a7035.
