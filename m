@@ -1,37 +1,23 @@
-From: "wulpine" <wulpine@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texmaker: fix build with Qt 6.10
-Date: Sat, 01 Nov 2025 20:41:40 +0000
-Message-ID: <457626.c3476794867@nixpkgs.nixlore.dev>
-In-Reply-To: <457626@nixpkgs.nixlore.dev>
-References: <457626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.temporalio: 1.18.1 -> 1.18.2
+Date: Sat, 01 Nov 2025 20:42:38 +0000
+Message-ID: <457607.c3476795945@nixpkgs.nixlore.dev>
+In-Reply-To: <457607@nixpkgs.nixlore.dev>
+References: <457607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457626#issuecomment-3476794867
-X-GitHub-Login: wulpine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457607#issuecomment-3476795945
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Requirements to merge this PR:
+- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
+- :x: PR touches only files in `pkgs/by-name/`.
+- :white_check_mark: PR authored by r-ryantm or committer.
+- :x: PR has maintainers eligible for merge.
+- :white_check_mark: jpds can use the merge bot.
+- :x: jpds is eligible to merge changes to the touched packages.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 457626`
-Commit: [`f5065539a6badbbba4217f3e2438124ea7904224`](https://github.com/NixOS/nixpkgs/commit/f5065539a6badbbba4217f3e2438124ea7904224) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5065539a6badbbba4217f3e2438124ea7904224..pull/457626/head))
-Merge: [`223a759508ddd3c0f9751dc030470aede2f3ec54`](https://github.com/NixOS/nixpkgs/commit/223a759508ddd3c0f9751dc030470aede2f3ec54)
-
-Logs: https://github.com/wulpine/nixpkgs-review-gha/actions/runs/19002249788
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- texmaker
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- texmaker
+:x: Pull Request could not be merged (#305350)
