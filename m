@@ -1,71 +1,124 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/32] python3Packages.curl-cffi: fix Hydra test/timeout failures
-Date: Sat, 01 Nov 2025 17:42:58 +0000
-Message-ID: <457592.patch.f8e5a06911ed@nixpkgs.nixlore.dev>
-In-Reply-To: <457592@nixpkgs.nixlore.dev>
-References: <457592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] powershell: 7.5.1 -> 7.5.4
+Date: Sat, 01 Nov 2025 17:44:03 +0000
+Message-ID: <457580.c3476619332@nixpkgs.nixlore.dev>
+In-Reply-To: <457580@nixpkgs.nixlore.dev>
+References: <457580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457592/commits/f8e5a06911edacf3356790870d64dda43b64f96d
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457580#issuecomment-3476619332
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two issues: race in `test_websockets` and
-`test_receive_large_messages_run_forever` hanging.
----
- .../python-modules/curl-cffi/default.nix      | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/curl-cffi/default.nix b/pkgs/development/python-modules/curl-cffi/default.nix
-index ac1eb455aa11..de8531df2a8d 100644
---- a/pkgs/development/python-modules/curl-cffi/default.nix
-+++ b/pkgs/development/python-modules/curl-cffi/default.nix
-@@ -1,5 +1,4 @@
- {
--  stdenv,
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -35,7 +34,10 @@ buildPythonPackage rec {
-     hash = "sha256-JXfqZTf26kl2P0OMAw/aTdjQaGtdyTpNnhRPlwMiZNw=";
-   };
- 
--  patches = [ ./use-system-libs.patch ];
-+  patches = [
-+    ./use-system-libs.patch
-+  ];
-+
-   buildInputs = [ curl-impersonate-chrome ];
- 
-   build-system = [
-@@ -76,13 +78,6 @@ buildPythonPackage rec {
-     "tests/unittest"
-   ];
- 
--  disabledTestPaths = [
--    # test accesses network
--    "tests/unittest/test_smoke.py::test_async"
--    # Runs out of memory while testing
--    "tests/unittest/test_websockets.py"
--  ];
--
-   disabledTests = [
-     # FIXME ImpersonateError: Impersonating chrome136 is not supported
-     "test_impersonate_without_version"
-@@ -91,8 +86,14 @@ buildPythonPackage rec {
-     "test_update_params"
-     # tests access network
-     "test_add_handle"
-+    "test_async"
-     "test_socket_action"
-     "test_without_impersonate"
-+    # Hangs the build (possibly forever)
-+    # https://github.com/lexiforest/curl_cffi/issues/657
-+    "test_websocket"
-+    # Runs out of memory
-+    "test_receive_large_messages_run_forever"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 457580`
+Commit: [`1e0dbfb1c0d206575fa4bf7773913f1806a8f4f0`](https://github.com/NixOS/nixpkgs/commit/1e0dbfb1c0d206575fa4bf7773913f1806a8f4f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e0dbfb1c0d206575fa4bf7773913f1806a8f4f0..pull/457580/head))
+Merge: [`b581be7dba88478becb773fb7dd220ac47079e6a`](https://github.com/NixOS/nixpkgs/commit/b581be7dba88478becb773fb7dd220ac47079e6a)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18999888777
+
+---
+### `x86_64-linux`
+
+  :x: 10 packages failed to build:
+
+- atomic-operator
+- atomic-operator.dist
+- knowsmore
+- knowsmore.dist
+- netexec
+- netexec.dist
+- python312Packages.psrpcore
+- python312Packages.psrpcore.dist
+- python312Packages.pypsrp
+- python312Packages.pypsrp.dist
+
+  :white_check_mark: 8 packages built:
+
+- ilspycmd
+- powershell
+- powershell-editor-services
+- python313Packages.psrpcore
+- python313Packages.psrpcore.dist
+- python313Packages.pypsrp
+- python313Packages.pypsrp.dist
+- windmill
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.psrpcore
+<pre>      self.run()
+    File &quot;/build/source/tests/test_integration_server.py&quot;, line 67, in run
+      e = self.client.next_event()
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+    File &quot;/build/source/tests/conftest.py&quot;, line 91, in next_event
+      payload = self.next_payload()
+                ^^^^^^^^^^^^^^^^^^^
+    File &quot;/build/source/tests/conftest.py&quot;, line 79, in next_payload
+      payload = self._incoming.get(timeout=60)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File &quot;/nix/store/jd20rkmqmkfkcvk2wl2lmzz7acq4svlr-python3-3.12.12/lib/python3.12/queue.py&quot;, line 179, in get
+      raise Empty
+  _queue.Empty
+
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_integration_server.py::test_stop_pipe - _queue.Empty
+======= 1 failed, 628 passed, 2 skipped, 1 warning in 119.43s (0:01:59) ========</pre>
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- atomic-operator
+- atomic-operator.dist
+- ilspycmd
+- knowsmore
+- knowsmore.dist
+- netexec
+- netexec.dist
+- powershell
+- powershell-editor-services
+- python312Packages.psrpcore
+- python312Packages.psrpcore.dist
+- python312Packages.pypsrp
+- python312Packages.pypsrp.dist
+- python313Packages.psrpcore
+- python313Packages.psrpcore.dist
+- python313Packages.pypsrp
+- python313Packages.pypsrp.dist
+- windmill
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- ilspycmd
+- powershell-editor-services
+
+  :white_check_mark: 1 package built:
+
+- powershell
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- ilspycmd
+- powershell-editor-services
+
+  :white_check_mark: 1 package built:
+
+- powershell
