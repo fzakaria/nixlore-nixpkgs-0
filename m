@@ -1,17 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electrum: fix building, update 4.6.0 -> 4.6.2
-Date: Sat, 01 Nov 2025 01:00:43 +0000
-Message-ID: <456881.r3406680248@nixpkgs.nixlore.dev>
-In-Reply-To: <456881@nixpkgs.nixlore.dev>
-References: <456881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioesphomeapi: 42.2.0 -> 42.5.0
+Date: Sat, 01 Nov 2025 01:05:32 +0000
+Message-ID: <456600.merged.1761959132@nixpkgs.nixlore.dev>
+In-Reply-To: <456600@nixpkgs.nixlore.dev>
+References: <456600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456881#pullrequestreview-3406680248
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456600
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+Merged into master as 88d092475a3e78d5c550fb55224de1f93b3bc83e.
