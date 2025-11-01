@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Trent Baldwin" <trent.baldwin@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] powershell-editor-services: 4.3.0 -> 4.4.0
-Date: Sat, 01 Nov 2025 17:04:11 +0000
-Message-ID: <457580.patch.fa9d75c01540@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] maintainers: add tbaldwin
+Date: Sat, 01 Nov 2025 17:04:12 +0000
+Message-ID: <457580.patch.f7e045509b76@nixpkgs.nixlore.dev>
 In-Reply-To: <457580@nixpkgs.nixlore.dev>
 References: <457580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457580/commits/fa9d75c01540f3697635e3f79f55d9fb70847349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457580/commits/f7e045509b76b3f0e85e355819cb29d4ea4cee4d
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc39dad06586dc0731f708988d944c6982b3e639)
+(cherry picked from commit 904f08d5e4a518968429c15d81a7c310367b9ef7)
 ---
- pkgs/by-name/po/powershell-editor-services/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/po/powershell-editor-services/package.nix b/pkgs/by-name/po/powershell-editor-services/package.nix
-index 3fbf787d671d..d033cb8965a8 100644
---- a/pkgs/by-name/po/powershell-editor-services/package.nix
-+++ b/pkgs/by-name/po/powershell-editor-services/package.nix
-@@ -7,11 +7,11 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "powershell-editor-services";
--  version = "4.3.0";
-+  version = "4.4.0";
- 
-   src = fetchzip {
-     url = "https://github.com/PowerShell/PowerShellEditorServices/releases/download/v${version}/PowerShellEditorServices.zip";
--    hash = "sha256-YiXxztfsYujJK6+56Lwi4QdRIZb7NH+dAUJTOYk8pGI=";
-+    hash = "sha256-tmz6xkcF44xnG5VwSeHNWzjRQK6wxQ7Ii6mDNisCMb8=";
-     stripRoot = false;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e751150256dc..1215ed444089 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24187,6 +24187,14 @@
+     githubId = 1552853;
+     name = "Vincent Ambo";
    };
- 
++  tbaldwin = {
++    email = "trent.baldwin@proton.me";
++    matrix = "@tbaldwin:matrix.org";
++    github = "tbaldwin-dev";
++    githubId = 220447215;
++    name = "Trent Baldwin";
++    keys = [ { fingerprint = "930C 3A61 F911 1296 7DA5  56D1 665A 9E2A FCDD 68AA"; } ];
++  };
+   tbenst = {
+     email = "nix@tylerbenster.com";
+     github = "tbenst";
