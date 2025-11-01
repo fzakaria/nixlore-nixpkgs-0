@@ -1,19 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxedo-drivers: 4.16.0 -> 4.17.0
-Date: Sat, 01 Nov 2025 07:22:12 +0000
-Message-ID: <457250.r3406929369@nixpkgs.nixlore.dev>
-In-Reply-To: <457250@nixpkgs.nixlore.dev>
-References: <457250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.05] mattermost: 10.5.12 -> 10.5.14; mattermostLatest: 10.12.1 -> 10.12.2
+Date: Sat, 01 Nov 2025 07:22:24 +0000
+Message-ID: <457470.c3475889618@nixpkgs.nixlore.dev>
+In-Reply-To: <457470@nixpkgs.nixlore.dev>
+References: <457470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457250#pullrequestreview-3406929369
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457470#issuecomment-3475889618
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-builds and runs on my machine so far
-
-Reviewed-by: xaverdh <xaverdh@users.noreply.github.com>
+Worst effect appears to be that a system admin can access a user's password hash and MFA token from the frontend. Normal users do not appear to be able to.
