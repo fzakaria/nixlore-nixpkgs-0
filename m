@@ -1,22 +1,28 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copyparty: init at 1.19.20
-Date: Sat, 01 Nov 2025 06:32:05 +0000
-Message-ID: <457402.rc2483154498@nixpkgs.nixlore.dev>
-In-Reply-To: <457402.r3406901416@nixpkgs.nixlore.dev>
-References: <457402@nixpkgs.nixlore.dev> <457402.r3406901416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc_unpacker: fix `cmake-4` build
+Date: Sat, 01 Nov 2025 06:33:40 +0000
+Message-ID: <457462.c3475853746@nixpkgs.nixlore.dev>
+In-Reply-To: <457462@nixpkgs.nixlore.dev>
+References: <457462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457402#discussion_r2483154498
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457462#issuecomment-3475853746
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10807,6 +10807,44 @@ with pkgs;
->  
->    confclerk = libsForQt5.callPackage ../applications/misc/confclerk { };
->  
-> +  copyparty-min = copyparty.override {
+## `nixpkgs-review` result
 
-instead of all of this, put in into files under `pkgs/by-name`. `all-packages.nix` is preferred to not be populated anew
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457462`
+Commit: `806d24f4b2193e0541854846d76ac6fb36d222dc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- arc_unpacker
+- nixpkgs-manual
