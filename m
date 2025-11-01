@@ -1,55 +1,259 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dosbox: migrate to by-name
-Date: Sat, 01 Nov 2025 20:13:58 +0000
-Message-ID: <457621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dosbox: migrate to by-name
+Date: Sat, 01 Nov 2025 20:13:59 +0000
+Message-ID: <457621.patch.47502d47722c@nixpkgs.nixlore.dev>
+In-Reply-To: <457621@nixpkgs.nixlore.dev>
+References: <457621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457621/commits/47502d47722cc8dc83bfaa79f6487dc67db0af3a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate package definitions and conditional to by-name
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../applications/emulators/dosbox/default.nix | 105 ------------------
+ pkgs/by-name/do/dosbox/package.nix            | 105 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 -
+ 3 files changed, 105 insertions(+), 109 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/dosbox/default.nix
+ create mode 100644 pkgs/by-name/do/dosbox/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457621
-base-commit: 6f2fb9d483caf4d2b62ea0017048b72e8074c4fc
+diff --git a/pkgs/applications/emulators/dosbox/default.nix b/pkgs/applications/emulators/dosbox/default.nix
+deleted file mode 100644
+index 7057f08a8e9d..000000000000
+--- a/pkgs/applications/emulators/dosbox/default.nix
++++ /dev/null
+@@ -1,105 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  fetchpatch,
+-  autoreconfHook,
+-  SDL,
+-  SDL_net,
+-  SDL_sound,
+-  copyDesktopItems,
+-  graphicsmagick,
+-  libGL,
+-  libGLU,
+-  libpng,
+-  binutils,
+-  makeDesktopItem,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "dosbox";
+-  version = "0.74-3";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/dosbox/dosbox-${version}.tar.gz";
+-    hash = "sha256-wNE91+0u02O2jeYVR1eB6JHNWC6BYrXDZpE3UCIiJgo=";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/joncampbell123/dosbox-x/commit/006d5727d36d1ec598e387f2f1a3c521e3673dcb.patch";
+-      includes = [ "src/gui/render_templates_sai.h" ];
+-      hash = "sha256-HSO29/LgZRKQ3HQBA0QF5henG8pCSoe1R2joYNPcUcE=";
+-    })
+-  ];
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    copyDesktopItems
+-    graphicsmagick
+-    SDL # for sdl-config during build time
+-  ];
+-
+-  depsBuildBuild = [
+-    binutils # build calls `ar`
+-  ];
+-
+-  buildInputs = [
+-    SDL
+-    SDL_net
+-    SDL_sound
+-    libpng
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    libGL
+-    libGLU
+-  ];
+-
+-  # Tests for SDL_net.h for modem & IPX support, not automatically picked up due to being in SDL subdirectory
+-  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL_net}/include/SDL";
+-
+-  hardeningDisable = [ "format" ];
+-
+-  configureFlags = lib.optional stdenv.hostPlatform.isDarwin "--disable-sdltest";
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "dosbox";
+-      exec = "dosbox";
+-      icon = "dosbox";
+-      comment = "x86 dos emulator";
+-      desktopName = "DOSBox";
+-      genericName = "DOS emulator";
+-      categories = [
+-        "Emulator"
+-        "Game"
+-      ];
+-    })
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $out/share/icons/hicolor/256x256/apps
+-    gm convert src/dosbox.ico $out/share/icons/hicolor/256x256/apps/dosbox.png
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    homepage = "http://www.dosbox.com/";
+-    changelog = "https://www.dosbox.com/wiki/Releases";
+-    description = "DOS emulator";
+-    longDescription = ''
+-      DOSBox is an emulator that recreates a MS-DOS compatible environment
+-      (complete with Sound, Input, Graphics and even basic networking). This
+-      environment is complete enough to run many classic MS-DOS games completely
+-      unmodified. In order to utilize all of DOSBox's features you need to first
+-      understand some basic concepts about the MS-DOS environment.
+-    '';
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ matthewbauer ];
+-    platforms = platforms.unix;
+-    mainProgram = "dosbox";
+-  };
+-}
+diff --git a/pkgs/by-name/do/dosbox/package.nix b/pkgs/by-name/do/dosbox/package.nix
+new file mode 100644
+index 000000000000..b6a7cce40efd
+--- /dev/null
++++ b/pkgs/by-name/do/dosbox/package.nix
+@@ -0,0 +1,105 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchpatch,
++  autoreconfHook,
++  SDL,
++  SDL_net,
++  SDL_sound,
++  copyDesktopItems,
++  graphicsmagick,
++  libGL,
++  libGLU,
++  libpng,
++  binutils,
++  makeDesktopItem,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dosbox";
++  version = "0.74-3";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/dosbox/dosbox-${version}.tar.gz";
++    hash = "sha256-wNE91+0u02O2jeYVR1eB6JHNWC6BYrXDZpE3UCIiJgo=";
++  };
++
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/joncampbell123/dosbox-x/commit/006d5727d36d1ec598e387f2f1a3c521e3673dcb.patch";
++      includes = [ "src/gui/render_templates_sai.h" ];
++      hash = "sha256-HSO29/LgZRKQ3HQBA0QF5henG8pCSoe1R2joYNPcUcE=";
++    })
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    copyDesktopItems
++    graphicsmagick
++    SDL
++  ];
++
++  depsBuildBuild = [
++    binutils # build calls `ar`
++  ];
++
++  buildInputs = [
++    SDL
++    SDL_net
++    SDL_sound
++    libpng
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    libGL
++    libGLU
++  ];
++
++  # Tests for SDL_net.h for modem & IPX support, not automatically picked up due to being in SDL subdirectory
++  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL_net}/include/SDL";
++
++  hardeningDisable = [ "format" ];
++
++  configureFlags = lib.optional stdenv.hostPlatform.isDarwin "--disable-sdltest";
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "dosbox";
++      exec = "dosbox";
++      icon = "dosbox";
++      comment = "x86 dos emulator";
++      desktopName = "DOSBox";
++      genericName = "DOS emulator";
++      categories = [
++        "Emulator"
++        "Game"
++      ];
++    })
++  ];
++
++  postInstall = ''
++    mkdir -p $out/share/icons/hicolor/256x256/apps
++    gm convert src/dosbox.ico $out/share/icons/hicolor/256x256/apps/dosbox.png
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "http://www.dosbox.com/";
++    changelog = "https://www.dosbox.com/wiki/Releases";
++    description = "DOS emulator";
++    longDescription = ''
++      DOSBox is an emulator that recreates a MS-DOS compatible environment
++      (complete with Sound, Input, Graphics and even basic networking). This
++      environment is complete enough to run many classic MS-DOS games completely
++      unmodified. In order to utilize all of DOSBox's features you need to first
++      understand some basic concepts about the MS-DOS environment.
++    '';
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ matthewbauer ];
++    platforms = platforms.unix;
++    mainProgram = "dosbox";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f8fd9d837a60..27a3db1de03a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1308,10 +1308,6 @@ with pkgs;
+ 
+   cdemu-daemon = callPackage ../applications/emulators/cdemu/daemon.nix { };
+ 
+-  dosbox = callPackage ../applications/emulators/dosbox {
+-    SDL = if stdenv.hostPlatform.isDarwin then SDL else SDL_compat;
+-  };
+-
+   fceux-qt5 = fceux.override { ___qtVersion = "5"; };
+   fceux-qt6 = fceux.override { ___qtVersion = "6"; };
+ 
