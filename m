@@ -1,100 +1,74 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: Partially revert "linux: drop hacky passing around of positions"
+Subject: [PATCH 1/7] ci/github-script/merge: improve caching of team members
 Date: Sat, 01 Nov 2025 22:21:10 +0000
-Message-ID: <457651.patch.cd6eb54878d5@nixpkgs.nixlore.dev>
-In-Reply-To: <457651@nixpkgs.nixlore.dev>
-References: <457651@nixpkgs.nixlore.dev>
+Message-ID: <457652.patch.c7766c637f4f@nixpkgs.nixlore.dev>
+In-Reply-To: <457652@nixpkgs.nixlore.dev>
+References: <457652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457651/commits/cd6eb54878d50d772682f2457f5263b138c55b0b
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652/commits/c7766c637f4fe5a59761c293c78e7bc7375c6882
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This partially reverts commit 845e340ed98ef6d8a5c5d7069663f2cd034e508a.
-
-This re-introduces the `pos` juggling previous done.
-
-The rationale used in the commit was:
-
-> This is long obsolete since the versions are maintained in a JSON
-> file now.
-
-That is only accurate for `mainline`. Other in-tree kernels are
-maintained in different ways. This led to a loss of information.
-
-Before (cf3f5c4def3c):
-
-```
-nix-repl> linux_latest.meta.position
-".../pkgs/os-specific/linux/kernel/mainline.nix:34"
-nix-repl> linux_rpi0.meta.position
-".../pkgs/os-specific/linux/kernel/linux-rpi.nix:20"
-
-```
-
-After (2fb006b87f04c):
-
-```
-nix-repl> linux_latest.meta.position
-".../pkgs/os-specific/linux/kernel/build.nix:558"
-nix-repl> linux_rpi0.meta.position
-".../pkgs/os-specific/linux/kernel/build.nix:558"
-```
-
-This is also observable for out-of-tree kernels:
-
-```
-nix-repl> pkgs.linux_jovian.meta.position
-".../Jovian-NixOS/pkgs/linux-jovian/default.nix:11"
-
-nix-repl> :r # after updating the Nixpkgs input
-
-nix-repl> pkgs.linux_jovian.meta.position
-"/nix/store/xjjq52iwslhz6lbc621a31v0nfdhr5ks-source/pkgs/os-specific/linux/kernel/build.nix:558"
-```
-
-This also conveniently works around the root cause of an
-`stdenv.mkDerivation`-based `pos` infrec regression when using the
-kernel package version in a NixOS configuration to conditionally
-apply kernel patches.
+This removes the need to `await` committers further down in the function
+and allows re-using the cache for other teams later.
 ---
- pkgs/os-specific/linux/kernel/build.nix   | 4 ++++
- pkgs/os-specific/linux/kernel/generic.nix | 1 +
- 2 files changed, 5 insertions(+)
+ ci/github-script/merge.js | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index da50861fb459..4ec0c63cb761 100644
---- a/pkgs/os-specific/linux/kernel/build.nix
-+++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -51,6 +51,8 @@ lib.makeOverridable (
-     version,
-     # The kernel pname (should be set for variants)
-     pname ? "linux",
-+    # Position of the Linux build expression
-+    pos ? null,
-     # Additional kernel make flags
-     extraMakeFlags ? [ ],
-     # The name of the kernel module directory
-@@ -551,6 +553,8 @@ lib.makeOverridable (
+diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+index 10e957db0362..1877a296f7e9 100644
+--- a/ci/github-script/merge.js
++++ b/ci/github-script/merge.js
+@@ -1,27 +1,32 @@
+-// Caching the list of committers saves API requests when running the bot on the schedule and
++// Caching the list of team members saves API requests when running the bot on the schedule and
+ // processing many PRs at once.
+-let committers
++const members = {}
  
-     karch = stdenv.hostPlatform.linuxArch;
+ async function runChecklist({ github, context, pull_request, maintainers }) {
+   const pull_number = pull_request.number
  
-+    pos = lib.optionalDrvAttr (pos != null) pos;
+-  if (!committers) {
++  function getTeamMembers(team_slug) {
+     if (context.eventName === 'pull_request') {
+       // We have no chance of getting a token in the pull_request context with the right
+       // permissions to access the members endpoint below. Thus, we're pretending to have
+-      // no committers. This is OK; because this is only for the Test workflow, not for
++      // no members. This is OK; because this is only for the Test workflow, not for
+       // real use.
+-      committers = new Set()
+-    } else {
+-      committers = github
++      return new Set()
++    }
 +
-     meta = {
-       # https://github.com/NixOS/nixpkgs/pull/345534#issuecomment-2391238381
-       broken = withRust && lib.versionOlder version "6.12";
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 8eecd334df70..456e9052d5c2 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -293,6 +293,7 @@ let
-           configfile
-           modDirVersion
-           ;
-+        pos = builtins.unsafeGetAttrPos "version" args;
++    if (!members[team_slug]) {
++      members[team_slug] = github
+         .paginate(github.rest.teams.listMembersInOrg, {
+           org: context.repo.owner,
+-          team_slug: 'nixpkgs-committers',
++          team_slug,
+           per_page: 100,
+         })
+         .then((members) => new Set(members.map(({ id }) => id)))
+     }
++
++    return members[team_slug]
+   }
++  committers = await getTeamMembers('nixpkgs-committers')
  
-         config = {
-           CONFIG_MODULES = "y";
+   const files = await github.paginate(github.rest.pulls.listFiles, {
+     ...context.repo,
+@@ -50,7 +55,7 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
+     ),
+     'PR authored by r-ryantm or committer.':
+       pull_request.user.login === 'r-ryantm' ||
+-      (await committers).has(pull_request.user.id),
++      committers.has(pull_request.user.id),
+     'PR has maintainers eligible for merge.': eligible.size > 0,
+   }
+ 
