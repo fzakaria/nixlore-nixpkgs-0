@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geph: 0.2.83 -> 0.2.85
-Date: Sat, 01 Nov 2025 10:29:35 +0000
-Message-ID: <457507.patch.696822bcdbcf@nixpkgs.nixlore.dev>
-In-Reply-To: <457507@nixpkgs.nixlore.dev>
-References: <457507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.iminuit: 2.31.1 -> 2.31.3
+Date: Sat, 01 Nov 2025 10:30:15 +0000
+Message-ID: <457468.c3476158316@nixpkgs.nixlore.dev>
+In-Reply-To: <457468@nixpkgs.nixlore.dev>
+References: <457468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457507/commits/696822bcdbcfd5f71e9901c72bdda51a42e75e10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457468#issuecomment-3476158316
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geph/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
-index 5c5b98411091..97fa7273f163 100644
---- a/pkgs/by-name/ge/geph/package.nix
-+++ b/pkgs/by-name/ge/geph/package.nix
-@@ -24,16 +24,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "geph5";
--  version = "0.2.83";
-+  version = "0.2.85";
- 
-   src = fetchFromGitHub {
-     owner = "geph-official";
-     repo = "geph5";
-     rev = "geph5-client-v${finalAttrs.version}";
--    hash = "sha256-gEhr+goQYcjhgkoFGG1swbC0LHKwVlGAijFcwzBEF/Q=";
-+    hash = "sha256-n9LeGXXL4HK4fy/lvOlyXhhu10JmxGILmhIYxhEJ1B8=";
-   };
- 
--  cargoHash = "sha256-k0VZFyVqGdfXFsmQ5cscTMZZeEk3PxaEDHzfqLGH3H4=";
-+  cargoHash = "sha256-XCaf2sa4898xZFJLcFBRe9HTk2NCGpefQF6bfvrlca4=";
- 
-   postPatch = ''
-     substituteInPlace binaries/geph5-client/src/vpn/*.sh \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457468`
+Commit: `9799cb99d36b9f8283433e21b5c88b50e4066c83`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- professor
+- python312Packages.iminuit
+- python312Packages.iminuit.dist
+- python313Packages.iminuit
+- python313Packages.iminuit.dist
