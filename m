@@ -1,15 +1,49 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sendme: 0.27.0 -> 0.30.0
-Date: Sat, 01 Nov 2025 05:43:09 +0000
-Message-ID: <457418.merged.1761975789@nixpkgs.nixlore.dev>
-In-Reply-To: <457418@nixpkgs.nixlore.dev>
-References: <457418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-10-24 -> 0-unstable-2025-10-29
+Date: Sat, 01 Nov 2025 05:45:20 +0000
+Message-ID: <457352.c3475812530@nixpkgs.nixlore.dev>
+In-Reply-To: <457352@nixpkgs.nixlore.dev>
+References: <457352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457418
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457352#issuecomment-3475812530
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 178569712487ad35cc9b5045bbc966bf59d613a8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 457352`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18992192603
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
