@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] various: replace `systemd.services.<name>.{script,preStart}` with `ExecStart{,Pre}`
-Date: Fri, 31 Oct 2025 10:03:45 +0000
-Message-ID: <448763.c3472258146@nixpkgs.nixlore.dev>
-In-Reply-To: <448763@nixpkgs.nixlore.dev>
-References: <448763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.49.1 -> 1.50.0
+Date: Sat, 01 Nov 2025 04:02:17 +0000
+Message-ID: <448689.c3475728238@nixpkgs.nixlore.dev>
+In-Reply-To: <448689@nixpkgs.nixlore.dev>
+References: <448689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763#issuecomment-3472258146
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448689#issuecomment-3475728238
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I, from a release side, lean toward revert. I don't want to have more breakage than necessary in the release
+Why aren't you using the PR template?
+
+Also 1.51 is out.
