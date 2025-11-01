@@ -1,38 +1,36 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sdl-jstest: modernize
-Date: Sat, 01 Nov 2025 21:18:01 +0000
-Message-ID: <457636.patch.788250ba78d1@nixpkgs.nixlore.dev>
-In-Reply-To: <457636@nixpkgs.nixlore.dev>
-References: <457636@nixpkgs.nixlore.dev>
+Subject: Linux-pam: incomplete fix for cve-2025-6020
+Date: Sat, 01 Nov 2025 21:20:56 +0000
+Message-ID: <457637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457636/commits/788250ba78d1bc35c839c7ba26c1523dec860b08
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457637
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/sd/sdl-jstest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2025-8941](https://nvd.nist.gov/vuln/detail/CVE-2025-8941)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0009)
+- affected package maintainers: cc `@jojosch`, `@sumnerevans`, `@NetaliDev`, `@sbourdeauducq`, `@mkg20001`, `@traxys`, `@dotlambda`, `@gshipunov`, `@tanneberger`, `@astro`, `@SuperSandro2000`, `@matthewbauer`, `@aanderse`, `@h7x4`, `@lockejan`, `@Samasaur1`, `@majiru`, `@wladmis`, `@mjm`, `@ttuegel`, `@LunNova`, `@ilya-fedin`, `@K900`, `@NickCao`, `@Kranzes`, `@XYenon`, `@peterhoeg`, `@philandstuff`, `@lukegb`, `@thiagokokada`, `@Flakebi`, `@Niols`, `@balsoft`, `@onny`, `@oddlama`, `@norpl`, `@Pandapip1`, `@happysalada`, `@avnik`, `@globin`, `@fpletz`, `@nlewo`, `@aneeshusa`, `@LordGrimmauld`, `@thoughtpolice`, `@ju1m`, `@ern775`, `@Guanran928`, `@lukego`, `@nagy`, `@Uthar`, `@7c6f434c`, `@hraban`, `@qknight`, `@alyssais`
 
-diff --git a/pkgs/by-name/sd/sdl-jstest/package.nix b/pkgs/by-name/sd/sdl-jstest/package.nix
-index b1cb7a1c09d0..cd9afdb4cdb1 100644
---- a/pkgs/by-name/sd/sdl-jstest/package.nix
-+++ b/pkgs/by-name/sd/sdl-jstest/package.nix
-@@ -36,11 +36,11 @@ stdenv.mkDerivation {
- 
-   cmakeFlags = [ (lib.cmakeBool "BUILD_SDL_JSTEST" false) ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/Grumbel/sdl-jstest";
-     description = "Simple SDL joystick test application for the console";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-     maintainers = [ ];
-     mainProgram = "sdl2-jstest";
-   };
+## Description
+
+A flaw was found in linux-pam. The pam_namespace module may improperly handle user-controlled paths, allowing local users to exploit symlink attacks and race conditions to elevate their privileges to root. This CVE provides a "complete" fix for CVE-2025-6020.
+
+CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack vector (AV): LOCAL
+- Attack complexity (AC): LOW
+- Privileges required (PR): LOW
+- User interaction (UI): NONE
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): HIGH
+- Integrity impact (I): HIGH
+- Availability impact (A): HIGH
+
+Affected packages
+- `linux-pam`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457637
