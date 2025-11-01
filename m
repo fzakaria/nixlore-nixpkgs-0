@@ -1,29 +1,35 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oink: update service options to pass secrets via file
-Date: Sat, 01 Nov 2025 20:06:38 +0000
-Message-ID: <457573.rc2483895404@nixpkgs.nixlore.dev>
-In-Reply-To: <457573.patch.34870c39740f@nixpkgs.nixlore.dev>
-References: <457573@nixpkgs.nixlore.dev> <457573.patch.34870c39740f@nixpkgs.nixlore.dev>
+Subject: Glib: buffer under-read on glib through glib/gfileutils.c via get_tmp_file()
+Date: Sat, 01 Nov 2025 20:11:50 +0000
+Message-ID: <457619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457573#discussion_r2483895404
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457619
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/oink.nix b/nixos/modules/services/networking/oink.nix
-> @@ -80,11 +104,26 @@ in
-> [...]
-> +    assertions = [
-> +      {
-> +        assertion = cfg.settings.apiKey != "" || cfg.apiKeyFile != null;
-> +        message = "services.oink: either apiKey or apiKeyFile must be set";
-> +      }
-> +      {
-> +        assertion = cfg.settings.secretApiKey != "" || cfg.secretApiKeyFile != null;
-> +        message = "services.oink: either secretApiKey or secretApiKeyFile must be set";
+- [CVE-2025-7039](https://nvd.nist.gov/vuln/detail/CVE-2025-7039)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0008)
+- affected package maintainers: cc `@evan-goode`, `@nikstur`, `@thillux`, `@brianmcgillion`, `@Thesola10`, `@hedning`, `@jtojnar`, `@bobby285271`, `@dasj19`, `@06kellyjac`
 
-```suggestion
-        message = "services.oink: either settings.secretApiKey or secretApiKeyFile must be set";
-```
+## Description
+
+A flaw was found in glib. An integer overflow during temporary file creation leads to an out-of-bounds memory access, allowing an attacker to potentially perform path traversal or access private temporary file content by creating symbolic links. This vulnerability allows a local attacker to manipulate file paths and access unauthorized data. The core issue stems from insufficient validation of file path lengths during temporary file operations.
+
+CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N
+- CVSS version: 3.1
+- Attack vector (AV): NETWORK
+- Attack complexity (AC): HIGH
+- Privileges required (PR): NONE
+- User interaction (UI): NONE
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): NONE
+- Integrity impact (I): LOW
+- Availability impact (A): NONE
+
+Affected packages
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457619
