@@ -1,55 +1,54 @@
-From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
+From: "Hoang Nguyen" <folliekazetani@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rio: install man pages
-Date: Sat, 01 Nov 2025 20:17:11 +0000
-Message-ID: <457623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rio: install man pages
+Date: Sat, 01 Nov 2025 20:17:12 +0000
+Message-ID: <457623.patch.f15dd0b6770e@nixpkgs.nixlore.dev>
+In-Reply-To: <457623@nixpkgs.nixlore.dev>
+References: <457623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457623/commits/f15dd0b6770e272f136b1f52aa03833b9b069641
 X-GitHub-Login: folliehiyuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generate and install man pages for Rio terminal package.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ri/rio/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457623
-base-commit: 67fe4956550615b9a8e74a83cefceecf6ac90362
+diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
+index 113d35a18347..2e988f3c33e2 100644
+--- a/pkgs/by-name/ri/rio/package.nix
++++ b/pkgs/by-name/ri/rio/package.nix
+@@ -7,8 +7,10 @@
+   nixosTests,
+   nix-update-script,
+   autoPatchelfHook,
++  installShellFiles,
+   cmake,
+   ncurses,
++  scdoc,
+   pkg-config,
+   gcc-unwrapped,
+   fontconfig,
+@@ -62,6 +64,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+     ncurses
++    scdoc
++    installShellFiles
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     cmake
+@@ -99,6 +103,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     tic -xe rio,rio-direct -o "$terminfo/share/terminfo" misc/rio.terminfo
+     mkdir -p $out/nix-support
+     echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
++
++    scdoc < extra/man/rio.1.scd > rio.1
++    scdoc < extra/man/rio.5.scd > rio.5
++    scdoc < extra/man/rio-bindings.5.scd > rio-bindings.5
++    installManPage rio.1 rio.5 rio-bindings.5
+   ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir $out/Applications/
