@@ -1,99 +1,81 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] workflows/reviewers: request owners and maintainers at once
-Date: Sat, 01 Nov 2025 10:24:32 +0000
-Message-ID: <457503.patch.b2d1946eb287@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ci/request-reviews: move git calls out of get-code-owners
+Date: Sat, 01 Nov 2025 10:24:33 +0000
+Message-ID: <457503.patch.d177d6057df8@nixpkgs.nixlore.dev>
 In-Reply-To: <457503@nixpkgs.nixlore.dev>
 References: <457503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457503/commits/b2d1946eb28740b5817cc49ff8abd0b8b69bc28f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457503/commits/d177d6057df8446f21297279047387edb350cf83
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of requesting owners and maintainer separately, each with their
-own limit of 10 review requests, we now run this together. This unties
-the logic and allows easier refactoring. Also, it gives us a consistent
-threshold of when not to request reviews anymore, which I set to 15.
-Before, this could have been anything between 10 and 20, depending on
-how the reviewers distributed over owners and maintainers.
+This is just a refactor, no functional change. It is a preparation for a
+future change, where `get-code-owners.sh` can be moved entirely into
+eval/compare. This can only happen once we removed the remaining `gh
+api` calls from it.
 ---
- .github/workflows/reviewers.yml                  | 10 +++++-----
- ci/request-reviews/request-code-owner-reviews.sh |  5 +----
- ci/request-reviews/request-reviewers.sh          |  2 +-
- 3 files changed, 7 insertions(+), 10 deletions(-)
+ ci/request-reviews/get-code-owners.sh            | 15 ++++-----------
+ ci/request-reviews/request-code-owner-reviews.sh |  8 +++++++-
+ 2 files changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
-index f22e44d7cbff..4b49972e0732 100644
---- a/.github/workflows/reviewers.yml
-+++ b/.github/workflows/reviewers.yml
-@@ -69,15 +69,14 @@ jobs:
-           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-         run: gh api /rate_limit | jq
+diff --git a/ci/request-reviews/get-code-owners.sh b/ci/request-reviews/get-code-owners.sh
+index 13a377429b92..5d121f69a74c 100755
+--- a/ci/request-reviews/get-code-owners.sh
++++ b/ci/request-reviews/get-code-owners.sh
+@@ -9,32 +9,25 @@ log() {
+ }
  
--      - name: Requesting code owner reviews
-+      - name: Determining code owner reviews
-         if: steps.app-token.outputs.token
-         env:
-           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-           REPOSITORY: ${{ github.repository }}
-           NUMBER: ${{ github.event.number }}
--          # Don't do anything on draft PRs
--          DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}
--        run: result/bin/request-code-owner-reviews.sh "$REPOSITORY" "$NUMBER" ci/OWNERS
-+        run: |
-+          result/bin/request-code-owner-reviews.sh "$REPOSITORY" "$NUMBER" ci/OWNERS > owners.txt
+ if (( "$#" < 4 )); then
+-    log "Usage: $0 GIT_REPO OWNERS_FILE BASE_REF HEAD_REF"
++    log "Usage: $0 TOUCHED_FILES_FILE OWNERS_FILE"
+     exit 1
+ fi
  
-       - name: Log current API rate limits (app-token)
-         if: ${{ steps.app-token.outputs.token }}
-@@ -149,7 +148,7 @@ jobs:
-           GH_TOKEN: ${{ github.token }}
-         run: gh api /rate_limit | jq
+-gitRepo=$1
++touchedFilesFile=$1
+ ownersFile=$2
+-baseRef=$3
+-headRef=$4
  
--      - name: Requesting maintainer reviews
-+      - name: Requesting reviews
-         if: ${{ steps.app-token.outputs.token }}
-         env:
-           GH_TOKEN: ${{ github.token }}
-@@ -164,6 +163,7 @@ jobs:
-           # There appears to be no API to request reviews based on GitHub IDs
-           jq -r 'keys[]' comparison/maintainers.json \
-             | while read -r id; do gh api /user/"$id" --jq .login; done \
-+            | cat owners.txt - \
-             | GH_TOKEN="$APP_GH_TOKEN" result/bin/request-reviewers.sh "$REPOSITORY" "$NUMBER" "$AUTHOR"
+ tmp=$(mktemp -d)
+ trap 'rm -rf "$tmp"' exit
  
-       - name: Log current API rate limits (app-token)
+-git -C "$gitRepo" diff --name-only --merge-base "$baseRef" "$headRef" > "$tmp/touched-files"
+-readarray -t touchedFiles < "$tmp/touched-files"
++readarray -t touchedFiles < "$touchedFilesFile"
+ log "This PR touches ${#touchedFiles[@]} files"
+ 
+-# Get the owners file from the base, because we don't want to allow PRs to
+-# remove code owners to avoid pinging them
+-git -C "$gitRepo" show "$baseRef":"$ownersFile" > "$tmp"/codeowners
+-
+ # Associative array with the user as the key for easy de-duplication
+ # Make sure to always lowercase keys to avoid duplicates with different casings
+ declare -A users=()
+ 
+ for file in "${touchedFiles[@]}"; do
+-    result=$(codeowners --file "$tmp"/codeowners "$file")
++    result=$(codeowners --file "$ownersFile" "$file")
+ 
+     # Remove the file prefix and trim the surrounding spaces
+     read -r owners <<< "${result#"$file"}"
 diff --git a/ci/request-reviews/request-code-owner-reviews.sh b/ci/request-reviews/request-code-owner-reviews.sh
-index 663285ae03fe..0ec61ab9f04e 100755
+index 0ec61ab9f04e..09df38304854 100755
 --- a/ci/request-reviews/request-code-owner-reviews.sh
 +++ b/ci/request-reviews/request-code-owner-reviews.sh
-@@ -31,8 +31,6 @@ prRepo=$(jq -r .head.repo.full_name <<< "$prInfo")
- log "PR repo: $prRepo"
- prBranch=$(jq -r .head.ref <<< "$prInfo")
- log "PR branch: $prBranch"
--prAuthor=$(jq -r .user.login <<< "$prInfo")
--log "PR author: $prAuthor"
- 
- extraArgs=()
- if pwdRepo=$(git rev-parse --show-toplevel 2>/dev/null); then
-@@ -56,5 +54,4 @@ git -C "$tmp/nixpkgs.git" fetch --no-tags fork "$prBranch"
+@@ -53,5 +53,11 @@ git -C "$tmp/nixpkgs.git" config remote.fork.promisor true
+ git -C "$tmp/nixpkgs.git" fetch --no-tags fork "$prBranch"
  headRef=$(git -C "$tmp/nixpkgs.git" rev-parse refs/remotes/fork/"$prBranch")
  
++git -C "$tmp/nixpkgs.git" diff --name-only --merge-base "$baseBranch" "$headRef" > "$tmp/touched-files"
++
++# Get the owners file from the base, because we don't want to allow PRs to
++# remove code owners to avoid pinging them
++git -C "$tmp/nixpkgs.git" show "$baseBranch":"$ownersFile" > "$tmp"/codeowners
++
  log "Requesting reviews from code owners"
--"$SCRIPT_DIR"/get-code-owners.sh "$tmp/nixpkgs.git" "$ownersFile" "$baseBranch" "$headRef" | \
--    "$SCRIPT_DIR"/request-reviewers.sh "$baseRepo" "$prNumber" "$prAuthor"
-+"$SCRIPT_DIR"/get-code-owners.sh "$tmp/nixpkgs.git" "$ownersFile" "$baseBranch" "$headRef"
-diff --git a/ci/request-reviews/request-reviewers.sh b/ci/request-reviews/request-reviewers.sh
-index 1c105e385d28..6782b621b70b 100755
---- a/ci/request-reviews/request-reviewers.sh
-+++ b/ci/request-reviews/request-reviewers.sh
-@@ -68,7 +68,7 @@ for user in "${!users[@]}"; do
-     fi
- done
- 
--if [[ "${#users[@]}" -gt 10 ]]; then
-+if [[ "${#users[@]}" -gt 15 ]]; then
-     log "Too many reviewers (${!users[*]}), skipping review requests"
-     exit 0
- fi
+-"$SCRIPT_DIR"/get-code-owners.sh "$tmp/nixpkgs.git" "$ownersFile" "$baseBranch" "$headRef"
++"$SCRIPT_DIR"/get-code-owners.sh "$tmp/touched-files" "$tmp"/codeowners
