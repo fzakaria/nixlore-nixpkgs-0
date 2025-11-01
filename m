@@ -1,15 +1,22 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.locust: 2.37.14 -> 2.42.1 (incl. upgrades of dependencies)
-Date: Sat, 01 Nov 2025 17:02:25 +0000
-Message-ID: <457006.c3476560206@nixpkgs.nixlore.dev>
-In-Reply-To: <457006@nixpkgs.nixlore.dev>
-References: <457006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethersync: 0.8.0 -> teamtype: 0.9.0; update editor plugins
+Date: Sat, 01 Nov 2025 17:11:35 +0000
+Message-ID: <456770.rc2483802387@nixpkgs.nixlore.dev>
+In-Reply-To: <456770.rc2483795933@nixpkgs.nixlore.dev>
+References: <456770@nixpkgs.nixlore.dev> <456770.rc2483795933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457006#issuecomment-3476560206
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456770#discussion_r2483802387
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jokatzke (maintainer of locust) and @mic92 (maintainer of python-socketio), are the changes from this pull request with you?
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -530,6 +530,7 @@ mapAliases {
+>    eris-go = throw "'eris-go' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
+>    eriscmd = throw "'eriscmd' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
+>    erlang-ls = throw "'erlang-ls' has been removed as it has been archived upstream. Consider using 'erlang-language-platform' instead"; # Added 2025-10-02
+> +  ethersync = teamtype; # Added 2025-10-31
+
+Ah, yes. Sorry forgot nixpkgs doesn’t automatically do that on aliases.
