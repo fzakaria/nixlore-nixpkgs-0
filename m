@@ -1,42 +1,37 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.textual: 6.4.0 -> 6.5.0
-Date: Sat, 01 Nov 2025 11:05:18 +0000
-Message-ID: <457519.patch.db11048f00b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.textual-textarea: skip failing tests
+Date: Sat, 01 Nov 2025 11:05:19 +0000
+Message-ID: <457519.patch.04e39c75b932@nixpkgs.nixlore.dev>
 In-Reply-To: <457519@nixpkgs.nixlore.dev>
 References: <457519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457519/commits/db11048f00b48782cebadb9967cd479c614e1429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457519/commits/04e39c75b93269ca8bc91ea1c50b1fd989fea64a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/textual/compare/v6.4.0...v6.5.0
-
-Changelog: https://github.com/Textualize/textual/blob/v6.5.0/CHANGELOG.md
+https://github.com/tconbeer/textual-textarea/issues/312
 ---
- pkgs/development/python-modules/textual/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/textual-textarea/default.nix            | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index 68eee933c737..76856cedeb58 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -30,14 +30,14 @@
+diff --git a/pkgs/development/python-modules/textual-textarea/default.nix b/pkgs/development/python-modules/textual-textarea/default.nix
+index ff311a5b988c..c01efb0342a7 100644
+--- a/pkgs/development/python-modules/textual-textarea/default.nix
++++ b/pkgs/development/python-modules/textual-textarea/default.nix
+@@ -46,6 +46,13 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
- buildPythonPackage rec {
-   pname = "textual";
--  version = "6.4.0";
-+  version = "6.5.0";
-   pyproject = true;
++  disabledTests = [
++    # AssertionError: assert None == 'word'
++    # https://github.com/tconbeer/textual-textarea/issues/312
++    "test_autocomplete"
++    "test_autocomplete_with_types"
++  ];
++
+   pythonImportsCheck = [ "textual_textarea" ];
  
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "textual";
-     tag = "v${version}";
--    hash = "sha256-lwtgPJK62SntL0ThoIpmEq0Ngjf8wl73Q8PXjvut3ps=";
-+    hash = "sha256-Z9KevcicU+mt1XglYOdGWnMbRa1zpbts+0D2nwtgAac=";
-   };
- 
-   build-system = [ poetry-core ];
+   meta = {
