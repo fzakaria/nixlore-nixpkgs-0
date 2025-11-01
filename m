@@ -1,47 +1,54 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages: revert throw
-Date: Sat, 01 Nov 2025 11:35:05 +0000
-Message-ID: <457521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages: revert throw
+Date: Sat, 01 Nov 2025 11:35:06 +0000
+Message-ID: <457521.patch.e6112d24d0fc@nixpkgs.nixlore.dev>
+In-Reply-To: <457521@nixpkgs.nixlore.dev>
+References: <457521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457521/commits/e6112d24d0fc9764ec1c4ff76246382a64ffe002
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We recently retired a lot of old aliases, but emacsPackages is still exposed on search.nixos.org, so should not have been removed. I argued [previously](https://github.com/NixOS/nixpkgs/pull/437197), that this should not have been an alias in the first place: If it's exposed on search.nixos.org, then it is expected to be used, too.
+We recently retired a lot of old aliases, but emacsPackages is still
+exposed on search.nixos.org, so should not have been removed. I argued
+previously, that this should not have been an alias in the first place:
+If it's exposed on search.nixos.org, then it is expected to be used,
+too.
 
-Now that all aliases are subject to removal, we *can't* put this in there anymore.
-
-We will also need that once we teach Eval to evaluate more packages than hydra builds.
-
-cc @jopejoe1 @jian-lin 
-
-Closes #437197 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+We will also need that once we teach Eval to evaluate more packages than
+hydra builds.
 ---
+ pkgs/top-level/aliases.nix      | 1 -
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457521
-base-commit: 0b1deb8cc66468e63f07ff1b02334ef5c2bdcaf0
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b4a6e14d7d4e..34f3fa5abc80 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -520,7 +520,6 @@ mapAliases {
+   elm-github-install = throw "'elm-github-install' has been removed as it is abandoned upstream and only supports Elm 0.18.0"; # Added 2025-08-25
+   emacsMacport = throw "'emacsMacport' has been renamed to/replaced by 'emacs-macport'"; # Converted to throw 2025-10-27
+   emacsNativeComp = throw "'emacsNativeComp' has been renamed to/replaced by 'emacs'"; # Converted to throw 2025-10-27
+-  emacsPackages = throw "'emacsPackages' has been renamed to/replaced by 'emacs.pkgs'"; # Converted to throw 2025-10-27
+   embree2 = throw "embree2 has been removed, as it is unmaintained upstream and depended on tbb_2020"; # Added 2025-09-14
+   EmptyEpsilon = throw "'EmptyEpsilon' has been renamed to/replaced by 'empty-epsilon'"; # Converted to throw 2025-10-27
+   emulationstation = throw "emulationstation was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45ea67a634f3..7e69b55e6fcb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10937,6 +10937,10 @@ with pkgs;
+       pkgs' = pkgs; # default pkgs used for bootstrapping the emacs package set
+     };
+ 
++  # emacsPackages is exposed on search.nixos.org.
++  # Also see pkgs/top-level/packages-config.nix
++  emacsPackages = dontRecurseIntoAttrs emacs.pkgs;
++
+   espeak-classic = callPackage ../applications/audio/espeak { };
+ 
+   espeak = espeak-ng;
