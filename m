@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Leka1B" <Leka1B@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpt-box: 1.0.385 -> 1.0.395
-Date: Sat, 01 Nov 2025 20:03:52 +0000
-Message-ID: <450610.merged.1762027432@nixpkgs.nixlore.dev>
-In-Reply-To: <450610@nixpkgs.nixlore.dev>
-References: <450610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] helium: init at 0.5.7
+Date: Sat, 01 Nov 2025 20:13:03 +0000
+Message-ID: <450560.c3476757890@nixpkgs.nixlore.dev>
+In-Reply-To: <450560@nixpkgs.nixlore.dev>
+References: <450560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450610
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450560#issuecomment-3476757890
+X-GitHub-Login: Leka1B
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba2ddc39408c6d2e38b777bd733767f1b90d8988.
+This seems to be the main PR failure:
+```
+Attribute `pkgs.helium` is a new top-level package using `pkgs.callPackage ./pkgs/applications/networking/browsers/chromium { /* ... */ }`.
+  Please define it in pkgs/by-name/he/helium/package.nix instead.
+  See `pkgs/by-name/README.md` for more details.
+```
+
+But the package seems to be defined as a variant. Should it be separated?
