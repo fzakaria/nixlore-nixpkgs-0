@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper: built with `-no-pie` (prebuilt libraries)
-Date: Sat, 01 Nov 2025 14:43:16 +0000
-Message-ID: <457358.merged.1762008196@nixpkgs.nixlore.dev>
-In-Reply-To: <457358@nixpkgs.nixlore.dev>
-References: <457358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles-unwrapped: 51.24 -> 51.25
+Date: Sat, 01 Nov 2025 14:44:21 +0000
+Message-ID: <457396.r3407559900@nixpkgs.nixlore.dev>
+In-Reply-To: <457396@nixpkgs.nixlore.dev>
+References: <457396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457358
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457396#pullrequestreview-3407559900
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e86dab3019c7a41be6aff66643eefdb4123b7ec.
+Approved.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
