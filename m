@@ -1,16 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2025-09-07T16-13-09Z -> 2025-10-15T17-29-55Z
-Date: Sat, 01 Nov 2025 18:18:31 +0000
-Message-ID: <457090.c3476645476@nixpkgs.nixlore.dev>
-In-Reply-To: <457090@nixpkgs.nixlore.dev>
-References: <457090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages: revert throw
+Date: Sat, 01 Nov 2025 18:19:40 +0000
+Message-ID: <457521.rc2483827665@nixpkgs.nixlore.dev>
+In-Reply-To: <457521.rc2483825800@nixpkgs.nixlore.dev>
+References: <457521@nixpkgs.nixlore.dev> <457521.rc2483825800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457090#issuecomment-3476645476
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457521#discussion_r2483827665
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The diff for the temporary merge commit 45a9b6a58f2e68fe560307ece18a08413c953c74 is empty.
-The changes in this PR have almost certainly already been merged to the target branch.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10937,6 +10937,10 @@ with pkgs;
+>        pkgs' = pkgs; # default pkgs used for bootstrapping the emacs package set
+>      };
+>  
+> +  # emacsPackages is exposed on search.nixos.org.
+> +  # Also see pkgs/top-level/packages-config.nix
+> +  emacsPackages = dontRecurseIntoAttrs emacs.pkgs;
+
+No, that line in `packages-config.nix` is there to *recurse into that package set for the search*. Otherwise the packages would not appear there.
