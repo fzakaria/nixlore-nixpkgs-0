@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.elkm1-lib: 2.2.11 -> 2.2.12
-Date: Sat, 01 Nov 2025 08:48:25 +0000
-Message-ID: <457490.closed.1761986905@nixpkgs.nixlore.dev>
+Date: Sat, 01 Nov 2025 08:48:29 +0000
+Message-ID: <457490.reopened.1761986909@nixpkgs.nixlore.dev>
 In-Reply-To: <457490@nixpkgs.nixlore.dev>
 References: <457490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
