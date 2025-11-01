@@ -1,53 +1,65 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evolution: fix crash when opening attachments
-Date: Sat, 01 Nov 2025 16:55:08 +0000
-Message-ID: <457577.patch.e9b60c2b8bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <457577@nixpkgs.nixlore.dev>
-References: <457577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/printing: fix printing from cups-browsed (eg, from ipp-usb)
+Date: Sat, 01 Nov 2025 16:58:44 +0000
+Message-ID: <457578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457577/commits/e9b60c2b8bbfd0f3b99fcb52d704c80e15c5e331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457578
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution/-/issues/3124
+When cups-browsed was separated from cups in f1f9a54031dbc95b6e924772fddd125debb697bb the implicitclass backend ($out/lib/cups/backend/implicitclass) was moved from cups-filters to cups-browsed. When ipp-usb advertises a printer, cups-browsed configures cups to add an implicitclass://... printer and cups fails to find the corresponding backend:
+```
+cups.service cupsd[788465] DEBUG Canon_TR4500_series_USB device-uri: Unknown scheme in URI
+cups.service cupsd[788465] DEBUG CUPS-Add-Modify-Printer client-error-not-possible: Bad device-uri scheme "implicitclass". 
+cups.service cupsd[788465] ERROR [Client 6] Returning IPP client-error-not-possible for CUPS-Add-Modify-Printer (ipp://localhost/printers/Canon_TR4500_series_USB) from localhost
+```
+This commit adds cups-browsed to the packages that compose the ServerBin option of cups-files.conf so that cups can find the implicitclass backend.
 
-it's fixed in a later released version of evolution that we should get
-in https://github.com/NixOS/nixpkgs/pull/440720
+cc cups maintainer @matthewbauer
+cc author of the regression @raboof
 
-(cherry picked from commit 0bfa880935d9b43aa12dbb155debb07412c56a08)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] manually with nixos-rebuild build-vm
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../mailreaders/evolution/evolution/default.nix       | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-index 6213da291bd8..f02a9d700bf0 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   cmake,
-   ninja,
-   intltool,
-@@ -53,6 +54,16 @@ stdenv.mkDerivation rec {
-     hash = "sha256-ff3JrrLasybav9wfhXfE7MEjoS2gAS+MZKcmBlo8Cys=";
-   };
- 
-+  patches = [
-+    # fix crash when opening attachment with recent webkitgtk versions
-+    # https://gitlab.gnome.org/GNOME/evolution/-/issues/3124
-+    # remove when updating to 3.58.0
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/evolution/-/commit/811a6df1f990855e49ecc0ba7b1a7f7a5ec251e6.patch";
-+      hash = "sha256-Aj8H7PnAblInX2zRPQH7n0HOdLNuhITNHunWRYCPBsI=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     intltool
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457578
+base-commit: 9b95652b9c6f435bf6ff8c4db6719ef2db1ed2c0
