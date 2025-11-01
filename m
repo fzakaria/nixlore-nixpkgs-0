@@ -1,58 +1,52 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] broot: 1.49.1 -> 1.53.0, add updateScript, refactor
-Date: Sat, 01 Nov 2025 14:21:10 +0000
-Message-ID: <457552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] broot: remove `with lib;`
+Date: Sat, 01 Nov 2025 14:21:11 +0000
+Message-ID: <457552.patch.a7a9cbc74bac@nixpkgs.nixlore.dev>
+In-Reply-To: <457552@nixpkgs.nixlore.dev>
+References: <457552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457552/commits/a7a9cbc74bacc0b8c240db978623de24d930f172
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Canop/broot/releases/tag/v1.53.0
-Diff: https://github.com/Canop/broot/compare/v1.49.1...v1.53.0
-
-Supersedes and closes #448689
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/br/broot/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457552
-base-commit: f89a04508c61a0fe2ea11f6412b847bd4803a882
+diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
+index 8c102074681b..c58878489e5a 100644
+--- a/pkgs/by-name/br/broot/package.nix
++++ b/pkgs/by-name/br/broot/package.nix
+@@ -33,12 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pkg-config
+   ];
+ 
+-  buildInputs = [
+-    libgit2
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    zlib
+-  ];
++  buildInputs = [ libgit2 ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ zlib ];
+ 
+   buildFeatures = lib.optionals withTrash [ "trash" ] ++ lib.optionals withClipboard [ "clipboard" ];
+ 
+@@ -86,12 +81,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Interactive tree view, a fuzzy search, a balanced BFS descent and customizable commands";
+     homepage = "https://dystroy.org/broot/";
+     changelog = "https://github.com/Canop/broot/releases/tag/v${finalAttrs.version}";
+-    maintainers = with maintainers; [ dywedir ];
+-    license = with licenses; [ mit ];
++    maintainers = with lib.maintainers; [ dywedir ];
++    license = with lib.licenses; [ mit ];
+     mainProgram = "broot";
+   };
+ })
