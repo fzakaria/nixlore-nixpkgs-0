@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kgeotag: 1.8.0-unstable-2025-07-25 -> 1.8.0-unstable-2025-11-01 (fix crash on startup)
-Date: Sat, 01 Nov 2025 13:29:55 +0000
-Message-ID: <456815.merged.1762003795@nixpkgs.nixlore.dev>
-In-Reply-To: <456815@nixpkgs.nixlore.dev>
-References: <456815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zandronum: add desktop file
+Date: Sat, 01 Nov 2025 13:47:06 +0000
+Message-ID: <456766.r3407541280@nixpkgs.nixlore.dev>
+In-Reply-To: <456766@nixpkgs.nixlore.dev>
+References: <456766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456815
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456766#pullrequestreview-3407541280
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5cec61579889f7642fa2c3c8d7aca0c5ee5d054.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
