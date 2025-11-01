@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.hass-nabucasa: 1.1.1 -> 1.5.1
-Date: Sat, 01 Nov 2025 04:05:53 +0000
-Message-ID: <456854.closed.1761969953@nixpkgs.nixlore.dev>
+Date: Sat, 01 Nov 2025 04:05:54 +0000
+Message-ID: <456854.reopened.1761969954@nixpkgs.nixlore.dev>
 In-Reply-To: <456854@nixpkgs.nixlore.dev>
 References: <456854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
