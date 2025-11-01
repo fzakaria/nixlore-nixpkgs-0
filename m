@@ -1,18 +1,15 @@
-From: "itpropro" <itpropro@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_somo_1.1.0_=E2=86=92_1.3.0?=
-Date: Sat, 01 Nov 2025 14:53:52 +0000
-Message-ID: <456649.c3476435695@nixpkgs.nixlore.dev>
-In-Reply-To: <456649@nixpkgs.nixlore.dev>
-References: <456649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta: custom remediation messages
+Date: Sat, 01 Nov 2025 15:03:05 +0000
+Message-ID: <456908.c3476441538@nixpkgs.nixlore.dev>
+In-Reply-To: <456908@nixpkgs.nixlore.dev>
+References: <456908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456649#issuecomment-3476435695
-X-GitHub-Login: itpropro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456908#issuecomment-3476441538
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@itpropro](https://github.com/itpropro) This PR has been open for two months without a merge. I don't know the reason for the delay. If you consider this PR important, please provide your feedback in the PR. 🙏
-
-Since it was approved 2 weeks ago, I hoped it would be merged by now, added my thumbs up!
-Thanks for your work on that :)
+@LuNeder hi, yes the idea precisely is to have two different instances of Nixpkgs, one CPU-only and one CUDA-only, this way achieving consistency while skipping most of the false-positive rebuilds triggered by early binding. You're probably right that the documentation around this sucks, and in particular that the suggestion about the NixOS option should be removed (I copy-pasted it from the original remediation template)
