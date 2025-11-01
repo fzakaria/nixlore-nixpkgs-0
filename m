@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.paddleocr: 3.2.0 -> 3.3.1
-Date: Sat, 01 Nov 2025 00:04:37 +0000
-Message-ID: <457395.patch.77e154c591c6@nixpkgs.nixlore.dev>
-In-Reply-To: <457395@nixpkgs.nixlore.dev>
-References: <457395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyclone-scheme: fix cross compilation
+Date: Sat, 01 Nov 2025 00:05:54 +0000
+Message-ID: <457318.c3475268433@nixpkgs.nixlore.dev>
+In-Reply-To: <457318@nixpkgs.nixlore.dev>
+References: <457318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457395/commits/77e154c591c62a15bf96b0011a8785fe949959fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457318#issuecomment-3475268433
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/paddleocr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/paddleocr/default.nix b/pkgs/development/python-modules/paddleocr/default.nix
-index d25a209c63b8..012d9f3186bc 100644
---- a/pkgs/development/python-modules/paddleocr/default.nix
-+++ b/pkgs/development/python-modules/paddleocr/default.nix
-@@ -32,14 +32,14 @@
- 
- buildPythonPackage rec {
-   pname = "paddleocr";
--  version = "3.2.0";
-+  version = "3.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PaddlePaddle";
-     repo = "PaddleOCR";
-     tag = "v${version}";
--    hash = "sha256-lrFwrbDzOYFzZEz+P0roTtQMxeWBCDZuEVviyUzM3M4=";
-+    hash = "sha256-cXxt/SxOVDcI+00WLSySSxMDU6qSHik+MWAZ6y4wRJw=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457318 --package pkgsCross.aarch64-multiplatform.cyclone-scheme`
+Commit: `b1e1468adc000430ff855ed3f2aab8c0a872665a`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pkgsCross.aarch64-multiplatform.cyclone-scheme
+
+---
+
+Error logs: `x86_64-linux`
+
+pkgsCross.aarch64-multiplatform.cyclone-scheme
+<pre>a - bn_s_mp_montgomery_reduce_fast.o
+a - bn_s_mp_mul_digs.o
+a - bn_s_mp_mul_digs_fast.o
+a - bn_s_mp_mul_high_digs.o
+a - bn_s_mp_mul_high_digs_fast.o
+a - bn_s_mp_prime_is_divisible.o
+a - bn_s_mp_rand_jenkins.o
+a - bn_s_mp_rand_platform.o
+a - bn_s_mp_reverse.o
+a - bn_s_mp_sqr.o
+a - bn_s_mp_sqr_fast.o
+a - bn_s_mp_sub.o
+a - bn_s_mp_toom_mul.o
+a - bn_s_mp_toom_sqr.o
+aarch64-unknown-linux-gnu-ranlib libcyclonebn.a
+make[1]: Leaving directory &#x27;/build/source/third-party/libtommath-1.2.0&#x27;
+aarch64-unknown-linux-gnu-ar rcs libcyclone.a runtime.o gc.o ffi.o mstreams.o hashset.o libcyclonebn.a
+cyclone -I . -CLNK &#x27;-L.&#x27; cyclone.scm
+/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash: line 1: /nix/store/hhn23mfpqjsdzq6q4h8czbw7kxyj2irk-cyclone-bootstrap-aarch64-unknown-linux-gnu-0.36.0/bin/cyclone: cannot execute binary file: Exec format error
+make: *** [Makefile:184: cyclone] Error 126</pre>
