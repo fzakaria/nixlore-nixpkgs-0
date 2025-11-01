@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] curl-impersonate-ff: fix build with cmake 4
-Date: Sat, 01 Nov 2025 23:03:57 +0000
-Message-ID: <455108.rc2483988061@nixpkgs.nixlore.dev>
+Date: Sat, 01 Nov 2025 23:13:29 +0000
+Message-ID: <455108.rc2483990392@nixpkgs.nixlore.dev>
 In-Reply-To: <455108.rc2483984180@nixpkgs.nixlore.dev>
 References: <455108@nixpkgs.nixlore.dev> <455108.rc2483984180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455108#discussion_r2483988061
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455108#discussion_r2483990392
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > + 	tar xf brotli-$(BROTLI_VERSION).tar.gz
 > ++	patch -d brotli-$(BROTLI_VERSION) -p1 < $(BROTLI_CMAKE_PATCH)
 
-well, kind of. Unvendoring brotli and using our nixpkgs brotli would *also* fix the cmake issues.
-And as it stands, no unsuspecting user will currently install `curl-impersonate-ff`, because it does not build. If we merge the bodge fix here, then we'd be endandering users again.
+That makes sense.
 
-So yes, technically the cmake fix can happen before the unvendoring, but i am not a super big fan of that approach...
+I don't have a preference about whether this PR is merged; I don't use this package (just opened this to help out with the CMake migration) and unfortunately I currently have neither the motivation nor the bandwidth to work on the better fix.
