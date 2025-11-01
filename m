@@ -1,35 +1,27 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: Disable `LEGACY_TIOCSTI`
-Date: Sat, 01 Nov 2025 22:35:32 +0000
-Message-ID: <457654.patch.f72cb1669a01@nixpkgs.nixlore.dev>
-In-Reply-To: <457654@nixpkgs.nixlore.dev>
-References: <457654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/github-script/merge: various improvements
+Date: Sat, 01 Nov 2025 22:38:26 +0000
+Message-ID: <457652.rc2483980911@nixpkgs.nixlore.dev>
+In-Reply-To: <457652.rc2483977650@nixpkgs.nixlore.dev>
+References: <457652@nixpkgs.nixlore.dev> <457652.rc2483977650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457654/commits/f72cb1669a015e175d0f09efabc67e451fa9874f
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652#discussion_r2483980911
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the commit message adding the kconfig:
-https://github.com/torvalds/linux/commit/83efeeeb3d04b22aaed1df99bc70a48fe9d22c4d
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -217,19 +218,20 @@ async function handleMerge({
+> [...]
+> +      'Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:',
+>        ...Object.entries(checklist).map(
+>          ([msg, res]) => `- :${res ? 'white_check_mark' : 'x'}: ${msg}`,
+>        ),
+> -      `- :${canUseMergeBot ? 'white_check_mark' : 'x'}: ${comment.user.login} can use the merge bot.`,
+> -      `- :${isEligible ? 'white_check_mark' : 'x'}: ${comment.user.login} is eligible to merge changes to the touched packages.`,
+> +      `- :${isMaintainer ? 'white_check_mark' : 'x'}: ${comment.user.login} is a member of the [nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) team.`,
+> +      `- :${isEligible ? 'white_check_mark' : 'x'}: ${comment.user.login} is eligible to merge changes to all touched packages.`,
 
-At least Fedora and Arch both appear to disable this on their kernels.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 4fa16a094bdc..db639b58f417 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1409,6 +1409,8 @@ let
-         TASK_XACCT = yes;
-         TASK_IO_ACCOUNTING = yes;
- 
-+        LEGACY_TIOCSTI = whenAtLeast "6.2" no;
-+
-         # Fresh toolchains frequently break -Werror build for minor issues.
-         WERROR = whenAtLeast "5.15" no;
- 
+I can't say whether they are a maintainer of all touched packages, because I am only testing for those in by-name. So once a non-by-name package is in the mix, the proposed change might not reflect reality anymore.
