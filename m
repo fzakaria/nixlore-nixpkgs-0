@@ -1,49 +1,30 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: 12.4.1 -> 12.4.2
-Date: Sat, 01 Nov 2025 13:17:24 +0000
-Message-ID: <457505.c3476369061@nixpkgs.nixlore.dev>
-In-Reply-To: <457505@nixpkgs.nixlore.dev>
-References: <457505@nixpkgs.nixlore.dev>
+Subject: Re: nixos/paperless: Fails on eml files/processing emails
+Date: Sat, 01 Nov 2025 13:18:03 +0000
+Message-ID: <457509.c3476369648@nixpkgs.nixlore.dev>
+In-Reply-To: <457509@nixpkgs.nixlore.dev>
+References: <457509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457505#issuecomment-3476369061
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457509#issuecomment-3476369648
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#457505](https://github.com/NixOS/nixpkgs/pull/457505)
+That works just fine. I get the following file:
+```
+> file my.pdf
+my.pdf: PDF document, version 1.4, 1 page(s)
+```
+If I run
+```
+curl -T burger.eml http://localhost:9998/tika --header "Accept: text/html" -o index.html
+curl --request POST http://localhost:3000/forms/chromium/convert/html --form files=@index.html
+ -v -o my.pdf
+```
+I also get a PDF that works just fine.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+But uploading the same eml file to Paperless will give me
 
-Command: `nixpkgs-review pr 457505`
-
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/18997079797
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- phpunit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- phpunit
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- phpunit
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- phpunit
+https://github.com/user-attachments/assets/25d99ce1-0a0f-4af0-9067-84bf7ac86973
