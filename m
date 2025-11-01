@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermostLatest: 11.0.2 -> 11.0.4
-Date: Sat, 01 Nov 2025 05:56:28 +0000
-Message-ID: <457130.merged.1761976588@nixpkgs.nixlore.dev>
-In-Reply-To: <457130@nixpkgs.nixlore.dev>
-References: <457130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-10-24 -> 0-unstable-2025-10-29
+Date: Sat, 01 Nov 2025 05:57:02 +0000
+Message-ID: <457352.c3475823614@nixpkgs.nixlore.dev>
+In-Reply-To: <457352@nixpkgs.nixlore.dev>
+References: <457352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457130
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457352#issuecomment-3475823614
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c1d90f407e12ec1748fdee8a2decff02ced7772.
+@NixOS/nixpkgs-merge-bot merge
