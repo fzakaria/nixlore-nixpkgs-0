@@ -1,24 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 7.7.0p0 -> 7.8.0p0
-Date: Sat, 01 Nov 2025 19:24:12 +0000
-Message-ID: <457230.c3476707499@nixpkgs.nixlore.dev>
-In-Reply-To: <457230@nixpkgs.nixlore.dev>
-References: <457230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages: revert throw
+Date: Sat, 01 Nov 2025 19:32:05 +0000
+Message-ID: <457521.rc2483884267@nixpkgs.nixlore.dev>
+In-Reply-To: <457521.rc2483825800@nixpkgs.nixlore.dev>
+References: <457521@nixpkgs.nixlore.dev> <457521.rc2483825800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457230#issuecomment-3476707499
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457521#discussion_r2483884267
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10937,6 +10937,10 @@ with pkgs;
+>        pkgs' = pkgs; # default pkgs used for bootstrapping the emacs package set
+>      };
+>  
+> +  # emacsPackages is exposed on search.nixos.org.
+> +  # Also see pkgs/top-level/packages-config.nix
+> +  emacsPackages = dontRecurseIntoAttrs emacs.pkgs;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-457230-to-release-25.05 origin/release-25.05
-cd .worktree/backport-457230-to-release-25.05
-git switch --create backport-457230-to-release-25.05
-git cherry-pick -x 81b863527d0013114566253df5462cb58ebe3e4d
-```
+@panchoh change `-qa magit` to `-qa emacs-magit`.  `-q` matches `name`.
