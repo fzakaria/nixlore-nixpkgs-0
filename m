@@ -1,117 +1,117 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/paperless: Fails on eml files/processing emails
-Date: Sat, 01 Nov 2025 10:41:49 +0000
-Message-ID: <457509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox, thunderbird: enable LTO on Darwin
+Date: Sat, 01 Nov 2025 10:43:24 +0000
+Message-ID: <457369.c3476186256@nixpkgs.nixlore.dev>
+In-Reply-To: <457369@nixpkgs.nixlore.dev>
+References: <457369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457509
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457369#issuecomment-3476186256
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 457369 --additional-package firefox-unwrapped.passthru.tests.ltoEnabled --additional-package firefox-unwrapped.passthru.tests.ltoDisabled --additional-package thunderbird-unwrapped.passthru.tests.ltoDisabled --additional-package thunderbird-unwrapped.passthru.tests.ltoEnabled`
+Commit: `ef079ae67dc2e5620b621bb939596afeae04b04f`
 
-Paperless fails to process any eml files or emails in general. I saw this bug here https://github.com/NixOS/nixpkgs/issues/436513 , and hoped updating to unstable would resolve my own issues.
+---
+### `x86_64-darwin`
 
-### Steps to reproduce
+  :x: 4 packages failed to build:
 
-Upload eml file, or setup a inbox for scanning emails.
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.symbols
+- thunderbird-140-unwrapped (thunderbird-esr-unwrapped, thunderbirdPackages.thunderbird-140, thunderbirdPackages.thunderbird-esr)
+- thunderbird-140-unwrapped.symbols (thunderbird-esr-unwrapped.symbols, thunderbirdPackages.thunderbird-140.symbols, thunderbirdPackages.thunderbird-esr.symbols)
 
-### Expected behaviour
+  :white_check_mark: 13 packages built:
 
-It uplroads and converts to a PDF
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.symbols
+- firefox-esr-unwrapped (firefox-esr-140-unwrapped)
+- firefox-esr-unwrapped.symbols (firefox-esr-140-unwrapped.symbols)
+- firefox-unwrapped (firefox-unwrapped.passthru.tests.ltoEnabled)
+- firefox-unwrapped.passthru.tests.ltoDisabled
+- firefox-unwrapped.passthru.tests.ltoDisabled.symbols
+- firefox-unwrapped.symbols (firefox-unwrapped.passthru.tests.ltoEnabled.symbols)
+- librewolf-unwrapped
+- thunderbird-unwrapped (thunderbird-latest-unwrapped, thunderbird-unwrapped.passthru.tests.ltoEnabled, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-latest)
+- thunderbird-unwrapped.symbols (thunderbird-latest-unwrapped.symbols, thunderbirdPackages.thunderbird-latest.symbols, thunderbirdPackages.thunderbird.symbols)
+- thunderbird-unwrapped.passthru.tests.ltoDisabled
+- thunderbird-unwrapped.passthru.tests.ltoDisabled.symbols
 
-### Screenshots
+---
+### `aarch64-darwin`
 
-_No response_
+  :white_check_mark: 17 packages built:
 
-### Relevant log output
-
-```console
-`gotenberg`
-
-
-{"level":"error","ts":1761993392.8747563,"logger":"api","msg":"convert HTML to PDF: convert PDF(s): convert '/tmp/8c711965-483e-46a4-870c-4fcf91d67dfd/25c7cc0b-bce3-4d2c-8d90-e0f4fabd6c54/0035dd2d-c242-47a0-8e2d-a644a5bbdecc.pdf': convert PDF to '{PdfA:PDF/A-2b PdfUa:false}' with multi PDF engines: convert PDF to '{PdfA:PDF/A-2b PdfUa:false}' with LibreOffice: supervisor run task: convert to PDF: unix process error: wait for unix process: exit status 1","log_type":"access","trace":"b64c8c09-95ac-45fb-93ff-0bcb5971d671","remote_ip":"::1","host":"localhost:3000","uri":"/forms/chromium/convert/html","method":"POST","path":"/forms/chromium/convert/html","referer":"","user_agent":"gotenberg-client/0.12.0","status":500,"latency":252138614,"latency_human":"252.138614ms","bytes_in":14181,"bytes_out":21}
-
-
-`tika`
-
-INFO  [qtp1833973673-25] 10:36:32,555 org.apache.tika.server.core.resource.TikaResource /tika (text/html)
-```
-
-### Additional context
-
-My configuration, I use impermanence. Unsure if that could cause issues.
-
-```nix
-  services.paperless = {
-    enable = true;
-
-    # for email/documents
-    configureTika = true;
-
-    settings = {
-      PAPERLESS_URL = "https://${url}";
-
-      PAPERLESS_ADMIN_USER = "eyJhb";
-      PAPERLESS_OCR_LANGUAGE = "dan+eng";
-    };
-
-    passwordFile = config.secrets.files.paperlessPassword.file;
-  };
-
-  # persist paperless datadir
-  environment.persistence.root.directories = [
-    config.services.paperless.dataDir
-  ];
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.43, NixOS, 25.11 (Xantusia), 25.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.93.3
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/eyjhb/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/eyjhb/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/eyjhb/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/eyjhb/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/sja6jggc51h6cgq6iqffrjykh2lx6hw1-lix-2.93.3/share`
- - nixpkgs: `/nix/store/7af1jdram1v7k77ay4zvmzl7al3y36v2-pkgs-unstable-patched`
-
-
-Using rev 6a08e6bb4e46ff7fcbb53d409b253f6bad8a28ce of unstable.
-
-### Notify maintainers
-
-@SuperSandro2000 @erikarvstedt @Atemu 
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.symbols
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.symbols
+- firefox-esr-unwrapped (firefox-esr-140-unwrapped)
+- firefox-esr-unwrapped.symbols (firefox-esr-140-unwrapped.symbols)
+- firefox-unwrapped (firefox-unwrapped.passthru.tests.ltoEnabled)
+- firefox-unwrapped.passthru.tests.ltoDisabled
+- firefox-unwrapped.passthru.tests.ltoDisabled.symbols
+- firefox-unwrapped.symbols (firefox-unwrapped.passthru.tests.ltoEnabled.symbols)
+- librewolf-unwrapped
+- thunderbird-140-unwrapped (thunderbird-esr-unwrapped, thunderbirdPackages.thunderbird-140, thunderbirdPackages.thunderbird-esr)
+- thunderbird-140-unwrapped.symbols (thunderbird-esr-unwrapped.symbols, thunderbirdPackages.thunderbird-140.symbols, thunderbirdPackages.thunderbird-esr.symbols)
+- thunderbird-unwrapped (thunderbird-latest-unwrapped, thunderbird-unwrapped.passthru.tests.ltoEnabled, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-latest)
+- thunderbird-unwrapped.symbols (thunderbird-latest-unwrapped.symbols, thunderbirdPackages.thunderbird-latest.symbols, thunderbirdPackages.thunderbird.symbols)
+- thunderbird-unwrapped.passthru.tests.ltoDisabled
+- thunderbird-unwrapped.passthru.tests.ltoDisabled.symbols
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-darwin`
 
+firefox-devedition-unwrapped
+<pre>make[3]: Entering directory &#x27;/nix/var/nix/builds/nix-36158-349396351/firefox-144.0/objdir/toolkit/library/build&#x27;
+toolkit/library/build/XUL
+rm -f ../../../dist/bin/XUL
+make[3]: Entering directory &#x27;/nix/var/nix/builds/nix-36158-349396351/firefox-144.0/objdir/media/ffvpx/libavutil&#x27;
+media/ffvpx/libavutil/libmozavutil.dylib
+rm -f ../../../dist/bin/libmozavutil.dylib
+/nix/store/hx30lx1vgirbx06phac9yfm2rh3x5jdn-clang-wrapper-21.1.2/bin/clang++ -isysroot /nix/store/6j39ppry4s1kl33nwrhi6j11blvfdjmr-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.sdk -mmacosx-version-min=11.3 -stdlib=libc++ -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables  -o ../../../dist/bin/XUL -Wl,@/nix/var/nix/builds/nix-36158-349396351/firefox-144.0/objdir/toolkit/library/build/XUL.list   -flto -Wl,-mllvm,-import-instr-limit=10 -Wl,-mllvm,-import-hot-multiplier=30 -fuse-ld=lld -fstack-protector-strong &#x27;-Wl,-U,_OBJC_CLASS_$_NSTouchBar&#x27; &#x27;-Wl,-U,_OBJC_CLASS_$_NSSharingServicePickerTouchBarItem&#x27; &#x27;-Wl,-U,_OBJC_METACLASS_$_NSTouchBar&#x27; &#x27;-Wl,-U,_OBJC_CLASS_$_NSCustomTouchBarItem&#x27; &#x27;-Wl,-U,_OBJC_CLASS_$_NSPopoverTouchBarItem&#x27; -lresolv -Wl,-rpath,@executable_path/../Frameworks/ChannelPrefs.framework -Wl,-dead_strip  -Wl,-object_path_lto,XUL.lto.o/ ../../../js/src/build/libjs_static.a ../../../build/pure_virtual/libpure_virtual.a ../../../x86_64-apple-darwin/release/libgkrust.a ../../../dist/bin/libnss3.dylib ../../../dist/bin/libgkcodecs.dylib ../../../dist/bin/liblgpllibs.dylib ../../../dist/bin/ChannelPrefs ../../../dist/bin/libmozglue.dylib -Wl,-exported_symbols_list,XUL.symbols -dynamiclib -install_name @rpath/XUL -compatibility_version 1 -current_version 1  -framework AuthenticationServices -lbsm -framework IOSurface -framework IOKit -framework AudioToolbox -framework CoreMedia -framework VideoToolbox -Wl,-U,_VTRegisterSupplementalVideoDecoderIfAvailable -Wl,-U,_VTIsHardwareDecodeSupported -framework Accessibility -framework Vision -framework CoreFoundation -framework LocalAuthentication -framework Security -lm -framework Foundation -framework CoreLocation -framework QuartzCore -framework Carbon -framework CoreAudio -framework CoreVideo -framework AudioUnit -framework AddressBook -framework OpenGL -framework ServiceManagement -framework CoreServices -framework ApplicationServices -framework AppKit -framework CoreMIDI -framework SystemConfiguration -framework AVFoundation -weak_framework ScreenCaptureKit -F/nix/store/6j39ppry4s1kl33nwrhi6j11blvfdjmr-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.sdk/System/Library/PrivateFrameworks -framework CoreUI -framework CoreSymbolication -lcups -weak_framework Metal -weak_framework MediaPlayer
+/nix/store/hx30lx1vgirbx06phac9yfm2rh3x5jdn-clang-wrapper-21.1.2/bin/clang -isysroot /nix/store/6j39ppry4s1kl33nwrhi6j11blvfdjmr-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.sdk -mmacosx-version-min=11.3 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -pthread -ffunction-sections -fdata-sections -fno-math-errno -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables  -o ../../../dist/bin/libmozavutil.dylib -Wl,@/nix/var/nix/builds/nix-36158-349396351/firefox-144.0/objdir/media/ffvpx/libavutil/libmozavutil_dylib.list   -flto -Wl,-mllvm,-import-instr-limit=10 -Wl,-mllvm,-import-hot-multiplier=30 -fuse-ld=lld -fstack-protector-strong -Wl,-dead_strip  -Wl,-object_path_lto,libmozavutil.dylib.lto.o/  ../../../dist/bin/libgkcodecs.dylib -Wl,-exported_symbols_list,libmozavutil.dylib.symbols -dynamiclib -install_name @rpath/libmozavutil.dylib -compatibility_version 1 -current_version 1  -lm
+/nix/var/nix/builds/nix-36158-349396351/mozbuild/srcdirs/firefox-144.0-d0c6b972f1ca/_virtualenvs/build/bin/python -m mozbuild.action.check_binary ../../../dist/bin/libmozavutil.dylib
+chmod +x ../../../dist/bin/libmozavutil.dylib
+make[3]: Leaving directory &#x27;/nix/var/nix/builds/nix-36158-349396351/firefox-144.0/objdir/media/ffvpx/libavutil&#x27;
+make[3]: Entering directory &#x27;/nix/var/nix/builds/nix-36158-349396351/firefox-144.0/objdir/media/ffvpx/libavcodec&#x27;
+media/ffvpx/libavcodec/libmozavcodec.dylib
+rm -f ../../../dist/bin/libmozavcodec.dylib
+/nix/store/hx30lx1vgirbx06phac9yfm2rh3x5jdn-clang-wrapper-21.1.2/bin/clang++ -isysroot /nix/store/6j39ppry4s1kl33nwrhi6j11blvfdjmr-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.sdk -mmacosx-version-min=11.3 -stdlib=libc++ -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables  -o ../../../dist/bin/libmozavcodec.dylib -Wl,@/nix/var/nix/builds/nix-36158-349396351/firefox-144.0/objdir/media/ffvpx/libavcodec/libmozavcodec_dylib.list   -flto -Wl,-mllvm,-import-instr-limit=10 -Wl,-mllvm,-import-hot-multiplier=30 -fuse-ld=lld -fstack-protector-strong -Wl,-dead_strip  -Wl,-object_path_lto,libmozavcodec.dylib.lto.o/ ../../../build/pure_virtual/libpure_virtual.a ../../../dist/bin/libgkcodecs.dylib ../../../dist/bin/libmozavutil.dylib -Wl,-exported_symbols_list,libmozavcodec.dylib.symbols -dynamiclib -install_name @rpath/libmozavcodec.dylib -compatibility_version 1 -current_version 1  -lm
+/nix/var/nix/builds/nix-36158-349396351/mozbuild/srcdirs/firefox-144.0-d0c6b972f1ca/_virtualenvs/build/bin/python -m mozbuild.action.check_binary ../../../dist/bin/libmozavcodec.dylib
+chmod +x ../../../dist/bin/libmozavcodec.dylib
+make[3]: Leaving directory &#x27;/nix/var/nix/builds/nix-36158-349396351/firefox-144.0/objdir/media/ffvpx/libavcodec&#x27;
+Connection to darwin-build-box.nix-community.org closed by remote host.
+client_loop: send disconnect: Broken pipe</pre>
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/457509
+thunderbird-140-unwrapped
+<pre>make[3]: Entering directory &#x27;/nix/var/nix/builds/nix-25346-1980737997/thunderbird-140.4.0/objdir/toolkit/library/build&#x27;
+toolkit/library/build/XUL
+rm -f ../../../dist/bin/XUL
+make[3]: Entering directory &#x27;/nix/var/nix/builds/nix-25346-1980737997/thunderbird-140.4.0/objdir/media/ffvpx/libavutil&#x27;
+media/ffvpx/libavutil/libmozavutil.dylib
+rm -f ../../../dist/bin/libmozavutil.dylib
+/nix/store/hx30lx1vgirbx06phac9yfm2rh3x5jdn-clang-wrapper-21.1.2/bin/clang++ -isysroot /nix/store/6j39ppry4s1kl33nwrhi6j11blvfdjmr-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.sdk -mmacosx-version-min=11.3 -stdlib=libc++ -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables  -o ../../../dist/bin/XUL -Wl,@/nix/var/nix/builds/nix-25346-1980737997/thunderbird-140.4.0/objdir/toolkit/library/build/XUL.list   -flto -Wl,-mllvm,-import-instr-limit=10 -Wl,-mllvm,-import-hot-multiplier=30 -fuse-ld=lld -fstack-protector-strong &#x27;-Wl,-U,_OBJC_CLASS_$_NSTouchBar&#x27; &#x27;-Wl,-U,_OBJC_CLASS_$_NSSharingServicePickerTouchBarItem&#x27; &#x27;-Wl,-U,_OBJC_METACLASS_$_NSTouchBar&#x27; &#x27;-Wl,-U,_OBJC_CLASS_$_NSCustomTouchBarItem&#x27; &#x27;-Wl,-U,_OBJC_CLASS_$_NSPopoverTouchBarItem&#x27; -lresolv -Wl,-rpath,@executable_path/../Frameworks/ChannelPrefs.framework -Wl,-dead_strip  -Wl,-object_path_lto,XUL.lto.o/ ../../../js/src/build/libjs_static.a ../../../build/pure_virtual/libpure_virtual.a ../../../x86_64-apple-darwin/release/libgkrust.a ../../../dist/bin/libnss3.dylib ../../../dist/bin/libgkcodecs.dylib ../../../dist/bin/liblgpllibs.dylib ../../../dist/bin/ChannelPrefs ../../../dist/bin/libmozglue.dylib -Wl,-exported_symbols_list,XUL.symbols -dynamiclib -install_name @rpath/XUL -compatibility_version 1 -current_version 1  -framework AuthenticationServices -lbsm -framework IOSurface -framework IOKit -framework AudioToolbox -framework CoreMedia -framework VideoToolbox -Wl,-U,_VTRegisterSupplementalVideoDecoderIfAvailable -Wl,-U,_VTIsHardwareDecodeSupported -framework Accessibility -framework Vision -framework CoreFoundation -framework LocalAuthentication -framework Security -lm -framework Cocoa -framework Foundation -framework CoreLocation -framework QuartzCore -framework Carbon -framework CoreAudio -framework CoreVideo -framework AudioUnit -framework AddressBook -framework OpenGL -framework ServiceManagement -framework CoreServices -framework ApplicationServices -framework AppKit -framework CoreMIDI -framework SystemConfiguration -framework AVFoundation -weak_framework ScreenCaptureKit -F/nix/store/6j39ppry4s1kl33nwrhi6j11blvfdjmr-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.sdk/System/Library/PrivateFrameworks -framework CoreUI -framework CoreSymbolication -lcups -weak_framework Metal -weak_framework MediaPlayer
+/nix/store/hx30lx1vgirbx06phac9yfm2rh3x5jdn-clang-wrapper-21.1.2/bin/clang -isysroot /nix/store/6j39ppry4s1kl33nwrhi6j11blvfdjmr-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.sdk -mmacosx-version-min=11.3 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -pthread -ffunction-sections -fdata-sections -fno-math-errno -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables  -o ../../../dist/bin/libmozavutil.dylib -Wl,@/nix/var/nix/builds/nix-25346-1980737997/thunderbird-140.4.0/objdir/media/ffvpx/libavutil/libmozavutil_dylib.list   -flto -Wl,-mllvm,-import-instr-limit=10 -Wl,-mllvm,-import-hot-multiplier=30 -fuse-ld=lld -fstack-protector-strong -Wl,-dead_strip  -Wl,-object_path_lto,libmozavutil.dylib.lto.o/  ../../../dist/bin/libgkcodecs.dylib -Wl,-exported_symbols_list,libmozavutil.dylib.symbols -dynamiclib -install_name @rpath/libmozavutil.dylib -compatibility_version 1 -current_version 1  -lm
+/nix/var/nix/builds/nix-25346-1980737997/mozbuild/srcdirs/thunderbird-140.4.0-ec8642e0e339/_virtualenvs/build/bin/python -m mozbuild.action.check_binary ../../../dist/bin/libmozavutil.dylib
+chmod +x ../../../dist/bin/libmozavutil.dylib
+make[3]: Leaving directory &#x27;/nix/var/nix/builds/nix-25346-1980737997/thunderbird-140.4.0/objdir/media/ffvpx/libavutil&#x27;
+make[3]: Entering directory &#x27;/nix/var/nix/builds/nix-25346-1980737997/thunderbird-140.4.0/objdir/media/ffvpx/libavcodec&#x27;
+media/ffvpx/libavcodec/libmozavcodec.dylib
+rm -f ../../../dist/bin/libmozavcodec.dylib
+/nix/store/hx30lx1vgirbx06phac9yfm2rh3x5jdn-clang-wrapper-21.1.2/bin/clang++ -isysroot /nix/store/6j39ppry4s1kl33nwrhi6j11blvfdjmr-apple-sdk-15.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.sdk -mmacosx-version-min=11.3 -stdlib=libc++ -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables  -o ../../../dist/bin/libmozavcodec.dylib -Wl,@/nix/var/nix/builds/nix-25346-1980737997/thunderbird-140.4.0/objdir/media/ffvpx/libavcodec/libmozavcodec_dylib.list   -flto -Wl,-mllvm,-import-instr-limit=10 -Wl,-mllvm,-import-hot-multiplier=30 -fuse-ld=lld -fstack-protector-strong -Wl,-dead_strip  -Wl,-object_path_lto,libmozavcodec.dylib.lto.o/ ../../../build/pure_virtual/libpure_virtual.a ../../../dist/bin/libgkcodecs.dylib ../../../dist/bin/libmozavutil.dylib -Wl,-exported_symbols_list,libmozavcodec.dylib.symbols -dynamiclib -install_name @rpath/libmozavcodec.dylib -compatibility_version 1 -current_version 1  -lm
+/nix/var/nix/builds/nix-25346-1980737997/mozbuild/srcdirs/thunderbird-140.4.0-ec8642e0e339/_virtualenvs/build/bin/python -m mozbuild.action.check_binary ../../../dist/bin/libmozavcodec.dylib
+chmod +x ../../../dist/bin/libmozavcodec.dylib
+make[3]: Leaving directory &#x27;/nix/var/nix/builds/nix-25346-1980737997/thunderbird-140.4.0/objdir/media/ffvpx/libavcodec&#x27;
+Connection to darwin-build-box.nix-community.org closed by remote host.
+client_loop: send disconnect: Broken pipe</pre>
