@@ -1,33 +1,20 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/OWNERS: Add adisbladis as owner for stdenv/check-meta & stdenv/meta-types
-Date: Sat, 01 Nov 2025 11:58:34 +0000
-Message-ID: <457525.patch.5f26deb6ffbc@nixpkgs.nixlore.dev>
-In-Reply-To: <457525@nixpkgs.nixlore.dev>
-References: <457525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gromacsDouble{,Mpi}: explicitly disable CUDA support (incompatible with singlePrec)
+Date: Sat, 01 Nov 2025 11:59:07 +0000
+Message-ID: <457526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457525/commits/5f26deb6ffbcf1277ab56be7886ded3dbb833df6
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457526
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to monitor this for performance regressions & things like https://github.com/NixOS/nixpkgs/pull/421125.
----
- ci/OWNERS | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #457398.
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index e03682addd23..cb45babf254b 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -58,7 +58,8 @@
- /pkgs/top-level/by-name-overlay.nix              @infinisil @philiptaron
- /pkgs/stdenv                                     @philiptaron @NixOS/stdenv
- /pkgs/stdenv/generic                             @Ericson2314 @NixOS/stdenv
--/pkgs/stdenv/generic/check-meta.nix              @Ericson2314 @NixOS/stdenv
-+/pkgs/stdenv/generic/check-meta.nix              @Ericson2314 @adisbladis @NixOS/stdenv
-+/pkgs/stdenv/generic/meta-types.nix              @adisbladis @NixOS/stdenv
- /pkgs/stdenv/cross                               @Ericson2314 @NixOS/stdenv
- /pkgs/build-support                              @philiptaron
- /pkgs/build-support/cc-wrapper                   @Ericson2314
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457526
+base-commit: d178b660eac09936a37e7b846ce2589078c4b2c7
