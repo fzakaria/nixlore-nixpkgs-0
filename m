@@ -1,42 +1,34 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xdg-desktop-portal-xapp: Fix missing xapp schema
-Date: Sat, 01 Nov 2025 15:50:28 +0000
-Message-ID: <457570.patch.93c6bd84af86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xapp: Wrap xapp-sn-watcher
+Date: Sat, 01 Nov 2025 15:50:29 +0000
+Message-ID: <457570.patch.7cf8504f7934@nixpkgs.nixlore.dev>
 In-Reply-To: <457570@nixpkgs.nixlore.dev>
 References: <457570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457570/commits/93c6bd84af86dbcffe20054bb226a04aa08522b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457570/commits/7cf8504f793408cf76fafe5638f6db1bf6fa2435
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is especially a problem on non-Cinnamon desktops (we have xapp
-in cinnamon-gsettings-overrides packaging).
+This is an executable.
 ---
- pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/xa/xapp/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix
-index bcb6d2d44c48..93cdd25fe14f 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix
-@@ -11,8 +11,8 @@
-   gtk3,
-   gsettings-desktop-schemas,
-   mate,
--  xdg-desktop-portal,
-   xapp,
-+  xdg-desktop-portal,
- }:
+diff --git a/pkgs/by-name/xa/xapp/package.nix b/pkgs/by-name/xa/xapp/package.nix
+index 5fffab2ae0a8..b0453410b136 100644
+--- a/pkgs/by-name/xa/xapp/package.nix
++++ b/pkgs/by-name/xa/xapp/package.nix
+@@ -96,6 +96,10 @@ stdenv.mkDerivation rec {
+   # Fix gtk3 module target dir. Proper upstream solution should be using define_variable.
+   env.PKG_CONFIG_GTK__3_0_LIBDIR = "${placeholder "out"}/lib";
  
- stdenv.mkDerivation rec {
-@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     gsettings-desktop-schemas # org.gnome.system.location
-     mate.mate-desktop # org.mate.background
-+    xapp # org.x.apps.portal
-     xdg-desktop-portal
-   ];
- 
++  preFixup = ''
++    wrapGApp $out/lib/xapps/xapp-sn-watcher
++  '';
++
+   meta = with lib; {
+     homepage = "https://github.com/linuxmint/xapp";
+     description = "Cross-desktop libraries and common resources";
