@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.airos: 0.5.5 -> 0.6.0
-Date: Sat, 01 Nov 2025 03:51:22 +0000
-Message-ID: <452482.merged.1761969082@nixpkgs.nixlore.dev>
-In-Reply-To: <452482@nixpkgs.nixlore.dev>
-References: <452482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidenv: fingerprint latest versions
+Date: Sat, 01 Nov 2025 04:42:04 +0000
+Message-ID: <452515.merged.1761972124@nixpkgs.nixlore.dev>
+In-Reply-To: <452515@nixpkgs.nixlore.dev>
+References: <452515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452482
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452515
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into wip-home-assistant as d0f38cfcceb6142483d15a16e2d7d67aac117d3a.
+Merged into master as a2b67f10f307fd4958f48755cd9d8fe1a669102d.
