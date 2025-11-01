@@ -1,22 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/bot: set "merge-bot eligible" label
-Date: Sat, 01 Nov 2025 16:17:46 +0000
-Message-ID: <451312.rc2483782281@nixpkgs.nixlore.dev>
-In-Reply-To: <451312.rc2423751740@nixpkgs.nixlore.dev>
-References: <451312@nixpkgs.nixlore.dev> <451312.rc2423751740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
+Date: Sat, 01 Nov 2025 16:33:23 +0000
+Message-ID: <451447.c3476542324@nixpkgs.nixlore.dev>
+In-Reply-To: <451447@nixpkgs.nixlore.dev>
+References: <451447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451312#discussion_r2483782281
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#issuecomment-3476542324
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-> @@ -148,20 +151,19 @@ module.exports = async ({ github, context, core, dry }) => {
->        ).labels
->  
->        Object.assign(prLabels, evalLabels, {
-> +        '4.workflow: merge-bot eligible': await handleMerge({
+I added a more recent evaluation, which removed from this PR all of the packages iedame mentioned except scipopt-gcg, which I removed manually.
 
-With https://github.com/NixOS/nixpkgs/pull/451362 in mind, I follow your argument - some PRs will only become eligible with an approval. I changed the label to `2.status`.
+I also added a comment for each package.
