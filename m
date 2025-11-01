@@ -1,15 +1,16 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evolution: fix crash when opening attachments
-Date: Sat, 01 Nov 2025 16:54:04 +0000
-Message-ID: <457549.merged.1762016044@nixpkgs.nixlore.dev>
+Date: Sat, 01 Nov 2025 16:55:08 +0000
+Message-ID: <457549.c3476555636@nixpkgs.nixlore.dev>
 In-Reply-To: <457549@nixpkgs.nixlore.dev>
 References: <457549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457549
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457549#issuecomment-3476555636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b898c6be39f56bd53d1a4e628e9452d610304a29.
+Successfully created backport PR for `release-25.05`:
+- #457577
