@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haruna: 1.4.0 -> 1.6.0
-Date: Sat, 01 Nov 2025 14:07:37 +0000
-Message-ID: <457091.r3407547095@nixpkgs.nixlore.dev>
-In-Reply-To: <457091@nixpkgs.nixlore.dev>
-References: <457091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipe: 2.2.0 -> 2.3.1
+Date: Sat, 01 Nov 2025 14:13:00 +0000
+Message-ID: <457428.merged.1762006380@nixpkgs.nixlore.dev>
+In-Reply-To: <457428@nixpkgs.nixlore.dev>
+References: <457428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457091#pullrequestreview-3407547095
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457428
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Merged into master as 94eb03ad9e94089223953c8b365aa0c5028e5d57.
