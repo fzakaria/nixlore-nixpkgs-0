@@ -1,33 +1,60 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "r6915ee" <r6915ee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quickwit: 0.8.2 -> 0.8.2-unstable-2025-09-23
-Date: Sat, 01 Nov 2025 21:44:21 +0000
-Message-ID: <457642.patch.d23c47c0a059@nixpkgs.nixlore.dev>
-In-Reply-To: <457642@nixpkgs.nixlore.dev>
-References: <457642@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_haxe_4.3.6_=E2=86=92_4.3.7?=
+Date: Sat, 01 Nov 2025 21:47:59 +0000
+Message-ID: <457643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457642/commits/d23c47c0a0598cdc17ec86f83270f934b2cfe680
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457643
+X-GitHub-Login: r6915ee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has switched to Rust 1.90, which is the current version on staging.
+### Nixpkgs version
 
-`rendezvous_hasher::tests::test_utils_sort_by_rendez_vous_hash`:
-no longer fails, as they now account for the change to `Hash` for `IpAddr`.
+- Unstable (25.11)
 
-`rate_limiter::tests::test_rate_limiter_acquire`:
-continues to fail, but this test passes in their upstream CI,
-so I assume this is simply a flaky test.
+### Package name
+
+haxe
+
+### Upstream version
+
+4.3.7
+
+### Nixpkgs version
+
+4.3.6
+
+### Changelog
+
+https://github.com/HaxeFoundation/haxe/releases/tag/4.3.7
+
+### Additional context
+
+The bugfix release fixes a compiler hang and now prefers using `-w` flags to control warnings instead of defines. There is also a [change to the bundled Haxelib that fixes a hang when attempting a large Git library installation](https://github.com/HaxeFoundation/haxelib/releases/tag/4.1.1).
+
+### Notify maintainers
+
+@MarcWeber @locallycompact @l0go @bwkam
+
 ---
- pkgs/by-name/qu/quickwit/Cargo.lock  | 6725 +++++++++++++++++---------
- pkgs/by-name/qu/quickwit/package.nix |   25 +-
- 2 files changed, 4375 insertions(+), 2375 deletions(-)
 
-[nixlore: this patch is 312872 bytes, so its hunks are left out. The file headers below are complete.]
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-diff --git a/pkgs/by-name/qu/quickwit/Cargo.lock b/pkgs/by-name/qu/quickwit/Cargo.lock
-diff --git a/pkgs/by-name/qu/quickwit/package.nix b/pkgs/by-name/qu/quickwit/package.nix
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d23c47c0a0598cdc17ec86f83270f934b2cfe680.patch
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457643
