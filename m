@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hyperscan: 0.7.25 -> 0.7.28
-Date: Sat, 01 Nov 2025 09:07:09 +0000
-Message-ID: <457252.r3407051126@nixpkgs.nixlore.dev>
-In-Reply-To: <457252@nixpkgs.nixlore.dev>
-References: <457252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-10-28 -> 0-unstable-2025-10-31
+Date: Sat, 01 Nov 2025 09:08:17 +0000
+Message-ID: <457361.c3476030998@nixpkgs.nixlore.dev>
+In-Reply-To: <457361@nixpkgs.nixlore.dev>
+References: <457361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457252#pullrequestreview-3407051126
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457361#issuecomment-3476030998
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@JohnRTitor could you provide a reference to the security issue?
