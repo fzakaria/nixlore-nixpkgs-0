@@ -1,39 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/github-script/labels: fix unmaintained packages
-Date: Sat, 01 Nov 2025 10:48:40 +0000
-Message-ID: <457511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/labels: fix unmaintained packages
+Date: Sat, 01 Nov 2025 10:48:41 +0000
+Message-ID: <457511.patch.7b4a437e9920@nixpkgs.nixlore.dev>
+In-Reply-To: <457511@nixpkgs.nixlore.dev>
+References: <457511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457511/commits/7b4a437e9920b1ff522f5039281f7cefcd466640
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The labeler currently breaks for unmaintained packages after the [recent change](https://github.com/NixOS/nixpkgs/pull/457243) to use maintainer maps.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The labeler currently breaks for unmaintained packages after the recent
+change to use maintainer maps.
 ---
+ ci/github-script/labels.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457511
-base-commit: 106ea279bdfa8482409de4de49fb516134d1ddab
+diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
+index a435e6e68bf5..adb730aa257d 100644
+--- a/ci/github-script/labels.js
++++ b/ci/github-script/labels.js
+@@ -299,10 +299,10 @@ module.exports = async ({ github, context, core, dry }) => {
+         '11.by: package-maintainer':
+           packages.length &&
+           packages.every((pkg) =>
+-            maintainers[pkg].includes(pull_request.user.id),
++            maintainers[pkg]?.includes(pull_request.user.id),
+           ),
+         '12.approved-by: package-maintainer': packages.some((pkg) =>
+-          maintainers[pkg].some((m) => approvals.has(m)),
++          maintainers[pkg]?.some((m) => approvals.has(m)),
+         ),
+       })
+     }
