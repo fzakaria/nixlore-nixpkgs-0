@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shadps4: 0.11.0 -> 0.12.5, fix build
-Date: Sat, 01 Nov 2025 03:54:05 +0000
-Message-ID: <457437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shadps4: 0.11.0 -> 0.12.5
+Date: Sat, 01 Nov 2025 03:54:06 +0000
+Message-ID: <457437.patch.56e280500ad2@nixpkgs.nixlore.dev>
+In-Reply-To: <457437@nixpkgs.nixlore.dev>
+References: <457437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457437/commits/56e280500ad208c675b259e4785250657358db07
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,50 +14,75 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.12.5
 Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.11.0...v.0.12.5
-
-Starting from 0.12.5, shadps4 will become CLI only. However, launchers for it will be introduced.
-I do want to get Darwin working as well, preferably for ARM.
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sh/shadps4/package.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457437
-base-commit: fa972b1d29bb165bebc538c227a6e57f33631789
+diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+index 088499c81e66..dfbaee7d32e7 100644
+--- a/pkgs/by-name/sh/shadps4/package.nix
++++ b/pkgs/by-name/sh/shadps4/package.nix
+@@ -21,7 +21,6 @@
+   pipewire,
+   pkg-config,
+   pugixml,
+-  qt6,
+   rapidjson,
+   renderdoc,
+   robin-map,
+@@ -29,6 +28,7 @@
+   sndio,
+   stb,
+   toml11,
++  util-linux,
+   vulkan-headers,
+   vulkan-loader,
+   vulkan-memory-allocator,
+@@ -42,13 +42,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shadps4";
+-  version = "0.11.0";
++  version = "0.12.5";
+ 
+   src = fetchFromGitHub {
+     owner = "shadps4-emu";
+     repo = "shadPS4";
+     tag = "v.${finalAttrs.version}";
+-    hash = "sha256-ZHgwFWSoEaWILTafet5iQvaLwLtXy3HuCxjkQMt4PBA=";
++    hash = "sha256-H/GOnArWxMe/90qgyLb9fXbeJabUOV8CjLtpGokoStQ=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -71,11 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libgbm
+     pipewire
+     pugixml
+-    qt6.qtbase
+-    qt6.qtdeclarative
+-    qt6.qtmultimedia
+-    qt6.qttools
+-    qt6.qtwayland
+     rapidjson
+     renderdoc
+     robin-map
+@@ -83,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sndio
+     stb
+     toml11
++    util-linux
+     vulkan-headers
+     vulkan-loader
+     vulkan-memory-allocator
+@@ -95,11 +91,9 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    qt6.wrapQtAppsHook
+   ];
+ 
+   cmakeFlags = [
+-    (lib.cmakeBool "ENABLE_QT_GUI" true)
+     (lib.cmakeBool "ENABLE_UPDATER" false)
+   ];
+ 
