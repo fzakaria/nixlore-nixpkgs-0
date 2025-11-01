@@ -1,19 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/bot: allow maintainers to merge backports
-Date: Sat, 01 Nov 2025 18:31:25 +0000
-Message-ID: <451324.c3476657060@nixpkgs.nixlore.dev>
-In-Reply-To: <451324@nixpkgs.nixlore.dev>
-References: <451324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
+Date: Sat, 01 Nov 2025 19:07:02 +0000
+Message-ID: <451447.rc2483854176@nixpkgs.nixlore.dev>
+In-Reply-To: <451447@nixpkgs.nixlore.dev>
+References: <451447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451324#issuecomment-3476657060
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#discussion_r2483854176
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [Approvals from nixpkgs-core](https://github.com/NixOS/nixpkgs-merge-bot?tab=readme-ov-file#approving-changes), because this increases the scope of the merge-bot.
+> diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
+> @@ -55,6 +57,5 @@ buildPecl rec {
+>        bsd3
+>      ];
+>      teams = [ lib.teams.php ];
+> -    broken = lib.versionAtLeast php.version "8.4";
 
-Some input from a first discussion with @NixOS/nixpkgs-core:
-- Should we add additional checks on top of just checking the author as `nixpkgs-ci`? For example checking for the head branch to be `backport-*`.
-- We might want to turn the checkbox in the backport PR template into just a bold hint - because regular maintainers will never be able to check it.
+Did you check if this applies to all PHP versions?
