@@ -1,52 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/32] ci/github-script/bot: fix infinite labeling cycle
+Subject: [PATCH 0/1] [Backport release-25.05] php83: 8.3.26 -> 8.3.27
 Date: Sat, 01 Nov 2025 17:42:36 +0000
-Message-ID: <457592.patch.ca4774f5c909@nixpkgs.nixlore.dev>
-In-Reply-To: <457592@nixpkgs.nixlore.dev>
-References: <457592@nixpkgs.nixlore.dev>
+Message-ID: <457593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457592/commits/ca4774f5c9094e354e99ae8950c262419d656998
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When we recently refactored the code to use the maintainer map for
-related labels, we made a mistake: When a PR has no packages with
-maintainers returned from eval, the label would internally be set to `0`
-instead of `false`.
+Bot-based backport to `release-25.05`, triggered by a label in #457545.
 
-The code would then go on compare the before and after labels with
-strict equality - and assume a difference, because `0 !== false`. Thus,
-it seemed like new labels needed to be set, so the PUT request was
-actually sent. Of course, the labels were actually the same - when
-filtering the labels to be set, the `0` would also be treated as falsy,
-so the label would not be set. This would result in no visible change in
-the PR, but internall GitHub would replace the `updated_at` timestamp
-for that PR - after all we replaced all labels.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Repeatedly updating *all* PRs we're looking at quickly causes problems,
-because we are going to look at the same PRs *again* in the next cycle -
-essentially causing infinite recursion. The bot became slower and slower
-over time, because it had to process more and more PRs each run.
-
-Simply casting this to a proper Boolean, should get us out of the mess
-soon.
 ---
- ci/github-script/bot.js | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index a40b3b227957..fb5e79e54239 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -322,7 +322,7 @@ module.exports = async ({ github, context, core, dry }) => {
- 
-       Object.assign(prLabels, evalLabels, {
-         '11.by: package-maintainer':
--          packages.length &&
-+          Boolean(packages.length) &&
-           packages.every((pkg) =>
-             maintainers[pkg]?.includes(pull_request.user.id),
-           ),
+GitHub: https://github.com/NixOS/nixpkgs/pull/457593
+base-commit: db89a753b686bf417bb508b9c337a9b23e9b1ed6
