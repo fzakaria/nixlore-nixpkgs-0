@@ -1,29 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/github-script/merge: various improvements
-Date: Sat, 01 Nov 2025 23:00:34 +0000
-Message-ID: <457652.rc2483987338@nixpkgs.nixlore.dev>
-In-Reply-To: <457652.patch.84d6678f3bfd@nixpkgs.nixlore.dev>
-References: <457652@nixpkgs.nixlore.dev> <457652.patch.84d6678f3bfd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.15.29 -> 1.0.10
+Date: Sat, 01 Nov 2025 23:02:48 +0000
+Message-ID: <457565.r3407818395@nixpkgs.nixlore.dev>
+In-Reply-To: <457565@nixpkgs.nixlore.dev>
+References: <457565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652#discussion_r2483987338
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457565#pullrequestreview-3407818395
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -45,19 +45,23 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
-> [...]
->        filename.startsWith('pkgs/by-name/'),
->      ),
-> -    'PR authored by r-ryantm or committer.':
-> -      pull_request.user.login === 'r-ryantm' ||
-> -      (await committers).has(pull_request.user.id),
-> -    'PR has maintainers eligible for merge.': eligible.size > 0,
-> +    'PR is at least one of:': {
-> +      'Authored by committer.': (await committers).has(pull_request.user.id),
+Approved.
 
-```suggestion
-      'Authored by a committer.': (await committers).has(pull_request.user.id),
-```
+LGTM. I understand the reason, and do not object moving to the binary fetching.
+However, I hope that we will be able to go back to a compiled-from-source package soon.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
