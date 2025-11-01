@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sdl-jstest: disable SDL1 build
-Date: Sat, 01 Nov 2025 21:18:00 +0000
-Message-ID: <457636.patch.f516853cf765@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sdl-jstest: modernize
+Date: Sat, 01 Nov 2025 21:18:01 +0000
+Message-ID: <457636.patch.788250ba78d1@nixpkgs.nixlore.dev>
 In-Reply-To: <457636@nixpkgs.nixlore.dev>
 References: <457636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457636/commits/f516853cf76530726d64556c6041212eedac996c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457636/commits/788250ba78d1bc35c839c7ba26c1523dec860b08
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/sd/sdl-jstest/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/sd/sdl-jstest/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sd/sdl-jstest/package.nix b/pkgs/by-name/sd/sdl-jstest/package.nix
-index 57e47ca9ef61..b1cb7a1c09d0 100644
+index b1cb7a1c09d0..cd9afdb4cdb1 100644
 --- a/pkgs/by-name/sd/sdl-jstest/package.nix
 +++ b/pkgs/by-name/sd/sdl-jstest/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   cmake,
-   pkg-config,
--  SDL,
-   SDL2,
-   ncurses,
-   docbook_xsl,
-@@ -24,10 +23,10 @@ stdenv.mkDerivation {
-   };
+@@ -36,11 +36,11 @@ stdenv.mkDerivation {
  
-   buildInputs = [
--    SDL
-     SDL2
-     ncurses
-   ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -35,11 +34,14 @@ stdenv.mkDerivation {
-     git
-   ];
+   cmakeFlags = [ (lib.cmakeBool "BUILD_SDL_JSTEST" false) ];
  
-+  cmakeFlags = [ (lib.cmakeBool "BUILD_SDL_JSTEST" false) ];
-+
-   meta = with lib; {
+-  meta = with lib; {
++  meta = {
      homepage = "https://github.com/Grumbel/sdl-jstest";
      description = "Simple SDL joystick test application for the console";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
      maintainers = [ ];
-+    mainProgram = "sdl2-jstest";
+     mainProgram = "sdl2-jstest";
    };
- }
