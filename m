@@ -1,19 +1,38 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethersync: use warnAlias
-Date: Sat, 01 Nov 2025 19:31:08 +0000
-Message-ID: <457608.r3407690078@nixpkgs.nixlore.dev>
-In-Reply-To: <457608@nixpkgs.nixlore.dev>
-References: <457608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.pycrdt-websocket: 0.15.5 -> 0.16.0"
+Date: Sat, 01 Nov 2025 19:31:24 +0000
+Message-ID: <457609.c3476729780@nixpkgs.nixlore.dev>
+In-Reply-To: <457609@nixpkgs.nixlore.dev>
+References: <457609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457608#pullrequestreview-3407690078
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457609#issuecomment-3476729780
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-ty
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Command: `nixpkgs-review pr 457609`
+Commit: `02cd57c97af37620d10442241e666e123ab606eb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
