@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.elkm1-lib: 2.2.11 -> 2.2.12
-Date: Sat, 01 Nov 2025 09:11:26 +0000
-Message-ID: <457490.merged.1761988286@nixpkgs.nixlore.dev>
-In-Reply-To: <457490@nixpkgs.nixlore.dev>
-References: <457490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 141.0.3537.99 -> 142.0.3595.53
+Date: Sat, 01 Nov 2025 09:11:33 +0000
+Message-ID: <457494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457490
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a09851d935156507e7c26e4b064a2141d7da961.
+Bot-based backport to `release-25.05`, triggered by a label in #457310.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457494
+base-commit: eba112e6ecd6c14e4adc8a3c14db47f90f505871
