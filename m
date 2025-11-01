@@ -1,43 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wine-staging: 10.17 -> 10.18
-Date: Sat, 01 Nov 2025 18:38:05 +0000
-Message-ID: <457601.patch.be2c4421ef0f@nixpkgs.nixlore.dev>
-In-Reply-To: <457601@nixpkgs.nixlore.dev>
-References: <457601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.localzone: Fix tests with dnspython 2.8.0
+Date: Sat, 01 Nov 2025 18:38:32 +0000
+Message-ID: <457595.c3476661898@nixpkgs.nixlore.dev>
+In-Reply-To: <457595@nixpkgs.nixlore.dev>
+References: <457595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457601/commits/be2c4421ef0f1854de9b6e9ce3f28a412da38124
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457595#issuecomment-3476661898
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index 2b73648a294b..44eaf9aed9b5 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -133,9 +133,9 @@ rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the hash for staging as well.
--    version = "10.17";
-+    version = "10.18";
-     url = "https://dl.winehq.org/wine/source/10.x/wine-${version}.tar.xz";
--    hash = "sha256-u/jn3jLOqf4wU2HUr4XjBJIlTEvwIDnuJtrHpmcBtOY=";
-+    hash = "sha256-Uftyc9ZdCd6gMsSl4hl7EnJLJ8o2DhpiKyNz0e5QrXs=";
- 
-     patches = [
-       # Also look for root certificates at $NIX_SSL_CERT_FILE
-@@ -145,7 +145,7 @@ rec {
-     # see https://gitlab.winehq.org/wine/wine-staging
-     staging = fetchFromGitLab {
-       inherit version;
--      hash = "sha256-fTEzj3o7A9H9jIh3yhw8SCfNsnVeJ6pyL3jERqhVbr8=";
-+      hash = "sha256-vhIjeEbWLpcKtkBd/KeAeaLKOUZt7LAkH6GTebs3ROM=";
-       domain = "gitlab.winehq.org";
-       owner = "wine";
-       repo = "wine-staging";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457595`
+Commit: `37644003c3e62263785b926f6b4c8ffab7c6b40f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- certbot-full
+- lexicon (python313Packages.dns-lexicon)
+- lexicon.dist (python313Packages.dns-lexicon.dist)
+- python312Packages.certbot-dns-ovh
+- python312Packages.certbot-dns-ovh.dist
+- python312Packages.dns-lexicon
+- python312Packages.dns-lexicon.dist
+- python312Packages.localzone
+- python312Packages.localzone.dist
+- python313Packages.certbot-dns-ovh
+- python313Packages.certbot-dns-ovh.dist
+- python313Packages.localzone
+- python313Packages.localzone.dist
