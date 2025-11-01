@@ -1,15 +1,21 @@
-From: "l3u" <l3u@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kgeotag: 1.8.0-unstable-2025-07-25 -> 1.8.0-unstable-2025-11-01 (fix crash on startup)
-Date: Sat, 01 Nov 2025 12:12:12 +0000
-Message-ID: <456815.c3476328671@nixpkgs.nixlore.dev>
-In-Reply-To: <456815@nixpkgs.nixlore.dev>
-References: <456815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfxreconstruct: 1.0.4 -> 1.0.4-unstable-2025-10-30
+Date: Sat, 01 Nov 2025 12:22:01 +0000
+Message-ID: <456742.rc2483702753@nixpkgs.nixlore.dev>
+In-Reply-To: <456742.patch.7a266d24eed3@nixpkgs.nixlore.dev>
+References: <456742@nixpkgs.nixlore.dev> <456742.patch.7a266d24eed3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456815#issuecomment-3476328671
-X-GitHub-Login: l3u
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456742#discussion_r2483702753
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This file should be added as a resource file, not be installed. Apparently, the `qt_add_resources` call broke whilst removing the Qt5/KF5 support and during the source file handling reorganization I did recently. https://invent.kde.org/graphics/kgeotag/-/commit/879418eb57e96beb5be3e3a69d0bab2b666b7c7f should fix this. Please tell me if not!
+> diff --git a/pkgs/by-name/gf/gfxreconstruct/package.nix b/pkgs/by-name/gf/gfxreconstruct/package.nix
+
+Per https://github.com/NixOS/nixpkgs/blob/88e244dbff03685602361d979c87a5f3d9002e11/pkgs/README.md#versioning.
+
+```suggestion
+  version = "1.0.5-unstable-2025-10-09";
+```
