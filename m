@@ -1,44 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: 1.31.11 -> 1.31.12
-Date: Sat, 01 Nov 2025 04:09:10 +0000
-Message-ID: <457443.patch.e7ef1999f936@nixpkgs.nixlore.dev>
-In-Reply-To: <457443@nixpkgs.nixlore.dev>
-References: <457443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snowflake-connector-python: unpin cffi
+Date: Sat, 01 Nov 2025 04:09:13 +0000
+Message-ID: <457301.c3475735647@nixpkgs.nixlore.dev>
+In-Reply-To: <457301@nixpkgs.nixlore.dev>
+References: <457301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457443/commits/e7ef1999f936971c7d09e8d2549d3d1270843e09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457301#issuecomment-3475735647
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 998ccafdf98b..385ec6b5d620 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -28,18 +28,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.31.11";
-+  version = "1.31.12";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CnRB/iS1NZ0Ebsi12wXFvVb0qdv0V9q1oC3nLj13mqs=";
-+    hash = "sha256-gbSyybWTG38mI3r6kdOHFaEx7S82x25OMPEAWZql7Mo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-50xy1nqDctgz/lXd5JsfaU6yxDoRCQRtiYBwuEuiKFA=";
-+    hash = "sha256-w8dcbaJBCsn02JFPXzhOj2Ozuti0Xkr6mssdZhYKEFs=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457301`
+Commit: `5317c870cc937e2e3700ba571d69972d0d769690`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- snowflake-cli
+- snowflake-cli.dist
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- python312Packages.snowflake-connector-python
+- python312Packages.snowflake-connector-python.dist
+- python312Packages.snowflake-core
+- python312Packages.snowflake-core.dist
+- python312Packages.snowflake-sqlalchemy
+- python312Packages.snowflake-sqlalchemy.dist
+- python313Packages.dbt-snowflake
+- python313Packages.dbt-snowflake.dist
+- python313Packages.snowflake-connector-python
+- python313Packages.snowflake-connector-python.dist
+- python313Packages.snowflake-core
+- python313Packages.snowflake-core.dist
+- python313Packages.snowflake-sqlalchemy
+- python313Packages.snowflake-sqlalchemy.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+snowflake-cli
+<pre>  - Enter private key passphrase []:
+  + Enter private key passphrase:
+    Set the `PRIVATE_KEY_PASSPHRASE` environment variable before using the connection.
+    ...
+    &#x27;&#x27;&#x27;
+FAILED tests/auth/test_auth.py::test_setup - assert &#x27;Create a new connection? [Y/n]: Y\nEnter connection name: keypairconnection\nEnter key length [2048]: 4096\nEnter output path [~/.ssh]: /build/tmp0n9yu5bp\nEnter private key passphrase: \n{\n    &quot;message&quot;: &quot;Setup completed.&quot;\n}\n&#x27; == &#x27;Create a new connection? [Y/n]: Y\nEnter connection name: keypairconnection\nEnter key length [2048]: 4096\nEnter output path [~/.ssh]: /build/tmp0n9yu5bp\nEnter private key passphrase []: \n{\n    &quot;message&quot;: &quot;Setup completed.&quot;\n}\n&#x27;
+
+    Create a new connection? [Y/n]: Y
+    Enter connection name: keypairconnection
+    Enter key length [2048]: 4096
+    Enter output path [~/.ssh]: /build/tmp0n9yu5bp
+  - Enter private key passphrase []:
+  ?                             ---
+  + Enter private key passphrase:
+    {
+        &quot;message&quot;: &quot;Setup completed.&quot;
+    }
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 14 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!! xdist.dsession.Interrupted: stopping after 10 failures !!!!!!!!!!!!
+==== 14 failed, 3915 passed, 3 skipped, 67754 warnings in 175.08s (0:02:55) ====</pre>
