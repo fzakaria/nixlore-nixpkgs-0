@@ -1,17 +1,22 @@
-From: "gstoltman" <gstoltman@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] path-of-building: replace with rusty-path-of-building
-Date: Sat, 01 Nov 2025 23:30:40 +0000
-Message-ID: <456983.c3476959006@nixpkgs.nixlore.dev>
-In-Reply-To: <456983@nixpkgs.nixlore.dev>
-References: <456983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electrum: fix building, update 4.6.0 -> 4.6.2
+Date: Sat, 01 Nov 2025 23:39:03 +0000
+Message-ID: <456881.rc2484006287@nixpkgs.nixlore.dev>
+In-Reply-To: <456881.rc2483810976@nixpkgs.nixlore.dev>
+References: <456881@nixpkgs.nixlore.dev> <456881.rc2483810976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456983#issuecomment-3476959006
-X-GitHub-Login: gstoltman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456881#discussion_r2484006287
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My launch try is through the console. Although I should cross out my text too, it loaded after I had the console-opened window for 20 minutes. I'm not savvy enough to know why that may be, but it is working now.
+> diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+> @@ -108,6 +128,7 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    # avoid homeless-shelter error in tests
+>    preCheck = ''
+> +    export PYTHONPATH=${python3.pkgs.protobuf}/${python3.sitePackages}:$PYTHONPATH
 
-I suspect it might have to do with PoB's internal updating, because I'm on REALLY slow wifi at the moment, so maybe it took 20 mins to initialize?
+I moved `protobuf` from `checkInputs` to `nativeCheckInputs` and updated commit "electrum: fix building (generated protobuf files)".
