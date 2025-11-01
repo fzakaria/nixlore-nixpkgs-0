@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haruna: 1.4.0 -> 1.6.0
-Date: Sat, 01 Nov 2025 07:32:02 +0000
-Message-ID: <457091.c3475897056@nixpkgs.nixlore.dev>
-In-Reply-To: <457091@nixpkgs.nixlore.dev>
-References: <457091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composer-require-checker: 4.16.1 -> 4.18.0
+Date: Sat, 01 Nov 2025 07:33:22 +0000
+Message-ID: <457467.c3475898001@nixpkgs.nixlore.dev>
+In-Reply-To: <457467@nixpkgs.nixlore.dev>
+References: <457467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457091#issuecomment-3475897056
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457467#issuecomment-3475898001
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pointing that out. I had this as a local patch that I've been using but obviously should have checked before submitting the PR.
-
-That being said, I would argue that mine is better as it adds support for more subs and makes the build significantly less verbose as a consequence of setting the correct environment.
+@NixOS/nixpkgs-merge-bot merge
