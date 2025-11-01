@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensubdiv: 3.6.1 -> 3.7.0
-Date: Sat, 01 Nov 2025 04:00:09 +0000
-Message-ID: <457441.patch.a7059c589d51@nixpkgs.nixlore.dev>
-In-Reply-To: <457441@nixpkgs.nixlore.dev>
-References: <457441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bleak-retry-connector: update dependencies
+Date: Sat, 01 Nov 2025 04:01:42 +0000
+Message-ID: <457442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457441/commits/a7059c589d517899dcf84c5ca72d41a29b900664
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457442
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opensubdiv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/opensubdiv/package.nix b/pkgs/by-name/op/opensubdiv/package.nix
-index 1c6bb47812a3..37fdb7bc1aa0 100644
---- a/pkgs/by-name/op/opensubdiv/package.nix
-+++ b/pkgs/by-name/op/opensubdiv/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opensubdiv";
--  version = "3.6.1";
-+  version = "3.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "PixarAnimationStudios";
-     repo = "OpenSubdiv";
-     tag = "v${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-/22SeMzNNnrUgmPGpgbQwoYthdAdhRa615VhVJOvP9o=";
-+    hash = "sha256-yWi+SaJfyMHPnc8hhrMZ4W6cBRkFOhRehXg3BqSGPcM=";
-   };
- 
-   outputs = [
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457442
+base-commit: 802c65cfb11f5850498d2a7b15638413a00eccf8
