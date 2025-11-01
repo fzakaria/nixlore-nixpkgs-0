@@ -1,102 +1,93 @@
-From: "Emi Katagiri-Simpson" <emi@alchemi.dev>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zatackax: init at 1.1.0
-Date: Sat, 01 Nov 2025 18:07:27 +0000
-Message-ID: <457599.patch.d9430cfe41e2@nixpkgs.nixlore.dev>
-In-Reply-To: <457599@nixpkgs.nixlore.dev>
-References: <457599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.91.5 -> 0.93.0
+Date: Sat, 01 Nov 2025 18:07:28 +0000
+Message-ID: <457581.c3476634976@nixpkgs.nixlore.dev>
+In-Reply-To: <457581@nixpkgs.nixlore.dev>
+References: <457581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457599/commits/d9430cfe41e219aed8ac856227d8d3414f1cc61b
-X-GitHub-Login: alch-emi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457581#issuecomment-3476634976
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zatackax is an open-source remake of the early computer game *Achtung,
-die Kurve!*  More information can be found on the projects
-[GitHub](https://github.com/simenheg/zatackax).
+## `nixpkgs-review` result
 
-Packaging considerations:
-- **Is the package ready for general use?**
-  Zatackax was originally released in 2010, and is still passively
-  maintained to this day.
-- **Does the project have a clear license statement?**
-  Zatackax is licensed under GPL3+, as declared in its README.
-- **How realistic is it that it will be used by other people?**
-  Zatackax is currently packaged by Debian, OpenSUSE, the AUR, and more.
-  A full list of repositories which include Zatackax is included on
-  their README.
-- **Is the software actively maintained upstream?**
-  Zatackax currently recieves passive maintenance.  However,  it is not
-  a security-critical package, nor is it integrated into a fast-changing
-  ecosystem.
-- **Are you willing to maintain the package?**
-  Yes.  While I did choose to contribute this package first as an
-  exercise to help familiarize myself with the process of contributing
-  to nixpkgs, and I forsee only a very small maintance burden from this
-  package, I understand that I am taking on a multi-year commitment, and
-  am willing to provide maintainership for at least a release cycle, and
-  likely much longer.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Including suggestions from Moraxyc Xu (@Moraxyc)
+Command: `nixpkgs-review pr 457581`
+Commit: [`8a16eae65f4e7dda17d6b7c9ce566c7b5263e245`](https://github.com/NixOS/nixpkgs/commit/8a16eae65f4e7dda17d6b7c9ce566c7b5263e245) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a16eae65f4e7dda17d6b7c9ce566c7b5263e245..pull/457581/head))
+Merge: [`91cdca288e3e8dff314c54372f024ffc27987b6e`](https://github.com/NixOS/nixpkgs/commit/91cdca288e3e8dff314c54372f024ffc27987b6e)
+
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/19000382334
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-457581-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/57ycqva6slhmc031bv7nbifjdcivzhc0-terragrunt-0.93.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-457581-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/p6j802c837n3jfzls56x1832r8dkjny1-terragrunt-0.93.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-457581-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/f9z3rxb9jsdxcpyl54vvw46zjlslmrmr-terragrunt-0.93.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-457581-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/w46z3mb951b5fvglfk5wlyhwfj4x378m-terragrunt-0.93.0
+```
 ---
- pkgs/by-name/za/zatackax/package.nix | 50 ++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/za/zatackax/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/za/zatackax/package.nix b/pkgs/by-name/za/zatackax/package.nix
-new file mode 100644
-index 000000000000..8361f286d084
---- /dev/null
-+++ b/pkgs/by-name/za/zatackax/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  autoreconfHook,
-+  fetchFromGitHub,
-+  SDL,
-+  SDL_image,
-+  SDL_mixer,
-+  SDL_ttf,
-+  stdenv,
-+  lib,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "zatackax";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "simenheg";
-+    repo = "zatackax";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1m99hi0kjpj5Yl1nAmwSMMdQWcP0rfLLPFJPkU4oVbM=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-+  buildInputs = [
-+    SDL_mixer
-+    SDL_ttf
-+    SDL_image
-+    SDL
-+  ];
-+
-+  configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Open-source remake of the early computer game \"Achtung, die Kurve!\"";
-+    homepage = "https://github.com/simenheg/zatackax";
-+    changelog = "https://github.com/simenheg/zatackax/releases";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.alch-emi ];
-+    mainProgram = "zatackax";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+  :white_check_mark: 1 package built:
+
+- terragrunt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terragrunt
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- terragrunt
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- terragrunt
