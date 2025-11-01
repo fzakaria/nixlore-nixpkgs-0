@@ -1,201 +1,60 @@
-From: "Justinas Stankevicius" <justinas@justinas.org>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/keepalived: support nftables for openFirewall
-Date: Sat, 01 Nov 2025 11:46:29 +0000
-Message-ID: <457523.patch.2cadaefb71ec@nixpkgs.nixlore.dev>
-In-Reply-To: <457523@nixpkgs.nixlore.dev>
-References: <457523@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_quarto_1.7.34_=E2=86=92_1.8.25?=
+Date: Sat, 01 Nov 2025 11:51:03 +0000
+Message-ID: <457524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457523/commits/2cadaefb71ec91d6b62e704d7d22aac904a35d09
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457524
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/keepalived/default.nix         |  34 +++---
- nixos/tests/all-tests.nix                     |   2 +-
- nixos/tests/keepalived.nix                    | 100 ++++++++++--------
- pkgs/by-name/ke/keepalived/package.nix        |   2 +-
- 4 files changed, 80 insertions(+), 58 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
-index 61f9d0b5afd9..6c4a44ca6c72 100644
---- a/nixos/modules/services/networking/keepalived/default.nix
-+++ b/nixos/modules/services/networking/keepalived/default.nix
-@@ -325,18 +325,28 @@ in
- 
-     assertions = flatten (map vrrpInstanceAssertions vrrpInstances);
- 
--    networking.firewall = lib.mkIf cfg.openFirewall {
--      extraCommands = ''
--        # Allow VRRP and AH packets
--        ip46tables -A nixos-fw -p vrrp -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
--        ip46tables -A nixos-fw -p ah -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
--      '';
--
--      extraStopCommands = ''
--        ip46tables -D nixos-fw -p vrrp -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
--        ip46tables -D nixos-fw -p ah -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
--      '';
--    };
-+    networking.firewall = lib.mkIf cfg.openFirewall (
-+      if config.networking.nftables.enable then
-+        {
-+          extraInputRules = ''
-+            meta l4proto vrrp counter accept comment "services.keepalived.openFirewall"
-+            meta l4proto ah counter accept comment "services.keepalived.openFirewall"
-+          '';
-+        }
-+      else
-+        {
-+          extraCommands = ''
-+            # Allow VRRP and AH packets
-+            ip46tables -A nixos-fw -p vrrp -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
-+            ip46tables -A nixos-fw -p ah -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
-+          '';
-+
-+          extraStopCommands = ''
-+            ip46tables -D nixos-fw -p vrrp -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
-+            ip46tables -D nixos-fw -p ah -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
-+          '';
-+        }
-+    );
- 
-     systemd.timers.keepalived-boot-delay = {
-       description = "Keepalive Daemon delay to avoid instant transition to MASTER state";
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index bcb00f3b067f..69ad4ca89b6a 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -793,7 +793,7 @@ in
-   kbd-setfont-decompress = runTest ./kbd-setfont-decompress.nix;
-   kbd-update-search-paths-patch = runTest ./kbd-update-search-paths-patch.nix;
-   kea = runTest ./kea.nix;
--  keepalived = runTest ./keepalived.nix;
-+  keepalived = discoverTests (import ./keepalived.nix);
-   keepassxc = runTest ./keepassxc.nix;
-   kerberos = handleTest ./kerberos/default.nix { };
-   kernel-generic = handleTest ./kernel-generic { };
-diff --git a/nixos/tests/keepalived.nix b/nixos/tests/keepalived.nix
-index d5ffa6e9838d..2bc512446693 100644
---- a/nixos/tests/keepalived.nix
-+++ b/nixos/tests/keepalived.nix
-@@ -1,48 +1,60 @@
--{ pkgs, lib, ... }:
--{
--  name = "keepalived";
--  meta.maintainers = [ lib.maintainers.raitobezarius ];
--
--  nodes = {
--    node1 =
--      { pkgs, ... }:
--      {
--        services.keepalived.enable = true;
--        services.keepalived.openFirewall = true;
--        services.keepalived.vrrpInstances.test = {
--          interface = "eth1";
--          state = "MASTER";
--          priority = 50;
--          virtualIps = [ { addr = "192.168.1.200"; } ];
--          virtualRouterId = 1;
--        };
--        environment.systemPackages = [ pkgs.tcpdump ];
--      };
--    node2 =
--      { pkgs, ... }:
-+let
-+  mkTest =
-+    { useNftables }:
-+    import ./make-test-python.nix (
-+      { pkgs, lib, ... }:
-       {
--        services.keepalived.enable = true;
--        services.keepalived.openFirewall = true;
--        services.keepalived.vrrpInstances.test = {
--          interface = "eth1";
--          state = "MASTER";
--          priority = 100;
--          virtualIps = [ { addr = "192.168.1.200"; } ];
--          virtualRouterId = 1;
-+        name = "keepalived-${if useNftables then "nftables" else "iptables"}";
-+        meta.maintainers = [ lib.maintainers.raitobezarius ];
-+
-+        nodes = {
-+          node1 =
-+            { pkgs, ... }:
-+            {
-+              networking.nftables.enable = useNftables;
-+              services.keepalived.enable = true;
-+              services.keepalived.openFirewall = true;
-+              services.keepalived.vrrpInstances.test = {
-+                interface = "eth1";
-+                state = "MASTER";
-+                priority = 50;
-+                virtualIps = [ { addr = "192.168.1.200"; } ];
-+                virtualRouterId = 1;
-+              };
-+              environment.systemPackages = [ pkgs.tcpdump ];
-+            };
-+          node2 =
-+            { pkgs, ... }:
-+            {
-+              networking.nftables.enable = useNftables;
-+              services.keepalived.enable = true;
-+              services.keepalived.openFirewall = true;
-+              services.keepalived.vrrpInstances.test = {
-+                interface = "eth1";
-+                state = "MASTER";
-+                priority = 100;
-+                virtualIps = [ { addr = "192.168.1.200"; } ];
-+                virtualRouterId = 1;
-+              };
-+              environment.systemPackages = [ pkgs.tcpdump ];
-+            };
-         };
--        environment.systemPackages = [ pkgs.tcpdump ];
--      };
--  };
- 
--  testScript = ''
--    # wait for boot time delay to pass
--    for node in [node1, node2]:
--        node.wait_until_succeeds(
--            "systemctl show -p LastTriggerUSecMonotonic keepalived-boot-delay.timer | grep -vq 'LastTriggerUSecMonotonic=0'"
--        )
--        node.wait_for_unit("keepalived")
--    node2.wait_until_succeeds("ip addr show dev eth1 | grep -q 192.168.1.200")
--    node1.fail("ip addr show dev eth1 | grep -q 192.168.1.200")
--    node1.succeed("ping -c1 192.168.1.200")
--  '';
-+        testScript = ''
-+          # wait for boot time delay to pass
-+          for node in [node1, node2]:
-+              node.wait_until_succeeds(
-+                "systemctl show -p LastTriggerUSecMonotonic keepalived-boot-delay.timer | grep -vq 'LastTriggerUSecMonotonic=0'"
-+              )
-+              node.wait_for_unit("keepalived")
-+          node2.wait_until_succeeds("ip addr show dev eth1 | grep -q 192.168.1.200")
-+          node1.fail("ip addr show dev eth1 | grep -q 192.168.1.200")
-+          node1.succeed("ping -c1 192.168.1.200")
-+        '';
-+      }
-+    );
-+in
-+{
-+  nftables = mkTest { useNftables = true; };
-+  iptables = mkTest { useNftables = false; };
- }
-diff --git a/pkgs/by-name/ke/keepalived/package.nix b/pkgs/by-name/ke/keepalived/package.nix
-index fed5d5ae8395..14071b8517d0 100644
---- a/pkgs/by-name/ke/keepalived/package.nix
-+++ b/pkgs/by-name/ke/keepalived/package.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  passthru.tests.keepalived = nixosTests.keepalived;
-+  passthru.tests = nixosTests.keepalived;
- 
-   nativeBuildInputs = [
-     pkg-config
+- Unstable (25.11)
+
+### Package name
+
+quarto
+
+### Upstream version
+
+1.8.25
+
+### Nixpkgs version
+
+1.7.34
+
+### Changelog
+
+https://github.com/quarto-dev/quarto-cli/blob/v1.8.25/news/changelog-1.8.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@minijackson  @MrTarantoga 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457524
