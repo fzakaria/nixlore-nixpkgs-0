@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea-mcp-server: 0.4.0 -> 0.5.0
-Date: Sat, 01 Nov 2025 03:52:50 +0000
-Message-ID: <457435.patch.0724807b2dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <457435@nixpkgs.nixlore.dev>
-References: <457435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] codeberg-pages: 6.3 -> 6.4
+Date: Sat, 01 Nov 2025 03:53:13 +0000
+Message-ID: <457436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457435/commits/0724807b2dd20997dabe23dd41cc20556926d3eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitea-mcp-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #456797.
 
-diff --git a/pkgs/by-name/gi/gitea-mcp-server/package.nix b/pkgs/by-name/gi/gitea-mcp-server/package.nix
-index 5923dd4033d0..932a198dd014 100644
---- a/pkgs/by-name/gi/gitea-mcp-server/package.nix
-+++ b/pkgs/by-name/gi/gitea-mcp-server/package.nix
-@@ -5,17 +5,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "gitea-mcp-server";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitea {
-     domain = "gitea.com";
-     owner = "gitea";
-     repo = "gitea-mcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MWH50NOZKp0OxuIELnbp34GKLWFaVOZCZOQnNLvYHro=";
-+    hash = "sha256-Wrqy8RpDoK8GYldjGiTs8zwB3qzApKYJyK5Vhh0fMRg=";
-   };
- 
--  vendorHash = "sha256-LZIgADgUUNrMPBdCF0kz4koZUvGfHvzb8T+hwbiIYjs=";
-+  vendorHash = "sha256-N1Ct479Q5RH4TCxcSbIBoGDP/atBlWkxwBLJLk82juM=";
- 
-   subPackages = [ "." ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457436
+base-commit: 616072d664de5dea4aae971233c686188c646dd8
