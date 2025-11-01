@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510301 -> 0.1.202511011
-Date: Sat, 01 Nov 2025 12:33:52 +0000
-Message-ID: <457498.merged.1762000432@nixpkgs.nixlore.dev>
-In-Reply-To: <457498@nixpkgs.nixlore.dev>
-References: <457498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-10-28 -> 0-unstable-2025-10-31
+Date: Sat, 01 Nov 2025 12:34:10 +0000
+Message-ID: <457361.c3476343074@nixpkgs.nixlore.dev>
+In-Reply-To: <457361@nixpkgs.nixlore.dev>
+References: <457361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457498
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457361#issuecomment-3476343074
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9947f42e8867f8c6a8573334256fb4eb1fe6f9e0.
+I am not exactly sure what is our policy for non production ready browsers.  CC @mweinelt 
+
+Also shouldn't we backport the updates?
