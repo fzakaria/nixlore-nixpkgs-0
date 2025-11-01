@@ -1,20 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] php83: 8.3.26 -> 8.3.27
-Date: Sat, 01 Nov 2025 17:42:36 +0000
-Message-ID: <457593@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/32] papermc: 1.21.9-41 -> 1.21.10-91 (#454822)
+Date: Sat, 01 Nov 2025 17:42:37 +0000
+Message-ID: <457592.patch.6a30324264d8@nixpkgs.nixlore.dev>
+In-Reply-To: <457592@nixpkgs.nixlore.dev>
+References: <457592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457593
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457592/commits/6a30324264d890d85ecde6f1423fb68c52fde02a
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #457545.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457593
-base-commit: db89a753b686bf417bb508b9c337a9b23e9b1ed6
+[nixlore: commit 6a30324264d890d85ecde6f1423fb68c52fde02a is a merge and has no patch of its own.]
