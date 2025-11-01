@@ -1,16 +1,39 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux-pam: incomplete fix for cve-2025-6020
-Date: Sat, 01 Nov 2025 21:32:28 +0000
-Message-ID: <457637.c3476864009@nixpkgs.nixlore.dev>
-In-Reply-To: <457637@nixpkgs.nixlore.dev>
-References: <457637@nixpkgs.nixlore.dev>
+Subject: Catalyst::Authentication::Credential::HTTP versions 1.018 and earlier for Perl use insecurely generated nonces
+Date: Sat, 01 Nov 2025 21:33:16 +0000
+Message-ID: <457640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457637#issuecomment-3476864009
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457640
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bit weird: Red Hat product errata [RHSA-2025:15099](https://access.redhat.com/errata/RHSA-2025:15099) mentions this has been fixed in pam-1.5.1-26.el9_6.
-Looking at https://git.rockylinux.org/staging/rpms/pam/-/commit/44aa163026f05df91429ffcae635944264e3e85f it seems the fixing commit upstream is https://github.com/linux-pam/linux-pam/commit/475bd60c552b98c7eddb3270b0b4196847c0072e but it's already the one we cherry-picked in #418180 and #421734
+- [CVE-2025-40920](https://nvd.nist.gov/vuln/detail/CVE-2025-40920)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0010)
+
+## Description
+
+Catalyst::Authentication::Credential::HTTP versions 1.018 and earlier for Perl generate nonces using the Perl Data::UUID library.  *  Data::UUID does not use a strong cryptographic source for generating UUIDs.
+  *  Data::UUID returns v3 UUIDs, which are generated from known information and are unsuitable for security, as per RFC 9562.
+  *  The nonces should be generated from a strong cryptographic source, as per RFC 7616.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L
+- CVSS version: 3.1
+- Attack vector (AV): NETWORK
+- Attack complexity (AC): LOW
+- Privileges required (PR): NONE
+- User interaction (UI): NONE
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): HIGH
+- Integrity impact (I): LOW
+- Availability impact (A): LOW
+
+Affected packages
+- `perlPackages.CatalystAuthenticationCredentialHTTP`
+- `perl538Packages.CatalystAuthenticationCredentialHTTP`
+- `perl540Packages.CatalystAuthenticationCredentialHTTP`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457640
