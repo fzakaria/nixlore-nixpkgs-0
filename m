@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] libgit2: fix heap buffer overflow in SSH custom credential handling #452376
-Date: Fri, 31 Oct 2025 15:58:14 +0000
-Message-ID: <453551.merged.1761926294@nixpkgs.nixlore.dev>
-In-Reply-To: <453551@nixpkgs.nixlore.dev>
-References: <453551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 143.0.4-1 -> 144.0-1
+Date: Sat, 01 Nov 2025 18:37:03 +0000
+Message-ID: <453391.closed.1762022223@nixpkgs.nixlore.dev>
+In-Reply-To: <453391@nixpkgs.nixlore.dev>
+References: <453391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453551
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453391
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 927c81edbc71b0738296ac45655ad5d396a896af.
+Closed without merging.
