@@ -1,53 +1,59 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prefer-remote-fetch: add extendMkDerivation-based approach
-Date: Sat, 01 Nov 2025 02:57:39 +0000
-Message-ID: <457426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prefer-remote-fetch: add extendMkDerivation-based approach
+Date: Sat, 01 Nov 2025 02:57:40 +0000
+Message-ID: <457426.patch.f8aa2ae6c299@nixpkgs.nixlore.dev>
+In-Reply-To: <457426@nixpkgs.nixlore.dev>
+References: <457426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457426/commits/f8aa2ae6c299c4387ba9a44a7323033f6655c921
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../prefer-remote-fetch/default.nix           | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457426
-base-commit: 820672ae18f94cfa4e808a1ccfed3326b82c7f66
+diff --git a/pkgs/build-support/prefer-remote-fetch/default.nix b/pkgs/build-support/prefer-remote-fetch/default.nix
+index d686533f69e0..ba7d2f4a7cd1 100644
+--- a/pkgs/build-support/prefer-remote-fetch/default.nix
++++ b/pkgs/build-support/prefer-remote-fetch/default.nix
+@@ -10,24 +10,26 @@
+ # $ mkdir ~/.config/nixpkgs/overlays/
+ # $ echo 'self: super: super.prefer-remote-fetch self super' > ~/.config/nixpkgs/overlays/prefer-remote-fetch.nix
+ #
+-self: super: {
++self: super:
++let
++  extendDrvArgs =
++    finalAttrs: args:
++    {
++      preferLocalBuild = args.preferLocalBuild or false;
++    };
++in
++{
+   binary-cache = args: super.binary-cache ({ preferLocalBuild = false; } // args);
+   buildenv = args: super.buildenv ({ preferLocalBuild = false; } // args);
+   fetchfossil = args: super.fetchfossil ({ preferLocalBuild = false; } // args);
+   fetchdocker = args: super.fetchdocker ({ preferLocalBuild = false; } // args);
+-  fetchgit = args: super.fetchgit ({ preferLocalBuild = false; } // args);
++  fetchgit = super.lib.extendMkDerivation { constructDrv = super.fetchgit; inherit extendDrvArgs; };
+   fetchgx = args: super.fetchgx ({ preferLocalBuild = false; } // args);
+-  fetchhg = args: super.fetchhg ({ preferLocalBuild = false; } // args);
++  fetchhg = super.lib.extendMkDerivation { constructDrv = super.fetchhg; inherit extendDrvArgs; };
+   fetchipfs = args: super.fetchipfs ({ preferLocalBuild = false; } // args);
+   fetchrepoproject = args: super.fetchrepoproject ({ preferLocalBuild = false; } // args);
+   fetchs3 = args: super.fetchs3 ({ preferLocalBuild = false; } // args);
+   fetchsvn = args: super.fetchsvn ({ preferLocalBuild = false; } // args);
+-  fetchurl =
+-    fpArgs:
+-    super.fetchurl (
+-      super.lib.extends (finalAttrs: args: { preferLocalBuild = args.preferLocalBuild or false; }) (
+-        super.lib.toFunction fpArgs
+-      )
+-    );
++  fetchurl = super.lib.extendMkDerivation { constructDrv = super.fetchurl; inherit extendDrvArgs; };
+   mkNugetSource = args: super.mkNugetSource ({ preferLocalBuild = false; } // args);
+ }
