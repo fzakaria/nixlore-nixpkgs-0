@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subtitleedit: 4.0.13 -> 4.0.14
-Date: Sat, 01 Nov 2025 05:06:05 +0000
-Message-ID: <457449.patch.b46845b93412@nixpkgs.nixlore.dev>
-In-Reply-To: <457449@nixpkgs.nixlore.dev>
-References: <457449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] qq: 3.2.19-2025-09-04 -> 3.2.20-2025-10-23
+Date: Sat, 01 Nov 2025 05:09:12 +0000
+Message-ID: <457450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457449/commits/b46845b934124bd32d72906dcb2962fba08c896a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457450
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/subtitleedit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #455192.
 
-diff --git a/pkgs/by-name/su/subtitleedit/package.nix b/pkgs/by-name/su/subtitleedit/package.nix
-index d39573299161..6799d67969a8 100644
---- a/pkgs/by-name/su/subtitleedit/package.nix
-+++ b/pkgs/by-name/su/subtitleedit/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "subtitleedit";
--  version = "4.0.13";
-+  version = "4.0.14";
- 
-   src = fetchzip {
-     url = "https://github.com/SubtitleEdit/subtitleedit/releases/download/${version}/SE${
-       lib.replaceStrings [ "." ] [ "" ] version
-     }.zip";
--    hash = "sha256-Oo/w+1cEQ3+Xoa9H9VrGCaLFWFI2ajdj9wn3Pk9WEUk=";
-+    hash = "sha256-vaANk5xK8a3SQf5Qacxv3wj3HHtro5LLxZviaIKYkdI=";
-     stripRoot = false;
-   };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457450
+base-commit: 616072d664de5dea4aae971233c686188c646dd8
