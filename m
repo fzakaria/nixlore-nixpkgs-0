@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubexporter: 0.7.0 -> 0.7.1
-Date: Sat, 01 Nov 2025 19:47:31 +0000
-Message-ID: <457611.merged.1762026451@nixpkgs.nixlore.dev>
-In-Reply-To: <457611@nixpkgs.nixlore.dev>
-References: <457611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.9.6 -> 1.9.9
+Date: Sat, 01 Nov 2025 19:49:17 +0000
+Message-ID: <457587.merged.1762026557@nixpkgs.nixlore.dev>
+In-Reply-To: <457587@nixpkgs.nixlore.dev>
+References: <457587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457587
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba7efe5135c828390cc4cbe0be3fc965e1dde454.
+Merged into master as 2e3df261ab7bd835f060ea934c4c43a954654e95.
