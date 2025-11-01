@@ -1,31 +1,60 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.psycopg: disable flaky test
-Date: Sat, 01 Nov 2025 17:34:27 +0000
-Message-ID: <457590.patch.8cd6da015178@nixpkgs.nixlore.dev>
-In-Reply-To: <457590@nixpkgs.nixlore.dev>
-References: <457590@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_dioxus-cli_0.6.3_=E2=86=92_0.7.0?=
+Date: Sat, 01 Nov 2025 17:40:58 +0000
+Message-ID: <457591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457590/commits/8cd6da015178c5f25f2317c17cf655c81284dbf6
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457591
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psycopg/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
-index c360a08e7791..b6558b5ff693 100644
---- a/pkgs/development/python-modules/psycopg/default.nix
-+++ b/pkgs/development/python-modules/psycopg/default.nix
-@@ -199,6 +199,8 @@ buildPythonPackage rec {
-     "test_connect_error_multi_hosts_each_message_preserved"
-     # Flaky, fails intermittently
-     "test_break_attempts"
-+    # ConnectionResetError: [Errno 104] Connection reset by peer
-+    "test_wait_r"
-   ];
- 
-   disabledTestPaths = [
+- Unstable (25.11)
+
+### Package name
+
+dioxus-cli
+
+### Upstream version
+
+0.7.0
+
+### Nixpkgs version
+
+0.6.3
+
+### Changelog
+
+https://github.com/DioxusLabs/dioxus/releases/tag/v0.7.0
+
+### Additional context
+
+This update is required for Live Hot-patching support in Dioxus and Bevy game engine
+
+### Notify maintainers
+
+@xanderio @CathalMullan
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457591
