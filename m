@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] aliases: clean up
-Date: Sat, 01 Nov 2025 11:14:18 +0000
-Message-ID: <456065.c3476250570@nixpkgs.nixlore.dev>
-In-Reply-To: <456065@nixpkgs.nixlore.dev>
-References: <456065@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: json-schema-for-humans
+Date: Sat, 01 Nov 2025 11:20:16 +0000
+Message-ID: <456517.c3476262608@nixpkgs.nixlore.dev>
+In-Reply-To: <456517@nixpkgs.nixlore.dev>
+References: <456517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#issuecomment-3476250570
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456517#issuecomment-3476262608
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The removal of the `emacsPackages` alias should be reverted since all emacs packages will show up as `emacsPackages.<foo>` in search.nixos.org. This is due to limitations in how the indexer works, it can't really be told to index a passthru attribute of a derivation at the moment. C.f.:
+> Should be closed by [#456410](https://github.com/NixOS/nixpkgs/pull/456410) now that it is merged.
 
-https://github.com/NixOS/nixpkgs/blob/829cffc1d3fa143ef301b45e0466a72694e7aa10/pkgs/top-level/packages-config.nix#L18-L20
+I just tried reproducing this bug using a newer revision from the `master` branch, and I wasn’t able to. It looks like this bug is indeed fixed!
