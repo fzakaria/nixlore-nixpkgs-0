@@ -1,109 +1,43 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.05] powershell: 7.5.1 -> 7.5.4
+Subject: [PATCH 1/1] wine-staging: 10.17 -> 10.18
 Date: Sat, 01 Nov 2025 18:38:05 +0000
-Message-ID: <457580.c3476661649@nixpkgs.nixlore.dev>
-In-Reply-To: <457580@nixpkgs.nixlore.dev>
-References: <457580@nixpkgs.nixlore.dev>
+Message-ID: <457601.patch.be2c4421ef0f@nixpkgs.nixlore.dev>
+In-Reply-To: <457601@nixpkgs.nixlore.dev>
+References: <457601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457580#issuecomment-3476661649
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457601/commits/be2c4421ef0f1854de9b6e9ce3f28a412da38124
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 457580`
-Commit: [`6c2801b4e8db3aee7cde1173bef3ab2a59e19590`](https://github.com/NixOS/nixpkgs/commit/6c2801b4e8db3aee7cde1173bef3ab2a59e19590) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c2801b4e8db3aee7cde1173bef3ab2a59e19590..pull/457580/head))
-Merge: [`938c099831fecfc9489705927561168081dd8d69`](https://github.com/NixOS/nixpkgs/commit/938c099831fecfc9489705927561168081dd8d69)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/19000916357
-
 ---
-### `x86_64-linux`
+ pkgs/applications/emulators/wine/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 18 packages built:
-
-- atomic-operator
-- atomic-operator.dist
-- ilspycmd
-- knowsmore
-- knowsmore.dist
-- netexec
-- netexec.dist
-- powershell
-- powershell-editor-services
-- python312Packages.psrpcore
-- python312Packages.psrpcore.dist
-- python312Packages.pypsrp
-- python312Packages.pypsrp.dist
-- python313Packages.psrpcore
-- python313Packages.psrpcore.dist
-- python313Packages.pypsrp
-- python313Packages.pypsrp.dist
-- windmill
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- atomic-operator
-- atomic-operator.dist
-- ilspycmd
-- knowsmore
-- knowsmore.dist
-- netexec
-- netexec.dist
-- powershell
-- powershell-editor-services
-- python312Packages.psrpcore
-- python312Packages.psrpcore.dist
-- python312Packages.pypsrp
-- python312Packages.pypsrp.dist
-- python313Packages.psrpcore
-- python313Packages.psrpcore.dist
-- python313Packages.pypsrp
-- python313Packages.pypsrp.dist
-- windmill
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- ilspycmd
-- powershell-editor-services
-
-  :white_check_mark: 1 package built:
-
-- powershell
-
----
-
-Error logs: `x86_64-darwin`
-
-powershell-editor-services
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/9pq7by8b8a82f4br79i0asynls5i3a7b-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- ilspycmd
-
-  :white_check_mark: 2 packages built:
-
-- powershell
-- powershell-editor-services
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index 2b73648a294b..44eaf9aed9b5 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -133,9 +133,9 @@ rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the hash for staging as well.
+-    version = "10.17";
++    version = "10.18";
+     url = "https://dl.winehq.org/wine/source/10.x/wine-${version}.tar.xz";
+-    hash = "sha256-u/jn3jLOqf4wU2HUr4XjBJIlTEvwIDnuJtrHpmcBtOY=";
++    hash = "sha256-Uftyc9ZdCd6gMsSl4hl7EnJLJ8o2DhpiKyNz0e5QrXs=";
+ 
+     patches = [
+       # Also look for root certificates at $NIX_SSL_CERT_FILE
+@@ -145,7 +145,7 @@ rec {
+     # see https://gitlab.winehq.org/wine/wine-staging
+     staging = fetchFromGitLab {
+       inherit version;
+-      hash = "sha256-fTEzj3o7A9H9jIh3yhw8SCfNsnVeJ6pyL3jERqhVbr8=";
++      hash = "sha256-vhIjeEbWLpcKtkBd/KeAeaLKOUZt7LAkH6GTebs3ROM=";
+       domain = "gitlab.winehq.org";
+       owner = "wine";
+       repo = "wine-staging";
