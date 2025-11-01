@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/github-script/merge: various improvements
-Date: Sat, 01 Nov 2025 22:38:26 +0000
-Message-ID: <457652.rc2483980911@nixpkgs.nixlore.dev>
-In-Reply-To: <457652.rc2483977650@nixpkgs.nixlore.dev>
-References: <457652@nixpkgs.nixlore.dev> <457652.rc2483977650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethersync: use warnAlias
+Date: Sat, 01 Nov 2025 22:38:53 +0000
+Message-ID: <457608.merged.1762036733@nixpkgs.nixlore.dev>
+In-Reply-To: <457608@nixpkgs.nixlore.dev>
+References: <457608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652#discussion_r2483980911
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457608
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -217,19 +218,20 @@ async function handleMerge({
-> [...]
-> +      'Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:',
->        ...Object.entries(checklist).map(
->          ([msg, res]) => `- :${res ? 'white_check_mark' : 'x'}: ${msg}`,
->        ),
-> -      `- :${canUseMergeBot ? 'white_check_mark' : 'x'}: ${comment.user.login} can use the merge bot.`,
-> -      `- :${isEligible ? 'white_check_mark' : 'x'}: ${comment.user.login} is eligible to merge changes to the touched packages.`,
-> +      `- :${isMaintainer ? 'white_check_mark' : 'x'}: ${comment.user.login} is a member of the [nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) team.`,
-> +      `- :${isEligible ? 'white_check_mark' : 'x'}: ${comment.user.login} is eligible to merge changes to all touched packages.`,
-
-I can't say whether they are a maintainer of all touched packages, because I am only testing for those in by-name. So once a non-by-name package is in the mix, the proposed change might not reflect reality anymore.
+Merged into master as 5466503e6db0ff1d73b4afc56678917e5ae840e6.
