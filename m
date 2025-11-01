@@ -1,23 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipget: 0.12.0 -> 0.12.1
-Date: Sat, 01 Nov 2025 17:33:05 +0000
-Message-ID: <457555.c3476595384@nixpkgs.nixlore.dev>
-In-Reply-To: <457555@nixpkgs.nixlore.dev>
-References: <457555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.90.0 -> 1.91.0
+Date: Sat, 01 Nov 2025 17:33:49 +0000
+Message-ID: <457185.c3476600391@nixpkgs.nixlore.dev>
+In-Reply-To: <457185@nixpkgs.nixlore.dev>
+References: <457185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457555#issuecomment-3476595384
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457185#issuecomment-3476600391
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requirements to merge this PR:
-- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
-- :white_check_mark: PR touches only files in `pkgs/by-name/`.
-- :white_check_mark: PR authored by r-ryantm or committer.
-- :white_check_mark: PR has maintainers eligible for merge.
-- :white_check_mark: Luflosi can use the merge bot.
-- :white_check_mark: Luflosi is eligible to merge changes to the touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
+That will keep using our wrapped Clang to build with the wrong `--target=…` on Clang platforms, which is not ideal. I’d suggest dropping the Clang conditional, or perhaps refining to `stdenv.targetPlatform.config != "wasm32-unknown-none"` or something. We should also be able to drop the `hardeningDisable` as a result.
