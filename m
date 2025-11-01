@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.plumbum: 1.9.0 -> 1.10.0
-Date: Sat, 01 Nov 2025 16:38:05 +0000
-Message-ID: <457574.patch.89b593f046bf@nixpkgs.nixlore.dev>
-In-Reply-To: <457574@nixpkgs.nixlore.dev>
-References: <457574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] workflows/bot: fix permission in test workflow
+Date: Sat, 01 Nov 2025 16:38:43 +0000
+Message-ID: <457575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457574/commits/89b593f046bf5b15d735407403f19ddf0ef697b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457575
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plumbum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When fixing the permissions of the workflow in CI, I forgot to adjust the permissions for the Test workflow. This is only relevant when making changes to these workflows, not for any other PRs.
 
-diff --git a/pkgs/development/python-modules/plumbum/default.nix b/pkgs/development/python-modules/plumbum/default.nix
-index fdd6b39f655c..64750378f233 100644
---- a/pkgs/development/python-modules/plumbum/default.nix
-+++ b/pkgs/development/python-modules/plumbum/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "plumbum";
--  version = "1.9.0";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "tomerfiliba";
-     repo = "plumbum";
-     tag = "v${version}";
--    hash = "sha256-3PAvSjZ0+BMq+/g4qNNZl27KnAm01fWFYxBBY+feNTU=";
-+    hash = "sha256-ca9avbBJnMecuKljIrx3mYIGA50QXmhC/LP3hM9Uvcs=";
-   };
- 
-   build-system = [
+Forgot to do that in #457566. This one needs *no* adjustments for the app. Should fix the CI failure in the backport #457557.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457575
+base-commit: e70febf4616940aa05e9ff6e3aee9fa7cc8571d6
