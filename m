@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-10-22 -> 0-unstable-2025-10-31
-Date: Sat, 01 Nov 2025 15:19:16 +0000
-Message-ID: <457553.merged.1762010356@nixpkgs.nixlore.dev>
-In-Reply-To: <457553@nixpkgs.nixlore.dev>
-References: <457553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tsandall.opa: 0.19.0 -> 0.20.0
+Date: Sat, 01 Nov 2025 15:23:46 +0000
+Message-ID: <457447.r3407571705@nixpkgs.nixlore.dev>
+In-Reply-To: <457447@nixpkgs.nixlore.dev>
+References: <457447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457553
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457447#pullrequestreview-3407571705
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e548a8d5eba8f316bee0eadb4f94b8a635879d31.
+Approved.
+
+Reviewed-by: msanft <msanft@users.noreply.github.com>
