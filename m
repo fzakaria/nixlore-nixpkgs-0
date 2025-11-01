@@ -1,87 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.fastapi-mail: 1.5.0 -> 1.5.8
-Date: Sat, 01 Nov 2025 08:45:33 +0000
-Message-ID: <457491.patch.b8c355a24dc6@nixpkgs.nixlore.dev>
-In-Reply-To: <457491@nixpkgs.nixlore.dev>
-References: <457491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cyclonedx-python-lib: 11.4.0 -> 11.5.0
+Date: Sat, 01 Nov 2025 08:46:14 +0000
+Message-ID: <457481.c3475982924@nixpkgs.nixlore.dev>
+In-Reply-To: <457481@nixpkgs.nixlore.dev>
+References: <457481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457491/commits/b8c355a24dc617817410fe1101ba9473af04bab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457481#issuecomment-3475982924
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sabuhish/fastapi-mail/releases/tag/1.5.8
----
- .../python-modules/fastapi-mail/default.nix       | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/fastapi-mail/default.nix b/pkgs/development/python-modules/fastapi-mail/default.nix
-index 4fb8c7b1b621..4311c27f9bdb 100644
---- a/pkgs/development/python-modules/fastapi-mail/default.nix
-+++ b/pkgs/development/python-modules/fastapi-mail/default.nix
-@@ -3,6 +3,7 @@
-   aiosmtplib,
-   blinker,
-   buildPythonPackage,
-+  cryptography,
-   email-validator,
-   fakeredis,
-   fetchFromGitHub,
-@@ -13,27 +14,27 @@
-   pydantic,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   redis,
-+  regex,
-   starlette,
- }:
- 
- buildPythonPackage rec {
-   pname = "fastapi-mail";
--  version = "1.5.0";
-+  version = "1.5.8";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "sabuhish";
-     repo = "fastapi-mail";
-     tag = version;
--    hash = "sha256-v8cf4GlYAdl5+iD7hJHW+FuDN/I/VygWaaZLEotDNCU=";
-+    hash = "sha256-xxArFytTJKLTlBjR3T+c1OTpK3vSgIrpRJqQEcFs4J4=";
-   };
- 
-   pythonRelaxDeps = [
-     "aiosmtplib"
-+    "cryptography"
-+    "email-validator"
-     "pydantic"
-   ];
- 
-@@ -42,11 +43,13 @@ buildPythonPackage rec {
-   dependencies = [
-     aiosmtplib
-     blinker
-+    cryptography
-     email-validator
-     fakeredis
-     jinja2
-     pydantic
-     pydantic-settings
-+    regex
-     starlette
-   ];
- 
-@@ -72,7 +75,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module for sending emails and attachments";
-     homepage = "https://github.com/sabuhish/fastapi-mail";
--    changelog = "https://github.com/sabuhish/fastapi-mail/releases/tag/${version}";
-+    changelog = "https://github.com/sabuhish/fastapi-mail/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457481`
+Commit: `7ac221f97f4b3e3ac5af8e05826a5604c5509596`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- cyclonedx-python
+- cyclonedx-python.dist
+- pip-audit
+- pip-audit.dist
+- python312Packages.cyclonedx-python-lib
+- python312Packages.cyclonedx-python-lib.dist
+- python313Packages.cyclonedx-python-lib
+- python313Packages.cyclonedx-python-lib.dist
