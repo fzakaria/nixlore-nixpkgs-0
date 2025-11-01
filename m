@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: migrate python3Packages with toPythonApplication to by-name
-Date: Sat, 01 Nov 2025 16:49:20 +0000
-Message-ID: <454559.rc2483793908@nixpkgs.nixlore.dev>
+Date: Sat, 01 Nov 2025 16:54:22 +0000
+Message-ID: <454559.rc2483796115@nixpkgs.nixlore.dev>
 In-Reply-To: <454559.rc2479168948@nixpkgs.nixlore.dev>
 References: <454559@nixpkgs.nixlore.dev> <454559.rc2479168948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454559#discussion_r2483793908
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454559#discussion_r2483796115
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,6 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1 @@
 > +{ python3Packages }: with python3Packages; toPythonApplication acquire
 
-> `lib.intersectAttrs (lib.functionArgs override) args`
-
-This suffers from https://github.com/NixOS/nixpkgs/pull/454559#discussion_r2480385902, too, right?
+No, because of the left‐hand side of the `//`. It includes `lib` and `python3Packages` only if the package supports their override, and includes every other argument.
