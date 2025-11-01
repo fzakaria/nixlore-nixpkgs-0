@@ -1,27 +1,16 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "JasperSurmont" <JasperSurmont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcosmicAppHook: include only fallback themes from settings
-Date: Sat, 01 Nov 2025 16:25:34 +0000
-Message-ID: <456711.rc2483785383@nixpkgs.nixlore.dev>
-In-Reply-To: <456711.rc2476601863@nixpkgs.nixlore.dev>
-References: <456711@nixpkgs.nixlore.dev> <456711.rc2476601863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bolt-launcher: 0.20.0 -> 0.20.4
+Date: Sat, 01 Nov 2025 16:43:24 +0000
+Message-ID: <457008.c3476548677@nixpkgs.nixlore.dev>
+In-Reply-To: <457008@nixpkgs.nixlore.dev>
+References: <457008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456711#discussion_r2483785383
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457008#issuecomment-3476548677
+X-GitHub-Login: JasperSurmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libcosmicAppHook/package.nix b/pkgs/by-name/li/libcosmicAppHook/package.nix
-> @@ -44,8 +45,16 @@ makeSetupHook {
-> [...]
->    substitutions = {
-> -    fallbackXdgDirs = "${lib.optionalString includeSettings "${targetPackages.cosmic-settings}/share:"}${targetPackages.cosmic-icons}/share";
-> -
-> +    fallbackXdgDirs =
-> +      let
-> +        fallbackThemes = runCommand "cosmic-fallback-themes" { } ''
-> +          mkdir -p $out/share/cosmic
-> +          cp -r ${targetPackages.cosmic-settings}/share/cosmic/* $out/share/cosmic
-
-Done :)
+This should be fine, Adam builds Bolt himself with 139 now, but I don't believe the changes affect us. We just need to keep an eye out when there are backward incompatible changes.
+As I'm on holiday I cannot test the package, so I'll let @nezia1 approve if it works for him :)
