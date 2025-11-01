@@ -1,15 +1,15 @@
-From: "claudiofreitas" <claudiofreitas@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless: Can't run paperless-manage document_importer due to paperless user not being a member of redis-paperless group
-Date: Sat, 01 Nov 2025 13:42:58 +0000
-Message-ID: <457512.c3476386053@nixpkgs.nixlore.dev>
-In-Reply-To: <457512@nixpkgs.nixlore.dev>
-References: <457512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] web-apps: init at 2.0.1
+Date: Sat, 01 Nov 2025 13:42:59 +0000
+Message-ID: <457517.r3407538354@nixpkgs.nixlore.dev>
+In-Reply-To: <457517@nixpkgs.nixlore.dev>
+References: <457517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457512#issuecomment-3476386053
-X-GitHub-Login: claudiofreitas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457517#pullrequestreview-3407538354
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick response and the PR!
+that's it for a moment, will have a proper look later
