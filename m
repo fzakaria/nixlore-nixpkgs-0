@@ -1,59 +1,19 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prefer-remote-fetch: add extendMkDerivation-based approach
-Date: Sat, 01 Nov 2025 02:57:40 +0000
-Message-ID: <457426.patch.f8aa2ae6c299@nixpkgs.nixlore.dev>
-In-Reply-To: <457426@nixpkgs.nixlore.dev>
-References: <457426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prefer-remote-fetch: use override instead of knowledge of build helper internals
+Date: Sat, 01 Nov 2025 02:59:31 +0000
+Message-ID: <457313.c3475485456@nixpkgs.nixlore.dev>
+In-Reply-To: <457313@nixpkgs.nixlore.dev>
+References: <457313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457426/commits/f8aa2ae6c299c4387ba9a44a7323033f6655c921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457313#issuecomment-3475485456
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../prefer-remote-fetch/default.nix           | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+I prefer making all configurations go through the `overrideAttrs`-related interface and reserving the `override`-related interface for `callPackage` purposes.
 
-diff --git a/pkgs/build-support/prefer-remote-fetch/default.nix b/pkgs/build-support/prefer-remote-fetch/default.nix
-index d686533f69e0..ba7d2f4a7cd1 100644
---- a/pkgs/build-support/prefer-remote-fetch/default.nix
-+++ b/pkgs/build-support/prefer-remote-fetch/default.nix
-@@ -10,24 +10,26 @@
- # $ mkdir ~/.config/nixpkgs/overlays/
- # $ echo 'self: super: super.prefer-remote-fetch self super' > ~/.config/nixpkgs/overlays/prefer-remote-fetch.nix
- #
--self: super: {
-+self: super:
-+let
-+  extendDrvArgs =
-+    finalAttrs: args:
-+    {
-+      preferLocalBuild = args.preferLocalBuild or false;
-+    };
-+in
-+{
-   binary-cache = args: super.binary-cache ({ preferLocalBuild = false; } // args);
-   buildenv = args: super.buildenv ({ preferLocalBuild = false; } // args);
-   fetchfossil = args: super.fetchfossil ({ preferLocalBuild = false; } // args);
-   fetchdocker = args: super.fetchdocker ({ preferLocalBuild = false; } // args);
--  fetchgit = args: super.fetchgit ({ preferLocalBuild = false; } // args);
-+  fetchgit = super.lib.extendMkDerivation { constructDrv = super.fetchgit; inherit extendDrvArgs; };
-   fetchgx = args: super.fetchgx ({ preferLocalBuild = false; } // args);
--  fetchhg = args: super.fetchhg ({ preferLocalBuild = false; } // args);
-+  fetchhg = super.lib.extendMkDerivation { constructDrv = super.fetchhg; inherit extendDrvArgs; };
-   fetchipfs = args: super.fetchipfs ({ preferLocalBuild = false; } // args);
-   fetchrepoproject = args: super.fetchrepoproject ({ preferLocalBuild = false; } // args);
-   fetchs3 = args: super.fetchs3 ({ preferLocalBuild = false; } // args);
-   fetchsvn = args: super.fetchsvn ({ preferLocalBuild = false; } // args);
--  fetchurl =
--    fpArgs:
--    super.fetchurl (
--      super.lib.extends (finalAttrs: args: { preferLocalBuild = args.preferLocalBuild or false; }) (
--        super.lib.toFunction fpArgs
--      )
--    );
-+  fetchurl = super.lib.extendMkDerivation { constructDrv = super.fetchurl; inherit extendDrvArgs; };
-   mkNugetSource = args: super.mkNugetSource ({ preferLocalBuild = false; } // args);
- }
+This is harder for packages, as there's little mechanisms we could use to expose the supported attributes. For build helpers, however, we have function arguments.
+
+PR #457426 proposes a `lib.extendMkDerivatin` equivalence of `args: super.fetch { preferLocalBuild = args.preferLocalBuild or false; }` with function arguments inherited.
