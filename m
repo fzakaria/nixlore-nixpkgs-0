@@ -1,26 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "dbrgn" <dbrgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
-Date: Fri, 31 Oct 2025 16:38:51 +0000
-Message-ID: <429189.rc2482060541@nixpkgs.nixlore.dev>
-In-Reply-To: <429189.rc2238902173@nixpkgs.nixlore.dev>
-References: <429189@nixpkgs.nixlore.dev> <429189.rc2238902173@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hostapd: BindsTo dependency not working with virtual AP devices created through iw
+Date: Sat, 01 Nov 2025 23:25:11 +0000
+Message-ID: <429207.c3476956567@nixpkgs.nixlore.dev>
+In-Reply-To: <429207@nixpkgs.nixlore.dev>
+References: <429207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#discussion_r2482060541
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429207#issuecomment-3476956567
+X-GitHub-Login: dbrgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/multi-os.nix b/nixos/tests/nixos-test-driver/multi-os.nix
-> @@ -0,0 +1,79 @@
-> +{ lib, hostPkgs, ... }:
-> +
-> +let
-> +
-> +  nixThePlanet = builtins.getFlake "github:MatthewCroughan/NixThePlanet/c9d159dc2e0049e7b250a767a3a01def52c3412b";
-> +
-> +   # no specific commit in particular
-> +  nix-darwin = builtins.getFlake "github:nix-darwin/nix-darwin/e04a388232d9a6ba56967ce5b53a8a6f713cdfcf";
-
-Is there an open issue about nix-darwin refractor to allow this to happen without flakes?
+@rnhmjoj ah, great, seems this is exactly what I need - apprently I overlooked that in the hostapd docs.
