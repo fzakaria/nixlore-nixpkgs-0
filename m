@@ -1,15 +1,17 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.paddleocr: 3.2.0 -> 3.3.1
-Date: Sat, 01 Nov 2025 15:03:25 +0000
-Message-ID: <457395.c3476441803@nixpkgs.nixlore.dev>
-In-Reply-To: <457395@nixpkgs.nixlore.dev>
-References: <457395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 141.0.3537.99 -> 142.0.3595.53
+Date: Sat, 01 Nov 2025 15:10:53 +0000
+Message-ID: <457494.r3407567759@nixpkgs.nixlore.dev>
+In-Reply-To: <457494@nixpkgs.nixlore.dev>
+References: <457494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457395#issuecomment-3476441803
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457494#pullrequestreview-3407567759
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-paddleocr-3.3.1 doesn't work because it depends on paddlex-3.3.5 which depends on `modelscope` which is not packages for nix and is only right now available in an in-progress pull request https://github.com/NixOS/nixpkgs/pull/456329
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
