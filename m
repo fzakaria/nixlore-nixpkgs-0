@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] source-meta-json-schema: 12.0.0 -> 12.1.1
-Date: Sat, 01 Nov 2025 01:53:48 +0000
-Message-ID: <457415.patch.b2a85b9ba2c1@nixpkgs.nixlore.dev>
-In-Reply-To: <457415@nixpkgs.nixlore.dev>
-References: <457415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: force tests to run serially on FreeBSD
+Date: Sat, 01 Nov 2025 01:55:07 +0000
+Message-ID: <457368.c3475420826@nixpkgs.nixlore.dev>
+In-Reply-To: <457368@nixpkgs.nixlore.dev>
+References: <457368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457415/commits/b2a85b9ba2c17223f0667a82b7a0e0313ee5eb90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457368#issuecomment-3475420826
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/source-meta-json-schema/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+These are some of the tests which are failing when run in parallel, for reference:
 
-diff --git a/pkgs/by-name/so/source-meta-json-schema/package.nix b/pkgs/by-name/so/source-meta-json-schema/package.nix
-index ed3639ded3b5..157feee1c4ad 100644
---- a/pkgs/by-name/so/source-meta-json-schema/package.nix
-+++ b/pkgs/by-name/so/source-meta-json-schema/package.nix
-@@ -5,7 +5,7 @@
-   cmake,
- }:
- let
--  version = "12.0.0";
-+  version = "12.1.1";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "source-meta-json-schema";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "sourcemeta";
-     repo = "jsonschema";
-     rev = "v${version}";
--    hash = "sha256-fhY/DNuQWzVWQC/Ur0Ksp5eW3S7flV2jEaVQiva160Q=";
-+    hash = "sha256-LZxH+S0Vv6ZzQM5BU9f5eqwspPZXxQmweUF/EmHj2IU=";
-   };
- 
-   nativeBuildInputs = [
+```
+  8: Yacc's %type                                    FAILED (input.at:253)
+ 18: EOF redeclared                                  FAILED (input.at:843)
+ 24: Useless printers or destructors                 FAILED (input.at:1085)
+  7: Yacc warnings                                   FAILED (input.at:216)
+172: Build relations                                 FAILED (sets.at:286)
+```
