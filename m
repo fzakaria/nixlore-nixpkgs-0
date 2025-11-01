@@ -1,47 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etherpad-lite: 2.5.1 -> 2.5.3
-Date: Sat, 01 Nov 2025 21:21:49 +0000
-Message-ID: <457638.patch.96fac8371a76@nixpkgs.nixlore.dev>
-In-Reply-To: <457638@nixpkgs.nixlore.dev>
-References: <457638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: remove tsidp subPackage
+Date: Sat, 01 Nov 2025 21:25:38 +0000
+Message-ID: <457628.c3476858600@nixpkgs.nixlore.dev>
+In-Reply-To: <457628@nixpkgs.nixlore.dev>
+References: <457628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457638/commits/96fac8371a76e770aaf4c56957df3edf198d21ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457628#issuecomment-3476858600
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etherpad-lite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/et/etherpad-lite/package.nix b/pkgs/by-name/et/etherpad-lite/package.nix
-index e920c46785e4..594b186702cb 100644
---- a/pkgs/by-name/et/etherpad-lite/package.nix
-+++ b/pkgs/by-name/et/etherpad-lite/package.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "etherpad-lite";
--  version = "2.5.1";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "ether";
-     repo = "etherpad-lite";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0Qrmpz9ehblS2Jdw137CJVKYmhkXt8c9B6kDG8OxZPo=";
-+    hash = "sha256-S8sPS0agLXih39+v7ZXk/khxrjJfoq50j3eXSGa8FQU=";
-   };
- 
-   patches = [
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-gajm1yXQPZZ/oB27HwgTEoKLzwMKsHDoo2w+mIOnJrc=";
-+    hash = "sha256-57LIfY1qH6/y11FB22lThCPUpsyr8YxgX7uNLP1jzAQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 457628`
+Commit: [`d9cd345131adf02e062cf6629e232e1b4292d8a9`](https://github.com/NixOS/nixpkgs/commit/d9cd345131adf02e062cf6629e232e1b4292d8a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9cd345131adf02e062cf6629e232e1b4292d8a9..pull/457628/head))
+Merge: [`562f99e06f6aee278b792433cb5da2f5b8c178ed`](https://github.com/NixOS/nixpkgs/commit/562f99e06f6aee278b792433cb5da2f5b8c178ed)
+
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/19002312742
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tailscale
+- tailscale.derper
+- trayscale
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tailscale
+- tailscale.derper
+- trayscale
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- tailscale
+- tailscale.derper
+- trayscale
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- tailscale
+- tailscale.derper
+- trayscale
