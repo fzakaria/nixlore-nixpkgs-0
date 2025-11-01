@@ -1,21 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Sat, 01 Nov 2025 16:42:45 +0000
-Message-ID: <451168.c3476548319@nixpkgs.nixlore.dev>
-In-Reply-To: <451168@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
+Date: Sat, 01 Nov 2025 17:02:22 +0000
+Message-ID: <451447.rc2483799219@nixpkgs.nixlore.dev>
+In-Reply-To: <451447.r3407600910@nixpkgs.nixlore.dev>
+References: <451447@nixpkgs.nixlore.dev> <451447.r3407600910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#issuecomment-3476548319
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#discussion_r2483799219
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new bot had its first successful merge in https://github.com/NixOS/nixpkgs/pull/457465.
+> diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
+> @@ -32,6 +32,21 @@ lib.recurseIntoAttrs rec {
+>    inherit (test-suite) passthru;
+>  
+>    meta = {
+> +    # Marked broken 2025-11-01 because it has failed on Hydra for nearly a year.
+> +    broken = true;
+> +    # Marked broken 2025-11-01 because it has failed on Hydra for nearly a year.
 
-The bot will also react to PRs that the old merge bot had previously been asked to merge, but failed. Some examples are:
-- https://github.com/NixOS/nixpkgs/pull/455776#issuecomment-3476474702
-- https://github.com/NixOS/nixpkgs/pull/457336#issuecomment-3476474662
-
-This will happen once, because the new bot doesn't recognize the old bot's comments. Not a problem.
+Too many comments here ;)
