@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.55.1 -> 0.56.0
-Date: Sat, 01 Nov 2025 14:36:36 +0000
-Message-ID: <457518.merged.1762007796@nixpkgs.nixlore.dev>
-In-Reply-To: <457518@nixpkgs.nixlore.dev>
-References: <457518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.psutil: 7.1.0 -> 7.1.2
+Date: Sat, 01 Nov 2025 14:37:16 +0000
+Message-ID: <457275.merged.1762007836@nixpkgs.nixlore.dev>
+In-Reply-To: <457275@nixpkgs.nixlore.dev>
+References: <457275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457518
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457275
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794328b6810ee063b9ece0f70d68378958d9b549.
+Merged into staging as 185176e4a4eda1e245151b0e54354d3b05771cb4.
