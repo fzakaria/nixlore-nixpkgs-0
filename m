@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomat: init at 2.3.0
-Date: Sat, 01 Nov 2025 17:29:16 +0000
-Message-ID: <457284.merged.1762018156@nixpkgs.nixlore.dev>
-In-Reply-To: <457284@nixpkgs.nixlore.dev>
-References: <457284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipget: 0.12.0 -> 0.12.1
+Date: Sat, 01 Nov 2025 17:33:05 +0000
+Message-ID: <457555.c3476595384@nixpkgs.nixlore.dev>
+In-Reply-To: <457555@nixpkgs.nixlore.dev>
+References: <457555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457284
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457555#issuecomment-3476595384
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7f192a9c23864a5bb6067597e4886da72b2f5cc.
+Requirements to merge this PR:
+- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
+- :white_check_mark: PR touches only files in `pkgs/by-name/`.
+- :white_check_mark: PR authored by r-ryantm or committer.
+- :white_check_mark: PR has maintainers eligible for merge.
+- :white_check_mark: Luflosi can use the merge bot.
+- :white_check_mark: Luflosi is eligible to merge changes to the touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
