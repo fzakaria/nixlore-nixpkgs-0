@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pihole-ftl: fix `useDnsmasqConfig = true` and add test
-Date: Thu, 30 Oct 2025 22:50:12 +0000
-Message-ID: <434351.rc2479707276@nixpkgs.nixlore.dev>
-In-Reply-To: <434351.patch.42097fb38973@nixpkgs.nixlore.dev>
-References: <434351@nixpkgs.nixlore.dev> <434351.patch.42097fb38973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: warn for passthru.overrideModAttrs lost after overriding
+Date: Sat, 01 Nov 2025 20:07:28 +0000
+Message-ID: <434546.c3476754398@nixpkgs.nixlore.dev>
+In-Reply-To: <434546@nixpkgs.nixlore.dev>
+References: <434546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434351#discussion_r2479707276
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434546#issuecomment-3476754398
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
-> @@ -118,6 +118,8 @@ in
->        configFile = lib.mkOption {
->          type = lib.types.package;
->          readOnly = true;
-> +        default = dnsmasqConf;
-> +        defaultText = lib.literalMD "Path of dnsmasq config file";
-
-```suggestion
-        defaultText = lib.literalExpression "Path of dnsmasq config file";
-```
-literalMD no longer exists
+Hmm, I decided to make this passthru non-overridable in #457308 (by setting it on the right of `//`), I guess I'll need to revert this too?
