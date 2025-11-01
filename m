@@ -1,36 +1,29 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu78: init at 78.1
-Date: Sat, 01 Nov 2025 23:00:05 +0000
-Message-ID: <457645.c3476940426@nixpkgs.nixlore.dev>
-In-Reply-To: <457645@nixpkgs.nixlore.dev>
-References: <457645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/github-script/merge: various improvements
+Date: Sat, 01 Nov 2025 23:00:34 +0000
+Message-ID: <457652.rc2483987338@nixpkgs.nixlore.dev>
+In-Reply-To: <457652.patch.84d6678f3bfd@nixpkgs.nixlore.dev>
+References: <457652@nixpkgs.nixlore.dev> <457652.patch.84d6678f3bfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457645#issuecomment-3476940426
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652#discussion_r2483987338
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -45,19 +45,23 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
+> [...]
+>        filename.startsWith('pkgs/by-name/'),
+>      ),
+> -    'PR authored by r-ryantm or committer.':
+> -      pull_request.user.login === 'r-ryantm' ||
+> -      (await committers).has(pull_request.user.id),
+> -    'PR has maintainers eligible for merge.': eligible.size > 0,
+> +    'PR is at least one of:': {
+> +      'Authored by committer.': (await committers).has(pull_request.user.id),
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457645`
-Commit: `d0c9d55eebfbc898d3e0fc3572c122bbdbbdb3b0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- icu78
-- icu78.dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- icu78
-- icu78.dev
+```suggestion
+      'Authored by a committer.': (await committers).has(pull_request.user.id),
+```
