@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dvclive: 3.48.5 -> 3.49.0
-Date: Sat, 01 Nov 2025 09:08:31 +0000
-Message-ID: <457479.merged.1761988111@nixpkgs.nixlore.dev>
-In-Reply-To: <457479@nixpkgs.nixlore.dev>
-References: <457479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.99 -> 142.0.3595.53
+Date: Sat, 01 Nov 2025 09:10:26 +0000
+Message-ID: <457310.merged.1761988226@nixpkgs.nixlore.dev>
+In-Reply-To: <457310@nixpkgs.nixlore.dev>
+References: <457310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457479
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457310
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 388ad774158c81b5ddf6b951796919e7f590e41d.
+Merged into master as d5cb1900d911fd30f6770b0d8406adb27bee8a45.
