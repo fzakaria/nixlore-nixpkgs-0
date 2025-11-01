@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsPackages: revert throw
-Date: Sat, 01 Nov 2025 18:43:34 +0000
-Message-ID: <457521.rc2483846078@nixpkgs.nixlore.dev>
+Date: Sat, 01 Nov 2025 18:45:01 +0000
+Message-ID: <457521.rc2483847461@nixpkgs.nixlore.dev>
 In-Reply-To: <457521.rc2483825800@nixpkgs.nixlore.dev>
 References: <457521@nixpkgs.nixlore.dev> <457521.rc2483825800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457521#discussion_r2483846078
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457521#discussion_r2483847461
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Also see pkgs/top-level/packages-config.nix
 > +  emacsPackages = dontRecurseIntoAttrs emacs.pkgs;
 
-@panchoh
-
-This thread discusses removing [this line][1] or not. @wolfgangwalther says the search result of my command will disappear if [that line][1] is deleted, which is wrong according to my experiment.
-
-[1]: https://github.com/NixOS/nixpkgs/blob/6be30840ef61e630df95a1cf880cc457fb4b946d/pkgs/top-level/packages-config.nix#L18-L20
+Thanks for the clarification, @jian-lin.
