@@ -1,27 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] surge-XT: fix build; add build options, mrtnvgr to maintainers; no with lib; in meta
-Date: Sat, 01 Nov 2025 18:21:29 +0000
-Message-ID: <455919.rc2483828339@nixpkgs.nixlore.dev>
+Date: Sat, 01 Nov 2025 18:24:51 +0000
+Message-ID: <455919.rc2483829586@nixpkgs.nixlore.dev>
 In-Reply-To: <455919.patch.67e64ebc5d7a@nixpkgs.nixlore.dev>
 References: <455919@nixpkgs.nixlore.dev> <455919.patch.67e64ebc5d7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455919#discussion_r2483828339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455919#discussion_r2483829586
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/su/surge-XT/package.nix b/pkgs/by-name/su/surge-XT/package.nix
-> @@ -27,6 +31,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +    export XDG_DOCUMENTS_DIR=$(mktemp -d)
-> +    substituteInPlace CMakeLists.txt --replace-fail \
-> +      'cmake_minimum_required(VERSION 3.15)' \
-> +      'cmake_minimum_required(VERSION 4.0)'
-> +    substituteInPlace libs/libsamplerate/CMakeLists.txt --replace-fail \
-> +      'cmake_minimum_required(VERSION 3.1..3.18)' \
-> +      'cmake_minimum_required(VERSION 4.0)'
-> +  '';
+> @@ -79,6 +91,7 @@ stdenv.mkDerivation rec {
+>      maintainers = with maintainers; [
 
-Correct me if I'm wrong, but this change is the only change that's needed for fixing the build right?
+Another change that's worth doing while we are here.
+
+```suggestion
+meta = {
+description = "LV2 & VST3 synthesizer plug-in (previously released as Vember Audio Surge)";
+homepage = "https://surge-synthesizer.github.io";
+@@ -79,6 +91,7 @@ stdenv.mkDerivation rec {
+maintainers = with lib.maintainers; [
+```
