@@ -1,15 +1,22 @@
-From: "quotejericho" <quotejericho@users.noreply.github.com>
+From: "Janrupf" <Janrupf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qgnomeplatform
-Date: Sat, 01 Nov 2025 01:34:56 +0000
-Message-ID: <457409.c3475385417@nixpkgs.nixlore.dev>
-In-Reply-To: <457409@nixpkgs.nixlore.dev>
-References: <457409@nixpkgs.nixlore.dev>
+Subject: Re: Build failure when CUDA enabled: firefox
+Date: Sat, 01 Nov 2025 01:37:46 +0000
+Message-ID: <457406.c3475390199@nixpkgs.nixlore.dev>
+In-Reply-To: <457406@nixpkgs.nixlore.dev>
+References: <457406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457409#issuecomment-3475385417
-X-GitHub-Login: quotejericho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457406#issuecomment-3475390199
+X-GitHub-Login: Janrupf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#454910 Was previously for this, but I see that it is closed so I opened this one, if reopening that one would be better than feel free to close this one.
+> The problem is that CUDA propagates `stdenv.cc`. Something on their end to fix, not ours.
+
+Tagging respective CUDA maintainers of `cuda_nvcc` then:
+- @ConnorBaker 
+- @GaetanLepage 
+- @prusnak 
+- @samuela 
+- @SomeoneSerge
