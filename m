@@ -1,27 +1,55 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/github-script/merge: various improvements
-Date: Sat, 01 Nov 2025 23:27:47 +0000
-Message-ID: <457652.rc2483996188@nixpkgs.nixlore.dev>
-In-Reply-To: <457652.patch.84d6678f3bfd@nixpkgs.nixlore.dev>
-References: <457652@nixpkgs.nixlore.dev> <457652.patch.84d6678f3bfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.tok: add missing deps, patchshebangs
+Date: Sat, 01 Nov 2025 23:29:21 +0000
+Message-ID: <457665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652#discussion_r2483996188
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457665
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -45,19 +45,23 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
-> [...]
-> -      (await committers).has(pull_request.user.id),
-> -    'PR has maintainers eligible for merge.': eligible.size > 0,
-> +    'PR is at least one of:': {
-> +      'Authored by committer.': (await committers).has(pull_request.user.id),
-> +      'Authored by r-ryantm.': pull_request.user.login === 'r-ryantm',
-> +    },
-> +    [`PR has ${eligible.size} maintainer(s) eligible to merge changes to all touched packages.`]:
-> +      eligible.size > 0,
+https://github.com/NixOS/nixpkgs/pull/457385
 
-This is quite an unwieldy message for what seems like the least “relevant” criterion. Is this check strictly redundant to the other checks (i.e. it will never fail when the others pass), or is it actually checking something that isn’t covered by others?
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457665
+base-commit: 9d7bcf3b9443a55f68333311fd1de2fc55609214
