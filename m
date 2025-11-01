@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradle: use official Gradle wrapper
-Date: Sat, 01 Nov 2025 05:45:53 +0000
-Message-ID: <449037.c3475813068@nixpkgs.nixlore.dev>
-In-Reply-To: <449037@nixpkgs.nixlore.dev>
-References: <449037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x42-plugins: remove gtk2
+Date: Sat, 01 Nov 2025 16:18:57 +0000
+Message-ID: <448751.merged.1762013937@nixpkgs.nixlore.dev>
+In-Reply-To: <448751@nixpkgs.nixlore.dev>
+References: <448751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449037#issuecomment-3475813068
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448751
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to draft this until after 25.11 because we should just go all the way with this.
+Merged into master as 57d8324305ad55f9af289e14b1ece97cb6b11cf7.
