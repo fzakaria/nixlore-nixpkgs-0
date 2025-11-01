@@ -1,43 +1,37 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/printing: fix printing from cups-browsed (eg, from ipp-usb)
-Date: Sat, 01 Nov 2025 16:58:45 +0000
-Message-ID: <457578.patch.9afc73703f1b@nixpkgs.nixlore.dev>
-In-Reply-To: <457578@nixpkgs.nixlore.dev>
-References: <457578@nixpkgs.nixlore.dev>
+Subject: Sandbox escape in smolagents Local Python execution environment via dunder attributes
+Date: Sat, 01 Nov 2025 17:03:28 +0000
+Message-ID: <457579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457578/commits/9afc73703f1bc502846f0a440a90867a3122cdcc
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457579
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When cups-browsed was separated from cups in f1f9a54031dbc95b6e924772fddd125debb697bb
-the implicitclass backend ($out/lib/cups/backend/implicitclass) was
-moved from cups-filters to cups-browsed. When ipp-usb advertises a
-printer, cups-browsed configures cups to add an implicitclass://...
-printer and cups fails to find the corresponding backend:
+- [CVE-2025-9959](https://nvd.nist.gov/vuln/detail/CVE-2025-9959)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0005)
+- affected package maintainers: cc `@fabaff`
 
-cups.service cupsd[788465] DEBUG Canon_TR4500_series_USB device-uri: Unknown scheme in URI
-cups.service cupsd[788465] DEBUG CUPS-Add-Modify-Printer client-error-not-possible: Bad device-uri scheme "implicitclass".
-cups.service cupsd[788465] ERROR [Client 6] Returning IPP client-error-not-possible for CUPS-Add-Modify-Printer (ipp://localhost/printers/Canon_TR4500_series_USB) from localhost
+## Description
 
-This commit adds cups-browsed to the packages that compose the ServerBin
-option of cups-files.conf so that cups can find the implicitclass
-backend.
+Incomplete validation of dunder attributes allows an attacker to escape from the Local Python execution environment sandbox, enforced by smolagents. The attack requires a Prompt Injection in order to trick the agent to create malicious code.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:H/A:L
+- CVSS version: 3.1
+- Attack vector (AV): NETWORK
+- Attack complexity (AC): LOW
+- Privileges required (PR): NONE
+- User interaction (UI): REQUIRED
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): LOW
+- Integrity impact (I): HIGH
+- Availability impact (A): LOW
+
+Affected packages
+- `python312Packages.smolagents`
+- `python313Packages.smolagents`
+
 ---
- nixos/modules/services/printing/cupsd.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index ce0b1159470a..37e15130b8cd 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -54,6 +54,7 @@ let
-       cups-filters
-       pkgs.ghostscript
-     ]
-+    ++ lib.optional cfg.browsed.enable cfg.browsed.package
-     ++ cfg.drivers;
-     pathsToLink = [
-       "/lib"
+GitHub: https://github.com/NixOS/nixpkgs/issues/457579
