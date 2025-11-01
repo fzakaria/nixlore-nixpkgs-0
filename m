@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages: revert throw
-Date: Sat, 01 Nov 2025 19:09:54 +0000
-Message-ID: <457521.rc2483854970@nixpkgs.nixlore.dev>
-In-Reply-To: <457521.rc2483821830@nixpkgs.nixlore.dev>
-References: <457521@nixpkgs.nixlore.dev> <457521.rc2483821830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wash-cli: 0.39.0 -> 1.0.0-beta.10
+Date: Sat, 01 Nov 2025 19:10:56 +0000
+Message-ID: <457188.merged.1762024256@nixpkgs.nixlore.dev>
+In-Reply-To: <457188@nixpkgs.nixlore.dev>
+References: <457188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457521#discussion_r2483854970
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457188
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-Adding `emacsPackages` to CI sounds good!  Maybe `emacsPackages` can be added to CI via something similar `packages-ocnfig.nix`.  (Just saying.  I have not read the CI code and I do not think I have a say in CI things.)
+Merged into master as 02f9db50b92d5b33d3dd6a2f74fa579c6a932ad9.
