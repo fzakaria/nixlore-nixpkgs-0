@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfxreconstruct: 1.0.4 -> 1.0.4-unstable-2025-10-30
-Date: Sat, 01 Nov 2025 12:23:53 +0000
-Message-ID: <456742.rc2483703339@nixpkgs.nixlore.dev>
-In-Reply-To: <456742.rc2483702753@nixpkgs.nixlore.dev>
-References: <456742@nixpkgs.nixlore.dev> <456742.rc2483702753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] c-blosc2: 2.21.3 -> 2.22.0
+Date: Sat, 01 Nov 2025 12:28:38 +0000
+Message-ID: <456676.c3476340076@nixpkgs.nixlore.dev>
+In-Reply-To: <456676@nixpkgs.nixlore.dev>
+References: <456676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456742#discussion_r2483703339
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456676#issuecomment-3476340076
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gf/gfxreconstruct/package.nix b/pkgs/by-name/gf/gfxreconstruct/package.nix
-
-Also note that there have been some commits in the meantime, not sure if you think they're worth picking up.
+This will need a corresponding `python3Packages.blosc2` update...
