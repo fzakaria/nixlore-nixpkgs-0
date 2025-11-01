@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dav1d: 1.5.1 -> 1.5.2
-Date: Sat, 01 Nov 2025 13:01:48 +0000
-Message-ID: <457539.patch.7c4669cdc901@nixpkgs.nixlore.dev>
-In-Reply-To: <457539@nixpkgs.nixlore.dev>
-References: <457539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.100.1 -> 1.101
+Date: Sat, 01 Nov 2025 13:03:44 +0000
+Message-ID: <457530.c3476359460@nixpkgs.nixlore.dev>
+In-Reply-To: <457530@nixpkgs.nixlore.dev>
+References: <457530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457539/commits/7c4669cdc901b4970827445d71d8e45a82bca60f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457530#issuecomment-3476359460
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dav1d/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/dav1d/package.nix b/pkgs/by-name/da/dav1d/package.nix
-index 23d72c245d00..443ad79790c5 100644
---- a/pkgs/by-name/da/dav1d/package.nix
-+++ b/pkgs/by-name/da/dav1d/package.nix
-@@ -27,13 +27,13 @@ assert useVulkan -> withExamples;
- 
- stdenv.mkDerivation rec {
-   pname = "dav1d";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "videolan";
-     repo = "dav1d";
-     rev = version;
--    hash = "sha256-qcs9QoZ/uWEQ8l1ChZ8nYctZnnWJ0VvCw1q2rEktC9g=";
-+    hash = "sha256-rxRO5EWjrOUsCYXd2rDDhfcEZbfSuMfjujRAHTqUYhI=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 457530`
+Commit: [`5e43b8b62e3b75ee07a31ed7219bed425e79f4b4`](https://github.com/NixOS/nixpkgs/commit/5e43b8b62e3b75ee07a31ed7219bed425e79f4b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e43b8b62e3b75ee07a31ed7219bed425e79f4b4..pull/457530/head))
+Merge: [`51817ee7517d4c3f16696ff2fe2a0f50a190b208`](https://github.com/NixOS/nixpkgs/commit/51817ee7517d4c3f16696ff2fe2a0f50a190b208)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/18996947025
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
