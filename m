@@ -1,16 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: build with --enable-default-pie configure option
-Date: Fri, 31 Oct 2025 21:40:45 +0000
-Message-ID: <439314.c3474976911@nixpkgs.nixlore.dev>
-In-Reply-To: <439314@nixpkgs.nixlore.dev>
-References: <439314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Reapply "stdenv: Add CPE fields to meta"
+Date: Sat, 01 Nov 2025 13:05:53 +0000
+Message-ID: <439074.c3476360970@nixpkgs.nixlore.dev>
+In-Reply-To: <439074@nixpkgs.nixlore.dev>
+References: <439074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439314#issuecomment-3474976911
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439074#issuecomment-3476360970
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broke `whisper`. Proposed a possible workaround:
-- https://github.com/NixOS/nixpkgs/pull/457358
+This feature seems very half baked:
+- It has no internal usage & is pure overhead at the moment
+- The design looks overly memory intensive (way too many attrsets all over the place)
+
+I'm not opposed to the feature as such, but it needs to go back to the drawing board.
+I want to revert this before it goes into 25.11.
