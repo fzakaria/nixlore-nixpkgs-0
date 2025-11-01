@@ -1,17 +1,42 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-10-28 -> 0-unstable-2025-10-31
-Date: Sat, 01 Nov 2025 09:47:37 +0000
-Message-ID: <457361.c3476099810@nixpkgs.nixlore.dev>
-In-Reply-To: <457361@nixpkgs.nixlore.dev>
-References: <457361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.llama-cloud-services: 0.6.69 -> 0.6.77, python313Packages.llama-parse: 0.6.54 -> 0.6.77
+Date: Sat, 01 Nov 2025 09:49:06 +0000
+Message-ID: <457495.c3476101106@nixpkgs.nixlore.dev>
+In-Reply-To: <457495@nixpkgs.nixlore.dev>
+References: <457495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457361#issuecomment-3476099810
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457495#issuecomment-3476101106
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As browsers are security critical packages, usually I assume that every update fixes some kind of security vulnerability. 
+## `nixpkgs-review` result
 
-Feel free to remove this tag if this is not the case.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457495`
+Commit: `22f482a5bf5bf958186d6069fe3abd421b71ed4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
