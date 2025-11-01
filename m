@@ -1,19 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: migrate python3Packages with toPythonApplication to by-name
-Date: Sat, 01 Nov 2025 16:54:22 +0000
-Message-ID: <454559.rc2483796115@nixpkgs.nixlore.dev>
-In-Reply-To: <454559.rc2479168948@nixpkgs.nixlore.dev>
-References: <454559@nixpkgs.nixlore.dev> <454559.rc2479168948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubo: 0.36.0 -> 0.38.2
+Date: Sat, 01 Nov 2025 18:13:44 +0000
+Message-ID: <454562.c3476641242@nixpkgs.nixlore.dev>
+In-Reply-To: <454562@nixpkgs.nixlore.dev>
+References: <454562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454559#discussion_r2483796115
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454562#issuecomment-3476641242
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/acquire/package.nix b/pkgs/by-name/ac/acquire/package.nix
-> @@ -0,0 +1 @@
-> +{ python3Packages }: with python3Packages; toPythonApplication acquire
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-No, because of the left‐hand side of the `//`. It includes `lib` and `python3Packages` only if the package supports their override, and includes every other argument.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6012
