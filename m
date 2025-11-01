@@ -1,38 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/bot: allow maintainer merges after committer approval
-Date: Fri, 31 Oct 2025 22:12:28 +0000
-Message-ID: <451362.rc2482795813@nixpkgs.nixlore.dev>
-In-Reply-To: <451362.rc2424629416@nixpkgs.nixlore.dev>
-References: <451362@nixpkgs.nixlore.dev> <451362.rc2424629416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
+Date: Sat, 01 Nov 2025 14:48:10 +0000
+Message-ID: <451447.c3476432321@nixpkgs.nixlore.dev>
+In-Reply-To: <451447@nixpkgs.nixlore.dev>
+References: <451447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451362#discussion_r2482795813
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#issuecomment-3476432321
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -47,9 +64,10 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
->      'PR touches only files in `pkgs/by-name/`.': files.every(({ filename }) =>
->        filename.startsWith('pkgs/by-name/'),
->      ),
-> -    'PR authored by r-ryantm or committer.':
-> +    'PR authored or approved by r-ryantm or committer.':
-
-I now added support for nested ORs, too. It looks like this:
-
----
-
-Requirements to merge this PR:
-- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
-- :white_check_mark: PR touches only files in `pkgs/by-name/`.
-- :white_check_mark: PR has maintainers eligible for merge.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by committer.
-  - :white_large_square: Authored by committer.
-  - :white_check_mark: Authored by r-ryantm.
-- :white_check_mark: wolfgangwalther can use the merge bot.
-- :white_check_mark: wolfgangwalther is eligible to merge changes to the touched packages.
-
-:heavy_check_mark: Merge completed
+Can we add a short comment why those packages where marked broken? Otherwise it is not easy to assess afterwards if it is worth fixing them or it can be just dropped.
