@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83: 8.3.26 -> 8.3.27
-Date: Sat, 01 Nov 2025 17:41:38 +0000
-Message-ID: <457545.merged.1762018898@nixpkgs.nixlore.dev>
-In-Reply-To: <457545@nixpkgs.nixlore.dev>
-References: <457545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: replace `systemd` with `systemdLibs`
+Date: Sat, 01 Nov 2025 17:41:57 +0000
+Message-ID: <457157.c3476618149@nixpkgs.nixlore.dev>
+In-Reply-To: <457157@nixpkgs.nixlore.dev>
+References: <457157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457545
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457157#issuecomment-3476618149
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e70febf4616940aa05e9ff6e3aee9fa7cc8571d6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2624
