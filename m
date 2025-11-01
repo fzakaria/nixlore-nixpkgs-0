@@ -1,83 +1,24 @@
-From: "redbeardymcgee" <redbeardymcgee@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/sunshine: bugs and settings limitations
-Date: Tue, 28 Oct 2025 20:32:52 +0000
-Message-ID: <433058.c3458369264@nixpkgs.nixlore.dev>
-In-Reply-To: <433058@nixpkgs.nixlore.dev>
-References: <433058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages: define tcl8Packages and tcl9Packages
+Date: Sat, 01 Nov 2025 13:24:01 +0000
+Message-ID: <433414.rc2483722780@nixpkgs.nixlore.dev>
+In-Reply-To: <433414.rc2433166112@nixpkgs.nixlore.dev>
+References: <433414@nixpkgs.nixlore.dev> <433414.rc2433166112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433058#issuecomment-3458369264
-X-GitHub-Login: redbeardymcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433414#discussion_r2483722780
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot replicate your report that `applications.apps` doesn't work. For me, it produces the expected JSON file in the nix store, though it seems difficult to ensure that it is well-formed. Here is a working configuration, except that Steam's Big Picture mode never launches. ~~I also simply cannot understand why `way-displays` needs to be wrapped in `sh -c` to work. It may have something to do with the inner single-quotes but it **shouldn't** have an issue; everything is a valid string value in the JSON...~~
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6617,10 +6617,21 @@ with pkgs;
+>    tcl-8_6 = callPackage ../development/interpreters/tcl/8.6.nix { };
+>    tcl-9_0 = callPackage ../development/interpreters/tcl/9.0.nix { };
+>  
+> -  # We don't need versioned package sets thanks to the tcl stubs mechanism
+> -  tclPackages = recurseIntoAttrs (callPackage ./tcl-packages.nix { });
+> +  tclPackages = tcl8Packages;
 
-```nix
-{
-  services.sunshine = let
-    asus = "ASUSTek COMPUTER INC VG27AQ3A T6LMAV005817";
-  in {
-    enable = true;
-    autoStart = true;
-    openFirewall = true;
-
-    settings = {
-      ## General
-      global_prep_cmd =
-        builtins.toJSON
-        [
-          {
-            do = "riverctl focus-output DP-4";
-          }
-          {
-            do = "riverctl set-focused-tags 256";
-            undo = "riverctl set-focused-tags 1";
-          }
-          {
-            do = ''sh -c "way-displays -d scale '${asus}'"'';
-            undo = ''sh -c "way-displays -s scale '${asus}' 1.5"'';
-          }
-        ];
-
-
-      ## Input
-      back_button_timeout = 3000;
-
-      ## Audio/Video
-      output_name = 1;
-    };
-
-    applications = {
-      apps = let
-        res = width: height: refresh: [
-          {
-            do = ''sh -c "way-displays -s mode '${asus}' ${toString width} ${toString height} ${toString refresh}"'';
-            undo = ''sh -c "way-displays -s mode '${asus}' 2560 1440 180"'';
-          }
-        ];
-        bigPicture = ["setsid steam steam://open/bigpicture"];
-      in [
-        {
-          name = "FHD";
-          image = "desktop.png";
-          prep-cmd = res 1920 1080 60;
-          detached = bigPicture;
-        }
-
-        {
-          name = "Deck";
-          image = "steam.png";
-          prep-cmd = res 1280 800 60;
-          detached = bigPicture;
-        }
-      ];
-    };
-  };
-}
-```
-
-Have you tried setting `settings.file_apps` to some path in a writable directory, if you want to edit your `apps.json` through the web UI? I haven't tested this yet, but when `applications.apps` is not set then `sunshine.conf` does not include the config key at all. This may suggest that there is no valid `apps.json` file to use perhaps.
-
-EDIT: I have iterated this config along the way, but the substance is identical. Major difference is using `builtins.toJSON` now instead of inlining JSON as a string value.
+The question is how should packages outside the scope of a `tclNPackages` bring one into scope. Things like Tcl/Tk applications.
