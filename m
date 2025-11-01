@@ -1,19 +1,27 @@
-From: "falko" <falko@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camunda-modeler: 5.39.0 -> 5.42.0
-Date: Sat, 01 Nov 2025 06:29:13 +0000
-Message-ID: <451940.r3406896550@nixpkgs.nixlore.dev>
-In-Reply-To: <451940@nixpkgs.nixlore.dev>
-References: <451940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gonic: 0.18.0 -> 0.19.0
+Date: Sat, 01 Nov 2025 07:10:32 +0000
+Message-ID: <451920.rc2483170903@nixpkgs.nixlore.dev>
+In-Reply-To: <451920.rc2441463723@nixpkgs.nixlore.dev>
+References: <451920@nixpkgs.nixlore.dev> <451920.rc2441463723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451940#pullrequestreview-3406896550
-X-GitHub-Login: falko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451920#discussion_r2483170903
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/audio/gonic.nix b/nixos/modules/services/audio/gonic.nix
+> @@ -10,6 +10,12 @@ let
+> [...]
+>      listsAsDuplicateKeys = true;
+>    };
+> +  throwIfUnset =
+> +    key:
+> +    if cfg.settings ? ${key} then
+> +      cfg.settings.${key}
+> +    else
+> +      throw "Please set services.gonic.settings.${key}. See https://github.com/sentriz/gonic#configuration-options for supported values.";
 
-I tried `nix-build -A camunda-modeler https://github.com/r-ryantm/nixpkgs/archive/c9254ac92a7c72554641a8adb1dbc88270513f36.tar.gz && /nix/store/ysgqklj923w89ajkn27pdqg17vrb350x-camunda-modeler-5.40.1/bin/camunda-modeler --no-sandbox` and that worked fine.
-
-Reviewed-by: falko <falko@users.noreply.github.com>
+@SuperSandro2000 could I please get another review that things are ok now? Thank you.
