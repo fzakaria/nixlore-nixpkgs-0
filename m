@@ -1,17 +1,19 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.temporalio: 1.18.1 -> 1.18.2
-Date: Sat, 01 Nov 2025 20:35:36 +0000
-Message-ID: <457607.r3407710740@nixpkgs.nixlore.dev>
-In-Reply-To: <457607@nixpkgs.nixlore.dev>
-References: <457607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.llvm: remove workaround for LLVMgold-path.patch
+Date: Sat, 01 Nov 2025 20:38:46 +0000
+Message-ID: <457624.c3476784138@nixpkgs.nixlore.dev>
+In-Reply-To: <457624@nixpkgs.nixlore.dev>
+References: <457624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457607#pullrequestreview-3407710740
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457624#issuecomment-3476784138
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> cc timschumi
 
-Reviewed-by: jpds <jpds@users.noreply.github.com>
+With some incredible timing I wiped my stored ca-derivation build today due to being low on space on my testing machine, so it will take me some time to report back with results.
+
+That said, from looking at just the diff it should solve the issue I had just fine.
