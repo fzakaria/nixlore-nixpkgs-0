@@ -1,47 +1,61 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeberg-pages: 6.3 -> 6.4
-Date: Sat, 01 Nov 2025 03:53:14 +0000
-Message-ID: <457436.patch.9d3e955a0ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <457436@nixpkgs.nixlore.dev>
-References: <457436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shadps4: 0.11.0 -> 0.12.5, fix build
+Date: Sat, 01 Nov 2025 03:54:05 +0000
+Message-ID: <457437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457436/commits/9d3e955a0ca8dc8f8d1e21f8b51b10ffaaef42f5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457437
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://codeberg.org/Codeberg/pages-server/compare/v6.3...v6.4
+https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.12.5
+Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.11.0...v.0.12.5
 
-Changelog: https://codeberg.org/Codeberg/pages-server/releases/tag/v6.4
-(cherry picked from commit e50e12466679f9619b2839b27bdf9c119edaf4f5)
+Starting from 0.12.5, shadps4 will become CLI only. However, launchers for it will be introduced.
+I do want to get Darwin working as well, preferably for ARM.
+
+ZHF: #457852
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/co/codeberg-pages/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/codeberg-pages/package.nix b/pkgs/by-name/co/codeberg-pages/package.nix
-index 591d50c060e5..a16b53e8727b 100644
---- a/pkgs/by-name/co/codeberg-pages/package.nix
-+++ b/pkgs/by-name/co/codeberg-pages/package.nix
-@@ -7,17 +7,17 @@
- 
- buildGoModule rec {
-   pname = "codeberg-pages";
--  version = "6.3";
-+  version = "6.4";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "Codeberg";
-     repo = "pages-server";
-     rev = "v${version}";
--    hash = "sha256-5+4yKcXyKSg7Q2h7W3G6AYkIOmYA4D4DDjdLK57lwdw=";
-+    hash = "sha256-xNsob0fW6SaqVKBIgRFj0YZUymHKWWfWZ5UqGkHWOmA=";
-   };
- 
--  vendorHash = "sha256-EefUX5MEQrJGtUbX/bINcMSJQjnnLzKQt04hENY8G2E=";
-+  vendorHash = "sha256-nSFUBIO3ssnwVHcjHRgUWjIK+swZP9PEJOTwM7esIgo=";
- 
-   postPatch = ''
-     # disable httptest
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457437
+base-commit: fa972b1d29bb165bebc538c227a6e57f33631789
