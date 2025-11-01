@@ -1,22 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethersync: 0.8.0 -> teamtype: 0.9.0; update editor plugins
-Date: Sat, 01 Nov 2025 17:11:35 +0000
-Message-ID: <456770.rc2483802387@nixpkgs.nixlore.dev>
-In-Reply-To: <456770.rc2483795933@nixpkgs.nixlore.dev>
-References: <456770@nixpkgs.nixlore.dev> <456770.rc2483795933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faustfmt: init at unstable-2025-10-29
+Date: Sat, 01 Nov 2025 17:21:18 +0000
+Message-ID: <456764.c3476574007@nixpkgs.nixlore.dev>
+In-Reply-To: <456764@nixpkgs.nixlore.dev>
+References: <456764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456770#discussion_r2483802387
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456764#issuecomment-3476574007
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -530,6 +530,7 @@ mapAliases {
->    eris-go = throw "'eris-go' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
->    eriscmd = throw "'eriscmd' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
->    erlang-ls = throw "'erlang-ls' has been removed as it has been archived upstream. Consider using 'erlang-language-platform' instead"; # Added 2025-10-02
-> +  ethersync = teamtype; # Added 2025-10-31
+I don't think this qualifies for nixpkgs at this stage, yet, see the [contribution guide](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package):
 
-Ah, yes. Sorry forgot nixpkgs doesn’t automatically do that on aliases.
+> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories.
