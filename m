@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faudio: 25.10 -> 26.02
-Date: Sat, 01 Nov 2025 23:22:44 +0000
-Message-ID: <457664.patch.20efa3c9d6d2@nixpkgs.nixlore.dev>
-In-Reply-To: <457664@nixpkgs.nixlore.dev>
-References: <457664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/github-script/merge: various improvements
+Date: Sat, 01 Nov 2025 23:27:47 +0000
+Message-ID: <457652.rc2483996188@nixpkgs.nixlore.dev>
+In-Reply-To: <457652.patch.84d6678f3bfd@nixpkgs.nixlore.dev>
+References: <457652@nixpkgs.nixlore.dev> <457652.patch.84d6678f3bfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457664/commits/20efa3c9d6d2ba936e403d56e6afc503a4127c1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652#discussion_r2483996188
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -45,19 +45,23 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
+> [...]
+> -      (await committers).has(pull_request.user.id),
+> -    'PR has maintainers eligible for merge.': eligible.size > 0,
+> +    'PR is at least one of:': {
+> +      'Authored by committer.': (await committers).has(pull_request.user.id),
+> +      'Authored by r-ryantm.': pull_request.user.login === 'r-ryantm',
+> +    },
+> +    [`PR has ${eligible.size} maintainer(s) eligible to merge changes to all touched packages.`]:
+> +      eligible.size > 0,
 
-diff --git a/pkgs/by-name/fa/faudio/package.nix b/pkgs/by-name/fa/faudio/package.nix
-index f593d90a5d6c..0a9afe46e9ac 100644
---- a/pkgs/by-name/fa/faudio/package.nix
-+++ b/pkgs/by-name/fa/faudio/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "faudio";
--  version = "25.10";
-+  version = "26.02";
- 
-   src = fetchFromGitHub {
-     owner = "FNA-XNA";
-     repo = "FAudio";
-     tag = finalAttrs.version;
--    hash = "sha256-WcMjzXlDoHfFpZdrkbVwRS11MvTlIMDCkn34+tSdGi4=";
-+    hash = "sha256-m7kIzdgRfYQ+OEIH6+VlbLpTMINRb6u/5aSWjbjYiTg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This is quite an unwieldy message for what seems like the least “relevant” criterion. Is this check strictly redundant to the other checks (i.e. it will never fail when the others pass), or is it actually checking something that isn’t covered by others?
