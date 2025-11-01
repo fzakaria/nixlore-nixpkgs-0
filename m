@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83: 8.3.26 -> 8.3.27
-Date: Sat, 01 Nov 2025 17:35:47 +0000
-Message-ID: <457545.r3407611034@nixpkgs.nixlore.dev>
-In-Reply-To: <457545@nixpkgs.nixlore.dev>
-References: <457545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: warn about legacy runtime directory when necessary
+Date: Sat, 01 Nov 2025 17:36:57 +0000
+Message-ID: <457355.merged.1762018617@nixpkgs.nixlore.dev>
+In-Reply-To: <457355@nixpkgs.nixlore.dev>
+References: <457355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457545#pullrequestreview-3407611034
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457355
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as f016614633b538d0a20852aa78c1f47c03346256.
