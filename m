@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 306 -> 307
-Date: Sat, 01 Nov 2025 21:24:14 +0000
-Message-ID: <457370.merged.1762032254@nixpkgs.nixlore.dev>
-In-Reply-To: <457370@nixpkgs.nixlore.dev>
-References: <457370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackit-cli: 0.45.0 -> 0.46.0
+Date: Sat, 01 Nov 2025 21:44:06 +0000
+Message-ID: <457394.c3476883768@nixpkgs.nixlore.dev>
+In-Reply-To: <457394@nixpkgs.nixlore.dev>
+References: <457394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457370
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457394#issuecomment-3476883768
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 291adc85a31ac87ad485b4cda0fd7702e4a22d48.
+@NixOS/nixpkgs-merge-bot merge
