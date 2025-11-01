@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.90.0 -> 1.91.0
-Date: Sat, 01 Nov 2025 17:33:49 +0000
-Message-ID: <457185.c3476600391@nixpkgs.nixlore.dev>
-In-Reply-To: <457185@nixpkgs.nixlore.dev>
-References: <457185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php83: 8.3.26 -> 8.3.27
+Date: Sat, 01 Nov 2025 17:35:47 +0000
+Message-ID: <457545.r3407611034@nixpkgs.nixlore.dev>
+In-Reply-To: <457545@nixpkgs.nixlore.dev>
+References: <457545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457185#issuecomment-3476600391
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457545#pullrequestreview-3407611034
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That will keep using our wrapped Clang to build with the wrong `--target=…` on Clang platforms, which is not ideal. I’d suggest dropping the Clang conditional, or perhaps refining to `stdenv.targetPlatform.config != "wasm32-unknown-none"` or something. We should also be able to drop the `hardeningDisable` as a result.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
