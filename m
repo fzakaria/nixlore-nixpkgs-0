@@ -1,143 +1,133 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] ci/github-script/merge: move API requests out of runChecklist
-Date: Sat, 01 Nov 2025 22:21:11 +0000
-Message-ID: <457652.patch.7ea127c83a3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] ci/github-script/merge: move all conditions into runChecklist
+Date: Sat, 01 Nov 2025 22:21:12 +0000
+Message-ID: <457652.patch.6a3c294f6f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <457652@nixpkgs.nixlore.dev>
 References: <457652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652/commits/7ea127c83a3e898fd5d4d75a80a8c824af1eb89c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652/commits/6a3c294f6f0f3c171746434e1753a1a7fc153ffb
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes runChecklist mostly a pure function (except for logging) to
-allow calling it repeatedly later.
+No special casing anymore, all conditions are in the same place. This
+also has the benefit of hiding the "has maintainers eligible for merge"
+condition from comments, because it is only really relevant for
+labeling.
 ---
- ci/github-script/merge.js | 88 ++++++++++++++++++++-------------------
- 1 file changed, 45 insertions(+), 43 deletions(-)
+ ci/github-script/merge.js | 56 ++++++++++++++++++++++++++-------------
+ 1 file changed, 38 insertions(+), 18 deletions(-)
 
 diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-index 1877a296f7e9..481ea105f37b 100644
+index 481ea105f37b..255446c457b2 100644
 --- a/ci/github-script/merge.js
 +++ b/ci/github-script/merge.js
-@@ -1,39 +1,4 @@
--// Caching the list of team members saves API requests when running the bot on the schedule and
--// processing many PRs at once.
--const members = {}
--
--async function runChecklist({ github, context, pull_request, maintainers }) {
--  const pull_number = pull_request.number
--
--  function getTeamMembers(team_slug) {
--    if (context.eventName === 'pull_request') {
--      // We have no chance of getting a token in the pull_request context with the right
--      // permissions to access the members endpoint below. Thus, we're pretending to have
--      // no members. This is OK; because this is only for the Test workflow, not for
--      // real use.
--      return new Set()
--    }
--
--    if (!members[team_slug]) {
--      members[team_slug] = github
--        .paginate(github.rest.teams.listMembersInOrg, {
--          org: context.repo.owner,
--          team_slug,
--          per_page: 100,
--        })
--        .then((members) => new Set(members.map(({ id }) => id)))
--    }
--
--    return members[team_slug]
--  }
--  committers = await getTeamMembers('nixpkgs-committers')
--
--  const files = await github.paginate(github.rest.pulls.listFiles, {
--    ...context.repo,
--    pull_number,
--    per_page: 100,
--  })
--
-+function runChecklist({ committers, files, pull_request, log, maintainers }) {
+@@ -1,4 +1,12 @@
+-function runChecklist({ committers, files, pull_request, log, maintainers }) {
++function runChecklist({
++  committers,
++  files,
++  pull_request,
++  log,
++  maintainers,
++  user,
++  userIsMaintainer,
++}) {
    const packages = files
      .filter(({ filename }) => filename.startsWith('pkgs/by-name/'))
      .map(({ filename }) => filename.split('/')[3])
-@@ -59,10 +24,16 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
-     'PR has maintainers eligible for merge.': eligible.size > 0,
+@@ -21,7 +29,16 @@ function runChecklist({ committers, files, pull_request, log, maintainers }) {
+     'PR authored by r-ryantm or committer.':
+       pull_request.user.login === 'r-ryantm' ||
+       committers.has(pull_request.user.id),
+-    'PR has maintainers eligible for merge.': eligible.size > 0,
++  }
++
++  if (user) {
++    checklist[`${user.login} can use the merge bot.`] = userIsMaintainer
++    checklist[
++      `${user.login} is eligible to merge changes to the touched packages.`
++    ] = eligible.has(user.id)
++  } else {
++    // This is only used when no user is passed, i.e. for labeling.
++    checklist['PR has maintainers eligible to merge.'] = eligible.size > 0
    }
  
-+  const result = Object.values(checklist).every(Boolean)
-+
-+  log('checklist', JSON.stringify(checklist))
-+  log('eligible', JSON.stringify(Array.from(eligible)))
-+  log('result', result)
-+
+   const result = Object.values(checklist).every(Boolean)
+@@ -32,7 +49,6 @@ function runChecklist({ committers, files, pull_request, log, maintainers }) {
+ 
    return {
      checklist,
-     eligible,
--    result: Object.values(checklist).every(Boolean),
-+    result,
+-    eligible,
+     result,
    }
  }
- 
-@@ -91,6 +62,10 @@ async function handleMergeComment({ github, body, node_id, reaction }) {
-   )
- }
- 
-+// Caching the list of team members saves API requests when running the bot on the schedule and
-+// processing many PRs at once.
-+const members = {}
-+
- async function handleMerge({
-   github,
-   context,
-@@ -103,15 +78,42 @@ async function handleMerge({
- }) {
-   const pull_number = pull_request.number
- 
--  const { checklist, eligible, result } = await runChecklist({
--    github,
--    context,
-+  function getTeamMembers(team_slug) {
-+    if (context.eventName === 'pull_request') {
-+      // We have no chance of getting a token in the pull_request context with the right
-+      // permissions to access the members endpoint below. Thus, we're pretending to have
-+      // no members. This is OK; because this is only for the Test workflow, not for
-+      // real use.
-+      return new Set()
-+    }
-+
-+    if (!members[team_slug]) {
-+      members[team_slug] = github
-+        .paginate(github.rest.teams.listMembersInOrg, {
-+          org: context.repo.owner,
-+          team_slug,
-+          per_page: 100,
-+        })
-+        .then((members) => new Set(members.map(({ id }) => id)))
-+    }
-+
-+    return members[team_slug]
-+  }
-+  const committers = await getTeamMembers('nixpkgs-committers')
-+
-+  const files = await github.paginate(github.rest.pulls.listFiles, {
-+    ...context.repo,
-+    pull_number,
-+    per_page: 100,
-+  })
-+
-+  const { checklist, eligible, result } = runChecklist({
-+    committers,
-+    files,
-     pull_request,
-+    log,
-     maintainers,
+@@ -107,14 +123,6 @@ async function handleMerge({
+     per_page: 100,
    })
--  log('checklist', JSON.stringify(checklist))
--  log('eligible', JSON.stringify(Array.from(eligible)))
--  log('result', result)
  
+-  const { checklist, eligible, result } = runChecklist({
+-    committers,
+-    files,
+-    pull_request,
+-    log,
+-    maintainers,
+-  })
+-
    // Only look through comments *after* the latest (force) push.
    const latestChange = events.findLast(({ event }) =>
+     ['committed', 'head_ref_force_pushed'].includes(event),
+@@ -224,9 +232,15 @@ async function handleMerge({
+       }
+     }
+ 
+-    const canUseMergeBot = await isMaintainer(comment.user.login)
+-    const isEligible = eligible.has(comment.user.id)
+-    const canMerge = result && canUseMergeBot && isEligible
++    const { result, checklist } = runChecklist({
++      committers,
++      files,
++      pull_request,
++      log,
++      maintainers,
++      user: comment.user,
++      userIsMaintainer: await isMaintainer(comment.user.login),
++    })
+ 
+     const body = [
+       `<!-- comment: ${comment.node_id} -->`,
+@@ -235,12 +249,10 @@ async function handleMerge({
+       ...Object.entries(checklist).map(
+         ([msg, res]) => `- :${res ? 'white_check_mark' : 'x'}: ${msg}`,
+       ),
+-      `- :${canUseMergeBot ? 'white_check_mark' : 'x'}: ${comment.user.login} can use the merge bot.`,
+-      `- :${isEligible ? 'white_check_mark' : 'x'}: ${comment.user.login} is eligible to merge changes to the touched packages.`,
+       '',
+     ]
+ 
+-    if (canMerge) {
++    if (result) {
+       await react('ROCKET')
+       try {
+         body.push(`:heavy_check_mark: ${await merge()} (#306934)`)
+@@ -264,9 +276,17 @@ async function handleMerge({
+       })
+     }
+ 
+-    if (canMerge) break
++    if (result) break
+   }
+ 
++  const { result } = runChecklist({
++    committers,
++    files,
++    pull_request,
++    log,
++    maintainers,
++  })
++
+   // Returns a boolean, which indicates whether the PR is merge-bot eligible in principle.
+   // This is used to set the respective label in bot.js.
+   return result
