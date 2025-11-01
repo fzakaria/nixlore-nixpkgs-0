@@ -1,33 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wash-cli: 0.39.0 -> 1.0.0-beta.10
-Date: Sat, 01 Nov 2025 19:05:20 +0000
-Message-ID: <457188.r3407655465@nixpkgs.nixlore.dev>
-In-Reply-To: <457188@nixpkgs.nixlore.dev>
-References: <457188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages: revert throw
+Date: Sat, 01 Nov 2025 19:09:54 +0000
+Message-ID: <457521.rc2483854970@nixpkgs.nixlore.dev>
+In-Reply-To: <457521.rc2483821830@nixpkgs.nixlore.dev>
+References: <457521@nixpkgs.nixlore.dev> <457521.rc2483821830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457188#pullrequestreview-3407655465
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457521#discussion_r2483854970
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
-Looking good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457188`
-Commit: `9c9af80c0ea8e66687645abf16fc47ad25e9f09f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wash-cli
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Adding `emacsPackages` to CI sounds good!  Maybe `emacsPackages` can be added to CI via something similar `packages-ocnfig.nix`.  (Just saying.  I have not read the CI code and I do not think I have a say in CI things.)
