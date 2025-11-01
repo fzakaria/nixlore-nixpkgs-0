@@ -1,55 +1,39 @@
-From: "Merikei" <Merikei@users.noreply.github.com>
+From: "Merikei" <73759842+Merikei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xlights: add .desktop file & icon
-Date: Sat, 01 Nov 2025 03:06:47 +0000
-Message-ID: <457427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xlights: add .desktop file & icon
+Date: Sat, 01 Nov 2025 03:06:48 +0000
+Message-ID: <457427.patch.ba98ad04f280@nixpkgs.nixlore.dev>
+In-Reply-To: <457427@nixpkgs.nixlore.dev>
+References: <457427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457427/commits/ba98ad04f280f27006ffb2353dc429d136e5fb7b
 X-GitHub-Login: Merikei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows launching xLights with graphical app launchers, and displays the app icon when launched
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xl/xlights/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457427
-base-commit: a75bb828d1bdfa8d23f60c8cecad54b81b8aef62
+diff --git a/pkgs/by-name/xl/xlights/package.nix b/pkgs/by-name/xl/xlights/package.nix
+index 98d31d1a47c1..8f8787242ba0 100644
+--- a/pkgs/by-name/xl/xlights/package.nix
++++ b/pkgs/by-name/xl/xlights/package.nix
+@@ -13,6 +13,16 @@ appimageTools.wrapType2 rec {
+     hash = "sha256-k5HGk5t/ujPuOU/GlxhA+yKKXy0lq8YkxcQkTUVBYXM=";
+   };
+ 
++  appimageContents = appimageTools.extract { inherit pname version src; };
++
++  extraInstallCommands = ''
++    install -m 444 -D ${appimageContents}/xlights.desktop $out/share/applications/xlights.desktop
++    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/256x256/apps/xlights.png \
++      $out/share/icons/hicolor/256x256/apps/xlights.png
++    substituteInPlace $out/share/applications/xlights.desktop \
++      --replace-fail 'Exec=xLights' 'Exec=xlights'
++  '';
++
+   meta = {
+     description = "Sequencer for lights with USB and E1.31 drivers";
+     homepage = "https://xlights.org";
