@@ -1,25 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloudPackages.apps.gpoddersync: 3.12.2 -> 3.12.2r
-Date: Sat, 01 Nov 2025 22:58:12 +0000
-Message-ID: <457586.rc2483986666@nixpkgs.nixlore.dev>
-In-Reply-To: <457586.patch.4f7cae656363@nixpkgs.nixlore.dev>
-References: <457586@nixpkgs.nixlore.dev> <457586.patch.4f7cae656363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu78: init at 78.1
+Date: Sat, 01 Nov 2025 23:00:05 +0000
+Message-ID: <457645.c3476940426@nixpkgs.nixlore.dev>
+In-Reply-To: <457645@nixpkgs.nixlore.dev>
+References: <457645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457586#discussion_r2483986666
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457645#issuecomment-3476940426
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/31.json b/pkgs/servers/nextcloud/packages/31.json
-> @@ -210,8 +210,8 @@
->      ]
->    },
->    "maps": {
-> -    "hash": "sha256-IupRymjs955TiUutzoTTMeESNfBmAp51l+oBaZwfdN0=",
-> -    "url": "https://github.com/nextcloud/maps/releases/download/v1.6.0/maps-1.6.0.tar.gz",
-> +    "hash": "sha256-E0S/CwXyye19lcuiONEQCyHJqlL0ZG1A9Q7oOTEZH1g=",
-> +    "url": "https://github.com/nextcloud/maps/releases/download/v1.6.0-3-nightly/maps-1.6.0-3-nightly.tar.gz",
+## `nixpkgs-review` result
 
-Please revert this change manually.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457645`
+Commit: `d0c9d55eebfbc898d3e0fc3572c122bbdbbdb3b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- icu78
+- icu78.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- icu78
+- icu78.dev
