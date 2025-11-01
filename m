@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opensmtpd: 7.7.0p0 -> 7.8.0p0
-Date: Sat, 01 Nov 2025 19:23:14 +0000
-Message-ID: <457230.merged.1762024994@nixpkgs.nixlore.dev>
+Date: Sat, 01 Nov 2025 19:24:12 +0000
+Message-ID: <457230.c3476707499@nixpkgs.nixlore.dev>
 In-Reply-To: <457230@nixpkgs.nixlore.dev>
 References: <457230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457230
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457230#issuecomment-3476707499
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf35b722ce2c509a17d498223442226feb0e3f81.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-457230-to-release-25.05 origin/release-25.05
+cd .worktree/backport-457230-to-release-25.05
+git switch --create backport-457230-to-release-25.05
+git cherry-pick -x 81b863527d0013114566253df5462cb58ebe3e4d
+```
