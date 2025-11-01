@@ -1,15 +1,23 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libffi: link tsan tests with pthread library on FreeBSD
-Date: Sat, 01 Nov 2025 16:33:28 +0000
-Message-ID: <457372.c3476542375@nixpkgs.nixlore.dev>
-In-Reply-To: <457372@nixpkgs.nixlore.dev>
-References: <457372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecspresso: 2.6.2 -> 2.6.3
+Date: Sat, 01 Nov 2025 16:37:44 +0000
+Message-ID: <457465.c3476545175@nixpkgs.nixlore.dev>
+In-Reply-To: <457465@nixpkgs.nixlore.dev>
+References: <457465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457372#issuecomment-3476542375
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457465#issuecomment-3476545175
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was under the impression that we did _not_ want to do that, since the PR is not finished and might be rebased and the commit might be garbage collected.
+Requirements to merge this PR:
+- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
+- :white_check_mark: PR touches only files in `pkgs/by-name/`.
+- :white_check_mark: PR authored by r-ryantm or committer.
+- :white_check_mark: PR has maintainers eligible for merge.
+- :white_check_mark: FKouhai can use the merge bot.
+- :white_check_mark: FKouhai is eligible to merge changes to the touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
