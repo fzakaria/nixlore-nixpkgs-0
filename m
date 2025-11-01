@@ -1,46 +1,27 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/paperless: Fails on eml files/processing emails
-Date: Sat, 01 Nov 2025 13:31:34 +0000
-Message-ID: <457509.c3476379591@nixpkgs.nixlore.dev>
-In-Reply-To: <457509@nixpkgs.nixlore.dev>
-References: <457509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hmcl: build from source; refactor; 3.6.18 -> 3.7.6; enable on darwin
+Date: Sat, 01 Nov 2025 13:31:39 +0000
+Message-ID: <457286.rc2483725487@nixpkgs.nixlore.dev>
+In-Reply-To: <457286.patch.7304096067d1@nixpkgs.nixlore.dev>
+References: <457286@nixpkgs.nixlore.dev> <457286.patch.7304096067d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457509#issuecomment-3476379591
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457286#discussion_r2483725487
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to intercept a request in tcpdump, and inspecting it I could see the options.
+> diff --git a/pkgs/by-name/hm/hmcl/package.nix b/pkgs/by-name/hm/hmcl/package.nix
+> @@ -1,51 +1,96 @@
+> [...]
+>  
+> -  dontUnpack = true;
+> +  postPatch = ''
+> +    substituteInPlace HMCL/build.gradle.kts \
+> +      --replace-fail 'dependsOn(createPropertiesFile)' "" \
+> +      --replace-fail '$versionRoot.SNAPSHOT' '${finalAttrs.version}'
+> +    # Credentials
+> +    unzip -j ${finalAttrs.passthru.jar} assets/hmcl.properties -d HMCL/build/
 
-https://github.com/user-attachments/assets/bc87e703-5c7f-4434-8ed6-01c7d4a36e78
-
-If I add `pdfa` as a option to my curl request, it fails the same way.
-```
-> curl --request POST http://localhost:3000/forms/chromium/convert/html --form files=@index.html
- -v -F pdfa="PDF/A-2b"
-Note: Unnecessary use of -X or --request, POST is already inferred.
-* Host localhost:3000 was resolved.
-* IPv6: ::1
-* IPv4: 127.0.0.1
-*   Trying [::1]:3000...
-* Established connection to localhost (::1 port 3000) from ::1 port 47708
-* using HTTP/1.x
-> POST /forms/chromium/convert/html HTTP/1.1
-> Host: localhost:3000
-> User-Agent: curl/8.16.0
-> Accept: */*
-> Content-Length: 14829
-> Content-Type: multipart/form-data; boundary=------------------------CqcmdHFsF1Ev9G4VvdDYWV
->
-* upload completely sent off: 14829 bytes
-< HTTP/1.1 500 Internal Server Error
-< Content-Type: text/plain; charset=UTF-8
-< Gotenberg-Trace: b5642c4e-3731-447a-84e8-241f5213de93
-< Date: Sat, 01 Nov 2025 13:31:20 GMT
-< Content-Length: 21
-<
-* Connection #0 to host localhost:3000 left intact
-Internal Server Error
-```
+The maintainer have indicated their unwillingness to share their MS OauthID and related credentials with downstream (we nixpkgs). We need to address this issue.
