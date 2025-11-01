@@ -1,56 +1,16 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-icon-theme: 8.1.0 -> 8.2.0
-Date: Sat, 01 Nov 2025 07:06:37 +0000
-Message-ID: <457471.patch.793cfe507e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <457471@nixpkgs.nixlore.dev>
-References: <457471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.64.2 -> 2.65.0dev1
+Date: Sat, 01 Nov 2025 07:10:28 +0000
+Message-ID: <457222.c3475879467@nixpkgs.nixlore.dev>
+In-Reply-To: <457222@nixpkgs.nixlore.dev>
+References: <457222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457471/commits/793cfe507e2a881efa2444ed9dd65e44b214ff8f
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457222#issuecomment-3475879467
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/icons/compare/8.1.0...8.2.0
----
- .../pantheon/artwork/elementary-icon-theme/default.nix    | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-index a75c7f4f9ca1..6bffd49239cb 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-@@ -5,6 +5,7 @@
-   nix-update-script,
-   meson,
-   ninja,
-+  adwaita-icon-theme,
-   hicolor-icon-theme,
-   gtk3,
-   xcursorgen,
-@@ -13,13 +14,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "elementary-icon-theme";
--  version = "8.1.0";
-+  version = "8.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "icons";
--    rev = version;
--    sha256 = "sha256-WltMfWMcfUqpnfuGa6NzfxSeTais0MLsiu82ybaOcvs=";
-+    tag = version;
-+    hash = "sha256-ntv+efkyfB66HL3tWEkiOj+MFRGqhfMo1/FUO2fIqBM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -31,6 +32,7 @@ stdenvNoCC.mkDerivation rec {
-   ];
- 
-   propagatedBuildInputs = [
-+    adwaita-icon-theme
-     hicolor-icon-theme
-   ];
- 
+If we cant find a majority vote on this, i rather have us stay conservative and not merge this pre-release, not even for unstable. 
+The reason im ok with adding this to unstable is pretty much that the changes are additions, as far as i know none of the ships changed significantly, so all this allows people is to theorycraft before the update is out officially, but still preserves the actual game data well. If im mistaken about this, then im also firmly against merging this.
