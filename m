@@ -1,22 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stacer: fix cmake 4 build, modernize, move to by-name
-Date: Fri, 31 Oct 2025 22:53:25 +0000
-Message-ID: <454007.c3475129325@nixpkgs.nixlore.dev>
-In-Reply-To: <454007@nixpkgs.nixlore.dev>
-References: <454007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 25.3 -> 25.4
+Date: Sat, 01 Nov 2025 01:04:42 +0000
+Message-ID: <454048.c3475329694@nixpkgs.nixlore.dev>
+In-Reply-To: <454048@nixpkgs.nixlore.dev>
+References: <454048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454007#issuecomment-3475129325
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454048#issuecomment-3475329694
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  OpenType support missing for "Ubuntu", script 11
-  OpenType support missing for "Ubuntu", script 18
-  OpenType support missing for "Ubuntu", script 19
-QObject::setParent: Cannot set parent, new parent is in a different thread
-Segmentation fault         (core dumped) stacer
-```
-Geting a segfault when trying to cleanup files
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6009
