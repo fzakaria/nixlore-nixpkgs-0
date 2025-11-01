@@ -1,55 +1,83 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] empty-epsilon: fix serious-proton build by downgrading glm
-Date: Sat, 01 Nov 2025 15:17:52 +0000
-Message-ID: <457562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] empty-epsilon: avoid ambiguous version to make overrides easier
+Date: Sat, 01 Nov 2025 15:17:53 +0000
+Message-ID: <457562.patch.b9c7f0e6d4eb@nixpkgs.nixlore.dev>
+In-Reply-To: <457562@nixpkgs.nixlore.dev>
+References: <457562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457562/commits/b9c7f0e6d4ebe0e0b2c1dc695fc94f2be563fbca
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wuyoli
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/em/empty-epsilon/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457562
-base-commit: 511d9c9836a8bf457c50409178acb6bbbf7a8c93
+diff --git a/pkgs/by-name/em/empty-epsilon/package.nix b/pkgs/by-name/em/empty-epsilon/package.nix
+index d4009323fb73..9cb8ec06c7ea 100644
+--- a/pkgs/by-name/em/empty-epsilon/package.nix
++++ b/pkgs/by-name/em/empty-epsilon/package.nix
+@@ -14,7 +14,7 @@
+ }:
+ 
+ let
+-  version = {
++  versions = {
+     seriousproton = "2024.12.08";
+     emptyepsilon = "2024.12.08";
+     basis-universal = "1.15_final";
+@@ -23,18 +23,18 @@ let
+   basis-universal = fetchFromGitHub {
+     owner = "BinomialLLC";
+     repo = "basis_universal";
+-    tag = version.basis-universal;
++    tag = versions.basis-universal;
+     hash = "sha256-pKvfVvdbPIdzdSOklicThS7xwt4i3/21bE6wg9f8kHY=";
+   };
+ 
+   serious-proton = stdenv.mkDerivation {
+     pname = "serious-proton";
+-    version = version.seriousproton;
++    version = versions.seriousproton;
+ 
+     src = fetchFromGitHub {
+       owner = "daid";
+       repo = "SeriousProton";
+-      tag = "EE-${version.seriousproton}";
++      tag = "EE-${versions.seriousproton}";
+       hash = "sha256-k1YCB7EJIL+kdlHEU4cJjmLZZAZyxIPU0XlSn2t4C90=";
+     };
+ 
+@@ -64,12 +64,12 @@ in
+ 
+ stdenv.mkDerivation {
+   pname = "empty-epsilon";
+-  version = version.emptyepsilon;
++  version = versions.emptyepsilon;
+ 
+   src = fetchFromGitHub {
+     owner = "daid";
+     repo = "EmptyEpsilon";
+-    tag = "EE-${version.emptyepsilon}";
++    tag = "EE-${versions.emptyepsilon}";
+     hash = "sha256-JsHFwbt4VGsgaZz9uxEmwzZGfkYTNsIZTKkpvCCmI48=";
+   };
+ 
+@@ -87,10 +87,10 @@ stdenv.mkDerivation {
+ 
+   cmakeFlags = [
+     (lib.cmakeFeature "SERIOUS_PROTON_DIR" "${serious-proton.src}")
+-    (lib.cmakeFeature "CPACK_PACKAGE_VERSION" "${version.emptyepsilon}")
+-    (lib.cmakeFeature "CPACK_PACKAGE_VERSION_MAJOR" "${lib.versions.major version.emptyepsilon}")
+-    (lib.cmakeFeature "CPACK_PACKAGE_VERSION_MINOR" "${lib.versions.minor version.emptyepsilon}")
+-    (lib.cmakeFeature "CPACK_PACKAGE_VERSION_PATCH" "${lib.versions.patch version.emptyepsilon}")
++    (lib.cmakeFeature "CPACK_PACKAGE_VERSION" "${versions.emptyepsilon}")
++    (lib.cmakeFeature "CPACK_PACKAGE_VERSION_MAJOR" "${lib.versions.major versions.emptyepsilon}")
++    (lib.cmakeFeature "CPACK_PACKAGE_VERSION_MINOR" "${lib.versions.minor versions.emptyepsilon}")
++    (lib.cmakeFeature "CPACK_PACKAGE_VERSION_PATCH" "${lib.versions.patch versions.emptyepsilon}")
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_BASIS" "${basis-universal}")
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MESHOPTIMIZER" "${meshoptimizer.src}")
+     (lib.cmakeFeature "CMAKE_AR" "${stdenv.cc.cc}/bin/gcc-ar")
