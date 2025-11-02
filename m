@@ -1,32 +1,17 @@
 From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kobweb-cli: init at 0.9.21
-Date: Sun, 02 Nov 2025 17:52:06 +0000
-Message-ID: <452229.rc2484929251@nixpkgs.nixlore.dev>
-In-Reply-To: <452229.patch.e0ebe6d83295@nixpkgs.nixlore.dev>
-References: <452229@nixpkgs.nixlore.dev> <452229.patch.e0ebe6d83295@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 17:54:34 +0000
+Message-ID: <452229.r3408891260@nixpkgs.nixlore.dev>
+In-Reply-To: <452229@nixpkgs.nixlore.dev>
+References: <452229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452229#discussion_r2484929251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452229#pullrequestreview-3408891260
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kobweb-cli/package.nix b/pkgs/by-name/ko/kobweb-cli/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp -r source/* $out/
-> +    chmod +x $out/bin/kobweb
-> +    wrapProgram $out/bin/kobweb \
-> +      --prefix PATH : ${jdk17}/bin
-> +  '';
-> +
+Changes requested.
 
-```suggestion
-
-  passthru.updateScript = nix-update-script { };
-
-```
-Should support auto-updates, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates
+Looks good, just a few minor things. The upstream project is a bit niche judging by github stars, but since it's part of `kobweb` and there's clear interest in it I think it's definitely worth including.
