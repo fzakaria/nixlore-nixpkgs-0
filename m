@@ -1,15 +1,17 @@
-From: "f0rdprefect" <f0rdprefect@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ptouch-driver: wrong values in generated PPDs
-Date: Sun, 02 Nov 2025 12:11:44 +0000
-Message-ID: <439287.c3477913059@nixpkgs.nixlore.dev>
-In-Reply-To: <439287@nixpkgs.nixlore.dev>
-References: <439287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: 14.2.1 -> 14.3.0
+Date: Sun, 02 Nov 2025 16:39:46 +0000
+Message-ID: <439268.c3478093436@nixpkgs.nixlore.dev>
+In-Reply-To: <439268@nixpkgs.nixlore.dev>
+References: <439268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439287#issuecomment-3477913059
-X-GitHub-Login: f0rdprefect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439268#issuecomment-3478093436
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking in differences between PKGBUILD and dependencies used in nixpkgs it seems that the arch build uses foomatic-db-engine-4.
+Maintainer ping
+@rafaelrc7
+@herberteuler
