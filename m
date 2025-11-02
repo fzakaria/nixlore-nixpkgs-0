@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] xdg-desktop-portal-xapp: Fix crashes on non-Cinnamon desktops
-Date: Sun, 02 Nov 2025 02:20:31 +0000
-Message-ID: <457689.merged.1762050031@nixpkgs.nixlore.dev>
-In-Reply-To: <457689@nixpkgs.nixlore.dev>
-References: <457689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] empty-epsilon: fix serious-proton build by downgrading glm
+Date: Sun, 02 Nov 2025 02:28:29 +0000
+Message-ID: <457562.rc2484104844@nixpkgs.nixlore.dev>
+In-Reply-To: <457562.rc2484048040@nixpkgs.nixlore.dev>
+References: <457562@nixpkgs.nixlore.dev> <457562.rc2484048040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457689
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457562#discussion_r2484104844
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4a9ea7252cb9c046a88aed6f6b58e56fbdc81191.
+> diff --git a/pkgs/by-name/em/empty-epsilon/package.nix b/pkgs/by-name/em/empty-epsilon/package.nix
+> @@ -14,7 +14,22 @@
+>  }:
+>  
+>  let
+> -  version = {
+> +  glm' = glm.overrideAttrs (
+
+but glm is not a python package 😅
