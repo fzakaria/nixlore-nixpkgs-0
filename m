@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "amerinor01" <amerinor01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs: pass `lib` to config function
-Date: Sun, 02 Nov 2025 18:18:23 +0000
-Message-ID: <457120.c3478161663@nixpkgs.nixlore.dev>
-In-Reply-To: <457120@nixpkgs.nixlore.dev>
-References: <457120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source-meta-json-schema: 12.0.0 -> 12.1.1
+Date: Sun, 02 Nov 2025 18:37:06 +0000
+Message-ID: <457415.c3478174337@nixpkgs.nixlore.dev>
+In-Reply-To: <457415@nixpkgs.nixlore.dev>
+References: <457415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457120#issuecomment-3478161663
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457415#issuecomment-3478174337
+X-GitHub-Login: amerinor01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to mark this as a draft for now. I think it's probably a sensible change even now the proximate need for it has been backed out (#457338), but not for 25.11.
+@NixOS/nixpkgs-merge-bot merge
