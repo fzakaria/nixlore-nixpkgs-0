@@ -1,19 +1,19 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: 0.14.7 -> 0.15.3
-Date: Sun, 02 Nov 2025 21:14:54 +0000
-Message-ID: <457421.c3478359242@nixpkgs.nixlore.dev>
-In-Reply-To: <457421@nixpkgs.nixlore.dev>
-References: <457421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbt-duckdb: init at 1.9.6
+Date: Sun, 02 Nov 2025 21:31:27 +0000
+Message-ID: <457151.c3478385475@nixpkgs.nixlore.dev>
+In-Reply-To: <457151@nixpkgs.nixlore.dev>
+References: <457151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457421#issuecomment-3478359242
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457151#issuecomment-3478385475
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Today nixpkgs-review work perfectly...
+> @x10an14 don't be so quick to approve a non-buildable package
 
-I have a growing suspicion tests are not thread safe. i.e. we can only run one test at a time. The fact it looks like database tests to shared database is kind of a red flag actually.
-
-Will try '--test-threads=1'.
+Fair, I thought two things (that were obviously wrong, mea culpa, I have now learned):
+- that it _was_ building - I was watching @oTheAnalyst's screen shared on the unofficial discord
+- that the GH action workflow was awaiting an approval before it could run again^^
