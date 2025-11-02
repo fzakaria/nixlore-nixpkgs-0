@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbt-duckdb: init at 1.9.6
-Date: Sun, 02 Nov 2025 19:26:35 +0000
-Message-ID: <457151.c3478211256@nixpkgs.nixlore.dev>
-In-Reply-To: <457151@nixpkgs.nixlore.dev>
-References: <457151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source-meta-json-schema: 12.0.0 -> 12.1.1
+Date: Sun, 02 Nov 2025 19:35:14 +0000
+Message-ID: <457415.merged.1762112114@nixpkgs.nixlore.dev>
+In-Reply-To: <457415@nixpkgs.nixlore.dev>
+References: <457415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457151#issuecomment-3478211256
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457415
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and one more thing I only now understood: since this package has no purpose on its own and only contains Python modules, it better belongs to `python-modules`. There'll be minor differences in the recipe (like all `python3Packages` attrs are now top-level args), see `doc/languages-frameworks/python.section.md`
+Merged into master as e7182b9b3b893939eede26d0a2d1196dead505fb.
