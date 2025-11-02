@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ci/request-reviews: untangle owner-related bash code
-Date: Sun, 02 Nov 2025 15:44:08 +0000
-Message-ID: <457503.merged.1762098248@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 15:45:16 +0000
+Message-ID: <457503.c3478058223@nixpkgs.nixlore.dev>
 In-Reply-To: <457503@nixpkgs.nixlore.dev>
 References: <457503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457503
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457503#issuecomment-3478058223
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1774ef870d51d6cf9f4b24bdc329e57b36e5232a.
+Successfully created backport PR for `release-25.05`:
+- #457831
