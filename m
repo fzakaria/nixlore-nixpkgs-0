@@ -1,122 +1,88 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "Gabgobie" <Gabgobie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_biboumi:_9.0_=E2=86=92_9.0-unstable-2025-10-27?=
-Date: Sun, 02 Nov 2025 01:45:03 +0000
-Message-ID: <457686.patch.90dfa42149e0@nixpkgs.nixlore.dev>
-In-Reply-To: <457686@nixpkgs.nixlore.dev>
-References: <457686@nixpkgs.nixlore.dev>
+Subject: services.qemuGuest: Service doesn't start on x86-64 Proxmox VM
+Date: Sun, 02 Nov 2025 01:47:50 +0000
+Message-ID: <457687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457686/commits/90dfa42149e0f220742115f7faa8be16575c2e75
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457687
+X-GitHub-Login: Gabgobie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Biboumi was not running as is. Rather than trying keep piling on these
-patches, it appear to ‘just work’ if using the latest upstream patches.
-Hopefully they will cut a release.
----
- pkgs/by-name/bi/biboumi/catch.patch | 30 -----------------------------
- pkgs/by-name/bi/biboumi/package.nix | 30 ++++-------------------------
- 2 files changed, 4 insertions(+), 56 deletions(-)
- delete mode 100644 pkgs/by-name/bi/biboumi/catch.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bi/biboumi/catch.patch b/pkgs/by-name/bi/biboumi/catch.patch
-deleted file mode 100644
-index bbd0a66909fe..000000000000
---- a/pkgs/by-name/bi/biboumi/catch.patch
-+++ /dev/null
-@@ -1,30 +0,0 @@
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -303,27 +303,6 @@
-- endforeach()
-- 
-- #
---## Add a rule to download the catch unit test framework
---#
---include(ExternalProject)
---ExternalProject_Add(catch
---  GIT_REPOSITORY "https://lab.louiz.org/louiz/Catch.git"
---  PREFIX "external"
---  UPDATE_COMMAND ""
---  CONFIGURE_COMMAND ""
---  BUILD_COMMAND ""
---  INSTALL_COMMAND ""
---  )
---set_target_properties(catch PROPERTIES EXCLUDE_FROM_ALL TRUE)
---ExternalProject_Get_Property(catch SOURCE_DIR)
---if(NOT EXISTS ${CMAKE_SOURCE_DIR}/tests/catch.hpp)
---  target_include_directories(test_suite
---    PUBLIC "${SOURCE_DIR}/single_include/"
---    )
---  add_dependencies(test_suite catch)
---endif()
---
---#
-- ## Add some custom rules to launch the tests
-- #
-- add_custom_target(check COMMAND "test_suite"
-diff --git a/pkgs/by-name/bi/biboumi/package.nix b/pkgs/by-name/bi/biboumi/package.nix
-index ebc9dfa625e3..ccf3d25dd507 100644
---- a/pkgs/by-name/bi/biboumi/package.nix
-+++ b/pkgs/by-name/bi/biboumi/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitea,
--  fetchpatch,
-   cmake,
-   libuuid,
-   expat,
-@@ -25,38 +24,18 @@ assert lib.assertMsg (
-   withPostgreSQL || withSQLite
- ) "At least one Biboumi database provider required";
- 
--let
--  catch = fetchFromGitea {
--    domain = "codeberg.org";
--    owner = "poezio";
--    repo = "catch";
--    tag = "v2.2.1";
--    hash = "sha256-dGUnB/KPONqPno1aO5cOSiE5N4lUiTbMUcH0X6HUoCk=";
--  };
--
--  pname = "biboumi";
--  version = "9.0";
--in
- stdenv.mkDerivation {
--  inherit pname version;
-+  pname = "biboumi";
-+  version = "9.0-unstable-2025-10-27";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "poezio";
-     repo = "biboumi";
--    tag = version;
--    hash = "sha256-yjh9WFuFjaoZLfXTfZajmdRO+3KZqJYBEd0HgqcC28A=";
-+    rev = "61242c35bc825d58c9db4301b5696bc17428bf98";
-+    hash = "sha256-BZTqu2Qvfqag9pwymlGrItLbOXQf3VMKQS2+3pxlJbE=";
-   };
- 
--  patches = [
--    ./catch.patch
--    (fetchpatch {
--      name = "update_botan_to_version_3.patch";
--      url = "https://codeberg.org/poezio/biboumi/commit/e4d32f939240ed726e9981e42c0dc251cd9879da.patch";
--      hash = "sha256-QUt2ZQtoouLHAeEUlJh+yfCYEmLboL/tk6O2TbHR67Q=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -87,7 +66,6 @@ stdenv.mkDerivation {
- 
-   preConfigure = ''
-     substituteInPlace CMakeLists.txt --replace /etc/biboumi $out/etc/biboumi
--    cp ${catch}/single_include/catch.hpp tests/
-   '';
- 
-   doCheck = true;
+- Stable (25.05)
+
+### Describe the bug
+
+When enabling the [QEMU Guest Agent](https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/virtualisation/qemu-guest-agent.nix) using `services.qemuGuest.enable = true;`, the service will be defined and findable using `systemctl status qemu-guest-agent` but is not started.
+
+search.nixos.org: https://search.nixos.org/options?channel=25.05&show=services.qemuGuest.enable&query=services.qemuGuest
+
+### Steps to reproduce
+
+1. Install a new [nixos-25.05/latest-nixos-minimal-x86_64-linux VM](https://channels.nixos.org/nixos-25.05/latest-nixos-minimal-x86_64-linux.iso) (4 Cores/4GB RAM in my case)
+1. Declare `services.qemuGuest.enable = true;`
+1. Rebuild: `nixos-rebuild switch --upgrade`
+1. Optional: reboot
+1. Run `systemctl status qemu-guest-agent`
+
+The service is not started and marked as dead.
+
+Fix(?): run `systemctl start qemu-guest-agent`. This seems to persist across reboots but breaks the declarative nature of the system.
+
+I am also worried that future `nixos-rebuild switch` invocations will undo this fix.
+
+### Expected behaviour
+
+I would expect the service to be started and active when declaring `enable = true`.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+The closest other issue I can find is #113909
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.55, NixOS, 25.05 (Warbler), 25.05.811874.daf6dc47aa4b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/lcqdswq8cizhq5mrxvynwvxv5nb52id5-nixos-25.05/nixos`
+
+### Notify maintainers
+
+The [service file](https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/virtualisation/qemu-guest-agent.nix) doesn't list maintainers so I'll tag @r-vdp as the last editor. I hope you don't mind/know who to @ instead.
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457687
