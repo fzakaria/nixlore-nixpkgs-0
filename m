@@ -1,54 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytraccar: run tests
-Date: Sun, 02 Nov 2025 00:54:41 +0000
-Message-ID: <457680.patch.7e49f0d1d2c0@nixpkgs.nixlore.dev>
-In-Reply-To: <457680@nixpkgs.nixlore.dev>
-References: <457680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.llvm: remove workaround for LLVMgold-path.patch
+Date: Sun, 02 Nov 2025 00:56:09 +0000
+Message-ID: <457624.rc2484032963@nixpkgs.nixlore.dev>
+In-Reply-To: <457624.patch.6ff66dc257d7@nixpkgs.nixlore.dev>
+References: <457624@nixpkgs.nixlore.dev> <457624.patch.6ff66dc257d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457680/commits/7e49f0d1d2c0cafb1168b0f8c6a353da581f2630
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457624#discussion_r2484032963
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytraccar/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/rocm-modules/6/llvm/default.nix b/pkgs/development/rocm-modules/6/llvm/default.nix
+> @@ -213,12 +213,7 @@ let
+> [...]
+>    # Removes patches which either aren't desired, or don't apply against ROCm LLVM
+> -  removeInapplicablePatches =
+> -    x:
+> -    (
+> -      (lib.strings.hasSuffix "add-nostdlibinc-flag.patch" (baseNameOf x))
+> -      || (lib.strings.hasSuffix "clang-at-least-16-LLVMgold-path.patch" (baseNameOf x))
+> -    );
+> +  removeInapplicablePatches = x: (lib.strings.hasSuffix "add-nostdlibinc-flag.patch" (baseNameOf x));
 
-diff --git a/pkgs/development/python-modules/pytraccar/default.nix b/pkgs/development/python-modules/pytraccar/default.nix
-index 47c3a7233882..0a6c9873dc10 100644
---- a/pkgs/development/python-modules/pytraccar/default.nix
-+++ b/pkgs/development/python-modules/pytraccar/default.nix
-@@ -6,7 +6,6 @@
-   poetry-core,
-   pytestCheckHook,
-   pytest-asyncio,
--  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -14,8 +13,6 @@ buildPythonPackage rec {
-   version = "3.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.11";
--
-   src = fetchFromGitHub {
-     owner = "ludeeus";
-     repo = "pytraccar";
-@@ -23,12 +20,9 @@ buildPythonPackage rec {
-     hash = "sha256-DtxZCvLuvQpbu/1lIXz2BVbACt5Q1N2txVMyqwd4d9A=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
--
--  propagatedBuildInputs = [ aiohttp ];
-+  build-system = [ poetry-core ];
- 
--  # https://github.com/ludeeus/pytraccar/issues/31
--  doCheck = lib.versionOlder aiohttp.version "3.9.0";
-+  dependencies = [ aiohttp ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
+This patch no longer exists; it was moved to the wrapper.
