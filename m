@@ -1,28 +1,21 @@
-From: "greedoftheendless" <greedoftheendless@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wifitui : init at 0.7.1
-Date: Sun, 02 Nov 2025 20:59:43 +0000
-Message-ID: <452665.rc2485016141@nixpkgs.nixlore.dev>
-In-Reply-To: <452665.rc2484953033@nixpkgs.nixlore.dev>
-References: <452665@nixpkgs.nixlore.dev> <452665.rc2484953033@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 22:37:45 +0000
+Message-ID: <452665.c3478443234@nixpkgs.nixlore.dev>
+In-Reply-To: <452665@nixpkgs.nixlore.dev>
+References: <452665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452665#discussion_r2485016141
-X-GitHub-Login: greedoftheendless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452665#issuecomment-3478443234
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wifitui/package.nix b/pkgs/by-name/wi/wifitui/package.nix
-> @@ -0,0 +1,28 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
-> +buildGoModule rec {
-> +  pname = "wifitui";
-> +  version = "0.5.0";
+@greedoftheendless Take another read through these two documents for what the commits need to look like:
+- https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions and 
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
 
-umm soo there was a slight mistake, i by mistake mixed my last commit with someone elses commit. so when i hard reset tht the file and all the whole commit went away. so just pushed the new commit file. thats the only commit left. 
+For practical examples, look through some of the recent merged init PRs: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+init+is%3Amerged+
 
-hope thats okay @shazow
+To keep this massive and very active repo easily auditable and maintainable, it requires a very specific format. :)
