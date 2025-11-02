@@ -1,23 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] empty-epsilon: fix serious-proton build by downgrading glm
-Date: Sun, 02 Nov 2025 01:20:10 +0000
-Message-ID: <457562.rc2484048040@nixpkgs.nixlore.dev>
-In-Reply-To: <457562.patch.9442012bcbe0@nixpkgs.nixlore.dev>
-References: <457562@nixpkgs.nixlore.dev> <457562.patch.9442012bcbe0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flake8-deprecated: 2.2.1 -> 2.3.0
+Date: Sun, 02 Nov 2025 01:22:47 +0000
+Message-ID: <457669.rc2484056247@nixpkgs.nixlore.dev>
+In-Reply-To: <457669.patch.d3cf03bb19e1@nixpkgs.nixlore.dev>
+References: <457669@nixpkgs.nixlore.dev> <457669.patch.d3cf03bb19e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457562#discussion_r2484048040
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457669#discussion_r2484056247
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/empty-epsilon/package.nix b/pkgs/by-name/em/empty-epsilon/package.nix
-> @@ -14,7 +14,22 @@
->  }:
+> diff --git a/pkgs/development/python-modules/flake8-deprecated/default.nix b/pkgs/development/python-modules/flake8-deprecated/default.nix
+> @@ -10,15 +10,15 @@
 >  
->  let
-> -  version = {
-> +  glm' = glm.overrideAttrs (
+>  buildPythonPackage rec {
+>    pname = "flake8-deprecated";
+> -  version = "2.2.1";
+> +  version = "2.3.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
 
-https://github.com/NixOS/nixpkgs/blob/2bc291770f4ac88224e6c211d341899a00fee472/pkgs/README.md#overrideattrs-and-overridepythonattrs
+```suggestion
+```
