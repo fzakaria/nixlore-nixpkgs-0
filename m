@@ -1,23 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.10.0 -> 0.11.3
-Date: Sun, 02 Nov 2025 14:20:15 +0000
-Message-ID: <457740.c3478000973@nixpkgs.nixlore.dev>
-In-Reply-To: <457740@nixpkgs.nixlore.dev>
-References: <457740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] empty-epsilon: fix serious-proton build by downgrading glm
+Date: Sun, 02 Nov 2025 14:22:15 +0000
+Message-ID: <457562.rc2484838904@nixpkgs.nixlore.dev>
+In-Reply-To: <457562.rc2484048040@nixpkgs.nixlore.dev>
+References: <457562@nixpkgs.nixlore.dev> <457562.rc2484048040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457740#issuecomment-3478000973
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457562#discussion_r2484838904
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requirements to merge this PR:
-- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
-- :white_check_mark: PR touches only files in `pkgs/by-name/`.
-- :white_check_mark: PR authored by r-ryantm or committer.
-- :white_check_mark: PR has maintainers eligible for merge.
-- :white_check_mark: taranarmo can use the merge bot.
-- :white_check_mark: taranarmo is eligible to merge changes to the touched packages.
+> diff --git a/pkgs/by-name/em/empty-epsilon/package.nix b/pkgs/by-name/em/empty-epsilon/package.nix
+> @@ -14,7 +14,22 @@
+>  }:
+>  
+>  let
+> -  version = {
+> +  glm' = glm.overrideAttrs (
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Oh come on 🙄🙄🙄
