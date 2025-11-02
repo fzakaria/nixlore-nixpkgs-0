@@ -1,15 +1,17 @@
-From: "soulwhisper" <soulwhisper@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alsa-lib not supported on aarch64-darwin
-Date: Sun, 02 Nov 2025 10:49:29 +0000
-Message-ID: <457768.c3477860567@nixpkgs.nixlore.dev>
-In-Reply-To: <457768@nixpkgs.nixlore.dev>
-References: <457768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.10.6 -> 0.11.1
+Date: Sun, 02 Nov 2025 10:50:02 +0000
+Message-ID: <457759.r3408735893@nixpkgs.nixlore.dev>
+In-Reply-To: <457759@nixpkgs.nixlore.dev>
+References: <457759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457768#issuecomment-3477860567
-X-GitHub-Login: soulwhisper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457759#pullrequestreview-3408735893
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might also refer to this [submit](https://github.com/NixOS/nixpkgs/commit/ae9ac990c7aafb3d2ddf33a4db5eaee85a4ca12c) to `forge-mtg`. @dyegoaurelio
+Approved.
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
