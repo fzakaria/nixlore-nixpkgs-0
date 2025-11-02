@@ -1,52 +1,20 @@
-From: =?utf-8?q?Berk_=C3=96zk=C3=BCt=C3=BCk?= <berk@ozkutuk.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jj-stack: init at 1.2.1
-Date: Sun, 02 Nov 2025 10:03:21 +0000
-Message-ID: <457754.patch.ae69bf817d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <457754@nixpkgs.nixlore.dev>
-References: <457754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] jdk11: 11.0.29+5 -> 11.0.29+7
+Date: Sun, 02 Nov 2025 10:04:49 +0000
+Message-ID: <457755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457754/commits/ae69bf817d9f771055e253ecb77c84d91bc183e3
-X-GitHub-Login: ozkutuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457755
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jj-stack/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/jj/jj-stack/package.nix
+Bot-based backport to `release-25.05`, triggered by a label in #455720.
 
-diff --git a/pkgs/by-name/jj/jj-stack/package.nix b/pkgs/by-name/jj/jj-stack/package.nix
-new file mode 100644
-index 000000000000..5c44f6858e92
---- /dev/null
-+++ b/pkgs/by-name/jj/jj-stack/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  stdenv,
-+  fetchFromGitHub,
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "jj-stack";
-+  version = "1.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "keanemind";
-+    repo = "jj-stack";
-+    rev = "v${version}";
-+    sha256 = "sha256-fk+FZv4lu+noM6ig4NFGAlRy4AWdEjkLIDZZ877bKLs=";
-+  };
-+
-+  npmDepsHash = "sha256-RVOnxdzSpgyxfS+EZS1oIlX+chUl8GyLXKrmVlEmLPg=";
-+
-+  meta = {
-+    description = "Stacked PRs on GitHub for Jujutsu";
-+    homepage = "https://github.com/keanemind/jj-stack";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.ozkutuk ];
-+  };
-+}
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457755
+base-commit: bbf4115c73ea88beb2e8cb5ba35e3985627a60b1
