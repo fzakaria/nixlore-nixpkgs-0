@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] Merge master into staging-next
-Date: Sun, 02 Nov 2025 20:06:45 +0000
-Message-ID: <457894.patch.32f4d4f61d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] switchfin: pin fmt_11
+Date: Sun, 02 Nov 2025 20:06:46 +0000
+Message-ID: <457894.patch.3dba3f55bc66@nixpkgs.nixlore.dev>
 In-Reply-To: <457894@nixpkgs.nixlore.dev>
 References: <457894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/32f4d4f61d027fb2298973b376b8d3c0e6ccbea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/3dba3f55bc661d5981744823fa16bb4d5c1e8c6d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 32f4d4f61d027fb2298973b376b8d3c0e6ccbea3 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/sw/switchfin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sw/switchfin/package.nix b/pkgs/by-name/sw/switchfin/package.nix
+index bc4323401687..3bdcf7309b7c 100644
+--- a/pkgs/by-name/sw/switchfin/package.nix
++++ b/pkgs/by-name/sw/switchfin/package.nix
+@@ -7,7 +7,7 @@
+   curl,
+   dbus,
+   ffmpeg,
+-  fmt,
++  fmt_11,
+   libwebp,
+   mpv,
+   SDL2,
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     curl
+     dbus
+     ffmpeg
+-    fmt
++    fmt_11
+     libwebp
+     mpv
+     SDL2
