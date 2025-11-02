@@ -1,117 +1,54 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.llvm: remove workaround for LLVMgold-path.patch
-Date: Sun, 02 Nov 2025 15:25:40 +0000
-Message-ID: <457624.c3478044294@nixpkgs.nixlore.dev>
-In-Reply-To: <457624@nixpkgs.nixlore.dev>
-References: <457624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgres-language-server: 0.16.1 -> 0.17.2
+Date: Sun, 02 Nov 2025 15:26:49 +0000
+Message-ID: <457824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457624#issuecomment-3478044294
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457824
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 457624`
-Commit: `73b592a7556c6505337412ec0568e636527efed6`
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 91 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- adaptivecpp
-- adaptivecppWithCuda
-- adaptivecppWithRocm
-- blender-hip
-- llama-cpp-rocm
-- magma (magma-hip)
-- magma.test (magma-hip.test)
-- ollama-rocm
-- python312Packages.torchWithRocm
-- python312Packages.torchWithRocm.cxxdev
-- python312Packages.torchWithRocm.dev
-- python312Packages.torchWithRocm.dist
-- python312Packages.torchWithRocm.lib
-- python313Packages.torchWithRocm
-- python313Packages.torchWithRocm.cxxdev
-- python313Packages.torchWithRocm.dev
-- python313Packages.torchWithRocm.dist
-- python313Packages.torchWithRocm.lib
-- rocmPackages.aotriton
-- rocmPackages.aotriton.debug
-- rocmPackages.aqlprofile
-- rocmPackages.ck4inductor
-- rocmPackages.ck4inductor.dist
-- rocmPackages.clang (rocmPackages.llvm.clang, rocmPackages.llvm.rocm-toolchain, rocmPackages.rocm-toolchain)
-- rocmPackages.clr
-- rocmPackages.clr.debug
-- rocmPackages.clr.icd
-- rocmPackages.composable_kernel
-- rocmPackages.half
-- rocmPackages.hip-common
-- rocmPackages.hipblas
-- rocmPackages.hipblas-common
-- rocmPackages.hipblaslt
-- rocmPackages.hipblaslt.benchmark
-- rocmPackages.hipcc
-- rocmPackages.hipcub
-- rocmPackages.hipfft
-- rocmPackages.hipfort
-- rocmPackages.hipify
-- rocmPackages.hiprand
-- rocmPackages.hiprt
-- rocmPackages.hipsolver
-- rocmPackages.hipsparse
-- rocmPackages.hsakmt (rocmPackages.rocm-runtime)
-- rocmPackages.hsakmt.debug (rocmPackages.rocm-runtime.debug)
-- rocmPackages.llvm.clang-unwrapped
-- rocmPackages.llvm.clang-unwrapped.debug
-- rocmPackages.llvm.clang-unwrapped.dev
-- rocmPackages.llvm.clang-unwrapped.lib
-- rocmPackages.llvm.clang-unwrapped.python
-- rocmPackages.openmp (rocmPackages.llvm.openmp)
-- rocmPackages.openmp.dev (rocmPackages.llvm.openmp.dev)
-- rocmPackages.stdenv (rocmPackages.rocmClangStdenv)
-- rocmPackages.migraphx
-- rocmPackages.miopen (rocmPackages.miopen-hip)
-- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
-- rocmPackages.mivisionx-cpu
-- rocmPackages.mpi (rocmPackages.openmpi)
-- rocmPackages.mpi.dev (rocmPackages.openmpi.dev)
-- rocmPackages.mpi.man (rocmPackages.openmpi.man)
-- rocmPackages.mscclpp
-- rocmPackages.rccl
-- rocmPackages.rdc
-- rocmPackages.rdc.doc
-- rocmPackages.rocalution
-- rocmPackages.rocblas
-- rocmPackages.rocdbgapi
-- rocmPackages.rocdbgapi.doc
-- rocmPackages.rocfft
-- rocmPackages.rocgdb
-- rocmPackages.rocm-bandwidth-test
-- rocmPackages.rocm-comgr
-- rocmPackages.rocm-device-libs
-- rocmPackages.rocm-tests
-- rocmPackages.rocminfo
-- rocmPackages.rocmlir (rocmPackages.rocmlir-rock)
-- rocmPackages.rocprim
-- rocmPackages.rocprofiler
-- rocmPackages.rocprofiler-register
-- rocmPackages.rocr-debug-agent
-- rocmPackages.rocrand
-- rocmPackages.rocsolver
-- rocmPackages.rocsparse
-- rocmPackages.rocthrust
-- rocmPackages.roctracer
-- rocmPackages.rocwmma
-- rocmPackages.rpp (rocmPackages.rpp-hip)
-- rocmPackages.rpp-cpu
-- rocmPackages.tensile
-- rocmPackages.tensile.dist
-- zluda
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457824
+base-commit: 511d9c9836a8bf457c50409178acb6bbbf7a8c93
