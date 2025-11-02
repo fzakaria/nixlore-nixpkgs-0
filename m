@@ -1,37 +1,23 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backrest: fix build on darwin
-Date: Sun, 02 Nov 2025 13:31:30 +0000
-Message-ID: <457787.c3477965539@nixpkgs.nixlore.dev>
-In-Reply-To: <457787@nixpkgs.nixlore.dev>
-References: <457787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] empty-epsilon: fix serious-proton build by downgrading glm
+Date: Sun, 02 Nov 2025 13:32:25 +0000
+Message-ID: <457562.rc2484817009@nixpkgs.nixlore.dev>
+In-Reply-To: <457562.rc2484048040@nixpkgs.nixlore.dev>
+References: <457562@nixpkgs.nixlore.dev> <457562.rc2484048040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457787#issuecomment-3477965539
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457562#discussion_r2484817009
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/em/empty-epsilon/package.nix b/pkgs/by-name/em/empty-epsilon/package.nix
+> @@ -14,7 +14,22 @@
+>  }:
+>  
+>  let
+> -  version = {
+> +  glm' = glm.overrideAttrs (
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 457787`
-Commit: [`cc38f0553973312b7bc18ce3ca83ae15b294b58f`](https://github.com/NixOS/nixpkgs/commit/cc38f0553973312b7bc18ce3ca83ae15b294b58f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc38f0553973312b7bc18ce3ca83ae15b294b58f..pull/457787/head))
-Merge: [`0e03ea8f12a76eec10a9b00d74d4ff4ad71eda8b`](https://github.com/NixOS/nixpkgs/commit/0e03ea8f12a76eec10a9b00d74d4ff4ad71eda8b)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19012823965
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- backrest
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- backrest
+I am confused about the confusion here :) The linked documentation doesn't say anything about the Python builder other than grouping `.overridePythonAttrs` in with `.overrideAttrs`. The problem is the `.overrideAttrs`. (If the wording makes it sound like it's only about Python packages we should try to fix that - IIRC https://github.com/NixOS/nixpkgs/pull/421201 started with just `.overrideAttrs` but then it was brought up that `.overridePythonAttrs` is similar.)
