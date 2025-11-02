@@ -1,15 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batticonplus: init at 2.0.1
-Date: Sun, 02 Nov 2025 09:52:18 +0000
-Message-ID: <456171.merged.1762077138@nixpkgs.nixlore.dev>
-In-Reply-To: <456171@nixpkgs.nixlore.dev>
-References: <456171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {electron-source.electron_39,electron_39-bin,electron-chromedriver_39}: init at 39.0.0
+Date: Sun, 02 Nov 2025 12:20:24 +0000
+Message-ID: <456415.r3408767691@nixpkgs.nixlore.dev>
+In-Reply-To: <456415@nixpkgs.nixlore.dev>
+References: <456415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456171
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456415#pullrequestreview-3408767691
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a3c4342e8e7e3c1f7dc39dca9ceafedcbacd99a.
+Approved.
+
+Built `electron_39` on `x86_64-linux`.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
