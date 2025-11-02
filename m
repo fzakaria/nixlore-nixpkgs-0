@@ -1,20 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "f64u" <f64u@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.gpy: remove at 1.13.2
-Date: Sun, 02 Nov 2025 22:13:42 +0000
-Message-ID: <457904.c3478418540@nixpkgs.nixlore.dev>
-In-Reply-To: <457904@nixpkgs.nixlore.dev>
-References: <457904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] umka-lang: init at 1.5.4
+Date: Sun, 02 Nov 2025 22:16:04 +0000
+Message-ID: <457910.rc2485049745@nixpkgs.nixlore.dev>
+In-Reply-To: <457910.rc2485037517@nixpkgs.nixlore.dev>
+References: <457910@nixpkgs.nixlore.dev> <457910.rc2485037517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457904#issuecomment-3478418540
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457910#discussion_r2485049745
+X-GitHub-Login: f64u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/um/umka/package.nix b/pkgs/by-name/um/umka/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Statically typed embeddable scripting language";
+> +    sourceProvenance = with sourceTypes; [ fromSource ];
+> +    license = licenses.bsd2;
+> +    maintainers = with maintainers; [ f64u ];
+> +    platforms = platforms.all;
+> +    mainProgram = "umka";
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457904`
-Commit: `a3a57e135deeba311a415b839b25d06ab64e7b99`
+Sorry I missed that. Implemented.
