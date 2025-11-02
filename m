@@ -1,81 +1,147 @@
 From: "Alex Ionescu" <github@ionescu.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libfprint-2-tod1-broadcom: 5.12.018 -> 5.15.285-5.15.010.0; update source url; add aionescu as maintainer
-Date: Sun, 02 Nov 2025 00:33:10 +0000
-Message-ID: <457679.patch.1f36f0ffd8f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libfprint-2-tod1-broadcom-cv3plus: init at 6.3.299-6.3.040.0
+Date: Sun, 02 Nov 2025 00:33:11 +0000
+Message-ID: <457679.patch.965e4b4aebc6@nixpkgs.nixlore.dev>
 In-Reply-To: <457679@nixpkgs.nixlore.dev>
 References: <457679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457679/commits/1f36f0ffd8f49091baa1aa37271035ea83e04c95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457679/commits/965e4b4aebc6df83218ede4eb3c43f79e46a8685
 X-GitHub-Login: aionescu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../li/libfprint-2-tod1-broadcom/package.nix  | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ .../package.nix                               | 91 +++++++++++++++++++
+ .../wrapper-lib.c                             | 23 +++++
+ 2 files changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/li/libfprint-2-tod1-broadcom-cv3plus/package.nix
+ create mode 100644 pkgs/by-name/li/libfprint-2-tod1-broadcom-cv3plus/wrapper-lib.c
 
-diff --git a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
-index 0f4406ff402c..483abdd31b61 100644
---- a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
-+++ b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
-@@ -1,10 +1,10 @@
- {
-   autoPatchelfHook,
--  fetchzip,
+diff --git a/pkgs/by-name/li/libfprint-2-tod1-broadcom-cv3plus/package.nix b/pkgs/by-name/li/libfprint-2-tod1-broadcom-cv3plus/package.nix
+new file mode 100644
+index 000000000000..623c2ad82f99
+--- /dev/null
++++ b/pkgs/by-name/li/libfprint-2-tod1-broadcom-cv3plus/package.nix
+@@ -0,0 +1,91 @@
++{
++  autoPatchelfHook,
 +  fetchgit,
-   lib,
-   libfprint-tod,
-   openssl,
--  patchelfUnstable, # have to use patchelfUnstable to support --rename-dynamic-symbols
++  lib,
++  libfprint-tod,
++  openssl,
 +  patchelfUnstable,
-   stdenv,
- }:
- 
-@@ -13,13 +13,13 @@
- #   * https://github.com/NixOS/nixpkgs/pull/260715
- let
-   pname = "libfprint-2-tod1-broadcom";
--  version = "5.12.018";
-+  version = "5.15.285-5.15.010.0";
- 
--  src = fetchzip {
--    url = "http://dell.archive.canonical.com/updates/pool/public/libf/${pname}/${pname}_${version}.orig.tar.gz";
--    hash = "sha256-0C2PpYpEJNrU+8NT95w4QV0J5nHQisMY94Czw3jQOzw=";
--    pname = "${pname}-unpacked";
--    inherit version;
++  stdenv,
++}:
++
++let
++  pname = "libfprint-2-tod1-broadcom-cv3plus";
++  version = "6.3.299-6.3.040.0";
++
 +  src = fetchgit {
-+    url = "git://git.launchpad.net/~oem-solutions-engineers/libfprint-2-tod1-broadcom/";
++    url = "git://git.launchpad.net/~oem-solutions-engineers/pc-enablement/+git/libfprint-2-tod1-broadcom-cv3plus/";
 +    branchName = "ubuntu/latest";
-+    rev = "4372071d7296f40050b67e62ab256db71bd9ea30";
-+    hash = "sha256-zJiRos0SrU1FxX8SfEnIv0cVy3snkRuTWaLy+MywF+Q=";
-   };
- 
-   wrapperLibName = "wrapper-lib.so";
-@@ -60,7 +60,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
--    patchelfUnstable
++    rev = "ac7a8ab2318216e603c8c23b279bbad28a301d3";
++    hash = "sha256-4JwoUuvskj8GqTUQpKBECCL+jkSfxpaukqRTTVTmSLk=";
++  };
++
++  wrapperLibName = "wrapper-lib.so";
++  wrapperLibSource = "wrapper-lib.c";
++
++  # wraps `fopen()` for finding firmware files
++  wrapperLib = stdenv.mkDerivation {
++    pname = "${pname}-wrapper-lib";
++    inherit version;
++
++    src = builtins.path {
++      name = "${pname}-wrapper-lib-source";
++      path = ./.;
++      filter = path: type: baseNameOf path == wrapperLibSource;
++    };
++
++    postPatch = ''
++      substitute ${wrapperLibSource} lib.c \
++        --subst-var-by to "${src}/var/lib/fprint/.broadcomCv3plusFW"
++      cc -fPIC -shared lib.c -o ${wrapperLibName}
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      install -D -t $out/lib ${wrapperLibName}
++      runHook postInstall
++    '';
++  };
++in
++stdenv.mkDerivation {
++  inherit src pname version;
++
++  buildInputs = [
++    libfprint-tod
++    openssl
++    wrapperLib
++  ];
++
++  nativeBuildInputs = [
++    autoPatchelfHook
 +    patchelfUnstable # have to use patchelfUnstable to support --rename-dynamic-symbols
-   ];
- 
-   installPhase = ''
-@@ -81,10 +81,13 @@ stdenv.mkDerivation {
-   passthru.driverPath = "/lib/libfprint-2/tod-1";
- 
-   meta = {
--    description = "Broadcom driver module for libfprint-2-tod Touch OEM Driver (from Dell)";
--    homepage = "http://dell.archive.canonical.com/updates/pool/public/libf/libfprint-2-tod1-broadcom/";
-+    description = "Broadcom driver module for libfprint-2-tod Touch OEM Driver for Dell ControlVault v3";
-+    homepage = "https://git.launchpad.net/~oem-solutions-engineers/libfprint-2-tod1-broadcom/";
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ pitkling ];
-+    maintainers = with lib.maintainers; [
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -D -t "$out/lib/libfprint-2/tod-1/" -m 644 -v usr/lib/x86_64-linux-gnu/libfprint-2/tod-1/libfprint-2-tod-1-broadcom-cv3plus.so
++    install -D -t "$out/lib/udev/rules.d/"      -m 644 -v lib/udev/rules.d/60-libfprint-2-device-broadcom-cv3plus.rules
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    echo fopen64 fopen_wrapper > fopen_name_map
++    patchelf \
++      --rename-dynamic-symbols fopen_name_map \
++      --add-needed ${wrapperLibName} \
++      "$out/lib/libfprint-2/tod-1/libfprint-2-tod-1-broadcom-cv3plus.so"
++  '';
++
++  passthru.driverPath = "/lib/libfprint-2/tod-1";
++
++  meta = with lib; {
++    description = "Broadcom driver module for libfprint-2-tod Touch OEM Driver for Dell ControlVault v3+";
++    homepage = "https://git.launchpad.net/~oem-solutions-engineers/pc-enablement/+git/libfprint-2-tod1-broadcom-cv3plus/";
++    license = licenses.unfree;
++    maintainers = with maintainers; [
 +      aionescu
 +      pitkling
 +    ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++  };
++}
+diff --git a/pkgs/by-name/li/libfprint-2-tod1-broadcom-cv3plus/wrapper-lib.c b/pkgs/by-name/li/libfprint-2-tod1-broadcom-cv3plus/wrapper-lib.c
+new file mode 100644
+index 000000000000..100a85cc1334
+--- /dev/null
++++ b/pkgs/by-name/li/libfprint-2-tod1-broadcom-cv3plus/wrapper-lib.c
+@@ -0,0 +1,23 @@
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++static const char from[] =  "/var/lib/fprint/.broadcomCv3plusFW";
++static const char to[]   = "@to@";
++
++FILE* fopen_wrapper(const char* fn, const char* mode) {
++    size_t fn_len = strlen(fn);
++    size_t from_len = strlen(from);
++    if (fn_len > from_len && memcmp(fn, from, from_len) == 0) {
++        size_t to_len = strlen(to);
++        char* rewritten = calloc(fn_len + (to_len - from_len) + 1, 1);
++        memcpy(rewritten, to, to_len);
++        memcpy(rewritten + to_len, fn + from_len, fn_len - from_len);
++
++        printf("fopen_wrapper.c: Replacing path '%s' with '%s'\n", fn, rewritten);
++        FILE* result = fopen(rewritten, mode);
++        free(rewritten);
++        return result;
++    }
++    return fopen(fn, mode);
++}
