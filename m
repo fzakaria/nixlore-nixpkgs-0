@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: add ROCm support
-Date: Sun, 02 Nov 2025 00:12:40 +0000
-Message-ID: <454399.merged.1762042360@nixpkgs.nixlore.dev>
-In-Reply-To: <454399@nixpkgs.nixlore.dev>
-References: <454399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bat-extras: 2024.08.24 -> 2024.08.24-unstable-2025-02-22
+Date: Sun, 02 Nov 2025 00:57:43 +0000
+Message-ID: <454542.c3477032508@nixpkgs.nixlore.dev>
+In-Reply-To: <454542@nixpkgs.nixlore.dev>
+References: <454542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454399
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454542#issuecomment-3477032508
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef7ef716552f30ba6894525ab6711af6e4e634fe.
+Maybe it is because of the sandbox. We will investigate later, the PR is a net improvement anyway.
