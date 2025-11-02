@@ -1,59 +1,63 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] onetbb: 2022.2.0 -> 2022.3.0
-Date: Sun, 02 Nov 2025 20:07:06 +0000
-Message-ID: <457894.patch.046f13b4d26f@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.aiohttp: drop patch included in 3.13.2
+Date: Sun, 02 Nov 2025 20:07:07 +0000
+Message-ID: <457894.patch.e20213f2d0d7@nixpkgs.nixlore.dev>
 In-Reply-To: <457894@nixpkgs.nixlore.dev>
 References: <457894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/046f13b4d26f24af7e6712029d26f379159641ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/e20213f2d0d71dabae72381411aaa5cffeca6aca
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was forgotten during the update in bbf20cd77847ee.
 ---
- pkgs/by-name/on/onetbb/package.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ .../python-modules/aiohttp/default.nix        |  4 ----
+ .../python-modules/aiohttp/remove-isal.patch  | 21 -------------------
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/aiohttp/remove-isal.patch
 
-diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
-index ad181f1464ca..f820dc7a80ac 100644
---- a/pkgs/by-name/on/onetbb/package.nix
-+++ b/pkgs/by-name/on/onetbb/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "onetbb";
--  version = "2022.2.0";
-+  version = "2022.3.0";
- 
-   outputs = [
-     "out"
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "oneapi-src";
-     repo = "oneTBB";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ASQPAGm5e4q7imvTVWlmj5ON4fGEao1L5m2C5wF7EhI=";
-+    hash = "sha256-HIHF6KHlEI4rgQ9Epe0+DmNe1y95K9iYa4V/wFnJfEU=";
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index d481ea44be06..35d176e3f70b 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -61,10 +61,6 @@ buildPythonPackage rec {
+     hash = "sha256-LqYGrrWgSZazk0hjQvTFwqtU/PtMEaPi+m1Ya8Ds+pU=";
    };
  
-   patches = [
-@@ -39,18 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-     #
-     # <https://github.com/uxlfoundation/oneTBB/pull/1849>
-     ./fix-libtbbmalloc-dlopen.patch
+-  patches = lib.optionals (!lib.meta.availableOn stdenv.hostPlatform isa-l) [
+-    ./remove-isal.patch
+-  ];
 -
--    # Only enable fcf-protection on x86 based processors
--    # <https://github.com/uxlfoundation/oneTBB/pull/1768>
--    # <https://github.com/uxlfoundation/oneTBB/pull/1792>
--    (fetchpatch {
--      url = "https://github.com/uxlfoundation/oneTBB/commit/65d46656f56200a7e89168824c4dbe4943421ff9.patch?full_index=1";
--      hash = "sha256-hhHDuvUsWSqs7AJ5smDYUP1yYZmjV2VISBeKHcFAfG4=";
--    })
--    (fetchpatch {
--      url = "https://github.com/uxlfoundation/oneTBB/commit/e57411968661ab1205322ba1c84fc1cd90a306c6.patch";
--      hash = "sha256-PFixW4lYqA5oy4LSwewvxgJbjVKJceRHnp8mgW9zBF0=";
--    })
-   ];
- 
-   nativeBuildInputs = [
+   postPatch = ''
+     rm -r vendor
+     patchShebangs tools
+diff --git a/pkgs/development/python-modules/aiohttp/remove-isal.patch b/pkgs/development/python-modules/aiohttp/remove-isal.patch
+deleted file mode 100644
+index 4a91fca368ae..000000000000
+--- a/pkgs/development/python-modules/aiohttp/remove-isal.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/tests/conftest.py b/tests/conftest.py
+-index 62fb04f2e..bb5b279dd 100644
+---- a/tests/conftest.py
+-+++ b/tests/conftest.py
+-@@ -12,7 +12,6 @@ from typing import Any, AsyncIterator, Callable, Generator, Iterator
+- from unittest import mock
+- from uuid import uuid4
+- 
+--import isal.isal_zlib
+- import pytest
+- import zlib_ng.zlib_ng
+- from blockbuster import blockbuster_ctx
+-@@ -333,7 +332,7 @@ def unused_port_socket() -> Generator[socket.socket, None, None]:
+-         s.close()
+- 
+- 
+--@pytest.fixture(params=[zlib, zlib_ng.zlib_ng, isal.isal_zlib])
+-+@pytest.fixture(params=[zlib, zlib_ng.zlib_ng])
+- def parametrize_zlib_backend(
+-     request: pytest.FixtureRequest,
+- ) -> Generator[None, None, None]:
