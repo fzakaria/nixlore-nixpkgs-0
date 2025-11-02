@@ -1,15 +1,26 @@
-From: "greedoftheendless" <greedoftheendless@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wifitui : init at 0.7.1
-Date: Sun, 02 Nov 2025 18:43:41 +0000
-Message-ID: <452665.c3478181216@nixpkgs.nixlore.dev>
-In-Reply-To: <452665@nixpkgs.nixlore.dev>
-References: <452665@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 18:50:20 +0000
+Message-ID: <452665.rc2484953033@nixpkgs.nixlore.dev>
+In-Reply-To: <452665.patch.239f5cedfc74@nixpkgs.nixlore.dev>
+References: <452665@nixpkgs.nixlore.dev> <452665.patch.239f5cedfc74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452665#issuecomment-3478181216
-X-GitHub-Login: greedoftheendless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452665#discussion_r2484953033
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shazow check if everything is going okay? according to the bot all checks have been passed. idk if anything else is needed to be done.
+> diff --git a/pkgs/by-name/wi/wifitui/package.nix b/pkgs/by-name/wi/wifitui/package.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +buildGoModule rec {
+> +  pname = "wifitui";
+> +  version = "0.5.0";
+
+Still need to bump this (and update the resulting hash).
