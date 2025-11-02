@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.10.6 -> 0.11.1
-Date: Sun, 02 Nov 2025 19:07:34 +0000
-Message-ID: <457866.c3478196837@nixpkgs.nixlore.dev>
-In-Reply-To: <457866@nixpkgs.nixlore.dev>
-References: <457866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] workflows/bot: allow maintainer merges after committer approval
+Date: Sun, 02 Nov 2025 19:08:06 +0000
+Message-ID: <457881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457866#issuecomment-3478196837
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please note that we have merged a new feature for nixpkgs-merge-bot today: Maintainers can now merge their backports as well. Feel free to be the first one to try :)
+Bot-based backport to `release-25.05`, triggered by a label in #451362.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457881
+base-commit: 51915e27e51cdf9c4436bb36a48ef8cb1d567a9b
