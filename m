@@ -1,77 +1,47 @@
-From: "lesbiannix" <lucy@c-base.org>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_016/100]_networkmanager:_1.52.1_=E2=86=92_1.54.1?=
-Date: Sun, 02 Nov 2025 20:05:43 +0000
-Message-ID: <457894.patch.0a859fa04e39@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] totem: Switch to girepository-2.0
+Date: Sun, 02 Nov 2025 20:05:44 +0000
+Message-ID: <457894.patch.c2e522e2cb27@nixpkgs.nixlore.dev>
 In-Reply-To: <457894@nixpkgs.nixlore.dev>
 References: <457894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/0a859fa04e39b3959afcffa502132cf22d821164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/c2e522e2cb275b969fab4ff4264f7435ec2b889a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/compare/1.52.1...1.54.1
-
-Picked from Nixpkgs pull request 446121. Fixes building with PyGObject 3.52+.
-
-Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
+See https://gitlab.gnome.org/GNOME/libpeas/-/issues/58.
 ---
- pkgs/by-name/ne/networkmanager/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/by-name/to/totem/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
-index 51e267cb8a28..d950c7393cc3 100644
---- a/pkgs/by-name/ne/networkmanager/package.nix
-+++ b/pkgs/by-name/ne/networkmanager/package.nix
-@@ -44,6 +44,7 @@
+diff --git a/pkgs/by-name/to/totem/package.nix b/pkgs/by-name/to/totem/package.nix
+index c5e8d2d5c7da..5f294657bfd0 100644
+--- a/pkgs/by-name/to/totem/package.nix
++++ b/pkgs/by-name/to/totem/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchurl,
++  fetchpatch,
    meson,
-   mesonEmulatorHook,
    ninja,
-+  libnvme,
-   libpsl,
-   mobile-broadband-provider-info,
-   runtimeShell,
-@@ -53,6 +54,9 @@
-   udev,
-   udevCheckHook,
-   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
-+  # NBFT (NVMe Boot Firmware Table) support, opt-in due to closure size
-+  # https://github.com/NixOS/nixpkgs/pull/446121#discussion_r2380598419
-+  withNbft ? false,
- }:
- 
- let
-@@ -60,11 +64,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "networkmanager";
--  version = "1.52.1";
-+  version = "1.54.1";
- 
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/${finalAttrs.version}/downloads/NetworkManager-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ixIsc0k6cvK65SfBJc69h3EWcbkDUtvisXiKupV1rG8=";
-+    hash = "sha256-APPwvhKsTUhY6/FSQwuS3vFXSAP/YQf378dkoFbUxMc=";
+   gettext,
+@@ -40,6 +41,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-CwB9MPu5O5WmBPFISKSX9X/DM6dcLmOKJJly6ZwB5qQ=";
    };
  
-   outputs = [
-@@ -107,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dnmtui=true"
-     "-Ddnsmasq=${dnsmasq}/bin/dnsmasq"
-     "-Dqt=false"
-+    (lib.mesonBool "nbft" withNbft)
- 
-     # Handlers
-     "-Dresolvconf=${openresolv}/bin/resolvconf"
-@@ -158,6 +163,9 @@ stdenv.mkDerivation (finalAttrs: {
-     newt
-     jansson
-     dbus # used to get directory paths with pkg-config during configuration
-+  ]
-+  ++ lib.optionals withNbft [
-+    libnvme
-   ];
- 
-   propagatedBuildInputs = [
++  patches = [
++    # Use girepository-2.0
++    # This will be ported to libpeas2 in https://gitlab.gnome.org/GNOME/totem/-/merge_requests/373
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/totem/raw/a213a514b7c2ac22d4e012e168e41eaf839e8112/f/girepository-2.0.patch";
++      hash = "sha256-D+i45yebZMbA7Ybfog3bwtOghoIHHVMqyXiUcZTkpxk=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
