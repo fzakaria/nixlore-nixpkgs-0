@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-httpbin: 2.18.3 -> 2.19.0
-Date: Sun, 02 Nov 2025 02:13:06 +0000
-Message-ID: <457690.patch.45e80db7d19d@nixpkgs.nixlore.dev>
-In-Reply-To: <457690@nixpkgs.nixlore.dev>
-References: <457690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] xdg-desktop-portal-xapp: Fix crashes on non-Cinnamon desktops
+Date: Sun, 02 Nov 2025 02:20:31 +0000
+Message-ID: <457689.merged.1762050031@nixpkgs.nixlore.dev>
+In-Reply-To: <457689@nixpkgs.nixlore.dev>
+References: <457689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457690/commits/45e80db7d19d70926ca182ada77878d3335faf63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457689
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-httpbin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/go/go-httpbin/package.nix b/pkgs/by-name/go/go-httpbin/package.nix
-index 9a77b98f4619..3ae14e615cb7 100644
---- a/pkgs/by-name/go/go-httpbin/package.nix
-+++ b/pkgs/by-name/go/go-httpbin/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-httpbin";
--  version = "2.18.3";
-+  version = "2.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "mccutchen";
-     repo = "go-httpbin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ixEbmppQ+4Udc5ytV4YPOpOT/iEbhjQIYGoOGL0dIw8=";
-+    hash = "sha256-agElHziDwv2MGwTUKPsyDMVlTNNkuSZp4OAR2/zbW1U=";
-   };
- 
-   vendorHash = null;
+Merged into release-25.05 as 4a9ea7252cb9c046a88aed6f6b58e56fbdc81191.
