@@ -1,61 +1,59 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cudaPackages.nccl: remove reference to nvcc in binary
-Date: Sun, 02 Nov 2025 13:53:35 +0000
-Message-ID: <457803.patch.4a807ebfd7f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] onnxruntime: remove reference to nvcc in libonnxruntime_providers_cuda.so
+Date: Sun, 02 Nov 2025 13:53:36 +0000
+Message-ID: <457803.patch.1eb39d0ea75b@nixpkgs.nixlore.dev>
 In-Reply-To: <457803@nixpkgs.nixlore.dev>
 References: <457803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803/commits/4a807ebfd7f4ece79b5dac8ca02bde7e94490608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803/commits/1eb39d0ea75b8e0646bc62bbe345aa6af146f3da
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/packages/nccl.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/by-name/on/onnxruntime/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/cuda-modules/packages/nccl.nix b/pkgs/development/cuda-modules/packages/nccl.nix
-index ea3d1f3d2cb0..ea5fa5e589a7 100644
---- a/pkgs/development/cuda-modules/packages/nccl.nix
-+++ b/pkgs/development/cuda-modules/packages/nccl.nix
-@@ -10,6 +10,7 @@
-   flags,
-   lib,
-   python3,
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index bd91c2d2584f..7325b481285f 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -17,6 +17,7 @@
+   perl,
+   pkg-config,
+   python3Packages,
 +  removeReferencesTo,
-   which,
-   # passthru.updateScript
-   gitUpdater,
-@@ -72,6 +73,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cuda_nvcc
-     python3
-+    removeReferencesTo
-     which
-   ];
+   re2,
+   zlib,
+   protobuf,
+@@ -44,6 +45,7 @@ let
  
-@@ -117,8 +119,22 @@ backendStdenv.mkDerivation (finalAttrs: {
-   postFixup = ''
-     _overrideFirst outputStatic "static" "lib" "out"
-     moveToOutput lib/libnccl_static.a "''${!outputStatic:?}"
-+  ''
-+  # Since CUDA 12.8, the cuda_nvcc path leaks in:
-+  # - libnccl.so's .nv_fatbin section
-+  # - libnccl_static.a
-+  # &devrt -L /nix/store/00000000000000000000000000000000-...nvcc-.../bin/...
-+  # This string makes cuda_nvcc a runtime dependency of nccl.
-+  # See https://github.com/NixOS/nixpkgs/pull/457803
-+  + ''
-+    remove-references-to -t "${lib.getBin cuda_nvcc}" \
-+      ''${!outputLib}/lib/libnccl.so.* \
-+      ''${!outputStatic}/lib/*.a
+   stdenv = throw "Use effectiveStdenv instead";
+   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else inputs.stdenv;
++  inherit (cudaPackages) cuda_nvcc;
+ 
+   cudaArchitecturesString = cudaPackages.flags.cmakeCudaArchitecturesString;
+ 
+@@ -121,6 +123,7 @@ effectiveStdenv.mkDerivation rec {
+   ++ lib.optionals cudaSupport [
+     cudaPackages.cuda_nvcc
+     cudaPackages.cudnn-frontend
++    removeReferencesTo
+   ]
+   ++ lib.optionals isCudaJetson [
+     cudaPackages.autoAddCudaCompatRunpath
+@@ -318,6 +321,12 @@ effectiveStdenv.mkDerivation rec {
+       ../include/onnxruntime/core/session/onnxruntime_*.h
    '';
  
-+  # C.f. remove-references-to above. Ensure *all* references to cuda_nvcc are removed
++  # See comments in `cudaPackages.nccl`
++  postFixup = lib.optionalString cudaSupport ''
++    remove-references-to -t "${lib.getBin cuda_nvcc}" ''${!outputLib}/lib/libonnxruntime_providers_cuda.so
++  '';
 +  disallowedRequisites = [ (lib.getBin cuda_nvcc) ];
 +
    passthru = {
-     platformAssertions = [
-       {
+     inherit cudaSupport cudaPackages ncclSupport; # for the python module
+     inherit protobuf;
