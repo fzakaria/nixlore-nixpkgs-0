@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ipopt: cleanup
-Date: Sat, 01 Nov 2025 23:01:46 +0000
-Message-ID: <453929.r3407818130@nixpkgs.nixlore.dev>
-In-Reply-To: <453929@nixpkgs.nixlore.dev>
-References: <453929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 25.3 -> 25.4
+Date: Sun, 02 Nov 2025 01:08:06 +0000
+Message-ID: <454048.merged.1762045686@nixpkgs.nixlore.dev>
+In-Reply-To: <454048@nixpkgs.nixlore.dev>
+References: <454048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453929#pullrequestreview-3407818130
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454048
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-overall looks sane, but why are we removing the enable flags? Maintenance load of all the permutations acting potentially unpredictable? Or is there just no scenario in which having them just enabled hurts?
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into master as 9c67ebf5a09d61df1172ab889ac34e8f03cb2420.
