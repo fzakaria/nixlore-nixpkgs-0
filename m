@@ -1,24 +1,19 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electrum: fix building, update 4.6.0 -> 4.6.2
-Date: Sat, 01 Nov 2025 23:39:26 +0000
-Message-ID: <456881.rc2484006580@nixpkgs.nixlore.dev>
-In-Reply-To: <456881.rc2483811251@nixpkgs.nixlore.dev>
-References: <456881@nixpkgs.nixlore.dev> <456881.rc2483811251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta: custom remediation messages
+Date: Sun, 02 Nov 2025 01:01:08 +0000
+Message-ID: <456908.c3477034402@nixpkgs.nixlore.dev>
+In-Reply-To: <456908@nixpkgs.nixlore.dev>
+References: <456908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456881#discussion_r2484006580
-X-GitHub-Login: starius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456908#issuecomment-3477034402
+X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-> @@ -22,12 +23,12 @@ let
->  in
->  python3.pkgs.buildPythonApplication rec {
->    pname = "electrum";
-> -  version = "4.6.0";
-> +  version = "4.6.2";
->    format = "setuptools";
+> Have you checked the Nixpkgs docs for CUDA? Seems like what you want is covered by `pkgsCuda` and `cudaPackages.pkgs`.
 
-Done in a separate commit "electrum: init pyproject".
+I think I found the one sentence that reference this, but are there any examples one can read? I think I'm only finding 5 examples at the moment in the wild:
+
+https://github.com/search?q=language%3Anix+%2Fpkgs%5C.pkgsCuda%2F+-path%3Apkgs%2Ftop-level%2F*&type=code
