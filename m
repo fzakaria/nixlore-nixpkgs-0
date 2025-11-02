@@ -1,114 +1,141 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python3Packages.pyannote-pipeline: 3.1.2 -> 4.0.0
-Date: Sun, 02 Nov 2025 15:28:54 +0000
-Message-ID: <457825.patch.4bc88436ba85@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python3Packages.pyannote-audio: cleanup
+Date: Sun, 02 Nov 2025 15:28:55 +0000
+Message-ID: <457825.patch.298c1dad1d82@nixpkgs.nixlore.dev>
 In-Reply-To: <457825@nixpkgs.nixlore.dev>
 References: <457825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457825/commits/4bc88436ba85d35fd23c7d854a8a11fe1d715197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457825/commits/298c1dad1d827a0acc822e54dd72b6e3825d1f5a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyannote/pyannote-pipeline/compare/3.1.2...4.0.0
 ---
- .../pyannote-pipeline/default.nix             | 48 ++++++++++++-------
- 1 file changed, 32 insertions(+), 16 deletions(-)
+ .../python-modules/pyannote-audio/default.nix | 48 ++++++++++---------
+ 1 file changed, 26 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyannote-pipeline/default.nix b/pkgs/development/python-modules/pyannote-pipeline/default.nix
-index f4fef29d0d6a..ecd4c17af84e 100644
---- a/pkgs/development/python-modules/pyannote-pipeline/default.nix
-+++ b/pkgs/development/python-modules/pyannote-pipeline/default.nix
-@@ -1,58 +1,74 @@
+diff --git a/pkgs/development/python-modules/pyannote-audio/default.nix b/pkgs/development/python-modules/pyannote-audio/default.nix
+index cb84291abbc4..3d7f4c5ea2ec 100644
+--- a/pkgs/development/python-modules/pyannote-audio/default.nix
++++ b/pkgs/development/python-modules/pyannote-audio/default.nix
+@@ -1,31 +1,36 @@
  {
    lib,
+-  asteroid-filterbanks,
    buildPythonPackage,
--  docopt,
+-  einops,
    fetchFromGitHub,
 +
 +  # build-system
-+  hatch-vcs,
-+  hatchling,
++  pyscaffold,
++  setuptools,
 +
 +  # dependencies
-+  docopt,
-   filelock,
-   optuna,
++  asteroid-filterbanks,
++  einops,
+   huggingface-hub,
+-  hydra-core,
+   numpy,
+   omegaconf,
    pyannote-core,
    pyannote-database,
-   pyyaml,
--  scikit-learn,
+   pyannote-metrics,
+   pyannote-pipeline,
+-  pyscaffold,
+-  pythonOlder,
+   pytorch-lightning,
+   pytorch-metric-learning,
+   rich,
+   semver,
 -  setuptools,
-+  scipy,
-   tqdm,
--  versioneer,
+   soundfile,
+   speechbrain,
+   tensorboardx,
+-  torch-audiomentations,
+   torch,
++  torch-audiomentations,
+   torchaudio,
+   torchmetrics,
 +
-+  # tests
-+  pytestCheckHook,
-+  versionCheckHook,
++  # optional-dependencies
++  hydra-core,
+   typer,
  }:
  
- buildPythonPackage rec {
-   pname = "pyannote-pipeline";
--  version = "3.1.2";
-+  version = "4.0.0";
+@@ -34,23 +39,14 @@ buildPythonPackage rec {
+   version = "3.4.0";
    pyproject = true;
  
+-  disabled = pythonOlder "3.9";
+-
    src = fetchFromGitHub {
      owner = "pyannote";
-     repo = "pyannote-pipeline";
+     repo = "pyannote-audio";
      tag = version;
--    hash = "sha256-MMMwZMxu8viUt2DgCgymbz2vEMM9TT0ySKL2KPzAPLA=";
-+    hash = "sha256-H2yIeCKhZFUkZXww+eaRKMzJrbALdARady02fq/pJrU=";
+-    hash = "sha256-NnwJJasObePBYWBnuVzOLFz2eqOHoOA6W5CzAEpkDV4=";
+     fetchSubmodules = true;
++    hash = "sha256-NnwJJasObePBYWBnuVzOLFz2eqOHoOA6W5CzAEpkDV4=";
    };
  
+-  pythonRelaxDeps = [ "torchaudio" ];
+-
+-  build-system = [
+-    pyscaffold
+-    setuptools
+-  ];
+-
    postPatch = ''
--    # Remove vendorized versioeer.py
--    rm versioneer.py
-+    substituteInPlace src/pyannote/pipeline/experiment.py \
-+      --replace-fail \
-+        'version="Tunable pipelines"' \
-+        'version="${version}"'
+     substituteInPlace setup.cfg \
+       --replace-fail "pyscaffold>=3.2a0,<3.3a0" "pyscaffold"
+@@ -58,15 +54,25 @@ buildPythonPackage rec {
+       --replace-fail "lightning" "pytorch-lightning"
    '';
  
-   build-system = [
--    setuptools
--    versioneer
-+    hatch-vcs
-+    hatchling
-   ];
- 
++  build-system = [
++    pyscaffold
++    setuptools
++  ];
++
++  pythonRelaxDeps = [
++    "torchaudio"
++  ];
    dependencies = [
-+    docopt # imported in pyannote/pipeline/experiment.py
-+    filelock
-+    optuna
+     asteroid-filterbanks
+     einops
+     huggingface-hub
++    numpy
+     omegaconf
      pyannote-core
      pyannote-database
-     pyyaml
--    optuna
-+    scipy # imported in pyannote/pipeline/optimizer.py
-     tqdm
--    docopt
--    filelock
--    scikit-learn
+     pyannote-metrics
+     pyannote-pipeline
++    pytorch-lightning
+     pytorch-metric-learning
+     rich
+     semver
+@@ -77,8 +83,6 @@ buildPythonPackage rec {
+     torch-audiomentations
+     torchaudio
+     torchmetrics
+-    numpy
+-    pytorch-lightning
    ];
  
-   pythonImportsCheck = [ "pyannote.pipeline" ];
+   optional-dependencies = {
+@@ -90,11 +94,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pyannote.audio" ];
  
 -  meta = with lib; {
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "--version";
-+
 +  meta = {
-     description = "Tunable pipelines";
-     homepage = "https://github.com/pyannote/pyannote-pipeline";
+     description = "Neural building blocks for speaker diarization: speech activity detection, speaker change detection, overlapped speech detection, speaker embedding";
+     homepage = "https://github.com/pyannote/pyannote-audio";
+-    changelog = "https://github.com/pyannote/pyannote-audio/blob/${src.rev}/CHANGELOG.md";
 -    license = licenses.mit;
++    changelog = "https://github.com/pyannote/pyannote-audio/blob/${src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
      maintainers = [ ];
-     mainProgram = "pyannote-pipeline";
    };
+ }
