@@ -1,12 +1,12 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] totem: Switch to girepository-2.0
-Date: Sun, 02 Nov 2025 20:05:44 +0000
-Message-ID: <457894.patch.c2e522e2cb27@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] endeavour: Switch to girepository-2.0
+Date: Sun, 02 Nov 2025 20:05:45 +0000
+Message-ID: <457894.patch.58dce851f258@nixpkgs.nixlore.dev>
 In-Reply-To: <457894@nixpkgs.nixlore.dev>
 References: <457894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/c2e522e2cb275b969fab4ff4264f7435ec2b889a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/58dce851f258381b57fe7ad37366b037f41ef63a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 See https://gitlab.gnome.org/GNOME/libpeas/-/issues/58.
 ---
- pkgs/by-name/to/totem/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/en/endeavour/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/to/totem/package.nix b/pkgs/by-name/to/totem/package.nix
-index c5e8d2d5c7da..5f294657bfd0 100644
---- a/pkgs/by-name/to/totem/package.nix
-+++ b/pkgs/by-name/to/totem/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchurl,
-+  fetchpatch,
-   meson,
-   ninja,
-   gettext,
-@@ -40,6 +41,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-CwB9MPu5O5WmBPFISKSX9X/DM6dcLmOKJJly6ZwB5qQ=";
-   };
+diff --git a/pkgs/by-name/en/endeavour/package.nix b/pkgs/by-name/en/endeavour/package.nix
+index c2a09da36805..5de5fa50c8ba 100644
+--- a/pkgs/by-name/en/endeavour/package.nix
++++ b/pkgs/by-name/en/endeavour/package.nix
+@@ -57,6 +57,14 @@ stdenv.mkDerivation rec {
+     libical
+   ];
  
-+  patches = [
-+    # Use girepository-2.0
-+    # This will be ported to libpeas2 in https://gitlab.gnome.org/GNOME/totem/-/merge_requests/373
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/totem/raw/a213a514b7c2ac22d4e012e168e41eaf839e8112/f/girepository-2.0.patch";
-+      hash = "sha256-D+i45yebZMbA7Ybfog3bwtOghoIHHVMqyXiUcZTkpxk=";
-+    })
-+  ];
++  postPatch = ''
++    # Switch to girepository-2.0
++    # libpeas1 will be dropped in https://gitlab.gnome.org/World/Endeavour/-/merge_requests/153
++    substituteInPlace src/gui/gtd-application.c \
++      --replace-fail "#include <girepository.h>" "#include <girepository/girepository.h>" \
++      --replace-fail "g_irepository_get_option_group" "gi_repository_get_option_group"
++  '';
 +
-   nativeBuildInputs = [
-     meson
-     ninja
+   passthru = {
+     updateScript = gitUpdater { };
+   };
