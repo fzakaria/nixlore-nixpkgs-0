@@ -1,28 +1,17 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcl-language-server: bump to 68b4062 to fix build with Rust 1.89
-Date: Sun, 02 Nov 2025 10:49:08 +0000
-Message-ID: <455776.rc2484752806@nixpkgs.nixlore.dev>
-In-Reply-To: <455776.rc2483763609@nixpkgs.nixlore.dev>
-References: <455776@nixpkgs.nixlore.dev> <455776.rc2483763609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godsvg: init at 1.0-alpha14
+Date: Sun, 02 Nov 2025 10:55:31 +0000
+Message-ID: <455707.r3408737550@nixpkgs.nixlore.dev>
+In-Reply-To: <455707@nixpkgs.nixlore.dev>
+References: <455707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455776#discussion_r2484752806
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455707#pullrequestreview-3408737550
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kc/kcl-language-server/package.nix b/pkgs/by-name/kc/kcl-language-server/package.nix
-> @@ -9,18 +9,18 @@
-> [...]
-> +  version = "0.11.2.68b4062";
->  
->    src = fetchFromGitHub {
->      owner = "kcl-lang";
->      repo = "kcl";
-> -    rev = "v${version}";
-> -    hash = "sha256-6XDLxTpgENhP7F51kicAJB7BNMtX4cONKJApAhqgdno=";
-> +    rev = "68b4062";
+Approved.
 
-You're totally right.
-Fixed!
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
