@@ -1,29 +1,27 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.pyannote-core: 5.0.1 -> 6.0.1
-Date: Sun, 02 Nov 2025 15:28:51 +0000
-Message-ID: <457825.patch.fd4a14663e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.pyannote-database: 5.0.1 -> 6.1.0
+Date: Sun, 02 Nov 2025 15:28:52 +0000
+Message-ID: <457825.patch.fa53e34d5d87@nixpkgs.nixlore.dev>
 In-Reply-To: <457825@nixpkgs.nixlore.dev>
 References: <457825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457825/commits/fd4a14663e788c66b5a2e09577a47cbe2aa6ac5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457825/commits/fa53e34d5d87c7d8cd37cc72704c6f26851403eb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyannote/pyannote-core/compare/5.0.1...6.0.1
-
-Changelog: https://github.com/pyannote/pyannote-core/releases/tag/6.0.1
+Diff: https://github.com/pyannote/pyannote-database/compare/5.0.1...6.1.0
 ---
- .../python-modules/pyannote-core/default.nix  | 36 +++++++++----------
- 1 file changed, 16 insertions(+), 20 deletions(-)
+ .../pyannote-database/default.nix             | 44 +++++++++++--------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyannote-core/default.nix b/pkgs/development/python-modules/pyannote-core/default.nix
-index 8dd3885a3742..6081244212fb 100644
---- a/pkgs/development/python-modules/pyannote-core/default.nix
-+++ b/pkgs/development/python-modules/pyannote-core/default.nix
-@@ -2,57 +2,53 @@
+diff --git a/pkgs/development/python-modules/pyannote-database/default.nix b/pkgs/development/python-modules/pyannote-database/default.nix
+index ddd3ec0ac1d1..8b060139d4a5 100644
+--- a/pkgs/development/python-modules/pyannote-database/default.nix
++++ b/pkgs/development/python-modules/pyannote-database/default.nix
+@@ -2,53 +2,61 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
@@ -33,30 +31,32 @@ index 8dd3885a3742..6081244212fb 100644
 +  hatchling,
 +
 +  # dependencies
-   numpy,
    pandas,
--  pytestCheckHook,
--  scipy,
+   pyannote-core,
+-  pythonOlder,
+   pyyaml,
 -  setuptools,
-   sortedcontainers,
--  typing-extensions,
+   typer,
 -  versioneer,
 +
++  # tests
 +  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "pyannote-core";
+   pname = "pyannote-database";
 -  version = "5.0.1";
-+  version = "6.0.1";
++  version = "6.1.0";
    pyproject = true;
  
+-  disabled = pythonOlder "3.9";
+-
    src = fetchFromGitHub {
      owner = "pyannote";
-     repo = "pyannote-core";
+     repo = "pyannote-database";
      tag = version;
--    hash = "sha256-28LVgI5bDFv71co/JsSrPrAcdugXiMRe6T1Jp0CO0XY=";
-+    hash = "sha256-r5NkOAzrQGcb6LPi4/DA0uT9R0ELiYuwQkbT1l6R8Mw=";
+-    hash = "sha256-A7Xr24O8OvVAlURrR+SDCh8Uv9Yz3AUJSFDyDShVVjA=";
++    hash = "sha256-WDAkxoSI/IW2nIXCDoKa+p2ep1xcWW6WGNHCCZT51tY=";
    };
  
 -  postPatch = ''
@@ -72,28 +72,32 @@ index 8dd3885a3742..6081244212fb 100644
    ];
  
    dependencies = [
--    sortedcontainers
-     numpy
--    scipy
--    typing-extensions
 +    pandas
-+    sortedcontainers
-   ];
- 
-   nativeCheckInputs = [
+     pyannote-core
+     pyyaml
 -    pandas
-     pytestCheckHook
++    # Imported in pyannote/database/cli.py
+     typer
    ];
  
-   pythonImportsCheck = [ "pyannote.core" ];
+   pythonImportsCheck = [ "pyannote.database" ];
  
 -  meta = with lib; {
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    $out/bin/pyannote-database --help
++  '';
++
 +  meta = {
-     description = "Advanced data structures for handling temporal segments with attached labels";
-     homepage = "https://github.com/pyannote/pyannote-core";
-     changelog = "https://github.com/pyannote/pyannote-core/releases/tag/${version}";
+     description = "Reproducible experimental protocols for multimedia (audio, video, text) database";
+     homepage = "https://github.com/pyannote/pyannote-database";
 -    license = licenses.mit;
+-    maintainers = with maintainers; [ matthewcroughan ];
 +    license = lib.licenses.mit;
-     maintainers = [ ];
++    maintainers = with lib.maintainers; [ matthewcroughan ];
+     mainProgram = "pyannote-database";
    };
  }
