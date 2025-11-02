@@ -1,22 +1,17 @@
-From: "Leka1B" <Leka1B@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] helium: init at 0.5.7
-Date: Sat, 01 Nov 2025 20:13:03 +0000
-Message-ID: <450560.c3476757890@nixpkgs.nixlore.dev>
-In-Reply-To: <450560@nixpkgs.nixlore.dev>
-References: <450560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidraw: 1.3.2 -> 1.4.1
+Date: Sun, 02 Nov 2025 03:21:29 +0000
+Message-ID: <451032.c3477389961@nixpkgs.nixlore.dev>
+In-Reply-To: <451032@nixpkgs.nixlore.dev>
+References: <451032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450560#issuecomment-3476757890
-X-GitHub-Login: Leka1B
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451032#issuecomment-3477389961
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be the main PR failure:
-```
-Attribute `pkgs.helium` is a new top-level package using `pkgs.callPackage ./pkgs/applications/networking/browsers/chromium { /* ... */ }`.
-  Please define it in pkgs/by-name/he/helium/package.nix instead.
-  See `pkgs/by-name/README.md` for more details.
-```
+https://github.com/user-attachments/assets/6f6bac9b-4bba-4003-bf12-29c4cf043efc
 
-But the package seems to be defined as a variant. Should it be separated?
+interesting; once i updated everything to `1.4.3` and added the tweak you made its complaining about rawler. I'll look into this more tomorrow
