@@ -1,27 +1,43 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.llvm: remove workaround for LLVMgold-path.patch
-Date: Sun, 02 Nov 2025 18:41:45 +0000
-Message-ID: <457624.rc2484949587@nixpkgs.nixlore.dev>
-In-Reply-To: <457624.rc2484032963@nixpkgs.nixlore.dev>
-References: <457624@nixpkgs.nixlore.dev> <457624.rc2484032963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder: 1.4.4 -> 1.4.6
+Date: Sun, 02 Nov 2025 18:42:08 +0000
+Message-ID: <457681.c3478180291@nixpkgs.nixlore.dev>
+In-Reply-To: <457681@nixpkgs.nixlore.dev>
+References: <457681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457624#discussion_r2484949587
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457681#issuecomment-3478180291
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/llvm/default.nix b/pkgs/development/rocm-modules/6/llvm/default.nix
-> @@ -213,12 +213,7 @@ let
-> [...]
->    # Removes patches which either aren't desired, or don't apply against ROCm LLVM
-> -  removeInapplicablePatches =
-> -    x:
-> -    (
-> -      (lib.strings.hasSuffix "add-nostdlibinc-flag.patch" (baseNameOf x))
-> -      || (lib.strings.hasSuffix "clang-at-least-16-LLVMgold-path.patch" (baseNameOf x))
-> -    );
-> +  removeInapplicablePatches = x: (lib.strings.hasSuffix "add-nostdlibinc-flag.patch" (baseNameOf x));
+## `nixpkgs-review` result
 
-Dropped `removeInapplicablePatches`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 457681`
+Commit: [`63d682f13561fe887851537b6a0b3dafbe21a87d`](https://github.com/NixOS/nixpkgs/commit/63d682f13561fe887851537b6a0b3dafbe21a87d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63d682f13561fe887851537b6a0b3dafbe21a87d..pull/457681/head))
+Merge: [`0ece375d0ed25a8178778dc8499af6e942deffa3`](https://github.com/NixOS/nixpkgs/commit/0ece375d0ed25a8178778dc8499af6e942deffa3)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/19016513568
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- flatpak-builder
+- flatpak-builder.doc
+- flatpak-builder.installedTests
+- flatpak-builder.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- flatpak-builder
+- flatpak-builder.doc
+- flatpak-builder.installedTests
+- flatpak-builder.man
