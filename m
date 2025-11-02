@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anilibria-winmaclinux: 2.2.31 -> 2.2.32
-Date: Sun, 02 Nov 2025 16:40:21 +0000
-Message-ID: <457837.closed.1762101621@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 16:40:24 +0000
+Message-ID: <457837.reopened.1762101624@nixpkgs.nixlore.dev>
 In-Reply-To: <457837@nixpkgs.nixlore.dev>
 References: <457837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
