@@ -1,17 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarts: 0.1.16-unstable -> 0.1.24
-Date: Sun, 02 Nov 2025 18:37:23 +0000
-Message-ID: <457050.r3408916131@nixpkgs.nixlore.dev>
-In-Reply-To: <457050@nixpkgs.nixlore.dev>
-References: <457050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vastai: init at 0.5.0
+Date: Sun, 02 Nov 2025 19:15:18 +0000
+Message-ID: <456794.c3478202248@nixpkgs.nixlore.dev>
+In-Reply-To: <456794@nixpkgs.nixlore.dev>
+References: <456794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457050#pullrequestreview-3408916131
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456794#issuecomment-3478202248
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6019
