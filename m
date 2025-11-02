@@ -1,41 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_007/100]_gdk-pixbuf:_2.43.5_=E2=86=92_2.44.3?=
-Date: Sun, 02 Nov 2025 20:05:34 +0000
-Message-ID: <457894.patch.8d03fa8646c6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_008/100]_gsettings-desktop-schemas:_49.rc_=E2=86=92_49.0?=
+Date: Sun, 02 Nov 2025 20:05:35 +0000
+Message-ID: <457894.patch.12fd0651030a@nixpkgs.nixlore.dev>
 In-Reply-To: <457894@nixpkgs.nixlore.dev>
 References: <457894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/8d03fa8646c684b227c10f46e2772391fb16fea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/12fd0651030a645d7c61b1b236220335251851a0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/compare/2.43.5...2.44.3
+https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/compare/49.rc...49.0
 ---
- pkgs/development/libraries/gdk-pixbuf/default.nix | 4 ++--
+ pkgs/by-name/gs/gsettings-desktop-schemas/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index f7b613582cfb..9ae7a4c31133 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -28,7 +28,7 @@
+diff --git a/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix b/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix
+index 8a434e4d7fa9..cbeece5a07aa 100644
+--- a/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix
++++ b/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix
+@@ -17,11 +17,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdk-pixbuf";
--  version = "2.43.5";
-+  version = "2.44.3";
+ stdenv.mkDerivation rec {
+   pname = "gsettings-desktop-schemas";
+-  version = "49.rc";
++  version = "49.0";
  
-   outputs = [
-     "out"
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     in
-     fetchurl {
-       url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--      hash = "sha256-pyPsJChCf4V7hyffu+nat3FCoT+20MR/lSIiUa42/xU=";
-+      hash = "sha256-QKktzCN/+UtjqAwVmj9vIs1Z9vtJYfIBx4eZ+iyKwKY=";
-     };
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-YTbBW/NtbW+6Dd78Wx3G0HlERKPh9FE0zvlnVgxmIq0=";
++    hash = "sha256-kSkFzEU4KIikdwLtEQHGsI69ASKjKmfZQKuBFqlsUg0=";
+   };
  
-   patches = [
+   strictDeps = true;
