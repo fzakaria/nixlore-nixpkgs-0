@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/github-script/merge: various improvements
-Date: Sun, 02 Nov 2025 17:00:43 +0000
-Message-ID: <457652.rc2484907847@nixpkgs.nixlore.dev>
-In-Reply-To: <457652.rc2484895246@nixpkgs.nixlore.dev>
-References: <457652@nixpkgs.nixlore.dev> <457652.rc2484895246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openorienteering-mapper: fix build
+Date: Sun, 02 Nov 2025 17:14:44 +0000
+Message-ID: <457850.c3478119586@nixpkgs.nixlore.dev>
+In-Reply-To: <457850@nixpkgs.nixlore.dev>
+References: <457850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652#discussion_r2484907847
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457850#issuecomment-3478119586
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -45,19 +27,39 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
-> [...]
-> -    'PR authored by r-ryantm or committer.':
-> -      pull_request.user.login === 'r-ryantm' ||
-> -      (await committers).has(pull_request.user.id),
-> -    'PR has maintainers eligible for merge.': eligible.size > 0,
-> +    'PR touches only packages in `pkgs/by-name/`.': allByName,
-> +    'PR is at least one of:': {
-> +      'Authored by a committer.': committers.has(pull_request.user.id),
-> +      'Created by r-ryantm.': pull_request.user.login === 'r-ryantm',
+## `nixpkgs-review` result
 
-I see what you mean. Maybe "opening" is indeed the best term here, for both. Ultimately we don't care about the commits and just about who hit the button for the PR (or made the API call).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457850`
+Commit: `161868dae4578ae9103daa5f63418c9722bbf69b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openorienteering-mapper
