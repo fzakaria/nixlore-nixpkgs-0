@@ -1,53 +1,44 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] tailscale: 1.90.4 -> 1.90.6
-Date: Sun, 02 Nov 2025 20:06:39 +0000
-Message-ID: <457894.patch.8129c42267c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.django_4: 4.2.25 -> 4.2.26
+Date: Sun, 02 Nov 2025 20:06:40 +0000
+Message-ID: <457894.patch.1e7d8a4584ab@nixpkgs.nixlore.dev>
 In-Reply-To: <457894@nixpkgs.nixlore.dev>
 References: <457894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/8129c42267c0798c755df9d6d2ecf3de47c91b19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/1e7d8a4584abc39dbe1034c6f4efced03752400e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://tailscale.com/changelog#2025-10-31
+https://docs.djangoproject.com/en/4.2/releases/4.2.26/
+https://www.djangoproject.com/weblog/2025/nov/05/security-releases/
 
-- 1.90.6 (Oct 31, 2025):
-
-  App connectors: Fixed an issue where routes would stall and fail to apply when updated repeatedly in a short time period
-
-- 1.90.5 (Oct 30, 2025)
-
-  Tailscale SSH: Fixed a bug where SSH connections would hang for 10 seconds when connecting to `tsrecorder` (this affected tailnets using Tailscale SSH recording)
+Fixes: CVE-2025-64458, CVE-2025-64459
 ---
- pkgs/by-name/ta/tailscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/django/4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 814ab17f72cc..590fdc997d6f 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
+index a661b22f939f..570ee2e03b8b 100644
+--- a/pkgs/development/python-modules/django/4.nix
++++ b/pkgs/development/python-modules/django/4.nix
+@@ -45,7 +45,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "tailscale";
--  version = "1.90.4";
-+  version = "1.90.6";
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "4.2.25";
++  version = "4.2.26";
+   format = "pyproject";
  
-   outputs = [
-     "out"
-@@ -35,10 +35,10 @@ buildGoModule (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0d6NwGH79TFqOpbu8EUw/lhk+1gF7TupVxFW18pqRmc=";
-+    hash = "sha256-Uy5HDhZTO/lydVzT/dzp8OWgaZ8ZVQo0b7lvvzXyysI=";
+   disabled = pythonOlder "3.8";
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-HUNKvLDLZ1VmcyIN0QVMUJZgmd1zBulhzGzGgkZ/84E=";
++    hash = "sha256-2NkkQcsY+BDvLGtvjYfGwgAK2S6LDbbcl7CwbwuF5a0=";
    };
  
--  vendorHash = "sha256-rV3C2Vi48FCifGt58OdEO4+Av0HRIs8sUJVvp/gEBLw=";
-+  vendorHash = "sha256-AUOjLomba75qfzb9Vxc0Sktyeces6hBSuOMgboWcDnE=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+   patches = [
