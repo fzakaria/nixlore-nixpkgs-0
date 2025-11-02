@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bat-extras: 2024.08.24 -> 2024.08.24-unstable-2025-02-22
-Date: Sun, 02 Nov 2025 01:03:27 +0000
-Message-ID: <454542.merged.1762045407@nixpkgs.nixlore.dev>
-In-Reply-To: <454542@nixpkgs.nixlore.dev>
-References: <454542@nixpkgs.nixlore.dev>
+Subject: Re: bat-extras: batgrep tests fail
+Date: Sun, 02 Nov 2025 01:03:28 +0000
+Message-ID: <454391.closed.1762045408@nixpkgs.nixlore.dev>
+In-Reply-To: <454391@nixpkgs.nixlore.dev>
+References: <454391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454391
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f91378670696f2e6fecf8c31ab4fa4b02406da04.
+Closed.
