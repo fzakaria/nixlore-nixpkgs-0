@@ -1,202 +1,94 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] fixup! onnxruntime: Add support for openvino execution provider
-Date: Sun, 02 Nov 2025 09:40:38 +0000
-Message-ID: <457745.patch.a2ee2d129a54@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] onnxruntime: fix linking failure with openvino
+Date: Sun, 02 Nov 2025 09:40:39 +0000
+Message-ID: <457745.patch.890d334a7d09@nixpkgs.nixlore.dev>
 In-Reply-To: <457745@nixpkgs.nixlore.dev>
 References: <457745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457745/commits/a2ee2d129a549318f124ff4462766612217423e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457745/commits/890d334a7d09888a43a933537838faf4f89369af
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also disable broken immich tests
 ---
- pkgs/by-name/on/onnxruntime/package.nix       |  1 +
- .../op/openvino/cmake-install-paths.patch     | 28 +++++++++----------
- pkgs/by-name/op/openvino/package.nix          |  6 ++--
- .../python-modules/openvino/default.nix       | 16 +++++------
- 4 files changed, 25 insertions(+), 26 deletions(-)
+ .../im/immich-machine-learning/package.nix    |  8 +++++
+ ...1-use-constexpr-for-constexpr-things.patch | 34 +++++++++++++++++++
+ pkgs/by-name/on/onnxruntime/package.nix       |  2 ++
+ 3 files changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/on/onnxruntime/0001-use-constexpr-for-constexpr-things.patch
 
+diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
+index 92bf2b833aab..841b5ad29517 100644
+--- a/pkgs/by-name/im/immich-machine-learning/package.nix
++++ b/pkgs/by-name/im/immich-machine-learning/package.nix
+@@ -57,6 +57,14 @@ python.pkgs.buildPythonApplication rec {
+   # inside the nix build sandbox.
+   doCheck = stdenv.buildPlatform.system != "aarch64-linux";
+ 
++  disabledTests = [
++    # These tests fail with OpenVINO-enabled onnxruntime
++    # (https://github.com/immich-app/immich/issues/23456)
++    "test_recognition"
++    "test_recognition_adds_batch_axis_for_ort"
++    "test_recognition_does_not_add_batch_axis_if_exists"
++  ];
++
+   nativeCheckInputs = with python.pkgs; [
+     httpx
+     pytest-asyncio
+diff --git a/pkgs/by-name/on/onnxruntime/0001-use-constexpr-for-constexpr-things.patch b/pkgs/by-name/on/onnxruntime/0001-use-constexpr-for-constexpr-things.patch
+new file mode 100644
+index 000000000000..5809fe172e6a
+--- /dev/null
++++ b/pkgs/by-name/on/onnxruntime/0001-use-constexpr-for-constexpr-things.patch
+@@ -0,0 +1,34 @@
++From 1a24a500a59f0b70d6ee78c90acea21b737cb21f Mon Sep 17 00:00:00 2001
++From: Simonas Kazlauskas <git@kazlauskas.me>
++Date: Sat, 1 Nov 2025 01:21:06 +0200
++Subject: [PATCH] use constexpr for constexpr things
++
++ref https://github.com/microsoft/onnxruntime/issues/26283
++---
++ include/onnxruntime/core/framework/ortdevice.h | 10 +++++-----
++ 1 file changed, 5 insertions(+), 5 deletions(-)
++
++diff --git a/include/onnxruntime/core/framework/ortdevice.h b/include/onnxruntime/core/framework/ortdevice.h
++index adade482f6..5ba2a3e405 100644
++--- a/include/onnxruntime/core/framework/ortdevice.h
+++++ b/include/onnxruntime/core/framework/ortdevice.h
++@@ -13,11 +13,11 @@ struct OrtDevice {
++   using DeviceId = int16_t;
++ 
++   // Pre-defined device types.
++-  static const DeviceType CPU = 0;
++-  static const DeviceType GPU = 1;  // Nvidia or AMD
++-  static const DeviceType FPGA = 2;
++-  static const DeviceType NPU = 3;  // Ascend
++-  static const DeviceType DML = 4;
+++  static constexpr DeviceType CPU = 0;
+++  static constexpr DeviceType GPU = 1;  // Nvidia or AMD
+++  static constexpr DeviceType FPGA = 2;
+++  static constexpr DeviceType NPU = 3;  // Ascend
+++  static constexpr DeviceType DML = 4;
++ 
++   struct MemType {
++     // Pre-defined memory types.
++-- 
++2.51.0
++
 diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index d72d1e4d2910..c5483ff3ac6d 100644
+index c5483ff3ac6d..643683e1f4c4 100644
 --- a/pkgs/by-name/on/onnxruntime/package.nix
 +++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -32,6 +32,7 @@
-   cudaPackages ? { },
-   rocmPackages,
-   openvino,
-+  onnxruntime,
- }@inputs:
- 
- let
-diff --git a/pkgs/by-name/op/openvino/cmake-install-paths.patch b/pkgs/by-name/op/openvino/cmake-install-paths.patch
-index 9ea1ef48068d..7f73b572da5d 100644
---- a/pkgs/by-name/op/openvino/cmake-install-paths.patch
-+++ b/pkgs/by-name/op/openvino/cmake-install-paths.patch
-@@ -19,7 +19,7 @@
- -    set(OV_CPACK_PYTHONDIR python)
- +    find_package(Python QUIET REQUIRED COMPONENTS Interpreter Development)
- +    set(OV_CPACK_PYTHONDIR "${CMAKE_INSTALL_LIBDIR}/python${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}/site-packages")
-- 
-+
-      if(USE_BUILD_TYPE_SUBFOLDER)
-          set(build_type ${CMAKE_BUILD_TYPE})
- @@ -49,11 +50,11 @@ macro(ov_archive_cpack_set_dirs)
-@@ -36,7 +36,7 @@
- -    set(OV_CPACK_PLUGINSDIR ${OV_CPACK_RUNTIMEDIR})
- +    set(OV_CPACK_PLUGINSDIR "${OV_CPACK_RUNTIMEDIR}/openvino")
-  endmacro()
-- 
-+
-  ov_archive_cpack_set_dirs()
- @@ -78,9 +79,9 @@ macro(ov_define_component_include_rules)
-      # licensing
-@@ -66,22 +66,22 @@
- +++ b/src/plugins/intel_npu/tools/compile_tool/CMakeLists.txt
- @@ -28,7 +28,7 @@ ov_add_target(ADD_CPPLINT
-                        npu_tools_utils)
-- 
-+
-  set_target_properties(${TARGET_NAME} PROPERTIES
- -                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR}
- +                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR} OUTPUT_NAME ov-${TARGET_NAME}
-                            CXX_STANDARD 17)
-- 
-+
-  # TODO: fix warnings and remove this exception
- @@ -41,13 +41,13 @@ endif()
-  #
-- 
-+
-  install(TARGETS ${TARGET_NAME}
- -        RUNTIME DESTINATION "tools/${TARGET_NAME}"
- +        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-          COMPONENT ${NPU_INTERNAL_COMPONENT}
-          ${OV_CPACK_COMP_NPU_INTERNAL_EXCLUDE_ALL})
-- 
-+
-  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/README.md")
-      install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/README.md"
- -            DESTINATION "tools/${TARGET_NAME}"
-@@ -93,22 +93,22 @@
- +++ b/src/plugins/intel_npu/tools/protopipe/CMakeLists.txt
- @@ -52,7 +52,7 @@ ov_add_target(ADD_CPPLINT
-                LINK_LIBRARIES PRIVATE ${DEPENDENCIES})
-- 
-+
-  set_target_properties(${TARGET_NAME} PROPERTIES
- -                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR}
- +                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR} OUTPUT_NAME ov-${TARGET_NAME}
-                            CXX_STANDARD 17)
-- 
-+
-  #
- @@ -60,13 +60,13 @@ set_target_properties(${TARGET_NAME} PROPERTIES
-  #
-- 
-+
-  install(TARGETS ${TARGET_NAME}
- -        RUNTIME DESTINATION "tools/${TARGET_NAME}"
- +        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-          COMPONENT ${NPU_INTERNAL_COMPONENT}
-          ${OV_CPACK_COMP_NPU_INTERNAL_EXCLUDE_ALL})
-- 
-+
-  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/README.md")
-      install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/README.md"
- -            DESTINATION "tools/${TARGET_NAME}"
-@@ -120,22 +120,22 @@
- +++ b/src/plugins/intel_npu/tools/single-image-test/CMakeLists.txt
- @@ -50,7 +50,7 @@ ov_add_target(ADD_CPPLINT
-  ov_set_threading_interface_for(${TARGET_NAME})
-- 
-+
-  set_target_properties(${TARGET_NAME} PROPERTIES
- -                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR}
- +                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR} OUTPUT_NAME ov-${TARGET_NAME}
-                            CXX_STANDARD 17)
-- 
-+
-  # TODO: fix warnings and remove this exception
- @@ -63,13 +63,13 @@ endif()
-  #
-- 
-+
-  install(TARGETS ${TARGET_NAME}
- -        RUNTIME DESTINATION "tools/${TARGET_NAME}"
- +        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-          COMPONENT ${NPU_INTERNAL_COMPONENT}
-          ${OV_CPACK_COMP_NPU_INTERNAL_EXCLUDE_ALL})
-- 
-+
-  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/README.md")
-      install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/README.md"
- -            DESTINATION "tools/${TARGET_NAME}"
-diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-index 5ea288a53b67..8473bff5adcc 100644
---- a/pkgs/by-name/op/openvino/package.nix
-+++ b/pkgs/by-name/op/openvino/package.nix
-@@ -78,6 +78,8 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/openvinotoolkit/openvino/commit/677716c2471cadf1bf1268eca6343498a886a229.patch?full_index=1";
-       hash = "sha256-iaifJBdl7+tQZq1d8SiczUaXz+AdfMrLtwzfTmSG+XA=";
-     })
-+    # https://aur.archlinux.org/cgit/aur.git/tree/010-openvino-change-install-paths.patch?h=openvino
-+    ./cmake-install-paths.patch
-   ];
- 
-   outputs = [
-@@ -103,10 +105,6 @@ stdenv.mkDerivation rec {
-     cudaPackages.cuda_nvcc
-   ];
- 
--  patches = [
--    # https://aur.archlinux.org/cgit/aur.git/tree/010-openvino-change-install-paths.patch?h=openvino
--    ./cmake-install-paths.patch
--  ];
- 
-   postPatch = ''
-     mkdir -p temp/tbbbind_${tbbbind_version}
-diff --git a/pkgs/development/python-modules/openvino/default.nix b/pkgs/development/python-modules/openvino/default.nix
-index b691b3a3958b..b43534bfd8af 100644
---- a/pkgs/development/python-modules/openvino/default.nix
-+++ b/pkgs/development/python-modules/openvino/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   openvino-native,
-   numpy,
--  packaging,
-+  python,
- }:
- 
- buildPythonPackage {
-@@ -13,21 +13,21 @@ buildPythonPackage {
- 
-   src = openvino-native.python;
- 
--  dependencies = [
--    numpy
--    packaging
--  ];
-+  propagatedBuildInputs = [ numpy ];
- 
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out
--    cp -Rv * $out/
-+    mkdir -p $out/${python.sitePackages}
-+    cp -Rv * $out/${python.sitePackages}/
- 
-     runHook postInstall
-   '';
- 
--  pythonImportsCheck = [ "openvino" ];
-+  pythonImportsCheck = [
-+    "openvino"
-+    "openvino.runtime"
-+  ];
- 
-   meta = with lib; {
-     description = "OpenVINO(TM) Runtime";
+@@ -106,6 +106,8 @@ effectiveStdenv.mkDerivation rec {
+     # https://github.com/microsoft/onnxruntime/pull/15661
+     # https://github.com/microsoft/onnxruntime/pull/20509
+     ./cpuinfo-logging.patch
++    # Fixes build against OpenVINO. Remove when no longer applies as it'll be fixed upstream
++    ./0001-use-constexpr-for-constexpr-things.patch
+   ]
+   ++ lib.optionals cudaSupport [
+     # We apply the referenced 1064.patch ourselves to our nix dependency.
