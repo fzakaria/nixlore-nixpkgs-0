@@ -1,17 +1,16 @@
-From: "fkz" <fkz@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: Don't filter out dependencies with `npm:` versions renaming packages
-Date: Sun, 02 Nov 2025 14:49:28 +0000
-Message-ID: <456192.rc2484850539@nixpkgs.nixlore.dev>
-In-Reply-To: <456192.rc2465561134@nixpkgs.nixlore.dev>
-References: <456192@nixpkgs.nixlore.dev> <456192.rc2465561134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.warp-lang: 1.9.0 -> 1.9.1, fix build
+Date: Sun, 02 Nov 2025 15:09:06 +0000
+Message-ID: <456471.c3478032850@nixpkgs.nixlore.dev>
+In-Reply-To: <456471@nixpkgs.nixlore.dev>
+References: <456471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456192#discussion_r2484850539
-X-GitHub-Login: fkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456471#issuecomment-3478032850
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-
-i changed it like that
+I noticed that `warp-lang` v1.10.0 has been released. However, I still hope this PR can be merged and backported to 25.11 to fix the build issue during the ZHF period.
+Since v1.10.0 announced the removal of the `warp.sim` module, it’s not suitable for backporting. I’ll open a new PR to bump the version instead.
