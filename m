@@ -1,31 +1,15 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash-git-prompt: fix hash
-Date: Sun, 02 Nov 2025 19:03:35 +0000
-Message-ID: <457880.patch.7fc0d0fe049b@nixpkgs.nixlore.dev>
-In-Reply-To: <457880@nixpkgs.nixlore.dev>
-References: <457880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.10.6 -> 0.11.1
+Date: Sun, 02 Nov 2025 19:07:34 +0000
+Message-ID: <457866.c3478196837@nixpkgs.nixlore.dev>
+In-Reply-To: <457866@nixpkgs.nixlore.dev>
+References: <457866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457880/commits/7fc0d0fe049bd43ed13f50aca883f414946a8a86
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457866#issuecomment-3478196837
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bash-git-prompt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ba/bash-git-prompt/package.nix b/pkgs/by-name/ba/bash-git-prompt/package.nix
-index 9bcee20b24b3..2f943a887c38 100644
---- a/pkgs/by-name/ba/bash-git-prompt/package.nix
-+++ b/pkgs/by-name/ba/bash-git-prompt/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-     owner = "magicmonty";
-     repo = "bash-git-prompt";
-     rev = "e733ada3e93fd9fdb6e9d1890e38e6e523522da7";
--    hash = "sha256-FWeYzISY4+cS2xg6skfcpTXgbkBs41E/EzEb3JNdFoQ=";
-+    hash = "sha256-6uUoYSjpGJGOgnLiIR0SdmLZKPG4GNB+e2Y9HpJUODQ=";
-   };
- 
-   buildInputs = [ python3 ];
+Please note that we have merged a new feature for nixpkgs-merge-bot today: Maintainers can now merge their backports as well. Feel free to be the first one to try :)
