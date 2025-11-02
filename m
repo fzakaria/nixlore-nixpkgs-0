@@ -1,17 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxPackages.broadcom_sta: 6.30.223.271-57 -> 6.30.223.271-59 (patches for kernel 6.17)
-Date: Sun, 02 Nov 2025 22:38:14 +0000
-Message-ID: <457926.r3409081130@nixpkgs.nixlore.dev>
-In-Reply-To: <457926@nixpkgs.nixlore.dev>
-References: <457926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-git-prompt: fix hash
+Date: Sun, 02 Nov 2025 22:38:36 +0000
+Message-ID: <457880.merged.1762123116@nixpkgs.nixlore.dev>
+In-Reply-To: <457880@nixpkgs.nixlore.dev>
+References: <457880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457926#pullrequestreview-3409081130
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457880
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+Merged into master as 085c5355efbbe5905f1fab1ec7f380c216733757.
