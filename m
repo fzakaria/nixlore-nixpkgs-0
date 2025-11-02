@@ -1,15 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: 0.14.7 -> 0.15.1
-Date: Sat, 01 Nov 2025 19:59:52 +0000
-Message-ID: <440990.closed.1762027192@nixpkgs.nixlore.dev>
-In-Reply-To: <440990@nixpkgs.nixlore.dev>
-References: <440990@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_48_=E2=86=92_49?=
+Date: Sun, 02 Nov 2025 20:06:58 +0000
+Message-ID: <440720.c3478235753@nixpkgs.nixlore.dev>
+In-Reply-To: <440720@nixpkgs.nixlore.dev>
+References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440990
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720#issuecomment-3478235753
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+A `staging-next` iteration is starting now: https://github.com/NixOS/nixpkgs/pull/457894
+
+If you want to get in there, ideally it should happen within several hours.
