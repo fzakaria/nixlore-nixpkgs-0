@@ -1,81 +1,15 @@
-From: "Lee Bousfield" <ljbousfield@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stub-ld: remove 32-bit test as it's no longer provided
-Date: Sun, 02 Nov 2025 21:24:19 +0000
-Message-ID: <457909.patch.e82952b2c3d4@nixpkgs.nixlore.dev>
-In-Reply-To: <457909@nixpkgs.nixlore.dev>
-References: <457909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluida-lv2: new package (FluidSynth as an LV2 plugin)
+Date: Sun, 02 Nov 2025 21:28:16 +0000
+Message-ID: <457790.c3478383320@nixpkgs.nixlore.dev>
+In-Reply-To: <457790@nixpkgs.nixlore.dev>
+References: <457790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457909/commits/e82952b2c3d481e2d9a5ef2d3731d6215fb4821b
-X-GitHub-Login: PlasmaPower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457790#issuecomment-3478383320
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stub-ld 32-bit support was removed in e9b95509b20f328e25e6b5123248cd22b9a6d245
----
- nixos/tests/stub-ld.nix | 17 -----------------
- 1 file changed, 17 deletions(-)
-
-diff --git a/nixos/tests/stub-ld.nix b/nixos/tests/stub-ld.nix
-index c6d045f60c05..a6ba3da49e54 100644
---- a/nixos/tests/stub-ld.nix
-+++ b/nixos/tests/stub-ld.nix
-@@ -24,12 +24,6 @@ import ./make-test-python.nix (
-         libDir = pkgs.stdenv.hostPlatform.libDir;
-         ldsoBasename = lib.last (lib.splitString "/" pkgs.stdenv.cc.bintools.dynamicLinker);
- 
--        check32 = pkgs.stdenv.hostPlatform.isx86_64;
--        pkgs32 = pkgs.pkgsi686Linux;
--
--        libDir32 = pkgs32.stdenv.hostPlatform.libDir;
--        ldsoBasename32 = lib.last (lib.splitString "/" pkgs32.stdenv.cc.bintools.dynamicLinker);
--
-         test-exec =
-           builtins.mapAttrs
-             (
-@@ -45,8 +39,6 @@ import ./make-test-python.nix (
-               aarch64-linux.hash = "sha256-hnldbd2cctQIAhIKoEZLIWY8H3jiFBClkNy2UlyyvAs=";
-             };
-         exec-name = "rustic";
--
--        if32 = pythonStatement: if check32 then pythonStatement else "pass";
-       in
-       ''
-         machine.start()
-@@ -54,35 +46,26 @@ import ./make-test-python.nix (
- 
-         with subtest("Check for stub (enabled, initial)"):
-             machine.succeed('test -L /${libDir}/${ldsoBasename}')
--            ${if32 "machine.succeed('test -L /${libDir32}/${ldsoBasename32}')"}
- 
-         with subtest("Try FHS executable"):
-             machine.copy_from_host('${test-exec.${pkgs.stdenv.hostPlatform.system}}','test-exec')
-             machine.succeed('if test-exec/${exec-name} 2>outfile; then false; else [ $? -eq 127 ];fi')
-             machine.succeed('grep -qi nixos outfile')
--            ${if32 "machine.copy_from_host('${
--              test-exec.${pkgs32.stdenv.hostPlatform.system}
--            }','test-exec32')"}
--            ${if32 "machine.succeed('if test-exec32/${exec-name} 2>outfile32; then false; else [ $? -eq 127 ];fi')"}
--            ${if32 "machine.succeed('grep -qi nixos outfile32')"}
- 
-         with subtest("Disable stub"):
-             machine.succeed("/run/booted-system/specialisation/nostub/bin/switch-to-configuration test")
- 
-         with subtest("Check for stub (disabled)"):
-             machine.fail('test -e /${libDir}/${ldsoBasename}')
--            ${if32 "machine.fail('test -e /${libDir32}/${ldsoBasename32}')"}
- 
-         with subtest("Create file in stub location (to be overwritten)"):
-             machine.succeed('mkdir -p /${libDir};touch /${libDir}/${ldsoBasename}')
--            ${if32 "machine.succeed('mkdir -p /${libDir32};touch /${libDir32}/${ldsoBasename32}')"}
- 
-         with subtest("Re-enable stub"):
-             machine.succeed("/run/booted-system/bin/switch-to-configuration test")
- 
-         with subtest("Check for stub (enabled, final)"):
-             machine.succeed('test -L /${libDir}/${ldsoBasename}')
--            ${if32 "machine.succeed('test -L /${libDir32}/${ldsoBasename32}')"}
-       '';
-   }
- )
+Builds and runs, I'll approve after nixpkgs-review-gha finishes.
