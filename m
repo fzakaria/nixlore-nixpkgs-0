@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] localstack: 4.9.2 -> 4.10.0
-Date: Sun, 02 Nov 2025 18:12:39 +0000
-Message-ID: <457868.patch.51f4f48109a7@nixpkgs.nixlore.dev>
-In-Reply-To: <457868@nixpkgs.nixlore.dev>
-References: <457868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.10.6 -> 0.11.1
+Date: Sun, 02 Nov 2025 18:15:37 +0000
+Message-ID: <457866.c3478159899@nixpkgs.nixlore.dev>
+In-Reply-To: <457866@nixpkgs.nixlore.dev>
+References: <457866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457868/commits/51f4f48109a77c1ab0377d034ea397ccfd7532ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457866#issuecomment-3478159899
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/localstack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/localstack/package.nix b/pkgs/by-name/lo/localstack/package.nix
-index 94fad26e2c00..c855ed648dfb 100644
---- a/pkgs/by-name/lo/localstack/package.nix
-+++ b/pkgs/by-name/lo/localstack/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "localstack";
--  version = "4.9.2";
-+  version = "4.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "localstack";
-     repo = "localstack";
-     tag = "v${version}";
--    hash = "sha256-vyk86iuYI6dGUCtijauwT7p4hSWNXluz5cHHRm8zdOE=";
-+    hash = "sha256-zMLpx0MUeIq+vg6umHz3dgtegp6LsBnbJCOw8fFU5CQ=";
-   };
- 
-   build-system = with python3.pkgs; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 457866`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/19016180531
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
