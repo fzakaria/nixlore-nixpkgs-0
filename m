@@ -1,57 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fetchmail: move to pkgs/by-name
-Date: Sun, 02 Nov 2025 03:01:41 +0000
-Message-ID: <457696.patch.5ecffc520580@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fetchmail_7: move to pkgs/by-name
+Date: Sun, 02 Nov 2025 03:01:42 +0000
+Message-ID: <457696.patch.27b3cce3f250@nixpkgs.nixlore.dev>
 In-Reply-To: <457696@nixpkgs.nixlore.dev>
 References: <457696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457696/commits/5ecffc5205805a20609d4cc7bd160c28446e8e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457696/commits/27b3cce3f2501df4499769154b9a6879ad415368
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/fetchmail/default.nix | 43 --------------------
- pkgs/by-name/fe/fetchmail/package.nix        | 43 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  1 -
- 3 files changed, 43 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/applications/misc/fetchmail/default.nix
- create mode 100644 pkgs/by-name/fe/fetchmail/package.nix
+ pkgs/applications/misc/fetchmail/v7.nix | 55 -------------------------
+ pkgs/by-name/fe/fetchmail_7/package.nix | 55 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 55 insertions(+), 57 deletions(-)
+ delete mode 100644 pkgs/applications/misc/fetchmail/v7.nix
+ create mode 100644 pkgs/by-name/fe/fetchmail_7/package.nix
 
-diff --git a/pkgs/applications/misc/fetchmail/default.nix b/pkgs/applications/misc/fetchmail/default.nix
+diff --git a/pkgs/applications/misc/fetchmail/v7.nix b/pkgs/applications/misc/fetchmail/v7.nix
 deleted file mode 100644
-index ab61a26c5a32..000000000000
---- a/pkgs/applications/misc/fetchmail/default.nix
+index 5326aa73d380..000000000000
+--- a/pkgs/applications/misc/fetchmail/v7.nix
 +++ /dev/null
-@@ -1,43 +0,0 @@
+@@ -1,55 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
+-  fetchFromGitLab,
 -  openssl,
 -  python3,
+-  autoreconfHook,
 -  pkg-config,
+-  bison,
+-  flex,
 -}:
 -
--stdenv.mkDerivation rec {
+-stdenv.mkDerivation (finalAttrs: {
 -  pname = "fetchmail";
--  version = "6.6.0";
+-  version = "7.0.0-alpha11";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
--    hash = "sha256-e5wZ5mg+gn1VZ1GqXbXUS5Yeh76LMIdTW0kJuhtZMhw=";
+-  src = fetchFromGitLab {
+-    owner = "fetchmail";
+-    repo = "fetchmail";
+-    tag = finalAttrs.version;
+-    hash = "sha256-83D2YlFCODK2YD+oLICdim2NtNkkJU67S3YLi8Q6ga8=";
 -  };
 -
 -  buildInputs = [
 -    openssl
 -    python3
 -  ];
--
--  nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    bison
+-    flex
+-  ];
 -
 -  configureFlags = [ "--with-ssl=${openssl.dev}" ];
+-
+-  postInstall = ''
+-    cp -a contrib/. $out/share/fetchmail-contrib
+-  '';
 -
 -  meta = with lib; {
 -    homepage = "https://www.fetchmail.info/";
@@ -66,41 +79,53 @@ index ab61a26c5a32..000000000000
 -    '';
 -    platforms = platforms.unix;
 -    license = licenses.gpl2Plus;
--    mainProgram = "fetchmail";
 -  };
--}
-diff --git a/pkgs/by-name/fe/fetchmail/package.nix b/pkgs/by-name/fe/fetchmail/package.nix
+-})
+diff --git a/pkgs/by-name/fe/fetchmail_7/package.nix b/pkgs/by-name/fe/fetchmail_7/package.nix
 new file mode 100644
-index 000000000000..ab61a26c5a32
+index 000000000000..5326aa73d380
 --- /dev/null
-+++ b/pkgs/by-name/fe/fetchmail/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/fe/fetchmail_7/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
++  fetchFromGitLab,
 +  openssl,
 +  python3,
++  autoreconfHook,
 +  pkg-config,
++  bison,
++  flex,
 +}:
 +
-+stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
 +  pname = "fetchmail";
-+  version = "6.6.0";
++  version = "7.0.0-alpha11";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
-+    hash = "sha256-e5wZ5mg+gn1VZ1GqXbXUS5Yeh76LMIdTW0kJuhtZMhw=";
++  src = fetchFromGitLab {
++    owner = "fetchmail";
++    repo = "fetchmail";
++    tag = finalAttrs.version;
++    hash = "sha256-83D2YlFCODK2YD+oLICdim2NtNkkJU67S3YLi8Q6ga8=";
 +  };
 +
 +  buildInputs = [
 +    openssl
 +    python3
 +  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    bison
++    flex
++  ];
 +
 +  configureFlags = [ "--with-ssl=${openssl.dev}" ];
++
++  postInstall = ''
++    cp -a contrib/. $out/share/fetchmail-contrib
++  '';
 +
 +  meta = with lib; {
 +    homepage = "https://www.fetchmail.info/";
@@ -115,18 +140,18 @@ index 000000000000..ab61a26c5a32
 +    '';
 +    platforms = platforms.unix;
 +    license = licenses.gpl2Plus;
-+    mainProgram = "fetchmail";
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27a3db1de03a..0495fd741b74 100644
+index 0495fd741b74..0130772f5741 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10951,7 +10951,6 @@ with pkgs;
+@@ -10951,8 +10951,6 @@ with pkgs;
          ];
        };
  
--  fetchmail = callPackage ../applications/misc/fetchmail { };
-   fetchmail_7 = callPackage ../applications/misc/fetchmail/v7.nix { };
- 
+-  fetchmail_7 = callPackage ../applications/misc/fetchmail/v7.nix { };
+-
    firewalld-gui = firewalld.override { withGui = true; };
+ 
+   fldigi = callPackage ../applications/radio/fldigi {
