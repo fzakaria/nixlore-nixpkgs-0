@@ -1,15 +1,16 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Make callPackage observe `<pkg>.override.argSelectors` and by-name-overlay manage `arg-selectors.nix` and siblings
-Date: Sun, 02 Nov 2025 17:49:30 +0000
-Message-ID: <455805.c3478142349@nixpkgs.nixlore.dev>
-In-Reply-To: <455805@nixpkgs.nixlore.dev>
-References: <455805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gxmatcheq: fix build
+Date: Sun, 02 Nov 2025 21:15:37 +0000
+Message-ID: <455874.c3478361381@nixpkgs.nixlore.dev>
+In-Reply-To: <455874@nixpkgs.nixlore.dev>
+References: <455874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455805#issuecomment-3478142349
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455874#issuecomment-3478361381
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased for the CI fixes. See #457845
+@joostn Could you review and optionally approve this?
+(I was not able to request a review from you through the regular method)
