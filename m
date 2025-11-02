@@ -1,23 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jawiki-all-titles-in-ns0: 0-unstable-2025-10-01 -> 0-unstable-2025-11-01
-Date: Sun, 02 Nov 2025 11:53:45 +0000
-Message-ID: <457532.c3477899649@nixpkgs.nixlore.dev>
-In-Reply-To: <457532@nixpkgs.nixlore.dev>
-References: <457532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keepalived: support nftables for openFirewall
+Date: Sun, 02 Nov 2025 12:21:19 +0000
+Message-ID: <457523.c3477918549@nixpkgs.nixlore.dev>
+In-Reply-To: <457523@nixpkgs.nixlore.dev>
+References: <457523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457532#issuecomment-3477899649
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457523#issuecomment-3477918549
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requirements to merge this PR:
-- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
-- :white_check_mark: PR touches only files in `pkgs/by-name/`.
-- :white_check_mark: PR authored by r-ryantm or committer.
-- :x: PR has maintainers eligible for merge.
-- :white_check_mark: pineapplehunter can use the merge bot.
-- :x: pineapplehunter is eligible to merge changes to the touched packages.
-
-:x: Pull Request could not be merged (#305350)
+@ofborg test keepalived
