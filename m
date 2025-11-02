@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdk11: 11.0.29+5 -> 11.0.29+7
-Date: Sun, 02 Nov 2025 10:04:50 +0000
-Message-ID: <455720.c3477821206@nixpkgs.nixlore.dev>
-In-Reply-To: <455720@nixpkgs.nixlore.dev>
-References: <455720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl-language-server: bump to 68b4062 to fix build with Rust 1.89
+Date: Sun, 02 Nov 2025 10:49:08 +0000
+Message-ID: <455776.rc2484752806@nixpkgs.nixlore.dev>
+In-Reply-To: <455776.rc2483763609@nixpkgs.nixlore.dev>
+References: <455776@nixpkgs.nixlore.dev> <455776.rc2483763609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455720#issuecomment-3477821206
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455776#discussion_r2484752806
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #457755
+> diff --git a/pkgs/by-name/kc/kcl-language-server/package.nix b/pkgs/by-name/kc/kcl-language-server/package.nix
+> @@ -9,18 +9,18 @@
+> [...]
+> +  version = "0.11.2.68b4062";
+>  
+>    src = fetchFromGitHub {
+>      owner = "kcl-lang";
+>      repo = "kcl";
+> -    rev = "v${version}";
+> -    hash = "sha256-6XDLxTpgENhP7F51kicAJB7BNMtX4cONKJApAhqgdno=";
+> +    rev = "68b4062";
+
+You're totally right.
+Fixed!
