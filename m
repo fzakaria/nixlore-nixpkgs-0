@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manticoresearch: 6.2.12 -> 15.1.0, add columnar
-Date: Sun, 02 Nov 2025 02:18:17 +0000
-Message-ID: <451922.rc2484101008@nixpkgs.nixlore.dev>
-In-Reply-To: <451922.patch.82e93700b933@nixpkgs.nixlore.dev>
-References: <451922@nixpkgs.nixlore.dev> <451922.patch.82e93700b933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle_7: mark as insecure
+Date: Sun, 02 Nov 2025 10:22:02 +0000
+Message-ID: <452022.rc2484728691@nixpkgs.nixlore.dev>
+In-Reply-To: <452022.rc2430240886@nixpkgs.nixlore.dev>
+References: <452022@nixpkgs.nixlore.dev> <452022.rc2430240886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451922#discussion_r2484101008
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452022#discussion_r2484728691
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/manticoresearch/package.nix b/pkgs/by-name/ma/manticoresearch/package.nix
-> @@ -52,16 +37,61 @@ let
-> [...]
-> +      rev = "cf11f758e2532161c9e21c3ec2461b0fafb15853";
-> +      hash = "sha256-oXn6YowOg+9jaXXSX1fggkgE9o9xZ4hlmrpdpEHot68=";
-> +    };
-> +    nativeBuildInputs = [ cmake ];
-> +    cmakeBuildDir = "build_dir"; # Avoid conflicts with the pre-existing `BUILD` file on case-insensitive FS
-> +    cmakeFlags = [
-> +      # Fix the build with CMake 4.
-> +      "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -342,6 +342,9 @@ rec {
+>      version = "7.6.6";
+>      hash = "sha256-Zz2XdvMDvHBI/DMp0jLW6/EFGweJO9nRFhb62ahnO+A=";
+>      defaultJava = jdk17;
+> +    meta.knownVulnerabilities = [
+> +      "Gradle 7 no longer receives security updates with the release of Gradle 9 on 31 July 2025. https://endoflife.date/gradle"
 
-same here
+Given endoflife.date was already used in Gradle 6 deprecation and it has a few other uses within nixpkgs, I think it is good enough to be shipped as is.
