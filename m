@@ -1,122 +1,243 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] onnxruntime: Add support for openvino execution provider
-Date: Sun, 02 Nov 2025 09:40:35 +0000
-Message-ID: <457745.patch.fec96ab94516@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] openvino: split off lib and dev into dedicated outputs
+Date: Sun, 02 Nov 2025 09:40:36 +0000
+Message-ID: <457745.patch.2061eb536b36@nixpkgs.nixlore.dev>
 In-Reply-To: <457745@nixpkgs.nixlore.dev>
 References: <457745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457745/commits/fec96ab94516d01f3b046adad8e540dd7833fbbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457745/commits/2061eb536b369595c0e046bb9f6d82b84e136d29
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/on/onnxruntime/package.nix       | 20 ++++++++++++++++---
- .../python-modules/onnxruntime/default.nix    |  2 ++
- pkgs/top-level/python-packages.nix            |  1 +
- 3 files changed, 20 insertions(+), 3 deletions(-)
+ .../op/openvino/cmake-install-paths.patch     | 145 ++++++++++++++++++
+ pkgs/by-name/op/openvino/package.nix          |  16 +-
+ .../python-modules/openvino/default.nix       |   5 +-
+ 3 files changed, 160 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/op/openvino/cmake-install-paths.patch
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index d6410b0b0c9e..d72d1e4d2910 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -26,10 +26,12 @@
-   pythonSupport ? true,
-   cudaSupport ? config.cudaSupport,
-   ncclSupport ? cudaSupport && cudaPackages.nccl.meta.available,
-+  openvinoSupport ? stdenv.isLinux,
-   rocmSupport ? config.rocmSupport,
-   withFullProtobuf ? false,
-   cudaPackages ? { },
-   rocmPackages,
-+  openvino,
- }@inputs:
+diff --git a/pkgs/by-name/op/openvino/cmake-install-paths.patch b/pkgs/by-name/op/openvino/cmake-install-paths.patch
+new file mode 100644
+index 000000000000..9ea1ef48068d
+--- /dev/null
++++ b/pkgs/by-name/op/openvino/cmake-install-paths.patch
+@@ -0,0 +1,145 @@
++--- a/cmake/developer_package/packaging/archive.cmake
+++++ b/cmake/developer_package/packaging/archive.cmake
++@@ -25,14 +25,15 @@ endif()
++ macro(ov_archive_cpack_set_dirs)
++     # common "archive" package locations
++     # TODO: move current variables to OpenVINO specific locations
++-    set(OV_CPACK_INCLUDEDIR runtime/include)
++-    set(OV_CPACK_OPENVINO_CMAKEDIR runtime/cmake)
++-    set(OV_CPACK_DOCDIR docs)
++-    set(OV_CPACK_LICENSESDIR licenses)
++-    set(OV_CPACK_SAMPLESDIR samples)
+++    set(OV_CPACK_INCLUDEDIR "${CMAKE_INSTALL_INCLUDEDIR}")
+++    set(OV_CPACK_OPENVINO_CMAKEDIR "${CMAKE_INSTALL_FULL_LIBDIR}/cmake/openvino")
+++    set(OV_CPACK_DOCDIR "${CMAKE_INSTALL_DATAROOTDIR}/doc/openvino")
+++    set(OV_CPACK_LICENSESDIR "${CMAKE_INSTALL_DATAROOTDIR}/licenses/openvino")
+++    set(OV_CPACK_SAMPLESDIR "${CMAKE_INSTALL_DATAROOTDIR}/openvino/samples")
++     set(OV_CPACK_WHEELSDIR wheels)
++     set(OV_CPACK_DEVREQDIR tools)
++-    set(OV_CPACK_PYTHONDIR python)
+++    find_package(Python QUIET REQUIRED COMPONENTS Interpreter Development)
+++    set(OV_CPACK_PYTHONDIR "${CMAKE_INSTALL_LIBDIR}/python${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}/site-packages")
++ 
++     if(USE_BUILD_TYPE_SUBFOLDER)
++         set(build_type ${CMAKE_BUILD_TYPE})
++@@ -49,11 +50,11 @@ macro(ov_archive_cpack_set_dirs)
++         set(OV_CPACK_RUNTIMEDIR runtime/lib/${ARCH_FOLDER}/${build_type})
++         set(OV_CPACK_ARCHIVEDIR runtime/lib/${ARCH_FOLDER}/${build_type})
++     else()
++-        set(OV_CPACK_LIBRARYDIR runtime/lib/${ARCH_FOLDER})
++-        set(OV_CPACK_RUNTIMEDIR runtime/lib/${ARCH_FOLDER})
++-        set(OV_CPACK_ARCHIVEDIR runtime/lib/${ARCH_FOLDER})
+++        set(OV_CPACK_LIBRARYDIR "${CMAKE_INSTALL_LIBDIR}")
+++        set(OV_CPACK_RUNTIMEDIR "${CMAKE_INSTALL_LIBDIR}")
+++        set(OV_CPACK_ARCHIVEDIR "${CMAKE_INSTALL_LIBDIR}")
++     endif()
++-    set(OV_CPACK_PLUGINSDIR ${OV_CPACK_RUNTIMEDIR})
+++    set(OV_CPACK_PLUGINSDIR "${OV_CPACK_RUNTIMEDIR}/openvino")
++ endmacro()
++ 
++ ov_archive_cpack_set_dirs()
++@@ -78,9 +79,9 @@ macro(ov_define_component_include_rules)
++     # licensing
++     unset(OV_CPACK_COMP_LICENSING_EXCLUDE_ALL)
++     # samples
++-    unset(OV_CPACK_COMP_CPP_SAMPLES_EXCLUDE_ALL)
++-    unset(OV_CPACK_COMP_C_SAMPLES_EXCLUDE_ALL)
++-    unset(OV_CPACK_COMP_PYTHON_SAMPLES_EXCLUDE_ALL)
+++    set(OV_CPACK_COMP_CPP_SAMPLES_EXCLUDE_ALL EXCLUDE_FROM_ALL)
+++    set(OV_CPACK_COMP_C_SAMPLES_EXCLUDE_ALL EXCLUDE_FROM_ALL)
+++    set(OV_CPACK_COMP_PYTHON_SAMPLES_EXCLUDE_ALL EXCLUDE_FROM_ALL)
++     # python
++     unset(OV_CPACK_COMP_PYTHON_OPENVINO_EXCLUDE_ALL)
++     unset(OV_CPACK_COMP_BENCHMARK_APP_EXCLUDE_ALL)
++@@ -92,8 +93,8 @@ macro(ov_define_component_include_rules)
++     # nodejs
++     set(OV_CPACK_COMP_NPM_EXCLUDE_ALL EXCLUDE_FROM_ALL)
++     # scripts
++-    unset(OV_CPACK_COMP_INSTALL_DEPENDENCIES_EXCLUDE_ALL)
++-    unset(OV_CPACK_COMP_SETUPVARS_EXCLUDE_ALL)
+++    set(OV_CPACK_COMP_INSTALL_DEPENDENCIES_EXCLUDE_ALL EXCLUDE_FROM_ALL)
+++    set(OV_CPACK_COMP_SETUPVARS_EXCLUDE_ALL EXCLUDE_FROM_ALL)
++     # pkgconfig
++     set(OV_CPACK_COMP_PKG_CONFIG_EXCLUDE_ALL ${OV_CPACK_COMP_CORE_DEV_EXCLUDE_ALL})
++     # symbolic links
++--- a/src/plugins/intel_npu/tools/compile_tool/CMakeLists.txt
+++++ b/src/plugins/intel_npu/tools/compile_tool/CMakeLists.txt
++@@ -28,7 +28,7 @@ ov_add_target(ADD_CPPLINT
++                       npu_tools_utils)
++ 
++ set_target_properties(${TARGET_NAME} PROPERTIES
++-                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR}
+++                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR} OUTPUT_NAME ov-${TARGET_NAME}
++                           CXX_STANDARD 17)
++ 
++ # TODO: fix warnings and remove this exception
++@@ -41,13 +41,13 @@ endif()
++ #
++ 
++ install(TARGETS ${TARGET_NAME}
++-        RUNTIME DESTINATION "tools/${TARGET_NAME}"
+++        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
++         COMPONENT ${NPU_INTERNAL_COMPONENT}
++         ${OV_CPACK_COMP_NPU_INTERNAL_EXCLUDE_ALL})
++ 
++ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/README.md")
++     install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/README.md"
++-            DESTINATION "tools/${TARGET_NAME}"
+++            DESTINATION "${OV_CPACK_DOCDIR}" RENAME README-${TARGET_NAME}.md
++             COMPONENT ${NPU_INTERNAL_COMPONENT}
++             ${OV_CPACK_COMP_NPU_INTERNAL_EXCLUDE_ALL})
++ endif()
++--- a/src/plugins/intel_npu/tools/protopipe/CMakeLists.txt
+++++ b/src/plugins/intel_npu/tools/protopipe/CMakeLists.txt
++@@ -52,7 +52,7 @@ ov_add_target(ADD_CPPLINT
++               LINK_LIBRARIES PRIVATE ${DEPENDENCIES})
++ 
++ set_target_properties(${TARGET_NAME} PROPERTIES
++-                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR}
+++                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR} OUTPUT_NAME ov-${TARGET_NAME}
++                           CXX_STANDARD 17)
++ 
++ #
++@@ -60,13 +60,13 @@ set_target_properties(${TARGET_NAME} PROPERTIES
++ #
++ 
++ install(TARGETS ${TARGET_NAME}
++-        RUNTIME DESTINATION "tools/${TARGET_NAME}"
+++        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
++         COMPONENT ${NPU_INTERNAL_COMPONENT}
++         ${OV_CPACK_COMP_NPU_INTERNAL_EXCLUDE_ALL})
++ 
++ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/README.md")
++     install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/README.md"
++-            DESTINATION "tools/${TARGET_NAME}"
+++            DESTINATION "${OV_CPACK_DOCDIR}" RENAME README-${TARGET_NAME}.md
++             COMPONENT ${NPU_INTERNAL_COMPONENT}
++             ${OV_CPACK_COMP_NPU_INTERNAL_EXCLUDE_ALL})
++ endif()
++--- a/src/plugins/intel_npu/tools/single-image-test/CMakeLists.txt
+++++ b/src/plugins/intel_npu/tools/single-image-test/CMakeLists.txt
++@@ -50,7 +50,7 @@ ov_add_target(ADD_CPPLINT
++ ov_set_threading_interface_for(${TARGET_NAME})
++ 
++ set_target_properties(${TARGET_NAME} PROPERTIES
++-                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR}
+++                          FOLDER ${CMAKE_CURRENT_SOURCE_DIR} OUTPUT_NAME ov-${TARGET_NAME}
++                           CXX_STANDARD 17)
++ 
++ # TODO: fix warnings and remove this exception
++@@ -63,13 +63,13 @@ endif()
++ #
++ 
++ install(TARGETS ${TARGET_NAME}
++-        RUNTIME DESTINATION "tools/${TARGET_NAME}"
+++        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
++         COMPONENT ${NPU_INTERNAL_COMPONENT}
++         ${OV_CPACK_COMP_NPU_INTERNAL_EXCLUDE_ALL})
++ 
++ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/README.md")
++     install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/README.md"
++-            DESTINATION "tools/${TARGET_NAME}"
+++            DESTINATION "${OV_CPACK_DOCDIR}" RENAME README-${TARGET_NAME}.md
++             COMPONENT ${NPU_INTERNAL_COMPONENT}
++             ${OV_CPACK_COMP_NPU_INTERNAL_EXCLUDE_ALL})
++ endif()
+diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
+index b4714b7d2bb2..5ea288a53b67 100644
+--- a/pkgs/by-name/op/openvino/package.nix
++++ b/pkgs/by-name/op/openvino/package.nix
+@@ -82,6 +82,8 @@ stdenv.mkDerivation rec {
  
- let
-@@ -187,6 +189,9 @@ effectiveStdenv.mkDerivation rec {
-     rocmPackages.rocm-smi
-     rocmPackages.roctracer
-   ]
-+  ++ lib.optionals openvinoSupport [
-+    openvino
-+  ]
-   ++ lib.optionals effectiveStdenv.hostPlatform.isDarwin [
-     (darwinMinVersionHook "13.3")
+   outputs = [
+     "out"
++    "dev"
++    "lib"
+     "python"
    ];
-@@ -236,8 +241,14 @@ effectiveStdenv.mkDerivation rec {
-     (lib.cmakeBool "onnxruntime_USE_NCCL" (cudaSupport && ncclSupport))
-     (lib.cmakeBool "onnxruntime_USE_ROCM" rocmSupport)
-     (lib.cmakeBool "onnxruntime_ENABLE_LTO" (!cudaSupport || cudaPackages.cudaOlder "12.8"))
--  ]
--  ++ lib.optionals pythonSupport [
-+  ] ++ lib.optionals openvinoSupport [
-+    (lib.cmakeBool "onnxruntime_USE_OPENVINO" true)
-+    (lib.cmakeFeature "onnxruntime_USE_OPENVINO_AUTO" (if effectiveStdenv.hostPlatform.system == "x86_64-linux" then "NPU,GPU,CPU" else "GPU"))
-+    (lib.cmakeBool "onnxruntime_USE_OPENVINO_GPU" true)
-+    (lib.cmakeBool "onnxruntime_USE_OPENVINO_CPU" (effectiveStdenv.hostPlatform.system == "x86_64-linux"))
-+    (lib.cmakeBool "onnxruntime_USE_OPENVINO_NPU" (effectiveStdenv.hostPlatform.system == "x86_64-linux"))
-+    (lib.cmakeFeature "OpenVINO_DIR" "${lib.getDev openvino}/runtime/cmake")
-+  ] ++ lib.optionals pythonSupport [
-     (lib.cmakeBool "onnxruntime_ENABLE_PYTHON" true)
-   ]
-   ++ lib.optionals cudaSupport [
-@@ -261,7 +272,7 @@ effectiveStdenv.mkDerivation rec {
+ 
+@@ -101,6 +103,11 @@ stdenv.mkDerivation rec {
+     cudaPackages.cuda_nvcc
    ];
  
-   env =
--    lib.optionalAttrs effectiveStdenv.cc.isClang {
-+    {
-       NIX_CFLAGS_COMPILE = "-Wno-error";
-     }
-     // lib.optionalAttrs rocmSupport {
-@@ -284,6 +295,8 @@ effectiveStdenv.mkDerivation rec {
-     !(
-       cudaSupport
-       || rocmSupport
-+      # - enoent $out/lib/libonnxruntime_provider_shared.so when built with openvino support
-+      || openvinoSupport
-       || builtins.elem effectiveStdenv.buildPlatform.system [
-         # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox
-         "aarch64-linux"
-@@ -340,6 +353,7 @@ effectiveStdenv.mkDerivation rec {
-     inherit protobuf;
-     tests = lib.optionalAttrs pythonSupport {
-       python = python3Packages.onnxruntime;
-+      withTests = onnxruntime.override { openvinoSupport = false; };
-     };
-   };
++  patches = [
++    # https://aur.archlinux.org/cgit/aur.git/tree/010-openvino-change-install-paths.patch?h=openvino
++    ./cmake-install-paths.patch
++  ];
++
+   postPatch = ''
+     mkdir -p temp/tbbbind_${tbbbind_version}
+     pushd temp/tbbbind_${tbbbind_version}
+@@ -174,9 +181,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
  
-diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
-index 4d2ed826d456..bb8225df8e87 100644
---- a/pkgs/development/python-modules/onnxruntime/default.nix
-+++ b/pkgs/development/python-modules/onnxruntime/default.nix
-@@ -10,6 +10,7 @@
-   re2,
+   postInstall = ''
+-    mkdir -p $python
+-    mv $out/python/* $python/
+-    rmdir $out/python
++    mkdir -p $python/lib
++    mv $lib/lib/python* $python/lib/
+   '';
  
-   # dependencies
-+  openvino,
-   coloredlogs,
+   postFixup = ''
+@@ -184,6 +190,10 @@ stdenv.mkDerivation rec {
+     find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
+       addDriverRunpath "$lib"
+     done
++
++    substituteInPlace $dev/lib/pkgconfig/openvino.pc \
++      --replace-fail "include_prefix=\''${prefix}/" "include_prefix=" \
++      --replace-fail "exec_prefix=\''${prefix}/" "exec_prefix="}
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/python-modules/openvino/default.nix b/pkgs/development/python-modules/openvino/default.nix
+index b43534bfd8af..474250114af8 100644
+--- a/pkgs/development/python-modules/openvino/default.nix
++++ b/pkgs/development/python-modules/openvino/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   openvino-native,
    numpy,
-   packaging,
-@@ -72,6 +73,7 @@ buildPythonPackage {
-     ++ lib.optionals onnxruntime.passthru.ncclSupport [
-       nccl # libnccl.so.XX
-     ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ openvino ]
-   );
+-  python,
+ }:
  
-   dependencies = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0d556f008d00..b3a25287f8e0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11072,6 +11072,7 @@ self: super: with self; {
-       python3Packages = self;
-       pythonSupport = true;
-     };
-+    inherit (pkgs) openvino;
-   };
+ buildPythonPackage {
+@@ -18,8 +17,8 @@ buildPythonPackage {
+   installPhase = ''
+     runHook preInstall
  
-   onnxruntime-tools = callPackage ../development/python-modules/onnxruntime-tools { };
+-    mkdir -p $out/${python.sitePackages}
+-    cp -Rv * $out/${python.sitePackages}/
++    mkdir -p $out
++    cp -Rv * $out/
+ 
+     runHook postInstall
+   '';
