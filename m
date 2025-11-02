@@ -1,51 +1,86 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python3Packages.badauth: 0.0.20 -> 0.1.4-unstable-2025-10-09
-Date: Sun, 02 Nov 2025 20:56:52 +0000
-Message-ID: <457902.patch.906721f29d5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python3Packages.unidns: init at 0.0.4
+Date: Sun, 02 Nov 2025 20:56:53 +0000
+Message-ID: <457902.patch.e859fbd5f110@nixpkgs.nixlore.dev>
 In-Reply-To: <457902@nixpkgs.nixlore.dev>
 References: <457902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457902/commits/906721f29d5eaff1a71f32959972377a3de40a9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457902/commits/e859fbd5f11088f286c8cec181e8c74189366c26
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/badauth/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../python-modules/unidns/default.nix         | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/unidns/default.nix
 
-diff --git a/pkgs/development/python-modules/badauth/default.nix b/pkgs/development/python-modules/badauth/default.nix
-index 953aa624fbec..f0c426687f56 100644
---- a/pkgs/development/python-modules/badauth/default.nix
-+++ b/pkgs/development/python-modules/badauth/default.nix
-@@ -9,16 +9,16 @@
-   unicrypto,
- }:
+diff --git a/pkgs/development/python-modules/unidns/default.nix b/pkgs/development/python-modules/unidns/default.nix
+new file mode 100644
+index 000000000000..4655b929538d
+--- /dev/null
++++ b/pkgs/development/python-modules/unidns/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  asysocks,
++}:
++
++buildPythonPackage rec {
++  pname = "unidns";
++  version = "0.0.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "skelsec";
++    repo = "unidns";
++    tag = version;
++    hash = "sha256-uhTb27HeBaoI4yURpNf1+D6bWIXSsmYzUyk0RJmgbjQ=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  pythonRelaxDeps = [
++    "asysocks"
++  ];
++
++  dependencies = [
++    asysocks
++  ];
++
++  # No tests provided
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "unidns"
++  ];
++
++  meta = {
++    description = "Basic async DNS library";
++    homepage = "https://github.com/skelsec/unidns";
++    changelog = "https://github.com/skelsec/unidns/releases/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sarahec ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 921f4bff8b9a..1adfc1cad9f4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19672,6 +19672,8 @@ self: super: with self; {
  
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "badauth";
--  version = "0.0.20";
-+  version = "0.1.4-unstable-2025-10-09";
-   pyproject = true;
+   unidiff = callPackage ../development/python-modules/unidiff { };
  
-   src = fetchFromGitHub {
-     owner = "CravateRouge";
-     repo = "badauth";
--    tag = version;
--    hash = "sha256-NX6bvOxA4Y5KRPCIsI+o0cB4dFOXlV89iH7YqNDdaXE=";
-+    rev = "86d6091470c98e1a5f6dc4b8749053189372bb53"; # no tag available
-+    hash = "sha256-p7V5WkQ48b1IqCPwmJfbCiyqekfp9zW41J81JHyZNUQ=";
-   };
++  unidns = callPackage ../development/python-modules/unidns { };
++
+   unifi-ap = callPackage ../development/python-modules/unifi-ap { };
  
-   build-system = [ setuptools ];
-@@ -38,7 +38,6 @@ buildPythonPackage rec {
-   meta = {
-     description = "Unified authentication library";
-     homepage = "https://github.com/CravateRouge/badauth";
--    changelog = "https://github.com/CravateRouge/badauth/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+   unifi-discovery = callPackage ../development/python-modules/unifi-discovery { };
