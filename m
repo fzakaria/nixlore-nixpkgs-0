@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php84: 8.4.13 -> 8.4.14
-Date: Sun, 02 Nov 2025 11:35:49 +0000
-Message-ID: <457594.c3477888433@nixpkgs.nixlore.dev>
-In-Reply-To: <457594@nixpkgs.nixlore.dev>
-References: <457594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/merge: add trusted maintainers
+Date: Sun, 02 Nov 2025 11:36:19 +0000
+Message-ID: <457770.c3477888715@nixpkgs.nixlore.dev>
+In-Reply-To: <457770@nixpkgs.nixlore.dev>
+References: <457770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457594#issuecomment-3477888433
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457770#issuecomment-3477888715
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> More elaborated checks for rebuild counts were intentionally left out, because it is already the case that regular maintainers can merge potentially breaking updates to load-bearing packages. To help all maintainers deal with the fallout of such a merge, the merge-bot should be extended to support merging reverts instead. This is out of scope for here, though.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-457594-to-release-25.05 origin/release-25.05
-cd .worktree/backport-457594-to-release-25.05
-git switch --create backport-457594-to-release-25.05
-git cherry-pick -x efa1a8f4f59ceefb266971ce3f06338283cbdbc7
-```
+Allowing the merge bot to merge reverts is a good idea, and definitely helps with this issue. However, I'm still in favour of adding a rebuild limit to the merge bot.
+
+The premise of the merge bot is that maintainers can be trusted to maintain their own package; when a PR indirectly affects many other packages, that may require the attention of someone with additional trust (i.e. a committer, or perhaps a trusted maintainer). I think we can codify that as a rebuild limit.
+
+I agree both of these ideas are out of scope.
