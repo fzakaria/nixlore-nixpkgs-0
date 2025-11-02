@@ -1,57 +1,98 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python3Packages.torch-audiomentations: cleanup, skip failing tests
-Date: Sun, 02 Nov 2025 15:28:48 +0000
-Message-ID: <457825@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python3Packages.torch-audiomentations: cleanup, skip failing tests
+Date: Sun, 02 Nov 2025 15:28:49 +0000
+Message-ID: <457825.patch.ee449a8453b8@nixpkgs.nixlore.dev>
+In-Reply-To: <457825@nixpkgs.nixlore.dev>
+References: <457825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457825/commits/ee449a8453b82d0c480706744e0cd917f235e797
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Failures reported upstream: https://github.com/iver56/torch-audiomentations/issues/184
-
-cc @MatthewCroughan
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+See https://github.com/iver56/torch-audiomentations/issues/184
 ---
+ .../torch-audiomentations/default.nix         | 39 +++++++++++++------
+ 1 file changed, 27 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457825
-base-commit: 9649273eee81463d5dac72f4024ed4e827a85092
+diff --git a/pkgs/development/python-modules/torch-audiomentations/default.nix b/pkgs/development/python-modules/torch-audiomentations/default.nix
+index cee42c5024a6..280b632821fc 100644
+--- a/pkgs/development/python-modules/torch-audiomentations/default.nix
++++ b/pkgs/development/python-modules/torch-audiomentations/default.nix
+@@ -2,15 +2,20 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   julius,
+   librosa,
+-  pytest-cov-stub,
+-  pytestCheckHook,
+-  pythonOlder,
+-  setuptools,
+-  torch-pitch-shift,
+   torch,
++  torch-pitch-shift,
+   torchaudio,
++
++  # tests
++  pytest-cov-stub,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -18,8 +23,6 @@ buildPythonPackage rec {
+   version = "0.12.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "asteroid-team";
+     repo = "torch-audiomentations";
+@@ -35,8 +38,8 @@ buildPythonPackage rec {
+     julius
+     librosa
+     torch
+-    torchaudio
+     torch-pitch-shift
++    torchaudio
+   ];
+ 
+   nativeCheckInputs = [
+@@ -54,13 +57,25 @@ buildPythonPackage rec {
+     "tests/test_background_noise.py"
+   ];
+ 
+-  disabledTests = [ "test_transform_is_differentiable" ];
++  disabledTests = [
++    # AttributeError: module 'torchaudio' has no attribute 'info'
++    # Removed in torchaudio v2.9.0
++    # See https://github.com/pytorch/audio/issues/3902 for context
++    # Reported to torch-audiomentations: https://github.com/iver56/torch-audiomentations/issues/184
++    "test_background_noise_no_guarantee_with_empty_tensor"
++    "test_colored_noise_guaranteed_with_batched_tensor"
++    "test_colored_noise_guaranteed_with_single_tensor"
++    "test_colored_noise_guaranteed_with_zero_length_samples"
++    "test_colored_noise_no_guarantee_with_single_tensor"
++    "test_same_min_max_f_decay"
++    "test_transform_is_differentiable"
++  ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Fast audio data augmentation in PyTorch";
+     homepage = "https://github.com/asteroid-team/torch-audiomentations";
+     changelog = "https://github.com/asteroid-team/torch-audiomentations/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ matthewcroughan ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ matthewcroughan ];
+   };
+ }
