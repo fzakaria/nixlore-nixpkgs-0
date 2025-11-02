@@ -1,53 +1,79 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.cypari2: 2.2.2 -> 2.2.4
-Date: Sun, 02 Nov 2025 13:40:40 +0000
-Message-ID: <457799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.cypari2: 2.2.2 -> 2.2.4
+Date: Sun, 02 Nov 2025 13:40:41 +0000
+Message-ID: <457799.patch.1fc84d7db0a6@nixpkgs.nixlore.dev>
+In-Reply-To: <457799@nixpkgs.nixlore.dev>
+References: <457799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457799/commits/1fc84d7db0a64bc256c124f32d0184abec597df8
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/cypari2/default.nix        | 33 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457799
-base-commit: 117cc7f94e8072499b0a7aa4c52084fa4e11cc9b
+diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
+index 204a3ff1e0d1..3a2ff0826ac5 100644
+--- a/pkgs/development/python-modules/cypari2/default.nix
++++ b/pkgs/development/python-modules/cypari2/default.nix
+@@ -4,7 +4,9 @@
+   python,
+   fetchPypi,
+   pari,
++  pkg-config,
+   gmp,
++  meson-python,
+   cython,
+   cysignals,
+ 
+@@ -15,26 +17,35 @@
+ buildPythonPackage rec {
+   pname = "cypari2";
+   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
+-  version = "2.2.2";
+-  format = "setuptools";
++  version = "2.2.4";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-E6M4c16iIcEGj4/EFVYb93fYxoclcCvHSVRyZP0JFyA=";
++    hash = "sha256-+fDplKmgsGRhkyBBHh2cMDFYhH4FW1gILv2t5ayX9hM=";
+   };
+ 
+-  preBuild = ''
+-    # generate cythonized extensions (auto_paridecl.pxd is crucial)
+-    ${python.pythonOnBuildForHost.interpreter} setup.py build_ext --inplace
++  preConfigure = ''
++    substituteInPlace cypari2/meson.build \
++       --replace-fail "'cypari2.py'" "'cypari2.pc'"
++    # HACK: remove when Sage migrates to a meson build
++    sed  -i '1i # distutils: libraries = gmp pari' cypari2/paridecl.pxd
+   '';
+ 
+-  nativeBuildInputs = [ pari ];
++  build-system = [
++    meson-python
++    cython
++    cysignals
++  ];
+ 
+-  buildInputs = [ gmp ];
++  nativeBuildInputs = [
++    pari
++    pkg-config
++  ];
+ 
+-  propagatedBuildInputs = [
+-    cysignals
+-    cython
++  buildInputs = [
++    gmp
++    pari
+   ];
+ 
+   checkPhase = ''
