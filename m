@@ -1,47 +1,28 @@
-From: =?utf-8?q?Dyego_Aur=C3=A9lio?= <dyegoaurelio@gmail.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forge-mtg: fix darwin build alsa-lib is not available on darwin. fixes #457768
-Date: Sun, 02 Nov 2025 15:32:58 +0000
-Message-ID: <457826.patch.e3bf16ec9e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <457826@nixpkgs.nixlore.dev>
-References: <457826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-language-server: 0.16.1 -> 0.17.2
+Date: Sun, 02 Nov 2025 15:33:52 +0000
+Message-ID: <457824.c3478050544@nixpkgs.nixlore.dev>
+In-Reply-To: <457824@nixpkgs.nixlore.dev>
+References: <457824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457826/commits/e3bf16ec9e0c4d72aac23a5dd494ca2764be94ec
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457824#issuecomment-3478050544
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forge-mtg/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fo/forge-mtg/package.nix b/pkgs/by-name/fo/forge-mtg/package.nix
-index 750be8e31532..c8f57b7ddcbb 100644
---- a/pkgs/by-name/fo/forge-mtg/package.nix
-+++ b/pkgs/by-name/fo/forge-mtg/package.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   gnused,
-   lib,
-+  stdenv,
-   maven,
-   makeWrapper,
-   openjdk,
-@@ -108,10 +109,12 @@ maven.buildMavenPackage {
-       PREFIX_CMD=""
-       if [ "$commandToInstall" = "forge-adventure" ]; then
-         PREFIX_CMD="--prefix LD_LIBRARY_PATH : ${
--          lib.makeLibraryPath [
--            libGL
--            alsa-lib
--          ]
-+          lib.makeLibraryPath (
-+            [
-+              libGL
-+            ]
-+            ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform alsa-lib) [ alsa-lib ]
-+          )
-         }"
-       fi
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457824`
+Commit: `94c64967fb3caa7f3f775070e2cf6bc6d81be220`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- postgres-language-server
