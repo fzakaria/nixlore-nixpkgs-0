@@ -1,198 +1,79 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gradle: pass through wrapper override arguments to unwrapped Gradle
-Date: Sun, 02 Nov 2025 21:39:27 +0000
-Message-ID: <457911.patch.38fff9c03943@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gradle: expose gradle-packages.mkGradle and gradle-packages.wrapGradle
+Date: Sun, 02 Nov 2025 21:39:28 +0000
+Message-ID: <457911.patch.2788f37f6476@nixpkgs.nixlore.dev>
 In-Reply-To: <457911@nixpkgs.nixlore.dev>
 References: <457911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457911/commits/38fff9c03943a891b2d993557adc49f1c7cc6ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457911/commits/2788f37f6476561100ce33b76c771a8540855f52
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comments on #436358 and #402297 indicated a desire to have a more
-controllable Gradle wrapper derivation. We were previously hiding the
-Gradle being wrapped in the closure of wrapGradle, forcing us to expose
-wrapGradle and use makeOverridable. Simply use callPackage to make it
-easier for consumers to override things without us needing to expose gradleGen.
+Users may want to use a completely custom version of Gradle. Add
+mkGradle and wrapGradle as non-toplevel APIs for this.
 ---
- .../tools/build-managers/gradle/default.nix   | 147 +++++++++---------
- 1 file changed, 74 insertions(+), 73 deletions(-)
+ .../tools/build-managers/gradle/default.nix    | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index e2ef742c7217..fe426f145f7f 100644
+index fe426f145f7f..2d340c9bca3c 100644
 --- a/pkgs/development/tools/build-managers/gradle/default.nix
 +++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -16,79 +16,76 @@ let
-       symlinkJoin,
-       concatTextFile,
-       makeSetupHook,
--
-+      gradle-unwrapped,
-       runCommand,
--    }:
--    this-gradle-unwrapped:
--    lib.makeOverridable (
--      args:
--      let
--        gradle = this-gradle-unwrapped.override args;
--      in
--      symlinkJoin {
--        pname = "gradle";
--        inherit (gradle) version;
--
--        paths = [
--          (makeSetupHook { name = "gradle-setup-hook"; } (concatTextFile {
--            name = "setup-hook.sh";
--            files = [
--              (mitm-cache.setupHook)
--              (replaceVars ./setup-hook.sh {
--                # jdk used for keytool
--                inherit (gradle) jdk;
--                init_script = "${./init-build.gradle}";
--              })
--            ];
--          }))
--          gradle
--          mitm-cache
--        ];
--
--        passthru = {
--          fetchDeps = callPackage ./fetch-deps.nix { inherit mitm-cache; };
--          inherit (gradle) jdk;
--          unwrapped = gradle;
--          tests = {
--            toolchains =
--              let
--                javaVersion = lib.getVersion jdk11;
--                javaMajorVersion = lib.versions.major javaVersion;
--              in
--              runCommand "detects-toolchains-from-nix-env"
--                {
--                  # Use JDKs that are not the default for any of the gradle versions
--                  nativeBuildInputs = [
--                    (gradle.override {
--                      javaToolchains = [
--                        jdk11
--                      ];
--                    })
--                  ];
--                  src = ./tests/toolchains;
--                }
--                ''
--                  cp -a $src/* .
--                  substituteInPlace ./build.gradle --replace-fail '@JAVA_VERSION@' '${javaMajorVersion}'
--                  env GRADLE_USER_HOME=$TMPDIR/gradle org.gradle.native.dir=$TMPDIR/native \
--                  gradle run --no-daemon --quiet --console plain > $out
--                  actual="$(<$out)"
--                  if [[ "${javaVersion}" != "$actual"* ]]; then
--                    echo "Error: Expected '${javaVersion}', to start with '$actual'" >&2
--                    exit 1
--                  fi
--                '';
--          }
--          // gradle.tests;
--        };
-+      ...
-+    }@args:
-+    let
-+      gradle = gradle-unwrapped.override args;
-+    in
-+    symlinkJoin {
-+      pname = "gradle";
-+      inherit (gradle) version;
-+
-+      paths = [
-+        (makeSetupHook { name = "gradle-setup-hook"; } (concatTextFile {
-+          name = "setup-hook.sh";
-+          files = [
-+            (mitm-cache.setupHook)
-+            (replaceVars ./setup-hook.sh {
-+              # jdk used for keytool
-+              inherit (gradle) jdk;
-+              init_script = "${./init-build.gradle}";
-+            })
-+          ];
-+        }))
-+        gradle
-+        mitm-cache
-+      ];
+@@ -87,7 +87,8 @@ let
+       };
+     };
  
--        meta = gradle.meta // {
--          # prefer normal gradle/mitm-cache over this wrapper, this wrapper only provides the setup hook
--          # and passthru
--          priority = (gradle.meta.priority or lib.meta.defaultPriority) + 1;
--        };
--      }
--    ) { };
-+      passthru = {
-+        fetchDeps = callPackage ./fetch-deps.nix { inherit mitm-cache; };
-+        inherit (gradle) jdk;
-+        unwrapped = gradle;
-+        tests = {
-+          toolchains =
-+            let
-+              javaVersion = lib.getVersion jdk11;
-+              javaMajorVersion = lib.versions.major javaVersion;
-+            in
-+            runCommand "detects-toolchains-from-nix-env"
-+              {
-+                # Use JDKs that are not the default for any of the gradle versions
-+                nativeBuildInputs = [
-+                  (gradle.override {
-+                    javaToolchains = [
-+                      jdk11
-+                    ];
-+                  })
-+                ];
-+                src = ./tests/toolchains;
-+              }
-+              ''
-+                cp -a $src/* .
-+                substituteInPlace ./build.gradle --replace-fail '@JAVA_VERSION@' '${javaMajorVersion}'
-+                env GRADLE_USER_HOME=$TMPDIR/gradle org.gradle.native.dir=$TMPDIR/native \
-+                gradle run --no-daemon --quiet --console plain > $out
-+                actual="$(<$out)"
-+                if [[ "${javaVersion}" != "$actual"* ]]; then
-+                  echo "Error: Expected '${javaVersion}', to start with '$actual'" >&2
-+                  exit 1
-+                fi
-+              '';
-+        }
-+        // gradle.tests;
-+      };
-+
-+      meta = gradle.meta // {
-+        # prefer normal gradle/mitm-cache over this wrapper, this wrapper only provides the setup hook
-+        # and passthru
-+        priority = (gradle.meta.priority or lib.meta.defaultPriority) + 1;
-+      };
-+    };
- 
-   gen =
+-  gen =
++  # Creates a Gradle without calling the package.
++  mkGradle' =
      {
-@@ -146,8 +143,10 @@ let
-       # Additional JDK/JREs to be registered as toolchains.
-       # See https://docs.gradle.org/current/userguide/toolchains.html
-       javaToolchains ? [ ],
--    }:
- 
-+      # Ignored arguments from calling .override on the wrapper.
-+      ...
-+    }:
-     stdenv.mkDerivation (finalAttrs: {
-       pname = "gradle";
-       inherit version;
-@@ -275,7 +274,9 @@ let
-         };
+       version,
+       hash,
+@@ -275,7 +276,7 @@ let
        };
        passthru.jdk = defaultJava;
--      passthru.wrapped = callPackage wrapGradle { } (gen' genArgs);
-+      passthru.wrapped = callPackage wrapGradle {
-+        gradle-unwrapped = gen' genArgs;
-+      };
+       passthru.wrapped = callPackage wrapGradle {
+-        gradle-unwrapped = gen' genArgs;
++        gradle-unwrapped = mkGradle genArgs;
+       };
        passthru.updateScript =
          if enableUpdateScript then
-           nix-update-script {
+@@ -324,26 +325,31 @@ let
+     });
+ 
+   # Calls the generated Gradle package with default arguments.
+-  gen' = args: callPackage (gen args) { };
++  mkGradle = args: callPackage (mkGradle' args) { };
+ in
+ rec {
++  # Keep these exposed (but not at toplevel) so users can call
++  # `gradle-packages.mkGradle` as we do below,
++  # and still have wrapGradle available if necessary.
++  inherit mkGradle wrapGradle;
++
+   # NOTE: Default JDKs that are hardcoded below must be LTS versions
+   # and respect the compatibility matrix at
+   # https://docs.gradle.org/current/userguide/compatibility.html
+ 
+-  gradle_9 = gen' {
++  gradle_9 = mkGradle {
+     version = "9.1.0";
+     hash = "sha256-oX3dhaJran9d23H/iwX8UQTAICxuZHgkKXkMkzaGyAY=";
+     defaultJava = jdk21;
+   };
+-  gradle_8 = gen' {
++  gradle_8 = mkGradle {
+     version = "8.14.3";
+     hash = "sha256-vXEQIhNJMGCVbsIp2Ua+7lcVjb2J0OYrkbyg+ixfNTE=";
+     defaultJava = jdk21;
+     # Only enable this on *one* version to avoid duplicate PRs.
+     enableUpdateScript = true;
+   };
+-  gradle_7 = gen' {
++  gradle_7 = mkGradle {
+     version = "7.6.6";
+     hash = "sha256-Zz2XdvMDvHBI/DMp0jLW6/EFGweJO9nRFhb62ahnO+A=";
+     defaultJava = jdk17;
