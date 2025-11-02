@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: cleanup common-config after 5.4 drop
-Date: Sun, 02 Nov 2025 17:47:52 +0000
-Message-ID: <456924.merged.1762105672@nixpkgs.nixlore.dev>
-In-Reply-To: <456924@nixpkgs.nixlore.dev>
-References: <456924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarts: 0.1.16-unstable -> 0.1.24
+Date: Sun, 02 Nov 2025 18:37:23 +0000
+Message-ID: <457050.r3408916131@nixpkgs.nixlore.dev>
+In-Reply-To: <457050@nixpkgs.nixlore.dev>
+References: <457050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456924
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457050#pullrequestreview-3408916131
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0b9f9f23868a41c4c7cebe2165deec19906ce41.
+Approved.
+
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
