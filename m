@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: fix build on darwin
-Date: Sun, 02 Nov 2025 09:28:39 +0000
-Message-ID: <457144.c3477617981@nixpkgs.nixlore.dev>
-In-Reply-To: <457144@nixpkgs.nixlore.dev>
-References: <457144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.31.11 -> 1.31.12
+Date: Sun, 02 Nov 2025 09:31:20 +0000
+Message-ID: <457443.c3477623089@nixpkgs.nixlore.dev>
+In-Reply-To: <457443@nixpkgs.nixlore.dev>
+References: <457443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457144#issuecomment-3477617981
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457443#issuecomment-3477623089
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2625
+Successfully created backport PR for `release-25.05`:
+- #457737
