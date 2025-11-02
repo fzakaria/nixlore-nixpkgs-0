@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Zero_Hydra_Failures?=
-Date: Sun, 02 Nov 2025 17:20:59 +0000
-Message-ID: <457852.c3478124198@nixpkgs.nixlore.dev>
-In-Reply-To: <457852@nixpkgs.nixlore.dev>
-References: <457852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: replace missing package-lock.json
+Date: Sun, 02 Nov 2025 17:25:11 +0000
+Message-ID: <457597.c3478126597@nixpkgs.nixlore.dev>
+In-Reply-To: <457597@nixpkgs.nixlore.dev>
+References: <457597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457852#issuecomment-3478124198
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457597#issuecomment-3478126597
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/zero-hydra-failures-25-11-edition/71623/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457597`
+Commit: `2ea6634a1f95e08095832442b754f94fb0f2d7e6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- firebase-tools
