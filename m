@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.bloodyad: 2.1.21 -> 2.5.0 (includes fixes to dependencies)
-Date: Sun, 02 Nov 2025 23:04:48 +0000
-Message-ID: <457902.c3478461368@nixpkgs.nixlore.dev>
-In-Reply-To: <457902@nixpkgs.nixlore.dev>
-References: <457902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: 2.51.0 -> 2.51.1
+Date: Sun, 02 Nov 2025 23:07:26 +0000
+Message-ID: <457827.c3478463785@nixpkgs.nixlore.dev>
+In-Reply-To: <457827@nixpkgs.nixlore.dev>
+References: <457827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457902#issuecomment-3478461368
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457827#issuecomment-3478463785
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,33 +16,71 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 457902`
-Commit: `1385b3cafcf5acc6ff4b9ecec8e6e305f38dc22f`
+Command: `nixpkgs-review pr 457827`
+Commit: `8ab82d80a67f63f85440da8bcceaf5ac48896a5d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python312Packages.syne-tune
+- python312Packages.syne-tune.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+- python313Packages.syne-tune
+- python313Packages.syne-tune.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python312Packages.syne-tune
+- python312Packages.syne-tune.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+- python313Packages.syne-tune
+- python313Packages.syne-tune.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 22 packages built:
+  :white_check_mark: 12 packages built:
 
-- autobloody
-- autobloody.dist
-- python312Packages.badauth
-- python312Packages.badauth.dist
-- python312Packages.badldap
-- python312Packages.badldap.dist
-- python312Packages.bloodyad
-- python312Packages.bloodyad.dist
-- python312Packages.kerbad
-- python312Packages.kerbad.dist
-- python312Packages.unidns
-- python312Packages.unidns.dist
-- python313Packages.badauth
-- python313Packages.badauth.dist
-- python313Packages.badldap
-- python313Packages.badldap.dist
-- python313Packages.bloodyad
-- python313Packages.bloodyad.dist
-- python313Packages.kerbad
-- python313Packages.kerbad.dist
-- python313Packages.unidns
-- python313Packages.unidns.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python312Packages.syne-tune
+- python312Packages.syne-tune.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+- python313Packages.syne-tune
+- python313Packages.syne-tune.dist
