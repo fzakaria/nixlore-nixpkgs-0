@@ -1,13 +1,13 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.25 -> 1.0.35 (built from source)
-Date: Sun, 02 Nov 2025 14:53:45 +0000
-Message-ID: <457816.c3478022253@nixpkgs.nixlore.dev>
-In-Reply-To: <457816@nixpkgs.nixlore.dev>
-References: <457816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocoapods: move to pkgs/by-name and add cocoapods-beta variant
+Date: Sun, 02 Nov 2025 14:54:25 +0000
+Message-ID: <457817.c3478022698@nixpkgs.nixlore.dev>
+In-Reply-To: <457817@nixpkgs.nixlore.dev>
+References: <457817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457816#issuecomment-3478022253
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457817#issuecomment-3478022698
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 457816`
-Commit: [`2cbd945b39532fd1d5ce1b9314dae12bfbae75a1`](https://github.com/NixOS/nixpkgs/commit/2cbd945b39532fd1d5ce1b9314dae12bfbae75a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2cbd945b39532fd1d5ce1b9314dae12bfbae75a1..pull/457816/head))
-Merge: [`e80864a436c29c3326580c8c55c871d4b5733916`](https://github.com/NixOS/nixpkgs/commit/e80864a436c29c3326580c8c55c871d4b5733916)
+Command: `nixpkgs-review pr 457817`
+Commit: [`c5290a8d7c0f1173438fad0d2c977ba6b9c408e0`](https://github.com/NixOS/nixpkgs/commit/c5290a8d7c0f1173438fad0d2c977ba6b9c408e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5290a8d7c0f1173438fad0d2c977ba6b9c408e0..pull/457817/head))
+Merge: [`f1a635ba49cdda9bbe4d77feace1623039ef2e32`](https://github.com/NixOS/nixpkgs/commit/f1a635ba49cdda9bbe4d77feace1623039ef2e32)
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19013849815
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19013866437
+
 
 ---
 ### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+:white_check_mark: *No rebuilds*
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opencode
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opencode
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
