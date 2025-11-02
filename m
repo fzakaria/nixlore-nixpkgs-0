@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.apkinspector: 1.3.5 -> 1.3.6
-Date: Sun, 02 Nov 2025 16:51:44 +0000
-Message-ID: <457844.closed.1762102304@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 16:51:48 +0000
+Message-ID: <457844.reopened.1762102308@nixpkgs.nixlore.dev>
 In-Reply-To: <457844@nixpkgs.nixlore.dev>
 References: <457844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
