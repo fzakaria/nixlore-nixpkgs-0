@@ -1,34 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anilibria-winmaclinux: 2.2.31 -> 2.2.32
-Date: Sun, 02 Nov 2025 16:43:20 +0000
-Message-ID: <457837.c3478095560@nixpkgs.nixlore.dev>
-In-Reply-To: <457837@nixpkgs.nixlore.dev>
-References: <457837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.12.25 -> 1.12.27
+Date: Sun, 02 Nov 2025 16:43:50 +0000
+Message-ID: <457775.c3478095854@nixpkgs.nixlore.dev>
+In-Reply-To: <457775@nixpkgs.nixlore.dev>
+References: <457775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457837#issuecomment-3478095560
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457775#issuecomment-3478095854
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@sarahec wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
+- :white_check_mark: PR touches only packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Authored by a committer.
+  - :white_check_mark: Created by r-ryantm.
+- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarahec is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 457837`
-Commit: `cf5ad65f9cb0224783f9cd36a9663bdaa6cf0e37`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anilibria-winmaclinux
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anilibria-winmaclinux
+:heavy_check_mark: Enabled Auto Merge (#306934)
