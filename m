@@ -1,53 +1,103 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "DESPsyched" <priyanshu.tripathi@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.autodoc-pydantic: init at 2.2.0
-Date: Sun, 02 Nov 2025 13:57:55 +0000
-Message-ID: <457805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.autodoc-pydantic: init at 2.2.0
+Date: Sun, 02 Nov 2025 13:57:56 +0000
+Message-ID: <457805.patch.4a1c0b6fa915@nixpkgs.nixlore.dev>
+In-Reply-To: <457805@nixpkgs.nixlore.dev>
+References: <457805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457805/commits/4a1c0b6fa915a395291499cdfdc525c71a63fdd6
 X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../autodoc-pydantic/default.nix              | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/autodoc-pydantic/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457805
-base-commit: c4cfd5f134686f3a8342c15eeb7c92ff2e47f8ef
+diff --git a/pkgs/development/python-modules/autodoc-pydantic/default.nix b/pkgs/development/python-modules/autodoc-pydantic/default.nix
+new file mode 100644
+index 000000000000..5c91bfd99313
+--- /dev/null
++++ b/pkgs/development/python-modules/autodoc-pydantic/default.nix
+@@ -0,0 +1,64 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
++  importlib-metadata,
++  pydantic,
++  pydantic-settings,
++  sphinx,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "autodoc-pydantic";
++  version = "2.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mansenfranzen";
++    repo = "autodoc_pydantic";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Rm3r4skW6YaeU7v9LATR+jRQcFdri/x+lpOm7BYV2a4=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    importlib-metadata
++    pydantic
++    pydantic-settings
++    sphinx
++  ];
++
++  pythonImportsCheck = [ "sphinxcontrib.autodoc_pydantic" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    # AttributeError: 'NoneType' object has no attribute 'env'
++    "test_add_fallback_css_class_false"
++    "test_add_fallback_css_class_true"
++
++    # AssertionError: assert ['', '.. py:p..._conint', ...] == ['', '.. py:p..._c...
++    "test_autodoc_pydantic_field_show_constraints_various"
++  ];
++
++  meta = {
++    changelog = "https://github.com/mansenfranzen/autodoc_pydantic/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Seamlessly integrate pydantic models in your Sphinx documentation";
++    downloadPage = "https://github.com/mansenfranzen/autodoc_pydantic/releases/tag/${finalAttrs.src.tag}";
++    homepage = "https://autodoc-pydantic.readthedocs.io/en/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      de11n
++      despsyched
++    ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 13735ac2daf2..3c77c1972b14 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1218,6 +1218,8 @@ self: super: with self; {
+ 
+   autocommand = callPackage ../development/python-modules/autocommand { };
+ 
++  autodoc-pydantic = callPackage ../development/python-modules/autodoc-pydantic { };
++
+   autodocsumm = callPackage ../development/python-modules/autodocsumm { };
+ 
+   autofaiss = callPackage ../development/python-modules/autofaiss { };
