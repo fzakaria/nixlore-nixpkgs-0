@@ -1,33 +1,37 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/bot: allow maintainers to merge backports
-Date: Sun, 02 Nov 2025 11:20:09 +0000
-Message-ID: <451324.rc2484764592@nixpkgs.nixlore.dev>
-In-Reply-To: <451324.patch.91c4d9236b2b@nixpkgs.nixlore.dev>
-References: <451324@nixpkgs.nixlore.dev> <451324.patch.91c4d9236b2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/bot: allow maintainer merges after committer approval
+Date: Sun, 02 Nov 2025 11:23:58 +0000
+Message-ID: <451362.rc2484766198@nixpkgs.nixlore.dev>
+In-Reply-To: <451362.patch.ffdc8205e5bf@nixpkgs.nixlore.dev>
+References: <451362@nixpkgs.nixlore.dev> <451362.patch.ffdc8205e5bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451324#discussion_r2484764592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451362#discussion_r2484766198
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/README.md b/ci/README.md
-> @@ -42,9 +42,11 @@ These issues effectively list PRs the merge bot has interacted with.
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -39,25 +22,57 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
 > [...]
-> -- The PR targets `master`, `staging`, or `staging-next`.
-> -- The PR only touches files located under `pkgs/by-name/*`.
-> -- The PR is authored by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/) or a [committer][@NixOS/nixpkgs-committers].
-> +- The PR targets one of the [development branches](#branch-classification).
-> +- The PR only touches packages located under `pkgs/by-name/*`.
-> +- The PR is either:
-> +  - authored by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/) or a [committer][@NixOS/nixpkgs-committers], or
-> +  - an automated backport created by label.
+>  
+> +  const approvals = new Set(
+> +    events
+> +      .filter(
+> +        ({ event, state, commit_id }) =>
+> +          event === 'reviewed' &&
+> +          state === 'approved' &&
+> +          commit_id === pull_request.head.sha,
 
-It feels odd that the wording here is so different to the checklist item:
+Ref:
 
-> an automated backport created by label.
+> > > This kind of approval must IMO be invalidated if the author push changes to the PR.
+> > 
+> > 
+> > Yes, agreed.
+> 
+> This is actually trivially possible: review/approval events in the PR timeline have a `commit_id` field, which refers to the SHA of the approved head commit. We can only count approvals for the _current_ head SHA.
+> -- https://github.com/NixOS/nixpkgs-merge-bot/issues/232#issuecomment-3394339563
 
-> Backport by nixpkgs-ci.
-
-Ideally, these would be more harmonised.
+(Maybe this subtle but important detail deserves a comment?)
