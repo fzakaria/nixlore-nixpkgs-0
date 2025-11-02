@@ -1,15 +1,21 @@
-From: "tbudd" <tbudd@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_zfs=5Funstable_2.4.0-rc1_=E2=86=92_2.4.?= =?utf-8?q?0-rc3?=
-Date: Sun, 02 Nov 2025 16:21:29 +0000
-Message-ID: <457110.c3478081953@nixpkgs.nixlore.dev>
-In-Reply-To: <457110@nixpkgs.nixlore.dev>
-References: <457110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/request-reviews: untangle owner-related bash code
+Date: Sun, 02 Nov 2025 16:32:14 +0000
+Message-ID: <457503.c3478088619@nixpkgs.nixlore.dev>
+In-Reply-To: <457503@nixpkgs.nixlore.dev>
+References: <457503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457110#issuecomment-3478081953
-X-GitHub-Login: tbudd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457503#issuecomment-3478088619
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need 2.4.0-rc3 as well. Tried rolling kernel back to 6.12, but zfs would not mount.
+And one more for PRs without relevant code owners:
+
+```
+cat: comparison/owners.txt: No such file or directory
+```
+
+Fix in https://github.com/NixOS/nixpkgs/pull/457843
