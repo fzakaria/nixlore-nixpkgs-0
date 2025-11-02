@@ -1,57 +1,103 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] pixi: patch Cargo.lock to fix Tarmageddon
-Date: Sun, 02 Nov 2025 13:52:30 +0000
-Message-ID: <457802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [25.05] pixi: patch Cargo.lock to fix Tarmageddon
+Date: Sun, 02 Nov 2025 13:52:31 +0000
+Message-ID: <457802.patch.7660415d7137@nixpkgs.nixlore.dev>
+In-Reply-To: <457802@nixpkgs.nixlore.dev>
+References: <457802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457802/commits/7660415d71379b99fad1a059f674fe00856d6175
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the security issue that was fixed on master in #456779.
-
-Closes: #457576
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
 ---
+ .../bump_openssl_and_astral-tokio-tar.patch   | 58 +++++++++++++++++++
+ pkgs/by-name/pi/pixi/package.nix              |  7 ++-
+ 2 files changed, 64 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/pi/pixi/bump_openssl_and_astral-tokio-tar.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457802
-base-commit: 929773d3242e1414aca6b82251af54806634a730
+diff --git a/pkgs/by-name/pi/pixi/bump_openssl_and_astral-tokio-tar.patch b/pkgs/by-name/pi/pixi/bump_openssl_and_astral-tokio-tar.patch
+new file mode 100644
+index 000000000000..8de821d05bc0
+--- /dev/null
++++ b/pkgs/by-name/pi/pixi/bump_openssl_and_astral-tokio-tar.patch
+@@ -0,0 +1,58 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index 8db4baa4a..4a7bb82d4 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -164,9 +164,9 @@ checksum = "9b34d609dfbaf33d6889b2b7106d3ca345eacad44200913df5ba02bfd31d2ba9"
++ 
++ [[package]]
++ name = "astral-tokio-tar"
++-version = "0.5.2"
+++version = "0.5.6"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "1abb2bfba199d9ec4759b797115ba6ae435bdd920ce99783bb53aeff57ba919b"
+++checksum = "ec179a06c1769b1e42e1e2cbe74c7dcdb3d6383c838454d063eaac5bbb7ebbe5"
++ dependencies = [
++  "filetime",
++  "futures-core",
++@@ -3514,7 +3514,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
++ checksum = "fc2f4eb4bc735547cfed7c0a4922cbd04a4655978c09b54f1f7b228750664c34"
++ dependencies = [
++  "cfg-if",
++- "windows-targets 0.52.6",
+++ "windows-targets 0.48.5",
++ ]
++ 
++ [[package]]
++@@ -4029,9 +4029,9 @@ checksum = "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"
++ 
++ [[package]]
++ name = "openssl"
++-version = "0.10.71"
+++version = "0.10.74"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "5e14130c6a98cd258fdcb0fb6d744152343ff729cbfcb28c656a9d12b999fbcd"
+++checksum = "24ad14dd45412269e1a30f52ad8f0664f0f4f4a89ee8fe28c3b3527021ebb654"
++ dependencies = [
++  "bitflags 2.9.0",
++  "cfg-if",
++@@ -4061,9 +4061,9 @@ checksum = "d05e27ee213611ffe7d6348b942e8f942b37114c00cc03cec254295a4a17852e"
++ 
++ [[package]]
++ name = "openssl-sys"
++-version = "0.9.106"
+++version = "0.9.110"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "8bb61ea9811cc39e3c2069f40b8b8e2e70d8569b361f879786cc7ed48b777cdd"
+++checksum = "0a9f0075ba3c21b09f8e8b2026584b1d18d49388648f2fbbf3c97ea8deced8e2"
++ dependencies = [
++  "cc",
++  "libc",
++@@ -8894,7 +8894,7 @@ version = "0.1.9"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++ checksum = "cf221c93e13a30d793f7645a0e7762c55d169dbb0a49671918a2319d289b10bb"
++ dependencies = [
++- "windows-sys 0.59.0",
+++ "windows-sys 0.48.0",
++ ]
++ 
++ [[package]]
+diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+index bc05569b4a48..98d28c007810 100644
+--- a/pkgs/by-name/pi/pixi/package.nix
++++ b/pkgs/by-name/pi/pixi/package.nix
+@@ -23,7 +23,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-HkaDc7RauVhuuu4R88xlgiAM9pv6RPgyvaVoPO0PHqA=";
+   };
+ 
+-  cargoHash = "sha256-0X+3/fQLgUSSnDVAociKqk4rJfKHJtKdXIIaSUzI18g=";
++  cargoHash = "sha256-wnaedeKkzbF6OtawQA4DdJTFbAZqNSxFJnFoJc7MyFY=";
++
++  cargoPatches = [
++    # bump openssl per RUSTSEC-2025-0022 and astral-tokio-tar per RUSTSEC-2025-0110
++    ./bump_openssl_and_astral-tokio-tar.patch
++  ];
+ 
+   nativeBuildInputs = [
+     pkg-config
