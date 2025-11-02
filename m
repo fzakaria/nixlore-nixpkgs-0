@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Janrupf" <Janrupf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: fix regression, propagating too much
-Date: Sun, 02 Nov 2025 20:32:04 +0000
-Message-ID: <457424.c3478269600@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 20:38:22 +0000
+Message-ID: <457424.c3478281470@nixpkgs.nixlore.dev>
 In-Reply-To: <457424@nixpkgs.nixlore.dev>
 References: <457424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457424#issuecomment-3478269600
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457424#issuecomment-3478281470
+X-GitHub-Login: Janrupf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if #457803 approach would be preferable? As in, is it actually a good idea to propagate `stdenv.cc` in nvcc and then strip out references after the fact? I'm not entirely sure what the reasoning behind the cuda hook propagation is, but at least in my mind it makes sense that a package which depends on nvcc also depends on gcc
+What I mean is whether this PR should actually also be changed to strip out the references. The problem is that I don't understand why the changes in this PR prevent the references from showing up in the first place. As far as I can tell they are meta/debug information placed there by the compiler, and I'm missing the connection between removing the propagated inputs and the references going missing.
 
-Well, #457803 fixes the illegitimate `cuda_nvcc` path leaks (in `nccl`'s `libnccl.so` and `onnxruntime`'s `libonnxruntime_providers_cuda.so`), but does not prevent `libonnxruntime` from depending on `cuda_nvcc` at runtime through `cuda_cudart`.
-
-Hence, we really need both PRs to fix the `firefox` build with `cudaSupport` enabled.
+As far as I can tell a CUDA runtime library should never reference NVCC, and thus the issue may be lurking in other packages as well where it was just not found yet.
