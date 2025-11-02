@@ -1,50 +1,49 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] libpeas: Switch to girepository-2.0
-Date: Sun, 02 Nov 2025 20:05:39 +0000
-Message-ID: <457894.patch.1b747fc447c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gitg: Switch to girepository-2.0
+Date: Sun, 02 Nov 2025 20:05:40 +0000
+Message-ID: <457894.patch.fbe4554e23ec@nixpkgs.nixlore.dev>
 In-Reply-To: <457894@nixpkgs.nixlore.dev>
 References: <457894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/1b747fc447c5fccc37fa9c967e23eba7aa773d30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/fbe4554e23ec11e256fa05dd9d6ac33395a57278
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libpeas/-/issues/58
----
- pkgs/development/libraries/libpeas/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+See https://gitlab.gnome.org/GNOME/libpeas/-/issues/58.
 
-diff --git a/pkgs/development/libraries/libpeas/default.nix b/pkgs/development/libraries/libpeas/default.nix
-index 4e83219019ba..74fc27b7d7d2 100644
---- a/pkgs/development/libraries/libpeas/default.nix
-+++ b/pkgs/development/libraries/libpeas/default.nix
+Fix building with libpeas1 (ported to girepository-2.0).
+---
+ pkgs/by-name/gi/gitg/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/gi/gitg/package.nix b/pkgs/by-name/gi/gitg/package.nix
+index ebf6f2f21194..60db4a99330a 100644
+--- a/pkgs/by-name/gi/gitg/package.nix
++++ b/pkgs/by-name/gi/gitg/package.nix
 @@ -2,6 +2,7 @@
-   stdenv,
    lib,
+   stdenv,
    fetchurl,
 +  fetchpatch,
-   replaceVars,
-   meson,
-   ninja,
-@@ -39,6 +40,18 @@ stdenv.mkDerivation rec {
-         python3.pkgs.pygobject3
-       ];
-     })
-+
-+    # girepository: port libpeas ABI to girepository
-+    # https://gitlab.gnome.org/GNOME/libpeas/-/issues/58
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/libpeas/-/commit/73e25b6059d2fdc090a3feb8341ff902c3ec0d16.patch";
-+      hash = "sha256-xNp/DbLV2mdMiUALdEWE4ssyD3krWmzmJIwgStsNShM=";
-+    })
-+    # build: handle depending on development releases of GLib
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/libpeas/-/commit/4613accc2e22395bb77bdf612fcdf90bf65f230f.patch";
-+      hash = "sha256-VGPLDswH3St/SzS19iHr5dA/ywzDsXhd7FMUg4rII9U=";
-+    })
-   ];
+   vala,
+   pkg-config,
+   gtk3,
+@@ -38,6 +39,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-NCoxaE2rlnHNNBvT485mWtzuBGDCoIHdxJPNvAMTJTA=";
+   };
  
-   depsBuildBuild = [
++  patches = [
++    # Switch to girepository-2.0
++    # https://gitlab.gnome.org/GNOME/gitg/-/merge_requests/278
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/gitg/raw/630cf1bdb50ad37fb20b81d76caa8622e7225c58/f/gitg-gir-2.0.patch";
++      hash = "sha256-9pC7wrxWcI1C/8yB5AcaED0RyaVbQzT0Ajuz0TM4hmo=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     gobject-introspection
+     meson
