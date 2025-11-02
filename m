@@ -1,18 +1,17 @@
-From: "dimakow" <dimakow@users.noreply.github.com>
+From: "fkz" <fkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adjust webdav settings after v5 release
-Date: Sun, 02 Nov 2025 13:59:56 +0000
-Message-ID: <456544.c3477984089@nixpkgs.nixlore.dev>
-In-Reply-To: <456544@nixpkgs.nixlore.dev>
-References: <456544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: Don't filter out dependencies with `npm:` versions renaming packages
+Date: Sun, 02 Nov 2025 14:49:28 +0000
+Message-ID: <456192.rc2484850539@nixpkgs.nixlore.dev>
+In-Reply-To: <456192.rc2465561134@nixpkgs.nixlore.dev>
+References: <456192@nixpkgs.nixlore.dev> <456192.rc2465561134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456544#issuecomment-3477984089
-X-GitHub-Login: dimakow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456192#discussion_r2484850539
+X-GitHub-Login: fkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @pmeiyu @pbsds,
-would you mind giving this PR a review? Just some housekeeping!
+> diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
 
-Best Regards
+i changed it like that
