@@ -1,15 +1,15 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.14.2 -> 0.14.3
-Date: Sun, 02 Nov 2025 01:03:12 +0000
-Message-ID: <457604.c3477035507@nixpkgs.nixlore.dev>
-In-Reply-To: <457604@nixpkgs.nixlore.dev>
-References: <457604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohttp: 3.13.1 -> 3.13.2
+Date: Sun, 02 Nov 2025 01:06:08 +0000
+Message-ID: <457672.merged.1762045568@nixpkgs.nixlore.dev>
+In-Reply-To: <457672@nixpkgs.nixlore.dev>
+References: <457672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457604#issuecomment-3477035507
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457672
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging as 00bc42126e639c2efdc302317722581206d6bc52.
