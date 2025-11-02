@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Partially revert "linux: drop hacky passing around of positions"
-Date: Sun, 02 Nov 2025 07:15:25 +0000
-Message-ID: <457651.merged.1762067725@nixpkgs.nixlore.dev>
-In-Reply-To: <457651@nixpkgs.nixlore.dev>
-References: <457651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.91.5 -> 0.93.0
+Date: Sun, 02 Nov 2025 07:17:19 +0000
+Message-ID: <457581.c3477521004@nixpkgs.nixlore.dev>
+In-Reply-To: <457581@nixpkgs.nixlore.dev>
+References: <457581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457651
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457581#issuecomment-3477521004
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d01e4bc08895be97fddda76bac078dabed6ccda.
+Requirements to merge this PR:
+- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
+- :white_check_mark: PR touches only files in `pkgs/by-name/`.
+- :white_check_mark: PR authored by r-ryantm or committer.
+- :white_check_mark: PR has maintainers eligible for merge.
+- :white_check_mark: kashw2 can use the merge bot.
+- :white_check_mark: kashw2 is eligible to merge changes to the touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
