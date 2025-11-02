@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.subarulink: 0.7.15 -> 0.7.16
-Date: Sun, 02 Nov 2025 17:33:57 +0000
-Message-ID: <457854.patch.5f17932c0887@nixpkgs.nixlore.dev>
-In-Reply-To: <457854@nixpkgs.nixlore.dev>
-References: <457854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/github-script/merge: various improvements
+Date: Sun, 02 Nov 2025 17:34:06 +0000
+Message-ID: <457652.rc2484922292@nixpkgs.nixlore.dev>
+In-Reply-To: <457652.rc2484751355@nixpkgs.nixlore.dev>
+References: <457652@nixpkgs.nixlore.dev> <457652.rc2484751355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457854/commits/5f17932c08871a21b3136df9a3ea4764ee4ba68a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652#discussion_r2484922292
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/subarulink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/README.md b/ci/README.md
+> @@ -43,7 +43,7 @@ These issues effectively list PRs the merge bot has interacted with.
+>  To ensure security and a focused utility, the bot adheres to specific limitations:
+>  
+>  - The PR targets `master`, `staging`, or `staging-next`.
+> -- The PR only touches files located under `pkgs/by-name/*`.
+> +- The PR only touches packages located under `pkgs/by-name/*`.
 
-diff --git a/pkgs/development/python-modules/subarulink/default.nix b/pkgs/development/python-modules/subarulink/default.nix
-index ed0f5abbfbf8..5e717b742eac 100644
---- a/pkgs/development/python-modules/subarulink/default.nix
-+++ b/pkgs/development/python-modules/subarulink/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "subarulink";
--  version = "0.7.15";
-+  version = "0.7.16";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "G-Two";
-     repo = "subarulink";
-     tag = "v${version}";
--    hash = "sha256-7ymvnxZOpqVitUDHuHxYbYRl2Dnlgvuh+nXXUgE7cXo=";
-+    hash = "sha256-IrQlqvYZwQ9o7eBgmjOTA9leETgvC2Ek6ccsul2CTX0=";
-   };
- 
-   build-system = [ setuptools ];
+Uhm, but "all files are inside `pkgs/by-name`" is not correct. When you edit `pkgs/by-name/README.md`, this would be included in your definition (the one with files), but *not* when I say "packages", because the README is not a package.
