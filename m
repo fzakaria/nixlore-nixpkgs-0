@@ -1,69 +1,85 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.pyannote-database: 5.0.1 -> 6.1.0
-Date: Sun, 02 Nov 2025 15:28:52 +0000
-Message-ID: <457825.patch.fa53e34d5d87@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python3Packages.pyannote-metrics: 3.3.0 -> 4.0.0
+Date: Sun, 02 Nov 2025 15:28:53 +0000
+Message-ID: <457825.patch.e50d775b892a@nixpkgs.nixlore.dev>
 In-Reply-To: <457825@nixpkgs.nixlore.dev>
 References: <457825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457825/commits/fa53e34d5d87c7d8cd37cc72704c6f26851403eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457825/commits/e50d775b892a334401a76ff1f828458a1b7325e6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyannote/pyannote-database/compare/5.0.1...6.1.0
----
- .../pyannote-database/default.nix             | 44 +++++++++++--------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+Diff: https://github.com/pyannote/pyannote-metrics/compare/3.3.0...4.0.0
 
-diff --git a/pkgs/development/python-modules/pyannote-database/default.nix b/pkgs/development/python-modules/pyannote-database/default.nix
-index ddd3ec0ac1d1..8b060139d4a5 100644
---- a/pkgs/development/python-modules/pyannote-database/default.nix
-+++ b/pkgs/development/python-modules/pyannote-database/default.nix
-@@ -2,53 +2,61 @@
+Changelog: http://pyannote.github.io/pyannote-metrics/changelog.html
+---
+ .../pyannote-metrics/default.nix              | 53 +++++++++++--------
+ 1 file changed, 32 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyannote-metrics/default.nix b/pkgs/development/python-modules/pyannote-metrics/default.nix
+index ca463bb216cd..717811aa2a10 100644
+--- a/pkgs/development/python-modules/pyannote-metrics/default.nix
++++ b/pkgs/development/python-modules/pyannote-metrics/default.nix
+@@ -1,66 +1,77 @@
+ {
    lib,
    buildPythonPackage,
+-  docopt,
    fetchFromGitHub,
+-  matplotlib,
 +
 +  # build-system
 +  hatch-vcs,
 +  hatchling,
 +
 +  # dependencies
+   numpy,
    pandas,
    pyannote-core,
+   pyannote-database,
 -  pythonOlder,
-   pyyaml,
+   scikit-learn,
+   scipy,
 -  setuptools,
-   typer,
+-  sympy,
++  # undeclared cli dependencies
++  docopt,
+   tabulate,
 -  versioneer,
 +
 +  # tests
 +  pytestCheckHook,
++  versionCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "pyannote-database";
--  version = "5.0.1";
-+  version = "6.1.0";
+   pname = "pyannote-metrics";
+-  version = "3.3.0";
++  version = "4.0.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
+-  disabled = pythonOlder "3.8";
 -
    src = fetchFromGitHub {
      owner = "pyannote";
-     repo = "pyannote-database";
+     repo = "pyannote-metrics";
      tag = version;
--    hash = "sha256-A7Xr24O8OvVAlURrR+SDCh8Uv9Yz3AUJSFDyDShVVjA=";
-+    hash = "sha256-WDAkxoSI/IW2nIXCDoKa+p2ep1xcWW6WGNHCCZT51tY=";
+-    hash = "sha256-tinNdFiUISnzUDnzM8wT3+0W8Dlc9gbCiNoIMo9xNKY=";
++    hash = "sha256-Ga5oSRkVdeQkDnjFcFebdZnFljjyn/TrtV8Y6UJxT2c=";
    };
  
--  postPatch = ''
+   postPatch = ''
 -    # Remove vendorized versioneer.py
 -    rm versioneer.py
--  '';
--
++    substituteInPlace src/pyannote/metrics/cli.py \
++      --replace-fail \
++        'version="Evaluation"' \
++        'version="${version}"'
+   '';
+ 
    build-system = [
 -    setuptools
 -    versioneer
@@ -72,32 +88,37 @@ index ddd3ec0ac1d1..8b060139d4a5 100644
    ];
  
    dependencies = [
++    numpy
 +    pandas
      pyannote-core
-     pyyaml
+     pyannote-database
 -    pandas
-+    # Imported in pyannote/database/cli.py
-     typer
+-    scipy
+     scikit-learn
++    scipy
++    # Imported in pyannote/metrics/cli.py
+     docopt
+     tabulate
+-    matplotlib
+-    sympy
+-    numpy
    ];
  
-   pythonImportsCheck = [ "pyannote.database" ];
+   pythonImportsCheck = [ "pyannote.metrics" ];
  
 -  meta = with lib; {
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    versionCheckHook
 +  ];
-+
-+  preCheck = ''
-+    $out/bin/pyannote-database --help
-+  '';
++  versionCheckProgramArg = "--version";
 +
 +  meta = {
-     description = "Reproducible experimental protocols for multimedia (audio, video, text) database";
-     homepage = "https://github.com/pyannote/pyannote-database";
+     description = "Toolkit for reproducible evaluation, diagnostic, and error analysis of speaker diarization systems";
+     homepage = "https://github.com/pyannote/pyannote-metrics";
+     changelog = "http://pyannote.github.io/pyannote-metrics/changelog.html";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ matthewcroughan ];
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ matthewcroughan ];
-     mainProgram = "pyannote-database";
+     maintainers = [ ];
+     mainProgram = "pyannote-metrics";
    };
- }
