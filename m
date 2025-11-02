@@ -1,68 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_repack: 1.5.2 -> 1.5.3
-Date: Sun, 02 Nov 2025 16:39:23 +0000
-Message-ID: <457762.c3478093205@nixpkgs.nixlore.dev>
-In-Reply-To: <457762@nixpkgs.nixlore.dev>
-References: <457762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ci/eval/compare: fix without owners
+Date: Sun, 02 Nov 2025 16:40:02 +0000
+Message-ID: <457847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457762#issuecomment-3478093205
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457847
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #457843.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457762`
-Commit: `325198bba9e47c9753e92339b2abeceec241b1aa`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pg_repack
-- postgresql14Packages.pg_repack
-- postgresql15Packages.pg_repack
-- postgresql16Packages.pg_repack
-- postgresqlPackages.pg_repack (postgresql17Packages.pg_repack)
-- postgresql18Packages.pg_repack
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pg_repack
-- postgresql14Packages.pg_repack
-- postgresql15Packages.pg_repack
-- postgresql16Packages.pg_repack
-- postgresqlPackages.pg_repack (postgresql17Packages.pg_repack)
-- postgresql18Packages.pg_repack
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pg_repack
-- postgresql14Packages.pg_repack
-- postgresql15Packages.pg_repack
-- postgresql16Packages.pg_repack
-- postgresqlPackages.pg_repack (postgresql17Packages.pg_repack)
-- postgresql18Packages.pg_repack
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pg_repack
-- postgresql14Packages.pg_repack
-- postgresql15Packages.pg_repack
-- postgresql16Packages.pg_repack
-- postgresqlPackages.pg_repack (postgresql17Packages.pg_repack)
-- postgresql18Packages.pg_repack
+GitHub: https://github.com/NixOS/nixpkgs/pull/457847
+base-commit: 8352f4d7298a7d20d749382b29f613bbce14f22b
