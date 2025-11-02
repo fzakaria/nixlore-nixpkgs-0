@@ -1,25 +1,19 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "jetpham" <jetpham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] protonvpn-gui: 4.9.7 -> 4.12.0
-Date: Sun, 02 Nov 2025 21:36:48 +0000
-Message-ID: <456599.rc2485033313@nixpkgs.nixlore.dev>
-In-Reply-To: <456599.rc2479810885@nixpkgs.nixlore.dev>
-References: <456599@nixpkgs.nixlore.dev> <456599.rc2479810885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
+Date: Sun, 02 Nov 2025 23:02:25 +0000
+Message-ID: <456882.c3478459271@nixpkgs.nixlore.dev>
+In-Reply-To: <456882@nixpkgs.nixlore.dev>
+References: <456882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599#discussion_r2485033313
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3478459271
+X-GitHub-Login: jetpham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/proton-vpn-local-agent/default.nix b/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
-> @@ -49,8 +50,8 @@ buildPythonPackage rec {
->      runHook preInstall
->  
->      # manually install the python binding
-> -    mkdir -p $out/${python.sitePackages}/proton/vpn/
-> -    cp ./target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/libpython_proton_vpn_local_agent.so $out/${python.sitePackages}/proton/vpn/local_agent.so
-> +    ${python.interpreter} scripts/build_wheel.py
-> +    ${python.interpreter} -m pip install --no-deps --prefix=$out ./target/*.whl
+Works on x86 64 on my laptop <3
 
-Done.
+We can update the derivation after the link is fixed. As of now it's still broken.
+
+I've read through the https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-opened-a-pr-how-do-i-get-it-merged section. It seems like all that I have to do now is to wait for the approval of @Prince213 and have some patience. @daniel-fahey does that sound about right?
