@@ -1,31 +1,19 @@
-From: "SchweGELBin" <schwegelbin@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] piped: add SchweGELBin as maintainer
-Date: Sun, 02 Nov 2025 22:51:31 +0000
-Message-ID: <457929.patch.906e8e6fee91@nixpkgs.nixlore.dev>
-In-Reply-To: <457929@nixpkgs.nixlore.dev>
-References: <457929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vunnel: 0.41.0 -> 0.43.0
+Date: Sun, 02 Nov 2025 22:53:20 +0000
+Message-ID: <457606.r3409087049@nixpkgs.nixlore.dev>
+In-Reply-To: <457606@nixpkgs.nixlore.dev>
+References: <457606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457929/commits/906e8e6fee9197008fc2ab5292cc5202b19d539a
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457606#pullrequestreview-3409087049
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/piped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/pi/piped/package.nix b/pkgs/by-name/pi/piped/package.nix
-index ac7d62d68ffe..02ccb21a11cd 100644
---- a/pkgs/by-name/pi/piped/package.nix
-+++ b/pkgs/by-name/pi/piped/package.nix
-@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://github.com/TeamPiped/Piped";
-     description = "Efficient and privacy-friendly YouTube frontend";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.SchweGELBin ];
-     license = lib.licenses.agpl3Plus;
-   };
- 
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
