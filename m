@@ -1,12 +1,12 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] xviewer: Switch to girepository-2.0
-Date: Sun, 02 Nov 2025 20:05:47 +0000
-Message-ID: <457894.patch.c53e5fdeb5b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] mate.eom: Switch to girepository-2.0
+Date: Sun, 02 Nov 2025 20:05:48 +0000
+Message-ID: <457894.patch.05ad337aec64@nixpkgs.nixlore.dev>
 In-Reply-To: <457894@nixpkgs.nixlore.dev>
 References: <457894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/c53e5fdeb5b3df01351fc0e9e4c717e6a5582040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/05ad337aec64924fe2b719aed3d7735c907edb4e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 See https://gitlab.gnome.org/GNOME/libpeas/-/issues/58.
 ---
- pkgs/by-name/xv/xviewer/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/desktops/mate/eom/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/xv/xviewer/package.nix b/pkgs/by-name/xv/xviewer/package.nix
-index 40f5c9275929..d4326ad4b1b0 100644
---- a/pkgs/by-name/xv/xviewer/package.nix
-+++ b/pkgs/by-name/xv/xviewer/package.nix
-@@ -65,6 +65,18 @@ stdenv.mkDerivation rec {
-     xapp
-   ];
+diff --git a/pkgs/desktops/mate/eom/default.nix b/pkgs/desktops/mate/eom/default.nix
+index 2d5fc1840b9b..e93b46a08ccb 100644
+--- a/pkgs/desktops/mate/eom/default.nix
++++ b/pkgs/desktops/mate/eom/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   gettext,
+   itstool,
+@@ -29,6 +30,14 @@ stdenv.mkDerivation rec {
+     sha256 = "mgHKsplaGoxyWMhl6uXxgu1HMMRGcq/cOgfkI+3VOrw=";
+   };
  
-+  postPatch = ''
++  patches = [
 +    # Switch to girepository-2.0
-+    substituteInPlace src/main.c \
-+      --replace-fail "#include <girepository.h>" "#include <girepository/girepository.h>" \
-+      --replace-fail "g_irepository_get_option_group" "gi_repository_get_option_group"
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/eom/raw/84b45dc6302f378926be390d39a7cca3ec4f26ea/f/libpeas1_pygobject352.patch";
++      hash = "sha256-HcwWXAnVzz5uuAz8Mljci2FA72TZJTD28qLvczXVtZU=";
++    })
++  ];
 +
-+    substituteInPlace src/xviewer-plugin-engine.c \
-+      --replace-fail "#include <girepository.h>" "#include <girepository/girepository.h>" \
-+      --replace-fail "g_irepository_get_default" "gi_repository_dup_default" \
-+      --replace-fail "g_irepository_require" "gi_repository_require"
-+  '';
-+
-   meta = with lib; {
-     description = "Generic image viewer from Linux Mint";
-     mainProgram = "xviewer";
+   nativeBuildInputs = [
+     pkg-config
+     gettext
