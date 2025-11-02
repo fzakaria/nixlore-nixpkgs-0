@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] python3Packages.bloodyad: 2.1.21 -> 2.5.0 (includes fixes to dependencies)
-Date: Sun, 02 Nov 2025 23:04:40 +0000
-Message-ID: <457902.c3478461264@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 23:04:48 +0000
+Message-ID: <457902.c3478461368@nixpkgs.nixlore.dev>
 In-Reply-To: <457902@nixpkgs.nixlore.dev>
 References: <457902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457902#issuecomment-3478461264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457902#issuecomment-3478461368
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 457902`
 Commit: `1385b3cafcf5acc6ff4b9ecec8e6e305f38dc22f`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 22 packages built:
 
