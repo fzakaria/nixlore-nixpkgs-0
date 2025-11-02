@@ -1,19 +1,34 @@
-From: "s0ssh" <s0ssh@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: rename awwpotato to da157
-Date: Sun, 02 Nov 2025 17:56:51 +0000
-Message-ID: <457713.r3408893800@nixpkgs.nixlore.dev>
-In-Reply-To: <457713@nixpkgs.nixlore.dev>
-References: <457713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fireworks-ai: 0.17.16 -> 0.19.20
+Date: Sun, 02 Nov 2025 17:57:28 +0000
+Message-ID: <457862.c3478147364@nixpkgs.nixlore.dev>
+In-Reply-To: <457862@nixpkgs.nixlore.dev>
+References: <457862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457713#pullrequestreview-3408893800
-X-GitHub-Login: s0ssh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457862#issuecomment-3478147364
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: s0ssh <s0ssh@users.noreply.github.com>
+Command: `nixpkgs-review pr 457862`
+Commit: `6c95436e45f5fb070bab4ad3a6cf66baa024f93f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.fireworks-ai
+- python312Packages.fireworks-ai.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
