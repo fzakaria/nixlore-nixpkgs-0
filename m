@@ -1,12 +1,12 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rPackages.ragg: fix build
-Date: Sun, 02 Nov 2025 22:01:09 +0000
-Message-ID: <457916.patch.9d7bcf3b9443@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rPackages.survextrap: fix build
+Date: Sun, 02 Nov 2025 22:01:10 +0000
+Message-ID: <457916.patch.d4e18c0e0037@nixpkgs.nixlore.dev>
 In-Reply-To: <457916@nixpkgs.nixlore.dev>
 References: <457916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457916/commits/9d7bcf3b9443a55f68333311fd1de2fc55609214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457916/commits/d4e18c0e0037a96450f9d0806811262a25c0732b
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 0b4ec5fc52c1..e9f7fd443a7b 100644
+index e9f7fd443a7b..4794e9d1bd27 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1464,6 +1464,7 @@ let
-         zlib.dev
-         libjpeg.dev
-         bzip2.dev
-+        libwebp
-       ]
-       ++ lib.optional stdenv.hostPlatform.isDarwin lerc.dev;
-     qqconf = [ pkgs.fftw.dev ];
+@@ -398,6 +398,7 @@ let
+     gastempt = [ self.rstantools ];
+     interactiveDisplay = [ self.BiocManager ];
+     disbayes = [ self.rstantools ];
++    survextrap = [ self.rstantools ];
+     tipsae = [ self.rstantools ];
+     TriDimRegression = [ self.rstantools ];
+     bbmix = [ self.rstantools ];
