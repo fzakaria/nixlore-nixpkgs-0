@@ -1,31 +1,19 @@
-From: "winston" <hey@winston.sh>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: don't install screenshots
-Date: Sun, 02 Nov 2025 15:52:15 +0000
-Message-ID: <457835.patch.573994db71f1@nixpkgs.nixlore.dev>
-In-Reply-To: <457835@nixpkgs.nixlore.dev>
-References: <457835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivify: 0.10.0 -> 0.11.0
+Date: Sun, 02 Nov 2025 15:52:40 +0000
+Message-ID: <457717.r3408847448@nixpkgs.nixlore.dev>
+In-Reply-To: <457717@nixpkgs.nixlore.dev>
+References: <457717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457835/commits/573994db71f1f11efe680da0ee51931bcd6b2bbc
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457717#pullrequestreview-3408847448
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removes the screenshot directory, saving 93MB, or ~85% pkg size
----
- pkgs/by-name/nu/nu_scripts/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index bc12cbaf6c8d..87791850a2e2 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -21,6 +21,7 @@ stdenvNoCC.mkDerivation {
- 
-     mkdir -p $out/share/nu_scripts
-     mv ./* $out/share/nu_scripts
-+    rm -r $out/share/nu_scripts/themes/screenshots
- 
-     runHook postInstall
-   '';
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
