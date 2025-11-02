@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Jxvrat" <Jxvrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoraise: add custom compile flags
-Date: Sun, 02 Nov 2025 10:59:13 +0000
-Message-ID: <457103.c3477865918@nixpkgs.nixlore.dev>
-In-Reply-To: <457103@nixpkgs.nixlore.dev>
-References: <457103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driftnet: 1.5.0 -> 1.6.0
+Date: Sun, 02 Nov 2025 11:04:30 +0000
+Message-ID: <457404.r3408740500@nixpkgs.nixlore.dev>
+In-Reply-To: <457404@nixpkgs.nixlore.dev>
+References: <457404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457103#issuecomment-3477865918
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457404#pullrequestreview-3408740500
+X-GitHub-Login: Jxvrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be best to only add what's needed. It's always harder to remove these flags than add them and it's hard to find the users (if any).
+Approved.
+
+Reviewed-by: Jxvrat <Jxvrat@users.noreply.github.com>
