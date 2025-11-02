@@ -1,35 +1,68 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/request-reviews: fix request-reviewers.sh
-Date: Sun, 02 Nov 2025 16:21:15 +0000
-Message-ID: <457839.patch.3da19cebc317@nixpkgs.nixlore.dev>
-In-Reply-To: <457839@nixpkgs.nixlore.dev>
-References: <457839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-language-server: 0.16.1 -> 0.17.2
+Date: Sun, 02 Nov 2025 16:23:39 +0000
+Message-ID: <457824.c3478083360@nixpkgs.nixlore.dev>
+In-Reply-To: <457824@nixpkgs.nixlore.dev>
+References: <457824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457839/commits/3da19cebc317c4428b057a7847ddda32c0d29cd3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457824#issuecomment-3478083360
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We recently moved some code around and forgot to adjust the log line
-here.
+## `nixpkgs-review` result
 
-(cherry picked from commit 008ea3df2c95416552f41029742603a36b883458)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457762`
+Commit: `325198bba9e47c9753e92339b2abeceec241b1aa`
+
 ---
- ci/request-reviews/request-reviewers.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/ci/request-reviews/request-reviewers.sh b/ci/request-reviews/request-reviewers.sh
-index b4288669db93..a7cde16eb97b 100755
---- a/ci/request-reviews/request-reviewers.sh
-+++ b/ci/request-reviews/request-reviewers.sh
-@@ -59,7 +59,7 @@ while read -r handle && [[ -n "$handle" ]]; do
-             "/orgs/$org/teams/$team/members" \
-             --jq '.[].login' > "$tmp/team-members"
-         readarray -t members < "$tmp/team-members"
--        log "Team $entry has these members: ${members[*]}"
-+        log "Team $handle has these members: ${members[*]}"
- 
-         for user in "${members[@]}"; do
-             users[${user,,}]=
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_repack
+- postgresql14Packages.pg_repack
+- postgresql15Packages.pg_repack
+- postgresql16Packages.pg_repack
+- postgresqlPackages.pg_repack (postgresql17Packages.pg_repack)
+- postgresql18Packages.pg_repack
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_repack
+- postgresql14Packages.pg_repack
+- postgresql15Packages.pg_repack
+- postgresql16Packages.pg_repack
+- postgresqlPackages.pg_repack (postgresql17Packages.pg_repack)
+- postgresql18Packages.pg_repack
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_repack
+- postgresql14Packages.pg_repack
+- postgresql15Packages.pg_repack
+- postgresql16Packages.pg_repack
+- postgresqlPackages.pg_repack (postgresql17Packages.pg_repack)
+- postgresql18Packages.pg_repack
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_repack
+- postgresql14Packages.pg_repack
+- postgresql15Packages.pg_repack
+- postgresql16Packages.pg_repack
+- postgresqlPackages.pg_repack (postgresql17Packages.pg_repack)
+- postgresql18Packages.pg_repack
