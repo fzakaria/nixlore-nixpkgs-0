@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitrise: 2.34.5 -> 2.34.6
-Date: Sun, 02 Nov 2025 11:35:36 +0000
-Message-ID: <457778.patch.38c5f68a0809@nixpkgs.nixlore.dev>
-In-Reply-To: <457778@nixpkgs.nixlore.dev>
-References: <457778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php84: 8.4.13 -> 8.4.14
+Date: Sun, 02 Nov 2025 11:35:49 +0000
+Message-ID: <457594.c3477888433@nixpkgs.nixlore.dev>
+In-Reply-To: <457594@nixpkgs.nixlore.dev>
+References: <457594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457778/commits/38c5f68a0809cc2b67907d6bc591b402b98eb15d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457594#issuecomment-3477888433
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitrise/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
-index 09139984a44e..0241eb4d667c 100644
---- a/pkgs/by-name/bi/bitrise/package.nix
-+++ b/pkgs/by-name/bi/bitrise/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule rec {
-   pname = "bitrise";
--  version = "2.34.5";
-+  version = "2.34.6";
- 
-   src = fetchFromGitHub {
-     owner = "bitrise-io";
-     repo = "bitrise";
-     rev = "v${version}";
--    hash = "sha256-QsGF5lDnY55OGdFagGJfXcq9/2P6qzmoHx64ijOkRfo=";
-+    hash = "sha256-wA+IknAOkVxTwBohw8D4suksENoWymqPJycbfx6cFYQ=";
-   };
- 
-   # many tests rely on writable $HOME/.bitrise and require network access
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-457594-to-release-25.05 origin/release-25.05
+cd .worktree/backport-457594-to-release-25.05
+git switch --create backport-457594-to-release-25.05
+git cherry-pick -x efa1a8f4f59ceefb266971ce3f06338283cbdbc7
+```
