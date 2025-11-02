@@ -1,55 +1,35 @@
-From: "f64u" <f64u@users.noreply.github.com>
+From: "Fady Adal" <2masadel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] umka-lang: init at 1.5.4
-Date: Sun, 02 Nov 2025 21:34:49 +0000
-Message-ID: <457910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add f64u
+Date: Sun, 02 Nov 2025 21:34:50 +0000
+Message-ID: <457910.patch.77e49be208ca@nixpkgs.nixlore.dev>
+In-Reply-To: <457910@nixpkgs.nixlore.dev>
+References: <457910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457910/commits/77e49be208ca28341194b103ac791979b98699ac
 X-GitHub-Login: f64u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added umka, a statically typed embeddable scripting language
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457910
-base-commit: 3e052e1b56846ec9c3d2011952c11137d7c025b6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3d75d92be980..0eee058f960a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8187,6 +8187,12 @@
+       }
+     ];
+   };
++  f64u = {
++    email = "me@fadyadal.dev";
++    github = "f64u";
++    githubId = 24705058;
++    name = "Fady Adal";
++  };
+   fab = {
+     email = "mail@fabian-affolter.ch";
+     matrix = "@fabaff:matrix.org";
