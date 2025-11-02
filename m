@@ -1,25 +1,15 @@
-From: "SakulK" <SakulK@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxflat: fix build
-Date: Sun, 02 Nov 2025 09:56:08 +0000
-Message-ID: <457500.rc2484669982@nixpkgs.nixlore.dev>
-In-Reply-To: <457500.rc2484052516@nixpkgs.nixlore.dev>
-References: <457500@nixpkgs.nixlore.dev> <457500.rc2484052516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openobserve: 0.14.7 -> 0.15.3
+Date: Sun, 02 Nov 2025 09:56:58 +0000
+Message-ID: <457421.c3477683084@nixpkgs.nixlore.dev>
+In-Reply-To: <457421@nixpkgs.nixlore.dev>
+References: <457421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457500#discussion_r2484669982
-X-GitHub-Login: SakulK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457421#issuecomment-3477683084
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/boxflat/package.nix b/pkgs/by-name/bo/boxflat/package.nix
-> @@ -49,7 +49,8 @@ python3Packages.buildPythonPackage rec {
->      substituteInPlace requirements.txt \
->          --replace-fail "psutil==6.1.0" "psutil" \
->          --replace-fail "evdev==1.7.1" "evdev" \
-> -        --replace-fail "pycairo==1.27.0" "pycairo"
-> +        --replace-fail "pycairo==1.27.0" "pycairo" \
-> +        --replace-fail "PyYAML==6.0.2" "PyYAML"
->    '';
-
-I updated the PR to use `pythonRelaxDeps` :+1:
+Diff looks good, can you run a nixpkgs-review ?
