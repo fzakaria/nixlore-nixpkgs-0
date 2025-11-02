@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Reapply "stdenv: Add CPE fields to meta"
-Date: Sat, 01 Nov 2025 13:24:56 +0000
-Message-ID: <439074.c3476375331@nixpkgs.nixlore.dev>
-In-Reply-To: <439074@nixpkgs.nixlore.dev>
-References: <439074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: 14.2.1 -> 14.3.0
+Date: Sun, 02 Nov 2025 03:45:32 +0000
+Message-ID: <439268.c3477407168@nixpkgs.nixlore.dev>
+In-Reply-To: <439268@nixpkgs.nixlore.dev>
+References: <439268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439074#issuecomment-3476375331
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439268#issuecomment-3477407168
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also very much prefer to see this land after 25.11, given how the previous attempts have gone.
+Looks good to me. Would love to have this.
