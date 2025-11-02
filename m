@@ -1,23 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] empty-epsilon: fix serious-proton build by downgrading glm
-Date: Sun, 02 Nov 2025 02:28:29 +0000
-Message-ID: <457562.rc2484104844@nixpkgs.nixlore.dev>
-In-Reply-To: <457562.rc2484048040@nixpkgs.nixlore.dev>
-References: <457562@nixpkgs.nixlore.dev> <457562.rc2484048040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder: 1.4.4 -> 1.4.6
+Date: Sun, 02 Nov 2025 02:30:35 +0000
+Message-ID: <457681.rc2484105260@nixpkgs.nixlore.dev>
+In-Reply-To: <457681.patch.63d682f13561@nixpkgs.nixlore.dev>
+References: <457681@nixpkgs.nixlore.dev> <457681.patch.63d682f13561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457562#discussion_r2484104844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457681#discussion_r2484105260
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/empty-epsilon/package.nix b/pkgs/by-name/em/empty-epsilon/package.nix
-> @@ -14,7 +14,22 @@
->  }:
+> diff --git a/pkgs/development/tools/flatpak-builder/default.nix b/pkgs/development/tools/flatpak-builder/default.nix
+> @@ -65,11 +65,12 @@ stdenv.mkDerivation (finalAttrs: {
 >  
->  let
-> -  version = {
-> +  glm' = glm.overrideAttrs (
+>      # Hardcode paths
+>      (replaceVars ./fix-paths.patch {
+> +      appstreamcli = "${appstream}/bin/appstreamcli";
+> +      bsdunzip = "${unzip}/bin/unzip";
 
-but glm is not a python package 😅
+This is part of libarchive.
