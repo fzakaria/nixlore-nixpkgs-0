@@ -1,15 +1,20 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/actual: revert 452544 and allow specifying secrets using genJqSecretsReplacementSnippet
-Date: Sun, 02 Nov 2025 17:35:14 +0000
-Message-ID: <457783.c3478133143@nixpkgs.nixlore.dev>
-In-Reply-To: <457783@nixpkgs.nixlore.dev>
-References: <457783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] go-httpbin: 2.18.3 -> 2.19.0
+Date: Sun, 02 Nov 2025 17:35:54 +0000
+Message-ID: <457855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457783#issuecomment-3478133143
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes lgtm.
+Bot-based backport to `release-25.05`, triggered by a label in #457690.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457855
+base-commit: 1b7e751db23cedcd3bf56dc5170840b8a7e752a2
