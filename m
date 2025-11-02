@@ -1,15 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbt-duckdb: init at 1.9.6
-Date: Sun, 02 Nov 2025 15:56:44 +0000
-Message-ID: <457151.c3478065170@nixpkgs.nixlore.dev>
-In-Reply-To: <457151@nixpkgs.nixlore.dev>
-References: <457151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/request-reviews: untangle owner-related bash code
+Date: Sun, 02 Nov 2025 16:08:27 +0000
+Message-ID: <457503.c3478073440@nixpkgs.nixlore.dev>
+In-Reply-To: <457503@nixpkgs.nixlore.dev>
+References: <457503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457151#issuecomment-3478065170
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457503#issuecomment-3478073440
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@x10an14 don't be so quick to approve a non-buildable package
+I see jobs failing like this currently:
+
+```
+/nix/store/2yw28m2xvw8mllrk638l99p4bk1qnbv0-request-reviews/bin/.request-reviewers.sh-wrapped: line 62: entry: unbound variable
+```
+
+Should be fixed in #457838.
