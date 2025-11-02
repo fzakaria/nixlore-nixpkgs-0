@@ -1,47 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 2.211.0 -> 2.214.0
-Date: Sun, 02 Nov 2025 14:17:07 +0000
-Message-ID: <457811.patch.fe055834a87b@nixpkgs.nixlore.dev>
-In-Reply-To: <457811@nixpkgs.nixlore.dev>
-References: <457811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.10.0 -> 0.11.3
+Date: Sun, 02 Nov 2025 14:20:15 +0000
+Message-ID: <457740.c3478000973@nixpkgs.nixlore.dev>
+In-Reply-To: <457740@nixpkgs.nixlore.dev>
+References: <457740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457811/commits/fe055834a87bb0c31edc9c0c9d5fcdb210b372fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457740#issuecomment-3478000973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR:
+- :white_check_mark: PR targets one of the allowed branches: master, staging, staging-next.
+- :white_check_mark: PR touches only files in `pkgs/by-name/`.
+- :white_check_mark: PR authored by r-ryantm or committer.
+- :white_check_mark: PR has maintainers eligible for merge.
+- :white_check_mark: taranarmo can use the merge bot.
+- :white_check_mark: taranarmo is eligible to merge changes to the touched packages.
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 5e3d2437af2f..29918109ef51 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -11,13 +11,13 @@
- 
- buildNpmPackage rec {
-   pname = "ghostfolio";
--  version = "2.211.0";
-+  version = "2.214.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = version;
--    hash = "sha256-RoIOk0MIf1IAQLPO4MwemkXqQfJuDZtYYqn+OS6IUb0=";
-+    hash = "sha256-x8GUlC1/TxA40rDQu3Ae2P5v5LFtberOQWtx5GJ7rMw=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-     '';
-   };
- 
--  npmDepsHash = "sha256-Isy32xdxWlsGflqtcDJ6/lNaCA+IRbEOP8Z/BI0uV0s=";
-+  npmDepsHash = "sha256-hHfT4gsf0D5XPY4RuQCKWNWp+iav9B75YMs70xayqtc=";
- 
-   nativeBuildInputs = [
-     prisma
+:heavy_check_mark: Enabled Auto Merge (#306934)
