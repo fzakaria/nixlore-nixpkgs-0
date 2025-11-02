@@ -1,35 +1,55 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {libbladeRF,uhd}: fix darwin-aarch64 builds
-Date: Sun, 02 Nov 2025 09:29:45 +0000
-Message-ID: <457704.rc2484398136@nixpkgs.nixlore.dev>
-In-Reply-To: <457704.patch.e2914ffd33b6@nixpkgs.nixlore.dev>
-References: <457704@nixpkgs.nixlore.dev> <457704.patch.e2914ffd33b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claude-code: 2.0.30 -> 2.0.31
+Date: Sun, 02 Nov 2025 09:30:30 +0000
+Message-ID: <457743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457704#discussion_r2484398136
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457743
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uh/uhd/package.nix b/pkgs/by-name/uh/uhd/package.nix
-> @@ -161,7 +162,10 @@ stdenv.mkDerivation (finalAttrs: {
->      # We add this unconditionally, but actually run wrapPythonPrograms only if
->      # python utilities are enabled
->      python3.pkgs.wrapPython
-> -  ];
-> +  ]
-> +  # Fix build on darwin-aarch64
-> +  ++ optionals stdenv.isDarwin [ clang_20 ];
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
-Hmm surprising. First of all, you should use `stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64`. Secondly, you should do something like this:
+## Things done
 
-```nix
-(if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then
-  llvmPackages_20.stdenv
-else
-  stdenv
-).mkDerivation
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-But, I'd defer to contact upstream about the failures you have experienced, they might have a patch that can fix the failures, and that will be a much better way to solve it.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457743
+base-commit: 27e8cfedd302e771e5c3167e100600d656de0f99
