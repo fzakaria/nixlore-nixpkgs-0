@@ -1,59 +1,86 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.botorch: 0.15.1 -> 0.16.0
-Date: Sun, 02 Nov 2025 18:00:55 +0000
-Message-ID: <457864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.gpytorch: 1.14 -> 1.14.2
+Date: Sun, 02 Nov 2025 18:00:56 +0000
+Message-ID: <457864.patch.5a9ec68e45fc@nixpkgs.nixlore.dev>
+In-Reply-To: <457864@nixpkgs.nixlore.dev>
+References: <457864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457864/commits/5a9ec68e45fca43df34235d5787f0efc7a90beab
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Diff: https://github.com/pytorch/botorch/compare/v0.15.1...v0.16.0
-Changelog: https://github.com/pytorch/botorch/blob/v0.16.0/CHANGELOG.md
-
-cc @veprbl
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/cornellius-gp/gpytorch/compare/v1.14...v1.14.2
 ---
+ .../python-modules/gpytorch/default.nix       | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457864
-base-commit: 95f18db62747ea55d01562e63b6bcd39841ec850
+diff --git a/pkgs/development/python-modules/gpytorch/default.nix b/pkgs/development/python-modules/gpytorch/default.nix
+index 08db11be0e4f..e6ac8ecadd65 100644
+--- a/pkgs/development/python-modules/gpytorch/default.nix
++++ b/pkgs/development/python-modules/gpytorch/default.nix
+@@ -2,27 +2,33 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
+   jaxtyping,
+   linear-operator,
+   mpmath,
+   scikit-learn,
+   scipy,
+-  setuptools,
+-  setuptools-scm,
+   torch,
++
++  # tests
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gpytorch";
+-  version = "1.14";
++  version = "1.14.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cornellius-gp";
+     repo = "gpytorch";
+     tag = "v${version}";
+-    hash = "sha256-whZjqAs3nyjKMzAGi+OnyBtboq0UuV8m11A4IzkWtec=";
++    hash = "sha256-yDIGiA7q4e6T7SdnO+ALcc3ezmJK964T5Nn48+NGJV8=";
+   };
+ 
+   build-system = [
+@@ -30,8 +36,6 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
+ 
+-  pythonRelaxDeps = [ "jaxtyping" ];
+-
+   dependencies = [
+     jaxtyping
+     linear-operator
+@@ -56,10 +60,12 @@ buildPythonPackage rec {
+     "test_t_matmul_matrix"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Highly efficient and modular implementation of Gaussian Processes, with GPU acceleration";
+     homepage = "https://gpytorch.ai";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ veprbl ];
++    downloadPage = "https://github.com/cornellius-gp/gpytorch";
++    changelog = "https://github.com/cornellius-gp/gpytorch/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ veprbl ];
+   };
+ }
