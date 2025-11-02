@@ -1,37 +1,55 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sfizz-ui: new package, to reflect the upstream split of sfizz
-Date: Sun, 02 Nov 2025 09:55:09 +0000
-Message-ID: <457744.c3477813011@nixpkgs.nixlore.dev>
-In-Reply-To: <457744@nixpkgs.nixlore.dev>
-References: <457744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluesky-pds: 0.4.182 -> 0.4.188
+Date: Sun, 02 Nov 2025 09:55:30 +0000
+Message-ID: <457749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457744#issuecomment-3477813011
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457749
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/bluesky-social/pds/compare/v0.4.182...v0.4.188
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 457744`
-Commit: [`91ad45c85494ef09ae1db452799f5a3525e53ac1`](https://github.com/NixOS/nixpkgs/commit/91ad45c85494ef09ae1db452799f5a3525e53ac1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91ad45c85494ef09ae1db452799f5a3525e53ac1..pull/457744/head))
-Merge: [`be62beb4afe51ef41175925552837fd73f3ea01b`](https://github.com/NixOS/nixpkgs/commit/be62beb4afe51ef41175925552837fd73f3ea01b)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/19010542212
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- sfizz-ui
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sfizz-ui
+GitHub: https://github.com/NixOS/nixpkgs/pull/457749
+base-commit: 3a3c4342e8e7e3c1f7dc39dca9ceafedcbacd99a
