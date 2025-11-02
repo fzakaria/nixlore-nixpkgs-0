@@ -1,30 +1,17 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rPackages.survextrap: fix build
-Date: Sun, 02 Nov 2025 22:01:10 +0000
-Message-ID: <457916.patch.d4e18c0e0037@nixpkgs.nixlore.dev>
-In-Reply-To: <457916@nixpkgs.nixlore.dev>
-References: <457916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cloudpathlib: 0.22.0 -> 0.23.0
+Date: Sun, 02 Nov 2025 22:03:11 +0000
+Message-ID: <457688.r3409050658@nixpkgs.nixlore.dev>
+In-Reply-To: <457688@nixpkgs.nixlore.dev>
+References: <457688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457916/commits/d4e18c0e0037a96450f9d0806811262a25c0732b
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457688#pullrequestreview-3409050658
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index e9f7fd443a7b..4794e9d1bd27 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -398,6 +398,7 @@ let
-     gastempt = [ self.rstantools ];
-     interactiveDisplay = [ self.BiocManager ];
-     disbayes = [ self.rstantools ];
-+    survextrap = [ self.rstantools ];
-     tipsae = [ self.rstantools ];
-     TriDimRegression = [ self.rstantools ];
-     bbmix = [ self.rstantools ];
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
