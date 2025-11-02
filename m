@@ -2,14 +2,14 @@ From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] various: refresh outdated nixos.org links
 Date: Sun, 02 Nov 2025 01:43:43 +0000
-Message-ID: <454790.c3477133172@nixpkgs.nixlore.dev>
+Message-ID: <454790.closed.1762047823@nixpkgs.nixlore.dev>
 In-Reply-To: <454790@nixpkgs.nixlore.dev>
 References: <454790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454790#issuecomment-3477133172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454790
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, that'd make more sense
+Closed without merging.
