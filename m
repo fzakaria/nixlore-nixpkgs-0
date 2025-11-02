@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: fix build for musl
-Date: Sun, 02 Nov 2025 23:26:30 +0000
-Message-ID: <457908.c3478485512@nixpkgs.nixlore.dev>
-In-Reply-To: <457908@nixpkgs.nixlore.dev>
-References: <457908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate-ff: drop
+Date: Sun, 02 Nov 2025 23:27:41 +0000
+Message-ID: <457684.rc2485084545@nixpkgs.nixlore.dev>
+In-Reply-To: <457684.rc2484178887@nixpkgs.nixlore.dev>
+References: <457684@nixpkgs.nixlore.dev> <457684.rc2484178887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457908#issuecomment-3478485512
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457684#discussion_r2485084545
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh. That's no good.... Looking.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+Done.
