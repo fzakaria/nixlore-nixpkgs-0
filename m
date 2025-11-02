@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
-Date: Sun, 02 Nov 2025 03:01:57 +0000
-Message-ID: <445841.c3477344516@nixpkgs.nixlore.dev>
-In-Reply-To: <445841@nixpkgs.nixlore.dev>
-References: <445841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noxdir: init at 0.9.0
+Date: Sun, 02 Nov 2025 18:41:07 +0000
+Message-ID: <445937.c3478179680@nixpkgs.nixlore.dev>
+In-Reply-To: <445937@nixpkgs.nixlore.dev>
+References: <445937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#issuecomment-3477344516
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445937#issuecomment-3478179680
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails to build.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6018
