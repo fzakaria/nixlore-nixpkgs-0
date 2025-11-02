@@ -1,27 +1,68 @@
-From: "RaHoni" <RaHoni@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jameica: 2.10.5 -> 2.12.0
-Date: Sun, 02 Nov 2025 13:55:24 +0000
-Message-ID: <457801.c3477981235@nixpkgs.nixlore.dev>
-In-Reply-To: <457801@nixpkgs.nixlore.dev>
-References: <457801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.xorgserver: 21.1.18 -> 21.1.20
+Date: Sun, 02 Nov 2025 13:55:54 +0000
+Message-ID: <457804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457801#issuecomment-3477981235
-X-GitHub-Login: RaHoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457804
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes CVE-2025-62229, CVE-2025-62230 and CVE-2025-62231.
+https://lists.x.org/archives/xorg-announce/2025-October/003635.html
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog:
+https://lists.x.org/archives/xorg-announce/2025-October/003636.html
+https://lists.x.org/archives/xorg-announce/2025-October/003638.html
 
-Command: `nixpkgs-review pr 457801`
-Commit: `246766db1c54df1be6dfbb51717898e7801049ec`
+Manually handled the upgrade, the other upgrades do not seem needed to get X.Org 21.1.20:
+```
+    xdpyinfo: 1.3.4 -> 1.4.0
+    xf86-input-mouse: 1.9.5 -> 2.0.0
+    xf86-video-amdgpu: 23.0.0 -> 25.0.0
+    xf86-video-ast: 1.2.0 -> 1.2.1
+    xf86-video-geode: 2.18.1 -> 2.18.2
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- jameica
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457804
+base-commit: 48bdc35e9ec32607a6cfd993c5f784d39a48f924
