@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bat-extras: batgrep tests fail
-Date: Sun, 02 Nov 2025 01:03:28 +0000
-Message-ID: <454391.closed.1762045408@nixpkgs.nixlore.dev>
-In-Reply-To: <454391@nixpkgs.nixlore.dev>
-References: <454391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: 7.2.2 -> 7.2.4
+Date: Sun, 02 Nov 2025 09:52:21 +0000
+Message-ID: <454467.c3477808298@nixpkgs.nixlore.dev>
+In-Reply-To: <454467@nixpkgs.nixlore.dev>
+References: <454467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454391
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454467#issuecomment-3477808298
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merging this, `virtualboxKvm` have not upgraded yet but we should not hold an upgrade with possible security implications. I have marked `virtualboxKvm` as broken in the meantime cc @parthy @blitz @tpressure as upstream maintainers.
