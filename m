@@ -1,28 +1,23 @@
-From: "myypo" <myypo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres-language-server: 0.16.1 -> 0.17.2
-Date: Sun, 02 Nov 2025 15:33:52 +0000
-Message-ID: <457824.c3478050544@nixpkgs.nixlore.dev>
-In-Reply-To: <457824@nixpkgs.nixlore.dev>
-References: <457824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] empty-epsilon: fix serious-proton build by downgrading glm
+Date: Sun, 02 Nov 2025 15:36:29 +0000
+Message-ID: <457562.rc2484871234@nixpkgs.nixlore.dev>
+In-Reply-To: <457562.rc2484048040@nixpkgs.nixlore.dev>
+References: <457562@nixpkgs.nixlore.dev> <457562.rc2484048040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457824#issuecomment-3478050544
-X-GitHub-Login: myypo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457562#discussion_r2484871234
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/em/empty-epsilon/package.nix b/pkgs/by-name/em/empty-epsilon/package.nix
+> @@ -14,7 +14,22 @@
+>  }:
+>  
+>  let
+> -  version = {
+> +  glm' = glm.overrideAttrs (
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457824`
-Commit: `94c64967fb3caa7f3f775070e2cf6bc6d81be220`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- postgres-language-server
+I didn't help that when opening the link in a new tab I end up at the sources headline 😅
