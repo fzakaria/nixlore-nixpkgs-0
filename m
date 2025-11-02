@@ -1,19 +1,20 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oink: update service options to pass secrets via file
-Date: Sun, 02 Nov 2025 15:45:59 +0000
-Message-ID: <457573.r3408845038@nixpkgs.nixlore.dev>
-In-Reply-To: <457573@nixpkgs.nixlore.dev>
-References: <457573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-25.05] ci/github-script/merge: various improvements
+Date: Sun, 02 Nov 2025 15:46:06 +0000
+Message-ID: <457832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457573#pullrequestreview-3408845038
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #457652.
 
-Thank you this is perfect 🫶 it would be cool if you could reword the commit message to something more descriptive too, like "store API keys in separate file" :ok_hand:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457832
+base-commit: c42bdd35495855190939f2425a9d4ead07d433fe
