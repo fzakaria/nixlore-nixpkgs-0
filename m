@@ -1,56 +1,59 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] electron_38: fix build with Rust 1.90.0
-Date: Sun, 02 Nov 2025 20:07:05 +0000
-Message-ID: <457894.patch.1665d3827be6@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] onetbb: 2022.2.0 -> 2022.3.0
+Date: Sun, 02 Nov 2025 20:07:06 +0000
+Message-ID: <457894.patch.046f13b4d26f@nixpkgs.nixlore.dev>
 In-Reply-To: <457894@nixpkgs.nixlore.dev>
 References: <457894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/1665d3827be62538a708b8205161980d861fdff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894/commits/046f13b4d26f24af7e6712029d26f379159641ca
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/electron/common.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/on/onetbb/package.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index dbfe917ed23d..1cc57988ff23 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -82,16 +82,14 @@ in
+diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
+index ad181f1464ca..f820dc7a80ac 100644
+--- a/pkgs/by-name/on/onetbb/package.nix
++++ b/pkgs/by-name/on/onetbb/package.nix
+@@ -12,7 +12,7 @@
  
-   patches =
-     base.patches
--    # Fix build with Rust 1.89.0
-     ++ lib.optionals (lib.versionOlder info.version "38") [
-+      # Fix build with Rust 1.89.0
-       # https://chromium-review.googlesource.com/c/chromium/src/+/6624733
-       (fetchpatch {
-         name = "Define-rust-no-alloc-shim-is-unstable-v2.patch";
-         url = "https://github.com/chromium/chromium/commit/6aae0e2353c857d98980ff677bf304288d7c58de.patch";
-         hash = "sha256-Dd38c/0hiH+PbGPJhhEFuW6kUR45A36XZqOVExoxlhM=";
-       })
--    ]
--    ++ lib.optionals (lib.versionOlder info.version "38") [
-       # Fix build with LLVM 21+
-       # https://chromium-review.googlesource.com/c/chromium/src/+/6633292
-       (fetchpatch {
-@@ -99,6 +97,15 @@ in
-         url = "https://github.com/chromium/chromium/commit/b0ff8c3b258a8816c05bdebf472dbba719d3c491.patch";
-         hash = "sha256-YIWcsCj5w0jUd7D67hsuk0ljTA/IbHwA6db3eK4ggUY=";
-       })
-+    ]
-+    ++ lib.optionals (lib.versionOlder info.version "39") [
-+      # Fix build with Rust 1.90.0
-+      # https://chromium-review.googlesource.com/c/chromium/src/+/6875644
-+      (fetchpatch {
-+        name = "Define-rust-alloc-error-handler-should-panic-v2.patch";
-+        url = "https://github.com/chromium/chromium/commit/23d818d3c7fba4658248f17fd7b8993199242aa9.patch";
-+        hash = "sha256-JVv36PgU/rr34jrhgCyf4Pp8o5j2T8fD1xBVH1avT48=";
-+      })
-     ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "onetbb";
+-  version = "2022.2.0";
++  version = "2022.3.0";
  
-   npmRoot = "third_party/node";
+   outputs = [
+     "out"
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "oneapi-src";
+     repo = "oneTBB";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ASQPAGm5e4q7imvTVWlmj5ON4fGEao1L5m2C5wF7EhI=";
++    hash = "sha256-HIHF6KHlEI4rgQ9Epe0+DmNe1y95K9iYa4V/wFnJfEU=";
+   };
+ 
+   patches = [
+@@ -39,18 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+     #
+     # <https://github.com/uxlfoundation/oneTBB/pull/1849>
+     ./fix-libtbbmalloc-dlopen.patch
+-
+-    # Only enable fcf-protection on x86 based processors
+-    # <https://github.com/uxlfoundation/oneTBB/pull/1768>
+-    # <https://github.com/uxlfoundation/oneTBB/pull/1792>
+-    (fetchpatch {
+-      url = "https://github.com/uxlfoundation/oneTBB/commit/65d46656f56200a7e89168824c4dbe4943421ff9.patch?full_index=1";
+-      hash = "sha256-hhHDuvUsWSqs7AJ5smDYUP1yYZmjV2VISBeKHcFAfG4=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/uxlfoundation/oneTBB/commit/e57411968661ab1205322ba1c84fc1cd90a306c6.patch";
+-      hash = "sha256-PFixW4lYqA5oy4LSwewvxgJbjVKJceRHnp8mgW9zBF0=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
