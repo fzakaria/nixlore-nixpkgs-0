@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/request-reviews: fix request-reviewers.sh
-Date: Sun, 02 Nov 2025 16:36:31 +0000
-Message-ID: <457839.merged.1762101391@nixpkgs.nixlore.dev>
-In-Reply-To: <457839@nixpkgs.nixlore.dev>
-References: <457839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] staging-nixos merge for 2025-11-02
+Date: Sun, 02 Nov 2025 16:36:42 +0000
+Message-ID: <457840.merged.1762101402@nixpkgs.nixlore.dev>
+In-Reply-To: <457840@nixpkgs.nixlore.dev>
+References: <457840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457839
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457840
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8352f4d7298a7d20d749382b29f613bbce14f22b.
+Merged into master as 7572e75eab3fab3bc3149bea102d3ecc41c64305.
