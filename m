@@ -1,17 +1,15 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jawiki-all-titles-in-ns0: 0-unstable-2025-10-01 -> 0-unstable-2025-11-01
-Date: Sun, 02 Nov 2025 12:33:01 +0000
-Message-ID: <457532.r3408771894@nixpkgs.nixlore.dev>
-In-Reply-To: <457532@nixpkgs.nixlore.dev>
-References: <457532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.wasmcert 2.2.0 is compatible with Coq 9.0
+Date: Sun, 02 Nov 2025 13:16:35 +0000
+Message-ID: <457407.closed.1762089395@nixpkgs.nixlore.dev>
+In-Reply-To: <457407@nixpkgs.nixlore.dev>
+References: <457407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457532#pullrequestreview-3408771894
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457407
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>
+Closed without merging.
