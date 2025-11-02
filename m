@@ -1,22 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electrum: fix building, update 4.6.0 -> 4.6.2
-Date: Sun, 02 Nov 2025 19:17:59 +0000
-Message-ID: <456881.rc2484963715@nixpkgs.nixlore.dev>
-In-Reply-To: <456881.rc2483810976@nixpkgs.nixlore.dev>
-References: <456881@nixpkgs.nixlore.dev> <456881.rc2483810976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfxreconstruct: 1.0.4 -> 1.0.4-unstable-2025-10-30
+Date: Sun, 02 Nov 2025 19:29:58 +0000
+Message-ID: <456742.rc2484968581@nixpkgs.nixlore.dev>
+In-Reply-To: <456742.rc2483702753@nixpkgs.nixlore.dev>
+References: <456742@nixpkgs.nixlore.dev> <456742.rc2483702753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456881#discussion_r2484963715
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456742#discussion_r2484968581
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-> @@ -108,6 +128,7 @@ python3.pkgs.buildPythonApplication rec {
->  
->    # avoid homeless-shelter error in tests
->    preCheck = ''
-> +    export PYTHONPATH=${python3.pkgs.protobuf}/${python3.sitePackages}:$PYTHONPATH
+> diff --git a/pkgs/by-name/gf/gfxreconstruct/package.nix b/pkgs/by-name/gf/gfxreconstruct/package.nix
 
-Is this line then still required? I hoped not.
+Thanks for the reference!
+I meant to write 2025-10-**2**9, not 09 😅
+Anyway, updated to 2025-10-30 now.
+If I interpret the versioning guidelines correctly, it should contain the last released version, which would be 1.0.4, so I renamed it to `1.0.4-unstable-2025-10-30`.
