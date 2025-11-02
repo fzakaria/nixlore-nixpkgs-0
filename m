@@ -1,19 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.10.6 -> 0.11.1
-Date: Sun, 02 Nov 2025 18:15:38 +0000
-Message-ID: <457866.r3408906312@nixpkgs.nixlore.dev>
-In-Reply-To: <457866@nixpkgs.nixlore.dev>
-References: <457866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] workflows/bot: allow maintainers to merge backports
+Date: Sun, 02 Nov 2025 18:15:52 +0000
+Message-ID: <457869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457866#pullrequestreview-3408906312
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457869
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #451324.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457869
+base-commit: 1b7e751db23cedcd3bf56dc5170840b8a7e752a2
