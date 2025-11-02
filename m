@@ -1,19 +1,15 @@
-From: "jetpham" <jetpham@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
-Date: Sun, 02 Nov 2025 23:02:25 +0000
-Message-ID: <456882.c3478459271@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 23:32:29 +0000
+Message-ID: <456882.c3478489114@nixpkgs.nixlore.dev>
 In-Reply-To: <456882@nixpkgs.nixlore.dev>
 References: <456882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3478459271
-X-GitHub-Login: jetpham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3478489114
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works on x86 64 on my laptop <3
-
-We can update the derivation after the link is fixed. As of now it's still broken.
-
-I've read through the https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-opened-a-pr-how-do-i-get-it-merged section. It seems like all that I have to do now is to wait for the approval of @Prince213 and have some patience. @daniel-fahey does that sound about right?
+The patience bit sounds right, but Prince213 isn't in https://github.com/orgs/NixOS/teams/nixpkgs-committers (yet)
