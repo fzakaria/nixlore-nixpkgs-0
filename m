@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: 0.19.4 -> 0.19.5
-Date: Sun, 02 Nov 2025 01:08:06 +0000
-Message-ID: <453587.merged.1762045686@nixpkgs.nixlore.dev>
-In-Reply-To: <453587@nixpkgs.nixlore.dev>
-References: <453587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastmail-desktop: 1.0.0 -> 1.0.3, add linux support
+Date: Sun, 02 Nov 2025 07:02:26 +0000
+Message-ID: <453579.r3408184806@nixpkgs.nixlore.dev>
+In-Reply-To: <453579@nixpkgs.nixlore.dev>
+References: <453579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453587
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453579#pullrequestreview-3408184806
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bc291770f4ac88224e6c211d341899a00fee472.
+Approved.
+
+lgtm, builds and works
+
+Reviewed-by: eetwas <eetwas@users.noreply.github.com>
