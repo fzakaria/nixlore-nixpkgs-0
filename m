@@ -1,29 +1,45 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/github-script/merge: various improvements
-Date: Sun, 02 Nov 2025 16:35:42 +0000
-Message-ID: <457652.rc2484896546@nixpkgs.nixlore.dev>
-In-Reply-To: <457652.rc2484895246@nixpkgs.nixlore.dev>
-References: <457652@nixpkgs.nixlore.dev> <457652.rc2484895246@nixpkgs.nixlore.dev>
+Subject: CI: Reviewers / request job failed, complaining about an unbound variable
+Date: Sun, 02 Nov 2025 16:36:01 +0000
+Message-ID: <457845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457652#discussion_r2484896546
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457845
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -45,19 +27,39 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
-> [...]
-> -    'PR authored by r-ryantm or committer.':
-> -      pull_request.user.login === 'r-ryantm' ||
-> -      (await committers).has(pull_request.user.id),
-> -    'PR has maintainers eligible for merge.': eligible.size > 0,
-> +    'PR touches only packages in `pkgs/by-name/`.': allByName,
-> +    'PR is at least one of:': {
-> +      'Authored by a committer.': committers.has(pull_request.user.id),
-> +      'Created by r-ryantm.': pull_request.user.login === 'r-ryantm',
+## Description
 
-I personally feel like "authoring" is a bit more creative work. But r-ryantm is not creative, as long as we don't let it do AI-updates ;)
+Partial log;
+```
+Run # maintainers.json contains GitHub IDs. Look up handles to request reviews from.
+  # maintainers.json contains GitHub IDs. Look up handles to request reviews from.
+  # There appears to be no API to request reviews based on GitHub IDs
+  jq -r 'keys[]' comparison/maintainers.json \
+    | while read -r id; do gh api /user/"$id" --jq .login; done \
+    | cat comparison/owners.txt - \
+    | GH_TOKEN="$APP_GH_TOKEN" result/bin/request-reviewers.sh "$REPOSITORY" "$NUMBER" "$AUTHOR"
+  shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+  env:
+    TMPDIR: /home/runner/work/_temp
+    NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+    NIX_SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+    GH_TOKEN: ***
+    APP_GH_TOKEN: ***
+    REPOSITORY: NixOS/nixpkgs
+    NUMBER: 455805
+    AUTHOR: ShamrockLee
+    DRY_MODE: 1
+/nix/store/2yw28m2xvw8mllrk638l99p4bk1qnbv0-request-reviews/bin/.request-reviewers.sh-wrapped: line 62: entry: unbound variable
+Error: Process completed with exit code 1.
+```
 
-Could we use "created" for committers, too? Maybe. I just didn't want to use authored for r-ryantm.
+Job link: https://github.com/NixOS/nixpkgs/actions/runs/19014772177/job/54301161727?pr=455805#logs
+
+Cc:
+@NixOS/nixpkgs-ci
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/457845
