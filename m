@@ -1,15 +1,15 @@
-From: "lgehr" <lgehr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud gpoddersync: Fails to build because pkg url 404's
-Date: Sun, 02 Nov 2025 16:11:55 +0000
-Message-ID: <457582.c3478075819@nixpkgs.nixlore.dev>
-In-Reply-To: <457582@nixpkgs.nixlore.dev>
-References: <457582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivify: 0.10.0 -> 0.11.0
+Date: Sun, 02 Nov 2025 16:20:08 +0000
+Message-ID: <457717.merged.1762100408@nixpkgs.nixlore.dev>
+In-Reply-To: <457717@nixpkgs.nixlore.dev>
+References: <457717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457582#issuecomment-3478075819
-X-GitHub-Login: lgehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457717
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to backport #457777 since this is still an issue on 25.05?
+Merged into master as 70613e8543eef487d9f5ac73b498de40538ffd1e.
