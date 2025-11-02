@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtail: 3.2.22 -> 3.2.23
-Date: Sun, 02 Nov 2025 14:52:42 +0000
-Message-ID: <457819.patch.c75f59dd0e77@nixpkgs.nixlore.dev>
-In-Reply-To: <457819@nixpkgs.nixlore.dev>
-References: <457819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.25 -> 1.0.35 (built from source)
+Date: Sun, 02 Nov 2025 14:53:45 +0000
+Message-ID: <457816.c3478022253@nixpkgs.nixlore.dev>
+In-Reply-To: <457816@nixpkgs.nixlore.dev>
+References: <457816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457819/commits/c75f59dd0e77e0a8e36cb08e18bcc105f9767857
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457816#issuecomment-3478022253
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mtail/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mt/mtail/package.nix b/pkgs/by-name/mt/mtail/package.nix
-index 0da601f9c892..478271d5be33 100644
---- a/pkgs/by-name/mt/mtail/package.nix
-+++ b/pkgs/by-name/mt/mtail/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "mtail";
--  version = "3.2.22";
-+  version = "3.2.23";
- 
-   src = fetchFromGitHub {
-     owner = "jaqx0r";
-     repo = "mtail";
-     rev = "v${version}";
--    hash = "sha256-Cy5eXv1ccLdCZJUR0Qk0O+YMW5K+yYOeJ0B0dgvTCWo=";
-+    hash = "sha256-UxEqPCQDtdVQXPgAOhzUMwXC8NWTSsHDrVLIUzfz5OA=";
-   };
- 
--  vendorHash = "sha256-CABKXYhW6wxac/VNqmm+3tHR0MtjpN7ZGNTiZhlgrHM=";
-+  vendorHash = "sha256-uT0waytDtFavvf6v4lmMAjiX8Dd7GRx54k8L/pOjWNc=";
- 
-   nativeBuildInputs = [
-     gotools # goyacc
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 457816`
+Commit: [`2cbd945b39532fd1d5ce1b9314dae12bfbae75a1`](https://github.com/NixOS/nixpkgs/commit/2cbd945b39532fd1d5ce1b9314dae12bfbae75a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2cbd945b39532fd1d5ce1b9314dae12bfbae75a1..pull/457816/head))
+Merge: [`e80864a436c29c3326580c8c55c871d4b5733916`](https://github.com/NixOS/nixpkgs/commit/e80864a436c29c3326580c8c55c871d4b5733916)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19013849815
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
