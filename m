@@ -1,24 +1,25 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbt-duckdb: init at 1.9.6
-Date: Sun, 02 Nov 2025 02:08:59 +0000
-Message-ID: <457151.c3477147937@nixpkgs.nixlore.dev>
-In-Reply-To: <457151@nixpkgs.nixlore.dev>
-References: <457151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxflat: fix build
+Date: Sun, 02 Nov 2025 02:13:39 +0000
+Message-ID: <457500.rc2484099878@nixpkgs.nixlore.dev>
+In-Reply-To: <457500.rc2484052516@nixpkgs.nixlore.dev>
+References: <457500@nixpkgs.nixlore.dev> <457500.rc2484052516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457151#issuecomment-3477147937
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457500#discussion_r2484099878
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!tip]
-> ***Do not close*** the pr!
+> diff --git a/pkgs/by-name/bo/boxflat/package.nix b/pkgs/by-name/bo/boxflat/package.nix
+> @@ -49,7 +49,8 @@ python3Packages.buildPythonPackage rec {
+>      substituteInPlace requirements.txt \
+>          --replace-fail "psutil==6.1.0" "psutil" \
+>          --replace-fail "evdev==1.7.1" "evdev" \
+> -        --replace-fail "pycairo==1.27.0" "pycairo"
+> +        --replace-fail "pycairo==1.27.0" "pycairo" \
+> +        --replace-fail "PyYAML==6.0.2" "PyYAML"
+>    '';
 
-Instead, switch to your branch, `git reset --hard c03aefac1a921e88551b75a4b6f6548884eabbd9` (it's the latest rev that I've reviewed, must still be present in your local fork) and **_only then_** `git push --force`
-
-Tips for the future: 
-1. DO NOT rebase master onto your branch (`git rebase feature master`)
-2. DO NOT merge any branches into yours, it should remain linear and arise right from the branch you're targetting (`master` in this case)
-
-Instead do (for both) `git rebase master feature`
+No it about 3 years old: https://github.com/NixOS/nixpkgs/commit/e19019fe327a7a9cd8539cfda2381bc2cc59ff75
