@@ -1,16 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gxmatcheq: fix build
-Date: Sun, 02 Nov 2025 21:15:37 +0000
-Message-ID: <455874.c3478361381@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 21:35:43 +0000
+Message-ID: <455874.r3388825997@nixpkgs.nixlore.dev>
 In-Reply-To: <455874@nixpkgs.nixlore.dev>
 References: <455874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455874#issuecomment-3478361381
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455874#pullrequestreview-3388825997
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joostn Could you review and optionally approve this?
-(I was not able to request a review from you through the regular method)
+Changes requested.
