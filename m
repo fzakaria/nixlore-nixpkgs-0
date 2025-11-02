@@ -1,22 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/bot: allow maintainers to merge backports
-Date: Sat, 01 Nov 2025 23:30:07 +0000
-Message-ID: <451324.c3476958723@nixpkgs.nixlore.dev>
-In-Reply-To: <451324@nixpkgs.nixlore.dev>
-References: <451324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
+Date: Sun, 02 Nov 2025 00:57:35 +0000
+Message-ID: <451447.rc2484034432@nixpkgs.nixlore.dev>
+In-Reply-To: <451447.rc2483854176@nixpkgs.nixlore.dev>
+References: <451447@nixpkgs.nixlore.dev> <451447.rc2483854176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451324#issuecomment-3476958723
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#discussion_r2484034432
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at:
+> diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
+> @@ -55,6 +57,5 @@ buildPecl rec {
+>        bsd3
+>      ];
+>      teams = [ lib.teams.php ];
+> -    broken = lib.versionAtLeast php.version "8.4";
 
-> Sounds good to me. Ideally we could have a different github app token that is only used for backports so that we can those pull requests apart from other pull requests that might created in the future.
-> -- https://github.com/NixOS/nixpkgs-merge-bot/issues/196#issuecomment-3020375664
-
-@Mic92 was _also_ working on the assumption that it is better to explicitly limit this scope to just backports.
-
-On reflection, I agree we should check that `head_ref` matches `backport-*`. One less thing to have in the back of our minds when reviewing future changes.
+No, and I didn't implement the "combine all builds for a package across all versions" logic for PHP. Removed.
