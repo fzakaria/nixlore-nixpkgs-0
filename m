@@ -1,15 +1,22 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "kuglimon" <kuglimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mani: 0.31.0 -> 0.31.1
-Date: Mon, 03 Nov 2025 20:45:17 +0000
-Message-ID: <458232.c3482531500@nixpkgs.nixlore.dev>
-In-Reply-To: <458232@nixpkgs.nixlore.dev>
-References: <458232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-path-of-building: add X11 support
+Date: Mon, 03 Nov 2025 20:45:54 +0000
+Message-ID: <458236.rc2487808088@nixpkgs.nixlore.dev>
+In-Reply-To: <458236.patch.c74efd2ba0ac@nixpkgs.nixlore.dev>
+References: <458236@nixpkgs.nixlore.dev> <458236.patch.c74efd2ba0ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458232#issuecomment-3482531500
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458236#discussion_r2487808088
+X-GitHub-Login: kuglimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/ru/rusty-path-of-building/package.nix b/pkgs/by-name/ru/rusty-path-of-building/package.nix
+> @@ -12,9 +12,22 @@
+>    zlib,
+>    libxkbcommon,
+>    vulkan-loader,
+> +  x11Support ? true,
+
+Whops. Was supposed to leave this off by default and wayland on.
