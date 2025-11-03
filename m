@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextvi: init at 2.1
-Date: Mon, 03 Nov 2025 14:52:09 +0000
-Message-ID: <457879.rc2486760010@nixpkgs.nixlore.dev>
-In-Reply-To: <457879.rc2486367602@nixpkgs.nixlore.dev>
-References: <457879@nixpkgs.nixlore.dev> <457879.rc2486367602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] python3Packages.curl-cffi:fix race condition that causes intermittent crash after pytest ends
+Date: Mon, 03 Nov 2025 14:55:32 +0000
+Message-ID: <457592.c3480970384@nixpkgs.nixlore.dev>
+In-Reply-To: <457592@nixpkgs.nixlore.dev>
+References: <457592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457879#discussion_r2486760010
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457592#issuecomment-3480970384
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nextvi/package.nix b/pkgs/by-name/ne/nextvi/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    PREFIX=$out sh ./cbuild.sh install
-> +    mv $out/bin/{vi,nextvi}
-> +    installManPage --name nextvi.1 vi.1
-
-nixpkgs-review is fine a well, please double check.
+Is this really the correct fix? the `conftest.py` doesn't contain any unit tests, but only helper functions. The log file you mentioned, has a coredump in it, so that seems like the most probable failure cause
