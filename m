@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.equinix_equinix: 4.4.0 -> 4.7.0
-Date: Mon, 03 Nov 2025 16:02:53 +0000
-Message-ID: <458143.patch.3623c661c1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <458143@nixpkgs.nixlore.dev>
-References: <458143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _3llo: migrate to by-name
+Date: Mon, 03 Nov 2025 16:03:21 +0000
+Message-ID: <458139.c3481279773@nixpkgs.nixlore.dev>
+In-Reply-To: <458139@nixpkgs.nixlore.dev>
+References: <458139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458143/commits/3623c661c1ddbf19dbdceee4877b801e91ef29af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458139#issuecomment-3481279773
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 55dbaed3f1c9..18517db031cd 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -363,13 +363,13 @@
-     "vendorHash": "sha256-Q3H/6mpkWn1Gw0NRMtKtkBRGHjPJZGBFdGwfalyQ4Z0="
-   },
-   "equinix_equinix": {
--    "hash": "sha256-QO0XcYXfRNRpyEMxS0c80e3lr0Zf4j+6feb8hu5NPq0=",
-+    "hash": "sha256-WjJxZzrsyHHjsVK4pZf3ByTcFBXbIlw7JiMp9uMv19I=",
-     "homepage": "https://registry.terraform.io/providers/equinix/equinix",
-     "owner": "equinix",
-     "repo": "terraform-provider-equinix",
--    "rev": "v4.4.0",
-+    "rev": "v4.7.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-LuOymPvWBQs29fghb7uDW6PSAibMmC9igdLMpuhf2vw="
-+    "vendorHash": "sha256-GEdgHY2cIiXxeIYev7zbGd4c+IyZZfeZtSj9Z/gG6E4="
-   },
-   "exoscale_exoscale": {
-     "hash": "sha256-w7OI4cieF5RtClKUrlnOTE0HSmI1lZ8X+hqMJpzQENo=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458139`
+Commit: [`4af54f44911da97ba156aca3d25f771ee48fe16e`](https://github.com/NixOS/nixpkgs/commit/4af54f44911da97ba156aca3d25f771ee48fe16e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4af54f44911da97ba156aca3d25f771ee48fe16e..pull/458139/head))
+Merge: [`8618f09f5d185068893b6ea03c444cb53089e421`](https://github.com/NixOS/nixpkgs/commit/8618f09f5d185068893b6ea03c444cb53089e421)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19040607130
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
