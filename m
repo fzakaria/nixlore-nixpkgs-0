@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.biopython: 1.85 -> 1.86
-Date: Mon, 03 Nov 2025 12:27:22 +0000
-Message-ID: <458089.patch.88dfb6e14595@nixpkgs.nixlore.dev>
-In-Reply-To: <458089@nixpkgs.nixlore.dev>
-References: <458089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] botan3: fix static build
+Date: Mon, 03 Nov 2025 12:29:26 +0000
+Message-ID: <458084.rc2486322699@nixpkgs.nixlore.dev>
+In-Reply-To: <458084@nixpkgs.nixlore.dev>
+References: <458084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458089/commits/88dfb6e14595db2dc71c7e76abe6ef3225fe7ac9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458084#discussion_r2486322699
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/biopython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6976,6 +6975,10 @@ with pkgs;
+>  
+>    boost = boost187;
+>  
+> +  botan3 = callPackage ../by-name/bo/botan3/package.nix {
+> +    # botan3 only sensibly works with libcxxStdenv when building static binaries
+> +    stdenv = if stdenv.hostPlatform.isStatic then libcxxStdenv else stdenv;
+> +  };
 
-diff --git a/pkgs/development/python-modules/biopython/default.nix b/pkgs/development/python-modules/biopython/default.nix
-index e4fbe51cbb5d..2a72687c2456 100644
---- a/pkgs/development/python-modules/biopython/default.nix
-+++ b/pkgs/development/python-modules/biopython/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "biopython";
--  version = "1.85";
-+  version = "1.86";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Xa+rdAWd5OePSfa1aE7drm585G8Jz6BZwdEznoseoKY=";
-+    hash = "sha256-k6ULWGpNLOxoqy+Z0D71g8V2HY+6VTXLjoHaeB0Nkv8=";
-   };
- 
-   build-system = [ setuptools ];
+Is the reproducer to confirm that a move to by-name of this works, just to build `pkgsStatic.botan3` or something else?
+
+This override is currently still OK, but I have a PR (#453948) open to get rid of them and move them into the by-name file as well - so I need to be sure to know what to look out for. It would be great to have the exact reproducer in a code comment here.
