@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: drop figsoda
-Date: Mon, 03 Nov 2025 07:49:47 +0000
-Message-ID: <455942.merged.1762156187@nixpkgs.nixlore.dev>
-In-Reply-To: <455942@nixpkgs.nixlore.dev>
-References: <455942@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wayqt (indirect qtgreet)
+Date: Mon, 03 Nov 2025 08:15:10 +0000
+Message-ID: <455827.c3479360336@nixpkgs.nixlore.dev>
+In-Reply-To: <455827@nixpkgs.nixlore.dev>
+References: <455827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455942
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455827#issuecomment-3479360336
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42d395e048a7dfd4aa2380a6f3890983516bfedd.
+The failure is due to wayqt not building with Qt 6.10. Upstream has fixed this in the following commit:
+https://gitlab.com/desktop-frameworks/wayqt/-/commit/ffa8207b1cc07abc23957b17ba965e0bd76e7d98
