@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-redis-exporter: 1.79.0 -> 1.80.0
-Date: Mon, 03 Nov 2025 09:12:50 +0000
-Message-ID: <458040.patch.0c6c835e2cd7@nixpkgs.nixlore.dev>
-In-Reply-To: <458040@nixpkgs.nixlore.dev>
-References: <458040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quill-log: 10.1.0 -> 10.2.0
+Date: Mon, 03 Nov 2025 09:12:51 +0000
+Message-ID: <457865.merged.1762161171@nixpkgs.nixlore.dev>
+In-Reply-To: <457865@nixpkgs.nixlore.dev>
+References: <457865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458040/commits/0c6c835e2cd7c0762efaa5648e56a6da5f242581
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457865
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/redis-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-index 05fd38f19f8c..628171355276 100644
---- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "redis_exporter";
--  version = "1.79.0";
-+  version = "1.80.0";
- 
-   src = fetchFromGitHub {
-     owner = "oliver006";
-     repo = "redis_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-ol2SbjP25h0BWKLTSIHQz2pZWUenXUf69Rq1SYhDgcI=";
-+    sha256 = "sha256-52MOgevF5UtyP6c+lsStNeF7/Z1H2jcIYqSzq5mhdpA=";
-   };
- 
-   vendorHash = "sha256-MkwkwfH7/hqJ89soHOGeR8iznXoNb/5Rbyg6tqcEhOg=";
+Merged into master as 4fdcf73b31b29c3c01bb1034863b1e77dbf95a0e.
