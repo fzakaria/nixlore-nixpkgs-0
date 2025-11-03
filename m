@@ -1,79 +1,28 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgit: init at 0.0.11
-Date: Mon, 03 Nov 2025 01:36:51 +0000
-Message-ID: <457959.patch.e5289ddbe080@nixpkgs.nixlore.dev>
-In-Reply-To: <457959@nixpkgs.nixlore.dev>
-References: <457959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kagen: 1.2.0 -> 1.2.1
+Date: Mon, 03 Nov 2025 01:37:33 +0000
+Message-ID: <457771.c3478654002@nixpkgs.nixlore.dev>
+In-Reply-To: <457771@nixpkgs.nixlore.dev>
+References: <457771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457959/commits/e5289ddbe0807945885eb5f8b956851057cd24e9
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457771#issuecomment-3478654002
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pk/pkgit/lock.json   | 16 ++++++++++++++++
- pkgs/by-name/pk/pkgit/package.nix | 30 ++++++++++++++++++++++++++++++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/pk/pkgit/lock.json
- create mode 100644 pkgs/by-name/pk/pkgit/package.nix
+@qbisi wants to merge this PR.
 
-diff --git a/pkgs/by-name/pk/pkgit/lock.json b/pkgs/by-name/pk/pkgit/lock.json
-new file mode 100644
-index 000000000000..c8088905d81b
---- /dev/null
-+++ b/pkgs/by-name/pk/pkgit/lock.json
-@@ -0,0 +1,16 @@
-+{
-+  "depends": [
-+    {
-+      "method": "fetchzip",
-+      "path": "/nix/store/xvqx70fl7697g5rd00ch51baxrymkqxd-source",
-+      "rev": "d297f5a81be2472905d367aa675dcbbca6e7a5d2",
-+      "sha256": "0dax2bfzwygx4142qywib9n4z3h3cvvr5dy2h3jy35iizg16iqka",
-+      "url": "https://github.com/NimParsers/parsetoml/archive/d297f5a81be2472905d367aa675dcbbca6e7a5d2.tar.gz",
-+      "ref": "v0.7.2",
-+      "packages": [
-+        "parsetoml"
-+      ],
-+      "srcDir": "src"
-+    }
-+  ]
-+}
-diff --git a/pkgs/by-name/pk/pkgit/package.nix b/pkgs/by-name/pk/pkgit/package.nix
-new file mode 100644
-index 000000000000..d21fe6b0c68d
---- /dev/null
-+++ b/pkgs/by-name/pk/pkgit/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildNimPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildNimPackage (finalAttrs: {
-+  pname = "pkgit";
-+  version = "0.0.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "dacctal";
-+    repo = "pkgit";
-+    tag = finalAttrs.version;
-+    hash = "sha256-k9egbZD7V2EdIQRTJ8kVic7pNvAvIln5O+ke1lciCT8=";
-+  };
-+
-+  lockFile = ./lock.json;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Compile & install packages directly from the git repository";
-+    homepage = "https://github.com/dacctal/pkgit";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "pkgit";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Authored by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Created by r-ryantm.
+- :white_check_mark: qbisi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qbisi is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
