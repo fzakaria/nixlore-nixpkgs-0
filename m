@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.internetarchive: 5.7.0 -> 5.7.1
-Date: Mon, 03 Nov 2025 00:39:45 +0000
-Message-ID: <457947.patch.53279b42b069@nixpkgs.nixlore.dev>
-In-Reply-To: <457947@nixpkgs.nixlore.dev>
-References: <457947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar: 2.22.1 -> 2.23.0
+Date: Mon, 03 Nov 2025 00:40:48 +0000
+Message-ID: <457857.merged.1762130448@nixpkgs.nixlore.dev>
+In-Reply-To: <457857@nixpkgs.nixlore.dev>
+References: <457857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457947/commits/53279b42b069cee1418b3aaa13dcb3332b5e63df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457857
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/internetarchive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
-index bb4056a524df..0d5fb116b2a5 100644
---- a/pkgs/development/python-modules/internetarchive/default.nix
-+++ b/pkgs/development/python-modules/internetarchive/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "internetarchive";
--  version = "5.7.0";
-+  version = "5.7.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "jjjake";
-     repo = "internetarchive";
-     tag = "v${version}";
--    hash = "sha256-3llzEZFMtyAUemNZ1QH+uYezGf0tioNyTXzLiml7Ric=";
-+    hash = "sha256-SNzscVFFuvRyG976lWtktPobcIvfQgk4tAQ8+NXu4yw=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as 3d74d4e2399cf8e8ec13eb4cdefef747f608231f.
