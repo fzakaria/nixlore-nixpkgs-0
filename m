@@ -1,15 +1,19 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlint: 3.6.7 -> 3.6.8
-Date: Mon, 03 Nov 2025 00:53:46 +0000
-Message-ID: <457873.merged.1762131226@nixpkgs.nixlore.dev>
-In-Reply-To: <457873@nixpkgs.nixlore.dev>
-References: <457873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate-ff: drop
+Date: Mon, 03 Nov 2025 00:54:16 +0000
+Message-ID: <457684.r3409181068@nixpkgs.nixlore.dev>
+In-Reply-To: <457684@nixpkgs.nixlore.dev>
+References: <457684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457873
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457684#pullrequestreview-3409181068
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31dfe5fb3f12988f344a7c4cc85b731cf4d7ada6.
+Approved.
+
+Thank you! ^^
+
+Reviewed-by: MultisampledNight <MultisampledNight@users.noreply.github.com>
