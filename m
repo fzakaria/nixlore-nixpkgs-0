@@ -1,15 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: patch `tail` printing too few lines
-Date: Mon, 03 Nov 2025 08:34:59 +0000
-Message-ID: <457547.c3479416028@nixpkgs.nixlore.dev>
-In-Reply-To: <457547@nixpkgs.nixlore.dev>
-References: <457547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.20 -> 2025.21
+Date: Mon, 03 Nov 2025 08:44:07 +0000
+Message-ID: <457492.c3479453028@nixpkgs.nixlore.dev>
+In-Reply-To: <457492@nixpkgs.nixlore.dev>
+References: <457492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457547#issuecomment-3479416028
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457492#issuecomment-3479453028
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `tail` bug does seem pretty bad to me. Even just an argumentless invocation can sporadically print 9, or 2, or 0 lines when it should print 10, just testing on random files in my home directory.
+That's very odd because the cmake configs produced by `unordered_dense` definitely list the include path.
