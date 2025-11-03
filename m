@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: fix build
-Date: Mon, 03 Nov 2025 11:35:10 +0000
-Message-ID: <457872.c3480076431@nixpkgs.nixlore.dev>
-In-Reply-To: <457872@nixpkgs.nixlore.dev>
-References: <457872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.25 -> 1.0.35 (built from source)
+Date: Mon, 03 Nov 2025 11:35:50 +0000
+Message-ID: <457816.rc2486175775@nixpkgs.nixlore.dev>
+In-Reply-To: <457816.rc2485979873@nixpkgs.nixlore.dev>
+References: <457816@nixpkgs.nixlore.dev> <457816.rc2485979873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457872#issuecomment-3480076431
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457816#discussion_r2486175775
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> will also check if a upstream fix is possible with @yrashk
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -1,98 +1,173 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "sst";
+> +    repo = "opencode";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-2iZOw6oOrmzIKWdCe+nLjpWtRyS4YDmafjfALwWgYtE=";
+> +  };
+> +
+> +  src-with-node_modules = stdenvNoCC.mkDerivation {
 
-Yes. that would be best. It should be simple to do, I hope.
+I have to go now. I'll work later on it.
