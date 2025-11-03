@@ -1,53 +1,79 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgit: init at 0.0.11
-Date: Mon, 03 Nov 2025 01:36:50 +0000
-Message-ID: <457959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgit: init at 0.0.11
+Date: Mon, 03 Nov 2025 01:36:51 +0000
+Message-ID: <457959.patch.e5289ddbe080@nixpkgs.nixlore.dev>
+In-Reply-To: <457959@nixpkgs.nixlore.dev>
+References: <457959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457959/commits/e5289ddbe0807945885eb5f8b956851057cd24e9
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pk/pkgit/lock.json   | 16 ++++++++++++++++
+ pkgs/by-name/pk/pkgit/package.nix | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/pk/pkgit/lock.json
+ create mode 100644 pkgs/by-name/pk/pkgit/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457959
-base-commit: f872a3673aa87b2fb0e7086c3ebf21b12e41bff8
+diff --git a/pkgs/by-name/pk/pkgit/lock.json b/pkgs/by-name/pk/pkgit/lock.json
+new file mode 100644
+index 000000000000..c8088905d81b
+--- /dev/null
++++ b/pkgs/by-name/pk/pkgit/lock.json
+@@ -0,0 +1,16 @@
++{
++  "depends": [
++    {
++      "method": "fetchzip",
++      "path": "/nix/store/xvqx70fl7697g5rd00ch51baxrymkqxd-source",
++      "rev": "d297f5a81be2472905d367aa675dcbbca6e7a5d2",
++      "sha256": "0dax2bfzwygx4142qywib9n4z3h3cvvr5dy2h3jy35iizg16iqka",
++      "url": "https://github.com/NimParsers/parsetoml/archive/d297f5a81be2472905d367aa675dcbbca6e7a5d2.tar.gz",
++      "ref": "v0.7.2",
++      "packages": [
++        "parsetoml"
++      ],
++      "srcDir": "src"
++    }
++  ]
++}
+diff --git a/pkgs/by-name/pk/pkgit/package.nix b/pkgs/by-name/pk/pkgit/package.nix
+new file mode 100644
+index 000000000000..d21fe6b0c68d
+--- /dev/null
++++ b/pkgs/by-name/pk/pkgit/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  buildNimPackage,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildNimPackage (finalAttrs: {
++  pname = "pkgit";
++  version = "0.0.11";
++
++  src = fetchFromGitHub {
++    owner = "dacctal";
++    repo = "pkgit";
++    tag = finalAttrs.version;
++    hash = "sha256-k9egbZD7V2EdIQRTJ8kVic7pNvAvIln5O+ke1lciCT8=";
++  };
++
++  lockFile = ./lock.json;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Compile & install packages directly from the git repository";
++    homepage = "https://github.com/dacctal/pkgit";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "pkgit";
++  };
++})
