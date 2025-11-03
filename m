@@ -1,27 +1,17 @@
-From: "philippschuetz" <philippschuetz@users.noreply.github.com>
+From: "simon-wg" <simon-wg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kobweb-cli: init at 0.9.21
-Date: Mon, 03 Nov 2025 18:48:35 +0000
-Message-ID: <452229.rc2487518825@nixpkgs.nixlore.dev>
-In-Reply-To: <452229.rc2487408902@nixpkgs.nixlore.dev>
-References: <452229@nixpkgs.nixlore.dev> <452229.rc2487408902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monaspace: refactor variants into separate packages
+Date: Mon, 03 Nov 2025 18:50:04 +0000
+Message-ID: <452315.c3482015557@nixpkgs.nixlore.dev>
+In-Reply-To: <452315@nixpkgs.nixlore.dev>
+References: <452315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452229#discussion_r2487518825
-X-GitHub-Login: philippschuetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452315#issuecomment-3482015557
+X-GitHub-Login: simon-wg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kobweb-cli/package.nix b/pkgs/by-name/ko/kobweb-cli/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    mkdir -p $out/lib
-> +    cp -r kobweb/build/scriptsShadow/* $out/bin
-> +    cp -r kobweb/build/libs/* $out/lib
-> +    chmod +x $out/bin/kobweb
-> +    wrapProgram $out/bin/kobweb \
-> +      --prefix PATH : ${jdk11}/bin
-> +  '';
-> +
+Yeah you're right on the hashes, must've been cached or something from an older file. I can agree that it's probably better to avoid breaking changes when no release notes exist to write in so I'll readd the nerdfonts.
 
-I overwrote this by accident when making my local changes and then force-pushing. Added now!
+Might come back to take a look at it in the future.
