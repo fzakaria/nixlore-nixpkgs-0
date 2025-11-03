@@ -1,17 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-critic: 0.14.0 -> 0.14.2
-Date: Mon, 03 Nov 2025 07:23:10 +0000
-Message-ID: <457901.r3409716783@nixpkgs.nixlore.dev>
-In-Reply-To: <457901@nixpkgs.nixlore.dev>
-References: <457901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {libbladeRF,uhd}: fix darwin-aarch64 builds
+Date: Mon, 03 Nov 2025 07:26:49 +0000
+Message-ID: <457704.rc2485538640@nixpkgs.nixlore.dev>
+In-Reply-To: <457704.patch.e2914ffd33b6@nixpkgs.nixlore.dev>
+References: <457704@nixpkgs.nixlore.dev> <457704.patch.e2914ffd33b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457901#pullrequestreview-3409716783
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457704#discussion_r2485538640
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/uh/uhd/package.nix b/pkgs/by-name/uh/uhd/package.nix
+> @@ -32,213 +32,223 @@
+> [...]
+> +      # python utilities are enabled
+> +      python3.pkgs.wrapPython
+>      ]
+> -    ++ optionals enableExamples [
+> -      ncurses
+> -      ncurses.dev
+> +    # Fix build on darwin-aarch64
+> +    ++ optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [ clang_20 ];
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Are you sure this is still needed?
