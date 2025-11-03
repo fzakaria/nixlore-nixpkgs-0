@@ -1,61 +1,45 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fritzconnection: fix tests on Darwin
-Date: Mon, 03 Nov 2025 01:49:48 +0000
-Message-ID: <457962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fritzconnection: fix tests on Darwin
+Date: Mon, 03 Nov 2025 01:49:49 +0000
+Message-ID: <457962.patch.b6421f07c093@nixpkgs.nixlore.dev>
+In-Reply-To: <457962@nixpkgs.nixlore.dev>
+References: <457962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457962/commits/b6421f07c093ce182505d05cc25b859de370c910
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/309729757
-
-Tests were failing on Darwin and needed local networking. Enabled.
-
-Also, `test_terminate_thread_on_failed_reconnection[data7-5-5-False]` was failing apparently due to a race condition. Disabled.
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/fritzconnection/default.nix         | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457962
-base-commit: f351b32531a89b7da3c26d38bff938df4812cf70
+diff --git a/pkgs/development/python-modules/fritzconnection/default.nix b/pkgs/development/python-modules/fritzconnection/default.nix
+index 3983f49256a2..6fd258a11013 100644
+--- a/pkgs/development/python-modules/fritzconnection/default.nix
++++ b/pkgs/development/python-modules/fritzconnection/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+@@ -41,6 +42,15 @@ buildPythonPackage rec {
+     "fritzconnection/tests/test_functional.py"
+   ];
+ 
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Fails on macOS due race condition
++    # https://github.com/kbr/fritzconnection/issues/251
++    "test_terminate_thread_on_failed_reconnection"
++    "test_restart_failed_monitor"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "Python module to communicate with the AVM Fritz!Box";
+     homepage = "https://github.com/kbr/fritzconnection";
