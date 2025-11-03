@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 2.2.1 -> 2.2.2
-Date: Mon, 03 Nov 2025 19:31:38 +0000
-Message-ID: <458160.merged.1762198298@nixpkgs.nixlore.dev>
-In-Reply-To: <458160@nixpkgs.nixlore.dev>
-References: <458160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nextcloud-notify_push: 1.2.0 -> 1.2.1
+Date: Mon, 03 Nov 2025 19:32:01 +0000
+Message-ID: <458169.r3412590596@nixpkgs.nixlore.dev>
+In-Reply-To: <458169@nixpkgs.nixlore.dev>
+References: <458169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458160
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458169#pullrequestreview-3412590596
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c1b1ce6943797dde9db1faa1287dae83eb82c3e.
+Approved.
+
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
