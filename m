@@ -1,19 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fx: add versionCheckHook; adopt
-Date: Mon, 03 Nov 2025 23:05:55 +0000
-Message-ID: <458220.r3413282049@nixpkgs.nixlore.dev>
-In-Reply-To: <458220@nixpkgs.nixlore.dev>
-References: <458220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distro-info-data: 0.67 -> 0.68
+Date: Mon, 03 Nov 2025 23:07:12 +0000
+Message-ID: <458163.r3413289639@nixpkgs.nixlore.dev>
+In-Reply-To: <458163@nixpkgs.nixlore.dev>
+References: <458163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458220#pullrequestreview-3413282049
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458163#pullrequestreview-3413289639
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: andersk <andersk@users.noreply.github.com>
