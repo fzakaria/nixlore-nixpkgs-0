@@ -1,47 +1,31 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mtpaint: modernize
-Date: Mon, 03 Nov 2025 16:42:03 +0000
-Message-ID: <458153.patch.22f1a366c631@nixpkgs.nixlore.dev>
-In-Reply-To: <458153@nixpkgs.nixlore.dev>
-References: <458153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-open-router: 0.3.1 -> 0.3.2
+Date: Mon, 03 Nov 2025 16:42:32 +0000
+Message-ID: <458149.c3481480151@nixpkgs.nixlore.dev>
+In-Reply-To: <458149@nixpkgs.nixlore.dev>
+References: <458149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458153/commits/22f1a366c63110c8afdd8a2b923ebcc8c6ecff45
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458149#issuecomment-3481480151
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/mt/mtpaint/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mt/mtpaint/package.nix b/pkgs/by-name/mt/mtpaint/package.nix
-index e1b3eb7323a3..8bddf23e71db 100644
---- a/pkgs/by-name/mt/mtpaint/package.nix
-+++ b/pkgs/by-name/mt/mtpaint/package.nix
-@@ -12,6 +12,7 @@
-   libtiff,
-   openjpeg,
-   gifsicle,
-+  gettext,
- }:
- 
- stdenv.mkDerivation {
-@@ -25,7 +26,14 @@ stdenv.mkDerivation {
-     hash = "sha256-W/MQZ1WqoVMzyEd60rbvA8yieesDc/xfKqbYGZumi2U=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  strictDeps = true;
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    gettext
-+  ];
-+
-   buildInputs = [
-     freetype
-     giflib
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458149`
+Commit: `6d97f3cf4aa2cb955f5785ce2a6e2264022d25ff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.open_router
+- python312Packages.python-open-router
+- python312Packages.python-open-router.dist
+- python313Packages.python-open-router
+- python313Packages.python-open-router.dist
