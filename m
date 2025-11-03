@@ -1,28 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kyx0r" <kyx0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comrak: 0.45.0 -> 0.47.0
-Date: Mon, 03 Nov 2025 12:06:14 +0000
-Message-ID: <457871.c3480196108@nixpkgs.nixlore.dev>
-In-Reply-To: <457871@nixpkgs.nixlore.dev>
-References: <457871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextvi: init at 2.1
+Date: Mon, 03 Nov 2025 12:10:30 +0000
+Message-ID: <457879.c3480211967@nixpkgs.nixlore.dev>
+In-Reply-To: <457879@nixpkgs.nixlore.dev>
+References: <457879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457871#issuecomment-3480196108
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457879#issuecomment-3480211967
+X-GitHub-Login: kyx0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kivikakk wants to merge this PR.
+> > @sikmir You may also want to install the manual which comes inside tagged releases. On KISS Linux, I install it as vi.1 and also symlink it to nextvi.1 so in the end it looks like this when installed:
+> > /usr/share/man/man1/vi.1 /usr/share/man/man1/nextvi.1
+> 
+> I see, release branch differs from master, it has vi.1 and Makefile. So is it ok to use Makefile instead of cbuild.sh? And there are a lot of patches, should we care about it?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kivikakk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kivikakk is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Release branch is an amalgamation of all branches, you could use the patches if you like what they do. Similarly you can use Makefile if that is preferred or any better.
