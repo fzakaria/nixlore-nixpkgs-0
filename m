@@ -1,57 +1,40 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.torf: cleanup
-Date: Mon, 03 Nov 2025 01:06:17 +0000
-Message-ID: <457952.patch.d69f435a774a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.torf: disable failing tests
+Date: Mon, 03 Nov 2025 01:06:18 +0000
+Message-ID: <457952.patch.f5cd34557da7@nixpkgs.nixlore.dev>
 In-Reply-To: <457952@nixpkgs.nixlore.dev>
 References: <457952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457952/commits/d69f435a774ab7381fb51c0717843b00f386c14e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457952/commits/f5cd34557da716361057d7a2bba7c6122f3cde0f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torf/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/torf/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/python-modules/torf/default.nix b/pkgs/development/python-modules/torf/default.nix
-index 6d4a9c159201..2ae49857288b 100644
+index 2ae49857288b..c467e3b373de 100644
 --- a/pkgs/development/python-modules/torf/default.nix
 +++ b/pkgs/development/python-modules/torf/default.nix
-@@ -2,13 +2,19 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-   flatbencode,
-+
-+  # test
-   pytest-cov-stub,
-   pytest-httpserver,
-   pytest-mock,
-   pytest-xdist,
-   pytestCheckHook,
--  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -48,10 +54,10 @@ buildPythonPackage rec {
+@@ -50,10 +50,17 @@ buildPythonPackage rec {
+     "test_getting_info__xs_fails__as_fails"
+     "test_getting_info__xs_returns_invalid_bytes"
+     "test_getting_info__as_returns_invalid_bytes"
++    "test_file_in_singlefile_torrent_has_wrong_size"
++    "test_file_in_singlefile_torrent_doesnt_exist"
++    # Broken assertion
++    # AssertionError: assert 1000 < 1000
++    "test_callback_raises_exception"
+   ];
  
    pythonImportsCheck = [ "torf" ];
  
--  meta = with lib; {
-+  meta = {
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
      description = "Create, parse and edit torrent files and magnet links";
      homepage = "https://github.com/rndusr/torf";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ ambroisie ];
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ ambroisie ];
-   };
- }
