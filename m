@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.fabiospampinato.vscode-open-in-github: 2.3.1 -> 2.4.0
-Date: Mon, 03 Nov 2025 12:34:22 +0000
-Message-ID: <458090.patch.a79c0789b99b@nixpkgs.nixlore.dev>
-In-Reply-To: <458090@nixpkgs.nixlore.dev>
-References: <458090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] botan3: fix static build
+Date: Mon, 03 Nov 2025 12:36:53 +0000
+Message-ID: <458084.rc2486347582@nixpkgs.nixlore.dev>
+In-Reply-To: <458084.rc2486322699@nixpkgs.nixlore.dev>
+References: <458084@nixpkgs.nixlore.dev> <458084.rc2486322699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458090/commits/a79c0789b99ba9b94188a2755185718bd6888a24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458084#discussion_r2486347582
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6976,6 +6975,10 @@ with pkgs;
+>  
+>    boost = boost187;
+>  
+> +  botan3 = callPackage ../by-name/bo/botan3/package.nix {
+> +    # botan3 only sensibly works with libcxxStdenv when building static binaries
+> +    stdenv = if stdenv.hostPlatform.isStatic then libcxxStdenv else stdenv;
+> +  };
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c942f4b79abc..ff877f45ed08 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1641,8 +1641,8 @@ let
-         mktplcRef = {
-           name = "vscode-open-in-github";
-           publisher = "fabiospampinato";
--          version = "2.3.1";
--          hash = "sha256-wqY8AArlTpQzoZ9OfV9MzlHIr9M/Ac4QUZL99n327EI=";
-+          version = "2.4.0";
-+          hash = "sha256-7jHU8sW6nBVumry3DjgM+CNOvm/oZCGBMzrat4lRAtg=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/fabiospampinato.vscode-open-in-github/changelog";
+The problem with the move to by-name was that the stdenv selection was moved inside the package definition, by aliasing the desired variant to `stdenv'` and calling `stdenv'.mkDerivation`. The rest of the package continued to use `stdenv` however, which somehow lead to this weird build result of a library archive that wasn't usable for static linking downstream.
+It is possible to fix the build of the static library by consistently using `stdenv'` in the package, but as I commented in the commit message, this seems more prone to failure to me than simply overriding `stdenv` itself from outside the package, eliminating the need for shadowing/aliasing inside.
+
+https://github.com/NixOS/nixpkgs/pull/458084/commits/d7543d0d085fa6eb91182b0df3f0ca64a3bd2166
