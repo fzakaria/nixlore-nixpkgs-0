@@ -1,34 +1,28 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.25 -> 1.0.35 (built from source)
-Date: Mon, 03 Nov 2025 10:44:03 +0000
-Message-ID: <457816.rc2486043581@nixpkgs.nixlore.dev>
-In-Reply-To: <457816.rc2485979873@nixpkgs.nixlore.dev>
-References: <457816@nixpkgs.nixlore.dev> <457816.rc2485979873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-10-24 -> 0-unstable-2025-11-01
+Date: Mon, 03 Nov 2025 10:44:25 +0000
+Message-ID: <458046.c3479898475@nixpkgs.nixlore.dev>
+In-Reply-To: <458046@nixpkgs.nixlore.dev>
+References: <458046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457816#discussion_r2486043581
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458046#issuecomment-3479898475
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -1,98 +1,173 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "sst";
-> +    repo = "opencode";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-2iZOw6oOrmzIKWdCe+nLjpWtRyS4YDmafjfALwWgYtE=";
-> +  };
-> +
-> +  src-with-node_modules = stdenvNoCC.mkDerivation {
+@tuxy wants to merge this PR.
 
-I moved `src-with-node_modules` into a `let in` block. However, I'm struggling to define an `updateScript` that updates the source version and hash, since it's defined in the `let in` block. In the main derivation I just do
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Authored by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Created by r-ryantm.
+- :x: tuxy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tuxy is a maintainer of all touched packages.
 
-```nix
-  inherit (src-with-node_modules) version;
-  src = src-with-node_modules;
-```
-
-which allows to remove the custom unpack phase.
+:x: Pull Request could not be merged (#305350)
