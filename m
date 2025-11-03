@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rv32ima" <rv32ima@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lgogdownloader: 3.17 -> 3.18
-Date: Mon, 03 Nov 2025 20:03:37 +0000
-Message-ID: <458224.patch.a8e1e4867f9d@nixpkgs.nixlore.dev>
-In-Reply-To: <458224@nixpkgs.nixlore.dev>
-References: <458224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] step-kms-plugin: fix broken status on darwin
+Date: Mon, 03 Nov 2025 20:03:46 +0000
+Message-ID: <458225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458224/commits/a8e1e4867f9db842f2bef2810d32efd784ae2854
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458225
+X-GitHub-Login: rv32ima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lg/lgogdownloader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes the broken status on Darwin for `step-kms-plugin` by setting the include flags properly such that the package can build.
 
-diff --git a/pkgs/by-name/lg/lgogdownloader/package.nix b/pkgs/by-name/lg/lgogdownloader/package.nix
-index fadb4f0bff61..ee4303e2a6a0 100644
---- a/pkgs/by-name/lg/lgogdownloader/package.nix
-+++ b/pkgs/by-name/lg/lgogdownloader/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lgogdownloader";
--  version = "3.17";
-+  version = "3.18";
- 
-   src = fetchFromGitHub {
-     owner = "Sude-";
-     repo = "lgogdownloader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rERcwPVuioZT4lqw4SUaM0TQIks6ggA5x8fuI+1GAsk=";
-+    hash = "sha256-dVEV2smZxB6+Utm9FApiFydAS3hLm4y9YZja1B/PiEk=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] aarch64-darwin
+  - [x] x86_64-darwin
+- Tested, as applicable:
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458225
+base-commit: fc1942a4c9016b599567fa9eb058a12e363629ad
