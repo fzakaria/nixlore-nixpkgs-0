@@ -1,53 +1,57 @@
-From: "winston" <hey@winston.sh>
+From: "wfdewith" <wfdewith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doxygen: fix linker errors in darwin build
-Date: Mon, 03 Nov 2025 19:24:17 +0000
-Message-ID: <458211.patch.9b78b717dce8@nixpkgs.nixlore.dev>
-In-Reply-To: <458211@nixpkgs.nixlore.dev>
-References: <458211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gravit: Fix build with SDL_compat 1.2.70
+Date: Mon, 03 Nov 2025 19:26:46 +0000
+Message-ID: <458212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458211/commits/9b78b717dce8b405c424a0e63145c30d9d035f96
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458212
+X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/documentation/doxygen/default.nix     | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+Refer to https://github.com/libsdl-org/sdl12-compat/commit/6595f6e405844cbca4a55e47eaa29ccec0cdd75f
 
-diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
-index 5c2a0d47848d..32c625e30a2a 100644
---- a/pkgs/development/tools/documentation/doxygen/default.nix
-+++ b/pkgs/development/tools/documentation/doxygen/default.nix
-@@ -30,6 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'JAVACC_CHAR_TYPE=\"unsigned char\"' \
-                      'JAVACC_CHAR_TYPE=\"char8_t\"' \
-       --replace-fail "CMAKE_CXX_STANDARD 17" "CMAKE_CXX_STANDARD 20"
-+  ''
-+  # otherwise getting linker errors for deps
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)' \
-+                     'set(CMAKE_INTERPROCEDURAL_OPTIMIZATION FALSE)'
-   '';
- 
-   nativeBuildInputs = [
-@@ -45,13 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
-     fmt
-     sqlite
-   ]
--  ++ lib.optionals (qt5 != null) (
--    with qt5;
--    [
--      qtbase
--      wrapQtAppsHook
--    ]
--  );
-+  ++ lib.optionals (qt5 != null) [
-+    qt5.qtbase
-+    qt5.wrapQtAppsHook
-+  ];
- 
-   cmakeFlags = [
-     "-Duse_sys_spdlog=ON"
+ZHF: #457852
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458212
+base-commit: 0162f171bb926dc709d5a12f0307b972e9e3901a
