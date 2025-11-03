@@ -1,16 +1,16 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: 2.79.3 -> 2.81.10
-Date: Sun, 02 Nov 2025 21:16:03 +0000
-Message-ID: <444337.c3478363064@nixpkgs.nixlore.dev>
-In-Reply-To: <444337@nixpkgs.nixlore.dev>
-References: <444337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: 5.2.0 -> 5.3.0
+Date: Mon, 03 Nov 2025 14:41:04 +0000
+Message-ID: <444447.c3480905809@nixpkgs.nixlore.dev>
+In-Reply-To: <444447@nixpkgs.nixlore.dev>
+References: <444447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444337#issuecomment-3478363064
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444447#issuecomment-3480905809
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joostn Could you review and optionally approve this?
-(I was not able to request a review from you through the regular method)
+Successfully created backport PR for `release-25.05`:
+- #458124
