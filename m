@@ -1,38 +1,59 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _3llo: migrate to by-name
-Date: Mon, 03 Nov 2025 15:54:39 +0000
-Message-ID: <458139.r3411699603@nixpkgs.nixlore.dev>
-In-Reply-To: <458139@nixpkgs.nixlore.dev>
-References: <458139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curlMinimal: apply paused HTTP/2 transfer fix
+Date: Mon, 03 Nov 2025 15:55:02 +0000
+Message-ID: <458142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458139#pullrequestreview-3411699603
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458142
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull Request Overview
+This is done before the final release due to how critical this bug is on any application that relies on paused HTTP/2 transfers (e.g. Lix at high concurrency during substitutions).
 
-This PR migrates the `_3llo` package from the old `pkgs/tools/misc/3llo` structure to the new `pkgs/by-name/_3/_3llo/` directory structure, following Nixpkgs' by-name organization pattern.
+This can be removed as soon as 8.17.0 is landed.
 
-- Removes the manual `callPackage` entry from `all-packages.nix` (automatic discovery in by-name)
-- Modernizes `package.nix` formatting and removes the deprecated `with lib` pattern
-- Adds Ruby gem dependency files (`Gemfile`, `Gemfile.lock`, `gemset.nix`)
+cc @K900 @LordGrimmauld as discussed in the staging channel.
 
-### Reviewed Changes
+## Things done
 
-Copilot reviewed 2 out of 5 changed files in this pull request and generated no comments.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Show a summary per file
-| File | Description |
-| ---- | ----------- |
-| pkgs/top-level/all-packages.nix | Removes manual package reference as by-name structure provides automatic discovery |
-| pkgs/by-name/_3/_3llo/package.nix | Updates formatting to multi-line function arguments and replaces `with lib` pattern with explicit `lib.` prefix |
-| pkgs/by-name/_3/_3llo/gemset.nix | Adds Ruby gem dependency specifications for bundlerApp |
-| pkgs/by-name/_3/_3llo/Gemfile.lock | Adds locked Ruby gem versions for reproducible builds |
-| pkgs/by-name/_3/_3llo/Gemfile | Adds Ruby gem source specification |
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458142
+base-commit: 14ace56d6a8edb0b88132ee19dc327bc88485426
