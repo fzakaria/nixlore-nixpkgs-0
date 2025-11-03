@@ -1,28 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vidhanio" <vidhanio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskscan: fix `cmake-4` build failure
-Date: Mon, 03 Nov 2025 21:43:50 +0000
-Message-ID: <458258.c3482718324@nixpkgs.nixlore.dev>
-In-Reply-To: <458258@nixpkgs.nixlore.dev>
-References: <458258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_1password-gui: apply polkit override to package option
+Date: Mon, 03 Nov 2025 21:44:41 +0000
+Message-ID: <458205.rc2487935993@nixpkgs.nixlore.dev>
+In-Reply-To: <458205.rc2487913003@nixpkgs.nixlore.dev>
+References: <458205@nixpkgs.nixlore.dev> <458205.rc2487913003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458258#issuecomment-3482718324
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458205#discussion_r2487935993
+X-GitHub-Login: vidhanio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/_1password-gui.nix b/nixos/modules/programs/_1password-gui.nix
+> @@ -30,31 +30,32 @@ in
+> [...]
+> +        lib.mkPackageOption pkgs "1Password GUI" {
+> +          default = [ "_1password-gui" ];
+> +        }
+> +        // {
+> +          apply =
+> +            pkg:
+> +            pkg.override {
+> +              polkitPolicyOwners = cfg.polkitPolicyOwners;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 458258`
-Commit: `c1a6028d75dea187c12b160d851377aa2666be84`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- diskscan
-- nixpkgs-manual
+I was considering this, but it was done like this originally, likely to not have the name of the module option be reliant on the package option.
