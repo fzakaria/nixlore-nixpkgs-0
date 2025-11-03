@@ -1,48 +1,55 @@
 From: "Oskar" <115482671+oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add oskarwires
-Date: Mon, 03 Nov 2025 17:28:29 +0000
-Message-ID: <458167.patch.df88f4baacc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cocotb-bus: 0.2.1 -> unstable-2025-11-03
+Date: Mon, 03 Nov 2025 17:28:30 +0000
+Message-ID: <458167.patch.0c1da552f30d@nixpkgs.nixlore.dev>
 In-Reply-To: <458167@nixpkgs.nixlore.dev>
 References: <458167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458167/commits/df88f4baacc88de547e60ea400301b87b586cffd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458167/commits/0c1da552f30d2a8640febfa1a31f7f6ed9b7147e
 X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                        | 6 ++++++
- pkgs/development/python-modules/cocotb-bus/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ .../python-modules/cocotb-bus/default.nix     | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3d52144b7468..3763d7df1b4f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19554,6 +19554,12 @@
-     githubId = 52569953;
-     name = "Oskar Manhart";
-   };
-+  oskarwires = {
-+    email = "me@usbcable.io";
-+    github = "oskarwires";
-+    githubId = 115482671;
-+    name = "Oskar";
-+  };
-   osnyx = {
-     email = "os@flyingcircus.io";
-     github = "osnyx";
 diff --git a/pkgs/development/python-modules/cocotb-bus/default.nix b/pkgs/development/python-modules/cocotb-bus/default.nix
-index 6e10559b3510..cfd90eb089b6 100644
+index cfd90eb089b6..c817ebc5a3f2 100644
 --- a/pkgs/development/python-modules/cocotb-bus/default.nix
 +++ b/pkgs/development/python-modules/cocotb-bus/default.nix
-@@ -31,6 +31,6 @@ buildPythonPackage rec {
-     description = "Pre-packaged testbenching tools and reusable bus interfaces for cocotb";
-     homepage = "https://github.com/cocotb/cocotb-bus";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ prusnak ];
-+    maintainers = with maintainers; [ oskarwires ];
+@@ -1,24 +1,21 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "cocotb-bus";
+-  version = "0.2.1";
++  version = "unstable-2025-11-03";
+   format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "a197aa4b0e0ad28469c8877b41b3fb2ec0206da9f491b9276d1578ce6dd8aa8d";
++  src = fetchFromGitHub {
++    owner = "cocotb";
++    repo = "cocotb-bus";
++    rev = "f72b989bde036e677d5e9ebab3a6a21bdfe43d09";
++    hash = "sha256-4j63kOjBd+iLA2EYqLTM0oKzKksOjH2UqNgDNFvWgYw=";
    };
- }
+ 
+-  postPatch = ''
+-    # remove circular dependency cocotb from setup.py
+-    substituteInPlace setup.py --replace '"cocotb>=1.5.0.dev,<2.0"' ""
+-  '';
+-
+   # tests require cocotb, disable for now to avoid circular dependency
+   doCheck = false;
+ 
