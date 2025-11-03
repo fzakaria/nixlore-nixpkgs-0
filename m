@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] umka-lang: init at 1.5.4
-Date: Mon, 03 Nov 2025 05:20:27 +0000
-Message-ID: <457910.c3478942355@nixpkgs.nixlore.dev>
-In-Reply-To: <457910@nixpkgs.nixlore.dev>
-References: <457910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.22.2390 -> 0.24.420
+Date: Mon, 03 Nov 2025 05:23:13 +0000
+Message-ID: <457986.c3478946676@nixpkgs.nixlore.dev>
+In-Reply-To: <457986@nixpkgs.nixlore.dev>
+References: <457986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457910#issuecomment-3478942355
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457986#issuecomment-3478946676
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,67 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 457910`
-Commit: [`ed951fc5e123d8fdc26862f9f5b5a6a700785cf0`](https://github.com/NixOS/nixpkgs/commit/ed951fc5e123d8fdc26862f9f5b5a6a700785cf0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed951fc5e123d8fdc26862f9f5b5a6a700785cf0..pull/457910/head))
-Merge: [`281d4de42b58b64b1ba3e7c5d8ff023a073c8b18`](https://github.com/NixOS/nixpkgs/commit/281d4de42b58b64b1ba3e7c5d8ff023a073c8b18)
+Command: `nixpkgs-review pr 457986`
+Commit: [`17203f796e2fb4942e9855324edd50542d020db2`](https://github.com/NixOS/nixpkgs/commit/17203f796e2fb4942e9855324edd50542d020db2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17203f796e2fb4942e9855324edd50542d020db2..pull/457986/head))
+Merge: [`b4bfb6100a15f8f7ad3f83132fd670bc0778afb0`](https://github.com/NixOS/nixpkgs/commit/b4bfb6100a15f8f7ad3f83132fd670bc0778afb0)
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19024550733
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- umka
-- umka.dev
-- umka.lib
+Logs: https://github.com/yapxuan/nixpkgs-review-gha/actions/runs/19024594200
 
 ---
-### `aarch64-linux`
+### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 3 packages failed to build:
+  :x: 1 package failed to build:
 
-- umka
-- umka.dev
-- umka.lib
+- jackett
 
 ---
 
-Error logs: `aarch64-linux`
+Error logs: `x86_64-darwin`
 
-umka
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/mnixjfhm6xw6maacri3ydz986cridqcv-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-build flags: SHELL=/nix/store/kkah9dhf55harqvqpqpk61ggzac5b8mg-bash-5.3p3/bin/bash
-CC obj/umka_static.o
-gcc: error: unrecognized command-line option &#x27;-malign-double&#x27;
-make: *** [Makefile:103: obj/umka_static.o] Error 1</pre>
+jackett
+<pre>buildPhase completed in 48 seconds
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+Executing dotnetCheckHook
+==Test run for /nix/build/nix-7386-266695820/source/src/Jackett.Test/bin/Release/net9.0/osx-x64/Jackett.Test.dll (.NETCoreApp,Version=v9.0)
+=VSTest version 17.14.1 (x64)
 
----
-### `x86_64-darwin` (sandbox = true)
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+System.Net.Sockets.SocketException (13): Permission denied
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at System.Net.Sockets.TcpListener.Start(Int32 backlog)
+   at Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.SocketServer.Start(String endPoint) in /_/src/Microsoft.TestPlatform.CommunicationUtilities/SocketServer.cs:line 65
+   at Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.TestRequestSender.InitializeCommunication() in /_/src/Microsoft.TestPlatform.CommunicationUtilities/TestRequestSender.cs:line 168
+   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 207
+   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 184
 
-  :white_check_mark: 3 packages built:
-
-- umka
-- umka.dev
-- umka.lib
+Test Run Aborted.
+=</pre>
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- umka
-- umka.dev
-- umka.lib
+- jackett
