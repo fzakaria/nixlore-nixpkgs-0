@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.10.6 -> 0.11.1
-Date: Mon, 03 Nov 2025 03:05:05 +0000
-Message-ID: <457866.merged.1762139105@nixpkgs.nixlore.dev>
-In-Reply-To: <457866@nixpkgs.nixlore.dev>
-References: <457866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate-ff: drop
+Date: Mon, 03 Nov 2025 03:07:33 +0000
+Message-ID: <457684.rc2485208703@nixpkgs.nixlore.dev>
+In-Reply-To: <457684.patch.b6004c3657d7@nixpkgs.nixlore.dev>
+References: <457684@nixpkgs.nixlore.dev> <457684.patch.b6004c3657d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457866
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457684#discussion_r2485208703
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 0f6720f2b8bf3a14c45c5d5c29c267ae78b41052.
+> diff --git a/pkgs/by-name/cu/curl-impersonate/package.nix b/pkgs/by-name/cu/curl-impersonate/package.nix
+> @@ -1,25 +1,205 @@
+> [...]
+> +        src = passthru.boringssl-source;
+> +        vendorHash = "sha256-HepiJhj7OsV7iQHlM2yi5BITyAM04QqWRX28Rj7sRKk=";
+> +
+> +        nativeBuildInputs = [ unzip ];
+> +
+> +        proxyVendor = true;
+> +      }).goModules;
+> +  };
+
+A few `passthru`s here are missing from the original package, more specifically `src` and `tests`, which breaks `nixosTests.curl-impersonate`
