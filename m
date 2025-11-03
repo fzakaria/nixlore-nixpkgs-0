@@ -1,38 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torf: disable broken tests
-Date: Mon, 03 Nov 2025 02:42:49 +0000
-Message-ID: <457952.c3478726411@nixpkgs.nixlore.dev>
-In-Reply-To: <457952@nixpkgs.nixlore.dev>
-References: <457952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 03 Nov 2025 02:43:41 +0000
+Message-ID: <457964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457952#issuecomment-3478726411
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457964
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is an automated PR to sync the GitHub teams with access to this repository to the `lib.teams` list.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457952`
-Commit: `5531dee1827d19d90e460b0113d628a5b1534898`
+This PR can be merged without taking any further action.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- nemorosa
-- nemorosa.dist
-- python312Packages.aiobtclientapi
-- python312Packages.aiobtclientapi.dist
-- python312Packages.torf
-- python312Packages.torf.dist
-- python313Packages.aiobtclientapi
-- python313Packages.aiobtclientapi.dist
-- python313Packages.torf
-- python313Packages.torf.dist
-- upsies
-- upsies.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/457964
+base-commit: ec665c3ccf7de8618be35d38d9ea990ec82adc7c
