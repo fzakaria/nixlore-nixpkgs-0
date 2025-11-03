@@ -1,60 +1,55 @@
-From: "Morgan Jones" <me@numin.it>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] frr: clean up config warnings
-Date: Mon, 03 Nov 2025 21:38:33 +0000
-Message-ID: <458259.patch.9d92c1d8a573@nixpkgs.nixlore.dev>
-In-Reply-To: <458259@nixpkgs.nixlore.dev>
-References: <458259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.astgrepr: fix build
+Date: Mon, 03 Nov 2025 21:39:11 +0000
+Message-ID: <458260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458259/commits/9d92c1d8a5737bddc2d2a953dc23e0d696152ee1
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458260
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- sysconfdir should not have /frr at the end
-- --disable-exampledir, --enable-rtadv, & --enable-rr-semantics are
-  unsupported
----
- pkgs/by-name/fr/frr/package.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/457385
 
-diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
-index b2cda103219a..8094336da5bb 100644
---- a/pkgs/by-name/fr/frr/package.nix
-+++ b/pkgs/by-name/fr/frr/package.nix
-@@ -43,9 +43,7 @@
-   numMultipath ? 64,
-   watchfrrSupport ? true,
-   cumulusSupport ? false,
--  rtadvSupport ? true,
-   irdpSupport ? true,
--  routeReplacementSupport ? true,
-   mgmtdSupport ? true,
-   # Experimental as of 10.1, reconsider if upstream changes defaults
-   grpcSupport ? false,
-@@ -151,7 +149,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   configureFlags = [
-     "--disable-silent-rules"
--    "--disable-exampledir"
-     "--enable-configfile-mask=0640"
-     "--enable-group=frr"
-     "--enable-logfile-mask=0640"
-@@ -160,15 +157,13 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-vty-group=frrvty"
-     "--localstatedir=/var"
-     "--sbindir=${placeholder "out"}/libexec/frr"
--    "--sysconfdir=/etc/frr"
-+    "--sysconfdir=/etc"
-     "--with-clippy=${finalAttrs.clippy-helper}/bin/clippy"
-     # general options
-     (lib.strings.enableFeature snmpSupport "snmp")
-     (lib.strings.enableFeature rpkiSupport "rpki")
-     (lib.strings.enableFeature watchfrrSupport "watchfrr")
--    (lib.strings.enableFeature rtadvSupport "rtadv")
-     (lib.strings.enableFeature irdpSupport "irdp")
--    (lib.strings.enableFeature routeReplacementSupport "rr-semantics")
-     (lib.strings.enableFeature mgmtdSupport "mgmtd")
-     (lib.strings.enableFeature grpcSupport "grpc")
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458260
+base-commit: 9d7bcf3b9443a55f68333311fd1de2fc55609214
