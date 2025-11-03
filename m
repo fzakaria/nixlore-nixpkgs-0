@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-lsp: init at 0.1.18
-Date: Fri, 31 Oct 2025 20:29:06 +0000
-Message-ID: <447175.rc2482592125@nixpkgs.nixlore.dev>
-In-Reply-To: <447175.rc2387956127@nixpkgs.nixlore.dev>
-References: <447175@nixpkgs.nixlore.dev> <447175.rc2387956127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocq-core_9_0: 9.0.0 -> 9.0.1
+Date: Mon, 03 Nov 2025 12:34:34 +0000
+Message-ID: <447090.c3480306380@nixpkgs.nixlore.dev>
+In-Reply-To: <447090@nixpkgs.nixlore.dev>
+References: <447090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447175#discussion_r2482592125
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447090#issuecomment-3480306380
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amber-lsp/package.nix b/pkgs/by-name/am/amber-lsp/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    owner = "amber-lang";
-> +    repo = "amber-lsp";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-rVh79myF1kfYY0P8hq8ZPNXOkhGvyZZzv8SFYfRJKy8=";
-> +  };
-> +
-> +  cargoLock = {
-> +    # Upstream does not include lock file
-
-You can now use fetchpatch.
+@vbgl this is finally ready: CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/396 (it was waiting for a tag of metarocq for 9.0.1)
