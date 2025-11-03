@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: 0.25.1 -> 0.25.3
-Date: Mon, 03 Nov 2025 20:52:55 +0000
-Message-ID: <457999.r3412888377@nixpkgs.nixlore.dev>
-In-Reply-To: <457999@nixpkgs.nixlore.dev>
-References: <457999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck: 1.52.0 -> 1.52.1
+Date: Mon, 03 Nov 2025 20:55:07 +0000
+Message-ID: <457874.merged.1762203307@nixpkgs.nixlore.dev>
+In-Reply-To: <457874@nixpkgs.nixlore.dev>
+References: <457874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457999#pullrequestreview-3412888377
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457874
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Merged into master as c8cb9562768e4fe936b99af81258c206bad5b15d.
