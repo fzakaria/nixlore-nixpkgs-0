@@ -1,39 +1,67 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ci/github-script/merge: two minor improvements
-Date: Mon, 03 Nov 2025 08:02:04 +0000
-Message-ID: <458020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/github-script/merge: improve feedback for by-name check
+Date: Mon, 03 Nov 2025 08:02:05 +0000
+Message-ID: <458020.patch.e0c0b2c54c6d@nixpkgs.nixlore.dev>
+In-Reply-To: <458020@nixpkgs.nixlore.dev>
+References: <458020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458020/commits/e0c0b2c54c6dd2c232366a4aed6d4b01fa7755f1
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two very minor improvements to merge-bot wording / feedback.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The by-name check would previously be green when the
+`pkgs/by-name/README.md` file was changed. This would still not mean the
+maintainer was able to merge the PR, because there'd be no maintainer
+for that file, but the feedback was not 100% accurate.
 ---
+ ci/README.md              | 2 +-
+ ci/github-script/merge.js | 8 +++++---
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458020
-base-commit: d7c3dfa5778114bad56402fb454c439b8d017667
+diff --git a/ci/README.md b/ci/README.md
+index 4848805baf28..81ba0499bbc2 100644
+--- a/ci/README.md
++++ b/ci/README.md
+@@ -43,7 +43,7 @@ These issues effectively list PRs the merge bot has interacted with.
+ To ensure security and a focused utility, the bot adheres to specific limitations:
+ 
+ - The PR targets one of the [development branches](#branch-classification).
+-- The PR only touches packages located under `pkgs/by-name/*`.
++- The PR only touches files of packages located under `pkgs/by-name/*`.
+ - The PR is either:
+   - approved by a [committer][@NixOS/nixpkgs-committers].
+   - authored by a [committer][@NixOS/nixpkgs-committers].
+diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+index c738ecc950f5..779b5dffcab0 100644
+--- a/ci/github-script/merge.js
++++ b/ci/github-script/merge.js
+@@ -10,13 +10,15 @@ function runChecklist({
+   user,
+   userIsMaintainer,
+ }) {
+-  const allByName = files.every(({ filename }) =>
+-    filename.startsWith('pkgs/by-name/'),
++  const allByName = files.every(
++    ({ filename }) =>
++      filename.startsWith('pkgs/by-name/') && filename.split('/').length > 4,
+   )
+ 
+   const packages = files
+     .filter(({ filename }) => filename.startsWith('pkgs/by-name/'))
+     .map(({ filename }) => filename.split('/')[3])
++    .filter(Boolean)
+ 
+   const eligible = !packages.length
+     ? new Set()
+@@ -40,7 +42,7 @@ function runChecklist({
+   const checklist = {
+     'PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).':
+       classify(pull_request.base.ref).type.includes('development'),
+-    'PR touches only packages in `pkgs/by-name/`.': allByName,
++    'PR touches only files of packages in `pkgs/by-name/`.': allByName,
+     'PR is at least one of:': {
+       'Approved by a committer.': committers.intersection(approvals).size > 0,
+       'Authored by a committer.': committers.has(pull_request.user.id),
