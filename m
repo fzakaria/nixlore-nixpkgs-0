@@ -1,17 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.llvm: remove workaround for LLVMgold-path.patch
-Date: Mon, 03 Nov 2025 13:15:30 +0000
-Message-ID: <457624.r3410988839@nixpkgs.nixlore.dev>
-In-Reply-To: <457624@nixpkgs.nixlore.dev>
-References: <457624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextvi: init at 2.1
+Date: Mon, 03 Nov 2025 13:15:43 +0000
+Message-ID: <457879.rc2486454667@nixpkgs.nixlore.dev>
+In-Reply-To: <457879.rc2486367602@nixpkgs.nixlore.dev>
+References: <457879@nixpkgs.nixlore.dev> <457879.rc2486367602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457624#pullrequestreview-3410988839
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457879#discussion_r2486454667
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ne/nextvi/package.nix b/pkgs/by-name/ne/nextvi/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    PREFIX=$out sh ./cbuild.sh install
+> +    mv $out/bin/{vi,nextvi}
+> +    installManPage --name nextvi.1 vi.1
 
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+That's strange, why I don't see such error..
