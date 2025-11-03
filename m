@@ -1,18 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: 3.25.1 -> 3.26.0
-Date: Mon, 03 Nov 2025 17:04:49 +0000
-Message-ID: <455460.c3481588710@nixpkgs.nixlore.dev>
-In-Reply-To: <455460@nixpkgs.nixlore.dev>
-References: <455460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages.libquotient: 0.9.1 -> 0.9.5; fix use by library consumers
+Date: Mon, 03 Nov 2025 17:04:51 +0000
+Message-ID: <455083.r3412046458@nixpkgs.nixlore.dev>
+In-Reply-To: <455083@nixpkgs.nixlore.dev>
+References: <455083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455460#issuecomment-3481588710
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455083#pullrequestreview-3412046458
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could do what i did in audit:
-https://github.com/NixOS/nixpkgs/blob/c27eab6a2083488414ec0912a887f11118551d85/pkgs/by-name/au/audit/package.nix#L155-L156
+Approved.
 
-Just be careful: github CI will eval with `allowVariants = false`, so you need to default `pkgsMusl ? {}` at the top and use a `or null` in the passthru test.
+`nixpkgs-review` refusing to build is probably because `olm` is marked as vulnerable.
+
+I've verified that it builds successfully with `NIXPKGS_ALLOW_INSECURE=1` on `aarch64-linux` so this also fixes https://hydra.nixos.org/build/310590931.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
