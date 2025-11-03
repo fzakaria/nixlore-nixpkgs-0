@@ -1,59 +1,57 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alure: fix build with cmake4, adopt
-Date: Mon, 03 Nov 2025 18:15:17 +0000
-Message-ID: <458178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alure: fix build with cmake4
+Date: Mon, 03 Nov 2025 18:15:18 +0000
+Message-ID: <458178.patch.0074a2fc5a32@nixpkgs.nixlore.dev>
+In-Reply-To: <458178@nixpkgs.nixlore.dev>
+References: <458178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458178/commits/0074a2fc5a3200c382cfc2667369390ca040c5df
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/457852
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-Upstream url doesn't exist anymore so I switched to debian mirror like other distros.
-Fixed build with cmake4.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/al/alure/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458178
-base-commit: d46ad151fb1bd677d0ceef34462e54b7cbc12e38
+diff --git a/pkgs/by-name/al/alure/package.nix b/pkgs/by-name/al/alure/package.nix
+index 67a36b9b1534..fa3260bf5d01 100644
+--- a/pkgs/by-name/al/alure/package.nix
++++ b/pkgs/by-name/al/alure/package.nix
+@@ -6,22 +6,27 @@
+   openal,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "alure";
+   version = "1.2";
+ 
+   src = fetchurl {
+-    url = "http://kcat.strangesoft.net/alure-releases/alure-${version}.tar.bz2";
+-    sha256 = "0w8gsyqki21s1qb2s5ac1kj08i6nc937c0rr08xbw9w9wvd6lpj6";
++    url = "http://deb.debian.org/debian/pool/main/a/alure/alure_${finalAttrs.version}.orig.tar.bz2";
++    hash = "sha256-Rl5q2uaJJ746AjkDdkZi1kQE5AxMFS0WDjqIOLHXD3E=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ openal ];
+ 
+-  meta = with lib; {
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.4)" "cmake_minimum_required(VERSION 3.10)"
++  '';
++
++  meta = {
+     description = "Utility library to help manage common tasks with OpenAL applications";
+     homepage = "https://github.com/kcat/alure";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
+   };
+-}
++})
