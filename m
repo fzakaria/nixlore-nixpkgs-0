@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlMinimal: apply paused HTTP/2 transfer fix
-Date: Mon, 03 Nov 2025 16:49:26 +0000
-Message-ID: <458142.merged.1762188566@nixpkgs.nixlore.dev>
-In-Reply-To: <458142@nixpkgs.nixlore.dev>
-References: <458142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-open-router: 0.3.1 -> 0.3.2
+Date: Mon, 03 Nov 2025 16:50:58 +0000
+Message-ID: <458149.merged.1762188658@nixpkgs.nixlore.dev>
+In-Reply-To: <458149@nixpkgs.nixlore.dev>
+References: <458149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458142
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458149
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 75cf6e139a07470ce2e7312d4a511d54ea3e8b61.
+Merged into master as 1eb6b90488a5b1cc7d7033413dd6fa17dcc02a55.
