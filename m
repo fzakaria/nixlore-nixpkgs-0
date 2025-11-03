@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics-thop: 2.0.17 -> 2.0.18
-Date: Mon, 03 Nov 2025 23:41:56 +0000
-Message-ID: <457930.merged.1762213316@nixpkgs.nixlore.dev>
-In-Reply-To: <457930@nixpkgs.nixlore.dev>
-References: <457930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: 2.18.3 -> 2.19.0
+Date: Mon, 03 Nov 2025 23:43:07 +0000
+Message-ID: <457941.merged.1762213387@nixpkgs.nixlore.dev>
+In-Reply-To: <457941@nixpkgs.nixlore.dev>
+References: <457941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457941
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab95e4959e18678a5ec8f29a07f7052480a493e5.
+Merged into master as 94b02ef5435707c42f6a003307dcccedaab569ae.
