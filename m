@@ -1,34 +1,28 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/facter: handle case where we do not have readOnly included
-Date: Mon, 03 Nov 2025 18:08:20 +0000
-Message-ID: <458177.patch.484feccb9f07@nixpkgs.nixlore.dev>
-In-Reply-To: <458177@nixpkgs.nixlore.dev>
-References: <458177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compose2nix: 0.3.2 -> 0.3.3
+Date: Mon, 03 Nov 2025 18:11:21 +0000
+Message-ID: <458128.c3481862824@nixpkgs.nixlore.dev>
+In-Reply-To: <458128@nixpkgs.nixlore.dev>
+References: <458128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458177/commits/484feccb9f07b95b9bd9fb217a8232396d8edce7
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458128#issuecomment-3481862824
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/facter/system.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+@aksiksi wants to merge this PR.
 
-diff --git a/nixos/modules/hardware/facter/system.nix b/nixos/modules/hardware/facter/system.nix
-index 32648f7d07e4..2019bfa522d3 100644
---- a/nixos/modules/hardware/facter/system.nix
-+++ b/nixos/modules/hardware/facter/system.nix
-@@ -8,7 +8,10 @@
-   # Skip setting hostPlatform if it's read-only
-   config.nixpkgs =
-     lib.optionalAttrs
--      (config.hardware.facter.report.system or null != null && !options.nixpkgs.hostPlatform.readOnly)
-+      (
-+        config.hardware.facter.report.system or null != null
-+        && !(options.nixpkgs.hostPlatform.readOnly or false)
-+      )
-       {
-         hostPlatform = lib.mkDefault config.hardware.facter.report.system;
-       };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aksiksi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aksiksi is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
