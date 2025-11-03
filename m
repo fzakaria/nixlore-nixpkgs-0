@@ -1,60 +1,57 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyrate-limiter: cleanup
-Date: Mon, 03 Nov 2025 05:26:36 +0000
-Message-ID: <457990.patch.017b6667744e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyrate-limiter: disable tests that time out and/or fail under load
+Date: Mon, 03 Nov 2025 05:26:37 +0000
+Message-ID: <457990.patch.65de4fb0f9d9@nixpkgs.nixlore.dev>
 In-Reply-To: <457990@nixpkgs.nixlore.dev>
 References: <457990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457990/commits/017b6667744e1e65da3e9fbc18aa16d7c744e22c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457990/commits/65de4fb0f9d910075e9458bbb0003729caaa657a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyrate-limiter/default.nix    | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../python-modules/pyrate-limiter/default.nix | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyrate-limiter/default.nix b/pkgs/development/python-modules/pyrate-limiter/default.nix
-index 3d15ac47bd26..c29fb157153e 100644
+index c29fb157153e..95261eed47c2 100644
 --- a/pkgs/development/python-modules/pyrate-limiter/default.nix
 +++ b/pkgs/development/python-modules/pyrate-limiter/default.nix
-@@ -2,14 +2,20 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  filelock,
-+
-+  # build-system
-   poetry-core,
-+
-+  # optional dependencies
-+  filelock,
-   psycopg,
-   psycopg-pool,
-+  redis,
-+
-+  # test
-   pytestCheckHook,
-   pytest-asyncio,
-   pytest-xdist,
--  redis,
-   redisTestHook,
- }:
+@@ -47,6 +47,14 @@ buildPythonPackage rec {
+     ];
+   };
  
-@@ -56,11 +62,11 @@ buildPythonPackage rec {
++  # Show each test name and track the slowest
++  # This helps with identifying bottlenecks in the test suite
++  # that are causing the build to time out on Hydra.
++  pytestFlags = [
++    "--durations=10"
++    "-vv"
++  ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-asyncio
+@@ -55,9 +63,16 @@ buildPythonPackage rec {
+   ]
+   ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+-  disabledTests = [
+-    # hangs
+-    "test_limiter_01"
++  disabledTestPaths = [
++    # Slow: > 1.5 seconds/test run standalone on a fast machine
++    # (Apple M3 Max with highest performance settings and 36GB RAM)
++    # and/or hang under load
++    # https://github.com/vutran1710/PyrateLimiter/issues/245
++    # https://github.com/vutran1710/PyrateLimiter/issues/247
++    "tests/test_bucket_all.py"
++    "tests/test_bucket_factory.py"
++    "tests/test_limiter.py"
++    "tests/test_multiprocessing.py"
+   ];
  
    pythonImportsCheck = [ "pyrate_limiter" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python Rate-Limiter using Leaky-Bucket Algorimth Family";
-     homepage = "https://github.com/vutran1710/PyrateLimiter";
-     changelog = "https://github.com/vutran1710/PyrateLimiter/blob/${src.tag}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ kranzes ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kranzes ];
-   };
- }
