@@ -1,15 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spandsp,spandsp3: fix tests on musl
-Date: Mon, 03 Nov 2025 13:04:34 +0000
-Message-ID: <458091.merged.1762175074@nixpkgs.nixlore.dev>
-In-Reply-To: <458091@nixpkgs.nixlore.dev>
-References: <458091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] botan3: fix static build
+Date: Mon, 03 Nov 2025 13:06:01 +0000
+Message-ID: <458084.rc2486428982@nixpkgs.nixlore.dev>
+In-Reply-To: <458084.rc2486322699@nixpkgs.nixlore.dev>
+References: <458084@nixpkgs.nixlore.dev> <458084.rc2486322699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458091
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458084#discussion_r2486428982
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 14ace56d6a8edb0b88132ee19dc327bc88485426.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6976,6 +6975,10 @@ with pkgs;
+>  
+>    boost = boost187;
+>  
+> +  botan3 = callPackage ../by-name/bo/botan3/package.nix {
+> +    # botan3 only sensibly works with libcxxStdenv when building static binaries
+> +    stdenv = if stdenv.hostPlatform.isStatic then libcxxStdenv else stdenv;
+> +  };
+
+It does, thanks for the hint :)
