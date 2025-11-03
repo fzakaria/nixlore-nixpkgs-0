@@ -1,96 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.kserve: 0.15.2 -> 0.16.0
-Date: Mon, 03 Nov 2025 10:25:48 +0000
-Message-ID: <458048.c3479832904@nixpkgs.nixlore.dev>
-In-Reply-To: <458048@nixpkgs.nixlore.dev>
-References: <458048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clashmi: init at 1.0.12.162
+Date: Mon, 03 Nov 2025 10:28:48 +0000
+Message-ID: <458012.rc2486003073@nixpkgs.nixlore.dev>
+In-Reply-To: <458012.patch.a87bb5ad8dc8@nixpkgs.nixlore.dev>
+References: <458012@nixpkgs.nixlore.dev> <458012.patch.a87bb5ad8dc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458048#issuecomment-3479832904
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458012#discussion_r2486003073
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cl/clashmi/package.nix b/pkgs/by-name/cl/clashmi/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  meta = {
+> +    changelog = "https://github.com/KaringX/clashmi/releases/tag/v${finalAttrs.version}";
+> +    description = "mihomo (clash.meta) graphical user interface based on Flutter";
+> +    homepage = "https://github.com/KaringX/clashmi";
+> +    license = with lib.licenses; [
+> +      gpl3Plus
+> +      unfree
+> +    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 458048`
-Commit: `b3f102e52d16a602f91e3eb6d6abbcdce6861336`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.cloudevents
-- python312Packages.cloudevents.dist
-- python312Packages.functions-framework
-- python312Packages.functions-framework.dist
-- python312Packages.kserve
-- python312Packages.kserve-storage
-- python312Packages.kserve-storage.dist
-- python312Packages.kserve.dist
-- python313Packages.cloudevents
-- python313Packages.cloudevents.dist
-- python313Packages.functions-framework
-- python313Packages.functions-framework.dist
-- python313Packages.kserve
-- python313Packages.kserve-storage
-- python313Packages.kserve-storage.dist
-- python313Packages.kserve.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.cloudevents
-- python312Packages.cloudevents.dist
-- python312Packages.functions-framework
-- python312Packages.functions-framework.dist
-- python312Packages.kserve-storage
-- python312Packages.kserve-storage.dist
-- python313Packages.cloudevents
-- python313Packages.cloudevents.dist
-- python313Packages.functions-framework
-- python313Packages.functions-framework.dist
-- python313Packages.kserve-storage
-- python313Packages.kserve-storage.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.cloudevents
-- python312Packages.cloudevents.dist
-- python312Packages.functions-framework
-- python312Packages.functions-framework.dist
-- python312Packages.kserve-storage
-- python312Packages.kserve-storage.dist
-- python313Packages.cloudevents
-- python313Packages.cloudevents.dist
-- python313Packages.functions-framework
-- python313Packages.functions-framework.dist
-- python313Packages.kserve-storage
-- python313Packages.kserve-storage.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.cloudevents
-- python312Packages.cloudevents.dist
-- python312Packages.functions-framework
-- python312Packages.functions-framework.dist
-- python312Packages.kserve-storage
-- python312Packages.kserve-storage.dist
-- python313Packages.cloudevents
-- python313Packages.cloudevents.dist
-- python313Packages.functions-framework
-- python313Packages.functions-framework.dist
-- python313Packages.kserve-storage
-- python313Packages.kserve-storage.dist
+how do these two fit together?
