@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.19.0 -> 7.19.1
-Date: Mon, 03 Nov 2025 02:47:33 +0000
-Message-ID: <457958.merged.1762138053@nixpkgs.nixlore.dev>
-In-Reply-To: <457958@nixpkgs.nixlore.dev>
-References: <457958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 03 Nov 2025 02:54:28 +0000
+Message-ID: <457964.merged.1762138468@nixpkgs.nixlore.dev>
+In-Reply-To: <457964@nixpkgs.nixlore.dev>
+References: <457964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457958
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457964
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92c34791975762c8f926e0577f030e46c89a6f1e.
+Merged into master as 622651826a6e74c44e4b77cfc18937aa8eefe258.
