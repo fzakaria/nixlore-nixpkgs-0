@@ -1,15 +1,15 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] {nixos/,}.tt-rss: drop
-Date: Sun, 02 Nov 2025 19:37:04 +0000
-Message-ID: <448401.c3478217565@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2025 10:15:28 +0000
+Message-ID: <448401.c3479793526@nixpkgs.nixlore.dev>
 In-Reply-To: <448401@nixpkgs.nixlore.dev>
 References: <448401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448401#issuecomment-3478217565
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448401#issuecomment-3479793526
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Done](https://github.com/NixOS/nixpkgs/pull/457887)
+In case someone needs an alternative: https://github.com/Mic92/dotfiles/blob/main/machines/eve/modules/freshrss.nix
