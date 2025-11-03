@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civo: 1.4.3 -> 1.4.4
-Date: Mon, 03 Nov 2025 01:28:37 +0000
-Message-ID: <457956.patch.a9901090afbb@nixpkgs.nixlore.dev>
-In-Reply-To: <457956@nixpkgs.nixlore.dev>
-References: <457956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] connectome-workbench: 2.0.1 -> 2.1.0
+Date: Mon, 03 Nov 2025 01:29:03 +0000
+Message-ID: <457957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457956/commits/a9901090afbbb240003f8be3fb3ce144db470ff8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457957
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/civo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also support building with cmake 4 and bump Qt5 to Qt6.
 
-diff --git a/pkgs/by-name/ci/civo/package.nix b/pkgs/by-name/ci/civo/package.nix
-index 7578339877a7..3707b7df9731 100644
---- a/pkgs/by-name/ci/civo/package.nix
-+++ b/pkgs/by-name/ci/civo/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "civo";
--  version = "1.4.3";
-+  version = "1.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "civo";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-0F8RF2vbuuLv39yIYQk7TdBw8CImcnMFQ9r+GSHGGiY=";
-+    hash = "sha256-OnbIZAFlYQ6ofpipVZ7Y9LmLI68JSWY44Sn0+/DDS14=";
-   };
- 
-   vendorHash = "sha256-TsaGXDUTvTsfDIBhM9+JwL2swEw/qSivn3NTA0tWkZw=";
+Note both `..._USE_QT6=TRUE` and `..._USE_QT5=FALSE` are required to configure.
+
+For ZHF (#457852) and CMake 4 conversion (#445447).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457957
+base-commit: 31dfe5fb3f12988f344a7c4cc85b731cf4d7ada6
