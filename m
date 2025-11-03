@@ -1,30 +1,15 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.abn: add missing dep
-Date: Mon, 03 Nov 2025 21:20:34 +0000
-Message-ID: <458249.patch.7e94c7197f90@nixpkgs.nixlore.dev>
-In-Reply-To: <458249@nixpkgs.nixlore.dev>
-References: <458249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebuff: 1.0.506 -> 1.0.508
+Date: Mon, 03 Nov 2025 21:20:42 +0000
+Message-ID: <458214.c3482651779@nixpkgs.nixlore.dev>
+In-Reply-To: <458214@nixpkgs.nixlore.dev>
+References: <458214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458249/commits/7e94c7197f908a08ad8437d8fa980923038bac81
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458214#issuecomment-3482651779
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index e9f7fd443a7b..59d169bd6a1c 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1009,6 +1009,7 @@ let
- 
-   packagesWithBuildInputs = {
-     # sort -t '=' -k 2
-+    abn = [ pkgs.jags ];
-     adbcpostgresql = with pkgs; [
-       readline.dev
-       zlib.dev
+@NixOS/nixpkgs-merge-bot merge
