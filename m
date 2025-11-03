@@ -1,31 +1,15 @@
-From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.15.29 -> 1.0.10
-Date: Mon, 03 Nov 2025 19:44:54 +0000
-Message-ID: <457565.c3482222286@nixpkgs.nixlore.dev>
-In-Reply-To: <457565@nixpkgs.nixlore.dev>
-References: <457565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.typst: 0.13.7 -> 0.14.1
+Date: Mon, 03 Nov 2025 19:49:36 +0000
+Message-ID: <457936.merged.1762199376@nixpkgs.nixlore.dev>
+In-Reply-To: <457936@nixpkgs.nixlore.dev>
+References: <457936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457565#issuecomment-3482222286
-X-GitHub-Login: alexanderkjeldaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457936
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting this on nixos under wsl 2
-```
-$ bun --version
-1.3.1
-$ opencode | head
-Bun is a fast JavaScript runtime, package manager, bundler, and test runner. (1.3.0+b0a6feca5)
-
-Usage: bun <command> [...flags] [...args]
-
-Commands:
-  run       ./my-script.ts       Execute a file with Bun
-            lint                 Run a package.json script
-  test                           Run unit tests with Bun
-  x         nuxi                 Execute a package binary (CLI), installing if needed (bunx)
-  repl                           Start a REPL session with Bun
-  ```
-is there a workaround?
+Merged into master as 46c9f1f9c287d36cf43233de7f539aa575ecf5a7.
