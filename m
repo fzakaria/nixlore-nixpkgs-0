@@ -1,27 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird: open up 0.59.0+ DNS forwarder port
-Date: Mon, 03 Nov 2025 16:35:55 +0000
-Message-ID: <458138.rc2487136417@nixpkgs.nixlore.dev>
-In-Reply-To: <458138.patch.d28ff2232d11@nixpkgs.nixlore.dev>
-References: <458138@nixpkgs.nixlore.dev> <458138.patch.d28ff2232d11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curlMinimal: apply paused HTTP/2 transfer fix
+Date: Mon, 03 Nov 2025 16:37:06 +0000
+Message-ID: <458142.rc2487140354@nixpkgs.nixlore.dev>
+In-Reply-To: <458142.rc2487030051@nixpkgs.nixlore.dev>
+References: <458142@nixpkgs.nixlore.dev> <458142.rc2487030051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458138#discussion_r2487136417
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458142#discussion_r2487140354
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
-> @@ -502,8 +510,11 @@ in
-> [...]
->              name = client.interface;
-> -            value.allowedUDPPorts = optionals client.openFirewall [
-> -              5353 # required for the DNS forwarding/routing to work
-> +            value.allowedUDPPorts = optionals client.openInternalFirewall [
-> +              # note: those should be opened up by NetBird itself, but it needs additional
-> +              #  NixOS -specific debugging and tweaking before it works
-> +              5353 # <0.59.0 DNS forwarder port, kept for compatibility with those clients
-> +              22054 # >=0.59.0 DNS forwarder port
+> diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+> @@ -98,6 +98,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-QMjN28tsxiUcA96kI6Ryps6kA3vmVLpc9d7G6y0i/x0=";
+>    };
+>  
+> +  patches = [
+> +    # Bug introduced in 8.15.0 https://github.com/curl/curl/issues/19334 Paused
 
-We could compare version and open the port based on the netbird version ?
+All good, been there and did the same thing before. You had me double-checking my git logs, but no harm done.
