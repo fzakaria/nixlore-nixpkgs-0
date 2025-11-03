@@ -1,15 +1,19 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtualbox: 7.2.2 -> 7.2.4
-Date: Mon, 03 Nov 2025 07:03:01 +0000
-Message-ID: <454467.c3479164765@nixpkgs.nixlore.dev>
-In-Reply-To: <454467@nixpkgs.nixlore.dev>
-References: <454467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README.md: change name to handle
+Date: Mon, 03 Nov 2025 07:48:26 +0000
+Message-ID: <454476.r3409780277@nixpkgs.nixlore.dev>
+In-Reply-To: <454476@nixpkgs.nixlore.dev>
+References: <454476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454467#issuecomment-3479164765
-X-GitHub-Login: parthy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454476#pullrequestreview-3409780277
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LeSuisse thank you for the ping. We are on it and will provide updates to both 7.1 and 7.2 shortly.
+Approved.
+
+just fixed the commit message
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
