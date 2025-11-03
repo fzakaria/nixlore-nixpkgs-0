@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebuff: 1.0.506 -> 1.0.508
-Date: Mon, 03 Nov 2025 21:26:12 +0000
-Message-ID: <458214.c3482669668@nixpkgs.nixlore.dev>
-In-Reply-To: <458214@nixpkgs.nixlore.dev>
-References: <458214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-path-of-building: add X11 support
+Date: Mon, 03 Nov 2025 21:26:34 +0000
+Message-ID: <458236.c3482670873@nixpkgs.nixlore.dev>
+In-Reply-To: <458236@nixpkgs.nixlore.dev>
+References: <458236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458214#issuecomment-3482669668
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458236#issuecomment-3482670873
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malob wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: malob is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: malob is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
+The conditional is most definitely overkill.
