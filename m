@@ -1,27 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "cschmatzler" <cschmatzler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {libbladeRF,uhd}: fix darwin-aarch64 builds
-Date: Mon, 03 Nov 2025 07:26:49 +0000
-Message-ID: <457704.rc2485538640@nixpkgs.nixlore.dev>
-In-Reply-To: <457704.patch.e2914ffd33b6@nixpkgs.nixlore.dev>
-References: <457704@nixpkgs.nixlore.dev> <457704.patch.e2914ffd33b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.25 -> 1.0.35 (built from source)
+Date: Mon, 03 Nov 2025 07:27:34 +0000
+Message-ID: <457816.c3479230031@nixpkgs.nixlore.dev>
+In-Reply-To: <457816@nixpkgs.nixlore.dev>
+References: <457816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457704#discussion_r2485538640
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457816#issuecomment-3479230031
+X-GitHub-Login: cschmatzler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uh/uhd/package.nix b/pkgs/by-name/uh/uhd/package.nix
-> @@ -32,213 +32,223 @@
-> [...]
-> +      # python utilities are enabled
-> +      python3.pkgs.wrapPython
->      ]
-> -    ++ optionals enableExamples [
-> -      ncurses
-> -      ncurses.dev
-> +    # Fix build on darwin-aarch64
-> +    ++ optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [ clang_20 ];
-
-Are you sure this is still needed?
+Can confirm this build works, hash is `sha256-eML3T1FQ5ziRWIuLDirnHvxLEKMtKDy3op47JnfFU6w=`
+Thanks so much for your work on this, @delafthi 🫶
