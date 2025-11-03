@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tui-journal: refactor, adopt
-Date: Mon, 03 Nov 2025 22:09:09 +0000
-Message-ID: <458230.r3413103866@nixpkgs.nixlore.dev>
-In-Reply-To: <458230@nixpkgs.nixlore.dev>
-References: <458230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: build offline documentation
+Date: Mon, 03 Nov 2025 22:09:14 +0000
+Message-ID: <458103.c3482787613@nixpkgs.nixlore.dev>
+In-Reply-To: <458103@nixpkgs.nixlore.dev>
+References: <458103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458230#pullrequestreview-3413103866
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458103#issuecomment-3482787613
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+It's not even hard
