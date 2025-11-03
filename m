@@ -1,41 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pest-ide-tools: 0.3.11 -> 0.13.2
-Date: Mon, 03 Nov 2025 08:27:15 +0000
-Message-ID: <458028.patch.351554151b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <458028@nixpkgs.nixlore.dev>
-References: <458028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell.packages.{ghc96,ghc98}.haskell-language-server: fix build
+Date: Mon, 03 Nov 2025 08:28:40 +0000
+Message-ID: <458029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458028/commits/351554151b5a4784cee90d737301312fe2d0fc9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458029
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pest-ide-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Did not find a way to disable the tutorial, so just added the dependency. This makes these build.
 
-diff --git a/pkgs/by-name/pe/pest-ide-tools/package.nix b/pkgs/by-name/pe/pest-ide-tools/package.nix
-index 21199c001a27..ed3e107761b9 100644
---- a/pkgs/by-name/pe/pest-ide-tools/package.nix
-+++ b/pkgs/by-name/pe/pest-ide-tools/package.nix
-@@ -7,15 +7,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pest-ide-tools";
--  version = "0.3.11";
-+  version = "0.13.2";
- 
--  cargoHash = "sha256-wLdVIAwrnAk8IRp4RhO3XgfYtNw2S07uAHB1mokZ2lk=";
-+  cargoHash = "sha256-KNYQYvklDqn0J82LAbK/zwhvyMhZJ9PMWo0rErDsIMs=";
- 
-   src = fetchFromGitHub {
-     owner = "pest-parser";
-     repo = "pest-ide-tools";
-     rev = "v${version}";
--    sha256 = "sha256-12/FndzUbUlgcYcwMT1OfamSKgy2q+CvtGyx5YY4IFQ=";
-+    sha256 = "sha256-vex/l112dtBrAa/bVjLAWoPRaS82At5p76DD1f6bt3g=";
-   };
- 
-   passthru = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458029
+base-commit: 9629ba62cc9cfe62f819d692932ffcdbd911bf77
