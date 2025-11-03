@@ -1,31 +1,47 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aranym: add maintainer iedame
-Date: Mon, 03 Nov 2025 22:05:58 +0000
-Message-ID: <458267.patch.cbaefb220b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <458267@nixpkgs.nixlore.dev>
-References: <458267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.23.0 -> 2.24.0
+Date: Mon, 03 Nov 2025 22:06:08 +0000
+Message-ID: <458264.c3482778483@nixpkgs.nixlore.dev>
+In-Reply-To: <458264@nixpkgs.nixlore.dev>
+References: <458264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458267/commits/cbaefb220b0ae3d79c95a4d2bd6435d53cba339e
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458264#issuecomment-3482778483
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/aranym/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/aranym/package.nix b/pkgs/by-name/ar/aranym/package.nix
-index 627790626b4d..23a8155b79bb 100644
---- a/pkgs/by-name/ar/aranym/package.nix
-+++ b/pkgs/by-name/ar/aranym/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     license = with lib.licenses; [ gpl2Plus ];
-     mainProgram = "aranym";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iedame ];
-     platforms = lib.platforms.unix;
-     # never successfully built on Hydra for darwin or aarch64 linux
-     broken = stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458264`
+Commit: `4fa1fa56f3b27b419726477494e8671ba8809fb9`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- deltatouch
+
+  :white_check_mark: 17 packages built:
+
+- arcanechat-tui
+- arcanechat-tui.dist
+- deltachat-repl
+- deltachat-rpc-server
+- libdeltachat
+- python312Packages.deltachat
+- python312Packages.deltachat-rpc-client
+- python312Packages.deltachat-rpc-client.dist
+- python312Packages.deltachat.dist
+- python312Packages.deltachat2
+- python312Packages.deltachat2.dist
+- python313Packages.deltachat
+- python313Packages.deltachat-rpc-client
+- python313Packages.deltachat-rpc-client.dist
+- python313Packages.deltachat.dist
+- python313Packages.deltachat2
+- python313Packages.deltachat2.dist
