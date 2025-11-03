@@ -1,55 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pricehist: 1.4.7 -> 1.4.14, adopt
-Date: Mon, 03 Nov 2025 11:01:44 +0000
-Message-ID: <458066.c3479958316@nixpkgs.nixlore.dev>
-In-Reply-To: <458066@nixpkgs.nixlore.dev>
-References: <458066@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: bcachefs-tools
+Date: Mon, 03 Nov 2025 11:03:32 +0000
+Message-ID: <458071.c3479964161@nixpkgs.nixlore.dev>
+In-Reply-To: <458071@nixpkgs.nixlore.dev>
+References: <458071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458066#issuecomment-3479958316
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458071#issuecomment-3479964161
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+it seems my local build has `/nix/store/v432wy1mvhlys52h5pk36892d7hwagy6-bcachefs-tools-1.31.11/lib` in the runpath, while the build on hydra has it 'XXXX'-ed out?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 458066`
-Commit: [`0feaac2870571ba59673f632d8def5bdca7a9f27`](https://github.com/NixOS/nixpkgs/commit/0feaac2870571ba59673f632d8def5bdca7a9f27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0feaac2870571ba59673f632d8def5bdca7a9f27..pull/458066/head))
-Merge: [`ff0a5cfe4e2f43db1d8310561d5560dfa9da9e87`](https://github.com/NixOS/nixpkgs/commit/ff0a5cfe4e2f43db1d8310561d5560dfa9da9e87)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19032053894
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pricehist
-- pricehist.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pricehist
-- pricehist.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- pricehist
-- pricehist.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- pricehist
-- pricehist.dist
+Doesn't even seem relevant in practice, as that lib directory only has udev rules anyway - but would be good to understand what's going on.
