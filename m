@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noxdir: init at 0.9.0
-Date: Sun, 02 Nov 2025 18:41:07 +0000
-Message-ID: <445937.c3478179680@nixpkgs.nixlore.dev>
-In-Reply-To: <445937@nixpkgs.nixlore.dev>
-References: <445937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
+Date: Mon, 03 Nov 2025 01:17:45 +0000
+Message-ID: <445841.c3478633106@nixpkgs.nixlore.dev>
+In-Reply-To: <445841@nixpkgs.nixlore.dev>
+References: <445841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445937#issuecomment-3478179680
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#issuecomment-3478633106
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Odd, review did pass originally. `x86-64-linux` passes now after some tests were removed. I can test `aarch64-darwin` and `-linux` tomorrow.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6018
+New results:
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `1e253878517a9aae6cf3ea262842fdc90800876c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- snowflake-cli
+- snowflake-cli.dist
