@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] protonvpn-gui: 4.9.7 -> 4.12.0
-Date: Mon, 03 Nov 2025 00:57:28 +0000
-Message-ID: <456599.c3478612954@nixpkgs.nixlore.dev>
-In-Reply-To: <456599@nixpkgs.nixlore.dev>
-References: <456599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boolector: 3.2.3 -> 3.2.4
+Date: Mon, 03 Nov 2025 03:05:14 +0000
+Message-ID: <457033.rc2485207235@nixpkgs.nixlore.dev>
+In-Reply-To: <457033.patch.e28e786c3945@nixpkgs.nixlore.dev>
+References: <457033@nixpkgs.nixlore.dev> <457033.patch.e28e786c3945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599#issuecomment-3478612954
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457033#discussion_r2485207235
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/bo/boolector/package.nix b/pkgs/by-name/bo/boolector/package.nix
+> @@ -45,6 +35,7 @@ stdenv.mkDerivation rec {
+>      "-DBUILD_SHARED_LIBS=ON"
+>      "-DUSE_LINGELING=YES"
+>      "-DBtor2Tools_INCLUDE_DIR=${btor2tools.dev}/include/btor2parser"
+> +    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2627
+```suggestion
+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
+```
