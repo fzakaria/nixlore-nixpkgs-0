@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subarulink: 0.7.15 -> 0.7.16
-Date: Mon, 03 Nov 2025 22:58:35 +0000
-Message-ID: <457854.merged.1762210715@nixpkgs.nixlore.dev>
-In-Reply-To: <457854@nixpkgs.nixlore.dev>
-References: <457854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dapr-cli: 1.16.1 -> 1.16.3
+Date: Mon, 03 Nov 2025 22:59:03 +0000
+Message-ID: <457822.r3413268353@nixpkgs.nixlore.dev>
+In-Reply-To: <457822@nixpkgs.nixlore.dev>
+References: <457822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457822#pullrequestreview-3413268353
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11e3ea9579e3754d93b3547b4245333fc7a511a3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
