@@ -1,19 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Stormix" <Stormix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] fetchFromGitHub: pass `owner`, `repo`, `rev`, `tag` to `mkDerivation` and make `rev` and `tag` overridable with `<pkg>.overrideAttrs`
-Date: Mon, 03 Nov 2025 14:43:37 +0000
-Message-ID: <456751.r3411363705@nixpkgs.nixlore.dev>
-In-Reply-To: <456751@nixpkgs.nixlore.dev>
-References: <456751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
+Date: Mon, 03 Nov 2025 15:36:49 +0000
+Message-ID: <456702.c3481161779@nixpkgs.nixlore.dev>
+In-Reply-To: <456702@nixpkgs.nixlore.dev>
+References: <456702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456751#pullrequestreview-3411363705
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#issuecomment-3481161779
+X-GitHub-Login: Stormix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM, and the rebuilds seem reasonable (exclusively tests). Others have tested, and CI is green.
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Thank you guys for taking the time to do this, really appreciate it <3
