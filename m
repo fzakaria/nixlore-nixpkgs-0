@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] previewqt: fix build
-Date: Mon, 03 Nov 2025 20:12:10 +0000
-Message-ID: <453206.merged.1762200730@nixpkgs.nixlore.dev>
-In-Reply-To: <453206@nixpkgs.nixlore.dev>
-References: <453206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoprism: 250426-27ec7a128 -> 250707-d28b3101e
+Date: Mon, 03 Nov 2025 21:16:01 +0000
+Message-ID: <453277.merged.1762204561@nixpkgs.nixlore.dev>
+In-Reply-To: <453277@nixpkgs.nixlore.dev>
+References: <453277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453206
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453277
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 355d9864feacb0533841389e2d619c8a997173d5.
+Merged into master as 1ecd4104fa3e3d3f451e2d7a2e4bdf369437a153.
