@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dumpvdl2: 2.4.0 -> 2.5.0
-Date: Mon, 03 Nov 2025 11:10:46 +0000
-Message-ID: <458073.patch.4b4eb15b4b89@nixpkgs.nixlore.dev>
-In-Reply-To: <458073@nixpkgs.nixlore.dev>
-References: <458073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci/github-script/merge: fix with deleted users
+Date: Mon, 03 Nov 2025 11:10:51 +0000
+Message-ID: <458074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458073/commits/4b4eb15b4b896b98073efe590506600ab6f298c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458074
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dumpvdl2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The bot workflow has been failing for 15 hours - because one of these "ghost approvals" again. Fixed the code, and also hopefully fixed the missing notifications - I would have been notified about this previously.
 
-diff --git a/pkgs/by-name/du/dumpvdl2/package.nix b/pkgs/by-name/du/dumpvdl2/package.nix
-index fd9a276a845c..d2943e7e2407 100644
---- a/pkgs/by-name/du/dumpvdl2/package.nix
-+++ b/pkgs/by-name/du/dumpvdl2/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dumpvdl2";
--  version = "2.4.0";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "szpajder";
-     repo = "dumpvdl2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kb8FLVuG9tSZta8nmaKRCRZinF1yy4+NNxD5s7X82Wk=";
-+    hash = "sha256-g8WpKbkxG4EBBfKw4YY1XPCo4DQntVvqSCGeQREpTRk=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458074
+base-commit: 94fc102d2c15d9c1a861e59de550807c65358e1b
