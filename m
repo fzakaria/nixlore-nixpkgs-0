@@ -1,15 +1,15 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcurse: 4.8.1 -> 4.8.2
-Date: Sun, 02 Nov 2025 21:37:39 +0000
-Message-ID: <437663.c3478389592@nixpkgs.nixlore.dev>
-In-Reply-To: <437663@nixpkgs.nixlore.dev>
-References: <437663@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jellyfin-media-player
+Date: Mon, 03 Nov 2025 02:08:21 +0000
+Message-ID: <437865.c3478683421@nixpkgs.nixlore.dev>
+In-Reply-To: <437865@nixpkgs.nixlore.dev>
+References: <437865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437663#issuecomment-3478389592
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437865#issuecomment-3478683421
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#457746
+jellyfin-media-player qt6 branch https://github.com/mio-19/nurpkgs/tree/bba2f2e4f1459ac2c98ff601dbaf1891160fc30a/pkgs/jellyfin-media-player
