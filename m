@@ -1,39 +1,22 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blint: 3.0.4 -> 3.0.5
-Date: Mon, 03 Nov 2025 21:31:21 +0000
-Message-ID: <458253.patch.f425a4300a17@nixpkgs.nixlore.dev>
-In-Reply-To: <458253@nixpkgs.nixlore.dev>
-References: <458253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen: fix linker errors in darwin build
+Date: Mon, 03 Nov 2025 21:31:37 +0000
+Message-ID: <458211.r3413006760@nixpkgs.nixlore.dev>
+In-Reply-To: <458211@nixpkgs.nixlore.dev>
+References: <458211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458253/commits/f425a4300a1715a860c3306dc01a4a35c46cc4b9
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458211#pullrequestreview-3413006760
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
-index d8a975996666..d5cb89843651 100644
---- a/pkgs/by-name/bl/blint/package.nix
-+++ b/pkgs/by-name/bl/blint/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "blint";
--  version = "3.0.4";
-+  version = "3.0.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "owasp-dep-scan";
-     repo = "blint";
-     tag = "v${version}";
--    hash = "sha256-6dBNzBjhcBMX+PQ4NbjM18APqFuURH9/MYxHFZ/x7J8=";
-+    hash = "sha256-RloxQlnhl4zCto6QO09UZs+29QRCpL0/PJCzYrVi8ng=";
-   };
- 
-   build-system = [
+The PR's base branch is set to `staging-next`, but 11 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-next` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-next HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto c08504b1c9cf9f2012122a8eb174344a2532badd 21ea16c38104147fa1ed975d98cadaccf6c882d6
+  git push --force-with-lease
+  ```
