@@ -1,34 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MartiniMoe" <MartiniMoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: mark broken on darwin
-Date: Mon, 03 Nov 2025 19:15:32 +0000
-Message-ID: <458207.patch.eb57af1c259f@nixpkgs.nixlore.dev>
-In-Reply-To: <458207@nixpkgs.nixlore.dev>
-References: <458207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sointu: 0.4.1-unstable-2025-08-13 -> 0.5.0
+Date: Mon, 03 Nov 2025 19:15:57 +0000
+Message-ID: <458196.c3482109521@nixpkgs.nixlore.dev>
+In-Reply-To: <458196@nixpkgs.nixlore.dev>
+References: <458196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458207/commits/eb57af1c259fb81d7a10014749c99656cebcd919
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458196#issuecomment-3482109521
+X-GitHub-Login: MartiniMoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests currently fail to execute on darwin, which may indicate a
-sandboxing issue. Likely needs someone to care for forgejo ci/cd on
-darwin.
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index e1e7f11d8e47..3fe8cc8d9787 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -92,6 +92,8 @@ buildGoModule rec {
-   };
- 
-   meta = with lib; {
-+    # Cannot process container options: '--pid=host --device=/dev/sda': 'unknown server OS: darwin'
-+    broken = stdenv.hostPlatform.isDarwin;
-     description = "Runner for Forgejo based on act";
-     homepage = "https://code.forgejo.org/forgejo/runner";
-     changelog = "https://code.forgejo.org/forgejo/runner/releases/tag/${src.rev}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458196`
+Commit: `ec380bf2fb47b047736adf7c85c9e9090328084f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sointu
