@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopac: 23.2.1 -> 23.2.2
-Date: Mon, 03 Nov 2025 21:48:17 +0000
-Message-ID: <458262.patch.45ac6c0e313d@nixpkgs.nixlore.dev>
-In-Reply-To: <458262@nixpkgs.nixlore.dev>
-References: <458262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen: fix linker errors in darwin build
+Date: Mon, 03 Nov 2025 21:49:29 +0000
+Message-ID: <458211.r3413052845@nixpkgs.nixlore.dev>
+In-Reply-To: <458211@nixpkgs.nixlore.dev>
+References: <458211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458262/commits/45ac6c0e313dbcc9ad88dea1caf6b72670fcc891
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458211#pullrequestreview-3413052845
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mopac/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you! I can reproduce the build fail, and this patch does indeed fix it.
 
-diff --git a/pkgs/by-name/mo/mopac/package.nix b/pkgs/by-name/mo/mopac/package.nix
-index 24406e3a619a..e2191b1330f4 100644
---- a/pkgs/by-name/mo/mopac/package.nix
-+++ b/pkgs/by-name/mo/mopac/package.nix
-@@ -13,13 +13,13 @@ assert blas.isILP64 == lapack.isILP64;
- 
- stdenv.mkDerivation rec {
-   pname = "mopac";
--  version = "23.2.1";
-+  version = "23.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "openmopac";
-     repo = "mopac";
-     rev = "v${version}";
--    hash = "sha256-2+6mIxawYOqgsKRWDBLXMhP53VJTTGFN4AKunq4YD4o=";
-+    hash = "sha256-VBbW0N67ZbTymYfLrT625rkWeeYbFrEdTxPOCanFT0c=";
-   };
- 
-   nativeBuildInputs = [
+For documentations sake: I was wondering (on matrix) whether we want `stdenv.hostPlatform.isDarwin` or rather `stdenv.cc.isClang`, considering the [relevant cmake documentation](https://cmake.org/cmake/help/latest/prop_tgt/INTERPROCEDURAL_OPTIMIZATION.html#prop_tgt:INTERPROCEDURAL_OPTIMIZATION) says this flag depends on used compiler (in which case i'd expect it to break on linux `pkgsLLVM.doxygen` too)
