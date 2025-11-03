@@ -1,32 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: Add option createCommand
-Date: Mon, 03 Nov 2025 20:52:18 +0000
-Message-ID: <456803.c3482554624@nixpkgs.nixlore.dev>
-In-Reply-To: <456803@nixpkgs.nixlore.dev>
-References: <456803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atproto-goat: 0-unstable-2025-02-01 -> 0.1.2
+Date: Mon, 03 Nov 2025 20:57:40 +0000
+Message-ID: <456767.merged.1762203460@nixpkgs.nixlore.dev>
+In-Reply-To: <456767@nixpkgs.nixlore.dev>
+References: <456767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456803#issuecomment-3482554624
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456767
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps instead of specifying the intent of dump command, we should have an option that determins what happens after the dump command?
-
-For example:
-
-```nix
-{
-  createCommand = lib.mkOption {
-    description = ''
-      Borg command to execute on creation. The default (`create`) will create a regular Borg archive, whereas `import-tar` can be used in conjunction with `dumpCommand` to produce and then store a tar file in a Borg repository.
-    '';
-    type = with lib.types.enum ["create" "import-tar"];
-    default = "create";
-    example = "import-tar";
-  };
-}
-```
-
-The description could probably use a better explanation, but I think something like that might make more sense.
+Merged into master as 65c6da46404dddc553e6b3d705ec1445ec52c0cc.
