@@ -1,17 +1,69 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] virtualisation/qemu-vm: add support for nix storePaths to virtualisation.diskImage
-Date: Mon, 03 Nov 2025 15:58:40 +0000
-Message-ID: <441851.c3481257422@nixpkgs.nixlore.dev>
-In-Reply-To: <441851@nixpkgs.nixlore.dev>
-References: <441851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
+Date: Mon, 03 Nov 2025 17:05:15 +0000
+Message-ID: <442017.c3481590732@nixpkgs.nixlore.dev>
+In-Reply-To: <442017@nixpkgs.nixlore.dev>
+References: <442017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441851#issuecomment-3481257422
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-3481590732
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/integration-tests-with-image-based-systems-and-secure-boot/71670/3
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442017 -p cmakeMinimal -p cmake -p bcc`
+Commit: [`182e3ab18e0da37cd575c8dd823a8dc968b8128d`](https://github.com/NixOS/nixpkgs/commit/182e3ab18e0da37cd575c8dd823a8dc968b8128d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/182e3ab18e0da37cd575c8dd823a8dc968b8128d..pull/442017/head))
+Merge: [`5ccef07aff19527b94145ca080d073effd244e03`](https://github.com/NixOS/nixpkgs/commit/5ccef07aff19527b94145ca080d073effd244e03)
+
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/19035963338
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- bcc
+- bcc.man (bcc.man.man)
+
+  :white_check_mark: 4 packages built:
+
+- cmake
+- cmake.debug (cmake.debug.debug)
+- cmakeMinimal
+- cmakeMinimal.debug (cmakeMinimal.debug.debug)
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- bcc
+- bcc.man (bcc.man.man)
+
+  :white_check_mark: 4 packages built:
+
+- cmake
+- cmake.debug (cmake.debug.debug)
+- cmakeMinimal
+- cmakeMinimal.debug (cmakeMinimal.debug.debug)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- cmake
+- cmakeMinimal
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- cmake
+- cmakeMinimal
