@@ -1,28 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-10-24 -> 0-unstable-2025-11-01
-Date: Mon, 03 Nov 2025 10:44:25 +0000
-Message-ID: <458046.c3479898475@nixpkgs.nixlore.dev>
-In-Reply-To: <458046@nixpkgs.nixlore.dev>
-References: <458046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: fix build for Glibc
+Date: Mon, 03 Nov 2025 10:45:12 +0000
+Message-ID: <458027.c3479901214@nixpkgs.nixlore.dev>
+In-Reply-To: <458027@nixpkgs.nixlore.dev>
+References: <458027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458046#issuecomment-3479898475
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458027#issuecomment-3479901214
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tuxy wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Authored by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Created by r-ryantm.
-- :x: tuxy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: tuxy is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+yeah seems there is more pie related things in that tree than just the flag drop, and the flag drop alone breaks.
+Let's merge this, the glibc build works and re-adding the pie disable makes the musl build work on master too, plus you say it works on `staging-next`. Should be good enough then.
