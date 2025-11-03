@@ -1,15 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: patch `tail` printing too few lines
-Date: Mon, 03 Nov 2025 07:20:01 +0000
-Message-ID: <457547.c3479213841@nixpkgs.nixlore.dev>
-In-Reply-To: <457547@nixpkgs.nixlore.dev>
-References: <457547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.wasmcert 2.2.0 is compatible with Coq 9.0
+Date: Mon, 03 Nov 2025 07:47:44 +0000
+Message-ID: <457407.c3479285438@nixpkgs.nixlore.dev>
+In-Reply-To: <457407@nixpkgs.nixlore.dev>
+References: <457407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457547#issuecomment-3479213841
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457407#issuecomment-3479285438
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat can we merge this one directly into staging-next ?
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/404
