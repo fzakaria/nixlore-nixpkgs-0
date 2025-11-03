@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "f0rdprefect" <f0rdprefect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: 14.2.1 -> 14.3.0
-Date: Sun, 02 Nov 2025 16:39:46 +0000
-Message-ID: <439268.c3478093436@nixpkgs.nixlore.dev>
-In-Reply-To: <439268@nixpkgs.nixlore.dev>
-References: <439268@nixpkgs.nixlore.dev>
+Subject: Re: ptouch-driver: wrong values in generated PPDs
+Date: Mon, 03 Nov 2025 05:50:07 +0000
+Message-ID: <439287.c3478994755@nixpkgs.nixlore.dev>
+In-Reply-To: <439287@nixpkgs.nixlore.dev>
+References: <439287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439268#issuecomment-3478093436
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439287#issuecomment-3478994755
+X-GitHub-Login: f0rdprefect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainer ping
-@rafaelrc7
-@herberteuler
+I created (my first) [package.nix](https://github.com/f0rdprefect/nixpkgs/blob/foomatic-db-engine-4/pkgs/by-name/fo/foomatic-db-engine-4/package.nix) which builds the old 4.x version of the foomatic-db-engine changing ptouch-driver to use this makes the printer work properly on my system.
