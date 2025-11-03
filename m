@@ -1,15 +1,15 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "joostn" <joostn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: 2025-05-24 -> 2025-11-02
-Date: Mon, 03 Nov 2025 09:41:11 +0000
-Message-ID: <458041.closed.1762162871@nixpkgs.nixlore.dev>
-In-Reply-To: <458041@nixpkgs.nixlore.dev>
-References: <458041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sfizz-ui: new package, to reflect the upstream split of sfizz
+Date: Mon, 03 Nov 2025 09:44:59 +0000
+Message-ID: <457744.c3479674535@nixpkgs.nixlore.dev>
+In-Reply-To: <457744@nixpkgs.nixlore.dev>
+References: <457744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458041
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457744#issuecomment-3479674535
+X-GitHub-Login: joostn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That should be fixed now too
