@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.25 -> 1.0.35 (built from source)
-Date: Mon, 03 Nov 2025 10:41:11 +0000
-Message-ID: <457816.rc2486036349@nixpkgs.nixlore.dev>
-In-Reply-To: <457816.rc2485981423@nixpkgs.nixlore.dev>
-References: <457816@nixpkgs.nixlore.dev> <457816.rc2485981423@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22?= =?utf-8?q?.0.0-unstable-2025-10-27_->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 03 Nov 2025 10:41:14 +0000
+Message-ID: <458032.merged.1762166474@nixpkgs.nixlore.dev>
+In-Reply-To: <458032@nixpkgs.nixlore.dev>
+References: <458032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457816#discussion_r2486036349
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458032
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -1,98 +1,173 @@
-> [...]
-> +
-> +      runHook postBuild
-> +    '';
-> +
-> +    installPhase = ''
-> +      runHook preInstall
-> +
-> +      cp -R . $out
-
-Oh ok I see.
+Merged into release-25.05 as 1b74db83b63fdec8cf701992b7659c857f3c3ae9.
