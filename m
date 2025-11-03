@@ -1,83 +1,40 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woof-doom: 15.2.0 -> 15.3.0
-Date: Mon, 03 Nov 2025 03:28:46 +0000
-Message-ID: <457971.patch.3d61c439ba76@nixpkgs.nixlore.dev>
-In-Reply-To: <457971@nixpkgs.nixlore.dev>
-References: <457971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmamba: 2.3.2 -> 2.3.3
+Date: Mon, 03 Nov 2025 03:32:28 +0000
+Message-ID: <457968.c3478786524@nixpkgs.nixlore.dev>
+In-Reply-To: <457968@nixpkgs.nixlore.dev>
+References: <457968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457971/commits/3d61c439ba76d9598ffa1650363ab66979073f3e
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457968#issuecomment-3478786524
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/woof-doom/package.nix | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wo/woof-doom/package.nix b/pkgs/by-name/wo/woof-doom/package.nix
-index 1464deb534c3..1865edf505af 100644
---- a/pkgs/by-name/wo/woof-doom/package.nix
-+++ b/pkgs/by-name/wo/woof-doom/package.nix
-@@ -13,18 +13,20 @@
-   libebur128,
-   python3,
-   yyjson,
-+  discord-rpc,
-   nix-update-script,
-+  withDiscordRpc ? true,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "woof-doom";
--  version = "15.2.0";
-+  version = "15.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "fabiangreffrath";
-     repo = "woof";
--    rev = "woof_${finalAttrs.version}";
--    hash = "sha256-U1JxdWKSIbIbPMipnjY2SJ5lOP9AFMLNjyplK0mFhxE=";
-+    tag = "woof_${finalAttrs.version}";
-+    hash = "sha256-G9exAJivfZnT2eWQhFYT8ZVRUU1QT0VAZF1CDCXmJ04=";
-   };
- 
-   nativeBuildInputs = [
-@@ -35,24 +37,33 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     SDL2
-     SDL2_net
--    alsa-lib
-     fluidsynth
-     libsndfile
-     libxmp
-     libebur128
-     openal
-     yyjson
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-+  ]
-+  ++ lib.optional withDiscordRpc discord-rpc;
-+
-+  strictDeps = true;
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "WITH_DISCORD_RPC" withDiscordRpc)
-   ];
- 
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    description = "Woof! is a continuation of the Boom/MBF bloodline of Doom source ports";
-+    description = "Doom source port based on Boom/MBF";
-     homepage = "https://github.com/fabiangreffrath/woof";
-     changelog = "https://github.com/fabiangreffrath/woof/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [ keenanweaver ];
-     mainProgram = "woof";
--    platforms = with lib.platforms; darwin ++ linux ++ windows;
-+    platforms = lib.platforms.unix;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457968`
+Commit: `df561e715b787e3448d8d99732c16c078dc06d86`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- libmamba
+- mamba-cpp
+- python312Packages.conda
+- python312Packages.conda-libmamba-solver
+- python312Packages.conda-libmamba-solver.dist
+- python312Packages.conda.dist
+- python312Packages.libmambapy
+- python312Packages.libmambapy.dist
+- python313Packages.conda
+- python313Packages.conda-libmamba-solver
+- python313Packages.conda-libmamba-solver.dist
+- python313Packages.conda.dist
+- python313Packages.libmambapy
+- python313Packages.libmambapy.dist
