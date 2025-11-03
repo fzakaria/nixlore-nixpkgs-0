@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.84.1 -> 2.84.11
-Date: Mon, 03 Nov 2025 05:42:31 +0000
-Message-ID: <457992.merged.1762148551@nixpkgs.nixlore.dev>
-In-Reply-To: <457992@nixpkgs.nixlore.dev>
-References: <457992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] umka-lang: init at 1.5.4
+Date: Mon, 03 Nov 2025 05:49:50 +0000
+Message-ID: <457910.c3478994020@nixpkgs.nixlore.dev>
+In-Reply-To: <457910@nixpkgs.nixlore.dev>
+References: <457910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457992
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457910#issuecomment-3478994020
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56deb41b2a301c78f504279a206cefc530e8c08b.
+`-malign-double` is x86 specific gcc option, see https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html.
