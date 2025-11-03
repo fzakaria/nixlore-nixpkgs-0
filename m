@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Mon, 03 Nov 2025 11:35:09 +0000
-Message-ID: <442017.c3480076411@nixpkgs.nixlore.dev>
-In-Reply-To: <442017@nixpkgs.nixlore.dev>
-References: <442017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualisation/qemu-vm: add support for nix storePaths to virtualisation.diskImage
+Date: Mon, 03 Nov 2025 15:58:40 +0000
+Message-ID: <441851.c3481257422@nixpkgs.nixlore.dev>
+In-Reply-To: <441851@nixpkgs.nixlore.dev>
+References: <441851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-3480076411
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441851#issuecomment-3481257422
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I simplified the implementation and dropped `cmakeEntryTypes`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Now, CMake boolean values are expected to be either `cmakeEntries[enableFoo] == ON` or `cmakEntries[enableFoo] == OFF`. Values from `{ cmakeEntries.enableFoo = true; }` will be canonicalized at the setup-hook source time. Other supported values supported by CMake are also acceptable. Helper Bash functions `canonicalizeCMakeBool`, `cmakeBoolToBash`, and `testCMakeBool` helps users handle them.
+https://discourse.nixos.org/t/integration-tests-with-image-based-systems-and-secure-boot/71670/3
