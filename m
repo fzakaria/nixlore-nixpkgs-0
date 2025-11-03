@@ -1,26 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] djv: 2.0.8-unstable-2021-07-31 -> 3.1.1
-Date: Mon, 03 Nov 2025 14:01:04 +0000
-Message-ID: <455551.rc2486591585@nixpkgs.nixlore.dev>
-In-Reply-To: <455551.patch.3d989ea666f0@nixpkgs.nixlore.dev>
-References: <455551@nixpkgs.nixlore.dev> <455551.patch.3d989ea666f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asciinema_3: 3.0.0 -> 3.0.1
+Date: Mon, 03 Nov 2025 15:07:10 +0000
+Message-ID: <455281.rc2486809018@nixpkgs.nixlore.dev>
+In-Reply-To: <455281.patch.783c88af4cf5@nixpkgs.nixlore.dev>
+References: <455281@nixpkgs.nixlore.dev> <455281.patch.783c88af4cf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455551#discussion_r2486591585
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455281#discussion_r2486809018
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/feather-tk/package.nix b/pkgs/by-name/fe/feather-tk/package.nix
-> @@ -93,5 +94,9 @@ stdenv.mkDerivation (finalAttrs: {
->      license = lib.licenses.bsd3;
->      maintainers = with lib.maintainers; [ liberodark ];
->      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-> +    badPlatforms = [
-> +      # Broken on darwin with latest SDK, see https://github.com/darbyjohnston/feather-tk/issues/1
-> +      stdenv.hostPlatform.isDarwin
+> diff --git a/pkgs/by-name/as/asciinema_3/package.nix b/pkgs/by-name/as/asciinema_3/package.nix
+> @@ -7,64 +7,61 @@
+> [...]
+>  
+> -    passthru = {
+> -      tests.version = testers.testVersion {
+> -        package = self;
+> -        command = "asciinema --version";
+> -      };
+> +  passthru = {
+> +    tests.version = testers.testVersion {
 
-```suggestion
-      lib.systems.inspect.patterns.isDarwin
-```
+Can use versionCheckHook here, it will run at build time instead of having to run passthru.tests separately.
