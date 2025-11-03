@@ -1,15 +1,17 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdbook-plugins: init at 0.2.3
-Date: Mon, 03 Nov 2025 14:57:24 +0000
-Message-ID: <443828.c3480978382@nixpkgs.nixlore.dev>
-In-Reply-To: <443828@nixpkgs.nixlore.dev>
-References: <443828@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2025 14:58:49 +0000
+Message-ID: <443828.rc2486783563@nixpkgs.nixlore.dev>
+In-Reply-To: <443828.patch.aaf821b4208b@nixpkgs.nixlore.dev>
+References: <443828@nixpkgs.nixlore.dev> <443828.patch.aaf821b4208b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#issuecomment-3480978382
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#discussion_r2486783563
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I kept `mainProgram`.
+> diff --git a/pkgs/by-name/md/mdbook-plugins/package.nix b/pkgs/by-name/md/mdbook-plugins/package.nix
+
+should be `mdbook-plugins` 🤣
