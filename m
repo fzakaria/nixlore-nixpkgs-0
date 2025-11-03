@@ -1,21 +1,38 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headson: init at 0.17.1
-Date: Mon, 03 Nov 2025 02:28:26 +0000
-Message-ID: <457950.c3478708462@nixpkgs.nixlore.dev>
-In-Reply-To: <457950@nixpkgs.nixlore.dev>
-References: <457950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.torf: disable broken tests
+Date: Mon, 03 Nov 2025 02:35:03 +0000
+Message-ID: <457952.c3478716172@nixpkgs.nixlore.dev>
+In-Reply-To: <457952@nixpkgs.nixlore.dev>
+References: <457952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457950#issuecomment-3478708462
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457952#issuecomment-3478716172
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea why the darwin builds get different hash:
+## `nixpkgs-review` result
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/q74kaz0krd72x2vfw3hd1a4m2vq76n2b-source.drv':
-         specified: sha256-m7GcCjxFjSEF/Y8o/789E4s+4QZhWUWI/lUvFz4xKQo=
-            got:    sha256-PUCm+K4mQ7F/hkaSWbd/IYx9NG0it/VwIj4EVXeIVGU=
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457952`
+Commit: `5531dee1827d19d90e460b0113d628a5b1534898`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- nemorosa
+- nemorosa.dist
+- python312Packages.aiobtclientapi
+- python312Packages.aiobtclientapi.dist
+- python312Packages.torf
+- python312Packages.torf.dist
+- python313Packages.aiobtclientapi
+- python313Packages.aiobtclientapi.dist
+- python313Packages.torf
+- python313Packages.torf.dist
+- upsies
+- upsies.dist
