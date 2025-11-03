@@ -1,17 +1,26 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci/github-script/merge: two minor improvements
-Date: Mon, 03 Nov 2025 11:10:56 +0000
-Message-ID: <458020.r3410507867@nixpkgs.nixlore.dev>
-In-Reply-To: <458020@nixpkgs.nixlore.dev>
-References: <458020@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2025 11:11:47 +0000
+Message-ID: <458020.rc2486110236@nixpkgs.nixlore.dev>
+In-Reply-To: <458020.rc2485728993@nixpkgs.nixlore.dev>
+References: <458020@nixpkgs.nixlore.dev> <458020.rc2485728993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458020#pullrequestreview-3410507867
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458020#discussion_r2486110236
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -10,13 +10,15 @@ function runChecklist({
+>    user,
+>    userIsMaintainer,
+>  }) {
+> -  const allByName = files.every(({ filename }) =>
+> -    filename.startsWith('pkgs/by-name/'),
+> +  const allByName = files.every(
+> +    ({ filename }) =>
+> +      filename.startsWith('pkgs/by-name/') && filename.split('/').length > 4,
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+All good, I want this to be precise and good as well :)
