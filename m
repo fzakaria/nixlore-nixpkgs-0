@@ -1,35 +1,38 @@
-From: "rv32ima" <rv32ima@users.noreply.github.com>
+From: "Ellie Ford" <me@ellie.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] step-kms-plugin: fix broken status on darwin
-Date: Mon, 03 Nov 2025 20:03:46 +0000
-Message-ID: <458225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] step-kms-plugin: fix broken status on darwin
+Date: Mon, 03 Nov 2025 20:03:47 +0000
+Message-ID: <458225.patch.e82748cb4186@nixpkgs.nixlore.dev>
+In-Reply-To: <458225@nixpkgs.nixlore.dev>
+References: <458225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458225/commits/e82748cb41862dbc292b4ab1a22e92afdb247d6a
 X-GitHub-Login: rv32ima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the broken status on Darwin for `step-kms-plugin` by setting the include flags properly such that the package can build.
-
-## Things done
-
-- Built on platform:
-  - [x] aarch64-darwin
-  - [x] x86_64-darwin
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
+ pkgs/by-name/st/step-kms-plugin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458225
-base-commit: fc1942a4c9016b599567fa9eb058a12e363629ad
+diff --git a/pkgs/by-name/st/step-kms-plugin/package.nix b/pkgs/by-name/st/step-kms-plugin/package.nix
+index 8683bafe7c72..fecf9a3fb954 100644
+--- a/pkgs/by-name/st/step-kms-plugin/package.nix
++++ b/pkgs/by-name/st/step-kms-plugin/package.nix
+@@ -42,13 +42,13 @@ buildGoModule rec {
+     "-X github.com/smallstep/step-kms-plugin/cmd.Version=${version}"
+   ];
+ 
++  CGO_CFLAGS = "-I${lib.getDev pcsclite}/include/PCSC/";
++
+   meta = with lib; {
+     description = "Step plugin to manage keys and certificates on cloud KMSs and HSMs";
+     homepage = "https://smallstep.com/cli/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ qbit ];
+     mainProgram = "step-kms-plugin";
+-    # can't find pcsclite header files
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
