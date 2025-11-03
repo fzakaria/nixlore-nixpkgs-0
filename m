@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: fix nixenv test
-Date: Mon, 03 Nov 2025 12:41:24 +0000
-Message-ID: <457133.reopened.1762173684@nixpkgs.nixlore.dev>
-In-Reply-To: <457133@nixpkgs.nixlore.dev>
-References: <457133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: patch `tail` printing too few lines
+Date: Mon, 03 Nov 2025 12:47:39 +0000
+Message-ID: <457547.c3480359155@nixpkgs.nixlore.dev>
+In-Reply-To: <457547@nixpkgs.nixlore.dev>
+References: <457547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457133
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457547#issuecomment-3480359155
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+We should really land this in staging-next, can you please retarget?
