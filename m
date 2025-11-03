@@ -1,38 +1,41 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nix-store-veritysetup-generator: 0.1.0 -> 1.0.0
-Date: Mon, 03 Nov 2025 13:00:09 +0000
-Message-ID: <458092.patch.51989ac4bafe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nix-store-veritysetup-generator: add VM test to passthru
+Date: Mon, 03 Nov 2025 13:00:10 +0000
+Message-ID: <458092.patch.faa785b02291@nixpkgs.nixlore.dev>
 In-Reply-To: <458092@nixpkgs.nixlore.dev>
 References: <458092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458092/commits/51989ac4bafe4b76ef525f74544b5399340677fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458092/commits/faa785b02291b95aceeab3c1e638c992a79189b0
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix b/pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix
-index 729ede08f014..746f24097372 100644
+index 746f24097372..bff81aff6347 100644
 --- a/pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix
 +++ b/pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix
-@@ -7,13 +7,13 @@
+@@ -3,6 +3,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   systemd,
++  nixosTests,
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "nix-store-veritysetup-generator";
--  version = "0.1.0";
-+  version = "1.0.0";
+@@ -34,6 +35,10 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "nikstur";
-     repo = "nix-store-veritysetup-generator";
-     rev = version;
--    hash = "sha256-kQ+mFBnvxmEH2+z1sDaehGInEsBpfZu8LMAseGjZ3/I=";
-+    hash = "sha256-RTGdcLn4zuZAcC1Td4gJcywIerCYyaD0JYz8g5ybmho=";
-   };
+   stripAllList = [ "bin" ];
  
-   sourceRoot = "${src.name}/rust";
++  passthru.tests = {
++    inherit (nixosTests) nix-store-veritysetup;
++  };
++
+   meta = with lib; {
+     description = "Systemd unit generator for a verity protected Nix Store";
+     homepage = "https://github.com/nikstur/nix-store-veritysetup-generator";
