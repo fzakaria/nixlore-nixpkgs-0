@@ -1,27 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
-Date: Mon, 03 Nov 2025 04:36:33 +0000
-Message-ID: <445841.rc2485291467@nixpkgs.nixlore.dev>
-In-Reply-To: <445841.rc2485204823@nixpkgs.nixlore.dev>
-References: <445841@nixpkgs.nixlore.dev> <445841.rc2485204823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
+Date: Mon, 03 Nov 2025 11:39:26 +0000
+Message-ID: <445672.rc2486183883@nixpkgs.nixlore.dev>
+In-Reply-To: <445672.rc2483933249@nixpkgs.nixlore.dev>
+References: <445672@nixpkgs.nixlore.dev> <445672.rc2483933249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#discussion_r2485291467
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2486183883
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
-> @@ -75,11 +75,68 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +    "test_source_missing_url"
->    ];
->  
->    disabledTestPaths = [
->      "tests/app/test_version_check.py"
->      "tests/nativeapp/test_sf_sql_facade.py"
-> +    # Tests don't work as of v3.12.0
-> +    # They either break sandbox or have outdated snapshots
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -639,7 +639,7 @@ stdenv.mkDerivation (
+>        "--with-ffi-includes=${targetLibs.libffi.dev}/include"
+>        "--with-ffi-libraries=${targetLibs.libffi.out}/lib"
+>      ]
+> -    ++ lib.optionals (targetPlatform == hostPlatform && !enableNativeBignum) [
+> +    ++ lib.optionals (!enableNativeBignum && !targetPlatform.isGhcjs && !targetPlatform.isWasm) [
+>        "--with-gmp-includes=${targetLibs.gmp.dev}/include"
+>        "--with-gmp-libraries=${targetLibs.gmp.out}/lib"
 
-I don't mean that they work on master but they probably worked before the most recent staging-next merge.
+I'll defer to @sternenseemann on this one. I am happy with the remainder of the PR, I think, but am really unsure about the last commit.
