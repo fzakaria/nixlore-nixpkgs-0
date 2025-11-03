@@ -1,44 +1,446 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 12.7.0 -> 12.7.1
-Date: Mon, 03 Nov 2025 13:30:16 +0000
-Message-ID: <458095.patch.1d496c1fa65b@nixpkgs.nixlore.dev>
-In-Reply-To: <458095@nixpkgs.nixlore.dev>
-References: <458095@nixpkgs.nixlore.dev>
+Subject: [Tracking] figsoda removed as maintainer -- adopt their packages!
+Date: Mon, 03 Nov 2025 13:36:39 +0000
+Message-ID: <458096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458095/commits/1d496c1fa65be0cd042337e63ca6accd79eb6938
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458096
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+A prolific maintainer, figsoda, has been removed due to inactivity in #455942. figsoda maintained over 400 packages, and they were the sole maintainer on many.
 
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index 29903eecd4c8..5210397c707c 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "12.7.0";
-+  version = "12.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${version}";
--    hash = "sha256-IQ+DwgWEVrMnkgAgHjFg/NDn2mkHggnlT3xgbSvN/pU=";
-+    hash = "sha256-IriF6vr2Kw7h44zFd7hMhybseqtlYepjfQl+Z54fdbQ=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-0VoGgBBgloUG6NppX1muNqAyZdzyrc9Tcs3wNaLRdVY=";
-+  vendorHash = "sha256-P0spAsBp3jv0Nn4gVYTd+5WbWQgGZ83fyzxT3i0ncHs=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+This is a tracking issue to help ensure that as many of their packages are maintained as possible.
+
+If you want to maintain one of the below packages: create a PR adding yourself as a maintainer, and include in it a link to this issue (using the text `#458096`). There is no need to reply here.
+
+Thanks to gepbird's assistance [here](https://github.com/NixOS/nixpkgs/issues/458096#issuecomment-3488447956), most packages which have other maintainers are checked off below. If a package is maintained, but not checked off here, either (1) the current maintainer seemed inactive (and so I thought an additional, active maintainer would be helpful), (2) I messed up, or (3) the package became maintained after gepbird ran the below check. If you think that (2) or (3) happened (or that my assessment of (1) was wrong), please reply in this thread saying so.
+
+The packages are:
+- [ ] anko
+- [ ] browsr
+- [ ] cauwugo
+- [ ] checkpwn
+- [ ] cherrybomb
+- [ ] codemov
+- [ ] codevis
+- [ ] confetty
+- [ ] critcmp
+- [ ] csvquote
+- [ ] emmet-ls
+- [ ] encpipe
+- [ ] erg
+- [ ] frawk
+- [ ] freshfetch
+- [ ] frogmouth
+- [ ] fundoc
+- [ ] funzzy
+- [ ] gambit-chess
+- [ ] gdrive3
+- [ ] gifski
+- [ ] glicol-cli
+- [ ] glitter
+- [ ] gopatch
+- [ ] gpython
+- [ ] gradescope-submit
+- [ ] grass-sass
+- [ ] gridlock
+- [ ] halp
+- [ ] hmm
+- [ ] httpref
+- [ ] huniq
+- [ ] hvm
+- [ ] icebreaker
+- [ ] image-roll
+- [ ] iwgtk
+- [ ] jacoco
+- [ ] jinja2-cli
+- [ ] jumpy
+- [ ] kbt
+- [ ] keyscope
+- [ ] lemmy-help
+- [ ] lineselect
+- [ ] lipl
+- [ ] luaPackages.vusted
+- [ ] luaformatter
+- [ ] markscribe
+- [ ] mastotool
+- [ ] menyoki
+- [ ] nixos/modules/programs/sniffnet.nix
+- [ ] nixos/modules/programs/trippy.nix
+- [ ] oranda
+- [ ] org-stats
+- [ ] orz
+- [ ] panamax
+- [ ] peep
+- [ ] perlPackages.EvalSafe
+- [ ] perlPackages.MsgPackRaw
+- [ ] perlPackages.NeovimExt
+- [ ] piping-server-rust
+- [ ] planus
+- [ ] poethepoet
+- [ ] protox
+- [ ] proximity-sort
+- [ ] pysentation
+- [ ] python3Packages.art
+- [ ] python3Packages.dataclass-factory
+- [ ] python3Packages.jello
+- [ ] python3Packages.ochre
+- [ ] python3Packages.pyfluidsynth
+- [ ] python3Packages.pynvim
+- [ ] python3Packages.rich-pixels
+- [ ] python3Packages.shazamio
+- [ ] python3Packages.stransi
+- [ ] python3Packages.textual-universal-directorytree
+- [ ] python3Packages.universal-pathlib
+- [ ] reason-shell
+- [ ] rewrk
+- [ ] rhack
+- [ ] riff
+- [ ] risor
+- [ ] rlci
+- [ ] rsass
+- [ ] rsign2
+- [ ] rslint
+- [ ] rtz
+- [ ] runiq
+- [ ] scriptisto
+- [ ] shell2http
+- [ ] slingshot
+- [ ] slippy
+- [ ] smartcrop
+- [ ] spacer
+- [ ] specr-transpile
+- [ ] starcharts
+- [ ] starlark-rust
+- [ ] starry
+- [ ] suckit
+- [ ] symbolicator
+- [ ] teehee
+- [ ] teip
+- [ ] termimage
+- [ ] textplots
+- [ ] texture-synthesis
+- [ ] theme-sh
+- [ ] tv
+- [ ] tyson
+- [ ] unfurl
+- [ ] unzrip
+- [ ] yaegi
+- [ ] zet
+- [ ] zps
+- [ ] ztags
+- [ ] zxpy
+
+Packages that were part of this previously, but were or are now maintained
+- [x] abbreviate #476061
+- [x] ain #476054
+- [x] anew #476061
+- [x] anewer
+- [x] argc #469053
+- [x] artem
+- [x] asciicam #458367
+- [x] asciinema-agg #458553
+- [x] askalono
+- [x] astronomer #476061
+- [x] august #474064
+- [x] backdown #504682
+- [x] bandwhich
+- [x] bartib #513144
+- [x] binocle #504682
+- [x] biome
+- [x] bombardier #483044
+- [x] bottom (2 other maintainers)
+- [x] boxxy
+- [x] cargo-about
+- [x] cargo-all-features
+- [x] cargo-audit (2 other maintainers)
+- [x] cargo-auditable #458523
+- [x] cargo-benchcmp #466878
+- [x] cargo-binstall #459839
+- [x] cargo-bundle #465636
+- [x] cargo-bundle-licenses
+- [x] cargo-careful
+- [x] cargo-clone
+- [x] cargo-codspeed #476212
+- [x] cargo-component #466878
+- [x] cargo-cranky #466878
+- [x] cargo-deny
+- [x] cargo-depgraph
+- [x] cargo-dephell
+- [x] cargo-diet
+- [x] cargo-dist
+- [x] cargo-duplicates
+- [x] cargo-edit
+- [x] cargo-expand #458516
+- [x] cargo-generate
+- [x] cargo-guppy #490738
+- [x] cargo-hack #458483
+- [x] cargo-hakari
+- [x] cargo-info
+- [x] cargo-insta
+- [x] cargo-license
+- [x] cargo-llvm-lines
+- [x] cargo-local-registry #466878
+- [x] cargo-lock
+- [x] cargo-machete
+- [x] cargo-make
+- [x] cargo-modules
+- [x] cargo-mutants #466878
+- [x] cargo-nextest
+- [x] cargo-play #466878
+- [x] cargo-release #466878
+- [x] cargo-semver-checks
+- [x] cargo-show-asm
+- [x] cargo-shuttle #466878
+- [x] cargo-sort
+- [x] cargo-supply-chain
+- [x] cargo-tally
+- [x] cargo-tarpaulin #466878
+- [x] cargo-temp
+- [x] cargo-ui
+- [x] cargo-unused-features
+- [x] cargo-vet
+- [x] cargo-workspaces
+- [x] cargo-zigbuild #466878
+- [x] catnip #459484
+- [x] catnip-gtk4 #476061
+- [x] cdwe #476061
+- [x] cel-go #490528
+- [x] changie
+- [x] chit #465849
+- [x] clima #476061
+- [x] complgen #476670
+- [x] comrak
+- [x] crabz #504682
+- [x] csv2svg #496952
+- [x] csview #504682
+- [x] delta (2 other maintainers)
+- [x] difftastic
+- [x] djot-js #461044
+- [x] dnspeep #504682
+- [x] doctave #487943
+- [x] dogdns #474084
+- [x] done #487943
+- [x] dool #474084
+- [x] dua
+- [x] duf
+- [x] dufs
+- [x] dum #513141
+- [x] dutree #474084
+- [x] dysk #460631
+- [x] egglog
+- [x] emblem
+- [x] epick #487943
+- [x] erdtree
+- [x] esbuild-config #487943
+- [x] eureka-ideas #487943
+- [x] eva
+- [x] eww (3 other maintainers)
+- [x] expr #490419
+- [x] ezno #504682
+- [x] faketty #489217
+- [x] fblog #467889
+- [x] fclones #471338
+- [x] fclones-gui #471338
+- [x] fcp #487943
+- [x] fd (5 other maintainers)
+- [x] felix-fm #462809
+- [x] fh #474646
+- [x] findomain
+- [x] fishPlugins.async-prompt #489217
+- [x] fishPlugins.autopair #489217
+- [x] fontfinder #487943
+- [x] fw #496952
+- [x] fx #458220
+- [x] fzf-make
+- [x] genact
+- [x] git-dive #474084
+- [x] git-ignore #474084
+- [x] git-mit #474084
+- [x] gitnr
+- [x] gobang #513350
+- [x] gql #517653
+- [x] gtree #490848
+- [x] hayagriva #502492
+- [x] hck
+- [x] hexyl (2 other maintainers)
+- [x] highlight-assertions #574581
+- [x] hoard
+- [x] hors #516439
+- [x] httplz #474084
+- [x] httprobe #474084
+- [x] hurl #458514
+- [x] hyperfine #458097
+- [x] inferno #474084
+- [x] inlyne #489217
+- [x] jaq
+- [x] jen #459489
+- [x] jless
+- [x] joshuto
+- [x] jotdown
+- [x] jql #459482
+- [x] jrsonnet
+- [x] jsonfmt #474084
+- [x] kalker
+- [x] kind2 #577455
+- [x] kmon
+- [x] kool
+- [x] lact
+- [x] lazycli
+- [x] lemmeknow
+- [x] leptosfmt #513030
+- [x] linuxwave #464906
+- [x] lua-language-server
+- [x] lucky-commit  #474646
+- [x] lunatic #516596
+- [x] lurk #458644
+- [x] lwc #458423
+- [x] macchina #504682
+- [x] mask
+- [x] mdr #474084
+- [x] microbin
+- [x] miniserve
+- [x] minizign
+- [x] mmtc #489217
+- [x] mpvScripts.thumbnail #459105
+- [x] muffet #495935
+- [x] namaka #489217
+- [x] nerdfix
+- [x] nil
+- [x] nix-index-unwrapped
+- [x] nix-init #458466
+- [x] nix-melt #474084
+- [x] nix-update #458286
+- [x] nixos/modules/config/xdg/mime.nix
+- [x] nixos/modules/programs/git.nix #476697
+- [x] nixos/modules/services/x11/display-managers/sx.nix and nixos/tests/sx.nix #458414
+- [x] nixpkgs-hammering #474646
+- [x] nixpkgs-lint-community
+- [x] nixpkgs-review #458286
+- [x] nomino #504682
+- [x] nurl #474084
+- [x] oculante
+- [x] oha #466352
+- [x] onefetch
+- [x] ouch
+- [x] ov
+- [x] oxlint  #474646
+- [x] pactorio #476061
+- [x] patsh #489217
+- [x] piknik #543919
+- [x] pipe-rename #517647
+- [x] pkgtop
+- [x] pods  #474646
+- [x] pomsky #521540
+- [x] poop #464798
+- [x] popsicle
+- [x] postgres-language-server
+- [x] process-viewer #474084
+- [x] projectable #513725
+- [x] psitop
+- [x] pw-viz #513163
+- [x] pw-volume
+- [x] pwvucontrol
+- [x] python-launcher
+- [x] python3Packages.xdg-base-dirs
+- [x] pzip #543750, #545086
+- [x] rare-regex #458420
+- [x] regex-cli #458289
+- [x] repgrep #474646
+- [x] rhai-doc #474084
+- [x] ripdrag #496952
+- [x] ripsecrets #513037
+- [x] rnr
+- [x] roogle #474084
+- [x] rq
+- [x] rsonpath #513170
+- [x] ruff
+- [x] rune #513147
+- [x] rune-languageserver #496952
+- [x] runme #463360
+- [x] rust-audit-info #496952
+- [x] rust-code-analysis #496952
+- [x] rust-motd #458417
+- [x] rust-petname #467899
+- [x] rust-script #496952
+- [x] rust-traverse #496952
+- [x] rustscan #493768
+- [x] rusty-man
+- [x] rustycli #474084
+- [x] rustypaste
+- [x] rustypaste-cli #474084
+- [x] rustywind #496952
+- [x] safecloset #496952
+- [x] sagoin #489217
+- [x] samply
+- [x] sccache
+- [x] scip #458426
+- [x] scraper #471323
+- [x] selene #458446
+- [x] shaq
+- [x] shotgun
+- [x] sic-image-cli #504682
+- [x] simple-http-server #496952
+- [x] skate
+- [x] snazy
+- [x] sniffnet
+- [x] snixembed #528683
+- [x] src-cli
+- [x] star-history #474084
+- [x] static-server
+- [x] static-web-server
+- [x] statix #469055
+- [x] strace-analyzer #474084
+- [x] stylua #458161
+- [x] svg2pdf
+- [x] sx
+- [x] synth #462054
+- [x] systeroid
+- [x] tailer #458526
+- [x] taizen #458443
+- [x] taplo #458478
+- [x] tela-icon-theme
+- [x] the-way
+- [x] thokr
+- [x] tidy-viewer #459063
+- [x] timelimit #543577
+- [x] tml #543571
+- [x] toml2nix #482599
+- [x] topfew #458432
+- [x] topfew-rs #458432
+- [x] topiary
+- [x] trippy #474084
+- [x] ttop
+- [x] ttyper
+- [x] tui-journal #458230
+- [x] turtle-build #517644
+- [x] typer  #474646
+- [x] typeshare #513124
+- [x] typical
+- [x] typioca #458421
+- [x] typos
+- [x] typst (actively maintained)
+- [x] typst-live #474084
+- [x] typstfmt #455686
+- [x] ulid #458453
+- [x] unimap #543572
+- [x] upiano #543293
+- [x] verco #476061
+- [x] vimPlugins.nvim-treesitter #489217
+- [x] wasmer-pack #504682
+- [x] wazero #458439
+- [x] wthrr #474084
+- [x] xc
+- [x] xh
+- [x] xplr
+- [x] xq-xml #504972
+- [x] zf
+- [x] zine
+- [x] zls
+- [x] zon2nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/458096
