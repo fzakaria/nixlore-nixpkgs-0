@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.garth: 0.5.18 -> 0.5.19
-Date: Mon, 03 Nov 2025 21:53:54 +0000
-Message-ID: <457430.r3413065885@nixpkgs.nixlore.dev>
-In-Reply-To: <457430@nixpkgs.nixlore.dev>
-References: <457430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.39.6 -> 0.39.7
+Date: Mon, 03 Nov 2025 21:54:04 +0000
+Message-ID: <457514.merged.1762206844@nixpkgs.nixlore.dev>
+In-Reply-To: <457514@nixpkgs.nixlore.dev>
+References: <457514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457430#pullrequestreview-3413065885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457514
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as c82d5d845b65d9238d74ad7222e5041f94fef2dc.
