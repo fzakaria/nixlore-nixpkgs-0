@@ -1,67 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codebuff: 1.0.506 -> 1.0.508
-Date: Mon, 03 Nov 2025 19:38:03 +0000
-Message-ID: <458214.patch.598257894225@nixpkgs.nixlore.dev>
-In-Reply-To: <458214@nixpkgs.nixlore.dev>
-References: <458214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: mark broken on darwin
+Date: Mon, 03 Nov 2025 19:39:08 +0000
+Message-ID: <458207.c3482193161@nixpkgs.nixlore.dev>
+In-Reply-To: <458207@nixpkgs.nixlore.dev>
+References: <458207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458214/commits/5982578942254a15fea87ac63a24e0622287b24a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458207#issuecomment-3482193161
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codebuff/package-lock.json | 8 ++++----
- pkgs/by-name/co/codebuff/package.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+I'm pretty sure this is an upstream issue and not nix sandbox.
 
-diff --git a/pkgs/by-name/co/codebuff/package-lock.json b/pkgs/by-name/co/codebuff/package-lock.json
-index 513b3e924bd2..cdab79a2c6d4 100644
---- a/pkgs/by-name/co/codebuff/package-lock.json
-+++ b/pkgs/by-name/co/codebuff/package-lock.json
-@@ -5,7 +5,7 @@
-   "packages": {
-     "": {
-       "dependencies": {
--        "codebuff": "^1.0.506"
-+        "codebuff": "^1.0.508"
-       }
-     },
-     "node_modules/chownr": {
-@@ -18,9 +18,9 @@
-       }
-     },
-     "node_modules/codebuff": {
--      "version": "1.0.506",
--      "resolved": "https://registry.npmjs.org/codebuff/-/codebuff-1.0.506.tgz",
--      "integrity": "sha512-9iviqvCGCd6JB3POccbRkaW05NlhTrh1mHDC9UX5nkGDhge9DRUMpjwycg/IX4OsWPdSvR6dkW4p5cLvy1/8OQ==",
-+      "version": "1.0.508",
-+      "resolved": "https://registry.npmjs.org/codebuff/-/codebuff-1.0.508.tgz",
-+      "integrity": "sha512-iNxa+WYeJpr+zhOwyk/F+tpptKwdWTmj0Fo8H7w+KII/ydtufnqNYGoSMJ0tGHhHaL1l0T+alO+FAr7RyjuM/Q==",
-       "cpu": [
-         "x64",
-         "arm64"
-diff --git a/pkgs/by-name/co/codebuff/package.nix b/pkgs/by-name/co/codebuff/package.nix
-index 51872f011859..a6ed2da84ebe 100644
---- a/pkgs/by-name/co/codebuff/package.nix
-+++ b/pkgs/by-name/co/codebuff/package.nix
-@@ -6,14 +6,14 @@
- 
- buildNpmPackage rec {
-   pname = "codebuff";
--  version = "1.0.506";
-+  version = "1.0.508";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/codebuff/-/codebuff-${version}.tgz";
--    hash = "sha256-T+cevGbgTvZGdy8l2C5m3By9WhHIEZ1n2MOhxWzN1Hg=";
-+    hash = "sha256-hLDW/WZXXo9bYNF5uU0+Mmf//phLSPXU3yKXNBNACz0=";
-   };
- 
--  npmDepsHash = "sha256-hGMhkbVpG8ed0VS1gm8VPPGaEq7LapjF/MXS7mUO0HU=";
-+  npmDepsHash = "sha256-G8nFBQaAro325jpxI115Jpdl6n3yyrG9sASyZdQ/aLI=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
+e.g. here's the error in a non-sandbox build:
+
+```
+┃        > --- FAIL: TestMergeJobOptions (0.00s)
+┃        >     --- FAIL: TestMergeJobOptions/Ignore (0.00s)
+┃        >         docker_run_test.go:383:
+┃        >              Error Trace:    /nix/var/nix/builds/nix-29399-2550397556/source/act/container/docker_run_test.go:383
+┃        >              Error:          Received unexpected error:
+┃        >                              Cannot process container options: '--pid=host --device=/dev/sda': 'unknown server OS: darwin'
+┃        >              Test:           TestMergeJobOptions/Ignore
+┃        > time="2025-11-03T19:37:42Z" level=debug msg="Stripping prefix:/nix/var/nix/builds/nix-29399-2550397556/TestCopyDir1124336554/001/ src:/nix/var/nix/builds/nix-29399-2550397556/…
+┃        > FAIL
+┃        > FAIL code.forgejo.org/forgejo/runner/v11/act/container       0.334s
+┃        > FAIL
+┃        For full logs, run:
+┃          nix log /nix/store/myqv8p1j557h56nk91zpkxm8m707zv8j-forgejo-runner-11.2.0.drv
+```
