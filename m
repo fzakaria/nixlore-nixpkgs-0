@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textnets: 0.10.3 -> 0.10.4
-Date: Mon, 03 Nov 2025 09:10:31 +0000
-Message-ID: <457596.merged.1762161031@nixpkgs.nixlore.dev>
-In-Reply-To: <457596@nixpkgs.nixlore.dev>
-References: <457596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmm: 8.3.1 -> 8.4.0
+Date: Mon, 03 Nov 2025 09:11:10 +0000
+Message-ID: <457921.r3410064387@nixpkgs.nixlore.dev>
+In-Reply-To: <457921@nixpkgs.nixlore.dev>
+References: <457921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457596
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457921#pullrequestreview-3410064387
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e57db6c6bfe048f45f698cb08d866f5c5944c9c1.
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
