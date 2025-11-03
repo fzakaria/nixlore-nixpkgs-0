@@ -1,43 +1,51 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: don't build tests if check is disabled
-Date: Mon, 03 Nov 2025 17:37:39 +0000
-Message-ID: <458164.c3481732046@nixpkgs.nixlore.dev>
-In-Reply-To: <458164@nixpkgs.nixlore.dev>
-References: <458164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlist: 4.1.5 -> 4.1.6
+Date: Mon, 03 Nov 2025 17:39:00 +0000
+Message-ID: <458130.c3481736396@nixpkgs.nixlore.dev>
+In-Reply-To: <458130@nixpkgs.nixlore.dev>
+References: <458130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458164#issuecomment-3481732046
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458130#issuecomment-3481736396
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 458164 --package pkgsCross.mingwW64.openssl --package pkgsCross.aarch64-multiplatform.openssl --package openssl`
-Commit: `e0ae3ab58a65c549c713628a5f09825d06fbe1c1`
+Command: `nixpkgs-review pr 458130`
+Commit: [`60196255173026b2d1fa2618c1d3f8630903f84b`](https://github.com/NixOS/nixpkgs/commit/60196255173026b2d1fa2618c1d3f8630903f84b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60196255173026b2d1fa2618c1d3f8630903f84b..pull/458130/head))
+Merge: [`62e4d7a270cb86b177848a2f7baf50b73dc50068`](https://github.com/NixOS/nixpkgs/commit/62e4d7a270cb86b177848a2f7baf50b73dc50068)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/19042957203
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 17 packages built:
+  :white_check_mark: 1 package built:
 
-- openssl
-- openssl.bin (openssl.bin.bin, openssl.bin.debug, openssl.bin.dev, openssl.bin.doc, openssl.bin.man)
-- openssl.debug (openssl.debug.bin, openssl.debug.debug, openssl.debug.dev, openssl.debug.doc, openssl.debug.man)
-- openssl.dev (openssl.dev.bin, openssl.dev.debug, openssl.dev.dev, openssl.dev.doc, openssl.dev.man)
-- openssl.doc (openssl.doc.bin, openssl.doc.debug, openssl.doc.dev, openssl.doc.doc, openssl.doc.man)
-- openssl.man (openssl.man.bin, openssl.man.debug, openssl.man.dev, openssl.man.doc, openssl.man.man)
-- pkgsCross.aarch64-multiplatform.openssl
-- pkgsCross.aarch64-multiplatform.openssl.bin (pkgsCross.aarch64-multiplatform.openssl.bin.bin, pkgsCross.aarch64-multiplatform.openssl.bin.debug, pkgsCross.aarch64-multiplatform.openssl.bin.dev, pkgsCross.aarch64-multiplatform.openssl.bin.doc, pkgsCross.aarch64-multiplatform.openssl.bin.man)
-- pkgsCross.aarch64-multiplatform.openssl.debug (pkgsCross.aarch64-multiplatform.openssl.debug.bin, pkgsCross.aarch64-multiplatform.openssl.debug.debug, pkgsCross.aarch64-multiplatform.openssl.debug.dev, pkgsCross.aarch64-multiplatform.openssl.debug.doc, pkgsCross.aarch64-multiplatform.openssl.debug.man)
-- pkgsCross.aarch64-multiplatform.openssl.dev (pkgsCross.aarch64-multiplatform.openssl.dev.bin, pkgsCross.aarch64-multiplatform.openssl.dev.debug, pkgsCross.aarch64-multiplatform.openssl.dev.dev, pkgsCross.aarch64-multiplatform.openssl.dev.doc, pkgsCross.aarch64-multiplatform.openssl.dev.man)
-- pkgsCross.aarch64-multiplatform.openssl.doc (pkgsCross.aarch64-multiplatform.openssl.doc.bin, pkgsCross.aarch64-multiplatform.openssl.doc.debug, pkgsCross.aarch64-multiplatform.openssl.doc.dev, pkgsCross.aarch64-multiplatform.openssl.doc.doc, pkgsCross.aarch64-multiplatform.openssl.doc.man)
-- pkgsCross.aarch64-multiplatform.openssl.man (pkgsCross.aarch64-multiplatform.openssl.man.bin, pkgsCross.aarch64-multiplatform.openssl.man.debug, pkgsCross.aarch64-multiplatform.openssl.man.dev, pkgsCross.aarch64-multiplatform.openssl.man.doc, pkgsCross.aarch64-multiplatform.openssl.man.man)
-- pkgsCross.mingwW64.openssl
-- pkgsCross.mingwW64.openssl.bin (pkgsCross.mingwW64.openssl.bin.bin, pkgsCross.mingwW64.openssl.bin.dev, pkgsCross.mingwW64.openssl.bin.doc, pkgsCross.mingwW64.openssl.bin.man)
-- pkgsCross.mingwW64.openssl.dev (pkgsCross.mingwW64.openssl.dev.bin, pkgsCross.mingwW64.openssl.dev.dev, pkgsCross.mingwW64.openssl.dev.doc, pkgsCross.mingwW64.openssl.dev.man)
-- pkgsCross.mingwW64.openssl.doc (pkgsCross.mingwW64.openssl.doc.bin, pkgsCross.mingwW64.openssl.doc.dev, pkgsCross.mingwW64.openssl.doc.doc, pkgsCross.mingwW64.openssl.doc.man)
-- pkgsCross.mingwW64.openssl.man (pkgsCross.mingwW64.openssl.man.bin, pkgsCross.mingwW64.openssl.man.dev, pkgsCross.mingwW64.openssl.man.doc, pkgsCross.mingwW64.openssl.man.man)
+- openlist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openlist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openlist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openlist
