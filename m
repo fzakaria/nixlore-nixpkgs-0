@@ -1,69 +1,34 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helix: build offline documentation
-Date: Mon, 03 Nov 2025 13:55:26 +0000
-Message-ID: <458103.patch.a4b4785390ee@nixpkgs.nixlore.dev>
-In-Reply-To: <458103@nixpkgs.nixlore.dev>
-References: <458103@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dbip-country-lite: add Guanran928 to maintainers
+Date: Mon, 03 Nov 2025 13:55:27 +0000
+Message-ID: <458102.patch.91cb66d6984c@nixpkgs.nixlore.dev>
+In-Reply-To: <458102@nixpkgs.nixlore.dev>
+References: <458102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458103/commits/a4b4785390eee73eda1e4fd05cf34ad91e7b0a74
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458102/commits/91cb66d6984ca6566fd6482ae4fb2dcfa42b7be2
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/helix/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/db/dbip-country-lite/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-index 24807a948a21..aadb208723c4 100644
---- a/pkgs/by-name/he/helix/package.nix
-+++ b/pkgs/by-name/he/helix/package.nix
-@@ -2,6 +2,7 @@
-   fetchzip,
-   lib,
-   rustPlatform,
-+  mdbook,
-   git,
-   installShellFiles,
-   versionCheckHook,
-@@ -11,6 +12,10 @@
- rustPlatform.buildRustPackage (final: {
-   pname = "helix";
-   version = "25.07.1";
-+  outputs = [
-+    "out"
-+    "doc"
-+  ];
- 
-   # This release tarball includes source code for the tree-sitter grammars,
-   # which is not ordinarily part of the repository.
-@@ -25,20 +30,26 @@ rustPlatform.buildRustPackage (final: {
-   nativeBuildInputs = [
-     git
-     installShellFiles
-+    mdbook
-   ];
- 
-   env.HELIX_DEFAULT_RUNTIME = "${placeholder "out"}/lib/runtime";
- 
-+  postBuild = ''
-+    mdbook build book -d ../book-html
-+  '';
-+
-   postInstall = ''
-     # not needed at runtime
-     rm -r runtime/grammars/sources
- 
--    mkdir -p $out/lib
-+    mkdir -p $out/lib $doc/share/doc
-     cp -r runtime $out/lib
-     installShellCompletion contrib/completion/hx.{bash,fish,zsh}
-     mkdir -p $out/share/{applications,icons/hicolor/256x256/apps}
-     cp contrib/Helix.desktop $out/share/applications
-     cp contrib/helix.png $out/share/icons/hicolor/256x256/apps
-+    cp -r book-html $doc/share/doc/$name
-   '';
- 
-   nativeInstallCheckInputs = [
+diff --git a/pkgs/by-name/db/dbip-country-lite/package.nix b/pkgs/by-name/db/dbip-country-lite/package.nix
+index 11232a1e7ff7..1c484c2f8224 100644
+--- a/pkgs/by-name/db/dbip-country-lite/package.nix
++++ b/pkgs/by-name/db/dbip-country-lite/package.nix
+@@ -29,7 +29,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     description = "Free IP to Country Lite database by DB-IP";
+     homepage = "https://db-ip.com/db/download/ip-to-country-lite";
+     license = lib.licenses.cc-by-40;
+-    maintainers = with lib.maintainers; [ nickcao ];
++    maintainers = with lib.maintainers; [
++      nickcao
++      Guanran928
++    ];
+     platforms = lib.platforms.all;
+   };
+ })
