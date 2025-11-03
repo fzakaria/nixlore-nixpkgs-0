@@ -1,20 +1,15 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 3.2.1 -> 3.3.2
-Date: Mon, 03 Nov 2025 08:58:04 +0000
-Message-ID: <457258.r3410011361@nixpkgs.nixlore.dev>
-In-Reply-To: <457258@nixpkgs.nixlore.dev>
-References: <457258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: patch `tail` printing too few lines
+Date: Mon, 03 Nov 2025 08:58:56 +0000
+Message-ID: <457547.c3479521034@nixpkgs.nixlore.dev>
+In-Reply-To: <457547@nixpkgs.nixlore.dev>
+References: <457547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457258#pullrequestreview-3410011361
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457547#issuecomment-3479521034
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the upgrade & cleaner way to use `dart-sass` compilation.
-I wonder if that would be worth adding to a wiki entry somewhere
-
-Reviewed-by: litchipi <litchipi@users.noreply.github.com>
+This all makes me wonder whether we even need 9.8 now for anything.  In particular, what coreutils will end up in the new stable NixOS 25.11.
