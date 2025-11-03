@@ -1,17 +1,15 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wemeet: 3.19.2.400 -> 3.26.10.400
-Date: Mon, 03 Nov 2025 09:56:51 +0000
-Message-ID: <458022.r3410240766@nixpkgs.nixlore.dev>
-In-Reply-To: <458022@nixpkgs.nixlore.dev>
-References: <458022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmm: 8.3.1 -> 8.4.0
+Date: Mon, 03 Nov 2025 09:56:55 +0000
+Message-ID: <457921.merged.1762163815@nixpkgs.nixlore.dev>
+In-Reply-To: <457921@nixpkgs.nixlore.dev>
+References: <457921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458022#pullrequestreview-3410240766
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457921
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
+Merged into master as 115ecbfd90a5c512fac616c8d2f23b259ab22f62.
