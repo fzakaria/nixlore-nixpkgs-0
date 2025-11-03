@@ -1,23 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philippschuetz" <philippschuetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] haskellPackages: stackage LTS 24.12 -> LTS 24.16
-Date: Mon, 03 Nov 2025 05:41:37 +0000
-Message-ID: <452254.c3478977819@nixpkgs.nixlore.dev>
-In-Reply-To: <452254@nixpkgs.nixlore.dev>
-References: <452254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kobweb-cli: init at 0.9.21
+Date: Mon, 03 Nov 2025 12:20:05 +0000
+Message-ID: <452229.rc2486292670@nixpkgs.nixlore.dev>
+In-Reply-To: <452229.rc2484927979@nixpkgs.nixlore.dev>
+References: <452229@nixpkgs.nixlore.dev> <452229.rc2484927979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452254#issuecomment-3478977819
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452229#discussion_r2486292670
+X-GitHub-Login: philippschuetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Please don’t bypass the merge queue in the future, it’s there for a reason!)
+> diff --git a/pkgs/by-name/ko/kobweb-cli/package.nix b/pkgs/by-name/ko/kobweb-cli/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "kobweb-cli";
+> +  version = "0.9.21";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/varabyte/kobweb-cli/releases/download/v${version}/kobweb-${version}.tar";
+> +    sha256 = "sha256:0wy7jqzafr9w2d8l52ykqr5ify6xj029j7z3wv38sqc6zr7fvskp";
+> +  };
 
-Unfortuantely, because of how things are set up, it's essentially impossible to merge haskell-updates with the merge queue, because GitHub always shows conflicts.
-
-(that being said, it is possible to run eval locally after creating the merge commit)
-
-I will need to wake up first and then look into the Eval failure soon-ish.
-
-Edit: I see this was already fixed last night.
+Won't change, because I want to fetch the release instead of the source code.
