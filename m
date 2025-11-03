@@ -1,63 +1,50 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pricehist: 1.4.7 -> 1.4.14, adopt
-Date: Mon, 03 Nov 2025 10:46:59 +0000
-Message-ID: <458066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pricehist: 1.4.7 -> 1.4.14
+Date: Mon, 03 Nov 2025 10:47:00 +0000
+Message-ID: <458066.patch.77403f189b17@nixpkgs.nixlore.dev>
+In-Reply-To: <458066@nixpkgs.nixlore.dev>
+References: <458066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458066/commits/77403f189b170b1b5a395db81d22b42b5a26a349
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/457852
-
-`pricehist` was failing builds on Hydra since Aug due to lxml update to 6.0.0.
-[nixpkgs.pricehist.x86_64-linux](https://hydra.nixos.org/build/310438872)
-[nixpkgs.pricehist.aarch64-linux](https://hydra.nixos.org/build/310438871)
-[nixpkgs.pricehist.x86_64-darwin](https://hydra.nixos.org/build/310652015)
-[nixpkgs.pricehist.aarch64-darwin](https://hydra.nixos.org/build/310652012)
-
-Diff: https://gitlab.com/chrisberkhout/pricehist/-/compare/1.4.7...1.4.14?from_project_id=25839537
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pr/pricehist/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458066
-base-commit: bccf825b0977eb2974a9fbcb1e39833885df132d
+diff --git a/pkgs/by-name/pr/pricehist/package.nix b/pkgs/by-name/pr/pricehist/package.nix
+index 00ed59849993..da36ed23a92d 100644
+--- a/pkgs/by-name/pr/pricehist/package.nix
++++ b/pkgs/by-name/pr/pricehist/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "pricehist";
+-  version = "1.4.7";
++  version = "1.4.14";
+   format = "pyproject";
+ 
+   src = fetchFromGitLab {
+     owner = "chrisberkhout";
+     repo = "pricehist";
+     tag = version;
+-    hash = "sha256-SBRJxNnA+nOxO6h97WZZHwhxoXeNtb5+rDayn4Hw6so=";
++    hash = "sha256-BnyoSYVjs2odnOzSpvgMF860PDkz7tPNnM0s3Fep5G0=";
+   };
+ 
+   dependencies = with python3Packages; [
+@@ -23,6 +23,10 @@ python3Packages.buildPythonApplication rec {
+     curlify
+   ];
+ 
++  pythonRelaxDeps = [
++    "lxml"
++  ];
++
+   build-system = with python3Packages; [
+     poetry-core
+   ];
