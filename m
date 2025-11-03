@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.56.10 -> 0.58.2
-Date: Mon, 03 Nov 2025 15:54:26 +0000
-Message-ID: <458141.patch.3bd1d4c06fd6@nixpkgs.nixlore.dev>
-In-Reply-To: <458141@nixpkgs.nixlore.dev>
-References: <458141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _3llo: migrate to by-name
+Date: Mon, 03 Nov 2025 15:54:39 +0000
+Message-ID: <458139.r3411699603@nixpkgs.nixlore.dev>
+In-Reply-To: <458139@nixpkgs.nixlore.dev>
+References: <458139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458141/commits/3bd1d4c06fd66a9e72293652c52626cd6cedd7ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458139#pullrequestreview-3411699603
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/metabase/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull Request Overview
 
-diff --git a/pkgs/by-name/me/metabase/package.nix b/pkgs/by-name/me/metabase/package.nix
-index c3aa49b23ecd..9ea578c719c3 100644
---- a/pkgs/by-name/me/metabase/package.nix
-+++ b/pkgs/by-name/me/metabase/package.nix
-@@ -12,11 +12,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "metabase";
--  version = "0.56.10";
-+  version = "0.58.2";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${finalAttrs.version}/metabase.jar";
--    hash = "sha256-otpNh9TJnUoHjAVVCkrsJO93nIeEfaNC8amZdTvreIE=";
-+    hash = "sha256-stMlL0QSM4Py5xh2CsAV53v1FSc9u6NBQ+i5oLfewoQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+This PR migrates the `_3llo` package from the old `pkgs/tools/misc/3llo` structure to the new `pkgs/by-name/_3/_3llo/` directory structure, following Nixpkgs' by-name organization pattern.
+
+- Removes the manual `callPackage` entry from `all-packages.nix` (automatic discovery in by-name)
+- Modernizes `package.nix` formatting and removes the deprecated `with lib` pattern
+- Adds Ruby gem dependency files (`Gemfile`, `Gemfile.lock`, `gemset.nix`)
+
+### Reviewed Changes
+
+Copilot reviewed 2 out of 5 changed files in this pull request and generated no comments.
+
+Show a summary per file
+| File | Description |
+| ---- | ----------- |
+| pkgs/top-level/all-packages.nix | Removes manual package reference as by-name structure provides automatic discovery |
+| pkgs/by-name/_3/_3llo/package.nix | Updates formatting to multi-line function arguments and replaces `with lib` pattern with explicit `lib.` prefix |
+| pkgs/by-name/_3/_3llo/gemset.nix | Adds Ruby gem dependency specifications for bundlerApp |
+| pkgs/by-name/_3/_3llo/Gemfile.lock | Adds locked Ruby gem versions for reproducible builds |
+| pkgs/by-name/_3/_3llo/Gemfile | Adds Ruby gem source specification |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
