@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.sun2: 3.4.2b1 -> 3.4.2
-Date: Mon, 03 Nov 2025 22:10:38 +0000
-Message-ID: <458202.merged.1762207838@nixpkgs.nixlore.dev>
-In-Reply-To: <458202@nixpkgs.nixlore.dev>
-References: <458202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] julia-bin: fix julia-bin.withPackages
+Date: Mon, 03 Nov 2025 22:11:28 +0000
+Message-ID: <458268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458202
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458268
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49819e2feec03db8d2d3a26dffe5fac9b31530af.
+Bot-based backport to `release-25.05`, triggered by a label in #458218.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458268
+base-commit: e71013139fcaf1e146949b34af30c6120687c5e2
