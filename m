@@ -1,21 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocb: init at 0.2
-Date: Mon, 03 Nov 2025 20:49:06 +0000
-Message-ID: <458144.rc2487815474@nixpkgs.nixlore.dev>
-In-Reply-To: <458144.patch.9fd7bd516cc4@nixpkgs.nixlore.dev>
-References: <458144@nixpkgs.nixlore.dev> <458144.patch.9fd7bd516cc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/bot: fix infinite labeling cycle
+Date: Mon, 03 Nov 2025 20:49:30 +0000
+Message-ID: <458184.c3482545694@nixpkgs.nixlore.dev>
+In-Reply-To: <458184@nixpkgs.nixlore.dev>
+References: <458184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458144#discussion_r2487815474
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458184#issuecomment-3482545694
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocb/default.nix b/pkgs/development/ocaml-modules/ocb/default.nix
-
-```suggestion
-
-```
-
-Those libraries are not needed, are they?
+Thanks JavaScript 🤦🏻
