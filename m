@@ -1,27 +1,27 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: init qBittorrent exporter
-Date: Mon, 03 Nov 2025 19:36:10 +0000
-Message-ID: <456684.c3482182544@nixpkgs.nixlore.dev>
-In-Reply-To: <456684@nixpkgs.nixlore.dev>
-References: <456684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] protonvpn-gui: 4.9.7 -> 4.12.0
+Date: Mon, 03 Nov 2025 20:28:41 +0000
+Message-ID: <456599.rc2487768559@nixpkgs.nixlore.dev>
+In-Reply-To: <456599.patch.7d15ecc6059b@nixpkgs.nixlore.dev>
+References: <456599@nixpkgs.nixlore.dev> <456599.patch.7d15ecc6059b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456684#issuecomment-3482182544
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599#discussion_r2487768559
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The minimal set to be able to handle what I use currently is:
+> diff --git a/pkgs/development/python-modules/proton-vpn-local-agent/default.nix b/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
+> @@ -28,14 +29,15 @@ buildPythonPackage rec {
+> [...]
+>    };
+>  
+>    sourceRoot = "${src.name}/python-proton-vpn-local-agent";
+>  
+>    cargoBuildType = "release";
+>    nativeBuildInputs = [
+>      cargo
+> +    pypaInstallHook
 
-- `ENABLE_HIGH_CARDINALITY`
-- `ENABLE_INCREASED_CARDINALITY`
-- `ENABLE_LABEL_WITH_HASH`
-- `ENABLE_LABEL_WITH_TRACKER`
-- `ENABLE_TRACKER`
-- `EXPORTER_PORT`
-- `EXPORTER_URL`
-- `QBITTORRENT_BASE_URL`
-- `QBITTORRENT_PASSWORD_FILE`
-- `QBITTORRENT_TIMEOUT`
-- `QBITTORRENT_USERNAME`
+Isn't that there by default?
