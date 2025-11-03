@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.76.0 -> 7.77.1
-Date: Mon, 03 Nov 2025 10:57:33 +0000
-Message-ID: <457111.c3479943856@nixpkgs.nixlore.dev>
-In-Reply-To: <457111@nixpkgs.nixlore.dev>
-References: <457111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] windows.sdk: Seperate fetch & splat to try and fix Darwin
+Date: Mon, 03 Nov 2025 11:02:32 +0000
+Message-ID: <457306.c3479960973@nixpkgs.nixlore.dev>
+In-Reply-To: <457306@nixpkgs.nixlore.dev>
+References: <457306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457111#issuecomment-3479943856
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457306#issuecomment-3479960973
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #458068
+> > CC @NixOS/nixpkgs-ci https://github.com/NixOS/nixpkgs/actions/runs/19016272294/job/54304565048?pr=457306
+> 
+> Looks like `listWorkflowRuns(/* ... */).data.workflow_runs[0].id` evaluated to `undefined.id`.
+
+Ah, I remember now. This is an expected failure after #457527. It only happens when the PR was last pushed to before that PR - and then undrafted afterwards. This is what happened here.
+
+Close+re-open will fix this.
