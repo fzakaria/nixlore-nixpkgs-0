@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mat2: fix broken test
-Date: Mon, 03 Nov 2025 17:46:54 +0000
-Message-ID: <439328.c3481777904@nixpkgs.nixlore.dev>
-In-Reply-To: <439328@nixpkgs.nixlore.dev>
-References: <439328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rare-regex: 0.4.4 -> 0.5.2
+Date: Mon, 03 Nov 2025 21:14:39 +0000
+Message-ID: <439399.c3482634009@nixpkgs.nixlore.dev>
+In-Reply-To: <439399@nixpkgs.nixlore.dev>
+References: <439399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439328#issuecomment-3481777904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439399#issuecomment-3482634009
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-439328-to-release-25.05 origin/release-25.05
-cd .worktree/backport-439328-to-release-25.05
-git switch --create backport-439328-to-release-25.05
-git cherry-pick -x 16dfcab9b6191f7984da06762474c79e8cbf42fb
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439399`
+Commit: `306edf4c588bdbb11074fc030a0acf321c85b637`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rare-regex
