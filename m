@@ -1,69 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Mon, 03 Nov 2025 17:05:15 +0000
-Message-ID: <442017.c3481590732@nixpkgs.nixlore.dev>
-In-Reply-To: <442017@nixpkgs.nixlore.dev>
-References: <442017@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2025 23:59:31 +0000
+Message-ID: <442017.rc2488195936@nixpkgs.nixlore.dev>
+In-Reply-To: <442017.patch.2f1e987df5ba@nixpkgs.nixlore.dev>
+References: <442017@nixpkgs.nixlore.dev> <442017.patch.2f1e987df5ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-3481590732
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#discussion_r2488195936
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/hooks/cmake.section.md b/doc/hooks/cmake.section.md
+> @@ -16,9 +16,35 @@ You can disable this hook’s behavior by setting `configurePhase` to a custom v
+>  
+>  ### CMake Exclusive Variables {#cmake-exclusive-variables}
+>  
+> +#### `cmakeEntries` {#cmake-entries}
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 442017 -p cmakeMinimal -p cmake -p bcc`
-Commit: [`182e3ab18e0da37cd575c8dd823a8dc968b8128d`](https://github.com/NixOS/nixpkgs/commit/182e3ab18e0da37cd575c8dd823a8dc968b8128d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/182e3ab18e0da37cd575c8dd823a8dc968b8128d..pull/442017/head))
-Merge: [`5ccef07aff19527b94145ca080d073effd244e03`](https://github.com/NixOS/nixpkgs/commit/5ccef07aff19527b94145ca080d073effd244e03)
-
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/19035963338
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- bcc
-- bcc.man (bcc.man.man)
-
-  :white_check_mark: 4 packages built:
-
-- cmake
-- cmake.debug (cmake.debug.debug)
-- cmakeMinimal
-- cmakeMinimal.debug (cmakeMinimal.debug.debug)
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- bcc
-- bcc.man (bcc.man.man)
-
-  :white_check_mark: 4 packages built:
-
-- cmake
-- cmake.debug (cmake.debug.debug)
-- cmakeMinimal
-- cmakeMinimal.debug (cmakeMinimal.debug.debug)
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- cmake
-- cmakeMinimal
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- cmake
-- cmakeMinimal
+Is there prior art in Nixpkgs that we can refer to here, such as for another build system?
