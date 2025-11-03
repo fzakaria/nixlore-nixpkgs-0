@@ -1,31 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-open-router: 0.3.1 -> 0.3.2
-Date: Mon, 03 Nov 2025 16:42:32 +0000
-Message-ID: <458149.c3481480151@nixpkgs.nixlore.dev>
-In-Reply-To: <458149@nixpkgs.nixlore.dev>
-References: <458149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curlMinimal: apply paused HTTP/2 transfer fix
+Date: Mon, 03 Nov 2025 16:44:01 +0000
+Message-ID: <458142.r3411951326@nixpkgs.nixlore.dev>
+In-Reply-To: <458142@nixpkgs.nixlore.dev>
+References: <458142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458149#issuecomment-3481480151
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458142#pullrequestreview-3411951326
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Okay, both `curlMinimal` and `curl` build with this. The change itself was merged upstream, and the documentation around it makes sense. I don't see any issues why we wouldn't want this in nixpkgs.
 
-Command: `nixpkgs-review pr 458149`
-Commit: `6d97f3cf4aa2cb955f5785ce2a6e2264022d25ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.open_router
-- python312Packages.python-open-router
-- python312Packages.python-open-router.dist
-- python313Packages.python-open-router
-- python313Packages.python-open-router.dist
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
