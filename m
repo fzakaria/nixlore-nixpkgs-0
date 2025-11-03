@@ -1,34 +1,15 @@
-From: "networkException" <git@nwex.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 142.0.7444.59-1 -> 142.0.7444.59-2
-Date: Mon, 03 Nov 2025 20:34:22 +0000
-Message-ID: <458231.patch.27df018c93b0@nixpkgs.nixlore.dev>
-In-Reply-To: <458231@nixpkgs.nixlore.dev>
-References: <458231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mani: 0.31.0 -> 0.31.1
+Date: Mon, 03 Nov 2025 20:34:31 +0000
+Message-ID: <458219.merged.1762202071@nixpkgs.nixlore.dev>
+In-Reply-To: <458219@nixpkgs.nixlore.dev>
+References: <458219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458231/commits/27df018c93b09ada3ca39d628478c575b866558c
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ungoogled-software/ungoogled-chromium/releases/tag/142.0.7444.59-2
----
- pkgs/applications/networking/browsers/chromium/info.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index b33c225dde59..1725526143ae 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -825,8 +825,8 @@
-         "hash": "sha256-sm5GWbkm3ua7EkCWTuY4TG6EXKe3asXTrH1APnNARJQ="
-       },
-       "ungoogled-patches": {
--        "rev": "142.0.7444.59-1",
--        "hash": "sha256-WlrUSUcV1kN2xWbOJO+VshELAgGhXInIDvZswrWYfsQ="
-+        "rev": "142.0.7444.59-2",
-+        "hash": "sha256-Cjcy6ohVNt2eAD+m4ZTbeoHH9i4znkdgN0ZaysU8Whk="
-       },
-       "npmHash": "sha256-i1eQ4YlrWSgY522OlFtGDDPmxE2zd1hDM03AzR8RafE="
-     },
+Merged into master as 2f3514442bb3ad4c462a3f803aa5bf5896beb3d3.
