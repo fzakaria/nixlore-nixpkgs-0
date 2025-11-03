@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] windows.sdk: Seperate fetch & splat to try and fix Darwin
-Date: Mon, 03 Nov 2025 11:02:32 +0000
-Message-ID: <457306.closed.1762167752@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2025 11:02:36 +0000
+Message-ID: <457306.reopened.1762167756@nixpkgs.nixlore.dev>
 In-Reply-To: <457306@nixpkgs.nixlore.dev>
 References: <457306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
