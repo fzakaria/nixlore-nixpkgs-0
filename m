@@ -1,93 +1,61 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgit: init at 0.0.11
-Date: Mon, 03 Nov 2025 01:45:30 +0000
-Message-ID: <457959.c3478661708@nixpkgs.nixlore.dev>
-In-Reply-To: <457959@nixpkgs.nixlore.dev>
-References: <457959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fritzconnection: fix tests on Darwin
+Date: Mon, 03 Nov 2025 01:49:48 +0000
+Message-ID: <457962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457959#issuecomment-3478661708
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457962
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hydra: https://hydra.nixos.org/build/309729757
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Tests were failing on Darwin and needed local networking. Enabled.
 
-Command: `nixpkgs-review pr 457959`
-Commit: [`52b7b0bef5e7a824fc5e8134333657037df9d8ac`](https://github.com/NixOS/nixpkgs/commit/52b7b0bef5e7a824fc5e8134333657037df9d8ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/52b7b0bef5e7a824fc5e8134333657037df9d8ac..pull/457959/head))
-Merge: [`75982adfd3b490d683f7097cea265cb0d51faa2b`](https://github.com/NixOS/nixpkgs/commit/75982adfd3b490d683f7097cea265cb0d51faa2b)
+Also, `test_terminate_thread_on_failed_reconnection[data7-5-5-False]` was failing apparently due to a race condition. Disabled.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/19021461812
+ZHF: #457852
 
-Download packages from cache:
+## Things done
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-457959-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/l2px4jg1hbpbkw2sflpv1m8pvm8zxhs7-pkgit-0.0.9
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-457959-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/ljlv808gc6fhdvicya8j98n14s15az0m-pkgit-0.0.9
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-457959-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/5q4pbh119jpzf49969f4d5whild81p8z-pkgit-0.0.9
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-457959-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/fad5pdhfqwnirzbnxq2xypxgj7b00slp-pkgit-0.0.9
-```
----
-### `x86_64-linux`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 1 package built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- pkgit
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- pkgit
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pkgit
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pkgit
+GitHub: https://github.com/NixOS/nixpkgs/pull/457962
+base-commit: f351b32531a89b7da3c26d38bff938df4812cf70
