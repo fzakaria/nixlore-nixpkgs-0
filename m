@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.eheimdigital: 1.3.2 -> 1.4.0
-Date: Mon, 03 Nov 2025 17:10:00 +0000
-Message-ID: <458159.c3481610491@nixpkgs.nixlore.dev>
-In-Reply-To: <458159@nixpkgs.nixlore.dev>
-References: <458159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.topicusonderwijs_octodns: init at 1.1.2
+Date: Mon, 03 Nov 2025 17:10:32 +0000
+Message-ID: <458154.c3481612768@nixpkgs.nixlore.dev>
+In-Reply-To: <458154@nixpkgs.nixlore.dev>
+References: <458154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458159#issuecomment-3481610491
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458154#issuecomment-3481612768
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 458159`
-Commit: `d1592595e2f61d00f4615719203f09ac35e37a26`
+Command: `nixpkgs-review pr 458154`
+Commit: `1adcdc0b8268dfa5ed65e4260427e8f6edbd8cdf`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- home-assistant-component-tests.eheimdigital
-- python312Packages.eheimdigital
-- python312Packages.eheimdigital.dist
-- python313Packages.eheimdigital
-- python313Packages.eheimdigital.dist
+- terraform-providers.topicusonderwijs_octodns
