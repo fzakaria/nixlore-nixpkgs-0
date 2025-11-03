@@ -1,141 +1,93 @@
-From: "gradientvera" <gradientvera@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/crowdsec: notifications don't work due to missing binaries
-Date: Mon, 03 Nov 2025 19:33:02 +0000
-Message-ID: <458213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] sigsum: 0.11.2 -> 0.12.0
+Date: Mon, 03 Nov 2025 19:36:25 +0000
+Message-ID: <458210.c3482183527@nixpkgs.nixlore.dev>
+In-Reply-To: <458210@nixpkgs.nixlore.dev>
+References: <458210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458213
-X-GitHub-Login: gradientvera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458210#issuecomment-3482183527
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 458210`
+Commit: [`c57fbf61667463308a256d816c5e5ca57c3951bd`](https://github.com/NixOS/nixpkgs/commit/c57fbf61667463308a256d816c5e5ca57c3951bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c57fbf61667463308a256d816c5e5ca57c3951bd..pull/458210/head))
+Merge: [`f21e5cb8046c109064df2b1176c49074ab16205e`](https://github.com/NixOS/nixpkgs/commit/f21e5cb8046c109064df2b1176c49074ab16205e)
 
-The Crowdsec module notifications don't work due to missing binaries.
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/19046682012
 
-### Steps to reproduce
+Download packages from cache:
 
-Use any notification. For example, I used a Discord notification like this:
-
-```nix
-services.crowdsec.localConfig.notifications = [
-  {
-    type = "http";
-    name = "http_discord";
-    format = ''
-      {
-        "content": "```\n{{range . -}}{{$alert := . -}}{{range .Decisions -}}- {{.Value}} will get **{{.Type}}** for the next '{{.Duration}}' for triggering '{{.Scenario}}'\n{{end -}}{{end -}}\n```"
-      }
-    '';
-    group_threshold = 5;
-    log_level = "info";
-    method = "POST";
-    headers = { Content-Type = "application/json"; };
-    url = "your-webhook-url-here";
-  }
-];
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-458210-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/gy7rvw06c5sif9r2rdiigbvj28i0rk7b-sigsum-0.12.0
 ```
-
-And then use it on any profile:
-
-```nix
-services.crowdsec.localConfig.profiles = [
-  {
-    decisions = [
-      {
-        duration = "4h";
-        type = "ban";
-      }
-    ];
-    filters = [
-      "Alert.Remediation == true && Alert.GetScope() == 'Ip'"
-    ];
-    notifications = [
-      "http_discord" # or whatever you named yours
-    ];
-    name = "default_ip_remediation";
-    on_success = "break";
-  }
-# ...
-];
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-458210-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/3cw8k9gf8achaqwmflzd8102yw4x65c2-sigsum-0.12.0
 ```
-
-Then rebuild your system, Crowdsec will crash on startup.
-
-### Expected behaviour
-
-Expected the built-in notification plugins to work.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-[...]
-
-time="2025-11-03T20:17:03+01:00" level=fatal msg="api server init: plugin broker: loading plugin: binary for plugin http_discord not found"
-crowdsec.service: Control process exited, code=exited, status=1/FAILURE
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-458210-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/xky8mhqqa467ybyfi4n4rlz94h7mi2qf-sigsum-0.12.0
 ```
-
-### Additional context
-
-It seems the Crowdsec package does not specify the notification binaries as `subPackages` either, so they don't get compiled. I don't know if I should also open an issue for that, but I'm opening this instead because the description for [localConfig.notifications](https://search.nixos.org/options?channel=unstable&show=services.crowdsec.localConfig.notifications&query=services.crowdsec.localConfig.) implies this should work already.
-
-I have also tried placing the latest Crowdsec release `notification-http` binary in the plugins folder but it failed with this:
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-458210-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/n1fmffx2dsr2wz2ahbm15imrr2vfgira-sigsum-0.12.0
 ```
-[...]
-level=error msg="plugin process exited" error="signal: bad system call (core dumped)" id=2627643 plugin=/etc/crowdsec/plugins/notification-http
-level=fatal msg="api server init: plugin broker: loading plugin: Unrecognized remote plugin message: Failed to read any lines from plugin's stdout. This usually means the plugin was not compiled for this architecture, the plugin is missing dynamic-link libraries necessary to run, the plugin is not executable by this process due to file permissions, or the plugin failed to negotiate the initial go-plugin protocol handshake. Additional notes about plugin:  Path: /etc/crowdsec/plugins/notification-http Mode: -rwxr-x--- Owner: 956 [crowdsec] (current: 956 [crowdsec])  Group: 951 [crowdsec] (current: 951 [crowdsec])  ELF architecture: EM_X86_64 (current architecture: amd64)"
-```
+---
+### `x86_64-linux`
 
-### System metadata
+  :white_check_mark: 1 package built:
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.17.6-zen1, NixOS, 25.11 (Xantusia), 25.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.0-pre20251101-dev_85db5e3
-System type: x86_64-linux
-Additional system types: aarch64-linux, armv7l-linux, i686-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /etc/nix/substituter-switcher.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/iqkllfqcfilmaylmwnkbngmvpdwsilcp-lix-2.94.0-pre20251101-dev_85db5e3/share`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-
-
-### Notify maintainers
-
-@M0ustach3
-@TornaxO7
-@06kellyjac
+- sigsum
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- sigsum
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/458213
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sigsum
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sigsum
