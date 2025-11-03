@@ -1,64 +1,60 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.curl-cffi: pin python-websockets at 12.0 and disable problematic tests
-Date: Mon, 03 Nov 2025 21:05:20 +0000
-Message-ID: <458241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.curl-cffi: pin websockets at 12.0
+Date: Mon, 03 Nov 2025 21:05:21 +0000
+Message-ID: <458241.patch.8a036f3d17d6@nixpkgs.nixlore.dev>
+In-Reply-To: <458241@nixpkgs.nixlore.dev>
+References: <458241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458241/commits/8a036f3d17d6146a1753e48c5eba431173336dc1
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #457592
-
-Hydra: https://hydra.nixos.org/build/311365966
-
-1. The `echo` method called from `test_websocket` fails with a race condition in closing a websocket. This happens during the teardown after pytest is done. Disabled.
-2. `test_receive_large_messages_run_forever` can hang testing and/or run out of memory. Disabled.
-3. **Pinned python3Packages.websocket to 12.0** Upstream requires it due to api changes in 13 and later. (And there aren't up to date requirements upstream *sigh*)
-4. Added self as maintainer based on the changes above
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/curl-cffi/default.nix      | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458241
-base-commit: e5d07586ec39f74b390308f2e00040c23bdef530
+diff --git a/pkgs/development/python-modules/curl-cffi/default.nix b/pkgs/development/python-modules/curl-cffi/default.nix
+index ac1eb455aa11..4f5a6eec18f0 100644
+--- a/pkgs/development/python-modules/curl-cffi/default.nix
++++ b/pkgs/development/python-modules/curl-cffi/default.nix
+@@ -1,5 +1,4 @@
+ {
+-  stdenv,
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -19,10 +18,30 @@
+   python-multipart,
+   trustme,
+   uvicorn,
+-  websockets,
+   writableTmpDirAsHomeHook,
+ }:
++let
++  # This is only used for testing and requires 12.0 specifically
++  # due to incompatible API changes in later versions.
++  websockets = buildPythonPackage rec {
++    pname = "websockets";
++    version = "12.0";
++    pyproject = true;
+ 
++    src = fetchFromGitHub {
++      owner = "aaugustin";
++      repo = "websockets";
++      tag = version;
++      hash = "sha256-sOL3VI9Ib/PncZs5KN4dAIHOrBc7LfXqT15LO4M6qKg=";
++    };
++
++    build-system = [ setuptools ];
++
++    doCheck = false;
++
++    pythonImportsCheck = [ "websockets" ];
++  };
++in
+ buildPythonPackage rec {
+   pname = "curl-cffi";
+   version = "0.14.0b2";
