@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk4-layer-shell: 1.2.0 -> 1.3.0
-Date: Mon, 03 Nov 2025 13:55:33 +0000
-Message-ID: <458104.patch.abe2f6f729ba@nixpkgs.nixlore.dev>
-In-Reply-To: <458104@nixpkgs.nixlore.dev>
-References: <458104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] platformsh: 5.1.1 -> 5.2.0
+Date: Mon, 03 Nov 2025 13:55:59 +0000
+Message-ID: <458105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458104/commits/abe2f6f729bacb7707b012f16788a567a6daaeed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458105
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtk4-layer-shell/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #434793.
 
-diff --git a/pkgs/by-name/gt/gtk4-layer-shell/package.nix b/pkgs/by-name/gt/gtk4-layer-shell/package.nix
-index d1fab364a287..127fe44aca7b 100644
---- a/pkgs/by-name/gt/gtk4-layer-shell/package.nix
-+++ b/pkgs/by-name/gt/gtk4-layer-shell/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk4-layer-shell";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   outputs = [
-     "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "wmww";
-     repo = "gtk4-layer-shell";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-1FRP75KDr0wvlByKwEK7d2wbEH52wnC0e7LIZ/GHsdQ=";
-+    hash = "sha256-2OZsLUUsWVk5oh5Y/UFjTqzcM+u2NSPG/YS7uT3iRfc=";
-   };
- 
-   strictDeps = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458105
+base-commit: 3fe7a00ff7b0fc6a72cff0e5cc6284b7dde95ce0
