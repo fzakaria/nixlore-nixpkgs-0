@@ -1,42 +1,28 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torchrl: 0.10.0 -> 0.10.1
-Date: Mon, 03 Nov 2025 09:14:57 +0000
-Message-ID: <458042.patch.4b2261930392@nixpkgs.nixlore.dev>
-In-Reply-To: <458042@nixpkgs.nixlore.dev>
-References: <458042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2025-08-25 -> 8.2-unstable-2025-11-01
+Date: Mon, 03 Nov 2025 09:18:37 +0000
+Message-ID: <457710.c3479586550@nixpkgs.nixlore.dev>
+In-Reply-To: <457710@nixpkgs.nixlore.dev>
+References: <457710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458042/commits/4b2261930392006525af0673d60746f8b76a9de7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457710#issuecomment-3479586550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/rl/compare/v0.10.0...v0.10.1
+@YvesStraten wants to merge this PR.
 
-Changelog: https://github.com/pytorch/rl/releases/tag/v0.10.1
----
- pkgs/development/python-modules/torchrl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Authored by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Created by r-ryantm.
+- :white_check_mark: YvesStraten is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: YvesStraten is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-index 891d98f35a3c..a5db6383c25e 100644
---- a/pkgs/development/python-modules/torchrl/default.nix
-+++ b/pkgs/development/python-modules/torchrl/default.nix
-@@ -73,14 +73,14 @@
- 
- buildPythonPackage rec {
-   pname = "torchrl";
--  version = "0.10.0";
-+  version = "0.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "rl";
-     tag = "v${version}";
--    hash = "sha256-DqLB1JnQ96cxVEzcXra1hFVfrN7eXTlTwPtlPClnaBA=";
-+    hash = "sha256-Vd/w11P4NVrx2xki+VYlXQaM8F+vpdokke8ZAHg6h0Q=";
-   };
- 
-   postPatch = ''
+:x: Merge failed with: Error: Pull request is closed and Pull request Cannot force-push to this branch Cannot force-push to this branch (#371492)
