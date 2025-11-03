@@ -1,56 +1,32 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itk_5_2: fix build with cmake4
-Date: Mon, 03 Nov 2025 23:31:44 +0000
-Message-ID: <458279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itk_5_2: fix build with cmake4
+Date: Mon, 03 Nov 2025 23:31:45 +0000
+Message-ID: <458279.patch.44b2a98a25fc@nixpkgs.nixlore.dev>
+In-Reply-To: <458279@nixpkgs.nixlore.dev>
+References: <458279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458279/commits/44b2a98a25fce208c208852d8ef36c8dafef2913
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/457852
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/itk/generic.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458279
-base-commit: 7170c83a39b099852b2fcea931208a06bf8923c1
+diff --git a/pkgs/development/libraries/itk/generic.nix b/pkgs/development/libraries/itk/generic.nix
+index ede33338a811..c55c362c6d4f 100644
+--- a/pkgs/development/libraries/itk/generic.nix
++++ b/pkgs/development/libraries/itk/generic.nix
+@@ -124,7 +124,8 @@ stdenv.mkDerivation {
+     "-DITK_USE_SYSTEM_SWIG=ON"
+     "-DPY_SITE_PACKAGES_PATH=${placeholder "out"}/${python.sitePackages}"
+   ]
+-  ++ lib.optionals withVtk [ "-DModule_ITKVtkGlue=ON" ];
++  ++ lib.optionals withVtk [ "-DModule_ITKVtkGlue=ON" ]
++  ++ lib.optionals (lib.versionOlder version "5.4") [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" ];
+ 
+   nativeBuildInputs = [
+     cmake
