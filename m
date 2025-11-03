@@ -1,55 +1,36 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawing: fix double wrapping
-Date: Mon, 03 Nov 2025 01:14:56 +0000
-Message-ID: <457955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawing: fix double wrapping
+Date: Mon, 03 Nov 2025 01:14:57 +0000
+Message-ID: <457955.patch.6b79217b1717@nixpkgs.nixlore.dev>
+In-Reply-To: <457955@nixpkgs.nixlore.dev>
+References: <457955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457955/commits/6b79217b1717739329f39d98db86dfd4080601ae
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Randomly noticed this while looking for a nice cropping tool...
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dr/drawing/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/457955
-base-commit: 31dfe5fb3f12988f344a7c4cc85b731cf4d7ada6
+diff --git a/pkgs/by-name/dr/drawing/package.nix b/pkgs/by-name/dr/drawing/package.nix
+index 86e6b711add7..c42420618191 100644
+--- a/pkgs/by-name/dr/drawing/package.nix
++++ b/pkgs/by-name/dr/drawing/package.nix
+@@ -60,6 +60,13 @@ python3.pkgs.buildPythonApplication rec {
+     patchShebangs build-aux/meson/postinstall.py
+   '';
+ 
++  # Prevent double wrapping because of wrapGAppsHook3
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
+   strictDeps = false;
+ 
+   meta = {
