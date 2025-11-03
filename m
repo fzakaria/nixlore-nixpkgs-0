@@ -1,15 +1,31 @@
-From: "f0rdprefect" <f0rdprefect@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ptouch-driver: wrong values in generated PPDs
-Date: Mon, 03 Nov 2025 05:50:07 +0000
-Message-ID: <439287.c3478994755@nixpkgs.nixlore.dev>
-In-Reply-To: <439287@nixpkgs.nixlore.dev>
-References: <439287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Reapply "stdenv: Add CPE fields to meta"
+Date: Mon, 03 Nov 2025 16:20:21 +0000
+Message-ID: <439074.c3481378219@nixpkgs.nixlore.dev>
+In-Reply-To: <439074@nixpkgs.nixlore.dev>
+References: <439074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439287#issuecomment-3478994755
-X-GitHub-Login: f0rdprefect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439074#issuecomment-3481378219
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created (my first) [package.nix](https://github.com/f0rdprefect/nixpkgs/blob/foomatic-db-engine-4/pkgs/by-name/fo/foomatic-db-engine-4/package.nix) which builds the old 4.x version of the foomatic-db-engine changing ptouch-driver to use this makes the printer work properly on my system.
+@adisbladis Before reverting what was brewing and collecting feedback for a long time, could you please provide more specific suggestions here?
+
+> It has no internal usage & is pure overhead at the moment
+
+It has external uses and was really expected even in 25.05. See https://github.com/NixOS/nixpkgs/issues/354012 for more context (also cc @nikstur here).
+
+> The design looks overly memory intensive (way too many attrsets all over the place)
+
+Could you please be more specific here? While the final implementation of this PR increases the total amount of attrsets needed for evaluation, [several](https://github.com/NixOS/nixpkgs/pull/430132) [spinoff](https://github.com/NixOS/nixpkgs/pull/430969) [PRs](https://github.com/NixOS/nixpkgs/pull/431756) reduced all these numbers significantly, which more than pays for this. Of course, it would be nice to keep optimising our eval times, but I think we should do this gradually, without reverting any new feature that needs more resources. You can't expect every PR to be perfectly optimised and not require any additional resources before it lands. This is just not how the world works.
+
+@K900 I'm not sure I follow your reasoning either.
+
+> given how the previous attempts have gone
+
+Do you mean that because 1 (only one) previous attempt at landing this change broke evaluation, which was then fixed in this PR, this feature is doomed to be in revert-reapply purgatory?
+
+@adisbladis @K900 We need this feature to land in the release to start collecting data for vulnerability tracking initiatives. I find it very frustrating that you've decided that this needs to be reverted 2 months after it was merged with no proper review (apart from how "it looks") and with no time to address any feedback you might provide before the release.
