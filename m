@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetds: 1.5.6 -> 1.5.18
-Date: Mon, 03 Nov 2025 18:54:37 +0000
-Message-ID: <458197.patch.9018df7015f7@nixpkgs.nixlore.dev>
-In-Reply-To: <458197@nixpkgs.nixlore.dev>
-References: <458197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.fetchtorrent: verify and delete in postFetch
+Date: Mon, 03 Nov 2025 18:55:06 +0000
+Message-ID: <458193.c3482032432@nixpkgs.nixlore.dev>
+In-Reply-To: <458193@nixpkgs.nixlore.dev>
+References: <458193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458197/commits/9018df7015f7fc6f46d8d98d8bcc5abc0fef75bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458193#issuecomment-3482032432
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freetds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/freetds/package.nix b/pkgs/by-name/fr/freetds/package.nix
-index 8cb3422685b1..cdefc7c8b115 100644
---- a/pkgs/by-name/fr/freetds/package.nix
-+++ b/pkgs/by-name/fr/freetds/package.nix
-@@ -15,11 +15,11 @@ assert odbcSupport -> unixodbc != null;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freetds";
--  version = "1.5.6";
-+  version = "1.5.18";
- 
-   src = fetchurl {
-     url = "https://www.freetds.org/files/stable/freetds-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-2twI5prvFFI/2u4JFw1Z2vG2QT6NWFjQnJSWZ0ugjFc=";
-+    hash = "sha256-ayyLk7nufIOFXa90XeWHh5ADLxTbruVT2DqdIRuE3Us=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458193`
+Commit: `b9464c6a20274246fe4290c6dc8565ce4f800f82`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- tests.fetchtorrent.http-link (tests.fetchtorrent.http-link-transmission)
+- tests.fetchtorrent.http-link-rqbit (tests.fetchtorrent.http-link-rqbit-flattened)
+- tests.fetchtorrent.http-link-rqbit-unflattened
+- tests.fetchtorrent.magnet-link (tests.fetchtorrent.magnet-link-transmission)
+- tests.fetchtorrent.magnet-link-rqbit (tests.fetchtorrent.magnet-link-rqbit-flattened)
+- tests.fetchtorrent.magnet-link-rqbit-unflattened
