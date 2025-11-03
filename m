@@ -1,41 +1,28 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.libimath: fix build
-Date: Mon, 03 Nov 2025 21:26:02 +0000
-Message-ID: <458250.patch.50f694ac071f@nixpkgs.nixlore.dev>
-In-Reply-To: <458250@nixpkgs.nixlore.dev>
-References: <458250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebuff: 1.0.506 -> 1.0.508
+Date: Mon, 03 Nov 2025 21:26:12 +0000
+Message-ID: <458214.c3482669668@nixpkgs.nixlore.dev>
+In-Reply-To: <458214@nixpkgs.nixlore.dev>
+References: <458214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458250/commits/50f694ac071f72a2776ef260411763cbd603eab4
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458214#issuecomment-3482669668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@malob wants to merge this PR.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index f0152970898e..fc66b686e9d8 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -617,6 +617,7 @@ let
-     KSgeneral = with pkgs; [ pkg-config ];
-     kza = [ pkgs.fftw.dev ];
-     leidenAlg = [ pkgs.gmp.dev ];
-+    libimath = [ pkgs.cmake ];
-     Libra = [ pkgs.gsl ];
-     libstable4u = [ pkgs.gsl ];
-     heck = with pkgs; [
-@@ -2087,6 +2088,10 @@ let
-       preConfigure = "patchShebangs configure";
-     });
- 
-+    libimath = old.libimath.overrideAttrs (attrs: {
-+      postPatch = "patchShebangs configure";
-+    });
-+
-     RcppParallel = old.RcppParallel.overrideAttrs (attrs: {
-       preConfigure = "patchShebangs configure";
-     });
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: malob is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: malob is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
