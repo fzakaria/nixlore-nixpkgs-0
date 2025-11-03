@@ -1,29 +1,19 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kddockwidgets: 2.3.0 -> 2.4.0
-Date: Mon, 03 Nov 2025 13:57:00 +0000
-Message-ID: <457648.c3480673244@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2025 13:57:37 +0000
+Message-ID: <457648.r3411160255@nixpkgs.nixlore.dev>
 In-Reply-To: <457648@nixpkgs.nixlore.dev>
 References: <457648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457648#issuecomment-3480673244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457648#pullrequestreview-3411160255
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Same, LGTM.
 
-Command: `nixpkgs-review pr 457648`
-Commit: `e5f19b016528df600977e1546e0e4e3a5acc8b5f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- hotspot
-- kddockwidgets
-- pcsx2
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
