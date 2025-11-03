@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-nuke: 0.44.0 -> 0.45.0
-Date: Mon, 03 Nov 2025 06:40:03 +0000
-Message-ID: <458005.patch.1691c94c886c@nixpkgs.nixlore.dev>
-In-Reply-To: <458005@nixpkgs.nixlore.dev>
-References: <458005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: fix non-deterministic builds on darwin
+Date: Mon, 03 Nov 2025 06:41:17 +0000
+Message-ID: <458002.c3479118595@nixpkgs.nixlore.dev>
+In-Reply-To: <458002@nixpkgs.nixlore.dev>
+References: <458002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458005/commits/1691c94c886c34c0cd27ac59847c7cbc32f74435
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458002#issuecomment-3479118595
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloud-nuke/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/cloud-nuke/package.nix b/pkgs/by-name/cl/cloud-nuke/package.nix
-index 4c864981240e..3003dac20179 100644
---- a/pkgs/by-name/cl/cloud-nuke/package.nix
-+++ b/pkgs/by-name/cl/cloud-nuke/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "cloud-nuke";
--  version = "0.44.0";
-+  version = "0.45.0";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "cloud-nuke";
-     tag = "v${version}";
--    hash = "sha256-6lbEThaszG3yw1HKqtHWKRpcmb7933mAlU1fra+h19c=";
-+    hash = "sha256-Xv8m8hCg0kw82+AWCNKW0jcYyguR5SDHq/ldflR/iOA=";
-   };
- 
-   vendorHash = "sha256-Qml8P9m8quUZAarsS7h3TGbcXBCJ2fRD3uyi8Do+lAw=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458002`
+Commit: `b59f27778729f16634adb455beb2c0163f91691c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- borgbackup
+- borgbackup.dist
+- borgbackup.doc
+- borgbackup.man
+- borgmatic
+- borgmatic.dist
+- emborg (python313Packages.emborg)
+- emborg.dist (python313Packages.emborg.dist)
+- nixpkgs-manual
+- pika-backup
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- python312Packages.emborg
+- python312Packages.emborg.dist
+- vorta
+- vorta.dist
+- weblate
+- weblate.dist
+- weblate.static
