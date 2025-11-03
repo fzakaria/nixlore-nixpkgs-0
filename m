@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoprism: 250426-27ec7a128 -> 250707-d28b3101e
-Date: Mon, 03 Nov 2025 21:16:01 +0000
-Message-ID: <453277.merged.1762204561@nixpkgs.nixlore.dev>
-In-Reply-To: <453277@nixpkgs.nixlore.dev>
-References: <453277@nixpkgs.nixlore.dev>
+Subject: Re: Stackage LTS 24.15: One of your hackage packages fails to build!
+Date: Mon, 03 Nov 2025 22:49:31 +0000
+Message-ID: <453312.c3482923918@nixpkgs.nixlore.dev>
+In-Reply-To: <453312@nixpkgs.nixlore.dev>
+References: <453312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453277
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453312#issuecomment-3482923918
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ecd4104fa3e3d3f451e2d7a2e4bdf369437a153.
+> Please look into fixing this manually on staging-next.
+
+https://github.com/NixOS/nixpkgs/pull/458271
