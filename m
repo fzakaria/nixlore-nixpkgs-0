@@ -1,55 +1,42 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.libdeflate: fix build
-Date: Mon, 03 Nov 2025 21:33:29 +0000
-Message-ID: <458255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.libdeflate: fix build
+Date: Mon, 03 Nov 2025 21:33:30 +0000
+Message-ID: <458255.patch.c225e475aadb@nixpkgs.nixlore.dev>
+In-Reply-To: <458255@nixpkgs.nixlore.dev>
+References: <458255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458255/commits/c225e475aadb5b1499b9d30bfbc4ed1abe358e6d
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/457385
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/r-modules/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458255
-base-commit: 9d7bcf3b9443a55f68333311fd1de2fc55609214
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index e9f7fd443a7b..0be67b0a842e 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -598,6 +598,7 @@ let
+       cargo
+       rustc
+     ];
++    libdeflate = [ pkgs.cmake ];
+     LOMAR = [ pkgs.gmp.dev ];
+     littler = [ pkgs.libdeflate ];
+     lpsymphony = with pkgs; [
+@@ -2070,6 +2071,11 @@ let
+       hardeningDisable = [ "format" ];
+     });
+ 
++    libdeflate = old.libdeflate.overrideAttrs (attrs: {
++      postPatch = "patchShebangs configure";
++    });
++
++
+     MANOR = old.MANOR.overrideAttrs (attrs: {
+       hardeningDisable = [ "format" ];
+     });
