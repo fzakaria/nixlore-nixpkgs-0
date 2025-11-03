@@ -1,17 +1,23 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arch-install-scripts: 29 -> 31
-Date: Mon, 03 Nov 2025 16:52:41 +0000
-Message-ID: <447746.c3481530076@nixpkgs.nixlore.dev>
-In-Reply-To: <447746@nixpkgs.nixlore.dev>
-References: <447746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: add externalPath
+Date: Mon, 03 Nov 2025 20:34:57 +0000
+Message-ID: <447832.rc2487781870@nixpkgs.nixlore.dev>
+In-Reply-To: <447832.rc2405793186@nixpkgs.nixlore.dev>
+References: <447832@nixpkgs.nixlore.dev> <447832.rc2405793186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447746#issuecomment-3481530076
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447832#discussion_r2487781870
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/7668a586-d293-4896-996f-02e04fe53618
+> diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+> @@ -223,6 +223,15 @@ checkConfigError 'A definition for option .* is not of type .path in the Nix sto
+>  checkConfigError 'A definition for option .* is not of type .path in the Nix store.. Definition values:\n\s*- In .*: ".*/store/.links"' config.pathInStore.bad4 ./types.nix
+>  checkConfigError 'A definition for option .* is not of type .path in the Nix store.. Definition values:\n\s*- In .*: "/foo/bar"' config.pathInStore.bad5 ./types.nix
+>  
+> +# types.externalPath
+> +checkConfigOutput '".*/foo/bar"' config.externalPath.ok1 ./types.nix
 
-`arch-chroot -S` works now
+sorry, but to be honest i am not sure what you expected here differently
