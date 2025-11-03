@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddccontrol-db: 20250814 -> 20251102
-Date: Mon, 03 Nov 2025 23:03:51 +0000
-Message-ID: <457814.merged.1762211031@nixpkgs.nixlore.dev>
-In-Reply-To: <457814@nixpkgs.nixlore.dev>
-References: <457814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: 0.0.55 -> 0.0.56
+Date: Mon, 03 Nov 2025 23:04:12 +0000
+Message-ID: <457706.r3413277500@nixpkgs.nixlore.dev>
+In-Reply-To: <457706@nixpkgs.nixlore.dev>
+References: <457706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457706#pullrequestreview-3413277500
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76d181ae246a8273f0192a368314edae3d1c2236.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
