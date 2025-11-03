@@ -1,19 +1,30 @@
 From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgit: init at 0.0.11
-Date: Mon, 03 Nov 2025 12:18:34 +0000
-Message-ID: <457959.r3410759410@nixpkgs.nixlore.dev>
-In-Reply-To: <457959@nixpkgs.nixlore.dev>
-References: <457959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jj-stack: init at 1.2.1
+Date: Mon, 03 Nov 2025 12:20:57 +0000
+Message-ID: <457754.rc2486294866@nixpkgs.nixlore.dev>
+In-Reply-To: <457754.patch.ae69bf817d9f@nixpkgs.nixlore.dev>
+References: <457754@nixpkgs.nixlore.dev> <457754.patch.ae69bf817d9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457959#pullrequestreview-3410759410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457754#discussion_r2486294866
 X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/jj/jj-stack/package.nix b/pkgs/by-name/jj/jj-stack/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +buildNpmPackage rec {
+> +  pname = "jj-stack";
+> +  version = "1.2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "keanemind";
+> +    repo = pname;
 
-lgtm
-
-Reviewed-by: koibtw <koibtw@users.noreply.github.com>
+```suggestion
+    repo = "jj-stack";
+```
+see #277994
