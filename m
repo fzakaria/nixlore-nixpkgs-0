@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] marisa: 0.3.0 -> 0.3.1
-Date: Mon, 03 Nov 2025 21:15:06 +0000
-Message-ID: <458247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] marisa: 0.3.0 -> 0.3.1
+Date: Mon, 03 Nov 2025 21:15:07 +0000
+Message-ID: <458247.patch.e3721159a3d5@nixpkgs.nixlore.dev>
+In-Reply-To: <458247@nixpkgs.nixlore.dev>
+References: <458247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458247/commits/e3721159a3d5244439d00da75621c26f0792a452
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,69 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/s-yata/marisa-trie/compare/v0.3.0...v0.3.1
 
 Changelog: https://github.com/s-yata/marisa-trie/releases/tag/v0.3.1
-
-closes https://github.com/NixOS/nixpkgs/pull/426943
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/marisa/package.nix                 | 14 ++++++++++++--
+ pkgs/development/python-modules/marisa/default.nix |  7 ++++++-
+ 2 files changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458247
-base-commit: f63696258acefca57e4f8318bf7102d9a08e04db
+diff --git a/pkgs/by-name/ma/marisa/package.nix b/pkgs/by-name/ma/marisa/package.nix
+index c325fe577d15..175aa1646a7a 100644
+--- a/pkgs/by-name/ma/marisa/package.nix
++++ b/pkgs/by-name/ma/marisa/package.nix
+@@ -2,20 +2,30 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "marisa";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "s-yata";
+     repo = "marisa-trie";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XOXX0NuU+erL/KDAZgBeX+LKO9uSEOyP1/VuMDE5pi0=";
++    hash = "sha256-+rOmbvlcEBBsjUdWRrW9WN0MfhnSe7Gm3DOXfhtcSDc=";
+   };
+ 
++  patches = [
++    # https://github.com/s-yata/marisa-trie/pull/123
++    (fetchpatch {
++      name = "fix-binding-build.patch";
++      url = "https://github.com/s-yata/marisa-trie/commit/cf4602f08df49861d987d122bd85bfdb456fe7a0.patch";
++      hash = "sha256-h6+ixT63cHSpg3fhiLwJlxU296bD5YgfEaGqAHpm6+g=";
++    })
++  ];
++
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/development/python-modules/marisa/default.nix b/pkgs/development/python-modules/marisa/default.nix
+index 79bd8cc061ea..10d7a790ad21 100644
+--- a/pkgs/development/python-modules/marisa/default.nix
++++ b/pkgs/development/python-modules/marisa/default.nix
+@@ -2,13 +2,18 @@
+   lib,
+   buildPythonPackage,
+   marisa,
++  setuptools,
+   swig,
+ }:
+ 
+ buildPythonPackage {
+   pname = "marisa";
+-  format = "setuptools";
+   inherit (marisa) src version;
++  pyproject = true;
++
++  patches = marisa.patches or [ ];
++
++  build-system = [ setuptools ];
+ 
+   nativeBuildInputs = [ swig ];
+ 
