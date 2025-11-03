@@ -1,77 +1,32 @@
-From: "Vidhan Bhatt" <me@vidhan.io>
+From: "Winter M" <winter@antithesis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/_1password-gui: apply polkit override to package option
-Date: Mon, 03 Nov 2025 19:14:46 +0000
-Message-ID: <458205.patch.2519e4eb7ee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/_1password-gui: remove extraneous whitespace
+Date: Mon, 03 Nov 2025 19:14:47 +0000
+Message-ID: <458205.patch.5765b2b4f2bd@nixpkgs.nixlore.dev>
 In-Reply-To: <458205@nixpkgs.nixlore.dev>
 References: <458205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458205/commits/2519e4eb7ee05661e70a4e45135ed8c982029bbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458205/commits/5765b2b4f2bde1f1acfd49785cf705cb131e4da9
 X-GitHub-Login: vidhanio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/_1password-gui.nix | 45 ++++++++++++-----------
- 1 file changed, 23 insertions(+), 22 deletions(-)
+ nixos/modules/programs/_1password-gui.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/nixos/modules/programs/_1password-gui.nix b/nixos/modules/programs/_1password-gui.nix
-index f840dbbe8a73..32b6f998c0b7 100644
+index 32b6f998c0b7..cc27e46fcc7d 100644
 --- a/nixos/modules/programs/_1password-gui.nix
 +++ b/nixos/modules/programs/_1password-gui.nix
-@@ -30,31 +30,32 @@ in
-         '';
-       };
+@@ -6,9 +6,7 @@
+ }:
  
--      package = lib.mkPackageOption pkgs "1Password GUI" {
--        default = [ "_1password-gui" ];
--      };
-+      package =
-+        lib.mkPackageOption pkgs "1Password GUI" {
-+          default = [ "_1password-gui" ];
-+        }
-+        // {
-+          apply =
-+            pkg:
-+            pkg.override {
-+              inherit (cfg) polkitPolicyOwners;
-+            };
-+        };
-     };
-   };
- 
--  config =
--    let
--      package = cfg.package.override {
--        polkitPolicyOwners = cfg.polkitPolicyOwners;
--      };
--    in
--    lib.mkIf cfg.enable {
--      environment.systemPackages = [ package ];
--      users.groups.onepassword.gid = config.ids.gids.onepassword;
+ let
 -
--      security.wrappers = {
--        "1Password-BrowserSupport" = {
--          source = "${package}/share/1password/1Password-BrowserSupport";
--          owner = "root";
--          group = "onepassword";
--          setuid = false;
--          setgid = true;
--        };
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+    users.groups.onepassword.gid = config.ids.gids.onepassword;
-+
-+    security.wrappers = {
-+      "1Password-BrowserSupport" = {
-+        source = "${cfg.package}/share/1password/1Password-BrowserSupport";
-+        owner = "root";
-+        group = "onepassword";
-+        setuid = false;
-+        setgid = true;
-       };
+   cfg = config.programs._1password-gui;
 -
-     };
-+  };
- }
+ in
+ {
+   imports = [
