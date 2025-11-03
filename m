@@ -1,30 +1,30 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pylama: remove name from fetchFromGitHub
-Date: Mon, 03 Nov 2025 21:32:30 +0000
-Message-ID: <458254.patch.af27d49eeaf9@nixpkgs.nixlore.dev>
-In-Reply-To: <458254@nixpkgs.nixlore.dev>
-References: <458254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_1password-gui: apply polkit override to package option
+Date: Mon, 03 Nov 2025 21:32:48 +0000
+Message-ID: <458205.rc2487913003@nixpkgs.nixlore.dev>
+In-Reply-To: <458205.patch.5765b2b4f2bd@nixpkgs.nixlore.dev>
+References: <458205@nixpkgs.nixlore.dev> <458205.patch.5765b2b4f2bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458254/commits/af27d49eeaf989df9c309f210013f1338fc2201d
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458205#discussion_r2487913003
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylama/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/nixos/modules/programs/_1password-gui.nix b/nixos/modules/programs/_1password-gui.nix
+> @@ -30,31 +30,32 @@ in
+> [...]
+> +        lib.mkPackageOption pkgs "1Password GUI" {
+> +          default = [ "_1password-gui" ];
+> +        }
+> +        // {
+> +          apply =
+> +            pkg:
+> +            pkg.override {
+> +              polkitPolicyOwners = cfg.polkitPolicyOwners;
 
-diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
-index 39b5657819ad..fb256d2e8b49 100644
---- a/pkgs/development/python-modules/pylama/default.nix
-+++ b/pkgs/development/python-modules/pylama/default.nix
-@@ -24,7 +24,6 @@ let
-     format = "setuptools";
- 
-     src = fetchFromGitHub {
--      name = "${pname}-${version}-source";
-       owner = "klen";
-       repo = "pylama";
-       rev = version;
+nit:
+```suggestion
+              inherit (cfg) polkitPolicyOwners;
+```
