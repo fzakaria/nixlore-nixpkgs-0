@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.21.4 -> 1.21.5
-Date: Mon, 03 Nov 2025 14:17:04 +0000
-Message-ID: <452004.c3480797379@nixpkgs.nixlore.dev>
-In-Reply-To: <452004@nixpkgs.nixlore.dev>
-References: <452004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pingu: 0.0.5 -> 0.0.6 (forked)
+Date: Mon, 03 Nov 2025 20:20:35 +0000
+Message-ID: <451947.c3482436919@nixpkgs.nixlore.dev>
+In-Reply-To: <451947@nixpkgs.nixlore.dev>
+References: <451947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452004#issuecomment-3480797379
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451947#issuecomment-3482436919
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #458118
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6023
