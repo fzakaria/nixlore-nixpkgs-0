@@ -1,15 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 14.1 -> 15.0
-Date: Mon, 03 Nov 2025 04:26:34 +0000
-Message-ID: <456783.merged.1762143994@nixpkgs.nixlore.dev>
-In-Reply-To: <456783@nixpkgs.nixlore.dev>
-References: <456783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boolector: 3.2.3 -> 3.2.4
+Date: Mon, 03 Nov 2025 05:54:15 +0000
+Message-ID: <457033.rc2485375151@nixpkgs.nixlore.dev>
+In-Reply-To: <457033.patch.e28e786c3945@nixpkgs.nixlore.dev>
+References: <457033@nixpkgs.nixlore.dev> <457033.patch.e28e786c3945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456783
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457033#discussion_r2485375151
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0706e1c90dd28398e2207cd7fbc6fd3ad4177e6e.
+> diff --git a/pkgs/by-name/bo/boolector/package.nix b/pkgs/by-name/bo/boolector/package.nix
+> @@ -65,6 +55,11 @@ stdenv.mkDerivation rec {
+>        patchShebangs ..
+>      '';
+>  
+> +  postPatch = ''
+
+This is usually below `src`.
