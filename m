@@ -1,48 +1,18 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop thehans255
-Date: Mon, 03 Nov 2025 21:09:18 +0000
-Message-ID: <458243.patch.6e6301d53e15@nixpkgs.nixlore.dev>
-In-Reply-To: <458243@nixpkgs.nixlore.dev>
-References: <458243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocb: init at 0.2
+Date: Mon, 03 Nov 2025 21:09:25 +0000
+Message-ID: <458144.rc2487860237@nixpkgs.nixlore.dev>
+In-Reply-To: <458144.rc2487814280@nixpkgs.nixlore.dev>
+References: <458144@nixpkgs.nixlore.dev> <458144.rc2487814280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458243/commits/6e6301d53e15eadf299ea22fbcbfd0bf61b39ad6
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458144#discussion_r2487860237
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        | 6 ------
- pkgs/by-name/ri/ringracers/package.nix | 1 -
- 2 files changed, 7 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/ocb/default.nix b/pkgs/development/ocaml-modules/ocb/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3d52144b7468..22aaf1a37061 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25844,12 +25844,6 @@
-     github = "thegu5";
-     githubId = 58223632;
-   };
--  thehans255 = {
--    name = "Hans Jorgensen";
--    email = "foss-contact@thehans255.com";
--    github = "thehans255";
--    githubId = 15896573;
--  };
-   thekostins = {
-     name = "Konstantin";
-     email = "anisimovkosta19@gmail.com";
-diff --git a/pkgs/by-name/ri/ringracers/package.nix b/pkgs/by-name/ri/ringracers/package.nix
-index 91c0c367050d..eee0aa753c8f 100644
---- a/pkgs/by-name/ri/ringracers/package.nix
-+++ b/pkgs/by-name/ri/ringracers/package.nix
-@@ -97,7 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [
-       donovanglover
--      thehans255
-       iedame
-     ];
-     mainProgram = "ringracers";
+Matching upstream is fine (unless there is a bug that you should report). Here upstream claims 4.05:
+https://github.com/OCamlPro/ocb/blob/0.2/ocb.opam#L13
