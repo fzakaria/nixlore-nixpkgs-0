@@ -1,20 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: fix build for Glibc
-Date: Mon, 03 Nov 2025 09:58:20 +0000
-Message-ID: <458027.r3410245722@nixpkgs.nixlore.dev>
-In-Reply-To: <458027@nixpkgs.nixlore.dev>
-References: <458027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] commit: 4.3 -> 4.4
+Date: Mon, 03 Nov 2025 10:00:44 +0000
+Message-ID: <458051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458027#pullrequestreview-3410245722
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #456103.
 
-But thats a different error, this one fixes glibc and is higher priority therefore.
-Sorry for the mess, i shouldn't have tried to do stuff "quickly" yesterday.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458051
+base-commit: f1c4af35610755eafb720229a7e63214cbc9784c
