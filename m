@@ -1,32 +1,28 @@
-From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
-Date: Mon, 03 Nov 2025 01:17:45 +0000
-Message-ID: <445841.c3478633106@nixpkgs.nixlore.dev>
-In-Reply-To: <445841@nixpkgs.nixlore.dev>
-References: <445841@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2025 03:01:17 +0000
+Message-ID: <445841.rc2485204823@nixpkgs.nixlore.dev>
+In-Reply-To: <445841.patch.c0495c9f0c19@nixpkgs.nixlore.dev>
+References: <445841@nixpkgs.nixlore.dev> <445841.patch.c0495c9f0c19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#issuecomment-3478633106
-X-GitHub-Login: VTimofeenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#discussion_r2485204823
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Odd, review did pass originally. `x86-64-linux` passes now after some tests were removed. I can test `aarch64-darwin` and `-linux` tomorrow.
+> diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
+> @@ -75,11 +75,68 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +    "test_source_missing_url"
+>    ];
+>  
+>    disabledTestPaths = [
+>      "tests/app/test_version_check.py"
+>      "tests/nativeapp/test_sf_sql_facade.py"
+> +    # Tests don't work as of v3.12.0
+> +    # They either break sandbox or have outdated snapshots
 
-New results:
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `1e253878517a9aae6cf3ea262842fdc90800876c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- snowflake-cli
-- snowflake-cli.dist
+It's not the sandbox that breaks these tests if they worked before.
+Do you know which commit broke them? Maybe `git bisect` can help.
