@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dia
-Date: Mon, 03 Nov 2025 17:02:59 +0000
-Message-ID: <457403.c3481579843@nixpkgs.nixlore.dev>
-In-Reply-To: <457403@nixpkgs.nixlore.dev>
-References: <457403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop thammers
+Date: Mon, 03 Nov 2025 17:11:09 +0000
+Message-ID: <457293.c3481615681@nixpkgs.nixlore.dev>
+In-Reply-To: <457293@nixpkgs.nixlore.dev>
+References: <457293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457403#issuecomment-3481579843
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457293#issuecomment-3481615681
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First bad commit: e3e8f13c341434e02c4d52327f602e56b49c6d1d ("poppler: 25.07.0 → 25.10.0").
+Thank you for your contributions and good luck pursuing your thing :pray:
