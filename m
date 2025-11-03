@@ -1,64 +1,17 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskell.packages.ghc98.haskell-language-server: fix build
-Date: Mon, 03 Nov 2025 08:28:42 +0000
-Message-ID: <458029.patch.7f8ab22df9c6@nixpkgs.nixlore.dev>
-In-Reply-To: <458029@nixpkgs.nixlore.dev>
-References: <458029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.108 -> 0.9.110
+Date: Mon, 03 Nov 2025 08:29:49 +0000
+Message-ID: <458024.r3409892966@nixpkgs.nixlore.dev>
+In-Reply-To: <458024@nixpkgs.nixlore.dev>
+References: <458024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458029/commits/7f8ab22df9c6e9ffb088e3e6b2edd387df9a9b10
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458024#pullrequestreview-3409892966
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was complaining about different versions of some regex dependency in
-the closure, the differing one introduced by hls-plugin-api.
+Approved.
 
-GHC 9.6 didn't fail that way, but I figured such a change can't hurt
-either, for consistency.
----
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 ++
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 2 ++
- 2 files changed, 4 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 5c2be32d1d5e..41b81b6ba15f 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -222,6 +222,7 @@ in
-           self.floskell
-           self.markdown-unlit
-         ] super.haskell-language-server;
-+        hls-plugin-api = super.hls-plugin-api;
-         hlint = self.hlint_3_8;
-         ormolu = self.ormolu_0_7_4_0;
-         retrie = doJailbreak (unmarkBroken super.retrie);
-@@ -232,6 +233,7 @@ in
-     floskell
-     fourmolu
-     haskell-language-server
-+    hls-plugin-api
-     hlint
-     ormolu
-     retrie
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 01f9d43a269f..8b430b143451 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -126,6 +126,7 @@ in
-           self.floskell
-           self.markdown-unlit
-         ] super.haskell-language-server;
-+        hls-plugin-api = super.hls-plugin-api;
-         hlint = self.hlint_3_8;
-         ormolu = self.ormolu_0_7_4_0;
-         retrie = doJailbreak (unmarkBroken super.retrie);
-@@ -136,6 +137,7 @@ in
-     floskell
-     fourmolu
-     haskell-language-server
-+    hls-plugin-api
-     hlint
-     ormolu
-     retrie
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
