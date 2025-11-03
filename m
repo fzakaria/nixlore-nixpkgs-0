@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] platformsh: 5.1.1 -> 5.2.0
-Date: Mon, 03 Nov 2025 14:35:41 +0000
-Message-ID: <458105.merged.1762180541@nixpkgs.nixlore.dev>
-In-Reply-To: <458105@nixpkgs.nixlore.dev>
-References: <458105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.directories: 0.6 -> 0.7
+Date: Mon, 03 Nov 2025 14:35:57 +0000
+Message-ID: <458098.rc2486703272@nixpkgs.nixlore.dev>
+In-Reply-To: <458098.patch.f3eb29e4be6f@nixpkgs.nixlore.dev>
+References: <458098@nixpkgs.nixlore.dev> <458098.patch.f3eb29e4be6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458105
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458098#discussion_r2486703272
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5f7e5c6791965dd814700bc56afe75ded23446ba.
+> diff --git a/pkgs/development/ocaml-modules/directories/default.nix b/pkgs/development/ocaml-modules/directories/default.nix
+> @@ -5,17 +5,17 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "OCamlPro";
+> -    repo = pname;
+> -    tag = version;
+> -    hash = "sha256-c/9ChiSODD1K7YsMj65tjErAwXeWvEQ8BkAcUvsr19c=";
+> +    repo = "directories";
+> +    tag = "${finalAttrs.version}";
+
+```suggestion
+    tag = finalAttrs.version;
+```
