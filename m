@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/github-script/merge: fix with deleted users
-Date: Mon, 03 Nov 2025 11:17:50 +0000
-Message-ID: <458074.c3480015208@nixpkgs.nixlore.dev>
-In-Reply-To: <458074@nixpkgs.nixlore.dev>
-References: <458074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] ci/github-script/merge: two minor improvements
+Date: Mon, 03 Nov 2025 11:17:59 +0000
+Message-ID: <458077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458074#issuecomment-3480015208
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458077
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed one more edge-case where a user could post a merge comment and then delete their account - this would also break the bot.
+Bot-based backport to `release-25.05`, triggered by a label in #458020.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458077
+base-commit: a4b82fa04f7e2739c8bd07ce845f94dc557f6d51
