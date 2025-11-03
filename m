@@ -1,55 +1,49 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnunet: 0.25.1 -> 0.25.2
-Date: Mon, 03 Nov 2025 21:42:37 +0000
-Message-ID: <458261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnunet: 0.25.1 -> 0.25.2
+Date: Mon, 03 Nov 2025 21:42:38 +0000
+Message-ID: <458261.patch.31b3ab59a4e4@nixpkgs.nixlore.dev>
+In-Reply-To: <458261@nixpkgs.nixlore.dev>
+References: <458261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458261/commits/31b3ab59a4e4337069ed19ac27d178420ed71765
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.gnunet.org/gnunet.git/tree/NEWS?h=v0.25.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gn/gnunet/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458261
-base-commit: 59a85e2ae90e9c69591cc5734d7d6d0bb13ad571
+diff --git a/pkgs/by-name/gn/gnunet/package.nix b/pkgs/by-name/gn/gnunet/package.nix
+index 2c5d643a1c5b..b9e3204ca23a 100644
+--- a/pkgs/by-name/gn/gnunet/package.nix
++++ b/pkgs/by-name/gn/gnunet/package.nix
+@@ -39,11 +39,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnunet";
+-  version = "0.25.1";
++  version = "0.25.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gnunet/gnunet-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-ITNsFs1X+R+dX9U1lILZFRp83w1jlvi2GCjBfMxmj1w=";
++    hash = "sha256-6rdvw105OrFfrbY0T4Q1JcFlYZQAc1qm3eCWb2omwuY=";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -94,12 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # builds.
+     find . \( -iname \*test\*.c -or -name \*.conf \) | \
+       xargs sed -i -e "s|/tmp|$TMPDIR|g"
+-
+-    # fix error: conflicting types for `GNUNET_TESTING_cmd_{exec,finish}`
+-    for name in exec finish; do
+-      substituteInPlace src/lib/testing/testing_api_cmd_$name.c \
+-        --replace-fail 'const struct GNUNET_TESTING_Command' 'struct GNUNET_TESTING_Command'
+-    done
+   '';
+ 
+   # unfortunately, there's still a few failures with impure tests
