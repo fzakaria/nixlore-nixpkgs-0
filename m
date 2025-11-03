@@ -1,63 +1,38 @@
-From: "yafbot" <yafbot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_jackett_0.22.2390_=E2=86=92_0.24.243?=
-Date: Mon, 03 Nov 2025 01:09:04 +0000
-Message-ID: <457953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.torf: disable broken tests
+Date: Mon, 03 Nov 2025 01:12:54 +0000
+Message-ID: <457952.c3478628501@nixpkgs.nixlore.dev>
+In-Reply-To: <457952@nixpkgs.nixlore.dev>
+References: <457952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457953
-X-GitHub-Login: yafbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457952#issuecomment-3478628501
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-jackett
-
-### Upstream version
-
-v0.24.243
-
-### Nixpkgs version
-
-0.22.2390
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-Auto-update is failing.
-
-https://r.ryantm.com/log/jackett/2025-11-02.log
-
-> substituteStream() in derivation jackett-0.24.243: ERROR: pattern \<TargetFrameworks\>net8.0\;net462\</ doesn't match anything in file 'src/Jackett.Server/Jackett.Server.csproj'
-
-### Notify maintainers
-
-@edwtjo @nyanloutre @purcell
+Command: `nixpkgs-review pr 457952`
+Commit: `580849f08776931a4374b1156b9bf4ace31228e8`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 12 packages built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/457953
+- nemorosa
+- nemorosa.dist
+- python312Packages.aiobtclientapi
+- python312Packages.aiobtclientapi.dist
+- python312Packages.torf
+- python312Packages.torf.dist
+- python313Packages.aiobtclientapi
+- python313Packages.aiobtclientapi.dist
+- python313Packages.torf
+- python313Packages.torf.dist
+- upsies
+- upsies.dist
