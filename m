@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pingu: 0.0.5 -> 0.0.6 (forked)
-Date: Mon, 03 Nov 2025 20:20:35 +0000
-Message-ID: <451947.c3482436919@nixpkgs.nixlore.dev>
-In-Reply-To: <451947@nixpkgs.nixlore.dev>
-References: <451947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sameboy: 1.0.1 -> 1.0.2
+Date: Mon, 03 Nov 2025 21:59:00 +0000
+Message-ID: <451845.merged.1762207140@nixpkgs.nixlore.dev>
+In-Reply-To: <451845@nixpkgs.nixlore.dev>
+References: <451845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451947#issuecomment-3482436919
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451845
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6023
+Merged into master as dc3eff6b7cbdf13728f5ac449c0387139338d1ec.
