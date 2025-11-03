@@ -1,15 +1,17 @@
-From: "judofyr" <judofyr@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cargo-nextest
-Date: Mon, 03 Nov 2025 21:20:33 +0000
-Message-ID: <456113.c3482651385@nixpkgs.nixlore.dev>
-In-Reply-To: <456113@nixpkgs.nixlore.dev>
-References: <456113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.warp-lang: 1.9.0 -> 1.9.1, fix build
+Date: Mon, 03 Nov 2025 22:45:15 +0000
+Message-ID: <456471.r3413240006@nixpkgs.nixlore.dev>
+In-Reply-To: <456471@nixpkgs.nixlore.dev>
+References: <456471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456113#issuecomment-3482651385
-X-GitHub-Login: judofyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456471#pullrequestreview-3413240006
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to have been fixed by #456256.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
