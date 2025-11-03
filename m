@@ -1,17 +1,19 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kobweb-cli: init at 0.9.21
-Date: Mon, 03 Nov 2025 14:50:19 +0000
-Message-ID: <452229.r3411343448@nixpkgs.nixlore.dev>
-In-Reply-To: <452229@nixpkgs.nixlore.dev>
-References: <452229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [perl-updates] Fix cross compilations of perl and modules required for nixos-container
+Date: Mon, 03 Nov 2025 14:55:18 +0000
+Message-ID: <452218.r3411419549@nixpkgs.nixlore.dev>
+In-Reply-To: <452218@nixpkgs.nixlore.dev>
+References: <452218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452229#pullrequestreview-3411343448
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452218#pullrequestreview-3411419549
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Few things, all the commits should also be squashed into `maintainers: add philippschuetz` and `kobweb-cli: init at 0.9.21` to comply with the [conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+LGTM for `perl-updates`
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
