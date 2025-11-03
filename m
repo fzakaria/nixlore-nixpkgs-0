@@ -1,15 +1,15 @@
-From: "mipmip" <mipmip@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_documenso_0.9_=E2=86=92_1.12.6?=
-Date: Mon, 03 Nov 2025 20:13:09 +0000
-Message-ID: <448872.c3482394683@nixpkgs.nixlore.dev>
-In-Reply-To: <448872@nixpkgs.nixlore.dev>
-References: <448872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scap-security-guide: 0.1.76 -> 0.1.78
+Date: Mon, 03 Nov 2025 22:05:40 +0000
+Message-ID: <448661.merged.1762207540@nixpkgs.nixlore.dev>
+In-Reply-To: <448661@nixpkgs.nixlore.dev>
+References: <448661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448872#issuecomment-3482394683
-X-GitHub-Login: mipmip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448661
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada Would you be so kind to review the module as well? https://github.com/NixOS/nixpkgs/pull/458221
+Merged into master as 51e458bd1fc732a0cd73e3d641b9cffd5ba26358.
