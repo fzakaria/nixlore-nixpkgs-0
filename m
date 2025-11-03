@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracula-theme: 4.0.0-unstable-2025-10-15 -> 4.0.0-unstable-2025-11-02
-Date: Mon, 03 Nov 2025 23:21:11 +0000
-Message-ID: <458053.r3413318209@nixpkgs.nixlore.dev>
-In-Reply-To: <458053@nixpkgs.nixlore.dev>
-References: <458053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.torch-audiomentations: cleanup, skip failing tests
+Date: Mon, 03 Nov 2025 23:21:37 +0000
+Message-ID: <457825.merged.1762212097@nixpkgs.nixlore.dev>
+In-Reply-To: <457825@nixpkgs.nixlore.dev>
+References: <457825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458053#pullrequestreview-3413318209
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457825
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 72652a683180f7daadac138610f6a222c9b4f781.
