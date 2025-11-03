@@ -1,53 +1,79 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl-impersonate-ff: drop
-Date: Mon, 03 Nov 2025 01:38:52 +0000
-Message-ID: <457684.c3478655598@nixpkgs.nixlore.dev>
-In-Reply-To: <457684@nixpkgs.nixlore.dev>
-References: <457684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] requireFile: allow substitutes
+Date: Mon, 03 Nov 2025 01:40:35 +0000
+Message-ID: <457960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457684#issuecomment-3478655598
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457960
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+This was added in f194659ddbac889755737e7e2dc09b0bb821396a with the explanation "The requireFile call was being substituted from the binary cache. We do not want this to happen"
+
+As far as I can tell, no one has thought about this since. Preventing it here makes no sense:
+
+- Anyone can "get around" this by doing `.overrideAttrs { allowSubstitutes = true; }`, and
+
+- I *want* to cache requireFile derivations in my nixcache, and to do so I have to apply the above fix. I doubt I'm the only one.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable: (N/A)
+- [x] Ran `nixpkgs-review` on this PR. (although it was maybe pointless)
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+I used [`liquidfun.src`](https://github.com/NixOS/nixpkgs/blob/3de8f8d73e35724bf9abef41f1bdbedda1e14a31/pkgs/by-name/li/liquidfun/package.nix) as a test:
+
+- `nix run .#liquidfun.src`, got the expected error message
+- added `liquidfun-1.1.0.tar.gz` to my nix store
+- `nix run .#liquidfun.src`, it successfully realized `/nix/store/4v3q7n13vb9w7qsrf5an4kz8q0f76lzl-liquidfun-1.1.0.tar.gz`
+- added it to my cache
+- `nix store gc`
+- verify nix store path is gone
+- `nix build --option substituters "https://cache.nixos.org" .#liquidfun.src` fails as expected
+- `nix build .#liquidfun.src` succeeds
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 457684 --package nixosTests.curl-impersonate`
-Commit: `27f6954f514f6de4127943e7ae84355b89b5b91a`
+Command: `nixpkgs-review`
+Commit: `bf2a1cb3ae20494bf4d8735b817fa366edd371e6`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- nixosTests.curl-impersonate
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-nixosTests.curl-impersonate
-<pre>curl # + cd tests
-curl # + pytest . --install-dir ../usr --capture-interface eth1 --exitfirst -k &#x27;not test_http2_headers&#x27;
-curl # Traceback (most recent call last):
-curl #   File &quot;/nix/store/mkwsb9vjm5h3r1i51y81yq28acrd5gvx-python3.13-pytest-8.4.2/bin/pytest&quot;, line 5, in &lt;module&gt;
-curl #     from pytest import console_main
-curl # ModuleNotFoundError: No module named &#x27;pytest&#x27;
-curl: output:
-!!! Test &quot;Run curl-impersonate tests&quot; failed with error: &quot;command `/nix/store/lbnnmbqapi9rlxanmq1ib9gzm9lnzpfr-curl-impersonate-test` failed (exit code 1)&quot;
-!!! Traceback (most recent call last):
-!!!   File &quot;&lt;string&gt;&quot;, line 14, in &lt;module&gt;
-!!!     curl.succeed(&quot;/nix/store/lbnnmbqapi9rlxanmq1ib9gzm9lnzpfr-curl-impersonate-test&quot;)
-!!!
-!!! RequestedAssertionFailed: command `/nix/store/lbnnmbqapi9rlxanmq1ib9gzm9lnzpfr-curl-impersonate-test` failed (exit code 1)
-cleanup
-kill machine (pid 9)
-qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/cfapjd2rvqrpry4grb0kljnp8bvnvfxz-python3-3.13.8/bin/python3.13)
-kill machine (pid 32)
-qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/cfapjd2rvqrpry4grb0kljnp8bvnvfxz-python3-3.13.8/bin/python3.13)
-kill vlan (pid 7)
-(finished: cleanup, in 0.01 seconds)</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/457960
+base-commit: f872a3673aa87b2fb0e7086c3ebf21b12e41bff8
