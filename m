@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/php: fix meta.license
-Date: Mon, 03 Nov 2025 20:50:16 +0000
-Message-ID: <458234.c3482547909@nixpkgs.nixlore.dev>
-In-Reply-To: <458234@nixpkgs.nixlore.dev>
-References: <458234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocb: init at 0.2
+Date: Mon, 03 Nov 2025 20:51:09 +0000
+Message-ID: <458144.rc2487819407@nixpkgs.nixlore.dev>
+In-Reply-To: <458144.rc2487814280@nixpkgs.nixlore.dev>
+References: <458144@nixpkgs.nixlore.dev> <458144.rc2487814280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458234#issuecomment-3482547909
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458144#discussion_r2487819407
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you say more about why this is the right change?
+> diff --git a/pkgs/development/ocaml-modules/ocb/default.nix b/pkgs/development/ocaml-modules/ocb/default.nix
+
+This was meant to refer to the line `minimalOCamlVersion = "4.14";` which sounds unnecessary.
