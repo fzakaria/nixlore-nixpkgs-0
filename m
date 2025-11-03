@@ -1,15 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inja: 3.4.0 -> 3.5.0
-Date: Mon, 03 Nov 2025 08:54:56 +0000
-Message-ID: <453308.c3479503639@nixpkgs.nixlore.dev>
-In-Reply-To: <453308@nixpkgs.nixlore.dev>
-References: <453308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] previewqt: fix build
+Date: Mon, 03 Nov 2025 20:06:35 +0000
+Message-ID: <453206.c3482356512@nixpkgs.nixlore.dev>
+In-Reply-To: <453206@nixpkgs.nixlore.dev>
+References: <453206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453308#issuecomment-3479503639
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453206#issuecomment-3482356512
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I was just posting the build logs for context. I'll try to get around to fixing this soon.
+At least this fixes the build. We can look into the issue with qtile later.
