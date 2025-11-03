@@ -1,54 +1,37 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ci/github-script/merge: fix with deleted users
-Date: Mon, 03 Nov 2025 11:20:19 +0000
-Message-ID: <458079.patch.f995d2fe93ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] workflows/bot: touch cron schedule
+Date: Mon, 03 Nov 2025 11:20:20 +0000
+Message-ID: <458079.patch.f637b1cf7e63@nixpkgs.nixlore.dev>
 In-Reply-To: <458079@nixpkgs.nixlore.dev>
 References: <458079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458079/commits/f995d2fe93cefaf5aa295f37c496925b8c6366a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458079/commits/f637b1cf7e638febff11765315b6470c8604a4c0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a deleted user had approved a PR, this will cause the merge-bot to
-fail.
+The last user to touch the schedule will be notified about errors in the
+scheduled run. I used to be that, but somehow when renaming the workflow
+this didn't happen anymore, so I didn't noticed the workflow failing for
+quite some time.
 
-(cherry picked from commit 43f3fcc5550741d433fa720c5d7673f1c8fe8b44)
+(cherry picked from commit 5cfe736140e69793d3127746d6e1e6ef3e39dedb)
 ---
- ci/github-script/merge.js | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .github/workflows/bot.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-index c738ecc950f5..d7ed249ce4c3 100644
---- a/ci/github-script/merge.js
-+++ b/ci/github-script/merge.js
-@@ -34,7 +34,9 @@ function runChecklist({
-           // bad code between the approval and the merge.
-           commit_id === pull_request.head.sha,
-       )
--      .map(({ user }) => user.id),
-+      .map(({ user }) => user?.id)
-+      // Some users have been deleted, so filter these out.
-+      .filter(Boolean),
-   )
+diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
+index 8e37cf2aabc9..beb79b82c941 100644
+--- a/.github/workflows/bot.yml
++++ b/.github/workflows/bot.yml
+@@ -7,7 +7,7 @@ name: Bot
  
-   const checklist = {
-@@ -158,12 +160,14 @@ async function handleMerge({
-   )
- 
-   const comments = events.slice(lastPush + 1).filter(
--    ({ event, body, node_id }) =>
-+    ({ event, body, user, node_id }) =>
-       ['commented', 'reviewed'].includes(event) &&
-       hasMergeCommand(body) &&
-+      // Ignore comments where the user has been deleted already.
-+      user &&
-       // Ignore comments which had already been responded to by the bot.
-       !events.some(
--        ({ event, user, body }) =>
-+        ({ event, body }) =>
-           ['commented'].includes(event) &&
-           // We're only testing this hidden reference, but not the author of the comment.
-           // We'll just assume that nobody creates comments with this marker on purpose.
+ on:
+   schedule:
+-    - cron: '07,17,27,37,47,57 * * * *'
++    - cron: '05,15,25,35,45,55 * * * *'
+   workflow_call:
+     inputs:
+       headBranch:
