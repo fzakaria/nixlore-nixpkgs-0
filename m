@@ -1,29 +1,55 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird: open up 0.59.0+ DNS forwarder port
+Subject: [PATCH 0/1] terraform-providers.topicusonderwijs_octodns: init at 1.1.2
 Date: Mon, 03 Nov 2025 16:45:37 +0000
-Message-ID: <458138.rc2487166590@nixpkgs.nixlore.dev>
-In-Reply-To: <458138.rc2487136417@nixpkgs.nixlore.dev>
-References: <458138@nixpkgs.nixlore.dev> <458138.rc2487136417@nixpkgs.nixlore.dev>
+Message-ID: <458154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458138#discussion_r2487166590
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458154
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
-> @@ -502,8 +510,11 @@ in
-> [...]
->              name = client.interface;
-> -            value.allowedUDPPorts = optionals client.openFirewall [
-> -              5353 # required for the DNS forwarding/routing to work
-> +            value.allowedUDPPorts = optionals client.openInternalFirewall [
-> +              # note: those should be opened up by NetBird itself, but it needs additional
-> +              #  NixOS -specific debugging and tweaking before it works
-> +              5353 # <0.59.0 DNS forwarder port, kept for compatibility with those clients
-> +              22054 # >=0.59.0 DNS forwarder port
+  add Terraform provider [`topicusonderwijs/octodns`](registry.terraform.io/providers/topicusonderwijs/octodns), which allows modifying your OctoDNS zone yaml files within a github repo. OctoDNS (`pkgs.octodns`) is a DNS client supporting a broad range of [DNS providers](https://octodns.readthedocs.io/en/latest/#providers).
 
-around  `0.59.9`+ we started listening on both ports (actually adding DNAT rules) for backwards and forwards compatibility when there are any old clients present on the network.
+## Things done
 
-before this "fix" it was required to have the **whole** fleet upgraded to start listening on `22054` at all.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458154
+base-commit: a070008e7b3d5606fed602e723bede48df50bec7
