@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: patch `tail` printing too few lines
-Date: Mon, 03 Nov 2025 08:58:56 +0000
-Message-ID: <457547.c3479521034@nixpkgs.nixlore.dev>
-In-Reply-To: <457547@nixpkgs.nixlore.dev>
-References: <457547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.wasmcert 2.2.0 is compatible with Coq 9.0
+Date: Mon, 03 Nov 2025 09:00:25 +0000
+Message-ID: <457407.merged.1762160425@nixpkgs.nixlore.dev>
+In-Reply-To: <457407@nixpkgs.nixlore.dev>
+References: <457407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457547#issuecomment-3479521034
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457407
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This all makes me wonder whether we even need 9.8 now for anything.  In particular, what coreutils will end up in the new stable NixOS 25.11.
+Merged into master as d31e149670f5467afecca35d0b157f7cbea619b9.
