@@ -1,17 +1,36 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdbook-plugins: init at 0.2.3
-Date: Mon, 03 Nov 2025 14:58:49 +0000
-Message-ID: <443828.rc2486783563@nixpkgs.nixlore.dev>
-In-Reply-To: <443828.patch.aaf821b4208b@nixpkgs.nixlore.dev>
-References: <443828@nixpkgs.nixlore.dev> <443828.patch.aaf821b4208b@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2025 15:11:10 +0000
+Message-ID: <443828.c3481039976@nixpkgs.nixlore.dev>
+In-Reply-To: <443828@nixpkgs.nixlore.dev>
+References: <443828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#discussion_r2486783563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#issuecomment-3481039976
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/mdbook-plugins/package.nix b/pkgs/by-name/md/mdbook-plugins/package.nix
+## `nixpkgs-review` result
 
-should be `mdbook-plugins` 🤣
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443828`
+Commit: `aaf821b4208b829d6a398cdd6b8db795daf4eb6d`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- mdbook-plugins
+- nixpkgs-manual
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mdbook-plugins
+- nixpkgs-manual
