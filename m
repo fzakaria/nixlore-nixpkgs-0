@@ -1,15 +1,15 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/syncthing-discovery: init
-Date: Mon, 03 Nov 2025 12:32:25 +0000
-Message-ID: <457179.r3410796982@nixpkgs.nixlore.dev>
-In-Reply-To: <457179@nixpkgs.nixlore.dev>
-References: <457179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsebcli: 3.25.1 -> 3.25.2
+Date: Mon, 03 Nov 2025 12:35:24 +0000
+Message-ID: <457196.merged.1762173324@nixpkgs.nixlore.dev>
+In-Reply-To: <457196@nixpkgs.nixlore.dev>
+References: <457196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457179#pullrequestreview-3410796982
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457196
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 9649273eee81463d5dac72f4024ed4e827a85092.
