@@ -1,57 +1,50 @@
-From: "TheWanderingCrow" <TheWanderingCrow@users.noreply.github.com>
+From: "TheWanderingCrow" <contact@wanderingcrow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/trilium-server: add option for environment file
-Date: Mon, 03 Nov 2025 16:14:26 +0000
-Message-ID: <458146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/trilium-server: add option for environment file
+Date: Mon, 03 Nov 2025 16:14:27 +0000
+Message-ID: <458146.patch.391bda9e02f0@nixpkgs.nixlore.dev>
+In-Reply-To: <458146@nixpkgs.nixlore.dev>
+References: <458146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458146/commits/391bda9e02f09dd18fcd81d5fbcb18e930b43744
 X-GitHub-Login: TheWanderingCrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The server component of trilium allows for OAuth to be configured. Ideally secrets shouldn't be loaded in the nix store so this would allow for an environment file to be passed in via sops/agenix/ect
-
-## Things done
-
-Added environmentFile option and corresponding systemd serviceConfig entry.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The server component of trilium allows for OAuth to be configured.
+Ideally secrets shouldn't be loaded in the nix store so this would allow
+for an environment file to be passed in via sops/agenix/ect
 ---
+ nixos/modules/services/web-apps/trilium.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458146
-base-commit: 49f0cbd7f89b87594b41d07d3ab93f15b868ad54
+diff --git a/nixos/modules/services/web-apps/trilium.nix b/nixos/modules/services/web-apps/trilium.nix
+index 83f79589a947..566cb4d8390c 100644
+--- a/nixos/modules/services/web-apps/trilium.nix
++++ b/nixos/modules/services/web-apps/trilium.nix
+@@ -41,6 +41,16 @@ in
+       '';
+     };
+ 
++    environmentFile = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      example = "/secrets/trilium.env";
++      description = ''
++        File to load as the environment file. This allows you to pass secrets in without writing
++        to the nix store.
++      '';
++    };
++
+     instanceName = mkOption {
+       type = types.str;
+       default = "Trilium";
+@@ -126,6 +136,7 @@ in
+           environment.TRILIUM_DATA_DIR = cfg.dataDir;
+           serviceConfig = {
+             ExecStart = lib.getExe cfg.package;
++            EnvironmentFile = cfg.environmentFile;
+             User = "trilium";
+             Group = "trilium";
+             PrivateTmp = "true";
