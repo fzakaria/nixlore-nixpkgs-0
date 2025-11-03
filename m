@@ -1,45 +1,38 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opencloud.web: 4.1.0 -> 4.2.0
-Date: Mon, 03 Nov 2025 21:36:45 +0000
-Message-ID: <458257.patch.0bd1d6d7c033@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opencloud: 3.6.0 -> 3.7.0
+Date: Mon, 03 Nov 2025 21:36:46 +0000
+Message-ID: <458257.patch.7781c7dfae4a@nixpkgs.nixlore.dev>
 In-Reply-To: <458257@nixpkgs.nixlore.dev>
 References: <458257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458257/commits/0bd1d6d7c033bca25b1d7be2e1fc66692564bee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458257/commits/7781c7dfae4aa7bd59db7349562053d22ef15f14
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opencloud/web.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/opencloud/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
-index b25847a1f2d2..8626c6b1cd4c 100644
---- a/pkgs/by-name/op/opencloud/web.nix
-+++ b/pkgs/by-name/op/opencloud/web.nix
-@@ -9,19 +9,19 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencloud-web";
--  version = "4.1.0";
-+  version = "4.2.0";
+diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
+index f592b11447de..efb29b0847ec 100644
+--- a/pkgs/by-name/op/opencloud/package.nix
++++ b/pkgs/by-name/op/opencloud/package.nix
+@@ -28,13 +28,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "opencloud";
+-  version = "3.6.0";
++  version = "3.7.0";
  
    src = fetchFromGitHub {
      owner = "opencloud-eu";
-     repo = "web";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m02qZS2au6gH0D009Mt8H2qKp2VdVxSIT0q3RKRkh8U=";
-+    hash = "sha256-0OrdRqA/8sSZOMISLpZn3VmdlqO/i3u9zPdkOKGsYDY=";
+     repo = "opencloud";
+     tag = "v${version}";
+-    hash = "sha256-D9bqTsRMOgaeAj8k1H2Jz1zhagnaq1SCSzN8HHy4A3k=";
++    hash = "sha256-EseQbzQ/YRdv4b7cMl+563aQN5IcRMIZZtVqf9C4XCw=";
    };
  
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-wHrVBb/um7+6prBTzc30MXMCtERgGFV0mGvfS19tyTI=";
-+    hash = "sha256-S5Xxlm6jWpxyg069g0un47EpIDiRSIMeP2qHyxCMWTs=";
-   };
- 
-   nativeBuildInputs = [
+   postPatch = ''
