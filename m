@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: drop figsoda
-Date: Mon, 03 Nov 2025 06:47:13 +0000
-Message-ID: <455942.reopened.1762152433@nixpkgs.nixlore.dev>
-In-Reply-To: <455942@nixpkgs.nixlore.dev>
-References: <455942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] surge-XT: fix build; add build options, mrtnvgr to maintainers; no with lib; in meta
+Date: Mon, 03 Nov 2025 07:20:02 +0000
+Message-ID: <455919.r3409709899@nixpkgs.nixlore.dev>
+In-Reply-To: <455919@nixpkgs.nixlore.dev>
+References: <455919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455942
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455919#pullrequestreview-3409709899
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
