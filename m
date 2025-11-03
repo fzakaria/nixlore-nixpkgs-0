@@ -1,49 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigsum: 0.11.2 -> 0.12.0
-Date: Mon, 03 Nov 2025 18:56:50 +0000
-Message-ID: <458198.patch.5fc8325608cb@nixpkgs.nixlore.dev>
-In-Reply-To: <458198@nixpkgs.nixlore.dev>
-References: <458198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antimony: 2022-11-23 -> 0.9.3-unstable-2025-10-12
+Date: Mon, 03 Nov 2025 19:00:03 +0000
+Message-ID: <458194.c3482049260@nixpkgs.nixlore.dev>
+In-Reply-To: <458194@nixpkgs.nixlore.dev>
+References: <458194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458198/commits/5fc8325608cb6972236d514066d5978f18f7bbaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458194#issuecomment-3482049260
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sigsum/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/sigsum/package.nix b/pkgs/by-name/si/sigsum/package.nix
-index 03bf0d55345b..acf609234b0b 100644
---- a/pkgs/by-name/si/sigsum/package.nix
-+++ b/pkgs/by-name/si/sigsum/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sigsum";
--  version = "0.11.2";
-+  version = "0.12.0";
- 
-   src = fetchFromGitLab {
-     domain = "git.glasklar.is";
-@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
-     owner = "core";
-     repo = "sigsum-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oaYquy0N8yHfKLoNEv8Vte3dpp/UQFZ74mZHin8dDzw=";
-+    hash = "sha256-SFEKbPOAU2cpsc9oLiX3Lhv/AvYNPNiLjjjGteHOtpg=";
-   };
- 
-   postPatch = ''
-@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
-       --replace-fail "info.Main.Version" '"${finalAttrs.version}"'
-   '';
- 
--  vendorHash = "sha256-8Tyhd13PRTO2dGOdhkgYmwsVzWfqwOpZ9XSsAtiCcyM=";
-+  vendorHash = "sha256-2v9NShhmHr0O5FH49tDSPUK1lT2tmhJkrZaVTwrL3cY=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458194`
+Commit: [`347757804616488c192fb68e15840361ca3c0da4`](https://github.com/NixOS/nixpkgs/commit/347757804616488c192fb68e15840361ca3c0da4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/347757804616488c192fb68e15840361ca3c0da4..pull/458194/head))
+Merge: [`e53e649f5dd0a8fe36e25df41e80565292896960`](https://github.com/NixOS/nixpkgs/commit/e53e649f5dd0a8fe36e25df41e80565292896960)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19045811489
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- antimony
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- antimony
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
