@@ -1,41 +1,92 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim[-unwrapped]: 0.11.4 -> 0.11.5
-Date: Mon, 03 Nov 2025 14:25:49 +0000
-Message-ID: <458120.patch.0099589ea143@nixpkgs.nixlore.dev>
-In-Reply-To: <458120@nixpkgs.nixlore.dev>
-References: <458120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotnine: 0.15.0 -> 0.15.1
+Date: Mon, 03 Nov 2025 14:25:55 +0000
+Message-ID: <458087.c3480840849@nixpkgs.nixlore.dev>
+In-Reply-To: <458087@nixpkgs.nixlore.dev>
+References: <458087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458120/commits/0099589ea143a8436ee9f7319de41a72521e5e12
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458087#issuecomment-3480840849
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/neovim/neovim/releases/tag/v0.11.5
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index 23ab00db9754..15efa3d48212 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -95,7 +95,7 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "neovim-unwrapped";
--    version = "0.11.4";
-+    version = "0.11.5";
- 
-     __structuredAttrs = true;
- 
-@@ -103,7 +103,7 @@ stdenv.mkDerivation (
-       owner = "neovim";
-       repo = "neovim";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-IpMHxIDpldg4FXiXPEY2E51DfO/Z5XieKdtesLna9Xw=";
-+      hash = "sha256-OsvLB9kynCbQ8PDQ2VQ+L56iy7pZ0ZP69J2cEG8Ad8A=";
-     };
- 
-     patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458087`
+Commit: `24ca495c212073512824f8311eb23954be70da08`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
