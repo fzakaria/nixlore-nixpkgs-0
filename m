@@ -1,19 +1,17 @@
-From: "dotdoom" <dotdoom@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: Add option createCommand
-Date: Mon, 03 Nov 2025 21:02:52 +0000
-Message-ID: <456803.c3482588938@nixpkgs.nixlore.dev>
-In-Reply-To: <456803@nixpkgs.nixlore.dev>
-References: <456803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [release-25.05] python3Packages.keras: 3.9.2 -> 3.11.3, backport security patches
+Date: Mon, 03 Nov 2025 22:19:48 +0000
+Message-ID: <457029.r3413157759@nixpkgs.nixlore.dev>
+In-Reply-To: <457029@nixpkgs.nixlore.dev>
+References: <457029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456803#issuecomment-3482588938
-X-GitHub-Login: dotdoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457029#pullrequestreview-3413157759
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is reasonable.  Would you suggest to keep verification for `exclude` and `patterns` flags?  Those will error out if supplied to `import-tar`.
+Approved.
 
-We can either skip them when corresponding options are empty lists, or do a string match a-la `let import-tar = config.command == "import-tar"; in { ... }`.
-
-The cost of this flexibility is why I initially avoided it.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
