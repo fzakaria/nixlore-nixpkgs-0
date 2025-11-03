@@ -1,41 +1,39 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] stylua: add version test
+Subject: [PATCH 1/1] wyoming-faster-whisper: 2.5.0 -> 3.1.0
 Date: Mon, 03 Nov 2025 17:14:31 +0000
-Message-ID: <458161.patch.e94d1fe9f779@nixpkgs.nixlore.dev>
-In-Reply-To: <458161@nixpkgs.nixlore.dev>
-References: <458161@nixpkgs.nixlore.dev>
+Message-ID: <458162.patch.c6968f6a1556@nixpkgs.nixlore.dev>
+In-Reply-To: <458162@nixpkgs.nixlore.dev>
+References: <458162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458161/commits/e94d1fe9f779392b2224e720d88b3dd1db656de2
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458162/commits/c6968f6a155694e5ce99b19e895c6675a6b9c1fe
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stylua/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/wy/wyoming-faster-whisper/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stylua/package.nix b/pkgs/by-name/st/stylua/package.nix
-index dbdde434d6d2..8a137195a30e 100644
---- a/pkgs/by-name/st/stylua/package.nix
-+++ b/pkgs/by-name/st/stylua/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  testers,
-   # lua54 implies lua52/lua53
-   features ? [
-     "lua54"
-@@ -30,6 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/wy/wyoming-faster-whisper/package.nix b/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
+index 698b32ed0576..bd63bc4c92d1 100644
+--- a/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
++++ b/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
+@@ -6,14 +6,14 @@
  
-   buildFeatures = features;
+ python3Packages.buildPythonApplication rec {
+   pname = "wyoming-faster-whisper";
+-  version = "2.5.0";
++  version = "3.1.0";
+   pyproject = true;
  
-+  passthru = {
-+    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
-+  };
-+
-   meta = {
-     description = "Opinionated Lua code formatter";
-     homepage = "https://github.com/johnnymorganz/stylua";
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "wyoming-faster-whisper";
+     tag = "v${version}";
+-    hash = "sha256-MKB6gZdGdAYoNK8SRiDHG8xtMZ5mXdaSn+bH4T6o/K4=";
++    hash = "sha256-p1FCyj/D7ndKJD1/V5YzhT0xlkg61DSx2m3DCELmPO8=";
+   };
+ 
+   build-system = with python3Packages; [
