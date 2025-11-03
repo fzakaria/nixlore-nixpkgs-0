@@ -1,17 +1,67 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuplot: use gnuplot license
-Date: Mon, 03 Nov 2025 21:09:12 +0000
-Message-ID: <458240.r3412939754@nixpkgs.nixlore.dev>
-In-Reply-To: <458240@nixpkgs.nixlore.dev>
-References: <458240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop thehans255
+Date: Mon, 03 Nov 2025 21:09:17 +0000
+Message-ID: <458243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458240#pullrequestreview-3412939754
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458243
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Doesn't seem to be in the GitHub org anymore and therefore  is unable to receive pings from CI.
+Hasn't commented since [May of 2024](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Athehans255), hasn't opened any tickets themselves since [May, 2024](https://github.com/NixOS/nixpkgs/issues?q=author%3Athehans255), both of which are longer than the 3 months, specified in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/6d40c7d426c102023aae52888215699bc024cfd3/maintainers#losing-maintainer-status), which makes them eligible for removal from Nixpkgs.
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+@thehans255, you have a week (**_until Nov 10, 2025_**) to object this. Even if you don't make it, you're still welcome back.
+```
+rg "thehans255"
+maintainers/maintainer-list.nix
+25847:  thehans255 = {
+25849:    email = "foss-contact@thehans255.com";
+25850:    github = "thehans255";
+
+pkgs/by-name/ri/ringracers/package.nix
+100:      thehans255
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458243
+base-commit: 4babbea9f700502cfbf70657aa761e38a17bd759
