@@ -1,51 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensurge: fix build with cmake4, adopt
-Date: Mon, 03 Nov 2025 12:02:43 +0000
-Message-ID: <458081.c3480180161@nixpkgs.nixlore.dev>
-In-Reply-To: <458081@nixpkgs.nixlore.dev>
-References: <458081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] botan3: fix static build
+Date: Mon, 03 Nov 2025 12:06:06 +0000
+Message-ID: <458084.c3480195642@nixpkgs.nixlore.dev>
+In-Reply-To: <458084@nixpkgs.nixlore.dev>
+References: <458084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458081#issuecomment-3480180161
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458084#issuecomment-3480195642
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+cc @wolfgangwalther as CI maintainer & nixpkgs team member: I think moving this back out of by-name is reasonable here: there's some more involved logic about which stdenv to use going on and instead of having the "correct" `stdenv` in the package definition, you'll now have to work with `stdenv'` (whcih was applied inconsistently from the beginning) or multiple `let`/`in`. This is the second fixup since moving to by-name.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+To me, by-name has always been the 80% solution, i.e. good enough for the vast majority of all packages, but not all. And how this is going, it's an indication that this is part of the 20% actually.
 
-Command: `nixpkgs-review pr 458081`
-Commit: [`a6c47b24c4730f87712aa7f7b440eeca5de8231a`](https://github.com/NixOS/nixpkgs/commit/a6c47b24c4730f87712aa7f7b440eeca5de8231a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6c47b24c4730f87712aa7f7b440eeca5de8231a..pull/458081/head))
-Merge: [`8a38be3f9905bc450d270a3b27b087dd1fead26f`](https://github.com/NixOS/nixpkgs/commit/8a38be3f9905bc450d270a3b27b087dd1fead26f)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19033827668
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opensurge
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opensurge
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opensurge
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opensurge
+So what I'm trying to get at is, I'd like to request an exception from the "no moving back rule".
