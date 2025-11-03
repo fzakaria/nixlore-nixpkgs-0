@@ -1,55 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] opensaml-cpp: 3.0.1 -> 3.3.1, shibboleth-sp: 3.0.4.1 -> 3.5.1, adopt
-Date: Mon, 03 Nov 2025 15:07:18 +0000
-Message-ID: <458110.c3481020072@nixpkgs.nixlore.dev>
-In-Reply-To: <458110@nixpkgs.nixlore.dev>
-References: <458110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openlist: 4.1.5 -> 4.1.6
+Date: Mon, 03 Nov 2025 15:09:15 +0000
+Message-ID: <458130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458110#issuecomment-3481020072
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458130
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/OpenListTeam/OpenList/releases/tag/v4.1.6
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 458110`
-Commit: [`3f8824f1297d34a66b5b4bf44c0d28d6eec38db7`](https://github.com/NixOS/nixpkgs/commit/3f8824f1297d34a66b5b4bf44c0d28d6eec38db7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f8824f1297d34a66b5b4bf44c0d28d6eec38db7..pull/458110/head))
-Merge: [`739b2bbc62f2b2ed104f0905e2aa7998ba342d61`](https://github.com/NixOS/nixpkgs/commit/739b2bbc62f2b2ed104f0905e2aa7998ba342d61)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19038431535
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- opensaml-cpp
-- shibboleth-sp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opensaml-cpp
-- shibboleth-sp
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- opensaml-cpp
-- shibboleth-sp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- opensaml-cpp
-- shibboleth-sp
+GitHub: https://github.com/NixOS/nixpkgs/pull/458130
+base-commit: 8ba928c05b8c76c4bedde51c05aa69c85dc5b1fc
