@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ray: 2.51.0 -> 2.51.1
-Date: Mon, 03 Nov 2025 09:48:11 +0000
-Message-ID: <457827.r3410211008@nixpkgs.nixlore.dev>
-In-Reply-To: <457827@nixpkgs.nixlore.dev>
-References: <457827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-10-24 -> 0-unstable-2025-11-01
+Date: Mon, 03 Nov 2025 09:49:24 +0000
+Message-ID: <458046.c3479688453@nixpkgs.nixlore.dev>
+In-Reply-To: <458046@nixpkgs.nixlore.dev>
+References: <458046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457827#pullrequestreview-3410211008
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458046#issuecomment-3479688453
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
