@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hawkmoth: 0.21.0 -> 0.22.0
-Date: Mon, 03 Nov 2025 19:02:09 +0000
-Message-ID: <453856.c3482056683@nixpkgs.nixlore.dev>
-In-Reply-To: <453856@nixpkgs.nixlore.dev>
-References: <453856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxKernel.kernels.linux_rt_{}: sha256 -> hash
+Date: Mon, 03 Nov 2025 20:53:10 +0000
+Message-ID: <453871.c3482557554@nixpkgs.nixlore.dev>
+In-Reply-To: <453871@nixpkgs.nixlore.dev>
+References: <453871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453856#issuecomment-3482056683
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453871#issuecomment-3482557554
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit mesage should be `python3Packages.hawkmoth: 0.21.0 -> 0.22.0`,
+FYI This PR just broke all jj-based Nixpkgs checkouts. jj does not allow commits without an email to be pushed, and so if your checkout contains this PR, you cannot push *any* branches/bookmarks afterwards. If you really don't want to associate yourself with an email, leaving in a nonsense email address would be a much better idea than just not having one.
