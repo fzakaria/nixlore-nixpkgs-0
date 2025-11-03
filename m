@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_easycrypt:_2025.08_=E2=86=92_2025.10?=
-Date: Mon, 03 Nov 2025 10:42:46 +0000
-Message-ID: <448205.c3479892990@nixpkgs.nixlore.dev>
-In-Reply-To: <448205@nixpkgs.nixlore.dev>
-References: <448205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nixos/,}.tt-rss: drop
+Date: Mon, 03 Nov 2025 11:11:51 +0000
+Message-ID: <448401.c3479994636@nixpkgs.nixlore.dev>
+In-Reply-To: <448401@nixpkgs.nixlore.dev>
+References: <448401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448205#issuecomment-3479892990
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448401#issuecomment-3479994636
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #458063
+@Mic92 it's not easy to migrate the db properly. There is a [migrator](https://github.com/robertdahlem/export_ttrss) but it requires some tricks, and after it you will get duplicated entries since tt-rss and freshrss use different unique keys for articles. Freshrss also had kind of abandoned half-working youtube plugin (and I mostly watch it through rss), so I eventually decided to switch to miniflux :)
