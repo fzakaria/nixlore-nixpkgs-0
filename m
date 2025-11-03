@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-10-23 -> 0.4.0-unstable-2025-10-30
-Date: Mon, 03 Nov 2025 14:32:54 +0000
-Message-ID: <458006.c3480871079@nixpkgs.nixlore.dev>
-In-Reply-To: <458006@nixpkgs.nixlore.dev>
-References: <458006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextvi: init at 2.1
+Date: Mon, 03 Nov 2025 14:48:36 +0000
+Message-ID: <457879.c3480939523@nixpkgs.nixlore.dev>
+In-Reply-To: <457879@nixpkgs.nixlore.dev>
+References: <457879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458006#issuecomment-3480871079
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457879#issuecomment-3480939523
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wrmilling wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: wrmilling is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: wrmilling is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 457879`
+Commit: [`d8486c1e524235d86cdadd080d82e73a6fa52e12`](https://github.com/NixOS/nixpkgs/commit/d8486c1e524235d86cdadd080d82e73a6fa52e12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8486c1e524235d86cdadd080d82e73a6fa52e12..pull/457879/head))
+Merge: [`078404a95644d6e55e3e2feed421f764e4d21643`](https://github.com/NixOS/nixpkgs/commit/078404a95644d6e55e3e2feed421f764e4d21643)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19038327143
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextvi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextvi
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nextvi
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nextvi
