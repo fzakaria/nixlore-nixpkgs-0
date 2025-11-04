@@ -1,15 +1,15 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-plugins: init at 0.2.3
-Date: Mon, 03 Nov 2025 15:21:57 +0000
-Message-ID: <443828.c3481090911@nixpkgs.nixlore.dev>
-In-Reply-To: <443828@nixpkgs.nixlore.dev>
-References: <443828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Plasma 6.5
+Date: Tue, 04 Nov 2025 10:33:42 +0000
+Message-ID: <444055.c3485199948@nixpkgs.nixlore.dev>
+In-Reply-To: <444055@nixpkgs.nixlore.dev>
+References: <444055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#issuecomment-3481090911
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444055#issuecomment-3485199948
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
+Since this PR is [knotifyconfig](https://search.nixos.org/packages?channel=25.05&query=knoti) missing, right? What do I use instead now?
