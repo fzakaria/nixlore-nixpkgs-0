@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libnest2d, python3Packages.libsavitar: fix build with cmake4; python3Packages.libarcus, python3Packages.pynest2d: fix build
-Date: Tue, 04 Nov 2025 17:40:48 +0000
-Message-ID: <458513.c3487293198@nixpkgs.nixlore.dev>
-In-Reply-To: <458513@nixpkgs.nixlore.dev>
-References: <458513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: 1.32.0 -> 1.32.1
+Date: Tue, 04 Nov 2025 17:43:38 +0000
+Message-ID: <458537.r3417900007@nixpkgs.nixlore.dev>
+In-Reply-To: <458537@nixpkgs.nixlore.dev>
+References: <458537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458513#issuecomment-3487293198
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458537#pullrequestreview-3417900007
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Care to fix pynest2d by adding distutils?
+Approved.
+
+Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
