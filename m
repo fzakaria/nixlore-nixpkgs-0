@@ -1,27 +1,58 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mtkclient: init at 2.0.1-unstable-2025-09-26
-Date: Tue, 04 Nov 2025 20:00:37 +0000
-Message-ID: <457622.rc2491895273@nixpkgs.nixlore.dev>
-In-Reply-To: <457622.rc2483902370@nixpkgs.nixlore.dev>
-References: <457622@nixpkgs.nixlore.dev> <457622.rc2483902370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joplin-cli: migrate from nodePackages
+Date: Tue, 04 Nov 2025 20:09:59 +0000
+Message-ID: <457963.r3418472570@nixpkgs.nixlore.dev>
+In-Reply-To: <457963@nixpkgs.nixlore.dev>
+References: <457963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457622#discussion_r2491895273
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457963#pullrequestreview-3418472570
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mt/mtkclient/package.nix b/pkgs/by-name/mt/mtkclient/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    pyusb
-> +    shiboken6
-> +  ];
-> +
-> +  pythonImportsCheck = [ "mtkclient" ];
-> +
-> +  # Note: No need to install mtkclient udev rules, 50-android.rules is covered by
-> +  #       systemd 258 or newer and 51-edl.rules only applies to Qualcomm (i.e. not MTK).
+Changes requested.
 
-Proposal: someone closes this MR; wait until 25.11 is released, and then your `mtkclient` MR should be included in that. What do you think?
+Required for it to build on darwin:
+```patch
+diff --git a/pkgs/by-name/jo/joplin-cli/package.nix b/pkgs/by-name/jo/joplin-cli/package.nix
+index 17e9942be237..58bb0e5ad2f0 100644
+--- a/pkgs/by-name/jo/joplin-cli/package.nix
++++ b/pkgs/by-name/jo/joplin-cli/package.nix
+@@ -8,6 +8,9 @@
+   pkg-config,
+   libsecret,
+   rsync,
++  xcbuild,
++  buildPackages,
++  clang_20,
+ }:
+
+ stdenv.mkDerivation (finalAttrs: {
+@@ -18,7 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "laurent22";
+     repo = "joplin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nWQa+/UJIjCsK0a5IimqcBnD2hrjUHTVdrzb5QKBevw=";
++    postFetch = ''
++      # there's a file with a weird name that causes a hash mismatch on darwin
++      rm $out/packages/app-cli/tests/support/photo*
++    '';
++    hash = "sha256-p9MY7E0qa7LcXBpGs/DmX2A2jXQoOPYiRo/nEzkkQd0=";
+   };
+
+   missingHashes = ./missing-hashes.json;
+@@ -36,6 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     libsecret
+     rsync
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    xcbuild
++    buildPackages.cctools
++    clang_20 # clang_21 breaks keytar, sqlite
+   ];
+
+   buildInputs = [
+```
