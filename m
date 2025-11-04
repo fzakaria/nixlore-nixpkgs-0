@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeflate: 1.24 -> 1.25
-Date: Tue, 04 Nov 2025 19:30:06 +0000
-Message-ID: <458567.patch.49934b41957b@nixpkgs.nixlore.dev>
-In-Reply-To: <458567@nixpkgs.nixlore.dev>
-References: <458567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vrcx: 2025.09.10 -> 2025.10.11
+Date: Tue, 04 Nov 2025 19:35:41 +0000
+Message-ID: <458564.merged.1762284941@nixpkgs.nixlore.dev>
+In-Reply-To: <458564@nixpkgs.nixlore.dev>
+References: <458564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458567/commits/49934b41957bddfd3a9a29de9415df905eaf31e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdeflate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libdeflate/package.nix b/pkgs/by-name/li/libdeflate/package.nix
-index 0a14d75ea7dc..c04a7bc35a8a 100644
---- a/pkgs/by-name/li/libdeflate/package.nix
-+++ b/pkgs/by-name/li/libdeflate/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeflate";
--  version = "1.24";
-+  version = "1.25";
- 
-   src = fetchFromGitHub {
-     owner = "ebiggers";
-     repo = "libdeflate";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IaXXm9VrZ0Pgb3yTh1fPKkifJDvCxvCfTH08Sdho0Ko=";
-+    hash = "sha256-2TiV3kmFs9j4aYetoYeWg3+MoZ542/0zaD0hwn9b8ZA=";
-   };
- 
-   cmakeFlags = [
+Merged into release-25.05 as ad9cc6db769c93f0f3b0e659a2170abce1e3649d.
