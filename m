@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] python3Packages.azure-mgmt-recoveryservices: 3.1.0 -> 4.0.0
-Date: Tue, 04 Nov 2025 11:25:17 +0000
-Message-ID: <458431.patch.ef387cc5869f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] azure-cli: 2.78.0 -> 2.79.0
+Date: Tue, 04 Nov 2025 11:25:18 +0000
+Message-ID: <458431.patch.4c00a9768d5e@nixpkgs.nixlore.dev>
 In-Reply-To: <458431@nixpkgs.nixlore.dev>
 References: <458431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458431/commits/ef387cc5869f132aace56045bc944c472c70ab71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458431/commits/4c00a9768d5e39a23a9983d1bdf305fa7a9201df
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../python-modules/azure-mgmt-recoveryservices/default.nix    | 4 ++--
+ pkgs/by-name/az/azure-cli/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix b/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix
-index 3f35b8157375..50f89268f30f 100644
---- a/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
+index 5d35697911ef..8108aec93a85 100644
+--- a/pkgs/by-name/az/azure-cli/package.nix
++++ b/pkgs/by-name/az/azure-cli/package.nix
+@@ -26,14 +26,14 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "azure-mgmt-recoveryservices";
--  version = "3.1.0";
-+  version = "4.0.0";
-   pyproject = true;
+ let
+-  version = "2.78.0";
++  version = "2.79.0";
  
-   disabled = pythonOlder "3.11";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_mgmt_recoveryservices";
-     inherit version;
--    hash = "sha256-fy25hAFwjPFFMi9QvEkcr3lnvsSvO/ewmEufB9MJJoc=";
-+    hash = "sha256-oUKc/Sg6nJlQrBU0gvqcl0Fkb9INqKqcPIHnJceMXJ8=";
+   src = fetchFromGitHub {
+     name = "azure-cli-${version}-src";
+     owner = "Azure";
+     repo = "azure-cli";
+     tag = "azure-cli-${version}";
+-    hash = "sha256-kSZ9nFKEXDQtExSuGxyym5xHKVDnOB4QmDG3AZjGGEI=";
++    hash = "sha256-VvCtHNMdfW/fFZlbu/7EHlSa6GtFZ0B9pdqQFjHdmXg=";
    };
  
-   build-system = [ setuptools ];
+   # put packages that needs to be overridden in the py package scope
