@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "recursivepaws" <recursivepaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scipy-stubs: 1.16.2.4 -> 1.16.3.0
-Date: Tue, 04 Nov 2025 16:46:29 +0000
-Message-ID: <458346.merged.1762274789@nixpkgs.nixlore.dev>
-In-Reply-To: <458346@nixpkgs.nixlore.dev>
-References: <458346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightfox-gtk-theme: update tweak variant list
+Date: Tue, 04 Nov 2025 16:47:16 +0000
+Message-ID: <458430.c3486985772@nixpkgs.nixlore.dev>
+In-Reply-To: <458430@nixpkgs.nixlore.dev>
+References: <458430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458346
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458430#issuecomment-3486985772
+X-GitHub-Login: recursivepaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f351b32531a89b7da3c26d38bff938df4812cf70.
+ah you're right i must have misread `'gnome-shell' not found` as an error rather than a warning message from the package
