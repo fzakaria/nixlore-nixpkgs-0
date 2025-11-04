@@ -1,27 +1,27 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolved: add support for DNS-SD configuration files
-Date: Tue, 04 Nov 2025 02:33:39 +0000
-Message-ID: <450842.rc2488433972@nixpkgs.nixlore.dev>
-In-Reply-To: <450842.patch.b85b2a8ff206@nixpkgs.nixlore.dev>
-References: <450842@nixpkgs.nixlore.dev> <450842.patch.b85b2a8ff206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gl-gsync-demo: move to by-name, modernize
+Date: Tue, 04 Nov 2025 08:55:24 +0000
+Message-ID: <450992.rc2489330852@nixpkgs.nixlore.dev>
+In-Reply-To: <450992.rc2487480644@nixpkgs.nixlore.dev>
+References: <450992@nixpkgs.nixlore.dev> <450992.rc2487480644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450842#discussion_r2488433972
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450992#discussion_r2489330852
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-> @@ -11,24 +11,56 @@ let
+> diff --git a/pkgs/by-name/gl/gl-gsync-demo/package.nix b/pkgs/by-name/gl/gl-gsync-demo/package.nix
+> @@ -4,11 +4,15 @@
 > [...]
-> -    ${optionalString (cfg.domains != [ ]) "Domains=${concatStringsSep " " cfg.domains}"}
-> -    LLMNR=${cfg.llmnr}
-> -    DNSSEC=${cfg.dnssec}
-> -    DNSOverTLS=${cfg.dnsovertls}
-> -    ${config.services.resolved.extraConfig}
-> -  '';
-> -
-> +  format = pkgs.formats.systemd { };
+> -  libXNVCtrl,
+>    libXext,
+> +  linuxPackages,
+>    lib,
+>  }:
+>  
+> +let
+> +  libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
 
-@ElvishJerricco's [comment](https://github.com/NixOS/nixpkgs/pull/445089#discussion_r2480416283) probably applies here as well
+Thank you, changes applied!
