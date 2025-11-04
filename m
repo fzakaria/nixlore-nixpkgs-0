@@ -1,15 +1,350 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-pinyin-completion-rs: 1.0.0 -> 1.0.1
-Date: Tue, 04 Nov 2025 06:03:27 +0000
-Message-ID: <458327.reopened.1762236207@nixpkgs.nixlore.dev>
-In-Reply-To: <458327@nixpkgs.nixlore.dev>
-References: <458327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-11-03
+Date: Tue, 04 Nov 2025 06:03:52 +0000
+Message-ID: <458350.c3484046733@nixpkgs.nixlore.dev>
+In-Reply-To: <458350@nixpkgs.nixlore.dev>
+References: <458350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458327
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458350#issuecomment-3484046733
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `335d354e71a5f82ecc22fd5ea87b9c5b01a24a6b`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 43 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_xanmod.bcachefs
+- linuxKernel.packages.linux_xanmod.can-isotp
+- linuxKernel.packages.linux_xanmod.dddvb
+- linuxKernel.packages.linux_xanmod.intel-speed-select
+- linuxKernel.packages.linux_xanmod.isgx
+- linuxKernel.packages.linux_xanmod.ithc
+- linuxKernel.packages.linux_xanmod.ivsc-driver
+- linuxKernel.packages.linux_xanmod.ixgbevf
+- linuxKernel.packages.linux_xanmod.mxu11x0
+- linuxKernel.packages.linux_xanmod.ndiswrapper
+- linuxKernel.packages.linux_xanmod.nvidiabl
+- linuxKernel.packages.linux_xanmod_latest.can-isotp
+- linuxKernel.packages.linux_xanmod_latest.dddvb
+- linuxKernel.packages.linux_xanmod_latest.drbd
+- linuxKernel.packages.linux_xanmod_latest.intel-speed-select
+- linuxKernel.packages.linux_xanmod_latest.isgx
+- linuxKernel.packages.linux_xanmod_latest.ithc
+- linuxKernel.packages.linux_xanmod_latest.ivsc-driver
+- linuxKernel.packages.linux_xanmod_latest.ixgbevf
+- linuxKernel.packages.linux_xanmod_latest.mwprocapture
+- linuxKernel.packages.linux_xanmod_latest.mxu11x0
+- linuxKernel.packages.linux_xanmod_latest.ndiswrapper
+- linuxKernel.packages.linux_xanmod_latest.nvidiabl
+- linuxKernel.packages.linux_xanmod_latest.r8168
+- linuxKernel.packages.linux_xanmod_latest.tbs
+- linuxKernel.packages.linux_xanmod_latest.zfs_2_2
+- linuxKernel.packages.linux_xanmod_latest.zfs_2_3
+- linuxKernel.packages.linux_xanmod_stable.can-isotp
+- linuxKernel.packages.linux_xanmod_stable.dddvb
+- linuxKernel.packages.linux_xanmod_stable.drbd
+- linuxKernel.packages.linux_xanmod_stable.intel-speed-select
+- linuxKernel.packages.linux_xanmod_stable.isgx
+- linuxKernel.packages.linux_xanmod_stable.ithc
+- linuxKernel.packages.linux_xanmod_stable.ivsc-driver
+- linuxKernel.packages.linux_xanmod_stable.ixgbevf
+- linuxKernel.packages.linux_xanmod_stable.mwprocapture
+- linuxKernel.packages.linux_xanmod_stable.mxu11x0
+- linuxKernel.packages.linux_xanmod_stable.ndiswrapper
+- linuxKernel.packages.linux_xanmod_stable.nvidiabl
+- linuxKernel.packages.linux_xanmod_stable.r8168
+- linuxKernel.packages.linux_xanmod_stable.tbs
+- linuxKernel.packages.linux_xanmod_stable.zfs_2_2
+- linuxKernel.packages.linux_xanmod_stable.zfs_2_3
+
+  :x: 41 packages failed to build:
+
+- linuxKernel.packages.linux_xanmod.ax99100
+- linuxKernel.packages.linux_xanmod.decklink
+- linuxKernel.packages.linux_xanmod.fwts-efi-runtime
+- linuxKernel.packages.linux_xanmod.linux-gpib
+- linuxKernel.packages.linux_xanmod.lttng-modules
+- linuxKernel.packages.linux_xanmod.mba6x_bl
+- linuxKernel.packages.linux_xanmod.mbp2018-bridge-drv
+- linuxKernel.packages.linux_xanmod.netatop
+- linuxKernel.packages.linux_xanmod.rust-out-of-tree-module
+- linuxKernel.packages.linux_xanmod.shufflecake
+- linuxKernel.packages.linux_xanmod.shufflecake.bin
+- linuxKernel.packages.linux_xanmod_latest.apfs (linuxKernel.packages.linux_xanmod_stable.apfs)
+- linuxKernel.packages.linux_xanmod_latest.ax99100 (linuxKernel.packages.linux_xanmod_stable.ax99100)
+- linuxKernel.packages.linux_xanmod_latest.chipsec (linuxKernel.packages.linux_xanmod_stable.chipsec)
+- linuxKernel.packages.linux_xanmod_latest.chipsec.dist (linuxKernel.packages.linux_xanmod_stable.chipsec.dist)
+- linuxKernel.packages.linux_xanmod_latest.decklink (linuxKernel.packages.linux_xanmod_stable.decklink)
+- linuxKernel.packages.linux_xanmod_latest.digimend (linuxKernel.packages.linux_xanmod_stable.digimend)
+- linuxKernel.packages.linux_xanmod_latest.fwts-efi-runtime (linuxKernel.packages.linux_xanmod_stable.fwts-efi-runtime)
+- linuxKernel.packages.linux_xanmod_latest.hid-ite8291r3 (linuxKernel.packages.linux_xanmod_stable.hid-ite8291r3)
+- linuxKernel.packages.linux_xanmod_latest.linux-gpib (linuxKernel.packages.linux_xanmod_stable.linux-gpib)
+- linuxKernel.packages.linux_xanmod_latest.lkrg (linuxKernel.packages.linux_xanmod_stable.lkrg)
+- linuxKernel.packages.linux_xanmod_latest.lttng-modules (linuxKernel.packages.linux_xanmod_stable.lttng-modules)
+- linuxKernel.packages.linux_xanmod_latest.mba6x_bl (linuxKernel.packages.linux_xanmod_stable.mba6x_bl)
+- linuxKernel.packages.linux_xanmod_latest.mbp2018-bridge-drv (linuxKernel.packages.linux_xanmod_stable.mbp2018-bridge-drv)
+- linuxKernel.packages.linux_xanmod_latest.netatop (linuxKernel.packages.linux_xanmod_stable.netatop)
+- linuxKernel.packages.linux_xanmod_latest.rtl8188eus-aircrack (linuxKernel.packages.linux_xanmod_stable.rtl8188eus-aircrack)
+- linuxKernel.packages.linux_xanmod_latest.rtl8189es (linuxKernel.packages.linux_xanmod_stable.rtl8189es)
+- linuxKernel.packages.linux_xanmod_latest.rtl8189fs (linuxKernel.packages.linux_xanmod_stable.rtl8189fs)
+- linuxKernel.packages.linux_xanmod_latest.rtl8192eu (linuxKernel.packages.linux_xanmod_stable.rtl8192eu)
+- linuxKernel.packages.linux_xanmod_latest.rtl8723ds (linuxKernel.packages.linux_xanmod_stable.rtl8723ds)
+- linuxKernel.packages.linux_xanmod_latest.rtl8812au (linuxKernel.packages.linux_xanmod_stable.rtl8812au)
+- linuxKernel.packages.linux_xanmod_latest.rtl8814au (linuxKernel.packages.linux_xanmod_stable.rtl8814au)
+- linuxKernel.packages.linux_xanmod_latest.rtl8821au (linuxKernel.packages.linux_xanmod_stable.rtl8821au)
+- linuxKernel.packages.linux_xanmod_latest.rtl8821cu (linuxKernel.packages.linux_xanmod_stable.rtl8821cu)
+- linuxKernel.packages.linux_xanmod_latest.rtl8852au (linuxKernel.packages.linux_xanmod_stable.rtl8852au)
+- linuxKernel.packages.linux_xanmod_latest.rtl88x2bu (linuxKernel.packages.linux_xanmod_stable.rtl88x2bu)
+- linuxKernel.packages.linux_xanmod_latest.rtl88xxau-aircrack (linuxKernel.packages.linux_xanmod_stable.rtl88xxau-aircrack)
+- linuxKernel.packages.linux_xanmod_latest.rust-out-of-tree-module (linuxKernel.packages.linux_xanmod_stable.rust-out-of-tree-module)
+- linuxKernel.packages.linux_xanmod_latest.shufflecake (linuxKernel.packages.linux_xanmod_stable.shufflecake)
+- linuxKernel.packages.linux_xanmod_latest.shufflecake.bin (linuxKernel.packages.linux_xanmod_stable.shufflecake.bin)
+- linuxKernel.packages.linux_xanmod_latest.vmm_clock (linuxKernel.packages.linux_xanmod_stable.vmm_clock)
+
+  :white_check_mark: 234 packages built:
+
+- linuxKernel.kernels.linux_xanmod
+- linuxKernel.kernels.linux_xanmod.dev
+- linuxKernel.kernels.linux_xanmod.modules
+- linuxKernel.kernels.linux_xanmod_latest (linuxKernel.kernels.linux_xanmod_stable)
+- linuxKernel.kernels.linux_xanmod_latest.dev (linuxKernel.kernels.linux_xanmod_stable.dev)
+- linuxKernel.kernels.linux_xanmod_latest.modules (linuxKernel.kernels.linux_xanmod_stable.modules)
+- linuxKernel.packages.linux_xanmod.acer-wmi-battery
+- linuxKernel.packages.linux_xanmod.acpi_call
+- linuxKernel.packages.linux_xanmod.ajantv2
+- linuxKernel.packages.linux_xanmod.akvcam
+- linuxKernel.packages.linux_xanmod.amdgpu-i2c
+- linuxKernel.packages.linux_xanmod.amneziawg
+- linuxKernel.packages.linux_xanmod.apfs
+- linuxKernel.packages.linux_xanmod.asus-ec-sensors
+- linuxKernel.packages.linux_xanmod.batman_adv
+- linuxKernel.packages.linux_xanmod.bbswitch
+- linuxKernel.packages.linux_xanmod.ch9344
+- linuxKernel.packages.linux_xanmod.chipsec
+- linuxKernel.packages.linux_xanmod.chipsec.dist
+- linuxKernel.packages.linux_xanmod.corefreq
+- linuxKernel.packages.linux_xanmod.cpupower
+- linuxKernel.packages.linux_xanmod.cryptodev
+- linuxKernel.packages.linux_xanmod.ddcci-driver
+- linuxKernel.packages.linux_xanmod.digimend
+- linuxKernel.packages.linux_xanmod.dpdk-kmods
+- linuxKernel.packages.linux_xanmod.drbd
+- linuxKernel.packages.linux_xanmod.ecapture
+- linuxKernel.packages.linux_xanmod.ena
+- linuxKernel.packages.linux_xanmod.evdi
+- linuxKernel.packages.linux_xanmod.facetimehd
+- linuxKernel.packages.linux_xanmod.fanout
+- linuxKernel.packages.linux_xanmod.framework-laptop-kmod
+- linuxKernel.packages.linux_xanmod.gasket
+- linuxKernel.packages.linux_xanmod.gcadapter-oc-kmod
+- linuxKernel.packages.linux_xanmod.hid-ite8291r3
+- linuxKernel.packages.linux_xanmod.hid-t150
+- linuxKernel.packages.linux_xanmod.hid-tmff2
+- linuxKernel.packages.linux_xanmod.hpuefi-mod
+- linuxKernel.packages.linux_xanmod.hyperv-daemons
+- linuxKernel.packages.linux_xanmod.hyperv-daemons.bin
+- linuxKernel.packages.linux_xanmod.hyperv-daemons.lib
+- linuxKernel.packages.linux_xanmod.iio-utils
+- linuxKernel.packages.linux_xanmod.ipu6-drivers
+- linuxKernel.packages.linux_xanmod.it87
+- linuxKernel.packages.linux_xanmod.jool
+- linuxKernel.packages.linux_xanmod.kvmfr
+- linuxKernel.packages.linux_xanmod.lenovo-legion-module
+- linuxKernel.packages.linux_xanmod.liquidtux
+- linuxKernel.packages.linux_xanmod.lkrg
+- linuxKernel.packages.linux_xanmod.mdio-netlink
+- linuxKernel.packages.linux_xanmod.msi-ec
+- linuxKernel.packages.linux_xanmod.mstflint_access
+- linuxKernel.packages.linux_xanmod.mwprocapture
+- linuxKernel.packages.linux_xanmod.nct6687d
+- linuxKernel.packages.linux_xanmod.new-lg4ff
+- linuxKernel.packages.linux_xanmod.nullfs
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_xanmod.nxp-pn5xx
+- linuxKernel.packages.linux_xanmod.openafs
+- linuxKernel.packages.linux_xanmod.openrazer
+- linuxKernel.packages.linux_xanmod.opensnitch-ebpf
+- linuxKernel.packages.linux_xanmod.ply
+- linuxKernel.packages.linux_xanmod.qc71_laptop
+- linuxKernel.packages.linux_xanmod.r8125
+- linuxKernel.packages.linux_xanmod.r8168
+- linuxKernel.packages.linux_xanmod.rr-zen_workaround
+- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
+- linuxKernel.packages.linux_xanmod.rtl8189es
+- linuxKernel.packages.linux_xanmod.rtl8189fs
+- linuxKernel.packages.linux_xanmod.rtl8192eu
+- linuxKernel.packages.linux_xanmod.rtl8723ds
+- linuxKernel.packages.linux_xanmod.rtl8812au
+- linuxKernel.packages.linux_xanmod.rtl8814au
+- linuxKernel.packages.linux_xanmod.rtl8821au
+- linuxKernel.packages.linux_xanmod.rtl8821ce
+- linuxKernel.packages.linux_xanmod.rtl8821cu
+- linuxKernel.packages.linux_xanmod.rtl8852au
+- linuxKernel.packages.linux_xanmod.rtl8852bu
+- linuxKernel.packages.linux_xanmod.rtl88x2bu
+- linuxKernel.packages.linux_xanmod.rtl88xxau-aircrack
+- linuxKernel.packages.linux_xanmod.rtw88
+- linuxKernel.packages.linux_xanmod.ryzen-smu
+- linuxKernel.packages.linux_xanmod.sheep-net
+- linuxKernel.packages.linux_xanmod.sysdig
+- linuxKernel.packages.linux_xanmod.system76
+- linuxKernel.packages.linux_xanmod.system76-acpi
+- linuxKernel.packages.linux_xanmod.system76-io
+- linuxKernel.packages.linux_xanmod.systemtap
+- linuxKernel.packages.linux_xanmod.tbs
+- linuxKernel.packages.linux_xanmod.tmon
+- linuxKernel.packages.linux_xanmod.tp_smapi
+- linuxKernel.packages.linux_xanmod.trelay
+- linuxKernel.packages.linux_xanmod.tsme-test
+- linuxKernel.packages.linux_xanmod.tt-kmd
+- linuxKernel.packages.linux_xanmod.turbostat
+- linuxKernel.packages.linux_xanmod.tuxedo-drivers
+- linuxKernel.packages.linux_xanmod.universal-pidff
+- linuxKernel.packages.linux_xanmod.usbip
+- linuxKernel.packages.linux_xanmod.v4l2loopback
+- linuxKernel.packages.linux_xanmod.v4l2loopback.bin
+- linuxKernel.packages.linux_xanmod.v86d
+- linuxKernel.packages.linux_xanmod.veikk-linux-driver
+- linuxKernel.packages.linux_xanmod.vendor-reset
+- linuxKernel.packages.linux_xanmod.vhba
+- linuxKernel.packages.linux_xanmod.virtio_vmmci
+- linuxKernel.packages.linux_xanmod.virtualbox
+- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
+- linuxKernel.packages.linux_xanmod.vmm_clock
+- linuxKernel.packages.linux_xanmod.vmware
+- linuxKernel.packages.linux_xanmod.x86_energy_perf_policy
+- linuxKernel.packages.linux_xanmod.xone
+- linuxKernel.packages.linux_xanmod.xpad-noone
+- linuxKernel.packages.linux_xanmod.xpadneo
+- linuxKernel.packages.linux_xanmod.yt6801
+- linuxKernel.packages.linux_xanmod.zenergy
+- linuxKernel.packages.linux_xanmod.zenpower
+- linuxKernel.packages.linux_xanmod.zfs_2_2
+- linuxKernel.packages.linux_xanmod.zfs_2_3
+- linuxKernel.packages.linux_xanmod.zfs_unstable
+- linuxKernel.packages.linux_xanmod_latest.acer-wmi-battery (linuxKernel.packages.linux_xanmod_stable.acer-wmi-battery)
+- linuxKernel.packages.linux_xanmod_latest.acpi_call (linuxKernel.packages.linux_xanmod_stable.acpi_call)
+- linuxKernel.packages.linux_xanmod_latest.ajantv2 (linuxKernel.packages.linux_xanmod_stable.ajantv2)
+- linuxKernel.packages.linux_xanmod_latest.akvcam (linuxKernel.packages.linux_xanmod_stable.akvcam)
+- linuxKernel.packages.linux_xanmod_latest.amdgpu-i2c (linuxKernel.packages.linux_xanmod_stable.amdgpu-i2c)
+- linuxKernel.packages.linux_xanmod_latest.amneziawg (linuxKernel.packages.linux_xanmod_stable.amneziawg)
+- linuxKernel.packages.linux_xanmod_latest.asus-ec-sensors (linuxKernel.packages.linux_xanmod_stable.asus-ec-sensors)
+- linuxKernel.packages.linux_xanmod_latest.batman_adv (linuxKernel.packages.linux_xanmod_stable.batman_adv)
+- linuxKernel.packages.linux_xanmod_latest.bbswitch (linuxKernel.packages.linux_xanmod_stable.bbswitch)
+- linuxKernel.packages.linux_xanmod_latest.bcachefs (linuxKernel.packages.linux_xanmod_stable.bcachefs)
+- linuxKernel.packages.linux_xanmod_latest.ch9344 (linuxKernel.packages.linux_xanmod_stable.ch9344)
+- linuxKernel.packages.linux_xanmod_latest.corefreq (linuxKernel.packages.linux_xanmod_stable.corefreq)
+- linuxKernel.packages.linux_xanmod_latest.cpupower (linuxKernel.packages.linux_xanmod_stable.cpupower)
+- linuxKernel.packages.linux_xanmod_latest.cryptodev (linuxKernel.packages.linux_xanmod_stable.cryptodev)
+- linuxKernel.packages.linux_xanmod_latest.ddcci-driver (linuxKernel.packages.linux_xanmod_stable.ddcci-driver)
+- linuxKernel.packages.linux_xanmod_latest.dpdk-kmods (linuxKernel.packages.linux_xanmod_stable.dpdk-kmods)
+- linuxKernel.packages.linux_xanmod_latest.ecapture (linuxKernel.packages.linux_xanmod_stable.ecapture)
+- linuxKernel.packages.linux_xanmod_latest.ena (linuxKernel.packages.linux_xanmod_stable.ena)
+- linuxKernel.packages.linux_xanmod_latest.evdi (linuxKernel.packages.linux_xanmod_stable.evdi)
+- linuxKernel.packages.linux_xanmod_latest.facetimehd (linuxKernel.packages.linux_xanmod_stable.facetimehd)
+- linuxKernel.packages.linux_xanmod_latest.fanout (linuxKernel.packages.linux_xanmod_stable.fanout)
+- linuxKernel.packages.linux_xanmod_latest.framework-laptop-kmod (linuxKernel.packages.linux_xanmod_stable.framework-laptop-kmod)
+- linuxKernel.packages.linux_xanmod_latest.gasket (linuxKernel.packages.linux_xanmod_stable.gasket)
+- linuxKernel.packages.linux_xanmod_latest.gcadapter-oc-kmod (linuxKernel.packages.linux_xanmod_stable.gcadapter-oc-kmod)
+- linuxKernel.packages.linux_xanmod_latest.hid-t150 (linuxKernel.packages.linux_xanmod_stable.hid-t150)
+- linuxKernel.packages.linux_xanmod_latest.hid-tmff2 (linuxKernel.packages.linux_xanmod_stable.hid-tmff2)
+- linuxKernel.packages.linux_xanmod_latest.hpuefi-mod (linuxKernel.packages.linux_xanmod_stable.hpuefi-mod)
+- linuxKernel.packages.linux_xanmod_latest.hyperv-daemons (linuxKernel.packages.linux_xanmod_stable.hyperv-daemons)
+- linuxKernel.packages.linux_xanmod_latest.hyperv-daemons.bin (linuxKernel.packages.linux_xanmod_stable.hyperv-daemons.bin)
+- linuxKernel.packages.linux_xanmod_latest.hyperv-daemons.lib (linuxKernel.packages.linux_xanmod_stable.hyperv-daemons.lib)
+- linuxKernel.packages.linux_xanmod_latest.iio-utils (linuxKernel.packages.linux_xanmod_stable.iio-utils)
+- linuxKernel.packages.linux_xanmod_latest.ipu6-drivers (linuxKernel.packages.linux_xanmod_stable.ipu6-drivers)
+- linuxKernel.packages.linux_xanmod_latest.it87 (linuxKernel.packages.linux_xanmod_stable.it87)
+- linuxKernel.packages.linux_xanmod_latest.jool (linuxKernel.packages.linux_xanmod_stable.jool)
+- linuxKernel.packages.linux_xanmod_latest.kvmfr (linuxKernel.packages.linux_xanmod_stable.kvmfr)
+- linuxKernel.packages.linux_xanmod_latest.lenovo-legion-module (linuxKernel.packages.linux_xanmod_stable.lenovo-legion-module)
+- linuxKernel.packages.linux_xanmod_latest.liquidtux (linuxKernel.packages.linux_xanmod_stable.liquidtux)
+- linuxKernel.packages.linux_xanmod_latest.mdio-netlink (linuxKernel.packages.linux_xanmod_stable.mdio-netlink)
+- linuxKernel.packages.linux_xanmod_latest.msi-ec (linuxKernel.packages.linux_xanmod_stable.msi-ec)
+- linuxKernel.packages.linux_xanmod_latest.mstflint_access (linuxKernel.packages.linux_xanmod_stable.mstflint_access)
+- linuxKernel.packages.linux_xanmod_latest.nct6687d (linuxKernel.packages.linux_xanmod_stable.nct6687d)
+- linuxKernel.packages.linux_xanmod_latest.new-lg4ff (linuxKernel.packages.linux_xanmod_stable.new-lg4ff)
+- linuxKernel.packages.linux_xanmod_latest.nullfs (linuxKernel.packages.linux_xanmod_stable.nullfs)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_xanmod_latest.nxp-pn5xx (linuxKernel.packages.linux_xanmod_stable.nxp-pn5xx)
+- linuxKernel.packages.linux_xanmod_latest.openafs (linuxKernel.packages.linux_xanmod_stable.openafs)
+- linuxKernel.packages.linux_xanmod_latest.openrazer (linuxKernel.packages.linux_xanmod_stable.openrazer)
+- linuxKernel.packages.linux_xanmod_latest.opensnitch-ebpf (linuxKernel.packages.linux_xanmod_stable.opensnitch-ebpf)
+- linuxKernel.packages.linux_xanmod_latest.ply (linuxKernel.packages.linux_xanmod_stable.ply)
+- linuxKernel.packages.linux_xanmod_latest.qc71_laptop (linuxKernel.packages.linux_xanmod_stable.qc71_laptop)
+- linuxKernel.packages.linux_xanmod_latest.r8125 (linuxKernel.packages.linux_xanmod_stable.r8125)
+- linuxKernel.packages.linux_xanmod_latest.rr-zen_workaround (linuxKernel.packages.linux_xanmod_stable.rr-zen_workaround)
+- linuxKernel.packages.linux_xanmod_latest.rtl8821ce (linuxKernel.packages.linux_xanmod_stable.rtl8821ce)
+- linuxKernel.packages.linux_xanmod_latest.rtl8852bu (linuxKernel.packages.linux_xanmod_stable.rtl8852bu)
+- linuxKernel.packages.linux_xanmod_latest.rtw88 (linuxKernel.packages.linux_xanmod_stable.rtw88)
+- linuxKernel.packages.linux_xanmod_latest.ryzen-smu (linuxKernel.packages.linux_xanmod_stable.ryzen-smu)
+- linuxKernel.packages.linux_xanmod_latest.sheep-net (linuxKernel.packages.linux_xanmod_stable.sheep-net)
+- linuxKernel.packages.linux_xanmod_latest.sysdig (linuxKernel.packages.linux_xanmod_stable.sysdig)
+- linuxKernel.packages.linux_xanmod_latest.system76 (linuxKernel.packages.linux_xanmod_stable.system76)
+- linuxKernel.packages.linux_xanmod_latest.system76-acpi (linuxKernel.packages.linux_xanmod_stable.system76-acpi)
+- linuxKernel.packages.linux_xanmod_latest.system76-io (linuxKernel.packages.linux_xanmod_stable.system76-io)
+- linuxKernel.packages.linux_xanmod_latest.systemtap (linuxKernel.packages.linux_xanmod_stable.systemtap)
+- linuxKernel.packages.linux_xanmod_latest.tmon (linuxKernel.packages.linux_xanmod_stable.tmon)
+- linuxKernel.packages.linux_xanmod_latest.tp_smapi (linuxKernel.packages.linux_xanmod_stable.tp_smapi)
+- linuxKernel.packages.linux_xanmod_latest.trelay (linuxKernel.packages.linux_xanmod_stable.trelay)
+- linuxKernel.packages.linux_xanmod_latest.tsme-test (linuxKernel.packages.linux_xanmod_stable.tsme-test)
+- linuxKernel.packages.linux_xanmod_latest.tt-kmd (linuxKernel.packages.linux_xanmod_stable.tt-kmd)
+- linuxKernel.packages.linux_xanmod_latest.turbostat (linuxKernel.packages.linux_xanmod_stable.turbostat)
+- linuxKernel.packages.linux_xanmod_latest.tuxedo-drivers (linuxKernel.packages.linux_xanmod_stable.tuxedo-drivers)
+- linuxKernel.packages.linux_xanmod_latest.universal-pidff (linuxKernel.packages.linux_xanmod_stable.universal-pidff)
+- linuxKernel.packages.linux_xanmod_latest.usbip (linuxKernel.packages.linux_xanmod_stable.usbip)
+- linuxKernel.packages.linux_xanmod_latest.v4l2loopback (linuxKernel.packages.linux_xanmod_stable.v4l2loopback)
+- linuxKernel.packages.linux_xanmod_latest.v4l2loopback.bin (linuxKernel.packages.linux_xanmod_stable.v4l2loopback.bin)
+- linuxKernel.packages.linux_xanmod_latest.v86d (linuxKernel.packages.linux_xanmod_stable.v86d)
+- linuxKernel.packages.linux_xanmod_latest.veikk-linux-driver (linuxKernel.packages.linux_xanmod_stable.veikk-linux-driver)
+- linuxKernel.packages.linux_xanmod_latest.vendor-reset (linuxKernel.packages.linux_xanmod_stable.vendor-reset)
+- linuxKernel.packages.linux_xanmod_latest.vhba (linuxKernel.packages.linux_xanmod_stable.vhba)
+- linuxKernel.packages.linux_xanmod_latest.virtio_vmmci (linuxKernel.packages.linux_xanmod_stable.virtio_vmmci)
+- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
+- linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_stable.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_xanmod_latest.vmware (linuxKernel.packages.linux_xanmod_stable.vmware)
+- linuxKernel.packages.linux_xanmod_latest.x86_energy_perf_policy (linuxKernel.packages.linux_xanmod_stable.x86_energy_perf_policy)
+- linuxKernel.packages.linux_xanmod_latest.xone (linuxKernel.packages.linux_xanmod_stable.xone)
+- linuxKernel.packages.linux_xanmod_latest.xpad-noone (linuxKernel.packages.linux_xanmod_stable.xpad-noone)
+- linuxKernel.packages.linux_xanmod_latest.xpadneo (linuxKernel.packages.linux_xanmod_stable.xpadneo)
+- linuxKernel.packages.linux_xanmod_latest.yt6801 (linuxKernel.packages.linux_xanmod_stable.yt6801)
+- linuxKernel.packages.linux_xanmod_latest.zenergy (linuxKernel.packages.linux_xanmod_stable.zenergy)
+- linuxKernel.packages.linux_xanmod_latest.zenpower (linuxKernel.packages.linux_xanmod_stable.zenpower)
+- linuxKernel.packages.linux_xanmod_latest.zfs_unstable (linuxKernel.packages.linux_xanmod_stable.zfs_unstable)
