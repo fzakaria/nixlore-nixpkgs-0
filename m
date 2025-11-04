@@ -1,15 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: move remaining builtins to appropriate places
-Date: Tue, 04 Nov 2025 21:44:56 +0000
-Message-ID: <458280.c3488119426@nixpkgs.nixlore.dev>
-In-Reply-To: <458280@nixpkgs.nixlore.dev>
-References: <458280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typioca: modernize, adopt
+Date: Tue, 04 Nov 2025 21:46:37 +0000
+Message-ID: <458421.r3418738779@nixpkgs.nixlore.dev>
+In-Reply-To: <458421@nixpkgs.nixlore.dev>
+References: <458421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458280#issuecomment-3488119426
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458421#pullrequestreview-3418738779
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes
+Approved.
+
+Diff LGTM, zero rebuilds.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
