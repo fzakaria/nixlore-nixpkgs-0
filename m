@@ -1,55 +1,81 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "mrtnvgr" <martynovegorOF@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] distrho-ports: add build options
-Date: Tue, 04 Nov 2025 10:05:57 +0000
-Message-ID: <458405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distrho-ports: add build options
+Date: Tue, 04 Nov 2025 10:05:58 +0000
+Message-ID: <458405.patch.5049f48dfaea@nixpkgs.nixlore.dev>
+In-Reply-To: <458405@nixpkgs.nixlore.dev>
+References: <458405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458405/commits/5049f48dfaea924789d862b9de948ec08dff4924
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exposes internal `build-*` meson flags in the nix package
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/di/distrho-ports/package.nix | 38 ++++++++++++++++-------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458405
-base-commit: 780a54edb3810c2d7d97f4cbf6ae8aa32f93d2b8
+diff --git a/pkgs/by-name/di/distrho-ports/package.nix b/pkgs/by-name/di/distrho-ports/package.nix
+index 366b6960f415..186d87c3d0a6 100644
+--- a/pkgs/by-name/di/distrho-ports/package.nix
++++ b/pkgs/by-name/di/distrho-ports/package.nix
+@@ -16,12 +16,18 @@
+ 
+   # empty means build all available plugins
+   plugins ? [ ],
++
++  buildVST3 ? true,
++  buildLV2 ? true,
++  buildVST2 ? true,
+ }:
+ 
+ let
+   rpathLibs = [
+     fftwFloat
+   ];
++
++  mesonPlugins = lib.mesonOption "plugins" "[${lib.concatMapStringsSep "," (x: "\"${x}\"") plugins}]";
+ in
+ stdenv.mkDerivation {
+   pname = "distrho-ports";
+@@ -52,19 +58,27 @@ stdenv.mkDerivation {
+ 
+   env.NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
+ 
+-  postFixup = lib.optionalString (lib.elem "vitalium" plugins || plugins == [ ]) ''
+-    for file in \
+-      $out/lib/lv2/vitalium.lv2/vitalium.so \
+-      $out/lib/vst/vitalium.so \
+-      $out/lib/vst3/vitalium.vst3/Contents/x86_64-linux/vitalium.so
+-    do
+-      patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}:$(patchelf --print-rpath $file)" $file
+-    done
+-  '';
++  postFixup =
++    let
++      files = [
++        (lib.optionalString buildLV2 "$out/lib/lv2/vitalium.lv2/vitalium.so")
++        (lib.optionalString buildVST2 "$out/lib/vst/vitalium.so")
++        (lib.optionalString buildVST3 "$out/lib/vst3/vitalium.vst3/Contents/x86_64-linux/vitalium.so")
++      ];
++    in
++    lib.optionalString (lib.elem "vitalium" plugins || plugins == [ ]) ''
++      for file in ${lib.concatMapStringsSep " \\\n" (x: "${x}") files}
++      do
++        patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}:$(patchelf --print-rpath $file)" $file
++      done
++    '';
+ 
+-  mesonFlags = lib.optional (plugins != [ ]) (
+-    lib.mesonOption "plugins" "[${lib.concatMapStringsSep "," (x: "\"${x}\"") plugins}]"
+-  );
++  mesonFlags = [
++    (lib.mesonBool "build-lv2" buildLV2)
++    (lib.mesonBool "build-vst2" buildVST2)
++    (lib.mesonBool "build-vst3" buildVST3)
++  ]
++  ++ lib.optional (plugins != [ ]) mesonPlugins;
+ 
+   meta = {
+     homepage = "http://distrho.sourceforge.net/ports";
