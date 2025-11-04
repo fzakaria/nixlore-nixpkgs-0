@@ -1,29 +1,53 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: 5.6.0 -> 5.7.0
-Date: Tue, 04 Nov 2025 11:22:30 +0000
-Message-ID: <458403.c3485461462@nixpkgs.nixlore.dev>
-In-Reply-To: <458403@nixpkgs.nixlore.dev>
-References: <458403@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] azure-cli: 2.78.0 -> 2.79.0
+Date: Tue, 04 Nov 2025 11:25:15 +0000
+Message-ID: <458431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458403#issuecomment-3485461462
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458431
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, thanks for this PR!
-> 
-> It seems that the updating mechanism based on r-ryantm (update-bot) broke, https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ar/archi/update.sh
-> 
-> Looks like the remote urls changed, and the binaries are now hosted on github. Could you update the links in the script & verify that it's still working? Then we should get automatic updates again.
+## Things done
 
-Hi,
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Yes but the issue is the dev have change url & make mistake too you can look here :
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-https://github.com/archimatetool/archi.io/releases/tag/57
-But https://github.com/archimatetool/archi.io/releases/tag/5.7.0 is empty.
-So im not sure what is pattern in next update is little confuse.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Best Regards
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458431
+base-commit: f646317c4052d86e5e5ffb00c88202ebd00d9920
