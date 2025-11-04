@@ -1,45 +1,31 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/github-script/merge: improve merge operation and error messages
-Date: Tue, 04 Nov 2025 18:36:27 +0000
-Message-ID: <458412.rc2491677580@nixpkgs.nixlore.dev>
-In-Reply-To: <458412.patch.1e6124a504ea@nixpkgs.nixlore.dev>
-References: <458412@nixpkgs.nixlore.dev> <458412.patch.1e6124a504ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-binary-encoding: 1.36.0 -> 1.36.1
+Date: Tue, 04 Nov 2025 18:37:40 +0000
+Message-ID: <458469.c3487516690@nixpkgs.nixlore.dev>
+In-Reply-To: <458469@nixpkgs.nixlore.dev>
+References: <458469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458412#discussion_r2491677580
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458469#issuecomment-3487516690
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-> @@ -96,6 +96,41 @@ module.exports = async ({ github, context, core, dry }) => {
-> [...]
-> +
-> +  // Caching users saves API requests when running the bot on the schedule and processing
-> +  // many PRs at once. It also helps to encapsulate the special logic we need, because
-> +  // actions/github doesn't support that endpoint fully, yet.
-> +  const users = {}
-> +  function getUser(id) {
-> +    if (!users[id]) {
-> +      users[id] = github.request(`GET /user/${id}`).then((resp) => resp.data)
+## `nixpkgs-review` result
 
-Looking at https://github.com/octokit/request.js#rest-api-example
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It seems the intended usage is:
+Command: `nixpkgs-review pr 458469`
+Commit: `6d3b460ed262500aff5140a6eb9f7247c657dddc`
 
-```suggestion
-      users[id] = github.request("GET /user/{id}", {id}).then((resp) => resp.data)
-```
+---
+### `x86_64-linux`
 
-And they also support passing `method` and `url` separately, if preferred:
+  :white_check_mark: 5 packages built:
 
-```js
-await github.request({
-  method: "GET",
-  url: "/user/{id}",
-  id
-})
-```
-
-The upstream examples also show explicitly passing `headers.authorization`,
+- nixpkgs-manual
+- simple-binary-encoding
+- simple-binary-encoding.benchmarks
+- simple-binary-encoding.samples
+- simple-binary-encoding.tool
