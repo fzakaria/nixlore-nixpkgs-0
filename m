@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci: unbreak
-Date: Tue, 04 Nov 2025 23:45:40 +0000
-Message-ID: <458647.rc2492340230@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 23:48:05 +0000
+Message-ID: <458647.rc2492345811@nixpkgs.nixlore.dev>
 In-Reply-To: <458647.rc2492293537@nixpkgs.nixlore.dev>
 References: <458647@nixpkgs.nixlore.dev> <458647.rc2492293537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458647#discussion_r2492340230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458647#discussion_r2492345811
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      };
 
-I don't think so, because we aren't patching the `biome` package: we're patching `treefmt-nix` (https://github.com/numtide/treefmt-nix/blob/main/programs/biome.nix#L18)?
+Didn't see your more recent comment :)
