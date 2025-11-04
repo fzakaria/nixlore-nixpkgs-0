@@ -1,39 +1,45 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] openjfx: remove unused 24 sources
-Date: Tue, 04 Nov 2025 11:14:11 +0000
-Message-ID: <458428.patch.4960cdc87516@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] temurin-bin-23, jdk23, openjfx_23: drop
+Date: Tue, 04 Nov 2025 11:14:12 +0000
+Message-ID: <458428.patch.a6bccfc5fb93@nixpkgs.nixlore.dev>
 In-Reply-To: <458428@nixpkgs.nixlore.dev>
 References: <458428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458428/commits/4960cdc875164cd5d10e6826134917013eede86d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458428/commits/a6bccfc5fb932564c4f3a6f61f756d42f654de5f
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openjfx/24/deps.json   | 161 -------------------------
- pkgs/by-name/op/openjfx/24/source.json |   6 -
- 2 files changed, 167 deletions(-)
- delete mode 100644 pkgs/by-name/op/openjfx/24/deps.json
- delete mode 100644 pkgs/by-name/op/openjfx/24/source.json
+ pkgs/by-name/op/openjfx/23/deps.json          | 152 ------------------
+ pkgs/by-name/op/openjfx/23/source.json        |   6 -
+ pkgs/by-name/op/openjfx/package.nix           |   2 -
+ .../compilers/openjdk/23/source.json          |   6 -
+ .../development/compilers/openjdk/generic.nix |   4 -
+ .../compilers/temurin-bin/jdk-darwin.nix      |   3 -
+ .../compilers/temurin-bin/jdk-linux.nix       |   3 -
+ .../compilers/temurin-bin/sources.json        | 120 --------------
+ pkgs/top-level/all-packages.nix               |   9 --
+ pkgs/top-level/java-packages.nix              |   3 +-
+ 10 files changed, 1 insertion(+), 307 deletions(-)
+ delete mode 100644 pkgs/by-name/op/openjfx/23/deps.json
+ delete mode 100644 pkgs/by-name/op/openjfx/23/source.json
+ delete mode 100644 pkgs/development/compilers/openjdk/23/source.json
 
-diff --git a/pkgs/by-name/op/openjfx/24/deps.json b/pkgs/by-name/op/openjfx/24/deps.json
+diff --git a/pkgs/by-name/op/openjfx/23/deps.json b/pkgs/by-name/op/openjfx/23/deps.json
 deleted file mode 100644
-index 55263fae58fe..000000000000
---- a/pkgs/by-name/op/openjfx/24/deps.json
+index a5b5a76852bf..000000000000
+--- a/pkgs/by-name/op/openjfx/23/deps.json
 +++ /dev/null
-@@ -1,161 +0,0 @@
+@@ -1,152 +0,0 @@
 -{
 - "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
 - "!version": 1,
 - "https://download.eclipse.org": {
 -  "eclipse/updates/4.30/R-4.30-202312010110/plugins/org.eclipse.swt.gtk.linux.x86_64_3.124.200.v20231113-1355": {
 -   "jar": "sha256-Q048o4oWnZ9Y33AxXiSxbxEeayfbWOf1HoxtoLS4SIs="
--  },
--  "eclipse/updates/4.30/R-4.30-202312010110/plugins/org.eclipse.swt.gtk.linux.aarch64_3.124.200.v20231113-1355": {
--   "jar": "sha256-j98ySq5bTxFHbDJKzWMZP+kfUqekWU1jYUJNDyNg9js="
 -  }
 - },
 - "https://github.com": {
@@ -129,54 +135,48 @@ index 55263fae58fe..000000000000
 -  "org/hamcrest#hamcrest-parent/1.3": {
 -   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
 -  },
--  "org/junit#junit-bom/5.11.3": {
--   "module": "sha256-S/D1PO6nx5D9+9JNujyeBM3FGGQnnuv8V6qkc+vKA4A=",
--   "pom": "sha256-8T3y5Mrx/rzlZ2Z+fDeBAaAzHVPRMk1uLf467Psfd3Q="
+-  "org/junit#junit-bom/5.8.1": {
+-   "module": "sha256-a4LLpSoTSxPBmC8M+WIsbUhTcdQLmJJG8xJOOwpbGFQ=",
+-   "pom": "sha256-733Ef45KFoZPR3lyjofteFOYGeT7iSdoqdprjvkD+GM="
 -  },
--  "org/junit/jupiter#junit-jupiter-api/5.11.3": {
--   "jar": "sha256-XYFHpg9JRTlz4lDtaHAbf/BVlk/iRi/Cyx7B1tRIibo=",
--   "module": "sha256-zC4yvwDuZDSpoZ3P2fJ6z2ZaPdYy03fkdhgNies+8n0=",
--   "pom": "sha256-8Zr+CSOwGTXEDy5+ltZgN+IAi3AXkXzHBRM4N3hJYY4="
+-  "org/junit/jupiter#junit-jupiter-api/5.8.1": {
+-   "jar": "sha256-zjN0p++6YF4tK2mj/vkBNAMrqz7MPthXmkhxscLEcpw=",
+-   "module": "sha256-DWnbwja33Kq0ynNpqlYOmwqbvvf5WIgv+0hTPLunwJ0=",
+-   "pom": "sha256-d61+1KYwutH8h0agpuZ1wj+2lAsnq2LMyzTk/Pz+Ob8="
 -  },
--  "org/junit/jupiter#junit-jupiter-engine/5.11.3": {
--   "jar": "sha256-5iQgyZ98DVmiFZou9j5hh36cgL1yLAPKi/O9zqBQpYk=",
--   "module": "sha256-s3w9vEFSbrpeVMz/ROxUf0hVYstDyj0J2p+n2hmjBl4=",
--   "pom": "sha256-eJ43jTfEndhlTWbjrTreQY5YhK5vSHI5Ad0758nsngM="
+-  "org/junit/jupiter#junit-jupiter-engine/5.8.1": {
+-   "jar": "sha256-Rom8kCJVoZ/pgndoO6MjHAlNEHxUyNNfK2+cl9ImQY4=",
+-   "module": "sha256-aHkP7DP5ew7IQM9HrEDuDHLgVvEiyg88ZkZ0M0mTdpk=",
+-   "pom": "sha256-qjIKMYpyceMyYsSA/POZZbmobap2Zm63dTQrgOnN1F4="
 -  },
--  "org/junit/jupiter#junit-jupiter-params/5.11.3": {
--   "jar": "sha256-D3mOvsdExOZgX9TyBy9BqOmJ4tRp4h21qmfPeZwLUew=",
--   "module": "sha256-sLUYC9HX9NFhsKCF+7JP2hbNcKfQX2Ni4asuSS0cq+w=",
--   "pom": "sha256-zOw0JKBxSUTGd7lP1QP9DByiQ84VxAFg1gzmKKr6Nf8="
+-  "org/junit/jupiter#junit-jupiter-params/5.8.1": {
+-   "jar": "sha256-OJuNE6jYhy/L1PDrp7LEavxihBn5obKjqfkyQaBqchg=",
+-   "module": "sha256-Ek1gPG2AMzZtjKRxY2tEbji5zBvQEPMpVCNYGHr6hl4=",
+-   "pom": "sha256-OrrKWfvfJTMg9yRCwQPjnOQDjcEf6MSJ28ScwjoHHws="
 -  },
--  "org/junit/jupiter#junit-jupiter/5.11.3": {
--   "jar": "sha256-rHV47+0WI2fD3cAGM44H1FcVEP2YZmQuqT1bnk7S9mU=",
--   "module": "sha256-a5pr3dlKOPEmUmh67HyBJisZkf6+vEjKmP6rxWOhKwE=",
--   "pom": "sha256-y+nzhaChO2/tjGxu0fFtxgWpJlfzslsZaDjHPZdoSAY="
+-  "org/junit/jupiter#junit-jupiter/5.8.1": {
+-   "jar": "sha256-jxBJ7iSzShC2DNgQBICZ94HCZYzeIYHoMUlqswqYKYU=",
+-   "module": "sha256-LjS6TIWMOM0KNlr//syTKnGWzpOF4utUBZQuWBwV/1w=",
+-   "pom": "sha256-rssFDSMtOT9Az/EfjMMPUrZslQpB+IOSXIEULt7l9PU="
 -  },
--  "org/junit/platform#junit-platform-commons/1.11.3": {
--   "jar": "sha256-viYpZLC2tI3pd8YdT5Md+M9h6A51DMPzoKOc3SHBAIw=",
--   "module": "sha256-l531zqTESC/fxZCK3ItGq2q/ADbpmk0CzBjAdDyLggc=",
--   "pom": "sha256-gW69MkSncNkV2cHUDTtGUf40j0L4m3y369De4gnFIEA="
+-  "org/junit/platform#junit-platform-commons/1.8.1": {
+-   "jar": "sha256-+k+mjIvVTdDLScP8vpsuQvTaa+2+fnzPKgXxoeYJtZM=",
+-   "module": "sha256-aY/QVBrLfv/GZZhI/Qx91QEKSfFfDBy6Q+U1gH+Q9ms=",
+-   "pom": "sha256-4ZcoLlLnANEriJie3FSJh0aTUC5KqJB6zwgpgBq6bUQ="
 -  },
--  "org/junit/platform#junit-platform-engine/1.11.3": {
--   "jar": "sha256-AEP3L2EWZHNdqNyaMIvxLs0iNrBTOTUcR0HttNj6sNo=",
--   "module": "sha256-K5UnTIxw3eS9vEmQnxxY61qSLlQcXdO+qpx68rv6Qaw=",
--   "pom": "sha256-/ibcXakRuUtowSsiQSV6IIE1u7m4yRzBoTQzqAp6eR4="
+-  "org/junit/platform#junit-platform-engine/1.8.1": {
+-   "jar": "sha256-cCho7X6GubRnLt4PHhhekFusqa+rV3RqfGUL48e8oEc=",
+-   "module": "sha256-2fQgpkU5o+32D4DfDG/XIrdQcldEx5ykD30lrlbKS6Q=",
+-   "pom": "sha256-hqrU5ld1TkOgDfIm3VTIrsHsarZTP1ASGQfkZi3i5fI="
 -  },
--  "org/junit/platform#junit-platform-launcher/1.11.3": {
--   "jar": "sha256-tHJ0WSAbABG+sHQr2AdCGh/IQmsRYZMDHth4JbwtTwQ=",
--   "module": "sha256-cqqtIKPLIsFMA9WYDgJZZ1KmWe3EaylHH35c/yJWbow=",
--   "pom": "sha256-ElFDZ7k84oUOXa4jt8PWSjZuVMuLgjf5FNiD/Z26G/o="
+-  "org/junit/vintage#junit-vintage-engine/5.8.1": {
+-   "jar": "sha256-F2tTzRvb+SM+lsiwx6nluGQoL7veukO1zq/e2ymkkVY=",
+-   "module": "sha256-nOn6Lk7mp0DWEBAlMEYqcc4PqdLxQYUi5LK9tgcvZ5o=",
+-   "pom": "sha256-Ndc3M08dvouMVnZ/oVCKwbVEsB1P5cmXl76QA+5YGxI="
 -  },
--  "org/junit/vintage#junit-vintage-engine/5.11.3": {
--   "jar": "sha256-1YAiQZvHaz309Hmis1mdleJEZM1o+3wiZ/GhqHEhXEc=",
--   "module": "sha256-/ruKwpJtQhhJUQhtKDFqn0AfjEoUMhW4QleXCHEGBoQ=",
--   "pom": "sha256-Js5pMwDkTPg5mu0wujw7kBA6inM8/wH5DfCMDyvs2CA="
--  },
--  "org/opentest4j#opentest4j/1.3.0": {
--   "jar": "sha256-SOLfY2yrZWPO1k3N/4q7I1VifLI27wvzdZhoLd90Lxs=",
--   "module": "sha256-SL8dbItdyU90ZSvReQD2VN63FDUCSM9ej8onuQkMjg0=",
--   "pom": "sha256-m/fP/EEPPoNywlIleN+cpW2dQ72TfjCUhwbCMqlDs1U="
+-  "org/opentest4j#opentest4j/1.2.0": {
+-   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
+-   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
 -  },
 -  "org/sonatype/oss#oss-parent/7": {
 -   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
@@ -186,15 +186,328 @@ index 55263fae58fe..000000000000
 -  }
 - }
 -}
-diff --git a/pkgs/by-name/op/openjfx/24/source.json b/pkgs/by-name/op/openjfx/24/source.json
+diff --git a/pkgs/by-name/op/openjfx/23/source.json b/pkgs/by-name/op/openjfx/23/source.json
 deleted file mode 100644
-index d9f8d4ef2aaf..000000000000
---- a/pkgs/by-name/op/openjfx/24/source.json
+index 0c81db9d5186..000000000000
+--- a/pkgs/by-name/op/openjfx/23/source.json
 +++ /dev/null
 @@ -1,6 +0,0 @@
 -{
--  "hash": "sha256-pXQCzNcucQAYv0Da1uE5xG6pGqxQXrTDzvFqrn7H92M=",
+-  "hash": "sha256-nJd8X+bj/jWy90GAeSdXmG23+K14iwpWBIJKZMq8UMQ=",
 -  "owner": "openjdk",
--  "repo": "jfx24u",
--  "rev": "refs/tags/24+29"
+-  "repo": "jfx23u",
+-  "rev": "refs/tags/23.0.2+3"
 -}
+diff --git a/pkgs/by-name/op/openjfx/package.nix b/pkgs/by-name/op/openjfx/package.nix
+index 0b15ba7706c6..02c313c74425 100644
+--- a/pkgs/by-name/op/openjfx/package.nix
++++ b/pkgs/by-name/op/openjfx/package.nix
+@@ -35,13 +35,11 @@
+ 
+   jdk17_headless,
+   jdk21_headless,
+-  jdk23_headless,
+   jdk25_headless,
+   jdk-bootstrap ?
+     {
+       "17" = jdk17_headless;
+       "21" = jdk21_headless;
+-      "23" = jdk23_headless;
+       "25" = jdk25_headless;
+     }
+     .${featureVersion},
+diff --git a/pkgs/development/compilers/openjdk/23/source.json b/pkgs/development/compilers/openjdk/23/source.json
+deleted file mode 100644
+index e6d7076744b6..000000000000
+--- a/pkgs/development/compilers/openjdk/23/source.json
++++ /dev/null
+@@ -1,6 +0,0 @@
+-{
+-  "hash": "sha256-zlL2DV6iOfV3hgq/Ci95gTwVrhcvz5MWsg4/+O2ntE8=",
+-  "owner": "openjdk",
+-  "repo": "jdk23u",
+-  "rev": "refs/tags/jdk-23.0.2+7"
+-}
+diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
+index 6196350c32c8..b783cd7fbf0d 100644
+--- a/pkgs/development/compilers/openjdk/generic.nix
++++ b/pkgs/development/compilers/openjdk/generic.nix
+@@ -58,13 +58,11 @@
+   enableJavaFX ? false,
+   openjfx17,
+   openjfx21,
+-  openjfx23,
+   openjfx25,
+   openjfx_jdk ?
+     {
+       "17" = openjfx17;
+       "21" = openjfx21;
+-      "23" = openjfx23;
+       "25" = openjfx25;
+     }
+     .${featureVersion} or (throw "JavaFX is not supported on OpenJDK ${featureVersion}"),
+@@ -78,7 +76,6 @@
+   temurin-bin-11,
+   temurin-bin-17,
+   temurin-bin-21,
+-  temurin-bin-23,
+   temurin-bin-25,
+   jdk-bootstrap ?
+     {
+@@ -86,7 +83,6 @@
+       "11" = temurin-bin-11.__spliced.buildBuild or temurin-bin-11;
+       "17" = temurin-bin-17.__spliced.buildBuild or temurin-bin-17;
+       "21" = temurin-bin-21.__spliced.buildBuild or temurin-bin-21;
+-      "23" = temurin-bin-23.__spliced.buildBuild or temurin-bin-23;
+       "25" = temurin-bin-25.__spliced.buildBuild or temurin-bin-25;
+     }
+     .${featureVersion},
+diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin.nix
+index 6a97a46675dc..037f0811f3f0 100644
+--- a/pkgs/development/compilers/temurin-bin/jdk-darwin.nix
++++ b/pkgs/development/compilers/temurin-bin/jdk-darwin.nix
+@@ -19,9 +19,6 @@ in
+   jdk-21 = common { sourcePerArch = sources.jdk.openjdk21; };
+   jre-21 = common { sourcePerArch = sources.jre.openjdk21; };
+ 
+-  jdk-23 = common { sourcePerArch = sources.jdk.openjdk23; };
+-  jre-23 = common { sourcePerArch = sources.jre.openjdk23; };
+-
+   jdk-25 = common { sourcePerArch = sources.jdk.openjdk25; };
+   jre-25 = common { sourcePerArch = sources.jre.openjdk25; };
+ }
+diff --git a/pkgs/development/compilers/temurin-bin/jdk-linux.nix b/pkgs/development/compilers/temurin-bin/jdk-linux.nix
+index 2ec2e35a80fc..9e40a4722ce3 100644
+--- a/pkgs/development/compilers/temurin-bin/jdk-linux.nix
++++ b/pkgs/development/compilers/temurin-bin/jdk-linux.nix
+@@ -24,9 +24,6 @@ in
+   jdk-21 = common { sourcePerArch = sources.jdk.openjdk21; };
+   jre-21 = common { sourcePerArch = sources.jre.openjdk21; };
+ 
+-  jdk-23 = common { sourcePerArch = sources.jdk.openjdk23; };
+-  jre-23 = common { sourcePerArch = sources.jre.openjdk23; };
+-
+   jdk-25 = common { sourcePerArch = sources.jdk.openjdk25; };
+   jre-25 = common { sourcePerArch = sources.jre.openjdk25; };
+ }
+diff --git a/pkgs/development/compilers/temurin-bin/sources.json b/pkgs/development/compilers/temurin-bin/sources.json
+index ba71e263bef1..88b3850ba249 100644
+--- a/pkgs/development/compilers/temurin-bin/sources.json
++++ b/pkgs/development/compilers/temurin-bin/sources.json
+@@ -38,22 +38,6 @@
+             "version": "21.0.8"
+           }
+         },
+-        "openjdk23": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "b55c5c881a2fed17ec5a59feaa33d9263703b399d1bfae3a5eaed3f140aa4570",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_aarch64_alpine-linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "2c05c6dfea23a83fdbfaf5b03cc3cfd8d998c8069e930e0e585a39d4a99f3d99",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_x64_alpine-linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          }
+-        },
+         "openjdk25": {
+           "aarch64": {
+             "build": "36",
+@@ -118,22 +102,6 @@
+             "version": "21.0.8"
+           }
+         },
+-        "openjdk23": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "248a2ffb3abcb0cee7841ce648af7af415c96ee88cba4f8bf676c0115d38de5e",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jre_aarch64_alpine-linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "4513750bd10cc6c38f0c19d335dac7dcc112bba64e52010f81ba29e7a71e2a76",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jre_x64_alpine-linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          }
+-        },
+         "openjdk25": {
+           "aarch64": {
+             "build": "36",
+@@ -266,34 +234,6 @@
+             "version": "21.0.8"
+           }
+         },
+-        "openjdk23": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "fb43ae1202402842559cb6223886ec1663b90ffbec48479abbcb92c92c9012eb",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_aarch64_linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "548fd82af4eb0802fe20b0b61a4664a69c7f03cd963540908f30dbf73636dafe",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_ppc64le_linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "riscv64": {
+-            "build": "7",
+-            "sha256": "1e102e1e6653f8810ef6c275b0d38ea7036abd4a8709f0f916b339f65e76bb56",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_riscv64_linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "870ac8c05c6fe563e7a3878a47d0234b83c050e83651d2c47e8b822ec74512dd",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_x64_linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          }
+-        },
+         "openjdk25": {
+           "aarch64": {
+             "build": "36",
+@@ -460,34 +400,6 @@
+             "version": "21.0.8"
+           }
+         },
+-        "openjdk23": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "b2a8a287ebd2d2a1d5d32eb6b79768cf2b5e02f1b4d6d4791297feb8636b9e2f",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jre_aarch64_linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "a21355923fdcdcc49fcf6359f2763f49f001bd4caeb970f7313f18aeaa61b588",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jre_ppc64le_linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "riscv64": {
+-            "build": "7",
+-            "sha256": "c2c8f8add6af6518cfc565ec0a7410e031301b91f2d8bd594303d7f04680da4e",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jre_riscv64_linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "1a16c654e67a72dadfa632969a457404ad1cc30c6375857fdcb393e0592ce3ba",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jre_x64_linux_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          }
+-        },
+         "openjdk25": {
+           "aarch64": {
+             "build": "36",
+@@ -602,22 +514,6 @@
+             "version": "21.0.8"
+           }
+         },
+-        "openjdk23": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "749993e751f085c7ae713140066a90800075e4aeedfac50a5ed0c5457131c5a0",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_aarch64_mac_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "97fca2e90668351f248f149d4e96e16875094eba6716a8dd1dcf163be9e19085",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_x64_mac_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          }
+-        },
+         "openjdk25": {
+           "aarch64": {
+             "build": "36",
+@@ -694,22 +590,6 @@
+             "version": "21.0.8"
+           }
+         },
+-        "openjdk23": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "56b86d4f5745ba44894310c3417755e4b4aaa62d4a17a5cb4dab6200c14c56fe",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jre_aarch64_mac_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          },
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "2c5b81ce3234d6bef0ec352734aa2de19c0950020c55a1cbfc21ae5fda7690b8",
+-            "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jre_x64_mac_hotspot_23.0.2_7.tar.gz",
+-            "version": "23.0.2"
+-          }
+-        },
+         "openjdk25": {
+           "aarch64": {
+             "build": "36",
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0130772f5741..0900ad1783c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4328,9 +4328,6 @@ with pkgs;
+   temurin-bin-25 = javaPackages.compiler.temurin-bin.jdk-25;
+   temurin-jre-bin-25 = javaPackages.compiler.temurin-bin.jre-25;
+ 
+-  temurin-bin-23 = javaPackages.compiler.temurin-bin.jdk-23;
+-  temurin-jre-bin-23 = javaPackages.compiler.temurin-bin.jre-23;
+-
+   temurin-bin-21 = javaPackages.compiler.temurin-bin.jdk-21;
+   temurin-jre-bin-21 = javaPackages.compiler.temurin-bin.jre-21;
+ 
+@@ -4997,7 +4994,6 @@ with pkgs;
+ 
+   openjfx17 = openjfx;
+   openjfx21 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "21"; };
+-  openjfx23 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "23"; };
+   openjfx25 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "25"; };
+ 
+   openjdk8-bootstrap = javaPackages.compiler.openjdk8-bootstrap;
+@@ -5025,11 +5021,6 @@ with pkgs;
+   jdk21 = openjdk21;
+   jdk21_headless = openjdk21_headless;
+ 
+-  openjdk23 = javaPackages.compiler.openjdk23;
+-  openjdk23_headless = javaPackages.compiler.openjdk23.headless;
+-  jdk23 = openjdk23;
+-  jdk23_headless = openjdk23_headless;
+-
+   openjdk25 = javaPackages.compiler.openjdk25;
+   openjdk25_headless = javaPackages.compiler.openjdk25.headless;
+   jdk25 = openjdk25;
+diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+index a890010cd152..ff346a9d6626 100644
+--- a/pkgs/top-level/java-packages.nix
++++ b/pkgs/top-level/java-packages.nix
+@@ -8,7 +8,7 @@ let
+     ;
+ in
+ {
+-  inherit (pkgs) openjfx17 openjfx21 openjfx23;
++  inherit (pkgs) openjfx17 openjfx21;
+   compiler = lib.recurseIntoAttrs (
+     let
+       # merge meta.platforms of both packages so that dependent packages and hydra build them
+@@ -52,7 +52,6 @@ in
+       openjdk11 = mkOpenjdk "11";
+       openjdk17 = mkOpenjdk "17";
+       openjdk21 = mkOpenjdk "21";
+-      openjdk23 = mkOpenjdk "23";
+       openjdk25 = mkOpenjdk "25";
+ 
+       # Legacy aliases
