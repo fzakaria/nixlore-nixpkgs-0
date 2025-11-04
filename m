@@ -1,19 +1,24 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clickhouse: tests: Add basic Selenium test
-Date: Tue, 04 Nov 2025 00:14:29 +0000
-Message-ID: <455553.r3413433309@nixpkgs.nixlore.dev>
-In-Reply-To: <455553@nixpkgs.nixlore.dev>
-References: <455553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] djv: 2.0.8-unstable-2021-07-31 -> 3.1.1
+Date: Tue, 04 Nov 2025 02:28:33 +0000
+Message-ID: <455551.rc2488428149@nixpkgs.nixlore.dev>
+In-Reply-To: <455551.rc2486591585@nixpkgs.nixlore.dev>
+References: <455551@nixpkgs.nixlore.dev> <455551.rc2486591585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455553#pullrequestreview-3413433309
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455551#discussion_r2488428149
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fe/feather-tk/package.nix b/pkgs/by-name/fe/feather-tk/package.nix
+> @@ -93,5 +94,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      license = lib.licenses.bsd3;
+>      maintainers = with lib.maintainers; [ liberodark ];
+>      platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +    badPlatforms = [
+> +      # Broken on darwin with latest SDK, see https://github.com/darbyjohnston/feather-tk/issues/1
+> +      stdenv.hostPlatform.isDarwin
 
-LGTM
-
-Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
+Good catch! I never knew there was such an option.
