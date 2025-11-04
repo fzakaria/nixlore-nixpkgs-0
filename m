@@ -1,59 +1,91 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doxygen_gui: build against qt6
-Date: Tue, 04 Nov 2025 08:00:39 +0000
-Message-ID: <458375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doxygen_gui: build against qt6
+Date: Tue, 04 Nov 2025 08:00:40 +0000
+Message-ID: <458375.patch.242296771aab@nixpkgs.nixlore.dev>
+In-Reply-To: <458375@nixpkgs.nixlore.dev>
+References: <458375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458375/commits/242296771aab63e3ccc442162b8a49afede30662
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt5 is on the way out. Upstream doxygen defaults to qt6 since 1.15.0 [1]. We should adjust our nix packaging accordingly.
-This does break the override interface stability.
-However, we never really guaranteed override stability, so this should be fine even during freeze month.
+qt5 is on the way out. Upstream doxygen defaults to qt6 since 1.15.0 [1].
+We should adjust our nix packaging accordingly.
+This does break the override interface sability.
+However, we never really guaranteed override stability,
+so this should be fine even during freeze month.
 
 [1] https://www.doxygen.nl/manual/changelog.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../tools/documentation/doxygen/default.nix    | 18 ++++++++----------
+ pkgs/top-level/all-packages.nix                |  4 ++--
+ 2 files changed, 10 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458375
-base-commit: 5b7ed56db6f0cd12b47b6ed7a6a137e095026f6b
+diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
+index 801e6592d030..c0a65e96495a 100644
+--- a/pkgs/development/tools/documentation/doxygen/default.nix
++++ b/pkgs/development/tools/documentation/doxygen/default.nix
+@@ -6,7 +6,7 @@
+   python3,
+   flex,
+   bison,
+-  qt5,
++  qt6,
+   libiconv,
+   spdlog,
+   fmt,
+@@ -45,20 +45,18 @@ stdenv.mkDerivation (finalAttrs: {
+     fmt
+     sqlite
+   ]
+-  ++ lib.optionals (qt5 != null) (
+-    with qt5;
+-    [
+-      qtbase
+-      wrapQtAppsHook
+-    ]
+-  );
++  ++ lib.optionals (qt6 != null) [
++    qt6.qtbase
++    qt6.wrapQtAppsHook
++    qt6.qtsvg
++  ];
+ 
+   cmakeFlags = [
+     "-Duse_sys_spdlog=ON"
+     "-Duse_sys_fmt=ON"
+     "-Duse_sys_sqlite3=ON"
+   ]
+-  ++ lib.optional (qt5 != null) "-Dbuild_wizard=YES";
++  ++ lib.optional (qt6 != null) "-Dbuild_wizard=YES";
+ 
+   # put examples in an output so people/tools can test against them
+   outputs = [
+@@ -85,6 +83,6 @@ stdenv.mkDerivation (finalAttrs: {
+       off-line reference manual (in LaTeX) from a set of documented source
+       files.
+     '';
+-    platforms = if qt5 != null then lib.platforms.linux else lib.platforms.unix;
++    platforms = if qt6 != null then lib.platforms.linux else lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fe5ec8f968c8..ec60a1c848c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6495,10 +6495,10 @@ with pkgs;
+   dot2tex = with python3.pkgs; toPythonApplication dot2tex;
+ 
+   doxygen = callPackage ../development/tools/documentation/doxygen {
+-    qt5 = null;
++    qt6 = null;
+   };
+ 
+-  doxygen_gui = lowPrio (doxygen.override { inherit qt5; });
++  doxygen_gui = lowPrio (doxygen.override { inherit qt6; });
+ 
+   drake = callPackage ../development/tools/build-managers/drake { };
+ 
