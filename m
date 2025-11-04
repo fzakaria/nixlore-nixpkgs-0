@@ -1,23 +1,34 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/github-script/bot: improve parallelism
-Date: Tue, 04 Nov 2025 11:56:56 +0000
-Message-ID: <458409.rc2490232321@nixpkgs.nixlore.dev>
-In-Reply-To: <458409.patch.810b9ba51da5@nixpkgs.nixlore.dev>
-References: <458409@nixpkgs.nixlore.dev> <458409.patch.810b9ba51da5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 1.116.2 -> 1.117.3
+Date: Tue, 04 Nov 2025 11:57:22 +0000
+Message-ID: <458427.c3485623284@nixpkgs.nixlore.dev>
+In-Reply-To: <458427@nixpkgs.nixlore.dev>
+References: <458427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458409#discussion_r2490232321
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458427#issuecomment-3485623284
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/withRateLimit.js b/ci/github-script/withRateLimit.js
-> @@ -13,7 +13,7 @@ module.exports = async ({ github, core }, callback) => {
->    //   https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api
->    const allLimits = new Bottleneck({
->      // Avoid concurrent requests
-> -    maxConcurrent: 1,
-> +    maxConcurrent: 20,
+## `nixpkgs-review` result
 
-Would it be better to make this configurable, so that other workflows can continue to have `maxConcurrent: 1` while `bot.js` specifically can increase its value?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458427 -p n8n -p nixosTests.n8n`
+Commit: [`e19484f06d9babd0e11f3132ad1c92f7550dda67`](https://github.com/NixOS/nixpkgs/commit/e19484f06d9babd0e11f3132ad1c92f7550dda67) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e19484f06d9babd0e11f3132ad1c92f7550dda67..pull/458427/head))
+Merge: [`c23166d2fc56fcaf8e14d797a20191b41a6c638c`](https://github.com/NixOS/nixpkgs/commit/c23166d2fc56fcaf8e14d797a20191b41a6c638c)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/19067481451
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.n8n
+
+  :white_check_mark: 1 package built:
+
+- n8n
