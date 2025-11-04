@@ -1,21 +1,17 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zashboard: 1.107.0 -> 1.108.0
-Date: Tue, 04 Nov 2025 05:14:09 +0000
-Message-ID: <458200.r3414059750@nixpkgs.nixlore.dev>
-In-Reply-To: <458200@nixpkgs.nixlore.dev>
-References: <458200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat-uos: fix build and 4.0.1.12 -> 4.1.0.12
+Date: Tue, 04 Nov 2025 05:14:54 +0000
+Message-ID: <458335.r3414062007@nixpkgs.nixlore.dev>
+In-Reply-To: <458335@nixpkgs.nixlore.dev>
+References: <458335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458200#pullrequestreview-3414059750
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458335#pullrequestreview-3414062007
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works fine.
-
-https://github.com/user-attachments/assets/86a0bb18-80d0-40b0-ae0a-9ccac93f2065
-
-Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
+Reviewed-by: pokon548 <pokon548@users.noreply.github.com>
