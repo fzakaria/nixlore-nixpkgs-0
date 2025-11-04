@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spaceship-prompt: 4.19.0 -> 4.19.1
-Date: Tue, 04 Nov 2025 03:39:52 +0000
-Message-ID: <458333.patch.d5c914183d3c@nixpkgs.nixlore.dev>
-In-Reply-To: <458333@nixpkgs.nixlore.dev>
-References: <458333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-10-31 -> 0-unstable-2025-11-03
+Date: Tue, 04 Nov 2025 03:42:02 +0000
+Message-ID: <458331.c3483634915@nixpkgs.nixlore.dev>
+In-Reply-To: <458331@nixpkgs.nixlore.dev>
+References: <458331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458333/commits/d5c914183d3c57af13c9622f50133c6cb874049b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458331#issuecomment-3483634915
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spaceship-prompt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spaceship-prompt/package.nix b/pkgs/by-name/sp/spaceship-prompt/package.nix
-index aa6c7cde6224..f2e2e3b689fc 100644
---- a/pkgs/by-name/sp/spaceship-prompt/package.nix
-+++ b/pkgs/by-name/sp/spaceship-prompt/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "spaceship-prompt";
--  version = "4.19.0";
-+  version = "4.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "denysdovhan";
-     repo = "spaceship-prompt";
-     rev = "v${version}";
--    sha256 = "sha256-g0hiUyGVaUA9Jg5UHFEyf1ioUnMb2cp7tOrtTFLMtvc=";
-+    sha256 = "sha256-zMazuPTwvbmtd6BIjD7oDJ3V4TGlUnxJT25Pe1TI3UY=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458331`
+Commit: [`35959258844ef8124f4dcda4da9012ae47e366ba`](https://github.com/NixOS/nixpkgs/commit/35959258844ef8124f4dcda4da9012ae47e366ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35959258844ef8124f4dcda4da9012ae47e366ba..pull/458331/head))
+Merge: [`1dab7c40f26387ec34d5025e7b94cde42c5fc71d`](https://github.com/NixOS/nixpkgs/commit/1dab7c40f26387ec34d5025e7b94cde42c5fc71d)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19056916997
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- models-dev
