@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gale-explores" <gale-explores@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdown-toc: init at 1.2.0
-Date: Tue, 04 Nov 2025 17:40:29 +0000
-Message-ID: <452048.c3487291028@nixpkgs.nixlore.dev>
-In-Reply-To: <452048@nixpkgs.nixlore.dev>
-References: <452048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] slimevr: 0.16.2 -> 0.16.3
+Date: Tue, 04 Nov 2025 19:26:47 +0000
+Message-ID: <451777.c3487694349@nixpkgs.nixlore.dev>
+In-Reply-To: <451777@nixpkgs.nixlore.dev>
+References: <451777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452048#issuecomment-3487291028
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451777#issuecomment-3487694349
+X-GitHub-Login: gale-explores
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6031
+@NixOS/nixpkgs-merge-bot merge
