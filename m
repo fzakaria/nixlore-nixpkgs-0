@@ -1,38 +1,55 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 142.0.7444.59-1 -> 142.0.7444.59-2
-Date: Tue, 04 Nov 2025 18:12:12 +0000
-Message-ID: <458484.r3418047754@nixpkgs.nixlore.dev>
-In-Reply-To: <458484@nixpkgs.nixlore.dev>
-References: <458484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/netbird-dashboard: Sync env with upstream
+Date: Tue, 04 Nov 2025 18:12:15 +0000
+Message-ID: <458545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458484#pullrequestreview-3418047754
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458545
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+From here: https://github.com/netbirdio/dashboard/blob/main/docker/init_react_envs.sh#L69C1-L69C416
 
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/w0s1kv6988ghq71namv8vys7iq2p52x2-vm-test-run-chromium-ungoogled
-~~~
+## Things done
 
-## `nixpkgs-review` result
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 458484`
-Commit: `30eb2e74dbc2f31631ce7ddd7d3fed9e15a09a49`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458545
+base-commit: f8541e00d7b3468020cc6ece7e739e33922fe6d1
