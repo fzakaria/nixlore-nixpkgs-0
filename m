@@ -1,59 +1,73 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] getdp: 3.6.0 -> 3.6.0-unstable-2025-10-25, gmsh: 4.14.0 -> 4.15.0, adopt
-Date: Tue, 04 Nov 2025 01:29:07 +0000
-Message-ID: <458308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] getdp: 3.6.0 -> 3.6.0-unstable-2025-10-25
+Date: Tue, 04 Nov 2025 01:29:08 +0000
+Message-ID: <458308.patch.6bef59aadec8@nixpkgs.nixlore.dev>
+In-Reply-To: <458308@nixpkgs.nixlore.dev>
+References: <458308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458308/commits/6bef59aadec88e96a4c227be715211d7e764fca4
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/457852
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-updated `getdp` to latest unstable version, fixing cmake4 build error.
-switched to official gitlab source since the website tgz files no longer exist for 3.6.0.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ge/getdp/package.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458308
-base-commit: e92abfa93c543be36492d89ad6f5013f359502d8
+diff --git a/pkgs/by-name/ge/getdp/package.nix b/pkgs/by-name/ge/getdp/package.nix
+index e911a6570942..38b4807c8fa8 100644
+--- a/pkgs/by-name/ge/getdp/package.nix
++++ b/pkgs/by-name/ge/getdp/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitLab,
+   cmake,
+   gfortran,
+   blas,
+@@ -14,12 +14,16 @@
+ let
+   mpiSupport = petsc.passthru.mpiSupport;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "getdp";
+-  version = "3.6.0";
+-  src = fetchurl {
+-    url = "http://getdp.info/src/getdp-${version}-source.tgz";
+-    hash = "sha256-nzefwCV+Z9BHDofuTfhR+vhqm3cCSiUT+7cbtn601N8=";
++  version = "3.6.0-unstable-2025-10-25";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.onelab.info";
++    owner = "getdp";
++    repo = "getdp";
++    rev = "cac7f393ac34be1618b588083d2e391efd4976f7";
++    hash = "sha256-yiqi9Fb3UM81iJtpU+Mg71BB73injdkWCzbJGgor4ww=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,7 +39,7 @@ stdenv.mkDerivation rec {
+   ++ lib.optional mpiSupport mpi;
+   cmakeFlags = lib.optional mpiSupport "-DENABLE_MPI=1";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "General Environment for the Treatment of Discrete Problems";
+     mainProgram = "getdp";
+     longDescription = ''
+@@ -46,8 +50,8 @@ stdenv.mkDerivation rec {
+       symbolic mathematical expressions of these problems.
+     '';
+     homepage = "http://getdp.info/";
+-    license = licenses.gpl2Plus;
++    license = lib.licenses.gpl2Plus;
+     maintainers = [ ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+ }
