@@ -1,35 +1,89 @@
 From: "Max Genson" <accounts@maxgenson.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add backtail
-Date: Tue, 04 Nov 2025 16:21:22 +0000
-Message-ID: <458519.patch.486d6a6a0684@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] millisecond: init at 0.2.0
+Date: Tue, 04 Nov 2025 16:21:23 +0000
+Message-ID: <458519.patch.ab2f82d14e6a@nixpkgs.nixlore.dev>
 In-Reply-To: <458519@nixpkgs.nixlore.dev>
 References: <458519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458519/commits/486d6a6a0684889e6cbca4b57dc400fe807f105f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458519/commits/ab2f82d14e6ad651dd404304c6936f781d9a275b
 X-GitHub-Login: backtail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/mi/millisecond/package.nix | 64 +++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/mi/millisecond/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dd06cef1f75a..7f3124817865 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2753,6 +2753,12 @@
-     githubId = 333807;
-     name = "Pascal Bach";
-   };
-+  backtail = {
-+    name = "Max Genson";
-+    email = "mail@maxgenson.de";
-+    github = "backtail";
-+    githubId = 95583524;
+diff --git a/pkgs/by-name/mi/millisecond/package.nix b/pkgs/by-name/mi/millisecond/package.nix
+new file mode 100644
+index 000000000000..1ea56431c645
+--- /dev/null
++++ b/pkgs/by-name/mi/millisecond/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  python313,
++  gobject-introspection,
++  gtk4,
++  desktop-file-utils,
++  appstream,
++  glib,
++  wrapGAppsHook4,
++  libadwaita,
++}:
++
++let
++  pythonEnv = python313.withPackages (p: [
++    p.pygobject3
++  ]);
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "millisecond";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "gaheldev";
++    repo = "Millisecond";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-SMGcSlbOfBX5gAwB7CaHRthf9EN5QWAN9ZzrcbQXtm8=";
 +  };
-   backuitist = {
-     email = "biethb@gmail.com";
-     github = "backuitist";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    appstream
++    desktop-file-utils
++    glib
++    gobject-introspection
++    gtk4
++    meson
++    ninja
++    pkg-config
++    pythonEnv
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    libadwaita
++  ];
++
++  meta = {
++    homepage = "https://github.com/gaheldev/Millisecond";
++    description = "Optimize your Linux system for low latency audio";
++    mainProgram = "millisecond";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      backtail
++    ];
++    platforms = lib.platforms.linux;
++  };
++})
