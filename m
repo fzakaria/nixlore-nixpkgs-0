@@ -1,38 +1,40 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] cratedb: bump jdk to 25
-Date: Tue, 04 Nov 2025 11:14:04 +0000
-Message-ID: <458428.patch.5a3c9c1c7cf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] cryptomator: bump to jdk 25
+Date: Tue, 04 Nov 2025 11:14:05 +0000
+Message-ID: <458428.patch.e56834faebff@nixpkgs.nixlore.dev>
 In-Reply-To: <458428@nixpkgs.nixlore.dev>
 References: <458428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458428/commits/5a3c9c1c7cf4d7899e3e4b481c418bba4e598472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458428/commits/e56834faebff68f46cfdb49d5232b3058cdbf1d4
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/cratedb/package.nix | 4 ++--
+ pkgs/by-name/cr/cryptomator/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cr/cratedb/package.nix b/pkgs/by-name/cr/cratedb/package.nix
-index 77158519c689..a0a21297a038 100644
---- a/pkgs/by-name/cr/cratedb/package.nix
-+++ b/pkgs/by-name/cr/cratedb/package.nix
-@@ -4,13 +4,13 @@
-   maven,
+diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
+index 51d690c54019..616ed7a5208a 100644
+--- a/pkgs/by-name/cr/cryptomator/package.nix
++++ b/pkgs/by-name/cr/cryptomator/package.nix
+@@ -3,7 +3,7 @@
    fetchFromGitHub,
-   replaceVars,
--  openjdk23,
+   fuse3,
+   glib,
+-  jdk23,
 +  jdk25,
-   libarchive,
-   makeWrapper,
+   lib,
+   libayatana-appindicator,
+   makeShellWrapper,
+@@ -13,7 +13,7 @@
  }:
+ 
  let
-   # Wants at least Java 22
--  jdk = openjdk23;
-+  jdk = jdk25;
-   version = "5.9.6";
+-  jdk = jdk23.override { enableJavaFX = true; };
++  jdk = jdk25.override { enableJavaFX = true; };
  in
- maven.buildMavenPackage {
+ maven.buildMavenPackage rec {
+   pname = "cryptomator";
