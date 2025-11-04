@@ -1,55 +1,29 @@
-From: "Vera Gonzalez" <me@vera.lgbt>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nightfox-gtk-theme: update tweak variant list
-Date: Tue, 04 Nov 2025 11:22:21 +0000
-Message-ID: <458430.patch.bb38f0902d0f@nixpkgs.nixlore.dev>
-In-Reply-To: <458430@nixpkgs.nixlore.dev>
-References: <458430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archi: 5.6.0 -> 5.7.0
+Date: Tue, 04 Nov 2025 11:22:30 +0000
+Message-ID: <458403.c3485461462@nixpkgs.nixlore.dev>
+In-Reply-To: <458403@nixpkgs.nixlore.dev>
+References: <458403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458430/commits/bb38f0902d0fa7fb4f695e8bd6e44802682d444b
-X-GitHub-Login: recursivepaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458403#issuecomment-3485461462
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update `nativeBuildInputs` to include the `gnome-shell`
+> Hi, thanks for this PR!
+> 
+> It seems that the updating mechanism based on r-ryantm (update-bot) broke, https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ar/archi/update.sh
+> 
+> Looks like the remote urls changed, and the binaries are now hosted on github. Could you update the links in the script & verify that it's still working? Then we should get automatic updates again.
 
-nixfmt
+Hi,
 
-remove `gnome-shell` from `nativeBuildInputs`
----
- .../by-name/ni/nightfox-gtk-theme/package.nix | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Yes but the issue is the dev have change url & make mistake too you can look here :
 
-diff --git a/pkgs/by-name/ni/nightfox-gtk-theme/package.nix b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
-index 19cb96f8b529..930b58804aff 100644
---- a/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
-+++ b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
-@@ -35,14 +35,19 @@ let
-     "yellow"
-     "all"
-   ];
--  tweakVariantList = [
--    "nord"
--    "carbon"
--    "black"
--    "float"
--    "outline"
--    "macos"
--  ];
-+  tweakVariantList =
-+    map (scheme: scheme + "fox") [
-+      "carbon"
-+      "dusk"
-+      "nord"
-+      "tera"
-+    ]
-+    ++ [
-+      "black"
-+      "float"
-+      "outline"
-+      "macos"
-+    ];
-   iconVariantList = [
-     "Duskfox"
-     "Duskfox-Alt"
+https://github.com/archimatetool/archi.io/releases/tag/57
+But https://github.com/archimatetool/archi.io/releases/tag/5.7.0 is empty.
+So im not sure what is pattern in next update is little confuse.
+
+Best Regards
