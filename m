@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.columnize: 0.3.11 -> 3.11
-Date: Tue, 04 Nov 2025 09:42:46 +0000
-Message-ID: <458354.closed.1762249366@nixpkgs.nixlore.dev>
-In-Reply-To: <458354@nixpkgs.nixlore.dev>
-References: <458354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-panel-spacer-extended: 1.11.2 -> 1.11.3
+Date: Tue, 04 Nov 2025 09:45:42 +0000
+Message-ID: <458330.merged.1762249542@nixpkgs.nixlore.dev>
+In-Reply-To: <458330@nixpkgs.nixlore.dev>
+References: <458330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458354
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458330
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as cd548b6d7794e6d51638da8180da23f978b8bb62.
