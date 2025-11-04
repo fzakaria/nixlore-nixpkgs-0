@@ -1,15 +1,27 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: fix versioning
-Date: Tue, 04 Nov 2025 20:50:59 +0000
-Message-ID: <458287.c3487967492@nixpkgs.nixlore.dev>
-In-Reply-To: <458287@nixpkgs.nixlore.dev>
-References: <458287@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 20:58:42 +0000
+Message-ID: <458287.rc2492030487@nixpkgs.nixlore.dev>
+In-Reply-To: <458287.rc2491834517@nixpkgs.nixlore.dev>
+References: <458287@nixpkgs.nixlore.dev> <458287.rc2491834517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458287#issuecomment-3487967492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458287#discussion_r2492030487
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also might be a good idea to implement https://github.com/NixOS/nixpkgs/pull/433674
+> diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
+> @@ -176,9 +207,11 @@ llvmStdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -    updateScript = nix-update-script {
+> -      extraArgs = nixUpdateExtraArgs;
+> -    };
+> +    updateScript = [
+> +      ./update.sh
+> +
+> +      (if lts then ./lts.nix else ./package.nix)
+
+OTOH it seems to work file as is, it might break in the future, but doesn't matter right now
