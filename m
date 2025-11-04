@@ -1,25 +1,20 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click: 8.2.1 -> 8.3.1
-Date: Tue, 04 Nov 2025 14:59:21 +0000
-Message-ID: <454434.c3486415871@nixpkgs.nixlore.dev>
-In-Reply-To: <454434@nixpkgs.nixlore.dev>
-References: <454434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luastatus: fix build with cmake4
+Date: Tue, 04 Nov 2025 17:36:39 +0000
+Message-ID: <454511.r3417853403@nixpkgs.nixlore.dev>
+In-Reply-To: <454511@nixpkgs.nixlore.dev>
+References: <454511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454434#issuecomment-3486415871
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454511#pullrequestreview-3417853403
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Click 8.2.1 broke tests on some packages, reference: [pallets/click#2939](https://github.com/pallets/click/issues/2939)
-> 
-> 
-> 
-> Should we add a patch for that to click?
+Approved.
 
-It was fixed upstream but if 8.3.x update will take a while, it might help fix some of those failures. 
+Hmm, upstream has a fix commit in https://github.com/shdown/luastatus/commit/cbbf8a103cf6893489f425c28d0dd9c34b2c5aff, and imo we should prefer upstream fixes if they are already upstream.
+That said: the patch here is trivial and does work, so i see no big issue with doing this.
 
-One I checked already excluded Click 8.2.1 in latest update so it is failing due to that restriction. 
-
-It will need a patch too if click is not updated.
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
