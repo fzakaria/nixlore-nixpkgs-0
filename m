@@ -1,20 +1,17 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rapidocr-onnxruntime: fix aarch64-linux build
-Date: Tue, 04 Nov 2025 23:44:46 +0000
-Message-ID: <458575.r3418991886@nixpkgs.nixlore.dev>
-In-Reply-To: <458575@nixpkgs.nixlore.dev>
-References: <458575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] neovim[-unwrapped]: 0.11.4 -> 0.11.5
+Date: Tue, 04 Nov 2025 23:44:54 +0000
+Message-ID: <458594.r3418992188@nixpkgs.nixlore.dev>
+In-Reply-To: <458594@nixpkgs.nixlore.dev>
+References: <458594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458575#pullrequestreview-3418991886
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458594#pullrequestreview-3418992188
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you so much!
-I had issues because of this before, this pull request fixes those issues
-
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
