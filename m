@@ -1,50 +1,34 @@
-From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] shadow: Run unit tests
+Subject: [PATCH 2/2] conglomerate: fix build with cmake4
 Date: Tue, 04 Nov 2025 00:01:27 +0000
-Message-ID: <458284.patch.8077c9f0b4ba@nixpkgs.nixlore.dev>
-In-Reply-To: <458284@nixpkgs.nixlore.dev>
-References: <458284@nixpkgs.nixlore.dev>
+Message-ID: <458285.patch.bf654e42bb63@nixpkgs.nixlore.dev>
+In-Reply-To: <458285@nixpkgs.nixlore.dev>
+References: <458285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458284/commits/8077c9f0b4bae51f91c45ad9aafb4b4e4747f442
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458285/commits/bf654e42bb635b6ceb605f6c9465d02aae08bf16
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shadow/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/co/conglomerate/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
-index dc31417b6a3e..96acc8a0efe3 100644
---- a/pkgs/by-name/sh/shadow/package.nix
-+++ b/pkgs/by-name/sh/shadow/package.nix
-@@ -19,6 +19,7 @@
-   libbsd,
-   withTcb ? lib.meta.availableOn stdenv.hostPlatform tcb,
-   tcb,
-+  cmocka,
- }:
- let
-   glibc' =
-@@ -108,6 +109,11 @@ stdenv.mkDerivation rec {
-     substituteInPlace lib/nscd.c --replace /usr/sbin/nscd ${glibc'.bin}/bin/nscd
-   '';
+diff --git a/pkgs/by-name/co/conglomerate/package.nix b/pkgs/by-name/co/conglomerate/package.nix
+index 5c4fc39a8ddc..a200d9fe49c9 100644
+--- a/pkgs/by-name/co/conglomerate/package.nix
++++ b/pkgs/by-name/co/conglomerate/package.nix
+@@ -47,6 +47,11 @@ stdenv.mkDerivation {
+     "-DBICPL_DIR=${bicpl}/lib"
+   ];
  
-+  doCheck = true;
-+  nativeCheckInputs = [
-+    cmocka
-+  ];
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 3.1)" "cmake_minimum_required(VERSION 3.10)"
++  '';
 +
-   postInstall = ''
-     # Move the su binary into the su package
-     mkdir -p $su/bin
-@@ -129,6 +135,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     shellPath = "/bin/nologin";
-+    # TODO: Run system tests: https://github.com/shadow-maint/shadow/blob/master/doc/contributions/tests.md#system-tests
-     tests = { inherit (nixosTests) shadow; };
-   };
- }
+   postFixup = ''
+     for p in $out/bin/*; do
+       wrapProgram $p --prefix PERL5LIB : $PERL5LIB --set PATH "${
