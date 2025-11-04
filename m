@@ -1,12 +1,12 @@
 From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tsx: remove uneeded files
-Date: Tue, 04 Nov 2025 13:37:43 +0000
-Message-ID: <458471.patch.eb559796d735@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] tsx: add update script
+Date: Tue, 04 Nov 2025 13:37:44 +0000
+Message-ID: <458471.patch.f1e3951caa29@nixpkgs.nixlore.dev>
 In-Reply-To: <458471@nixpkgs.nixlore.dev>
 References: <458471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458471/commits/eb559796d735cdf4c543bf2a070b9ff6d280890f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458471/commits/f1e3951caa29d6601e889c2adf66746a4fee4518
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ts/tsx/package.nix b/pkgs/by-name/ts/tsx/package.nix
-index 1d13a1098aa1..bada03964581 100644
+index bada03964581..81b39b5ea5f6 100644
 --- a/pkgs/by-name/ts/tsx/package.nix
 +++ b/pkgs/by-name/ts/tsx/package.nix
-@@ -64,6 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -7,6 +7,7 @@
+   pnpmConfigHook,
+   nodejs_22,
+   versionCheckHook,
++  nix-update-script,
+ }:
+ let
+   pnpm' = pnpm_10.override { nodejs = nodejs_22; };
+@@ -97,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
+   doInstallCheck = true;
+   versionCheckProgramArg = "--version";
  
-     pnpm run build
- 
-+    # remove unneeded files
-+    find dist -type f \( -name '*.cts' -or -name '*.mts' -or -name '*.ts' \) -delete
++  passthru.updateScript = nix-update-script { };
 +
-     # remove devDependencies that are only required to build
-     #  and package the typescript code
-     CI=true pnpm prune --prod
+   meta = {
+     description = "TypeScript Execute (tsx): The easiest way to run TypeScript in Node.js";
+     homepage = "https://tsx.is";
