@@ -1,57 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CONTRIBUTING: fix anchor to staging-nixos section
-Date: Tue, 04 Nov 2025 10:42:56 +0000
-Message-ID: <458419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CONTRIBUTING: fix anchor to staging-nixos section
+Date: Tue, 04 Nov 2025 10:42:57 +0000
+Message-ID: <458419.patch.19328430aa75@nixpkgs.nixlore.dev>
+In-Reply-To: <458419@nixpkgs.nixlore.dev>
+References: <458419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458419/commits/19328430aa759d19e7460a873189c0cd5a598b9b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #457786
-
-cc @jayman2000 @wolfgangwalther
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ CONTRIBUTING.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458419
-base-commit: 06bf41da75440d683ba1ae4d9bd55f33a4e42ee3
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index d7a59925f5b0..d86cafd010fb 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -430,7 +430,7 @@ gitGraph
+ 
+ Here's an overview of the different branches:
+ 
+-| branch | `master` | `staging-next` | `staging` | [`staging-nixos`](#test-driver-rebuild) |
++| branch | `master` | `staging-next` | `staging` | [`staging-nixos`][test-driver-rebuild] |
+ | --- | --- | --- | --- | --- |
+ | Used for development | ✔️ | ❌ | ✔️ | ✔️ |
+ | Built by Hydra | ✔️ | ✔️ | ❌ | ❌ |
+@@ -501,7 +501,7 @@ Please note that changes to the Linux kernel are an exception to this rule.
+ These PRs go to `staging-nixos`, see [the next section for more context](#changes-rebuilding-all-tests).
+ 
+ ### Changes rebuilding all NixOS tests
+-[test-driver-rebuild]: #changes-rebuilding-all-tests
++[test-driver-rebuild]: #changes-rebuilding-all-nixos-tests
+ 
+ Changes causing a rebuild of all NixOS tests get a special [`10.rebuild-nixos-tests`](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A10.rebuild-nixos-tests) label.
+ These changes pose a significant impact on the build infrastructure.
