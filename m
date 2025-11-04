@@ -1,15 +1,27 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "fmeef" <fmeef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.11.1 -> 10.11.2
-Date: Tue, 04 Nov 2025 08:59:03 +0000
-Message-ID: <458030.c3484710490@nixpkgs.nixlore.dev>
-In-Reply-To: <458030@nixpkgs.nixlore.dev>
-References: <458030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {libbladeRF,uhd}: fix darwin-aarch64 builds
+Date: Tue, 04 Nov 2025 09:01:00 +0000
+Message-ID: <457704.rc2489356076@nixpkgs.nixlore.dev>
+In-Reply-To: <457704.rc2488935087@nixpkgs.nixlore.dev>
+References: <457704@nixpkgs.nixlore.dev> <457704.rc2488935087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458030#issuecomment-3484710490
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457704#discussion_r2489356076
+X-GitHub-Login: fmeef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/uh/uhd/package.nix b/pkgs/by-name/uh/uhd/package.nix
+> @@ -32,13 +32,21 @@
+> [...]
+> +  llvmPackages_20,
+>  }:
+>  
+>  let
+>    inherit (lib) optionals cmakeBool;
+> +  mkDerivation =
+> +    (
+> +      if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then
+
+I opened an issue here https://github.com/EttusResearch/uhd/issues/881
