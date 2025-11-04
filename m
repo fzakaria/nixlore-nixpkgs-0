@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ipopt: cleanup
-Date: Tue, 04 Nov 2025 01:25:42 +0000
-Message-ID: <453929.merged.1762219542@nixpkgs.nixlore.dev>
-In-Reply-To: <453929@nixpkgs.nixlore.dev>
-References: <453929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsautocomplete: 0.79.2 -> 0.80.1
+Date: Tue, 04 Nov 2025 07:46:19 +0000
+Message-ID: <453941.c3484337018@nixpkgs.nixlore.dev>
+In-Reply-To: <453941@nixpkgs.nixlore.dev>
+References: <453941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453929
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453941#issuecomment-3484337018
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bf3dc0e92c1a85e3ff8439c08188faaea0a3ae2.
+@NixOS/nixpkgs-merge-bot merge
