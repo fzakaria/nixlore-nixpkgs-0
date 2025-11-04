@@ -1,81 +1,19 @@
-From: "mrtnvgr" <martynovegorOF@yandex.ru>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] distrho-ports: add build options
-Date: Tue, 04 Nov 2025 10:05:58 +0000
-Message-ID: <458405.patch.5049f48dfaea@nixpkgs.nixlore.dev>
-In-Reply-To: <458405@nixpkgs.nixlore.dev>
-References: <458405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wechat: 4.1.2.16-30516 -> 4.1.4.12-31227 for darwin
+Date: Tue, 04 Nov 2025 10:09:27 +0000
+Message-ID: <458402.r3415364962@nixpkgs.nixlore.dev>
+In-Reply-To: <458402@nixpkgs.nixlore.dev>
+References: <458402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458405/commits/5049f48dfaea924789d862b9de948ec08dff4924
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458402#pullrequestreview-3415364962
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/distrho-ports/package.nix | 38 ++++++++++++++++-------
- 1 file changed, 26 insertions(+), 12 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/di/distrho-ports/package.nix b/pkgs/by-name/di/distrho-ports/package.nix
-index 366b6960f415..186d87c3d0a6 100644
---- a/pkgs/by-name/di/distrho-ports/package.nix
-+++ b/pkgs/by-name/di/distrho-ports/package.nix
-@@ -16,12 +16,18 @@
- 
-   # empty means build all available plugins
-   plugins ? [ ],
-+
-+  buildVST3 ? true,
-+  buildLV2 ? true,
-+  buildVST2 ? true,
- }:
- 
- let
-   rpathLibs = [
-     fftwFloat
-   ];
-+
-+  mesonPlugins = lib.mesonOption "plugins" "[${lib.concatMapStringsSep "," (x: "\"${x}\"") plugins}]";
- in
- stdenv.mkDerivation {
-   pname = "distrho-ports";
-@@ -52,19 +58,27 @@ stdenv.mkDerivation {
- 
-   env.NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
- 
--  postFixup = lib.optionalString (lib.elem "vitalium" plugins || plugins == [ ]) ''
--    for file in \
--      $out/lib/lv2/vitalium.lv2/vitalium.so \
--      $out/lib/vst/vitalium.so \
--      $out/lib/vst3/vitalium.vst3/Contents/x86_64-linux/vitalium.so
--    do
--      patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}:$(patchelf --print-rpath $file)" $file
--    done
--  '';
-+  postFixup =
-+    let
-+      files = [
-+        (lib.optionalString buildLV2 "$out/lib/lv2/vitalium.lv2/vitalium.so")
-+        (lib.optionalString buildVST2 "$out/lib/vst/vitalium.so")
-+        (lib.optionalString buildVST3 "$out/lib/vst3/vitalium.vst3/Contents/x86_64-linux/vitalium.so")
-+      ];
-+    in
-+    lib.optionalString (lib.elem "vitalium" plugins || plugins == [ ]) ''
-+      for file in ${lib.concatMapStringsSep " \\\n" (x: "${x}") files}
-+      do
-+        patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}:$(patchelf --print-rpath $file)" $file
-+      done
-+    '';
- 
--  mesonFlags = lib.optional (plugins != [ ]) (
--    lib.mesonOption "plugins" "[${lib.concatMapStringsSep "," (x: "\"${x}\"") plugins}]"
--  );
-+  mesonFlags = [
-+    (lib.mesonBool "build-lv2" buildLV2)
-+    (lib.mesonBool "build-vst2" buildVST2)
-+    (lib.mesonBool "build-vst3" buildVST3)
-+  ]
-+  ++ lib.optional (plugins != [ ]) mesonPlugins;
- 
-   meta = {
-     homepage = "http://distrho.sourceforge.net/ports";
+Tested on aarch64-darwin.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
