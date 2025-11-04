@@ -1,31 +1,49 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-motd: add liberodark to maintainers
-Date: Tue, 04 Nov 2025 10:40:50 +0000
-Message-ID: <458417.patch.08fcd6deeea9@nixpkgs.nixlore.dev>
-In-Reply-To: <458417@nixpkgs.nixlore.dev>
-References: <458417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-periphery: 2.4.3 -> 2.5.0
+Date: Tue, 04 Nov 2025 10:41:46 +0000
+Message-ID: <458407.c3485244267@nixpkgs.nixlore.dev>
+In-Reply-To: <458407@nixpkgs.nixlore.dev>
+References: <458407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458417/commits/08fcd6deeea9a7f08b2c3931d909db46986df5bc
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458407#issuecomment-3485244267
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-motd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rust-motd/package.nix b/pkgs/by-name/ru/rust-motd/package.nix
-index e043af16e495..9f7f172fec33 100644
---- a/pkgs/by-name/ru/rust-motd/package.nix
-+++ b/pkgs/by-name/ru/rust-motd/package.nix
-@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/rust-motd/rust-motd";
-     changelog = "https://github.com/rust-motd/rust-motd/releases/tag/v${version}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ liberodark ];
-     mainProgram = "rust-motd";
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458407`
+Commit: [`5111eb966432b3a7b5f596eeb7b4384f591bfc7d`](https://github.com/NixOS/nixpkgs/commit/5111eb966432b3a7b5f596eeb7b4384f591bfc7d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5111eb966432b3a7b5f596eeb7b4384f591bfc7d..pull/458407/head))
+Merge: [`b0182bf5711610ad9555e0c2441571f653c71fdc`](https://github.com/NixOS/nixpkgs/commit/b0182bf5711610ad9555e0c2441571f653c71fdc)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19065727490
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- c-periphery
+- c-periphery.dev
+- c-periphery.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- c-periphery
+- c-periphery.dev
+- c-periphery.lib
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
