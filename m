@@ -1,27 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: fix versioning
-Date: Tue, 04 Nov 2025 20:58:42 +0000
-Message-ID: <458287.rc2492030487@nixpkgs.nixlore.dev>
-In-Reply-To: <458287.rc2491834517@nixpkgs.nixlore.dev>
-References: <458287@nixpkgs.nixlore.dev> <458287.rc2491834517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokio-console: 0.1.13 -> 0.1.14
+Date: Tue, 04 Nov 2025 21:00:52 +0000
+Message-ID: <458296.r3418619446@nixpkgs.nixlore.dev>
+In-Reply-To: <458296@nixpkgs.nixlore.dev>
+References: <458296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458287#discussion_r2492030487
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458296#pullrequestreview-3418619446
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
-> @@ -176,9 +207,11 @@ llvmStdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -    updateScript = nix-update-script {
-> -      extraArgs = nixUpdateExtraArgs;
-> -    };
-> +    updateScript = [
-> +      ./update.sh
-> +
-> +      (if lts then ./lts.nix else ./package.nix)
+Approved.
 
-OTOH it seems to work file as is, it might break in the future, but doesn't matter right now
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
