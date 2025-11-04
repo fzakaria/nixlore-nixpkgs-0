@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.49.0 -> 2.50.0
-Date: Tue, 04 Nov 2025 21:21:14 +0000
-Message-ID: <458415.r3418674559@nixpkgs.nixlore.dev>
-In-Reply-To: <458415@nixpkgs.nixlore.dev>
-References: <458415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nominatim: 5.1.0 -> 5.2.0
+Date: Tue, 04 Nov 2025 21:24:03 +0000
+Message-ID: <458062.rc2492086814@nixpkgs.nixlore.dev>
+In-Reply-To: <458062.rc2490085089@nixpkgs.nixlore.dev>
+References: <458062@nixpkgs.nixlore.dev> <458062.rc2490085089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458415#pullrequestreview-3418674559
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458062#discussion_r2492086814
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/no/nominatim/package.nix b/pkgs/by-name/no/nominatim/package.nix
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Thanks.
