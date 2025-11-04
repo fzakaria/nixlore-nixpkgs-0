@@ -1,35 +1,19 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.17.6 -> 6.17.7
-Date: Tue, 04 Nov 2025 05:56:17 +0000
-Message-ID: <458350.patch.335d354e71a5@nixpkgs.nixlore.dev>
-In-Reply-To: <458350@nixpkgs.nixlore.dev>
-References: <458350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.0.166 -> 0.0.169
+Date: Tue, 04 Nov 2025 06:01:47 +0000
+Message-ID: <458100.r3414183876@nixpkgs.nixlore.dev>
+In-Reply-To: <458100@nixpkgs.nixlore.dev>
+References: <458100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458350/commits/335d354e71a5f82ecc22fd5ea87b9c5b01a24a6b
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458100#pullrequestreview-3414183876
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.17/ChangeLog-6.17.7-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.17.6-xanmod1..6.17.7-xanmod1?from_project_id=51590166
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 4f54d409ef74..31efe591f324 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "6.17.6";
--      hash = "sha256-SGaM42dN+pl0GAQRDmCR6QB0ET1loqfFwC7kUxTXEjw=";
-+      version = "6.17.7";
-+      hash = "sha256-MEAKPUcUmWJCvEf5DNG8JA4jJfQtitMVv/Fc/KNEz2Y=";
-     };
-   };
- 
+Built on my machine and ran on some markdown files, all working :)
+
+Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
