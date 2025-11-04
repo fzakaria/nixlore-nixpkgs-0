@@ -1,16 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freecad: dependencies cleanup
-Date: Tue, 04 Nov 2025 08:31:43 +0000
-Message-ID: <451074.c3484562282@nixpkgs.nixlore.dev>
-In-Reply-To: <451074@nixpkgs.nixlore.dev>
-References: <451074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs: Disable in-tree module.
+Date: Tue, 04 Nov 2025 10:23:38 +0000
+Message-ID: <451474.c3485138661@nixpkgs.nixlore.dev>
+In-Reply-To: <451474@nixpkgs.nixlore.dev>
+References: <451474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451074#issuecomment-3484562282
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451474#issuecomment-3485138661
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay i'll just merge and consider the netgen changes in a seperate PR.
-Doing one last build before that.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/bcachefs-with-future-kernel-versions/71713/3
