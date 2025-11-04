@@ -1,43 +1,118 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_40/52]_libpanel:_1.10.2_=E2=86=92_1.10.3?=
-Date: Tue, 04 Nov 2025 02:56:38 +0000
-Message-ID: <458325.patch.141dd8dcaeb6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_41/52]_python3.pkgs.pyatspi:_2.46.1_=E2=86=92_2.58.0?=
+Date: Tue, 04 Nov 2025 02:56:39 +0000
+Message-ID: <458325.patch.5b7feb5518db@nixpkgs.nixlore.dev>
 In-Reply-To: <458325@nixpkgs.nixlore.dev>
 References: <458325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/141dd8dcaeb6833deae29f8488c2ef0ebb8ad028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/5b7feb5518db2b3728962c59405241473d80b12d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libpanel/-/compare/1.10.2...1.10.3
+https://gitlab.gnome.org/GNOME/pyatspi2/-/compare/PYATSPI_2_46_1...2.58.0
+
+Was ported to Meson.
+
+Also clean up, and fix license:
+
+- Library is LGPL-2.0-only.
+- Examples are LGPL-2.1-or-later.
+- Some tests are LGPL-2.0-or-later, some are GPL-2.0-or-later, and some are PSF-2.0.
 
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/li/libpanel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyatspi/default.nix        | 34 +++++++++----------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 2 files changed, 17 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/li/libpanel/package.nix b/pkgs/by-name/li/libpanel/package.nix
-index 933bdd7a3a1f..9cf2460f3f25 100644
---- a/pkgs/by-name/li/libpanel/package.nix
-+++ b/pkgs/by-name/li/libpanel/package.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/pyatspi/default.nix b/pkgs/development/python-modules/pyatspi/default.nix
+index df80e01731ee..9e69b571c7fd 100644
+--- a/pkgs/development/python-modules/pyatspi/default.nix
++++ b/pkgs/development/python-modules/pyatspi/default.nix
+@@ -1,54 +1,52 @@
+ {
+   lib,
+   fetchurl,
++  meson,
++  ninja,
+   pkg-config,
+   buildPythonPackage,
+   isPy3k,
+   at-spi2-core,
+   pygobject3,
+   gnome,
+-  python,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpanel";
--  version = "1.10.2";
-+  version = "1.10.3";
- 
-   outputs = [
-     "out"
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+ buildPythonPackage rec {
+   pname = "pyatspi";
+-  version = "2.46.1";
+-  format = "other";
++  version = "2.58.0";
++
++  pyproject = false;
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libpanel/${lib.versions.majorMinor finalAttrs.version}/libpanel-${finalAttrs.version}.tar.xz";
--    hash = "sha256-zBLo4Q8eSXe9Eq0/+u3NUqwXY0i0r2/l2mhrljJb/gE=";
-+    hash = "sha256-QqAbr4uURA8ZTqg0KyRL1pkt+wJMoxYMlHf/SY7DorY=";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "+R9qV0NOnAfRPVxL+BndeOjuYFqsKuRdjGTCgRT7BBs=";
++    url = "mirror://gnome/sources/pyatspi/${lib.versions.majorMinor version}/pyatspi-${version}.tar.xz";
++    sha256 = "6dKQ1TzH4wZtly/RilDuiF77i+CqJSYvGe9/iE/qDv8=";
    };
  
-   strictDeps = true;
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
+ 
+   buildInputs = [
+     at-spi2-core
+     pygobject3
+   ];
+ 
+-  configureFlags = [ "PYTHON=${python.pythonOnBuildForHost.interpreter}" ];
+-
+-  postPatch = ''
+-    # useless python existence check for us
+-    substituteInPlace configure \
+-      --replace '&& ! which' '&& false'
+-  '';
+-
+   disabled = !isPy3k;
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
+-      attrPath = "python3.pkgs.${pname}";
++      packageName = "pyatspi";
++      attrPath = "python3.pkgs.pyatspi";
+       versionPolicy = "odd-unstable";
+     };
+   };
+ 
+   meta = with lib; {
+     description = "Python client bindings for D-Bus AT-SPI";
+-    homepage = "https://wiki.linuxfoundation.org/accessibility/d-bus";
+-    license = licenses.gpl2;
++    homepage = "https://gitlab.gnome.org/GNOME/pyatspi2";
++    license = licenses.lgpl2Only;
+     maintainers = with maintainers; [ jtojnar ];
+     platforms = with platforms; unix;
+   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4a18977fe4ac..3a8a74599032 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12745,7 +12745,7 @@ self: super: with self; {
+ 
+   pyatome = callPackage ../development/python-modules/pyatome { };
+ 
+-  pyatspi = callPackage ../development/python-modules/pyatspi { };
++  pyatspi = callPackage ../development/python-modules/pyatspi { inherit (pkgs.buildPackages) meson; };
+ 
+   pyatv = callPackage ../development/python-modules/pyatv { };
+ 
