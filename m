@@ -1,21 +1,28 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: build offline documentation
-Date: Tue, 04 Nov 2025 13:55:12 +0000
-Message-ID: <458103.c3486126457@nixpkgs.nixlore.dev>
-In-Reply-To: <458103@nixpkgs.nixlore.dev>
-References: <458103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnunet: 0.25.1 -> 0.25.2
+Date: Tue, 04 Nov 2025 13:55:38 +0000
+Message-ID: <458261.c3486128550@nixpkgs.nixlore.dev>
+In-Reply-To: <458261@nixpkgs.nixlore.dev>
+References: <458261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458103#issuecomment-3486126457
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458261#issuecomment-3486128550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do you need web server, if you can use these html files directly?
+@eljamm wants to merge this PR.
 
-```
-$BROWSER ~/.nix-profile/share/doc/helix-*/index.html
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
 
-And this is not silly, this is how documentation is bundled by [other distributions](https://packages.debian.org/sid/all/ncurses-doc/filelist). Debian Developer Emeritus here.
+:heavy_check_mark: Enabled Auto Merge (#306934)
