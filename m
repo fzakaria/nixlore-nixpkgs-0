@@ -1,38 +1,57 @@
-From: "Ngoc Nguyen" <baongoc124@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-language-server: fix build failure
-Date: Tue, 04 Nov 2025 10:41:48 +0000
-Message-ID: <458418.patch.6a3480b06be2@nixpkgs.nixlore.dev>
-In-Reply-To: <458418@nixpkgs.nixlore.dev>
-References: <458418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CONTRIBUTING: fix anchor to staging-nixos section
+Date: Tue, 04 Nov 2025 10:42:56 +0000
+Message-ID: <458419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458418/commits/6a3480b06be224cc4ac561b04c0bb36a93eaf085
-X-GitHub-Login: baongoc124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458419
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docker-language-server/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Closes #457786
 
-diff --git a/pkgs/by-name/do/docker-language-server/package.nix b/pkgs/by-name/do/docker-language-server/package.nix
-index 06d64fb121dd..6c88af2649f5 100644
---- a/pkgs/by-name/do/docker-language-server/package.nix
-+++ b/pkgs/by-name/do/docker-language-server/package.nix
-@@ -26,8 +26,13 @@ buildGoModule rec {
- 
-   checkPhase = ''
-     runHook preCheck
--    gotestsum -- $(go list ./... | grep -vE "e2e-tests|/buildkit$|/scout$") -timeout 30s -skip "TestCollectDiagnostics"
--    go test $(go list ./... | grep e2e-tests) -timeout 120s -skip "TestPublishDiagnostics|TestHover"
-+
-+    # disable some tests because of sandbox
-+    excludedPackages="e2e-tests|/buildkit$|/scout$"
-+    packages=$(go list ./... | grep -vE "$excludedPackages")
-+    gotestsum -- $packages -timeout 30s -skip "TestCollectDiagnostics|TestCompletion_ImageTags|TestInlayHint"
-+    go test ./e2e-tests/... -timeout 120s -skip "TestPublishDiagnostics|TestHover"
-+
-     runHook postCheck
-   '';
- 
+cc @jayman2000 @wolfgangwalther
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458419
+base-commit: 06bf41da75440d683ba1ae4d9bd55f33a4e42ee3
