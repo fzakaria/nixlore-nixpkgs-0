@@ -1,27 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torf: disable broken tests
-Date: Tue, 04 Nov 2025 10:56:33 +0000
-Message-ID: <457952.c3485318646@nixpkgs.nixlore.dev>
-In-Reply-To: <457952@nixpkgs.nixlore.dev>
-References: <457952@nixpkgs.nixlore.dev>
+Subject: Re: Broken `staging-nixos` anchor link in `CONTRIBUTING.md`
+Date: Tue, 04 Nov 2025 11:20:57 +0000
+Message-ID: <457786.closed.1762255257@nixpkgs.nixlore.dev>
+In-Reply-To: <457786@nixpkgs.nixlore.dev>
+References: <457786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457952#issuecomment-3485318646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457786
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Closed.
