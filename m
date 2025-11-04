@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "somasis" <somasis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: fix non-deterministic builds on darwin
-Date: Tue, 04 Nov 2025 04:26:41 +0000
-Message-ID: <458002.rc2488604311@nixpkgs.nixlore.dev>
-In-Reply-To: <458002.patch.aef812c6e38f@nixpkgs.nixlore.dev>
-References: <458002@nixpkgs.nixlore.dev> <458002.patch.aef812c6e38f@nixpkgs.nixlore.dev>
+Subject: Re: nixos/stage-1: failed to boot system with zfs root
+Date: Tue, 04 Nov 2025 04:26:50 +0000
+Message-ID: <457782.c3483700856@nixpkgs.nixlore.dev>
+In-Reply-To: <457782@nixpkgs.nixlore.dev>
+References: <457782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458002#discussion_r2488604311
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457782#issuecomment-3483700856
+X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/borgbackup/package.nix b/pkgs/by-name/bo/borgbackup/package.nix
-> @@ -120,6 +120,10 @@ python.pkgs.buildPythonApplication rec {
->      "test_get_keys_dir"
->      "test_get_security_dir"
->      "test_get_config_dir"
-> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-
-```suggestion
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-```
+I also just ran into this (with the systemd based initrd). It seems to be related to some degree to ZFS datasets being marked with `mountpoint=legacy` or not. I had to change my datasets to use `mountpoint=legacy` to get it to boot successfully. I used to `boot.zfs.extraPools` for importing my root pool, perhaps that's related...
