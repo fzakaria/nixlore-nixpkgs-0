@@ -1,57 +1,31 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "Stefan Tatschner" <stefan@rumpelsepp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/writefreely: add support for email smtp password + minor fixes
-Date: Tue, 04 Nov 2025 14:12:25 +0000
-Message-ID: <458481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] writefreely: Remove faulty backslash in script
+Date: Tue, 04 Nov 2025 14:12:26 +0000
+Message-ID: <458481.patch.c1c241dffd7a@nixpkgs.nixlore.dev>
+In-Reply-To: <458481@nixpkgs.nixlore.dev>
+References: <458481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458481/commits/c1c241dffd7a4a6a301b431d72d61feab68f472a
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To allow sending blog post to email subscribers.
-
-Also include fixes from #232416.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/writefreely.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458481
-base-commit: d42f6ed0d61c4de3f06202542b0f69b2bcaa5b85
+diff --git a/nixos/modules/services/web-apps/writefreely.nix b/nixos/modules/services/web-apps/writefreely.nix
+index b2969ed1bcfa..f1571d0e0d5f 100644
+--- a/nixos/modules/services/web-apps/writefreely.nix
++++ b/nixos/modules/services/web-apps/writefreely.nix
+@@ -124,7 +124,7 @@ let
+           --silent \
+           --raw \
+           --skip-column-names \
+-          --execute "$1" \
++          --execute "$1"
+         )
+ 
+         echo $result
