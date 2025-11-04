@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seqtk: 1.4 -> 1.5
-Date: Mon, 03 Nov 2025 22:53:22 +0000
-Message-ID: <446516.merged.1762210402@nixpkgs.nixlore.dev>
-In-Reply-To: <446516@nixpkgs.nixlore.dev>
-References: <446516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpp: add config option to enable SKB-only AF-XDP interfaces
+Date: Tue, 04 Nov 2025 01:58:07 +0000
+Message-ID: <446546.c3483381418@nixpkgs.nixlore.dev>
+In-Reply-To: <446546@nixpkgs.nixlore.dev>
+References: <446546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446516
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446546#issuecomment-3483381418
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a547d56080812307cc262b17cb5ee3e76616d7.
+Superseded by #458315
