@@ -1,57 +1,62 @@
 From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libzim: 9.3.0 -> 9.4.0
-Date: Tue, 04 Nov 2025 17:14:59 +0000
-Message-ID: <458528.patch.9a0ca1f1ed84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libkiwix: 14.0.0 -> 14.1.0
+Date: Tue, 04 Nov 2025 17:15:00 +0000
+Message-ID: <458528.patch.530d9a87ee2c@nixpkgs.nixlore.dev>
 In-Reply-To: <458528@nixpkgs.nixlore.dev>
 References: <458528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458528/commits/9a0ca1f1ed84c7841581730f79cc2c8aabea1d00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458528/commits/530d9a87ee2c4f07e00aaa093991f3d4dd4ca70f
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libzim/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/applications/misc/kiwix/lib.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/li/libzim/package.nix b/pkgs/by-name/li/libzim/package.nix
-index c6a208815cfd..e400c968a1ea 100644
---- a/pkgs/by-name/li/libzim/package.nix
-+++ b/pkgs/by-name/li/libzim/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   icu,
-   meson,
-   ninja,
-@@ -15,24 +14,15 @@
+diff --git a/pkgs/applications/misc/kiwix/lib.nix b/pkgs/applications/misc/kiwix/lib.nix
+index 93381ecce06b..24c1ccd06b7d 100644
+--- a/pkgs/applications/misc/kiwix/lib.nix
++++ b/pkgs/applications/misc/kiwix/lib.nix
+@@ -19,13 +19,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "libzim";
--  version = "9.3.0";
-+  version = "9.4.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libkiwix";
+-  version = "14.0.0";
++  version = "14.1.0";
  
    src = fetchFromGitHub {
-     owner = "openzim";
-     repo = "libzim";
-     tag = version;
--    hash = "sha256-DZiFeZ2ry3JpXDs3mvf0q7diwhkjQ2730KQkDQPbgcY=";
-+    hash = "sha256-BRW6z+ugHQNsiPa7Ay7XSYsKV38fTCOwmCm0EbsLoxA=";
+     owner = "kiwix";
+     repo = "libkiwix";
+     rev = finalAttrs.version;
+-    hash = "sha256-QP23ZS0FJsMVtnWOofywaAPIU0GJ2L+hLP/x0LXMKiU=";
++    hash = "sha256-/JR8TQPFwJUsWDHq0gsTazdd933LQ9ciGKtb7mKAQb8=";
    };
  
--  patches = [
--    # Upstream patch for ICU76 compatibility.
--    # https://github.com/openzim/libzim/pull/936
--    (fetchpatch {
--      url = "https://github.com/openzim/libzim/commit/4a42b3c6971c9534b104f48f6d13db8630a97d2f.patch";
--      hash = "sha256-FjaGZ2bI1ROLg3rvWIGLbVoImGr51MbWjbBj+lGj1rs=";
--    })
--  ];
--
    nativeBuildInputs = [
-     ninja
-     meson
+@@ -56,9 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs scripts
+-    substituteInPlace meson.build \
+-        --replace-fail "libicu_dep = dependency('icu-i18n', static:static_deps)" \
+-                       "libicu_dep = [dependency('icu-i18n', static:static_deps), dependency('icu-uc', static:static_deps)]"
++    # These tests use network access and cannot be run
++    substituteInPlace test/meson.build \
++        --replace-fail "'server'," "" \
++        --replace-fail "'library_server'," "" \
++        --replace-fail "'server_search'" ""
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -68,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://kiwix.org";
+     changelog = "https://github.com/kiwix/libkiwix/releases/tag/${finalAttrs.version}";
+     license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+     maintainers = with maintainers; [ colinsane ];
+   };
+ })
