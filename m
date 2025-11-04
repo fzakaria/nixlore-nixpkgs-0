@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tesla-fleet-api: 1.2.4 -> 1.2.5
-Date: Tue, 04 Nov 2025 23:10:13 +0000
-Message-ID: <458637.merged.1762297813@nixpkgs.nixlore.dev>
-In-Reply-To: <458637@nixpkgs.nixlore.dev>
-References: <458637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.82.1 -> 2.83.0
+Date: Tue, 04 Nov 2025 23:10:23 +0000
+Message-ID: <458615.c3488328938@nixpkgs.nixlore.dev>
+In-Reply-To: <458615@nixpkgs.nixlore.dev>
+References: <458615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458637
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458615#issuecomment-3488328938
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1a5319e02f27ee588d15f0f2cd0d9b07b1a2a8d.
+> This pr broke CI
+
+That's unlikely, you'll need to elaborate.
