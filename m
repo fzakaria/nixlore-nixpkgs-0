@@ -1,60 +1,38 @@
-From: "cybardev" <50134239+cybardev@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: 0.34.0 -> 0.43.1
-Date: Tue, 04 Nov 2025 18:11:10 +0000
-Message-ID: <458544.patch.733d193c29cc@nixpkgs.nixlore.dev>
-In-Reply-To: <458544@nixpkgs.nixlore.dev>
-References: <458544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 142.0.7444.59-1 -> 142.0.7444.59-2
+Date: Tue, 04 Nov 2025 18:12:12 +0000
+Message-ID: <458484.r3418047754@nixpkgs.nixlore.dev>
+In-Reply-To: <458484@nixpkgs.nixlore.dev>
+References: <458484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458544/commits/733d193c29ccb32d4ba2f9b1e244781e1ced1225
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458484#pullrequestreview-3418047754
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index f4e731a685f0..41c354c1b52b 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -8,23 +8,34 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "0.34.0";
-+  version = "0.43.1";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-HPPDsvWEFfh/GNMUPiVjQr28YBBs2DACBGM3cxo5Nx4=";
-+    hash = "sha256-KVeuDK5f0VIMnhAMJvGMJ08tHOuuIBDPrTqO1YjsHXI=";
-   };
- 
-   buildAndTestSubdir = "pyrefly";
--  cargoHash = "sha256-46kcoBG/PWwf8VdlvLNzEhfYRTmmKi/uTjwFkl7Wozg=";
-+  cargoHash = "sha256-Cc3bLBP9SxMbXQmJJVIfItOzy0iUkxLMgk4fbzNP1yw=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
-+  # redirect tests writing to /tmp
-+  preCheck = ''
-+    export TMPDIR=$(mktemp -d)
-+  '';
-+
-+  checkFlags = [
-+    # FIX: tracking on https://github.com/facebook/pyrefly/issues/1667
-+    "--skip=test::lsp::lsp_interaction::configuration::test_pythonpath_change"
-+    "--skip=test::lsp::lsp_interaction::configuration::test_workspace_pythonpath_ignored_when_set_in_config_file"
-+  ];
-+
-   # requires unstable rust features
-   env.RUSTC_BOOTSTRAP = 1;
- 
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/w0s1kv6988ghq71namv8vys7iq2p52x2-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458484`
+Commit: `30eb2e74dbc2f31631ce7ddd7d3fed9e15a09a49`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
