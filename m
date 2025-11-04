@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] getdp: 3.6.0 -> 3.6.0-unstable-2025-10-25, gmsh: 4.14.0 -> 4.15.0, adopt
-Date: Tue, 04 Nov 2025 23:42:07 +0000
-Message-ID: <458308.c3488407314@nixpkgs.nixlore.dev>
-In-Reply-To: <458308@nixpkgs.nixlore.dev>
-References: <458308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.augment.vscode-augment: 0.613.0 -> 0.627.0
+Date: Tue, 04 Nov 2025 23:48:35 +0000
+Message-ID: <458387.c3488445617@nixpkgs.nixlore.dev>
+In-Reply-To: <458387@nixpkgs.nixlore.dev>
+References: <458387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458308#issuecomment-3488407314
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458387#issuecomment-3488445617
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw i was looking through cmake fixes this evening already and would have accepted this PR and merged it after some basic testing. `getdp` is a leaf package that has been broken for a bit without anyone (other than iedame now) actually caring. The fallout even if i had overlooked some use case would have been small, the changes done reasonable. But alas i won't force a reopen+merge after this, doesn't feel right. The consideration might have been different if people were significantly relying on this, but i can't see that.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6035
