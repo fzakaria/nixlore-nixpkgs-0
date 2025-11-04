@@ -1,50 +1,109 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ci/github-script/merge: improve merge operation and error messages
-Date: Tue, 04 Nov 2025 10:28:34 +0000
-Message-ID: <458412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ci/github-script/merge: switch order of merge operations
+Date: Tue, 04 Nov 2025 10:28:35 +0000
+Message-ID: <458412.patch.747d9e2d348b@nixpkgs.nixlore.dev>
+In-Reply-To: <458412@nixpkgs.nixlore.dev>
+References: <458412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458412/commits/747d9e2d348b154162b76b4fc24f10f02ad9e55e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We previously used auto-merge first and then enqueued explicitly on the assumption that auto-merge would fail if the PR was actually in mergeable state already. This turned out to be false.
+We previously used auto-merge first and then enqueued explicitly on the
+assumption that auto-merge would fail if the PR was actually in
+mergeable state already. This turned out to be false.
 
-Instead, we currently face the problem of auto-merge sometimes getting stuck. This seems to happen when, at the time of enabling auto-merge, the required status checks already passed and the PR would be ready to go - but sometimes GitHub doesn't do it. This *can* be unblocked by approving the PR again, which seems to run the internal "let's check whether we can merge this" procedures on the GitHub side again.
+Instead, we currently face the problem of auto-merge sometimes getting
+stuck. This seems to happen when, at the time of enabling auto-merge,
+the required status checks already passed and the PR would be ready to
+go - but sometimes GitHub doesn't do it. This *can* be unblocked by
+approving the PR again, which seems to run the internal "let's check
+whether we can merge this" procedures on the GitHub side again.
 
-However, we can probably also solve this by just explicitly trying to enqueue the PR first - and only if that fails, fall back to auto-merge. I previously argued against that, based on a potential race condition, in which a PR could become ready to merge between these two requests - at which point the auto-merge operation would fail, if the original assumption was true. But since we don't observe this, we might as well switch.
-
+However, we can probably also solve this by just explicitly trying to
+enqueue the PR first - and only if that fails, fall back to auto-merge.
+I previously argued against that, based on a potential race condition,
+in which a PR could become ready to merge between these two requests -
+at which point the auto-merge operation would fail, if the original
+assumption was true. But since we don't observe this, we might as well
+switch.
 ---
+ ci/github-script/merge.js | 42 ++++++++++++++++++---------------------
+ 1 file changed, 19 insertions(+), 23 deletions(-)
 
-When a user tries to merge a PR, but is not allowed to, it is helpful to explicitly list the users who *are* allowed. This helps explaining *why* the merge-eligible label was set.
-
-I objected to this proposal before, because it would incur too many API requests. But after we have restructured the checklist, this is not actually true anymore - we can now sensibly run this only when a comment is posted and not whenever we check a PR for eligibility.
-
-## Things done
-
-- [x] Tested locally.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458412
-base-commit: 91d7dd8a815c710c3c63e35994ccb2ec1b9e918b
+diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+index 5f536579f22c..3ebc86d616c2 100644
+--- a/ci/github-script/merge.js
++++ b/ci/github-script/merge.js
+@@ -184,49 +184,45 @@ async function handleMerge({
+       return 'Merge completed (dry)'
+     }
+ 
+-    // Using GraphQL's enablePullRequestAutoMerge mutation instead of the REST
+-    // /merge endpoint, because the latter doesn't work with Merge Queues.
+-    // This mutation works both with and without Merge Queues.
+-    // It doesn't work when there are no required status checks for the target branch.
+-    // All development branches have these enabled, so this is a non-issue.
++    // Using GraphQL mutations instead of the REST /merge endpoint, because the latter
++    // doesn't work with Merge Queues. We now have merge queues enabled on all development
++    // branches, so we don't need a fallback for regular merges.
+     try {
+-      await github.graphql(
++      const resp = await github.graphql(
+         `mutation($node_id: ID!, $sha: GitObjectID) {
+-          enablePullRequestAutoMerge(input: {
++          enqueuePullRequest(input: {
+             expectedHeadOid: $sha,
+             pullRequestId: $node_id
+           })
+-          { clientMutationId }
++          {
++            clientMutationId,
++            mergeQueueEntry { mergeQueue { url } }
++          }
+         }`,
+         { node_id: pull_request.node_id, sha: pull_request.head.sha },
+       )
+-      return 'Enabled Auto Merge'
++      return `[Queued](${resp.enqueuePullRequest.mergeQueueEntry.mergeQueue.url}) for merge`
+     } catch (e) {
+-      log('Auto Merge failed', e.response.errors[0].message)
++      log('Enqueing failed', e.response.errors[0].message)
+     }
+ 
+-    // TODO: Observe whether the below is true and whether manual enqueue is actually needed.
+-    // Auto-merge doesn't work if the target branch has already run all CI, in which
+-    // case the PR must be enqueued explicitly.
+-    // We now have merge queues enabled on all development branches, thus don't need a
+-    // fallback after this.
++    // If required status checks are not satisfied, yet, the above will fail. In this case
++    // we can enable auto-merge. We could also only use auto-merge, but this often gets
++    // stuck for no apparent reason.
+     try {
+-      const resp = await github.graphql(
++      await github.graphql(
+         `mutation($node_id: ID!, $sha: GitObjectID) {
+-          enqueuePullRequest(input: {
++          enablePullRequestAutoMerge(input: {
+             expectedHeadOid: $sha,
+             pullRequestId: $node_id
+           })
+-          {
+-            clientMutationId,
+-            mergeQueueEntry { mergeQueue { url } }
+-          }
++          { clientMutationId }
+         }`,
+         { node_id: pull_request.node_id, sha: pull_request.head.sha },
+       )
+-      return `[Queued](${resp.enqueuePullRequest.mergeQueueEntry.mergeQueue.url}) for merge`
++      return 'Enabled Auto Merge'
+     } catch (e) {
+-      log('Enqueing failed', e.response.errors[0].message)
++      log('Auto Merge failed', e.response.errors[0].message)
+       throw new Error(e.response.errors[0].message)
+     }
+   }
