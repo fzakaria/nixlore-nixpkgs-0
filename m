@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] python3Packages.azure-mgmt-containerservice: 39.1.0 -> 40.0.0
-Date: Tue, 04 Nov 2025 11:25:16 +0000
-Message-ID: <458431.patch.75234888370d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] python3Packages.azure-mgmt-recoveryservices: 3.1.0 -> 4.0.0
+Date: Tue, 04 Nov 2025 11:25:17 +0000
+Message-ID: <458431.patch.ef387cc5869f@nixpkgs.nixlore.dev>
 In-Reply-To: <458431@nixpkgs.nixlore.dev>
 References: <458431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458431/commits/75234888370dace0aea4246b0f0ba089c63a0a78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458431/commits/ef387cc5869f132aace56045bc944c472c70ab71
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,51 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../azure-mgmt-containerservice/default.nix        | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/azure-mgmt-recoveryservices/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index eab2e2e88e4e..0eb74f090d02 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-@@ -1,33 +1,33 @@
- {
-   lib,
--  azure-common,
-   azure-mgmt-core,
-   buildPythonPackage,
-   fetchPypi,
--  isodate,
-+  msrest,
-+  typing-extensions,
-   pythonOlder,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix b/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix
+index 3f35b8157375..50f89268f30f 100644
+--- a/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-containerservice";
--  version = "39.1.0";
-+  version = "40.0.0";
+   pname = "azure-mgmt-recoveryservices";
+-  version = "3.1.0";
++  version = "4.0.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
+   disabled = pythonOlder "3.11";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "azure_mgmt_containerservice";
+     pname = "azure_mgmt_recoveryservices";
      inherit version;
--    hash = "sha256-bww/5E6Tfo79C2A3vhAjkjWZpSzle4EeMFbYC3+XONA=";
-+    hash = "sha256-bFKgzV1VUg7wKOqQtyvY0TKPgNDOaXQ072HFBoYmr28=";
+-    hash = "sha256-fy25hAFwjPFFMi9QvEkcr3lnvsSvO/ewmEufB9MJJoc=";
++    hash = "sha256-oUKc/Sg6nJlQrBU0gvqcl0Fkb9INqKqcPIHnJceMXJ8=";
    };
  
    build-system = [ setuptools ];
- 
-   dependencies = [
--    azure-common
-+    msrest
-     azure-mgmt-core
--    isodate
-+    typing-extensions
-   ];
- 
-   # has no tests
