@@ -1,10 +1,12 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.lomiri-music-app: Fix OCR
-Date: Tue, 04 Nov 2025 13:22:42 +0000
-Message-ID: <458468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.lomiri-music-app: Fix OCR
+Date: Tue, 04 Nov 2025 13:22:43 +0000
+Message-ID: <458468.patch.089ac45d3232@nixpkgs.nixlore.dev>
+In-Reply-To: <458468@nixpkgs.nixlore.dev>
+References: <458468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458468/commits/089ac45d3232de6299651806196e8690e87b97c6
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,49 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 - Stopped finding the Tracks option in the pop-up menu. Just click where it should be, look for the new menu title afterwards.
 - Stopped finding the small listing of the song title. Move the check to the very end, when the song is already opened in the player interface.
-
-Haven't checked if OCR issues also exists on stable, backporting just in case (also less diff from master)
-
-https://github.com/NixOS/nixpkgs/pull/453236#issuecomment-3483292757
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/lomiri-music-app.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458468
-base-commit: 32ac3bd1104493f70a7ad3449abfc4723a1313f3
+diff --git a/nixos/tests/lomiri-music-app.nix b/nixos/tests/lomiri-music-app.nix
+index 7424847b3794..5cf32619d8f7 100644
+--- a/nixos/tests/lomiri-music-app.nix
++++ b/nixos/tests/lomiri-music-app.nix
+@@ -148,10 +148,9 @@ in
+         machine.wait_for_text("Albums")
+         machine.succeed("xdotool mousemove 25 45 click 1") # Open categories
+         machine.sleep(2)
+-        machine.wait_for_text("Tracks")
+         machine.succeed("xdotool mousemove 25 240 click 1") # Switch to Tracks category
+         machine.sleep(2)
+-        machine.wait_for_text("${musicFileName}") # the test file
++        machine.wait_for_text("Tracks") # Written in larger text now, easier for OCR
+         machine.screenshot("lomiri-music_listing")
+ 
+         # Ensure pause colours isn't present already
+@@ -180,8 +179,9 @@ in
+ 
+         machine.screenshot("lomiri-music_paused")
+ 
+-        # Lastly, check if generated cover image got extracted properly
++        # Lastly, check if song details like title & generated cover image got extracted properly
+         # if not, indicates an issue with mediascanner / lomiri-thumbnailer
++        machine.wait_for_text("${musicFileName}")
+         machine.wait_for_text("${ocrContent}")
+ 
+     machine.succeed("pkill -f lomiri-music-app")
