@@ -1,22 +1,36 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.90.0 -> 1.91.0
-Date: Tue, 04 Nov 2025 19:42:44 +0000
-Message-ID: <457185.rc2491849666@nixpkgs.nixlore.dev>
-In-Reply-To: <457185.rc2491824520@nixpkgs.nixlore.dev>
-References: <457185@nixpkgs.nixlore.dev> <457185.rc2491824520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-pdk: 0-unstable-2025-06-23 -> 0-unstable-2025-10-29
+Date: Tue, 04 Nov 2025 20:12:29 +0000
+Message-ID: <457117.r3418480025@nixpkgs.nixlore.dev>
+In-Reply-To: <457117@nixpkgs.nixlore.dev>
+References: <457117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457185#discussion_r2491849666
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457117#pullrequestreview-3418480025
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -238,6 +232,11 @@ stdenv.mkDerivation (finalAttrs: {
->        # doesn't work) to build a linker.
->        "--disable-llvm-bitcode-linker"
->      ]
-> +    ++ optionals (!fastCross && stdenv.targetPlatform.config != "wasm32-unknown-none") [
+Approved.
 
-We disable wasm targets for fastCross (some lines further above)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457117`
+Commit: `3df33b38cb041ebe4a152ebbef8d84eecdb1f9dc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- ubports-pdk
+
+---
+
+Seems fine.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
