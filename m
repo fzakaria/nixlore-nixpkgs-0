@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2025-10-24 -> 0-unstable-2025-10-31
-Date: Tue, 04 Nov 2025 21:11:44 +0000
-Message-ID: <458235.r3418648840@nixpkgs.nixlore.dev>
-In-Reply-To: <458235@nixpkgs.nixlore.dev>
-References: <458235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvista: 0.46.3 -> 0.46.4
+Date: Tue, 04 Nov 2025 21:11:47 +0000
+Message-ID: <458256.merged.1762290707@nixpkgs.nixlore.dev>
+In-Reply-To: <458256@nixpkgs.nixlore.dev>
+References: <458256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458235#pullrequestreview-3418648840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458256
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3231a87cd6fe8dd48f44b10a8342e2b93b342f49.
