@@ -1,15 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torf: disable broken tests
-Date: Tue, 04 Nov 2025 04:22:13 +0000
-Message-ID: <457952.c3483693874@nixpkgs.nixlore.dev>
-In-Reply-To: <457952@nixpkgs.nixlore.dev>
-References: <457952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fritzconnection: fix tests on Darwin
+Date: Tue, 04 Nov 2025 04:24:39 +0000
+Message-ID: <457962.rc2488601997@nixpkgs.nixlore.dev>
+In-Reply-To: <457962.patch.b6421f07c093@nixpkgs.nixlore.dev>
+References: <457962@nixpkgs.nixlore.dev> <457962.patch.b6421f07c093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457952#issuecomment-3483693874
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457962#discussion_r2488601997
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/python-modules/fritzconnection/default.nix b/pkgs/development/python-modules/fritzconnection/default.nix
+> @@ -39,8 +40,14 @@ buildPythonPackage rec {
+>    disabledTestPaths = [
+>      # Functional tests require network access
+>      "fritzconnection/tests/test_functional.py"
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # Fails on macOS due to local networking restrictions
+> +    "fritzconnection/tests/test_fritzmonitor.py::test_terminate_thread_on_failed_reconnection[data7-5-5-False]"
+
+```suggestion
+```
+I can't reproduce that.
