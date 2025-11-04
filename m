@@ -1,24 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanotts: fix build with cmake4, unbreak
-Date: Tue, 04 Nov 2025 18:19:49 +0000
-Message-ID: <455595.rc2491634398@nixpkgs.nixlore.dev>
-In-Reply-To: <455595.rc2491624408@nixpkgs.nixlore.dev>
-References: <455595@nixpkgs.nixlore.dev> <455595.rc2491624408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monosat: fix build with cmake4
+Date: Tue, 04 Nov 2025 18:23:48 +0000
+Message-ID: <455590.merged.1762280628@nixpkgs.nixlore.dev>
+In-Reply-To: <455590@nixpkgs.nixlore.dev>
+References: <455590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455595#discussion_r2491634398
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455590
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nanotts/package.nix b/pkgs/by-name/na/nanotts/package.nix
-> @@ -35,6 +35,10 @@ stdenv.mkDerivation {
->    ];
->  
->    patchPhase = ''
-> +    # fix 64-bit compilation error in picoapi.c: picoos_uint32 vs picoos_objsize_t
-> +    substituteInPlace svoxpico/picoapi.c \
-> +      --replace 'picoos_uint32 rest_mem_size;' 'picoos_objsize_t rest_mem_size;'
-
-Changes applied, thank you for noticing I forgot the -fail!
+Merged into master as 81b9e161a0e96c1aac7d6fee672e9765c681bc90.
