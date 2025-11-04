@@ -1,30 +1,22 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
-Date: Tue, 04 Nov 2025 00:13:28 +0000
-Message-ID: <457803.rc2488220678@nixpkgs.nixlore.dev>
-In-Reply-To: <457803.rc2487919334@nixpkgs.nixlore.dev>
-References: <457803@nixpkgs.nixlore.dev> <457803.rc2487919334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmfakecloud: 0.0.25 -> 0.0.26
+Date: Tue, 04 Nov 2025 00:18:29 +0000
+Message-ID: <457765.c3483161383@nixpkgs.nixlore.dev>
+In-Reply-To: <457765@nixpkgs.nixlore.dev>
+References: <457765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803#discussion_r2488220678
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457765#issuecomment-3483161383
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-> @@ -318,6 +320,13 @@ effectiveStdenv.mkDerivation rec {
-> [...]
->    '';
->  
-> +  # Since CUDA 12.8, the cuda_nvcc path leaks in the libonnxruntime_providers_cuda.so's `.nv_fatbin` section:
-> +  # &devrt -L /nix/store/ygd3s9zm1pf77n3q3ac63v58www5scbc-...nvcc-.../bin/...
-> +  # This string makes cuda_nvcc a runtime dependency of onnxruntime.
-> +  postFixup = lib.optionalString cudaSupport ''
-> +    remove-references-to -t "${cudaPackages.cuda_nvcc}" $out/lib/libonnxruntime_providers_cuda.so
-> +  '';
-
-Any idea why NVCC is doing this now?
-Is it possible it's a result of my making NVCC a single output? As in, whereas previously references were to a distinct `lib`, `include`, or `bin` output and Nix's closure scanning would keep those dependencies, but not the `dev` output which contained the setup hook?
-
-EDIT: In particular, I'm concerned the dependency on NVCC is not some quirk of ONNX Runtime's build system or packaging, but rather an issue with the way NVCC is packaged or used in Nixpkgs, and that we'll see such a dependency on many pacakges built with NVCC. What are your thoughts?
+(hm, I wonder why the x86_64 ofborg test failed...
+```
+ ERR_PNPM_EAGAIN  EAGAIN: resource temporarily unavailable, copyfile '/build/tmp.VTPxBWyGI4/v3/files/ff/d36f24430cb95840db92a1d20ca225fe120e1cf90d469bb6978b325bb11e0a5637b0a889f9b8aca51f2c10adc05e181787afdade40c477c04683291eec91c3' -> '/build/source/ui/node_modules/.pnpm/@eslint-community+regexpp@4.12.1/node_modules/@eslint-community/regexpp_tmp_72/index.d.ts'
+Progress: resolved 280, reused 280, downloaded 0, added 279
+ERROR: pnpm failed to install dependencies
+```
+seems to be the first failure but I could build fine locally, so I guess it was a temporary error...?
+nixosTests.rmfakecloud also passed so belated-LGTM... thanks for merging!)
