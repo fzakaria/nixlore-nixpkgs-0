@@ -1,18 +1,23 @@
-From: "h4rldev" <h4rldev@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] equibop: 2.1.7 -> 3.1.7
-Date: Tue, 04 Nov 2025 15:42:13 +0000
-Message-ID: <456790.c3486651826@nixpkgs.nixlore.dev>
-In-Reply-To: <456790@nixpkgs.nixlore.dev>
-References: <456790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.locust: 2.37.14 -> 2.42.1 (incl. upgrades of dependencies)
+Date: Tue, 04 Nov 2025 16:52:53 +0000
+Message-ID: <457006.c3487016231@nixpkgs.nixlore.dev>
+In-Reply-To: <457006@nixpkgs.nixlore.dev>
+References: <457006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456790#issuecomment-3486651826
-X-GitHub-Login: h4rldev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457006#issuecomment-3487016231
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> bumped to 3.1.0 looks like the arRPC no longer depends on bun, and that's about it. Additionally, the update script is broken for the node-modules FOD, I'll figure it out as early as I can.
+> Is there anything I can do so that we can get this merged? Any feedback and pointers highly appreciated :)
 
-well
-https://github.com/user-attachments/assets/b4823df7-af50-43d0-94e7-0bd5c761c865
+The contribution guidance provides commentary on this topic:
+- [I Opened a PR, How Do I Get it Merged?](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-opened-a-pr-how-do-i-get-it-merged)
+- [How Can I Get a Committer to Look at my PR?](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-can-i-get-a-committer-to-look-at-my-pr)
+
+I have found that posting on Discourse (in the links mentioned in the guidance above) has helped in the past.
+
+That said, in my opinion, not enough time has passed yet (the guidance linked above uses one week without activity as a threshold).
