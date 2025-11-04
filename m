@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/bot: allow maintainers to merge backports
-Date: Tue, 04 Nov 2025 21:05:12 +0000
-Message-ID: <451324.c3488010434@nixpkgs.nixlore.dev>
-In-Reply-To: <451324@nixpkgs.nixlore.dev>
-References: <451324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: patch out Werror
+Date: Tue, 04 Nov 2025 21:05:13 +0000
+Message-ID: <451301.c3488010502@nixpkgs.nixlore.dev>
+In-Reply-To: <451301@nixpkgs.nixlore.dev>
+References: <451301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451324#issuecomment-3488010434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451301#issuecomment-3488010502
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
