@@ -1,52 +1,113 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ci/github-script/merge: improve testability
-Date: Tue, 04 Nov 2025 10:28:36 +0000
-Message-ID: <458412.patch.2d6602908bdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ci/github-script/bot: move getTeamMembers cache into main file
+Date: Tue, 04 Nov 2025 10:28:37 +0000
+Message-ID: <458412.patch.58a1fe4761b5@nixpkgs.nixlore.dev>
 In-Reply-To: <458412@nixpkgs.nixlore.dev>
 References: <458412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458412/commits/2d6602908bdf3824b189bad0f8408e42ba3a3cad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458412/commits/58a1fe4761b55e98d6652e04fa628d81d3e75a1d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By only ignoring already-handled comments when running non-dry, it's
-much easier to look at existing PRs, for which the merge bot already
-commented, and iterate on them locally.
-
-It's dry mode anyway, so it won't hurt to get a few more merge comments
-in the console output.
+This allows re-using this elsewhere with a shared cache.
 ---
- ci/github-script/merge.js | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ ci/github-script/bot.js   | 24 ++++++++++++++++++++++++
+ ci/github-script/merge.js | 30 ++++--------------------------
+ 2 files changed, 28 insertions(+), 26 deletions(-)
 
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index fb5e79e54239..2c3bd45f69e5 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -96,6 +96,29 @@ module.exports = async ({ github, context, core, dry }) => {
+     return maintainerMaps[branch]
+   }
+ 
++  // Caching the list of team members saves API requests when running the bot on the schedule and
++  // processing many PRs at once.
++  const members = {}
++  function getTeamMembers(team_slug) {
++    if (context.eventName === 'pull_request') {
++      // We have no chance of getting a token in the pull_request context with the right
++      // permissions to access the members endpoint below. Thus, we're pretending to have
++      // no members. This is OK; because this is only for the Test workflow, not for
++      // real use.
++      return []
++    }
++
++    if (!members[team_slug]) {
++      members[team_slug] = github.paginate(github.rest.teams.listMembersInOrg, {
++        org: context.repo.owner,
++        team_slug,
++        per_page: 100,
++      })
++    }
++
++    return members[team_slug]
++  }
++
+   async function handlePullRequest({ item, stats, events }) {
+     const log = (k, v) => core.info(`PR #${item.number} - ${k}: ${v}`)
+ 
+@@ -121,6 +144,7 @@ module.exports = async ({ github, context, core, dry }) => {
+       pull_request,
+       events,
+       maintainers,
++      getTeamMembers,
+     })
+ 
+     // When the same change has already been merged to the target branch, a PR will still be
 diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-index 3ebc86d616c2..02854dbd5ea3 100644
+index 02854dbd5ea3..8a6789a30544 100644
 --- a/ci/github-script/merge.js
 +++ b/ci/github-script/merge.js
-@@ -168,14 +168,15 @@ async function handleMerge({
-       // Ignore comments where the user has been deleted already.
-       user &&
-       // Ignore comments which had already been responded to by the bot.
--      !events.some(
--        ({ event, body }) =>
--          ['commented'].includes(event) &&
--          // We're only testing this hidden reference, but not the author of the comment.
--          // We'll just assume that nobody creates comments with this marker on purpose.
--          // Additionally checking the author is quite annoying for local debugging.
--          body.match(new RegExp(`^<!-- comment: ${node_id} -->$`, 'm')),
--      ),
-+      (dry ||
-+        !events.some(
-+          ({ event, body }) =>
-+            ['commented'].includes(event) &&
-+            // We're only testing this hidden reference, but not the author of the comment.
-+            // We'll just assume that nobody creates comments with this marker on purpose.
-+            // Additionally checking the author is quite annoying for local debugging.
-+            body.match(new RegExp(`^<!-- comment: ${node_id} -->$`, 'm')),
-+        )),
+@@ -109,10 +109,6 @@ async function handleMergeComment({ github, body, node_id, reaction }) {
    )
+ }
  
-   async function merge() {
+-// Caching the list of team members saves API requests when running the bot on the schedule and
+-// processing many PRs at once.
+-const members = {}
+-
+ async function handleMerge({
+   github,
+   context,
+@@ -122,31 +118,13 @@ async function handleMerge({
+   pull_request,
+   events,
+   maintainers,
++  getTeamMembers,
+ }) {
+   const pull_number = pull_request.number
+ 
+-  function getTeamMembers(team_slug) {
+-    if (context.eventName === 'pull_request') {
+-      // We have no chance of getting a token in the pull_request context with the right
+-      // permissions to access the members endpoint below. Thus, we're pretending to have
+-      // no members. This is OK; because this is only for the Test workflow, not for
+-      // real use.
+-      return new Set()
+-    }
+-
+-    if (!members[team_slug]) {
+-      members[team_slug] = github
+-        .paginate(github.rest.teams.listMembersInOrg, {
+-          org: context.repo.owner,
+-          team_slug,
+-          per_page: 100,
+-        })
+-        .then((members) => new Set(members.map(({ id }) => id)))
+-    }
+-
+-    return members[team_slug]
+-  }
+-  const committers = await getTeamMembers('nixpkgs-committers')
++  const committers = new Set(
++    (await getTeamMembers('nixpkgs-committers')).map(({ id }) => id),
++  )
+ 
+   const files = await github.paginate(github.rest.pulls.listFiles, {
+     ...context.repo,
