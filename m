@@ -1,29 +1,25 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opensfm: fix build
-Date: Tue, 04 Nov 2025 14:08:21 +0000
-Message-ID: <457989.rc2490669101@nixpkgs.nixlore.dev>
-In-Reply-To: <457989.rc2487947121@nixpkgs.nixlore.dev>
-References: <457989@nixpkgs.nixlore.dev> <457989.rc2487947121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
+Date: Tue, 04 Nov 2025 14:11:57 +0000
+Message-ID: <457803.rc2490682609@nixpkgs.nixlore.dev>
+In-Reply-To: <457803.patch.1eb39d0ea75b@nixpkgs.nixlore.dev>
+References: <457803@nixpkgs.nixlore.dev> <457803.patch.1eb39d0ea75b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457989#discussion_r2490669101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803#discussion_r2490682609
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-> @@ -57,6 +57,9 @@ buildPythonPackage rec {
->    ];
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+> @@ -318,6 +320,16 @@ effectiveStdenv.mkDerivation rec {
+>        ../include/onnxruntime/core/session/onnxruntime_*.h
+>    '';
 >  
->    postPatch = ''
-> +    substituteInPlace opensfm/src/CMakeLists.txt \
-> +      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
+> +  # Since CUDA 12.8, the cuda_nvcc path leaks in the libonnxruntime_providers_cuda.so's `.nv_fatbin` section:
+> +  # &devrt -L /nix/store/ygd3s9zm1pf77n3q3ac63v58www5scbc-...nvcc-.../bin/...
+> +  # This string makes cuda_nvcc a runtime dependency of onnxruntime.
+> +  # PR #457424 (https://github.com/NixOS/nixpkgs/commit/e617b8c8a53049ec10773bde26a22cce56410757)
 
-The patch not applying cleanly will mean upstream has changed the line in a potentially incompatible way.
-The patch applied cleanly means upstream hasn't changed.
-The patch getting skipped silently (w/o interrupting the build) would mean the line has changed in a provably (trivially, i.e. to `3.10` and only to `3.10`) compatible way, so the patching is no-op and there's no reason to error out.
-A regex/wildcard-based `postPatch` is compatible with the widest range of out-of-tree overrides and upstream changes.
-The `--replace-fail` is only compatible with the unpatched `src`
-
-Sorry for too many words
+Nooo I meant the 12.4->12.8 PR. Basically, the discussion and the result of bisection. The propagatedBuildInputs issue is probably irrelevant to the reader of onnxruntime, we just happened to mix them up
