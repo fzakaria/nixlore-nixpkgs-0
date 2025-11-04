@@ -1,15 +1,15 @@
 From: "GwendalBeaumont" <GwendalBeaumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.mayim: 1.2.0 -> 1.3.0 (#457676)
-Date: Tue, 04 Nov 2025 14:36:12 +0000
-Message-ID: <458488.patch.4c6c7f74c97e@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] prometheus-pushgateway: 1.11.1 -> 1.11.2 (#457692)
+Date: Tue, 04 Nov 2025 14:36:13 +0000
+Message-ID: <458488.patch.24b98f5d2308@nixpkgs.nixlore.dev>
 In-Reply-To: <458488@nixpkgs.nixlore.dev>
 References: <458488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458488/commits/4c6c7f74c97e07c7b1214a70f5c9ef046f656bbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458488/commits/24b98f5d23087b65de0aff147c15b03c190ed795
 X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4c6c7f74c97e07c7b1214a70f5c9ef046f656bbd is a merge and has no patch of its own.]
+[nixlore: commit 24b98f5d23087b65de0aff147c15b03c190ed795 is a merge and has no patch of its own.]
