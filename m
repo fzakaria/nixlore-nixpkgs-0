@@ -1,17 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tui-journal: refactor, adopt
-Date: Tue, 04 Nov 2025 15:29:32 +0000
-Message-ID: <458230.r3417110108@nixpkgs.nixlore.dev>
-In-Reply-To: <458230@nixpkgs.nixlore.dev>
-References: <458230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/github-script/merge: improve merge operation and error messages
+Date: Tue, 04 Nov 2025 15:29:54 +0000
+Message-ID: <458412.c3486588614@nixpkgs.nixlore.dev>
+In-Reply-To: <458412@nixpkgs.nixlore.dev>
+References: <458412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458230#pullrequestreview-3417110108
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458412#issuecomment-3486588614
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+I'm confused why CI fails on this one. This works perfectly well for me locally.
