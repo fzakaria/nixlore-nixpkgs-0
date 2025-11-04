@@ -1,42 +1,45 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miro: 0.6.2 -> 0.7.0
-Date: Tue, 04 Nov 2025 01:40:39 +0000
-Message-ID: <458313.patch.5760911f509a@nixpkgs.nixlore.dev>
-In-Reply-To: <458313@nixpkgs.nixlore.dev>
-References: <458313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] getdp: 3.6.0 -> 3.6.0-unstable-2025-10-25, gmsh: 4.14.0 -> 4.15.0, adopt
+Date: Tue, 04 Nov 2025 01:43:24 +0000
+Message-ID: <458308.c3483343377@nixpkgs.nixlore.dev>
+In-Reply-To: <458308@nixpkgs.nixlore.dev>
+References: <458308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458313/commits/5760911f509a77c0cf8d7140527cbe425c1fa389
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458308#issuecomment-3483343377
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miro/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/miro/package.nix b/pkgs/by-name/mi/miro/package.nix
-index 5324949a7278..2b54d70c09a3 100644
---- a/pkgs/by-name/mi/miro/package.nix
-+++ b/pkgs/by-name/mi/miro/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "miro";
--  version = "0.6.2";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "vincent-uden";
-     repo = "miro";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-znrbAufYM+YIPm0oSZ8i4vHHrhlgSQWMzKfqdF8qaow=";
-+    hash = "sha256-tkZSyxdcHeumBMlinwA3DT2Y/FgLzbeuVbsFbTfvINg=";
-   };
- 
--  cargoHash = "sha256-VP2RUKTQM2AkXY/KgN0tjWXF7SQ24geAvxEQJitH23I=";
-+  cargoHash = "sha256-4NE9nMmOTQpWvMsGexW6GpBGao4yQoofrzGaaM4+rWE=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458308`
+Commit: [`5190f1ad0c7bff6bdd3a211be7107e53ae07d4de`](https://github.com/NixOS/nixpkgs/commit/5190f1ad0c7bff6bdd3a211be7107e53ae07d4de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5190f1ad0c7bff6bdd3a211be7107e53ae07d4de..pull/458308/head))
+Merge: [`f3fd1328ff2e182238a25d91b6942c01c5c41f2c`](https://github.com/NixOS/nixpkgs/commit/f3fd1328ff2e182238a25d91b6942c01c5c41f2c)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19054825465
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- getdp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- getdp
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
