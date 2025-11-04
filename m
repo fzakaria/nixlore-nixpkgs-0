@@ -1,29 +1,21 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mtkclient: init at 2.0.1-unstable-2025-09-26
-Date: Tue, 04 Nov 2025 22:34:00 +0000
-Message-ID: <457622.rc2492221744@nixpkgs.nixlore.dev>
-In-Reply-To: <457622.rc2483902370@nixpkgs.nixlore.dev>
-References: <457622@nixpkgs.nixlore.dev> <457622.rc2483902370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
+Date: Tue, 04 Nov 2025 23:19:46 +0000
+Message-ID: <457803.r3418930303@nixpkgs.nixlore.dev>
+In-Reply-To: <457803@nixpkgs.nixlore.dev>
+References: <457803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457622#discussion_r2492221744
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803#pullrequestreview-3418930303
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mt/mtkclient/package.nix b/pkgs/by-name/mt/mtkclient/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    pyusb
-> +    shiboken6
-> +  ];
-> +
-> +  pythonImportsCheck = [ "mtkclient" ];
-> +
-> +  # Note: No need to install mtkclient udev rules, 50-android.rules is covered by
-> +  #       systemd 258 or newer and 51-edl.rules only applies to Qualcomm (i.e. not MTK).
+Approved.
 
-I'll leave it up to you to decide I think, as I have no particular preference in terms of backporting to 25.05.
+The direct reference in onnxruntime reappers when `cudaCapabilities` is extended from `"8.6" "8.9"` to the full default: https://github.com/NixOS/nixpkgs/pull/457424#issuecomment-3488314028
 
-[This](https://github.com/bkerler/mtkclient/pull/1576) was my PR to `mtkclient`, but it needs updating to use `nixpkgs-unstable`; not sure how you want to tackle that - do you want me to submit a patch to update the `nixpkgs` input...?
+So I'm in faovur of merging as is
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
