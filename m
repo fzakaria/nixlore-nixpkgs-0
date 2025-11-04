@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmamba: 2.3.2 -> 2.3.3
-Date: Tue, 04 Nov 2025 02:50:10 +0000
-Message-ID: <457968.merged.1762224610@nixpkgs.nixlore.dev>
-In-Reply-To: <457968@nixpkgs.nixlore.dev>
-References: <457968@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wechat-uos
+Date: Tue, 04 Nov 2025 02:51:04 +0000
+Message-ID: <458010.c3483540690@nixpkgs.nixlore.dev>
+In-Reply-To: <458010@nixpkgs.nixlore.dev>
+References: <458010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457968
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458010#issuecomment-3483540690
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbb70a882f7ebd6b6b0eaea62a2027cba725a29d.
+I can't reproduce this on my system.  I get `403` from `https://app-store-files.uniontech.com`.
