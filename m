@@ -1,31 +1,19 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tailer: add liberodark to maintainers
-Date: Tue, 04 Nov 2025 17:04:36 +0000
-Message-ID: <458526.patch.4c41bd8fcb8a@nixpkgs.nixlore.dev>
-In-Reply-To: <458526@nixpkgs.nixlore.dev>
-References: <458526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cocotb-bus: 0.2.1 -> unstable-2025-11-03
+Date: Tue, 04 Nov 2025 17:07:30 +0000
+Message-ID: <458167.c3487103527@nixpkgs.nixlore.dev>
+In-Reply-To: <458167@nixpkgs.nixlore.dev>
+References: <458167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458526/commits/4c41bd8fcb8aebc71c460cae159a93505be2bed4
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458167#issuecomment-3487103527
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+please squash the package update commits into single one
 
-diff --git a/pkgs/by-name/ta/tailer/package.nix b/pkgs/by-name/ta/tailer/package.nix
-index 7f2ddec8ede4..06567867ac9f 100644
---- a/pkgs/by-name/ta/tailer/package.nix
-+++ b/pkgs/by-name/ta/tailer/package.nix
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "CLI tool to insert lines when command output stops";
-     homepage = "https://github.com/hionay/tailer";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ liberodark ];
-     license = lib.licenses.mit;
-     mainProgram = "tailer";
-   };
+keep the `maintainers: add oskarwires` commit separate and make it the first one
+
+thanks!
