@@ -1,15 +1,17 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscan2pdf: 2.13.4 -> 2.13.5 (and fix build with imagemagick7)
-Date: Tue, 04 Nov 2025 21:06:59 +0000
-Message-ID: <458322.c3488015800@nixpkgs.nixlore.dev>
-In-Reply-To: <458322@nixpkgs.nixlore.dev>
-References: <458322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dinish: 4.006 -> 4.007
+Date: Tue, 04 Nov 2025 21:07:08 +0000
+Message-ID: <458277.r3418636518@nixpkgs.nixlore.dev>
+In-Reply-To: <458277@nixpkgs.nixlore.dev>
+References: <458277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458322#issuecomment-3488015800
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458277#pullrequestreview-3418636518
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also successfully scanned, ran user tools and saved documents.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
