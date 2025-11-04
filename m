@@ -1,23 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] etterna: fix build on aarch64-linux
-Date: Tue, 04 Nov 2025 18:18:10 +0000
-Message-ID: <458263.rc2491629842@nixpkgs.nixlore.dev>
-In-Reply-To: <458263.patch.e3df16395a06@nixpkgs.nixlore.dev>
-References: <458263@nixpkgs.nixlore.dev> <458263.patch.e3df16395a06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 142.0.7444.59-1 -> 142.0.7444.59-2
+Date: Tue, 04 Nov 2025 18:19:22 +0000
+Message-ID: <458484.merged.1762280362@nixpkgs.nixlore.dev>
+In-Reply-To: <458484@nixpkgs.nixlore.dev>
+References: <458484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458263#discussion_r2491629842
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458484
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-> @@ -207,7 +207,7 @@ stdenv'.mkDerivation (finalAttrs: {
->    ++ lib.optional stdenv.cc.isClang "-DPYTHON_LINKFLAGS=" # Clang doesn't support "-export-dynamic"
->    ++ lib.optionals stdenv.hostPlatform.isDarwin [
->      "-DLIBDIR=/does-not-exist"
-> -    "-DSSE2NEON_INCLUDE_DIR=${sse2neon}/lib"
-> +    "-DSSE2NEON_INCLUDE_DIR=${sse2neon}/include"
-
-I assume this is fine. Blender is currently marked broken on Darwin, anyway.
+Merged into release-25.05 as 551dc18465d17309a0621a72adac26199f68cd3a.
