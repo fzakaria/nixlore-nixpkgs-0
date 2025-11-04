@@ -1,209 +1,99 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] cdemu: inline common-drv-attrs and refactor
-Date: Tue, 04 Nov 2025 17:48:22 +0000
-Message-ID: <458540.patch.aa1a4a413eec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] cdemu-*: migrate to by-name
+Date: Tue, 04 Nov 2025 17:48:23 +0000
+Message-ID: <458540.patch.9d366f5d0834@nixpkgs.nixlore.dev>
 In-Reply-To: <458540@nixpkgs.nixlore.dev>
 References: <458540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458540/commits/aa1a4a413eecb93daee0e192e73568499af9d0aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458540/commits/9d366f5d08344c21fa2e847f031fe9b79f88c165
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/emulators/cdemu/analyzer.nix | 47 +++++++++++------
- pkgs/applications/emulators/cdemu/client.nix  | 46 ++++++++++------
- .../emulators/cdemu/common-drv-attrs.nix      | 33 ------------
- pkgs/applications/emulators/cdemu/daemon.nix  | 52 ++++++++++---------
- pkgs/applications/emulators/cdemu/gui.nix     | 52 +++++++++++++------
- .../emulators/cdemu/libmirage.nix             | 38 ++++++--------
- 6 files changed, 143 insertions(+), 125 deletions(-)
- delete mode 100644 pkgs/applications/emulators/cdemu/common-drv-attrs.nix
+ .../applications/emulators/cdemu/analyzer.nix | 71 -------------------
+ pkgs/applications/emulators/cdemu/client.nix  | 58 ---------------
+ pkgs/applications/emulators/cdemu/daemon.nix  | 63 ----------------
+ pkgs/applications/emulators/cdemu/gui.nix     | 69 ------------------
+ .../emulators/cdemu/libmirage.nix             | 67 -----------------
+ pkgs/by-name/cd/cdemu-client/package.nix      | 58 +++++++++++++++
+ pkgs/by-name/cd/cdemu-daemon/package.nix      | 63 ++++++++++++++++
+ pkgs/by-name/gc/gcdemu/package.nix            | 69 ++++++++++++++++++
+ pkgs/by-name/im/image-analyzer/package.nix    | 71 +++++++++++++++++++
+ pkgs/by-name/li/libmirage/package.nix         | 67 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 10 ---
+ 11 files changed, 328 insertions(+), 338 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/cdemu/analyzer.nix
+ delete mode 100644 pkgs/applications/emulators/cdemu/client.nix
+ delete mode 100644 pkgs/applications/emulators/cdemu/daemon.nix
+ delete mode 100644 pkgs/applications/emulators/cdemu/gui.nix
+ delete mode 100644 pkgs/applications/emulators/cdemu/libmirage.nix
+ create mode 100644 pkgs/by-name/cd/cdemu-client/package.nix
+ create mode 100644 pkgs/by-name/cd/cdemu-daemon/package.nix
+ create mode 100644 pkgs/by-name/gc/gcdemu/package.nix
+ create mode 100644 pkgs/by-name/im/image-analyzer/package.nix
+ create mode 100644 pkgs/by-name/li/libmirage/package.nix
 
 diff --git a/pkgs/applications/emulators/cdemu/analyzer.nix b/pkgs/applications/emulators/cdemu/analyzer.nix
-index e9065676e147..90fdb30a1821 100644
---- a/pkgs/applications/emulators/cdemu/analyzer.nix
-+++ b/pkgs/applications/emulators/cdemu/analyzer.nix
-@@ -1,7 +1,6 @@
- {
-   cmake,
-   pkg-config,
--  callPackage,
-   gobject-introspection,
-   wrapGAppsHook3,
-   python3Packages,
-@@ -11,20 +10,17 @@
-   gdk-pixbuf,
-   intltool,
-   libmirage,
-+  fetchurl,
-+  lib,
- }:
--python3Packages.buildPythonApplication {
--
--  inherit
--    (callPackage ./common-drv-attrs.nix {
--      version = "3.2.6";
--      pname = "image-analyzer";
--      hash = "sha256-7I8RUgd+k3cEzskJGbziv1f0/eo5QQXn62wGh/Y5ozc=";
--    })
--    pname
--    version
--    src
--    meta
--    ;
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "image-analyzer";
-+  version = "3.2.6";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/cdemu/image-analyzer-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-7I8RUgd+k3cEzskJGbziv1f0/eo5QQXn62wGh/Y5ozc=";
-+  };
- 
-   buildInputs = [
-     libxml2
-@@ -33,10 +29,12 @@ python3Packages.buildPythonApplication {
-     adwaita-icon-theme
-     gdk-pixbuf
-   ];
-+
-   propagatedBuildInputs = with python3Packages; [
-     pygobject3
-     matplotlib
-   ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -47,8 +45,27 @@ python3Packages.buildPythonApplication {
- 
-   pyproject = false;
-   dontWrapGApps = true;
-+
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
- 
--}
-+  meta = {
-+    description = "Suite of tools for emulating optical drives and discs";
-+    longDescription = ''
-+      CDEmu consists of:
-+
-+      - a kernel module implementing a virtual drive-controller
-+      - libmirage which is a software library for interpreting optical disc images
-+      - a daemon which emulates the functionality of an optical drive+disc
-+      - textmode and GTK clients for controlling the emulator
-+      - an image analyzer to view the structure of image files
-+
-+      Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
-+    '';
-+    homepage = "https://cdemu.sourceforge.io/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ bendlas ];
-+  };
-+})
-diff --git a/pkgs/applications/emulators/cdemu/client.nix b/pkgs/applications/emulators/cdemu/client.nix
-index afb68755775c..c45fda289abc 100644
---- a/pkgs/applications/emulators/cdemu/client.nix
-+++ b/pkgs/applications/emulators/cdemu/client.nix
-@@ -1,25 +1,21 @@
- {
--  callPackage,
-   python3Packages,
-   cmake,
-   pkg-config,
-   intltool,
-   wrapGAppsNoGuiHook,
-   gobject-introspection,
-+  fetchurl,
-+  lib,
- }:
--python3Packages.buildPythonApplication {
--
--  inherit
--    (callPackage ./common-drv-attrs.nix {
--      version = "3.2.5";
--      pname = "cdemu-client";
--      hash = "sha256-py2F61v8vO0BCM18GCflAiD48deZjbMM6wqoCDZsOd8=";
--    })
--    pname
--    version
--    src
--    meta
--    ;
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "cdemu-client";
-+  version = "3.2.5";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/cdemu/cdemu-client-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-py2F61v8vO0BCM18GCflAiD48deZjbMM6wqoCDZsOd8=";
-+  };
- 
-   nativeBuildInputs = [
-     cmake
-@@ -28,6 +24,7 @@ python3Packages.buildPythonApplication {
-     wrapGAppsNoGuiHook
-     gobject-introspection
-   ];
-+
-   propagatedBuildInputs = with python3Packages; [
-     dbus-python
-     pygobject3
-@@ -35,8 +32,27 @@ python3Packages.buildPythonApplication {
- 
-   pyproject = false;
-   dontWrapGApps = true;
-+
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
- 
--}
-+  meta = {
-+    description = "Suite of tools for emulating optical drives and discs";
-+    longDescription = ''
-+      CDEmu consists of:
-+
-+      - a kernel module implementing a virtual drive-controller
-+      - libmirage which is a software library for interpreting optical disc images
-+      - a daemon which emulates the functionality of an optical drive+disc
-+      - textmode and GTK clients for controlling the emulator
-+      - an image analyzer to view the structure of image files
-+
-+      Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
-+    '';
-+    homepage = "https://cdemu.sourceforge.io/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ bendlas ];
-+  };
-+})
-diff --git a/pkgs/applications/emulators/cdemu/common-drv-attrs.nix b/pkgs/applications/emulators/cdemu/common-drv-attrs.nix
 deleted file mode 100644
-index edc3361a5fad..000000000000
---- a/pkgs/applications/emulators/cdemu/common-drv-attrs.nix
+index 90fdb30a1821..000000000000
+--- a/pkgs/applications/emulators/cdemu/analyzer.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
+@@ -1,71 +0,0 @@
 -{
--  lib,
+-  cmake,
+-  pkg-config,
+-  gobject-introspection,
+-  wrapGAppsHook3,
+-  python3Packages,
+-  libxml2,
+-  gnuplot,
+-  adwaita-icon-theme,
+-  gdk-pixbuf,
+-  intltool,
+-  libmirage,
 -  fetchurl,
--  pname,
--  version,
--  hash,
+-  lib,
 -}:
+-python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "image-analyzer";
+-  version = "3.2.6";
 -
--{
--  inherit pname version;
 -  src = fetchurl {
--    url = "mirror://sourceforge/cdemu/${pname}-${version}.tar.xz";
--    inherit hash;
+-    url = "mirror://sourceforge/cdemu/image-analyzer-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-7I8RUgd+k3cEzskJGbziv1f0/eo5QQXn62wGh/Y5ozc=";
 -  };
+-
+-  buildInputs = [
+-    libxml2
+-    gnuplot
+-    libmirage
+-    adwaita-icon-theme
+-    gdk-pixbuf
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    pygobject3
+-    matplotlib
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    wrapGAppsHook3
+-    intltool
+-    gobject-introspection
+-  ];
+-
+-  pyproject = false;
+-  dontWrapGApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-  '';
+-
 -  meta = {
 -    description = "Suite of tools for emulating optical drives and discs";
 -    longDescription = ''
@@ -222,163 +112,333 @@ index edc3361a5fad..000000000000
 -    platforms = lib.platforms.linux;
 -    maintainers = with lib.maintainers; [ bendlas ];
 -  };
--}
-diff --git a/pkgs/applications/emulators/cdemu/daemon.nix b/pkgs/applications/emulators/cdemu/daemon.nix
-index 874b0522aa07..42cac77cba31 100644
---- a/pkgs/applications/emulators/cdemu/daemon.nix
-+++ b/pkgs/applications/emulators/cdemu/daemon.nix
-@@ -1,6 +1,5 @@
- {
-   stdenv,
--  callPackage,
-   cmake,
-   pkg-config,
-   glib,
-@@ -8,34 +7,31 @@
-   intltool,
-   libmirage,
-   coreutils,
-+  fetchurl,
-+  lib,
- }:
- 
--let
--  inherit
--    (callPackage ./common-drv-attrs.nix {
--      version = "3.2.7";
--      pname = "cdemu-daemon";
--      hash = "sha256-EKh2G6RA9Yq46BpTAqN2s6TpLJb8gwDuEpGiwdGcelc=";
--    })
--    pname
--    version
--    src
--    meta
--    ;
--in
--stdenv.mkDerivation {
--  inherit pname version src;
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cdemu-daemon";
-+  version = "3.2.7";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/cdemu/cdemu-daemon-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-EKh2G6RA9Yq46BpTAqN2s6TpLJb8gwDuEpGiwdGcelc=";
-+  };
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-     intltool
-   ];
-+
-   buildInputs = [
-     glib
-     libao
-     libmirage
-   ];
-+
-   postInstall = ''
-     mkdir -p $out/share/dbus-1/services
-     cp -R ../service-example $out/share/cdemu
-@@ -46,14 +42,22 @@ stdenv.mkDerivation {
-   '';
- 
-   meta = {
--    inherit (meta)
--      description
--      license
--      longDescription
--      maintainers
--      platforms
--      ;
-+    description = "Suite of tools for emulating optical drives and discs";
-+    longDescription = ''
-+      CDEmu consists of:
-+
-+      - a kernel module implementing a virtual drive-controller
-+      - libmirage which is a software library for interpreting optical disc images
-+      - a daemon which emulates the functionality of an optical drive+disc
-+      - textmode and GTK clients for controlling the emulator
-+      - an image analyzer to view the structure of image files
-+
-+      Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
-+    '';
-     homepage = "https://cdemu.sourceforge.io/about/daemon/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ bendlas ];
-     mainProgram = "cdemu-daemon";
-   };
--}
-+})
-diff --git a/pkgs/applications/emulators/cdemu/gui.nix b/pkgs/applications/emulators/cdemu/gui.nix
-index 90523e12ead6..11fd3c2c7c88 100644
---- a/pkgs/applications/emulators/cdemu/gui.nix
-+++ b/pkgs/applications/emulators/cdemu/gui.nix
-@@ -1,5 +1,4 @@
- {
--  callPackage,
-   cmake,
-   pkg-config,
-   wrapGAppsHook3,
-@@ -10,20 +9,18 @@
-   adwaita-icon-theme,
-   gdk-pixbuf,
-   libappindicator-gtk3,
-+  fetchurl,
-+  lib,
- }:
--python3Packages.buildPythonApplication {
+-})
+diff --git a/pkgs/applications/emulators/cdemu/client.nix b/pkgs/applications/emulators/cdemu/client.nix
+deleted file mode 100644
+index c45fda289abc..000000000000
+--- a/pkgs/applications/emulators/cdemu/client.nix
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{
+-  python3Packages,
+-  cmake,
+-  pkg-config,
+-  intltool,
+-  wrapGAppsNoGuiHook,
+-  gobject-introspection,
+-  fetchurl,
+-  lib,
+-}:
+-python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "cdemu-client";
+-  version = "3.2.5";
 -
--  inherit
--    (callPackage ./common-drv-attrs.nix {
--      version = "3.2.6";
--      pname = "gcdemu";
--      hash = "sha256-w4vzKoSotL5Cjfr4Cu4YhNSWXJqS+n/vySrwvbhR1zA=";
--    })
--    pname
--    version
--    src
--    meta
--    ;
-+
+-  src = fetchurl {
+-    url = "mirror://sourceforge/cdemu/cdemu-client-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-py2F61v8vO0BCM18GCflAiD48deZjbMM6wqoCDZsOd8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    intltool
+-    wrapGAppsNoGuiHook
+-    gobject-introspection
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    dbus-python
+-    pygobject3
+-  ];
+-
+-  pyproject = false;
+-  dontWrapGApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-  '';
+-
+-  meta = {
+-    description = "Suite of tools for emulating optical drives and discs";
+-    longDescription = ''
+-      CDEmu consists of:
+-
+-      - a kernel module implementing a virtual drive-controller
+-      - libmirage which is a software library for interpreting optical disc images
+-      - a daemon which emulates the functionality of an optical drive+disc
+-      - textmode and GTK clients for controlling the emulator
+-      - an image analyzer to view the structure of image files
+-
+-      Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
+-    '';
+-    homepage = "https://cdemu.sourceforge.io/";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ bendlas ];
+-  };
+-})
+diff --git a/pkgs/applications/emulators/cdemu/daemon.nix b/pkgs/applications/emulators/cdemu/daemon.nix
+deleted file mode 100644
+index 42cac77cba31..000000000000
+--- a/pkgs/applications/emulators/cdemu/daemon.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{
+-  stdenv,
+-  cmake,
+-  pkg-config,
+-  glib,
+-  libao,
+-  intltool,
+-  libmirage,
+-  coreutils,
+-  fetchurl,
+-  lib,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "cdemu-daemon";
+-  version = "3.2.7";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/cdemu/cdemu-daemon-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-EKh2G6RA9Yq46BpTAqN2s6TpLJb8gwDuEpGiwdGcelc=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    intltool
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    libao
+-    libmirage
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $out/share/dbus-1/services
+-    cp -R ../service-example $out/share/cdemu
+-    substitute \
+-      $out/share/cdemu/net.sf.cdemu.CDEmuDaemon.service \
+-      $out/share/dbus-1/services/net.sf.cdemu.CDEmuDaemon.service \
+-      --replace /bin/true ${coreutils}/bin/true
+-  '';
+-
+-  meta = {
+-    description = "Suite of tools for emulating optical drives and discs";
+-    longDescription = ''
+-      CDEmu consists of:
+-
+-      - a kernel module implementing a virtual drive-controller
+-      - libmirage which is a software library for interpreting optical disc images
+-      - a daemon which emulates the functionality of an optical drive+disc
+-      - textmode and GTK clients for controlling the emulator
+-      - an image analyzer to view the structure of image files
+-
+-      Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
+-    '';
+-    homepage = "https://cdemu.sourceforge.io/about/daemon/";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ bendlas ];
+-    mainProgram = "cdemu-daemon";
+-  };
+-})
+diff --git a/pkgs/applications/emulators/cdemu/gui.nix b/pkgs/applications/emulators/cdemu/gui.nix
+deleted file mode 100644
+index 11fd3c2c7c88..000000000000
+--- a/pkgs/applications/emulators/cdemu/gui.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  cmake,
+-  pkg-config,
+-  wrapGAppsHook3,
+-  gobject-introspection,
+-  python3Packages,
+-  libnotify,
+-  intltool,
+-  adwaita-icon-theme,
+-  gdk-pixbuf,
+-  libappindicator-gtk3,
+-  fetchurl,
+-  lib,
+-}:
+-
+-python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "gcdemu";
+-  version = "3.2.6";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/cdemu/gcdemu-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-w4vzKoSotL5Cjfr4Cu4YhNSWXJqS+n/vySrwvbhR1zA=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    wrapGAppsHook3
+-    intltool
+-    gobject-introspection
+-  ];
+-
+-  buildInputs = [
+-    libnotify
+-    adwaita-icon-theme
+-    gdk-pixbuf
+-    libappindicator-gtk3
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    pygobject3
+-  ];
+-
+-  pyproject = false;
+-  dontWrapGApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-  '';
+-
+-  meta = {
+-    description = "Suite of tools for emulating optical drives and discs";
+-    longDescription = ''
+-      CDEmu consists of:
+-
+-      - a kernel module implementing a virtual drive-controller
+-      - libmirage which is a software library for interpreting optical disc images
+-      - a daemon which emulates the functionality of an optical drive+disc
+-      - textmode and GTK clients for controlling the emulator
+-      - an image analyzer to view the structure of image files
+-
+-      Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
+-    '';
+-    homepage = "https://cdemu.sourceforge.io/";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ bendlas ];
+-  };
+-})
+diff --git a/pkgs/applications/emulators/cdemu/libmirage.nix b/pkgs/applications/emulators/cdemu/libmirage.nix
+deleted file mode 100644
+index 16e1cc2e3a01..000000000000
+--- a/pkgs/applications/emulators/cdemu/libmirage.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{
+-  stdenv,
+-  cmake,
+-  pkg-config,
+-  gobject-introspection,
+-  vala,
+-  glib,
+-  libsndfile,
+-  zlib,
+-  bzip2,
+-  xz,
+-  libsamplerate,
+-  intltool,
+-  pcre,
+-  util-linux,
+-  libselinux,
+-  libsepol,
+-  fetchurl,
+-  lib,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libmirage";
+-  version = "3.2.10";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/cdemu/libmirage-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-+T5Gu3VcprCkSJcq/kTySRnNI7nc+GbRtctLkzPhgK4=";
+-  };
+-
+-  env = {
+-    PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "${placeholder "out"}/share/gir-1.0";
+-    PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_TYPELIBDIR = "${placeholder "out"}/lib/girepository-1.0";
+-  };
+-
+-  buildInputs = [
+-    glib
+-    libsndfile
+-    zlib
+-    bzip2
+-    xz
+-    libsamplerate
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    intltool
+-    gobject-introspection
+-    vala
+-  ];
+-
+-  propagatedBuildInputs = [
+-    pcre
+-    util-linux
+-    libselinux
+-    libsepol
+-  ];
+-
+-  meta = {
+-    maintainers = with lib.maintainers; [ bendlas ];
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    description = "CD-ROM image access library";
+-    homepage = "https://cdemu.sourceforge.io/about/libmirage/";
+-  };
+-})
+diff --git a/pkgs/by-name/cd/cdemu-client/package.nix b/pkgs/by-name/cd/cdemu-client/package.nix
+new file mode 100644
+index 000000000000..c45fda289abc
+--- /dev/null
++++ b/pkgs/by-name/cd/cdemu-client/package.nix
+@@ -0,0 +1,58 @@
++{
++  python3Packages,
++  cmake,
++  pkg-config,
++  intltool,
++  wrapGAppsNoGuiHook,
++  gobject-introspection,
++  fetchurl,
++  lib,
++}:
 +python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "gcdemu";
-+  version = "3.2.6";
++  pname = "cdemu-client";
++  version = "3.2.5";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/cdemu/gcdemu-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-w4vzKoSotL5Cjfr4Cu4YhNSWXJqS+n/vySrwvbhR1zA=";
++    url = "mirror://sourceforge/cdemu/cdemu-client-${finalAttrs.version}.tar.xz";
++    hash = "sha256-py2F61v8vO0BCM18GCflAiD48deZjbMM6wqoCDZsOd8=";
 +  };
- 
-   nativeBuildInputs = [
-     cmake
-@@ -32,18 +29,41 @@ python3Packages.buildPythonApplication {
-     intltool
-     gobject-introspection
-   ];
 +
-   buildInputs = [
-     libnotify
-     adwaita-icon-theme
-     gdk-pixbuf
-     libappindicator-gtk3
-   ];
--  propagatedBuildInputs = with python3Packages; [ pygobject3 ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    intltool
++    wrapGAppsNoGuiHook
++    gobject-introspection
++  ];
 +
 +  propagatedBuildInputs = with python3Packages; [
++    dbus-python
 +    pygobject3
 +  ];
- 
-   pyproject = false;
-   dontWrapGApps = true;
 +
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
- 
--}
++  pyproject = false;
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
 +  meta = {
 +    description = "Suite of tools for emulating optical drives and discs";
 +    longDescription = ''
@@ -398,40 +458,254 @@ index 90523e12ead6..11fd3c2c7c88 100644
 +    maintainers = with lib.maintainers; [ bendlas ];
 +  };
 +})
-diff --git a/pkgs/applications/emulators/cdemu/libmirage.nix b/pkgs/applications/emulators/cdemu/libmirage.nix
-index e2017be9616c..16e1cc2e3a01 100644
---- a/pkgs/applications/emulators/cdemu/libmirage.nix
-+++ b/pkgs/applications/emulators/cdemu/libmirage.nix
-@@ -1,6 +1,5 @@
- {
-   stdenv,
--  callPackage,
-   cmake,
-   pkg-config,
-   gobject-introspection,
-@@ -16,23 +15,18 @@
-   util-linux,
-   libselinux,
-   libsepol,
+diff --git a/pkgs/by-name/cd/cdemu-daemon/package.nix b/pkgs/by-name/cd/cdemu-daemon/package.nix
+new file mode 100644
+index 000000000000..42cac77cba31
+--- /dev/null
++++ b/pkgs/by-name/cd/cdemu-daemon/package.nix
+@@ -0,0 +1,63 @@
++{
++  stdenv,
++  cmake,
++  pkg-config,
++  glib,
++  libao,
++  intltool,
++  libmirage,
++  coreutils,
 +  fetchurl,
 +  lib,
- }:
- 
--let
--  inherit
--    (callPackage ./common-drv-attrs.nix {
--      version = "3.2.10";
--      pname = "libmirage";
--      hash = "sha256-+T5Gu3VcprCkSJcq/kTySRnNI7nc+GbRtctLkzPhgK4=";
--    })
--    pname
--    version
--    src
--    meta
--    ;
--in
--stdenv.mkDerivation {
--  inherit pname version src;
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cdemu-daemon";
++  version = "3.2.7";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/cdemu/cdemu-daemon-${finalAttrs.version}.tar.xz";
++    hash = "sha256-EKh2G6RA9Yq46BpTAqN2s6TpLJb8gwDuEpGiwdGcelc=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    intltool
++  ];
++
++  buildInputs = [
++    glib
++    libao
++    libmirage
++  ];
++
++  postInstall = ''
++    mkdir -p $out/share/dbus-1/services
++    cp -R ../service-example $out/share/cdemu
++    substitute \
++      $out/share/cdemu/net.sf.cdemu.CDEmuDaemon.service \
++      $out/share/dbus-1/services/net.sf.cdemu.CDEmuDaemon.service \
++      --replace /bin/true ${coreutils}/bin/true
++  '';
++
++  meta = {
++    description = "Suite of tools for emulating optical drives and discs";
++    longDescription = ''
++      CDEmu consists of:
++
++      - a kernel module implementing a virtual drive-controller
++      - libmirage which is a software library for interpreting optical disc images
++      - a daemon which emulates the functionality of an optical drive+disc
++      - textmode and GTK clients for controlling the emulator
++      - an image analyzer to view the structure of image files
++
++      Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
++    '';
++    homepage = "https://cdemu.sourceforge.io/about/daemon/";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ bendlas ];
++    mainProgram = "cdemu-daemon";
++  };
++})
+diff --git a/pkgs/by-name/gc/gcdemu/package.nix b/pkgs/by-name/gc/gcdemu/package.nix
+new file mode 100644
+index 000000000000..11fd3c2c7c88
+--- /dev/null
++++ b/pkgs/by-name/gc/gcdemu/package.nix
+@@ -0,0 +1,69 @@
++{
++  cmake,
++  pkg-config,
++  wrapGAppsHook3,
++  gobject-introspection,
++  python3Packages,
++  libnotify,
++  intltool,
++  adwaita-icon-theme,
++  gdk-pixbuf,
++  libappindicator-gtk3,
++  fetchurl,
++  lib,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "gcdemu";
++  version = "3.2.6";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/cdemu/gcdemu-${finalAttrs.version}.tar.xz";
++    hash = "sha256-w4vzKoSotL5Cjfr4Cu4YhNSWXJqS+n/vySrwvbhR1zA=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapGAppsHook3
++    intltool
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    libnotify
++    adwaita-icon-theme
++    gdk-pixbuf
++    libappindicator-gtk3
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pygobject3
++  ];
++
++  pyproject = false;
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = {
++    description = "Suite of tools for emulating optical drives and discs";
++    longDescription = ''
++      CDEmu consists of:
++
++      - a kernel module implementing a virtual drive-controller
++      - libmirage which is a software library for interpreting optical disc images
++      - a daemon which emulates the functionality of an optical drive+disc
++      - textmode and GTK clients for controlling the emulator
++      - an image analyzer to view the structure of image files
++
++      Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
++    '';
++    homepage = "https://cdemu.sourceforge.io/";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ bendlas ];
++  };
++})
+diff --git a/pkgs/by-name/im/image-analyzer/package.nix b/pkgs/by-name/im/image-analyzer/package.nix
+new file mode 100644
+index 000000000000..90fdb30a1821
+--- /dev/null
++++ b/pkgs/by-name/im/image-analyzer/package.nix
+@@ -0,0 +1,71 @@
++{
++  cmake,
++  pkg-config,
++  gobject-introspection,
++  wrapGAppsHook3,
++  python3Packages,
++  libxml2,
++  gnuplot,
++  adwaita-icon-theme,
++  gdk-pixbuf,
++  intltool,
++  libmirage,
++  fetchurl,
++  lib,
++}:
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "image-analyzer";
++  version = "3.2.6";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/cdemu/image-analyzer-${finalAttrs.version}.tar.xz";
++    hash = "sha256-7I8RUgd+k3cEzskJGbziv1f0/eo5QQXn62wGh/Y5ozc=";
++  };
++
++  buildInputs = [
++    libxml2
++    gnuplot
++    libmirage
++    adwaita-icon-theme
++    gdk-pixbuf
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pygobject3
++    matplotlib
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapGAppsHook3
++    intltool
++    gobject-introspection
++  ];
++
++  pyproject = false;
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = {
++    description = "Suite of tools for emulating optical drives and discs";
++    longDescription = ''
++      CDEmu consists of:
++
++      - a kernel module implementing a virtual drive-controller
++      - libmirage which is a software library for interpreting optical disc images
++      - a daemon which emulates the functionality of an optical drive+disc
++      - textmode and GTK clients for controlling the emulator
++      - an image analyzer to view the structure of image files
++
++      Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
++    '';
++    homepage = "https://cdemu.sourceforge.io/";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ bendlas ];
++  };
++})
+diff --git a/pkgs/by-name/li/libmirage/package.nix b/pkgs/by-name/li/libmirage/package.nix
+new file mode 100644
+index 000000000000..16e1cc2e3a01
+--- /dev/null
++++ b/pkgs/by-name/li/libmirage/package.nix
+@@ -0,0 +1,67 @@
++{
++  stdenv,
++  cmake,
++  pkg-config,
++  gobject-introspection,
++  vala,
++  glib,
++  libsndfile,
++  zlib,
++  bzip2,
++  xz,
++  libsamplerate,
++  intltool,
++  pcre,
++  util-linux,
++  libselinux,
++  libsepol,
++  fetchurl,
++  lib,
++}:
++
 +stdenv.mkDerivation (finalAttrs: {
 +  pname = "libmirage";
 +  version = "3.2.10";
@@ -440,39 +714,67 @@ index e2017be9616c..16e1cc2e3a01 100644
 +    url = "mirror://sourceforge/cdemu/libmirage-${finalAttrs.version}.tar.xz";
 +    hash = "sha256-+T5Gu3VcprCkSJcq/kTySRnNI7nc+GbRtctLkzPhgK4=";
 +  };
- 
-   env = {
-     PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "${placeholder "out"}/share/gir-1.0";
-@@ -47,6 +41,7 @@ stdenv.mkDerivation {
-     xz
-     libsamplerate
-   ];
 +
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -54,6 +49,7 @@ stdenv.mkDerivation {
-     gobject-introspection
-     vala
-   ];
++  env = {
++    PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "${placeholder "out"}/share/gir-1.0";
++    PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_TYPELIBDIR = "${placeholder "out"}/lib/girepository-1.0";
++  };
 +
-   propagatedBuildInputs = [
-     pcre
-     util-linux
-@@ -62,12 +58,10 @@ stdenv.mkDerivation {
-   ];
- 
-   meta = {
--    inherit (meta)
--      maintainers
--      license
--      platforms
--      ;
++  buildInputs = [
++    glib
++    libsndfile
++    zlib
++    bzip2
++    xz
++    libsamplerate
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    intltool
++    gobject-introspection
++    vala
++  ];
++
++  propagatedBuildInputs = [
++    pcre
++    util-linux
++    libselinux
++    libsepol
++  ];
++
++  meta = {
 +    maintainers = with lib.maintainers; [ bendlas ];
 +    license = lib.licenses.gpl2Plus;
 +    platforms = lib.platforms.linux;
-     description = "CD-ROM image access library";
-     homepage = "https://cdemu.sourceforge.io/about/libmirage/";
-   };
--}
++    description = "CD-ROM image access library";
++    homepage = "https://cdemu.sourceforge.io/about/libmirage/";
++  };
 +})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30674f248999..50c6c1d6a792 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1253,21 +1253,11 @@ with pkgs;
+     else
+       throw "Don't know 32-bit platform for cross from: ${stdenv.hostPlatform.stdenv}";
+ 
+-  cdemu-client = callPackage ../applications/emulators/cdemu/client.nix { };
+-
+-  cdemu-daemon = callPackage ../applications/emulators/cdemu/daemon.nix { };
+-
+   fceux-qt5 = fceux.override { ___qtVersion = "5"; };
+   fceux-qt6 = fceux.override { ___qtVersion = "6"; };
+ 
+-  gcdemu = callPackage ../applications/emulators/cdemu/gui.nix { };
+-
+-  image-analyzer = callPackage ../applications/emulators/cdemu/analyzer.nix { };
+-
+   kega-fusion = pkgsi686Linux.callPackage ../applications/emulators/kega-fusion { };
+ 
+-  libmirage = callPackage ../applications/emulators/cdemu/libmirage.nix { };
+-
+   mame-tools = lib.addMetaAttrs {
+     description = mame.meta.description + " (tools only)";
+   } (lib.getOutput "tools" mame);
