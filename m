@@ -1,28 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] matrix-authentication-service: 1.4.1 -> 1.5.0
-Date: Tue, 04 Nov 2025 12:45:01 +0000
-Message-ID: <458392.c3485823415@nixpkgs.nixlore.dev>
-In-Reply-To: <458392@nixpkgs.nixlore.dev>
-References: <458392@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] figsoda removed as maintainer -- adopt their packages!
+Date: Tue, 04 Nov 2025 12:47:22 +0000
+Message-ID: <458096.c3485831737@nixpkgs.nixlore.dev>
+In-Reply-To: <458096@nixpkgs.nixlore.dev>
+References: <458096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458392#issuecomment-3485823415
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458096#issuecomment-3485831737
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teutat3s wants to merge this PR.
+I skimmed through the list for packages that I use/have used.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: teutat3s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: teutat3s is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
+- It looks like `typstfmt` is in the process of being removed from nixpkgs: #455686
+- `typst` has 2 other maintainers and was updated to the latest versions so fast multiple people sent PRs, so I think it can be considered maintained
