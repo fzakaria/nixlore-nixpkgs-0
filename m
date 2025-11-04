@@ -1,30 +1,21 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-init: adopt by eclairevoyant
-Date: Tue, 04 Nov 2025 13:16:18 +0000
-Message-ID: <458466.patch.be8a886683d4@nixpkgs.nixlore.dev>
-In-Reply-To: <458466@nixpkgs.nixlore.dev>
-References: <458466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ligolo-ng: refactor
+Date: Tue, 04 Nov 2025 13:19:03 +0000
+Message-ID: <458429.r3416434901@nixpkgs.nixlore.dev>
+In-Reply-To: <458429@nixpkgs.nixlore.dev>
+References: <458429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458466/commits/be8a886683d4ca3277b97e47a4ece98b5cb0b9de
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458429#pullrequestreview-3416434901
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-init/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ni/nix-init/package.nix b/pkgs/by-name/ni/nix-init/package.nix
-index 345dfc53d98f..5504e02a8ddc 100644
---- a/pkgs/by-name/ni/nix-init/package.nix
-+++ b/pkgs/by-name/ni/nix-init/package.nix
-@@ -96,6 +96,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/nix-community/nix-init";
-     changelog = "https://github.com/nix-community/nix-init/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mpl20;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.eclairevoyant ];
-   };
- })
+https://github.com/user-attachments/assets/e042265e-3ded-455a-a51d-44107c2aa0ac
+now `--version` works too :)
+Thank you
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
