@@ -1,40 +1,38 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] pdfsam-basic: bump openjfx to 25
-Date: Tue, 04 Nov 2025 11:14:03 +0000
-Message-ID: <458428.patch.815d123d4f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] cratedb: bump jdk to 25
+Date: Tue, 04 Nov 2025 11:14:04 +0000
+Message-ID: <458428.patch.5a3c9c1c7cf4@nixpkgs.nixlore.dev>
 In-Reply-To: <458428@nixpkgs.nixlore.dev>
 References: <458428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458428/commits/815d123d4f823906bab2ce007cc5e9b2ca73fd08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458428/commits/5a3c9c1c7cf4d7899e3e4b481c418bba4e598472
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/pdfsam-basic/default.nix | 4 ++--
+ pkgs/by-name/cr/cratedb/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/pdfsam-basic/default.nix b/pkgs/applications/misc/pdfsam-basic/default.nix
-index b5c131015efb..20c3e7f262fd 100644
---- a/pkgs/applications/misc/pdfsam-basic/default.nix
-+++ b/pkgs/applications/misc/pdfsam-basic/default.nix
-@@ -4,7 +4,7 @@
-   makeDesktopItem,
-   fetchurl,
-   temurin-jre-bin-21,
--  javaPackages,
-+  openjfx25,
-   wrapGAppsHook3,
-   dpkg,
-   xorg,
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-          --set PDFSAM_JAVA_PATH ${temurin-jre-bin-21} \
-          --prefix LD_LIBRARY_PATH : ${
-            lib.makeLibraryPath [
--             javaPackages.openjfx23 # PDFSam Basic requires JDK 21 and JavaFX 23 https://github.com/torakiki/pdfsam/issues/785#issuecomment-3446564717
-+             openjfx25 # PDFSam Basic requires JDK 21 and JavaFX 23 https://github.com/torakiki/pdfsam/issues/785#issuecomment-3446564717
-              xorg.libXxf86vm
-              xorg.libXtst
-              gtk3
+diff --git a/pkgs/by-name/cr/cratedb/package.nix b/pkgs/by-name/cr/cratedb/package.nix
+index 77158519c689..a0a21297a038 100644
+--- a/pkgs/by-name/cr/cratedb/package.nix
++++ b/pkgs/by-name/cr/cratedb/package.nix
+@@ -4,13 +4,13 @@
+   maven,
+   fetchFromGitHub,
+   replaceVars,
+-  openjdk23,
++  jdk25,
+   libarchive,
+   makeWrapper,
+ }:
+ let
+   # Wants at least Java 22
+-  jdk = openjdk23;
++  jdk = jdk25;
+   version = "5.9.6";
+ in
+ maven.buildMavenPackage {
