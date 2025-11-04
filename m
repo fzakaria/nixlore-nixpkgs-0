@@ -1,8 +1,8 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nanotts: fix build with cmake4, unbreak
-Date: Tue, 04 Nov 2025 18:34:46 +0000
-Message-ID: <455595.closed.1762281286@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 18:34:50 +0000
+Message-ID: <455595.reopened.1762281290@nixpkgs.nixlore.dev>
 In-Reply-To: <455595@nixpkgs.nixlore.dev>
 References: <455595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
