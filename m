@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymitsubishi: 0.4.0 -> 0.4.1
-Date: Tue, 04 Nov 2025 20:33:56 +0000
-Message-ID: <458587.patch.27ba246c77a9@nixpkgs.nixlore.dev>
-In-Reply-To: <458587@nixpkgs.nixlore.dev>
-References: <458587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] librewolf-unwrapped: 144.0 -> 144.0.2
+Date: Tue, 04 Nov 2025 20:34:24 +0000
+Message-ID: <458588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458587/commits/27ba246c77a9184ff2410c0dc54323058cf34b07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458588
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymitsubishi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #458541.
 
-diff --git a/pkgs/development/python-modules/pymitsubishi/default.nix b/pkgs/development/python-modules/pymitsubishi/default.nix
-index dfc4b6ff41e4..25e4253730c1 100644
---- a/pkgs/development/python-modules/pymitsubishi/default.nix
-+++ b/pkgs/development/python-modules/pymitsubishi/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymitsubishi";
--  version = "0.4.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pymitsubishi";
-     repo = "pymitsubishi";
-     tag = "v${version}";
--    hash = "sha256-oMv+GKdl1H1S5mYUYfTUHuLM5yvkvD44dy9DEsQVAyg=";
-+    hash = "sha256-Uh3hlgXYgGDZDpEJInLX323fftVciwh9fLEKF2Kozq0=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458588
+base-commit: e6c5d95d38be8a3f4830cb244afe63e4f06e10b1
