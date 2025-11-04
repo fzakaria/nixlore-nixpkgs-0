@@ -1,19 +1,21 @@
-From: "HttpRafa" <HttpRafa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labymod-launcher: 2.1.12 -> 2.1.13
-Date: Tue, 04 Nov 2025 15:42:59 +0000
-Message-ID: <458399.r3417188961@nixpkgs.nixlore.dev>
-In-Reply-To: <458399@nixpkgs.nixlore.dev>
-References: <458399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] ci/github-script/bot: improve parallelism
+Date: Tue, 04 Nov 2025 15:43:36 +0000
+Message-ID: <458511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458399#pullrequestreview-3417188961
-X-GitHub-Login: HttpRafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458511
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #458409.
 
-LGTM
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: HttpRafa <HttpRafa@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458511
+base-commit: 765f1ba88c656be313c361de3835007bc0a84c51
