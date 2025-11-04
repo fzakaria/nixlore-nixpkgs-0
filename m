@@ -1,19 +1,28 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: specify default-user-shell
-Date: Tue, 04 Nov 2025 23:23:16 +0000
-Message-ID: <458591.c3488356375@nixpkgs.nixlore.dev>
-In-Reply-To: <458591@nixpkgs.nixlore.dev>
-References: <458591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.10.0 -> 0.11.3
+Date: Tue, 04 Nov 2025 23:28:32 +0000
+Message-ID: <458620.c3488367669@nixpkgs.nixlore.dev>
+In-Reply-To: <458620@nixpkgs.nixlore.dev>
+References: <458620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458591#issuecomment-3488356375
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458620#issuecomment-3488367669
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's [failing to run nixfmt](https://github.com/NixOS/nixpkgs/actions/runs/19085853761/job/54525779818) due to a hash mismatch?
+@ljxfstorm wants to merge this PR.
 
-![image](https://github.com/user-attachments/assets/c734b19a-e1b3-4c71-a799-2475d1159493)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ljxfstorm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ljxfstorm is a maintainer of all touched packages.
 
-The code is definitely properly formatted because [the check passed for the PR](https://github.com/NixOS/nixpkgs/actions/runs/19082277017/job/54513825947?pr=458591). Not sure what to do here...
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
