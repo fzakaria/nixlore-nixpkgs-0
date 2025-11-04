@@ -1,107 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: 6.5.0 -> 6.5.1
-Date: Tue, 04 Nov 2025 12:17:46 +0000
-Message-ID: <458440.c3485693354@nixpkgs.nixlore.dev>
-In-Reply-To: <458440@nixpkgs.nixlore.dev>
-References: <458440@nixpkgs.nixlore.dev>
+Subject: Re: steam: cant add drive
+Date: Tue, 04 Nov 2025 12:19:11 +0000
+Message-ID: <458086.c3485698781@nixpkgs.nixlore.dev>
+In-Reply-To: <458086@nixpkgs.nixlore.dev>
+References: <458086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458440#issuecomment-3485693354
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458086#issuecomment-3485698781
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 458440 -a chhoto-url.tests`
-Commit: [`616a960184d541be446e05e881edba62eb00f062`](https://github.com/NixOS/nixpkgs/commit/616a960184d541be446e05e881edba62eb00f062) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/616a960184d541be446e05e881edba62eb00f062..pull/458440/head))
-Merge: [`f9d6f99e1191e1941c9cfb467c0d7890e7ae7316`](https://github.com/NixOS/nixpkgs/commit/f9d6f99e1191e1941c9cfb467c0d7890e7ae7316)
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/19067939049
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-458440-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/j43x5n3r36xc2majqak6m4g2l6fpapn3-chhoto-url-6.5.1 \
-  /nix/store/8i68wg48ghdvz6059x0yrnzqsqki29s7-vm-test-run-chhoto-url
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-458440-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/p9nh263b6557iv45nmjq07r207q7krvf-chhoto-url-6.5.1
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-458440-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/zc8hd78h9wnn3vf1r8fb2skv91x08dxr-chhoto-url-6.5.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-458440-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/sd6k76kwz535s1b595aggzzhr28snvv2-chhoto-url-6.5.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- chhoto-url
-- chhoto-url.tests.chhoto-url
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
+Found the issue. The issue was an invalid fuse config.... After removing the config it works greak!
