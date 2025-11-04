@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] LycheeSlicer: 7.4.5 -> 7.4.6
-Date: Tue, 04 Nov 2025 07:16:36 +0000
-Message-ID: <458364.patch.569f707da65b@nixpkgs.nixlore.dev>
-In-Reply-To: <458364@nixpkgs.nixlore.dev>
-References: <458364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.4.26 -> 0.4.28
+Date: Tue, 04 Nov 2025 07:19:44 +0000
+Message-ID: <458324.merged.1762240784@nixpkgs.nixlore.dev>
+In-Reply-To: <458324@nixpkgs.nixlore.dev>
+References: <458324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458364/commits/569f707da65b67e545f59637efe715e61ae113a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458324
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ly/LycheeSlicer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ly/LycheeSlicer/package.nix b/pkgs/by-name/ly/LycheeSlicer/package.nix
-index a8237fbd249b..5db8aeb1f0b8 100644
---- a/pkgs/by-name/ly/LycheeSlicer/package.nix
-+++ b/pkgs/by-name/ly/LycheeSlicer/package.nix
-@@ -9,11 +9,11 @@
- }:
- let
-   pname = "LycheeSlicer";
--  version = "7.4.5";
-+  version = "7.4.6";
- 
-   src = fetchurl {
-     url = "https://mango-lychee.nyc3.cdn.digitaloceanspaces.com/LycheeSlicer-${version}.AppImage";
--    hash = "sha256-UY8bS3nPhUqyBeMD7Ou6OJZ2LKFi3QbNGeTSmtC1Sbg=";
-+    hash = "sha256-4Cqhr++RP8FlWUMQyfpEY7df2Ai3aqrzwX+kZ+SzGCQ=";
-   };
- 
-   desktopItem = makeDesktopItem {
+Merged into staging-next as f83d5a18723abf1fc37dc11cee593859567f3e26.
