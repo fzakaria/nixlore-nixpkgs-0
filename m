@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "c31io" <c31io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-10-24 -> 0-unstable-2025-11-01
-Date: Tue, 04 Nov 2025 02:01:39 +0000
-Message-ID: <458046.merged.1762221699@nixpkgs.nixlore.dev>
-In-Reply-To: <458046@nixpkgs.nixlore.dev>
-References: <458046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatbox: 1.16.4 -> 1.17.0
+Date: Tue, 04 Nov 2025 02:05:04 +0000
+Message-ID: <457996.r3413673095@nixpkgs.nixlore.dev>
+In-Reply-To: <457996@nixpkgs.nixlore.dev>
+References: <457996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458046
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457996#pullrequestreview-3413673095
+X-GitHub-Login: c31io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 895a93ddace88187cc5bdbab334af1e92efc407a.
+Approved.
+
+Reviewed-by: c31io <c31io@users.noreply.github.com>
