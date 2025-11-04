@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magika: 0.6.2 -> 1.0.1
-Date: Tue, 04 Nov 2025 21:49:00 +0000
-Message-ID: <458389.merged.1762292940@nixpkgs.nixlore.dev>
-In-Reply-To: <458389@nixpkgs.nixlore.dev>
-References: <458389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta: defaultCPEParts: accomodate null pname
+Date: Tue, 04 Nov 2025 21:49:22 +0000
+Message-ID: <458529.r3418745695@nixpkgs.nixlore.dev>
+In-Reply-To: <458529@nixpkgs.nixlore.dev>
+References: <458529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458389
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458529#pullrequestreview-3418745695
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d59d5b543e610ba5ebebbcdcb3d9db65dbcf887f.
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
