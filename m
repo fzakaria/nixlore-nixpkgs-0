@@ -1,30 +1,27 @@
-From: "netpleb" <netpleb@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifi: remove redundant java arg
-Date: Tue, 04 Nov 2025 00:44:21 +0000
-Message-ID: <458297.patch.c409a3be045d@nixpkgs.nixlore.dev>
-In-Reply-To: <458297@nixpkgs.nixlore.dev>
-References: <458297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: fix versioning
+Date: Tue, 04 Nov 2025 00:46:12 +0000
+Message-ID: <458287.rc2488278487@nixpkgs.nixlore.dev>
+In-Reply-To: <458287.patch.5bf4fe545840@nixpkgs.nixlore.dev>
+References: <458287@nixpkgs.nixlore.dev> <458287.patch.5bf4fe545840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458297/commits/c409a3be045d0a330d81d716265adc06a057d2db
-X-GitHub-Login: netpleb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458287#discussion_r2488278487
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/unifi.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/by-name/cl/clickhouse/update.sh b/pkgs/by-name/cl/clickhouse/update.sh
+> @@ -0,0 +1,78 @@
+> [...]
+> +}
+> +
+> +fname="$1"
+> +echoerr "Working on $fname"
+> +shift
+> +
+> +# Fetch latest tags from the repo, leave only stable and lts, use version sort in reverse order.
+> +all_tags=$(curl -s https://api.github.com/repos/ClickHouse/ClickHouse/tags \
 
-diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index 50f8f844188a..61d07f0309f3 100644
---- a/nixos/modules/services/networking/unifi.nix
-+++ b/nixos/modules/services/networking/unifi.nix
-@@ -12,7 +12,6 @@ let
-   cmd = lib.escapeShellArgs (
-     [
-       "@${cfg.jrePackage}/bin/java"
--      "java"
-       "--add-opens=java.base/java.lang=ALL-UNNAMED"
-       "--add-opens=java.base/java.time=ALL-UNNAMED"
-       "--add-opens=java.base/sun.security.util=ALL-UNNAMED"
+This should expand `GITHUB_TOKEN` where available (see my latest `prometheus` PR) - presumably the NixOS infra has one set with all the API calls it's doing.
