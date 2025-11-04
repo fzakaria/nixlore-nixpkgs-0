@@ -1,46 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_35/52]_glycin-loaders:_2.0.2_=E2=86=92_2.0.4?=
-Date: Tue, 04 Nov 2025 02:56:33 +0000
-Message-ID: <458325.patch.480fb5479f8a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_36/52]_evolution-data-server:_3.58.0_=E2=86=92_3.58.1?=
+Date: Tue, 04 Nov 2025 02:56:34 +0000
+Message-ID: <458325.patch.7e1ef1c8938b@nixpkgs.nixlore.dev>
 In-Reply-To: <458325@nixpkgs.nixlore.dev>
 References: <458325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/480fb5479f8a1898e878e4f5cc65295ce08ba3bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/7e1ef1c8938b8004c6c4bf6afc83cb6145060370
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glycin/-/compare/2.0.2...2.0.4
+https://gitlab.gnome.org/GNOME/evolution-data-server/-/compare/3.58.0...3.58.1
 
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gl/glycin-loaders/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ev/evolution-data-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
-index 3c6ff4114f26..97a6e6374acd 100644
---- a/pkgs/by-name/gl/glycin-loaders/package.nix
-+++ b/pkgs/by-name/gl/glycin-loaders/package.nix
-@@ -25,17 +25,17 @@
+diff --git a/pkgs/by-name/ev/evolution-data-server/package.nix b/pkgs/by-name/ev/evolution-data-server/package.nix
+index eed95cc14c07..42bd77f70832 100644
+--- a/pkgs/by-name/ev/evolution-data-server/package.nix
++++ b/pkgs/by-name/ev/evolution-data-server/package.nix
+@@ -50,7 +50,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "glycin-loaders";
--  version = "2.0.2";
-+  version = "2.0.4";
+   pname = "evolution-data-server";
+-  version = "3.58.0";
++  version = "3.58.1";
+ 
+   outputs = [
+     "out"
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ZYAOhWs37byNXDM1rVNBUFgc4/LwhFTdAwKiZHC9nRM=";
-+    hash = "sha256-w4FHIA9YBKJXNBZ46LzjFLz/eadvmGqMMnnZ2Ej4v/c=";
+     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor finalAttrs.version}/evolution-data-server-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-orWguNsRtyjtwdbxwincJxGWK3qHwDhCIdrI2WAAzvc=";
++    hash = "sha256-qRSSiBTviH8Jebp46o17zJj5bPB8u3CwBRmAvZDsNfA=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
-     name = "glycin-loaders-deps-${finalAttrs.version}";
--    hash = "sha256-9cpvRNqymxkOi6L5oZDGyvB68rzEt97qB8uqzhUYsao=";
-+    hash = "sha256-r0TmBggpLG3wwZSWJr1bwyG5RHP/nvDGEJ/JFVAzEFA=";
-     dontConfigure = true;
-   };
- 
+   patches = [
