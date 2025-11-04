@@ -1,45 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlas: 0.37.0 -> 0.38.0
-Date: Tue, 04 Nov 2025 10:01:41 +0000
-Message-ID: <458404.patch.935c9109572f@nixpkgs.nixlore.dev>
-In-Reply-To: <458404@nixpkgs.nixlore.dev>
-References: <458404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] haskellPackages.duckdb-ffi: mark as broken
+Date: Tue, 04 Nov 2025 10:04:31 +0000
+Message-ID: <458396.r3415340488@nixpkgs.nixlore.dev>
+In-Reply-To: <458396@nixpkgs.nixlore.dev>
+References: <458396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458404/commits/935c9109572f820ebe13a4daa7952cd69fc90435
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458396#pullrequestreview-3415340488
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atlas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/at/atlas/package.nix b/pkgs/by-name/at/atlas/package.nix
-index 667772b77b84..e7295ec77842 100644
---- a/pkgs/by-name/at/atlas/package.nix
-+++ b/pkgs/by-name/at/atlas/package.nix
-@@ -9,19 +9,19 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "atlas";
--  version = "0.37.0";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "ariga";
-     repo = "atlas";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9OX2CmL9/5LzIbYHQKvC/wRCifGq9Ycycvr3uYck94Q=";
-+    hash = "sha256-OS0UYrE+5spErR/S+7AsYDPcCce3EEWvcBBKh+8FkTo=";
-   };
- 
-   modRoot = "cmd/atlas";
- 
-   proxyVendor = true;
--  vendorHash = "sha256-wIDPTgfpWD0E9Afi5NHvL684k7YPjYkQIpHotNZeneY=";
-+  vendorHash = "sha256-xlKU/hxSjQWSQV++7RHfY4hZhm2tWCPS6DcyaGNnmhc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Looking at that Setup.hs, this makes sense to me.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
