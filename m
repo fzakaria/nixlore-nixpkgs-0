@@ -1,17 +1,27 @@
-From: "Hasnep" <Hasnep@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: 1.32.0 -> 1.32.1
-Date: Tue, 04 Nov 2025 17:43:38 +0000
-Message-ID: <458537.r3417900007@nixpkgs.nixlore.dev>
-In-Reply-To: <458537@nixpkgs.nixlore.dev>
-References: <458537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.strings: init escapePythonBytes
+Date: Tue, 04 Nov 2025 17:44:28 +0000
+Message-ID: <458502.rc2491520730@nixpkgs.nixlore.dev>
+In-Reply-To: <458502.patch.115098a4621a@nixpkgs.nixlore.dev>
+References: <458502@nixpkgs.nixlore.dev> <458502.patch.115098a4621a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458537#pullrequestreview-3417900007
-X-GitHub-Login: Hasnep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458502#discussion_r2491520730
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -1467,6 +1467,73 @@ rec {
+> [...]
+> 
+> +  /**
+> +    Quotes a string `s` so that it can be embedded in a Python script as a [bytes
+> +    literal](https://docs.python.org/3/reference/lexical_analysis.html#bytes-literals).
+> +
+> +    This function allows you to turn a Nix string value into a Python bytes value rather than a
+> +    Python string value. This is because the Nix expression language and the Python programming
+> +    language use the term “string” to refer to different things. In the Nix expression language,
 
-Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
+What happened here?
