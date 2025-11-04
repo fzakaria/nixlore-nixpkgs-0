@@ -1,15 +1,15 @@
-From: "GwendalBeaumont" <GwendalBeaumont@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] terraform-providers.hashicorp_google: 7.8.0 -> 7.9.0 (#458158)
-Date: Tue, 04 Nov 2025 14:35:46 +0000
-Message-ID: <458488.patch.49279ec09de7@nixpkgs.nixlore.dev>
-In-Reply-To: <458488@nixpkgs.nixlore.dev>
-References: <458488@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsMusl.spandsp on staging-next
+Date: Tue, 04 Nov 2025 14:35:47 +0000
+Message-ID: <458398.c3486314682@nixpkgs.nixlore.dev>
+In-Reply-To: <458398@nixpkgs.nixlore.dev>
+References: <458398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458488/commits/49279ec09de76db73757fe6c25efe3fcca8b2df4
-X-GitHub-Login: GwendalBeaumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458398#issuecomment-3486314682
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 49279ec09de76db73757fe6c25efe3fcca8b2df4 is a merge and has no patch of its own.]
+Needs more backports I suppose.  I was on aarch64-linux so probably a different set of memory safety issues manifesting.
