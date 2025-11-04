@@ -1,28 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/documenso: init module
-Date: Tue, 04 Nov 2025 11:56:18 +0000
-Message-ID: <458221.rc2490230586@nixpkgs.nixlore.dev>
-In-Reply-To: <458221.patch.7ce2f05b5072@nixpkgs.nixlore.dev>
-References: <458221@nixpkgs.nixlore.dev> <458221.patch.7ce2f05b5072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/github-script/bot: improve parallelism
+Date: Tue, 04 Nov 2025 11:56:56 +0000
+Message-ID: <458409.rc2490232321@nixpkgs.nixlore.dev>
+In-Reply-To: <458409.patch.810b9ba51da5@nixpkgs.nixlore.dev>
+References: <458409@nixpkgs.nixlore.dev> <458409.patch.810b9ba51da5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458221#discussion_r2490230586
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458409#discussion_r2490232321
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/documenso.nix b/nixos/modules/services/web-apps/documenso.nix
-> @@ -0,0 +1,204 @@
-> [...]
-> +      ];
-> +    };
-> +
-> +    systemd.services =
-> +      let
-> +
-> +        environment = {
-> +          NEXTAUTH_SECRET = cfg.authSecret;
+> diff --git a/ci/github-script/withRateLimit.js b/ci/github-script/withRateLimit.js
+> @@ -13,7 +13,7 @@ module.exports = async ({ github, core }, callback) => {
+>    //   https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api
+>    const allLimits = new Bottleneck({
+>      // Avoid concurrent requests
+> -    maxConcurrent: 1,
+> +    maxConcurrent: 20,
 
-We cant leave the secrets in the environment.
-Look for instances of loadcredentials which is systemd s mechanism to handle secrets
+Would it be better to make this configurable, so that other workflows can continue to have `maxConcurrent: 1` while `bot.js` specifically can increase its value?
