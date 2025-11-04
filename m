@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fireye04" <Fireye04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hurl: modernize, adopt
-Date: Tue, 04 Nov 2025 18:21:41 +0000
-Message-ID: <458514.merged.1762280501@nixpkgs.nixlore.dev>
-In-Reply-To: <458514@nixpkgs.nixlore.dev>
-References: <458514@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: surge-XT
+Date: Tue, 04 Nov 2025 18:22:03 +0000
+Message-ID: <458352.c3487463457@nixpkgs.nixlore.dev>
+In-Reply-To: <458352@nixpkgs.nixlore.dev>
+References: <458352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458514
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458352#issuecomment-3487463457
+X-GitHub-Login: Fireye04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22149159fef2ad3e50f9aef0d652ff650966734d.
+Updated my flake inputs and tried again, but I'm still getting a build failure. This is probably a me problem (I'm still relatively new to nix), but figured I'd report it while I work on trying to get it working.
