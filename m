@@ -1,36 +1,35 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] azure-cli-extensions.migrate: init at 2.0.1b1
-Date: Tue, 04 Nov 2025 11:25:19 +0000
-Message-ID: <458431.patch.f6bd37410fe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] azure-cli-extensions.palo-alto-networks: 1.1.2b2 -> 1.1.2
+Date: Tue, 04 Nov 2025 11:25:20 +0000
+Message-ID: <458431.patch.90817f4d9aac@nixpkgs.nixlore.dev>
 In-Reply-To: <458431@nixpkgs.nixlore.dev>
 References: <458431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458431/commits/f6bd37410fe3a23874b711c2656750c9df7ceedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458431/commits/90817f4d9aac69ff5b4585796e2a3f7da60247c0
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/az/azure-cli/extensions-generated.json | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/az/azure-cli/extensions-generated.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 0944d497f7b6..43f44cd6f322 100644
+index 43f44cd6f322..8eccafc59a7b 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -685,6 +685,13 @@
-     "hash": "sha256-i6RQpaPar6i5trbp7oIk9Gj9lyMy6QUADyrMf/AM2bs=",
-     "description": "Microsoft Azure Command-Line Tools Microsoft Fabric Extension"
+@@ -813,9 +813,9 @@
    },
-+  "migrate": {
-+    "pname": "migrate",
-+    "version": "2.0.1b1",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/migrate-2.0.1b1-py3-none-any.whl",
-+    "hash": "sha256-vRMg/oeqSFXwZaB6J6RO51U6kjWdE4O7EWc/i4LxOmU=",
-+    "description": "Support for Azure Migrate preview"
-+  },
-   "mixed-reality": {
-     "pname": "mixed-reality",
-     "version": "1.0.0b1",
+   "palo-alto-networks": {
+     "pname": "palo-alto-networks",
+-    "version": "1.1.2b2",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/palo_alto_networks-1.1.2b2-py3-none-any.whl",
+-    "hash": "sha256-xOjYa4QakDrL4Xud0OHvJuY7Df2l2B1mnqw8aMlqiAg=",
++    "version": "1.1.2",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/palo_alto_networks-1.1.2-py3-none-any.whl",
++    "hash": "sha256-ZxLr6FrIbm4SroHRSxSgG5R4boKdlJ1EQ1rC3ralq70=",
+     "description": "Microsoft Azure Command-Line Tools PaloAltoNetworks Extension"
+   },
+   "peering": {
