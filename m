@@ -1,17 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: fix versioning
-Date: Tue, 04 Nov 2025 21:18:58 +0000
-Message-ID: <458287.r3418668860@nixpkgs.nixlore.dev>
-In-Reply-To: <458287@nixpkgs.nixlore.dev>
-References: <458287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuls: 0.35.1 -> 0.36.2
+Date: Tue, 04 Nov 2025 21:19:10 +0000
+Message-ID: <458457.r3418669380@nixpkgs.nixlore.dev>
+In-Reply-To: <458457@nixpkgs.nixlore.dev>
+References: <458457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458287#pullrequestreview-3418668860
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458457#pullrequestreview-3418669380
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
