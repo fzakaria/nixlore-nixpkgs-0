@@ -1,31 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-csp-collector: 0.0.16-unstable-2025-10-10 -> 0.0.16
+Subject: [PATCH 1/1] buildstream: Add support for bash/zsh completions
 Date: Tue, 04 Nov 2025 22:35:12 +0000
-Message-ID: <458633.patch.11af8f8c95db@nixpkgs.nixlore.dev>
-In-Reply-To: <458633@nixpkgs.nixlore.dev>
-References: <458633@nixpkgs.nixlore.dev>
+Message-ID: <458634.patch.a571ad40db5e@nixpkgs.nixlore.dev>
+In-Reply-To: <458634@nixpkgs.nixlore.dev>
+References: <458634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458633/commits/11af8f8c95db9b43a6053b131090eba08f1fd2b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458634/commits/a571ad40db5e368b23aa2249512270136e313909
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/go-csp-collector/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/bu/buildstream/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/go/go-csp-collector/package.nix b/pkgs/by-name/go/go-csp-collector/package.nix
-index c8437b2b122b..18a7458594d9 100644
---- a/pkgs/by-name/go/go-csp-collector/package.nix
-+++ b/pkgs/by-name/go/go-csp-collector/package.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
+index cd9f2d3a1d1f..b85030c9a0d0 100644
+--- a/pkgs/by-name/bu/buildstream/package.nix
++++ b/pkgs/by-name/bu/buildstream/package.nix
+@@ -10,6 +10,9 @@
+   lzip,
+   patch,
  
- buildGoModule (finalAttrs: {
-   pname = "go-csp-collector";
--  version = "0.0.16-unstable-2025-10-10";
-+  version = "0.0.16";
++  # nativeBuildInputs
++  installShellFiles,
++
+   # tests
+   addBinToPathHook,
+   gitMinimal,
+@@ -62,6 +65,10 @@ python3Packages.buildPythonApplication rec {
+     python3Packages.buildstream-plugins
+   ];
  
-   src = fetchFromGitHub {
-     owner = "jacobbednarz";
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
+   buildInputs = [
+     fuse3
+     lzip
+@@ -110,6 +117,12 @@ python3Packages.buildPythonApplication rec {
+     "tests/internals/cascache.py"
+   ];
+ 
++  postInstall = ''
++    installShellCompletion --cmd bst \
++      --bash src/buildstream/data/bst \
++      --zsh src/buildstream/data/zsh/_bst
++  '';
++
+   versionCheckProgram = "${placeholder "out"}/bin/bst";
+   versionCheckProgramArg = "--version";
+ 
