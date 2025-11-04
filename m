@@ -1,55 +1,54 @@
 From: "azey" <me@azey.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] terminus-font-ttf: modernize, add azey7f as maintainer
-Date: Tue, 04 Nov 2025 02:28:15 +0000
-Message-ID: <458321.patch.f4b84cd12e42@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libmnl: modernize, add azey7f as maintainer
+Date: Tue, 04 Nov 2025 02:28:16 +0000
+Message-ID: <458321.patch.3f5e8cb94964@nixpkgs.nixlore.dev>
 In-Reply-To: <458321@nixpkgs.nixlore.dev>
 References: <458321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458321/commits/f4b84cd12e421faae9cfd50b92da27ae13e106e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458321/commits/3f5e8cb94964decf7a7d3e74f933ee6085744447
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/terminus_font_ttf/package.nix | 12 ++++++------
+ pkgs/by-name/li/libmnl/package.nix | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/te/terminus_font_ttf/package.nix b/pkgs/by-name/te/terminus_font_ttf/package.nix
-index a68c7952c114..e79b4be6883a 100644
---- a/pkgs/by-name/te/terminus_font_ttf/package.nix
-+++ b/pkgs/by-name/te/terminus_font_ttf/package.nix
-@@ -4,12 +4,12 @@
-   fetchzip,
+diff --git a/pkgs/by-name/li/libmnl/package.nix b/pkgs/by-name/li/libmnl/package.nix
+index 4c6502e617c0..d43676f1af15 100644
+--- a/pkgs/by-name/li/libmnl/package.nix
++++ b/pkgs/by-name/li/libmnl/package.nix
+@@ -4,13 +4,13 @@
+   fetchurl,
  }:
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "terminus-font-ttf";
-   version = "4.49.3";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libmnl";
+   version = "1.0.5";
  
-   src = fetchzip {
--    url = "https://files.ax86.net/terminus-ttf/files/${version}/terminus-ttf-${version}.zip";
-+    url = "https://files.ax86.net/terminus-ttf/files/${finalAttrs.version}/terminus-ttf-${finalAttrs.version}.zip";
-     hash = "sha256-dK7MH4I1RhsIGzcnRA+7f3P5oi9B63RA+uASVDNtxNI=";
+   src = fetchurl {
+-    url = "https://netfilter.org/projects/libmnl/files/${pname}-${version}.tar.bz2";
+-    sha256 = "09851ns07399rbz0y8slrlmnw3fn1nakr8d37pxjn5gkks8rnjr7";
++    url = "https://netfilter.org/projects/libmnl/files/libmnl-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-J0ubkZ7zFSv7PaOhPJUN1g1uK81UIw/+yimNA7QNBSU=";
    };
  
-@@ -26,14 +26,14 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Clean fixed width TTF font";
-     longDescription = ''
-       Monospaced bitmap font designed for long work with computers
-       (TTF version, mainly for Java applications)
+   meta = {
+@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
+       libmnl is a minimalistic user-space library oriented to Netlink developers.
+       There are a lot of common tasks in parsing, validating, constructing of both the Netlink
+       header and TLVs that are repetitive and easy to get wrong.
+-      This library aims to provide simple helpers that allows you to re-use code and to avoid
++      This library aims to provide simple helpers that allow you to re-use code and avoid
+       re-inventing the wheel.
      '';
-     homepage = "https://files.ax86.net/terminus-ttf";
--    license = licenses.ofl;
--    maintainers = [ ];
-+    license = lib.licenses.ofl;
+     homepage = "https://netfilter.org/projects/libmnl/index.html";
+     license = lib.licenses.lgpl21Plus;
+-
+     platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ azey7f ];
    };
 -}
