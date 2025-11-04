@@ -1,21 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bresilla" <bresilla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: hide rhino behind withJava option
-Date: Tue, 04 Nov 2025 15:17:40 +0000
-Message-ID: <457932.c3486513339@nixpkgs.nixlore.dev>
-In-Reply-To: <457932@nixpkgs.nixlore.dev>
-References: <457932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rerun: add C++ SDK support, build librerun_c from source
+Date: Tue, 04 Nov 2025 15:25:22 +0000
+Message-ID: <457945.rc2490962477@nixpkgs.nixlore.dev>
+In-Reply-To: <457945.rc2487904180@nixpkgs.nixlore.dev>
+References: <457945@nixpkgs.nixlore.dev> <457945.rc2487904180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457932#issuecomment-3486513339
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457945#discussion_r2490962477
+X-GitHub-Login: bresilla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding the comment: if we exclude the Java deps, is libreoffice clean of non-source items 
+> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+> @@ -155,6 +166,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +      cp "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/librerun_c.a" $out/lib/
+> +    fi
+> +
+> +    # Install CMake config files
+> +    mkdir -p $dev/lib/cmake/rerun_sdk
+> +    cp $src/rerun_cpp/CMakeLists.txt $dev/lib/cmake/rerun_sdk/
+> +    cp $src/rerun_cpp/Config.cmake.in $dev/lib/cmake/rerun_sdk/
+> +    cp $src/rerun_cpp/download_and_build_arrow.cmake $dev/lib/cmake/rerun_sdk/
 
-Let's start with simple things — have you tried dropping `unowinreg.dll` in `default.nix` and building? I haven't kept up whether it is still build-relevant. Hopefully it is not used meaningfully at least on non-Windows…
-
-> can sourceProvenance be dependent on the withJava flag?
-
-I don't see why not, we have configuration-dependent meta from time to time
+Yes. Well, I'll test with `make install` and if works, then I'll submit the change - once I am back at my computer 😁😁
