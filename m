@@ -1,15 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tora: fix build with cmake4, mark as broken
-Date: Tue, 04 Nov 2025 10:17:14 +0000
-Message-ID: <455510.c3485105417@nixpkgs.nixlore.dev>
-In-Reply-To: <455510@nixpkgs.nixlore.dev>
-References: <455510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svp: 4.6.263 -> 4.7.305
+Date: Tue, 04 Nov 2025 10:23:43 +0000
+Message-ID: <455327.r3415470103@nixpkgs.nixlore.dev>
+In-Reply-To: <455327@nixpkgs.nixlore.dev>
+References: <455327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455510#issuecomment-3485105417
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455327#pullrequestreview-3415470103
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg any news on this one? thank you!
+Approved.
+
+Diff LGTM
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
