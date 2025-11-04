@@ -1,56 +1,50 @@
-From: "71zenith" <71zenith@users.noreply.github.com>
+From: "Mori Zen" <92977828+71zenith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify-player: 0.21.0 -> 0.21.1
-Date: Tue, 04 Nov 2025 04:55:10 +0000
-Message-ID: <458344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify-player: 0.21.0 -> 0.21.1
+Date: Tue, 04 Nov 2025 04:55:11 +0000
+Message-ID: <458344.patch.1245c5754e1a@nixpkgs.nixlore.dev>
+In-Reply-To: <458344@nixpkgs.nixlore.dev>
+References: <458344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458344/commits/1245c5754e1a689fbf0c0372b6ff803990c1df30
 X-GitHub-Login: 71zenith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated spotify-player from 0.21.0 to 0.21.1 . Does not have massive changes for spotify-player users but removes a previously required patch for Nixos.
-
-## Things done
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sp/spotify-player/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458344
-base-commit: 1de8d4dc43b61844b02fe149673aab5839f66a79
+diff --git a/pkgs/by-name/sp/spotify-player/package.nix b/pkgs/by-name/sp/spotify-player/package.nix
+index 62cbb42c21d0..e2c14b916ae9 100644
+--- a/pkgs/by-name/sp/spotify-player/package.nix
++++ b/pkgs/by-name/sp/spotify-player/package.nix
+@@ -50,24 +50,16 @@ assert lib.assertOneOf "withAudioBackend" withAudioBackend [
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "spotify-player";
+-  version = "0.21.0";
++  version = "0.21.1";
+ 
+   src = fetchFromGitHub {
+     owner = "aome510";
+     repo = "spotify-player";
+     tag = "v${version}";
+-    hash = "sha256-nOswrYt9NrzJV6CFBWZCpj/wIJnIgmr3i2TreAKGGPI=";
++    hash = "sha256-yjm5NFW+6vEyv45AVfwx+6w2dJ3lKj/UM2NQhGW5SSs=";
+   };
+ 
+-  cargoHash = "sha256-YarKRApcQHom3AQIirqGdmUOuy5B+BRehLijvF/GRPc=";
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-build-failure.patch";
+-      url = "https://github.com/aome510/spotify-player/commit/77af13b48b2a03e61fef1cffea899929057551dc.patch";
+-      hash = "sha256-5q8W0X49iZLYdwrBiZJTESb628VPamrm0zEYwDm8CVk=";
+-    })
+-  ];
++  cargoHash = "sha256-rqDLkzCl7gn3s/37MPytYaGb0tdtemYi8bgEkrkllDU=";
+ 
+   nativeBuildInputs = [
+     pkg-config
