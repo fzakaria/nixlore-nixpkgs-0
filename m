@@ -1,83 +1,15 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "GwendalBeaumont" <GwendalBeaumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencl-cts: init
-Date: Tue, 04 Nov 2025 16:16:53 +0000
-Message-ID: <458517.patch.a5f6a3391a7d@nixpkgs.nixlore.dev>
-In-Reply-To: <458517@nixpkgs.nixlore.dev>
-References: <458517@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/52]_GNOME:_49.0_=E2=86=92_49.1?=
+Date: Tue, 04 Nov 2025 16:18:50 +0000
+Message-ID: <458325.c3486845129@nixpkgs.nixlore.dev>
+In-Reply-To: <458325@nixpkgs.nixlore.dev>
+References: <458325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458517/commits/a5f6a3391a7da13c456e961b7136b1eb87001b54
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325#issuecomment-3486845129
+X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencl-cts/package.nix | 58 ++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/op/opencl-cts/package.nix
-
-diff --git a/pkgs/by-name/op/opencl-cts/package.nix b/pkgs/by-name/op/opencl-cts/package.nix
-new file mode 100644
-index 000000000000..e49e10599024
---- /dev/null
-+++ b/pkgs/by-name/op/opencl-cts/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  opencl-headers,
-+  spirv-headers,
-+  spirv-tools,
-+  ocl-icd,
-+  python3,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "opencl-cts";
-+  version = "2025-08-21-00";
-+
-+  src = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "OpenCL-CTS";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-/VVT7Q45OvVivbZvULInXf78//Tb3EeV8zqbcDR2Pf4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    opencl-headers
-+    spirv-headers
-+    spirv-tools
-+    ocl-icd
-+  ];
-+
-+  # Build errors when format hardening is enabled:
-+  #   cc1: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]
-+  hardeningDisable = [ "format" ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CL_INCLUDE_DIR" "${lib.getInclude opencl-headers}/include")
-+    # Intentionally no suffix, CMakeLists adds for SPIRV and not for CL ¯\_(ツ)_/¯
-+    (lib.cmakeFeature "SPIRV_INCLUDE_DIR" "${lib.getInclude spirv-headers}")
-+    (lib.cmakeFeature "CL_LIB_DIR" "${lib.getLib ocl-icd}/lib")
-+    (lib.cmakeFeature "SPIRV_TOOLS_DIR" "${lib.getBin spirv-tools}/bin")
-+    (lib.cmakeFeature "OPENCL_LIBRARIES" "OpenCL")
-+  ];
-+
-+  meta = {
-+    description = "OpenCL Conformance Test Suite";
-+    homepage = "https://github.com/KhronosGroup/OpenCL-CTS";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
-+    teams = [ lib.teams.rocm ];
-+  };
-+})
+I've checked GNOME's 49.1 Changelog ([https://download.gnome.org/teams/releng/49.1/NEWS](https://download.gnome.org/teams/releng/49.1/NEWS)) and have tried to pull request for papers 48.5 -> 49.1 on this branch (see #458493).
