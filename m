@@ -1,42 +1,55 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] libsavitar: modernize
-Date: Tue, 04 Nov 2025 16:00:06 +0000
-Message-ID: <458513.patch.1218c9ca216a@nixpkgs.nixlore.dev>
-In-Reply-To: <458513@nixpkgs.nixlore.dev>
-References: <458513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hurl: modernize, adopt
+Date: Tue, 04 Nov 2025 16:03:29 +0000
+Message-ID: <458514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458513/commits/1218c9ca216af0ded0feb0c8caa127c64132ab77
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458514
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/libsavitar/default.nix            | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+#458096
 
-diff --git a/pkgs/development/python-modules/libsavitar/default.nix b/pkgs/development/python-modules/libsavitar/default.nix
-index 2ffd0075f501..7ccfe8052faf 100644
---- a/pkgs/development/python-modules/libsavitar/default.nix
-+++ b/pkgs/development/python-modules/libsavitar/default.nix
-@@ -40,15 +40,11 @@ buildPythonPackage rec {
- 
-   strictDeps = true;
- 
--  disabled = pythonOlder "3.4.0";
--
--  meta = with lib; {
-+  meta = {
-     description = "C++ implementation of 3mf loading with SIP python bindings";
-     homepage = "https://github.com/Ultimaker/libSavitar";
--    license = licenses.lgpl3Plus;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [
--      orivej
--    ];
-+    license = lib.licenses.lgpl3Plus;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ orivej ];
-   };
- }
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458514
+base-commit: 6a69866b36166c4dfd60b55a0cc6d67f1ed36af6
