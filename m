@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wdt: fix build with cmake4
-Date: Tue, 04 Nov 2025 18:23:32 +0000
-Message-ID: <455514.merged.1762280612@nixpkgs.nixlore.dev>
-In-Reply-To: <455514@nixpkgs.nixlore.dev>
-References: <455514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shrinkray: init at 25.9.1-unstable-2025-09-11
+Date: Tue, 04 Nov 2025 20:28:08 +0000
+Message-ID: <455077.c3487897825@nixpkgs.nixlore.dev>
+In-Reply-To: <455077@nixpkgs.nixlore.dev>
+References: <455077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455514
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455077#issuecomment-3487897825
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec1f293434a487c6bb1ca1ec0cbf66b4f26c5b82.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6033
