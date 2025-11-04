@@ -1,55 +1,52 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.joblib: 1.5.1 -> 1.5.2
-Date: Tue, 04 Nov 2025 23:20:47 +0000
-Message-ID: <458652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.joblib: 1.5.1 -> 1.5.2
+Date: Tue, 04 Nov 2025 23:20:48 +0000
+Message-ID: <458652.patch.650612cf2dda@nixpkgs.nixlore.dev>
+In-Reply-To: <458652@nixpkgs.nixlore.dev>
+References: <458652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458652/commits/650612cf2ddae788572f14e9fa0ffef2aeb3edc3
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested that `scikit-learn` works with this.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/joblib/joblib/issues/1478 seems to be fixed
 ---
+ pkgs/development/python-modules/joblib/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458652
-base-commit: 192e7c987adfeb99a8a99aca83f514ba0b03915d
+diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
+index 4959b53e2283..0914e3ad3020 100644
+--- a/pkgs/development/python-modules/joblib/default.nix
++++ b/pkgs/development/python-modules/joblib/default.nix
+@@ -21,14 +21,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "joblib";
+-  version = "1.5.1";
++  version = "1.5.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-9PhuNR85/j0NMqnyw9ivHuTOwoWq/LJwA92lIFV2tEQ=";
++    hash = "sha256-P6pcOQVLLwPKVH2psvUv3mfAYkDDGFPzBq6pfxNke1U=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
+@@ -53,11 +53,6 @@ buildPythonPackage rec {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "test_dispatch_multiprocessing" # test_dispatch_multiprocessing is broken only on Darwin.
+-  ]
+-  ++ lib.optionals (pythonAtLeast "3.12") [
+-    # deprecation warnings with python3.12 https://github.com/joblib/joblib/issues/1478
+-    "test_main_thread_renamed_no_warning"
+-    "test_background_thread_parallelism"
+   ];
+ 
+   meta = with lib; {
