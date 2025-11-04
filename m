@@ -1,50 +1,22 @@
-From: "Mori Zen" <92977828+71zenith@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify-player: 0.21.0 -> 0.21.1
-Date: Tue, 04 Nov 2025 04:55:11 +0000
-Message-ID: <458344.patch.1245c5754e1a@nixpkgs.nixlore.dev>
-In-Reply-To: <458344@nixpkgs.nixlore.dev>
-References: <458344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regex-cli: adopt, add updateScript
+Date: Tue, 04 Nov 2025 04:56:26 +0000
+Message-ID: <458289.rc2488687481@nixpkgs.nixlore.dev>
+In-Reply-To: <458289.rc2488531568@nixpkgs.nixlore.dev>
+References: <458289@nixpkgs.nixlore.dev> <458289.rc2488531568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458344/commits/1245c5754e1a689fbf0c0372b6ff803990c1df30
-X-GitHub-Login: 71zenith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458289#discussion_r2488687481
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spotify-player/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/by-name/re/regex-cli/package.nix b/pkgs/by-name/re/regex-cli/package.nix
+> @@ -15,6 +16,8 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoHash = "sha256-7fPoH6I8Okz8Oby45MIDdKBkbPgUPsaXd6XS3r3cRO8=";
+>  
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/by-name/sp/spotify-player/package.nix b/pkgs/by-name/sp/spotify-player/package.nix
-index 62cbb42c21d0..e2c14b916ae9 100644
---- a/pkgs/by-name/sp/spotify-player/package.nix
-+++ b/pkgs/by-name/sp/spotify-player/package.nix
-@@ -50,24 +50,16 @@ assert lib.assertOneOf "withAudioBackend" withAudioBackend [
- 
- rustPlatform.buildRustPackage rec {
-   pname = "spotify-player";
--  version = "0.21.0";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "aome510";
-     repo = "spotify-player";
-     tag = "v${version}";
--    hash = "sha256-nOswrYt9NrzJV6CFBWZCpj/wIJnIgmr3i2TreAKGGPI=";
-+    hash = "sha256-yjm5NFW+6vEyv45AVfwx+6w2dJ3lKj/UM2NQhGW5SSs=";
-   };
- 
--  cargoHash = "sha256-YarKRApcQHom3AQIirqGdmUOuy5B+BRehLijvF/GRPc=";
--
--  patches = [
--    (fetchpatch {
--      name = "fix-build-failure.patch";
--      url = "https://github.com/aome510/spotify-player/commit/77af13b48b2a03e61fef1cffea899929057551dc.patch";
--      hash = "sha256-5q8W0X49iZLYdwrBiZJTESb628VPamrm0zEYwDm8CVk=";
--    })
--  ];
-+  cargoHash = "sha256-rqDLkzCl7gn3s/37MPytYaGb0tdtemYi8bgEkrkllDU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Ah, I apologize. This package uses fetchCrate instead of fetchFromGitHub. :+1:
