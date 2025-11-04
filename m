@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-spacer-extended: 1.11.2 -> 1.11.3
-Date: Tue, 04 Nov 2025 09:40:52 +0000
-Message-ID: <458330.c3484920239@nixpkgs.nixlore.dev>
-In-Reply-To: <458330@nixpkgs.nixlore.dev>
-References: <458330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stylua: 2.3.0 -> 2.3.1, set myself as maintainer
+Date: Tue, 04 Nov 2025 09:40:53 +0000
+Message-ID: <458161.r3415171714@nixpkgs.nixlore.dev>
+In-Reply-To: <458161@nixpkgs.nixlore.dev>
+References: <458161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458330#issuecomment-3484920239
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458161#pullrequestreview-3415171714
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HeitorAugustoLN wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: HeitorAugustoLN is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: HeitorAugustoLN is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Reviewed-by: wegank <wegank@users.noreply.github.com>
