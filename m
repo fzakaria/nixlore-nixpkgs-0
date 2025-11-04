@@ -1,29 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filera: init at 0.4.6
-Date: Tue, 04 Nov 2025 05:32:13 +0000
-Message-ID: <458290.rc2488764545@nixpkgs.nixlore.dev>
-In-Reply-To: <458290.patch.200f9c50d3e2@nixpkgs.nixlore.dev>
-References: <458290@nixpkgs.nixlore.dev> <458290.patch.200f9c50d3e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inspectrum: fix build on cmake 4
+Date: Tue, 04 Nov 2025 05:34:08 +0000
+Message-ID: <458311.merged.1762234448@nixpkgs.nixlore.dev>
+In-Reply-To: <458311@nixpkgs.nixlore.dev>
+References: <458311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458290#discussion_r2488764545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458311
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/filera/package.nix b/pkgs/by-name/fi/filera/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "filera";
-> +  version = "0.4.6";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "joncorv";
-> +    repo = "filera";
-> +    rev = "filera-v${version}";
-
-```suggestion
-    tag = "filera-v${version}";
-```
+Merged into master as def7fe98a51814c0db31e2f603cc6357cb34d030.
