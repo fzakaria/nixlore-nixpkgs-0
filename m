@@ -1,21 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go_1_25: v1.25.3 on 25.05 but v1.25.2 on master
-Date: Tue, 04 Nov 2025 09:19:07 +0000
-Message-ID: <456759.c3484819726@nixpkgs.nixlore.dev>
-In-Reply-To: <456759@nixpkgs.nixlore.dev>
-References: <456759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-wallpapers: 0-unstable-2024-04-26 -> 0-unstable-2025-10-27
+Date: Tue, 04 Nov 2025 10:30:56 +0000
+Message-ID: <456707.rc2489824260@nixpkgs.nixlore.dev>
+In-Reply-To: <456707.patch.37deea41faba@nixpkgs.nixlore.dev>
+References: <456707@nixpkgs.nixlore.dev> <456707.patch.37deea41faba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456759#issuecomment-3484819726
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456707#discussion_r2489824260
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But is go_latest a mass rebuild on master? I get that an update to go_1_25 triggers a mass rebuild, but shouldn't go_lastest be able to be updated? AFAIU go_latest use is restricted in nixpkgs
+> diff --git a/pkgs/by-name/sy/system76-wallpapers/package.nix b/pkgs/by-name/sy/system76-wallpapers/package.nix
 
-The mechanism of go_latest is currently only used for minor version updates, see
-
-> Consumer outside of nixpkgs on the other hand MAY rely on this toolchain/builder if they prefer being upgraded earlier to the newest toolchain **minor** version. [[1]](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/README.md)
-
-I thought about also using it for patch releases, but it is an additional maintenance burden, and there is a simple solution for downstream consumers.
+Should be changed to `cc-by-sa-40`, as there is now a [LICENSE file](https://github.com/pop-os/system76-wallpapers/blob/master/LICENSE) present.
