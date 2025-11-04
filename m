@@ -1,27 +1,29 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headson: init at 0.17.1
-Date: Tue, 04 Nov 2025 21:49:05 +0000
-Message-ID: <457950.rc2492138054@nixpkgs.nixlore.dev>
-In-Reply-To: <457950.rc2492130091@nixpkgs.nixlore.dev>
-References: <457950@nixpkgs.nixlore.dev> <457950.rc2492130091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mtkclient: init at 2.0.1-unstable-2025-09-26
+Date: Tue, 04 Nov 2025 21:53:56 +0000
+Message-ID: <457622.rc2492147956@nixpkgs.nixlore.dev>
+In-Reply-To: <457622.rc2483902370@nixpkgs.nixlore.dev>
+References: <457622@nixpkgs.nixlore.dev> <457622.rc2483902370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457950#discussion_r2492138054
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457622#discussion_r2492147956
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/headson/package.nix b/pkgs/by-name/he/headson/package.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/mt/mtkclient/package.nix b/pkgs/by-name/mt/mtkclient/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  pname = "headson";
-> +  version = "0.6.6";
+> +    pyusb
+> +    shiboken6
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "kantord";
-> +    repo = "headson";
-> +    #tag = "v${finalAttrs.version}";
-> +    rev = "34dfc6c27a6ca17dfdf5ab69d663500c9398a123";
+> +  pythonImportsCheck = [ "mtkclient" ];
+> +
+> +  # Note: No need to install mtkclient udev rules, 50-android.rules is covered by
+> +  #       systemd 258 or newer and 51-edl.rules only applies to Qualcomm (i.e. not MTK).
 
-I'm still testing things out, will do the cleanup later.  I need to see the result from `nixpkgs-review-gha` because I don't have a darwin machine.
+In the grand scheme of things the comment probably doesn't matter too much. We probably aren't going to make `mtkclient` depend on `android-udev-rules` just for the release branch, so the end result for what users have to do doesn't change, they have to include that package in their configuration manually anyway.
+
+In my opinion we could merge this into 25.05 as-is just fine. That said, I *do* have my reservations about upstream flakes that rely on the downstream nixpkgs definition, so I don't quite agree with the motivation for backporting in itself.
