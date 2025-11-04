@@ -1,23 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/github-script/bot: improve parallelism
-Date: Tue, 04 Nov 2025 15:10:33 +0000
-Message-ID: <458409.rc2490896991@nixpkgs.nixlore.dev>
-In-Reply-To: <458409.rc2490232321@nixpkgs.nixlore.dev>
-References: <458409@nixpkgs.nixlore.dev> <458409.rc2490232321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warmux: drop
+Date: Tue, 04 Nov 2025 15:11:33 +0000
+Message-ID: <458181.merged.1762269093@nixpkgs.nixlore.dev>
+In-Reply-To: <458181@nixpkgs.nixlore.dev>
+References: <458181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458409#discussion_r2490896991
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458181
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/withRateLimit.js b/ci/github-script/withRateLimit.js
-> @@ -13,7 +13,7 @@ module.exports = async ({ github, core }, callback) => {
->    //   https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api
->    const allLimits = new Bottleneck({
->      // Avoid concurrent requests
-> -    maxConcurrent: 1,
-> +    maxConcurrent: 20,
-
-Yes configurable makes a lot of sense!
+Merged into master as c08a4fcc04a8b6a5d0ea5b35aed19b4b1cf8a4ec.
