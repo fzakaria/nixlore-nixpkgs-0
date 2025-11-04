@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blint: 3.0.4 -> 3.0.5
-Date: Tue, 04 Nov 2025 13:33:24 +0000
-Message-ID: <458253.merged.1762263204@nixpkgs.nixlore.dev>
-In-Reply-To: <458253@nixpkgs.nixlore.dev>
-References: <458253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/top-level/impure*: use XDG_CONFIG_HOME instead of ~/.config
+Date: Tue, 04 Nov 2025 13:33:33 +0000
+Message-ID: <458378.c3486028753@nixpkgs.nixlore.dev>
+In-Reply-To: <458378@nixpkgs.nixlore.dev>
+References: <458378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458253
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458378#issuecomment-3486028753
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c487ed86fa4bf9b72d72b8a1874332c0d35d0440.
+I did not find any tests, and I don't use this, I don't believe I have a good feel for the requirements that should be met by the impure entrypoint.
+I would recommend to start adding tests, but this is ultimately for someone else to review.
