@@ -1,101 +1,57 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_46/52]_showtime:_48.1_=E2=86=92_49.0?=
-Date: Tue, 04 Nov 2025 02:56:44 +0000
-Message-ID: <458325.patch.d3d005fe7dcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/52] nixos/gnome: Replace totem with showtime
+Date: Tue, 04 Nov 2025 02:56:45 +0000
+Message-ID: <458325.patch.809e79828ad6@nixpkgs.nixlore.dev>
 In-Reply-To: <458325@nixpkgs.nixlore.dev>
 References: <458325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/d3d005fe7dcfbb8f43d06243e8cb02ff6c09d2e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/809e79828ad66d37fffb0d7dec4798dce9062dac
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/showtime/-/compare/48.1...49.0
-
-Adding `pkg-config` to `depsBuildBuild` as well, since it is required to find `blueprint-compiler` from `nativeBuildInputs` with `strictDeps`.
-
-Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
+https://gitlab.gnome.org/GNOME/gnome-build-meta/-/commit/1889a6c96b4ae777f2321f9909e3f666b4811f9b
+https://gitlab.gnome.org/GNOME/gnome-build-meta/-/commit/ee7940d7b4842d9eee20c2a0d383e8eb08a859c0
 ---
- pkgs/by-name/sh/showtime/package.nix | 39 ++++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+ nixos/doc/manual/release-notes/rl-2511.section.md | 1 +
+ nixos/modules/services/desktop-managers/gnome.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sh/showtime/package.nix b/pkgs/by-name/sh/showtime/package.nix
-index de7831564880..85fed910f701 100644
---- a/pkgs/by-name/sh/showtime/package.nix
-+++ b/pkgs/by-name/sh/showtime/package.nix
-@@ -3,15 +3,16 @@
-   appstream,
-   blueprint-compiler,
-   desktop-file-utils,
--  fetchFromGitLab,
-+  fetchurl,
-+  fetchpatch,
-   glib,
-+  gnome,
-   gobject-introspection,
-   gst_all_1,
-   gtk4,
-   libadwaita,
-   meson,
-   ninja,
--  nix-update-script,
-   pkg-config,
-   python3Packages,
-   wrapGAppsHook4,
-@@ -19,20 +20,29 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 98d4f5085e5b..7263c13f4bd6 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -28,6 +28,7 @@
+   - gnome-session’s custom service manager was removed in favour of using systemd.
+   - GDM now allows multiple seats, which is useful for e.g. remote logins. Though we currently [limit this to five greeter instances](https://github.com/NixOS/nixpkgs/issues/458058).
+   - `papers` document viewer is now installed by default, replacing `evince`. Though we still include `evince` transitively by `sushi` (quick previewer used by Files/Nautilus) You can disable either using [](#opt-environment.gnome.excludePackages) and restore `evince` with [](#opt-programs.evince.enable).
++  - `showtime` video player is now installed by default, replacing `totem`. You can disable it using [](#opt-environment.gnome.excludePackages) and restore `totem` with [](#opt-environment.systemPackages).
  
- python3Packages.buildPythonApplication rec {
-   pname = "showtime";
--  version = "48.1";
-+  version = "49.0";
-   pyproject = false;
+   Refer to the [GNOME release notes](https://release.gnome.org/49/) for more details.
  
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    group = "GNOME";
--    owner = "Incubator";
--    repo = "showtime";
--    rev = "refs/tags/${version}";
--    hash = "sha256-uk3KgiLsYjqBhlKssnkWO6D4ufwJb/o+rQYSA7pa1lU=";
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/showtime/${lib.versions.major version}/showtime-${version}.tar.xz";
-+    hash = "sha256-Wryvl6telTADgoKEhYjozmwmFztzA+9nVr69sLIO05g=";
-   };
+diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
+index b2966715e737..faa5085cc9e7 100644
+--- a/nixos/modules/services/desktop-managers/gnome.nix
++++ b/nixos/modules/services/desktop-managers/gnome.nix
+@@ -232,7 +232,7 @@ in
  
-+  patches = [
-+    # Fix startup crash when missing state directory.
-+    # https://gitlab.gnome.org/GNOME/showtime/-/merge_requests/80
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/showtime/-/commit/a5d57a6b023664c9dc5aeb55a3467a8b56e1b7bc.patch";
-+      hash = "sha256-IUkopJ3J381+9MnvaItx7dn9NAVrqO9y4LjgPh8MU/M=";
-+    })
-+  ];
-+
-   strictDeps = true;
+     environment.gnome.excludePackages = mkOption {
+       default = [ ];
+-      example = literalExpression "[ pkgs.totem ]";
++      example = literalExpression "[ pkgs.showtime ]";
+       type = types.listOf types.package;
+       description = "Which packages gnome should exclude from the default environment";
+     };
+@@ -467,9 +467,9 @@ in
+         pkgs.nautilus
+         pkgs.papers
+         pkgs.gnome-connections
++        pkgs.showtime
+         pkgs.simple-scan
+         pkgs.snapshot
+-        pkgs.totem
+         pkgs.yelp
+       ] config.environment.gnome.excludePackages;
  
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     appstream
-     blueprint-compiler
-@@ -64,8 +74,15 @@ python3Packages.buildPythonApplication rec {
- 
-   pythonImportsCheck = [ "showtime" ];
- 
-+  preInstallCheck = ''
-+    export XDG_DATA_DIRS="${glib.makeSchemaDataDirPath "$out" "$name"}:$XDG_DATA_DIRS"
-+    export HOME="$TEMPDIR"
-+  '';
-+
-   passthru = {
--    updateScript = nix-update-script { };
-+    updateScript = gnome.updateScript {
-+      packageName = "showtime";
-+    };
-   };
- 
-   meta = {
