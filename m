@@ -1,50 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_20/52]_gnome-podcasts:_25.2_=E2=86=92_25.3?=
-Date: Tue, 04 Nov 2025 02:56:18 +0000
-Message-ID: <458325.patch.95916d50b65a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_21/52]_quadrapassel:_49.0_=E2=86=92_49.1?=
+Date: Tue, 04 Nov 2025 02:56:19 +0000
+Message-ID: <458325.patch.ddb679abbbaa@nixpkgs.nixlore.dev>
 In-Reply-To: <458325@nixpkgs.nixlore.dev>
 References: <458325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/95916d50b65a305a46aae48278eaf0658bc3ee1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/ddb679abbbaacc594ec597337b24e93c5f8dd057
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/podcasts/-/releases/25.3
-https://gitlab.gnome.org/World/podcasts/-/compare/25.2...25.3
-
+https://gitlab.gnome.org/GNOME/quadrapassel/-/compare/49.0...49.1
 
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-podcasts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/qu/quadrapassel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-podcasts/package.nix b/pkgs/by-name/gn/gnome-podcasts/package.nix
-index 599e5401935c..8db622714de6 100644
---- a/pkgs/by-name/gn/gnome-podcasts/package.nix
-+++ b/pkgs/by-name/gn/gnome-podcasts/package.nix
-@@ -25,19 +25,19 @@
+diff --git a/pkgs/by-name/qu/quadrapassel/package.nix b/pkgs/by-name/qu/quadrapassel/package.nix
+index 87259d17b568..b88d2343b3b7 100644
+--- a/pkgs/by-name/qu/quadrapassel/package.nix
++++ b/pkgs/by-name/qu/quadrapassel/package.nix
+@@ -23,11 +23,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-podcasts";
--  version = "25.2";
-+  version = "25.3";
+   pname = "quadrapassel";
+-  version = "49.0";
++  version = "49.1";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "podcasts";
-     tag = finalAttrs.version;
--    hash = "sha256-pVGut7kmwybPrR7ZaXPoDx03FOYeZSvchXl++2cdPck=";
-+    hash = "sha256-SblEHmKB/WZwT3T3vnlB4yJjY9JhftDkO21/yY//BRM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-HKU4rd5OzxhYcN6QKiTVj+NnkdyG8T+D6X1txznZ/xM=";
-+    hash = "sha256-Ii5M6W5v5t+qppQNZI1ypHGMM5urUMv7e3Fef3FjfAA=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/quadrapassel/${lib.versions.major finalAttrs.version}/quadrapassel-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-VFMe3w+apmk2qjQHmvzCpcAAJfQBaMr7frsduPJC7uE=";
++    hash = "sha256-ttejtndabcTxmAvZN4MkZmF6iX7KoQmPOixZvhdhZQk=";
    };
  
    nativeBuildInputs = [
