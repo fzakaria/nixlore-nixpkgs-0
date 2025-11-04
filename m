@@ -1,15 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zashboard: 1.107.0 -> 1.108.0
-Date: Tue, 04 Nov 2025 21:15:49 +0000
-Message-ID: <458200.merged.1762290949@nixpkgs.nixlore.dev>
-In-Reply-To: <458200@nixpkgs.nixlore.dev>
-References: <458200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-heuristic-gc: 0.6.2 -> 0.7.0
+Date: Tue, 04 Nov 2025 21:16:10 +0000
+Message-ID: <458554.r3418661405@nixpkgs.nixlore.dev>
+In-Reply-To: <458554@nixpkgs.nixlore.dev>
+References: <458554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458200
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458554#pullrequestreview-3418661405
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0723b29990300d2f4447abccd92deb325e13ee2.
+Approved.
+
+Looks good to me, and the new function works well in test. Thank you!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458554`
+Commit: `551b0cbdfadde6df4654e69a34cbc0e7e4d1377e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
+
+Reviewed-by: me-and <me-and@users.noreply.github.com>
