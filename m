@@ -1,19 +1,28 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-10-23 -> 0-unstable-2025-10-25
-Date: Tue, 04 Nov 2025 08:31:04 +0000
-Message-ID: <457830.r3414722034@nixpkgs.nixlore.dev>
-In-Reply-To: <457830@nixpkgs.nixlore.dev>
-References: <457830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pgadmin: 9.8 -> 9.9
+Date: Tue, 04 Nov 2025 08:31:53 +0000
+Message-ID: <457985.c3484563381@nixpkgs.nixlore.dev>
+In-Reply-To: <457985@nixpkgs.nixlore.dev>
+References: <457985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457830#pullrequestreview-3414722034
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457985#issuecomment-3484563381
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@felixsinger wants to merge this PR.
 
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: felixsinger is a maintainer of all touched packages.
 
-Reviewed-by: mBornand <mBornand@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
