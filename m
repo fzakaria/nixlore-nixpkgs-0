@@ -1,32 +1,57 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lurk: add maintainer gepbird
-Date: Tue, 04 Nov 2025 23:02:02 +0000
-Message-ID: <458644.patch.84c43cee12fd@nixpkgs.nixlore.dev>
-In-Reply-To: <458644@nixpkgs.nixlore.dev>
-References: <458644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.apfs: 0.3.15 -> 0.3.16
+Date: Tue, 04 Nov 2025 23:02:12 +0000
+Message-ID: <458645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458644/commits/84c43cee12fdce502a5db209ae41f4a96dc2e34b
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458645
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lurk/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+https://hydra.nixos.org/eval/1819915?filter=apfs&compare=1819881&full=
 
-diff --git a/pkgs/by-name/lu/lurk/package.nix b/pkgs/by-name/lu/lurk/package.nix
-index 52263c45ab24..f6ff6aee0e48 100644
---- a/pkgs/by-name/lu/lurk/package.nix
-+++ b/pkgs/by-name/lu/lurk/package.nix
-@@ -28,7 +28,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/jakwai01/lurk";
-     license = lib.licenses.agpl3Only;
-     mainProgram = "lurk";
--    maintainers = [
-+    maintainers = with lib.maintainers; [
-+      gepbird
-     ];
-     platforms = [
-       "i686-linux"
+ZHF: https://github.com/NixOS/nixpkgs/issues/457852
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458645
+base-commit: d54eb04396fcaa4d3eb2c47b72f8917c0d67fbe7
