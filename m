@@ -1,35 +1,31 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] azure-cli-extensions.authV2: 1.0.0 -> 1.0.1
-Date: Tue, 04 Nov 2025 11:25:22 +0000
-Message-ID: <458431.patch.f4f8c3fc319e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] azure-cli-extensions.deploy-to-azure: 0.2.0 -> 0.2.0
+Date: Tue, 04 Nov 2025 11:25:23 +0000
+Message-ID: <458431.patch.aa1531396a78@nixpkgs.nixlore.dev>
 In-Reply-To: <458431@nixpkgs.nixlore.dev>
 References: <458431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458431/commits/f4f8c3fc319e0d0fca2edee2d82ab5279a7a4b25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458431/commits/aa1531396a7846d8a4cb4dd088772fb165ee0bfa
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/az/azure-cli/extensions-generated.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/az/azure-cli/extensions-generated.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 70923ade3c08..6381091a2f4e 100644
+index 6381091a2f4e..96c9a12f8141 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -120,9 +120,9 @@
+@@ -338,7 +338,7 @@
+   "deploy-to-azure": {
+     "pname": "deploy-to-azure",
+     "version": "0.2.0",
+-    "url": "https://github.com/Azure/deploy-to-azure-cli-extension/releases/download/20200318.1/deploy_to_azure-0.2.0-py2.py3-none-any.whl",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/deploy_to_azure-0.2.0-py2.py3-none-any.whl",
+     "hash": "sha256-+SUIDuerw673M9TGMTFwve2qlWmvG5VCc4O8PFnkzrg=",
+     "description": "Deploy to Azure using Github Actions"
    },
-   "authV2": {
-     "pname": "authV2",
--    "version": "1.0.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/authV2-1.0.0-py3-none-any.whl",
--    "hash": "sha256-wY5B27CGJZK6rL3sPeLvRuZyMS8J+ttHCHI+OZp1NIM=",
-+    "version": "1.0.1",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/authV2-1.0.1-py3-none-any.whl",
-+    "hash": "sha256-D5/Yy/ybgTFA6DtTVJeRLmBf97YzB3j0Y/TVAUs/toc=",
-     "description": "Microsoft Azure Command-Line Tools Authv2 Extension"
-   },
-   "automanage": {
