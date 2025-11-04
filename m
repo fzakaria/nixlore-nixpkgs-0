@@ -1,181 +1,31 @@
-From: "Elias Probst" <mail@eliasprobst.eu>
+From: "Jean-Baptiste Giraudeau" <jb@giraudeau.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] nixos/automx2: add `webserver` option, Caddy support
-Date: Tue, 04 Nov 2025 16:19:47 +0000
-Message-ID: <458518.patch.29861564a03c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] nixos/automx2: allow 'pop' as serverType
+Date: Tue, 04 Nov 2025 16:19:48 +0000
+Message-ID: <458518.patch.a3f573a48125@nixpkgs.nixlore.dev>
 In-Reply-To: <458518@nixpkgs.nixlore.dev>
 References: <458518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458518/commits/29861564a03c2b88541aa56a06154cbb43579958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458518/commits/a3f573a48125957daddb2de8b0a63338ac51a8b6
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/automx2.nix | 146 ++++++++++++++++--------
- 1 file changed, 96 insertions(+), 50 deletions(-)
+ nixos/modules/services/mail/automx2.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/mail/automx2.nix b/nixos/modules/services/mail/automx2.nix
-index 2ea00b6c12bd..5bfca79206c6 100644
+index 5bfca79206c6..d8bce49cd2e5 100644
 --- a/nixos/modules/services/mail/automx2.nix
 +++ b/nixos/modules/services/mail/automx2.nix
-@@ -152,62 +152,108 @@ in
-         example = "DEBUG";
-       };
- 
--    };
--  };
-+      webserver = lib.mkOption {
-+        type = lib.types.enum [
-+          "nginx"
-+          "caddy"
-+        ];
-+        default = "nginx";
-+        description = ''
-+          Whether to use nginx or caddy for virtual host management.
- 
--  config = lib.mkIf cfg.enable {
--    services.nginx = {
--      enable = true;
--      virtualHosts = builtins.listToAttrs (
--        map (domain: {
--          name = "autoconfig.${domain}";
--          value = {
--            enableACME = true;
--            forceSSL = true;
--            serverAliases = [ "autodiscover.${domain}" ];
--            locations = {
--              "/".proxyPass = "http://127.0.0.1:${toString cfg.port}/";
--              "/initdb".extraConfig = ''
--                # Limit access to clients connecting from localhost
--                allow 127.0.0.1;
--                deny all;
--              '';
--            };
--          };
--        }) cfg.domains
--      );
--    };
-+          Further nginx configuration can be done by adapting `services.nginx.virtualHosts.<name>`.
-+          See [](#opt-services.nginx.virtualHosts) for further information.
- 
--    systemd.services.automx2 = {
--      after = [ "network.target" ];
--      postStart = "${lib.getExe pkgs.curl} -X POST --json @${format.generate "automx2.json" cfg.settings} http://127.0.0.1:${toString cfg.port}/initdb/";
--      serviceConfig = {
--        Environment = [
--          "AUTOMX2_CONF=${pkgs.writeText "automx2-conf" ''
--            [automx2]
--            loglevel = ${cfg.logLevel}
--            db_uri = sqlite:///:memory:
--            proxy_count = 1
--          ''}"
--          "FLASK_APP=automx2.server:app"
--          "FLASK_CONFIG=production"
--        ];
--        ExecStart = "${
--          pkgs.python3.buildEnv.override { extraLibs = [ cfg.package ]; }
--        }/bin/flask run --host=127.0.0.1 --port=${toString cfg.port}";
--        Restart = "always";
--        DynamicUser = true;
--        User = "automx2";
--        Type = "notify";
--      };
--      unitConfig = {
--        Description = "Service to automatically configure mail clients";
--        Documentation = "https://rseichter.github.io/automx2/";
-+          Further caddy configuration can be done by adapting `services.caddy.virtualHosts.<name>`.
-+          See [](#opt-services.caddy.virtualHosts) for further information.
-+        '';
-       };
--      wantedBy = [ "multi-user.target" ];
-+
-     };
-   };
- 
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        systemd.services.automx2 = {
-+          after = [ "network.target" ];
-+          postStart = "${lib.getExe pkgs.curl} -X POST --json @${format.generate "automx2.json" cfg.settings} http://127.0.0.1:${toString cfg.port}/initdb/";
-+          serviceConfig = {
-+            Environment = [
-+              "AUTOMX2_CONF=${pkgs.writeText "automx2-conf" ''
-+                [automx2]
-+                loglevel = ${cfg.logLevel}
-+                db_uri = sqlite:///:memory:
-+                proxy_count = 1
-+              ''}"
-+              "FLASK_APP=automx2.server:app"
-+              "FLASK_CONFIG=production"
-+            ];
-+            ExecStart = "${
-+              pkgs.python3.buildEnv.override { extraLibs = [ cfg.package ]; }
-+            }/bin/flask run --host=127.0.0.1 --port=${toString cfg.port}";
-+            Restart = "always";
-+            DynamicUser = true;
-+            User = "automx2";
-+            Type = "notify";
-+          };
-+          unitConfig = {
-+            Description = "Service to automatically configure mail clients";
-+            Documentation = "https://rseichter.github.io/automx2/";
-+          };
-+          wantedBy = [ "multi-user.target" ];
-+        };
-+      }
-+      (lib.mkIf (cfg.webserver == "nginx") {
-+        services.nginx = {
-+          enable = true;
-+          virtualHosts = builtins.listToAttrs (
-+            map (domain: {
-+              name = "autoconfig.${domain}";
-+              value = {
-+                enableACME = true;
-+                forceSSL = true;
-+                serverAliases = [ "autodiscover.${domain}" ];
-+                locations = {
-+                  "/".proxyPass = "http://127.0.0.1:${toString cfg.port}/";
-+                  "/initdb".extraConfig = ''
-+                    # Limit access to clients connecting from localhost
-+                    allow 127.0.0.1;
-+                    deny all;
-+                  '';
-+                };
-+              };
-+            }) cfg.domains
-+          );
-+        };
-+      })
-+      (lib.mkIf (cfg.webserver == "caddy") {
-+        services.caddy = {
-+          enable = true;
-+          virtualHosts = builtins.listToAttrs (
-+            map (domain: {
-+              name = "autoconfig.${domain}";
-+              value = {
-+                serverAliases = [ "autodiscover.${domain}" ];
-+                extraConfig = ''
-+                  route /initdb* {
-+                    respond 403 {
-+                      body "Access Denied"
-+                    }
-+                  }
-+
-+                  route * {
-+                    reverse_proxy http://127.0.0.1:${toString cfg.port}
-+                  }
-+                '';
-+              };
-+            }) cfg.domains
-+          );
-+        };
-+      })
-+    ]
-+  );
-+
-   imports = [
-     (lib.mkChangedOptionModule [ "services" "automx2" "domain" ] [ "services" "automx2" "domains" ]
-       (config: [ config.services.automx2.domain ])
+@@ -17,7 +17,7 @@ let
+         false
+       else if !lib.types.str.check x.type then
+         false
+-      else if x.type != "imap" && x.type != "smtp" then
++      else if x.type != "imap" && x.type != "smtp" && x.type != "pop" then
+         false
+       else if !lib.types.str.check x.name then
+         false
