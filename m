@@ -1,67 +1,113 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] redisjson: init at 2.8.16
-Date: Tue, 04 Nov 2025 23:03:23 +0000
-Message-ID: <458646.patch.1cdd53a6fc9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ryuldn: init at 0-unstable-2025-11-10
+Date: Tue, 04 Nov 2025 23:03:24 +0000
+Message-ID: <458646.patch.6339c806d277@nixpkgs.nixlore.dev>
 In-Reply-To: <458646@nixpkgs.nixlore.dev>
 References: <458646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458646/commits/1cdd53a6fc9ea7ba3ea854b928be915f0b05ff1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458646/commits/6339c806d27737322c9a8ffea0dfe34c7a73d6a9
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/redisjson/package.nix | 42 +++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/re/redisjson/package.nix
+ pkgs/by-name/ry/ryuldn/deps.json   | 37 +++++++++++++++++++++++++
+ pkgs/by-name/ry/ryuldn/package.nix | 43 ++++++++++++++++++++++++++++++
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/ry/ryuldn/deps.json
+ create mode 100644 pkgs/by-name/ry/ryuldn/package.nix
 
-diff --git a/pkgs/by-name/re/redisjson/package.nix b/pkgs/by-name/re/redisjson/package.nix
+diff --git a/pkgs/by-name/ry/ryuldn/deps.json b/pkgs/by-name/ry/ryuldn/deps.json
 new file mode 100644
-index 000000000000..84a3e2341404
+index 000000000000..e38f1cdc95df
 --- /dev/null
-+++ b/pkgs/by-name/re/redisjson/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/ry/ryuldn/deps.json
+@@ -0,0 +1,37 @@
++[
++  {
++    "pname": "NetCoreServer",
++    "version": "8.0.7",
++    "hash": "sha256-RUYic8uAgJGdhUCrMJQULKlHB6xvw9H1lnNGU1axNZw="
++  },
++  {
++    "pname": "NetTopologySuite",
++    "version": "2.5.0",
++    "hash": "sha256-nIjkrfQwb8BDbtyLFoKLn5+KklbfW60Dxb1Op9t58lM="
++  },
++  {
++    "pname": "NRedisStack",
++    "version": "0.11.0",
++    "hash": "sha256-UxMIB8q5QQHtrLG9rOUIm3YlDXHtRKXVA589S8U5pko="
++  },
++  {
++    "pname": "Pipelines.Sockets.Unofficial",
++    "version": "2.2.8",
++    "hash": "sha256-4wKlgwM14Ik6WyB/MBDPKhfx9GHeZD2R20OLyRz2sF0="
++  },
++  {
++    "pname": "StackExchange.Redis",
++    "version": "2.6.122",
++    "hash": "sha256-MIIM8KZSLsGvYnBKFto4RnXV4h5GFQp5Y7UmNopiDIo="
++  },
++  {
++    "pname": "System.IO.Pipelines",
++    "version": "5.0.1",
++    "hash": "sha256-2zT5uBiyYm+jLIoJppIKJttTtpcMNKxd7Li0QEVjbv8="
++  },
++  {
++    "pname": "System.Memory",
++    "version": "4.5.4",
++    "hash": "sha256-3sCEfzO4gj5CYGctl9ZXQRRhwAraMQfse7yzKoRe65E="
++  }
++]
+diff --git a/pkgs/by-name/ry/ryuldn/package.nix b/pkgs/by-name/ry/ryuldn/package.nix
+new file mode 100644
+index 000000000000..98fb5bbb4605
+--- /dev/null
++++ b/pkgs/by-name/ry/ryuldn/package.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
-+  rustPlatform,
-+  fetchgit,
-+  fetchpatch2,
++  buildDotnetModule,
++  fetchFromGitLab,
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "redisjson";
-+  version = "2.8.16";
++buildDotnetModule (finalAttrs: {
++  pname = "ryuldn";
++  version = "0-unstable-2025-11-10";
 +
-+  src = fetchgit {
-+    url = "https://github.com/RedisJSON/RedisJSON";
-+    fetchSubmodules = true;
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-LDP4MztuhJvRJ6jm2ciGb5MRZy0IKXVFfyouDMoyQmo=";
++  src = fetchFromGitLab {
++    domain = "git.ryujinx.app";
++    owner = "Ryubing";
++    repo = "ldn";
++    rev = "a0c24aab984cfeb93428cae29e35296a880ff6fa";
++    hash = "sha256-l4twKew1+nMQIslFUiZzX2La1uptGx3Fqmh30pZlyuk=";
 +  };
 +
-+  cargoHash = "sha256-qmEi3MHW2uxENN41+cnho9rX6A2CSewQiceuLfGDk3c=";
++  projectFile = "LanPlayServer.csproj";
++  nugetDeps = ./deps.json;
 +
-+  cargoPatches = [
-+    (fetchpatch2 {
-+      name = "Make rustflags an array";
-+      url = "https://github.com/RedisJSON/RedisJSON/commit/48d0d9d490d3272d376a0a5690e3ab7e17db70b1.patch?full_index=1";
-+      hash = "sha256-aw5ynoabJk5RZrQoXtkpUU0x5OOHIoTZ5otzyUYoE2k=";
-+    })
-+  ];
++  dotnetFlags = [ "-p:PublishAOT=false" ];
 +
-+  nativeBuildInputs = [ rustPlatform.bindgenHook ];
++  postInstall = "cp ${finalAttrs.src}/Utils/gamelist.json $out";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  meta = {
-+    homepage = finalAttrs.src.url;
-+    description = "JSON data type for Redis ";
-+    license = lib.licenses.agpl3Only;
-+    platforms = lib.platforms.unix;
-+    changelog = "${finalAttrs.src.url}/releases/tag/v${finalAttrs.version}";
++    homepage = "https://ldn.ryujinx.app";
++    description = "Backend server for using LDN functionality for playing with those who aren't local.";
++    longDescription = ''
++      This server drives multiplayer "matchmaking" in Ryujinx's local wireless implementation.
++      Players can create "networks" on the server, which can then be scanned and found by other players
++      as if they were within that network's range. The server entirely manages the network information
++      and player join/leave lifecycle for all games created.
++    '';
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.SchweGELBin ];
++    platforms = lib.platforms.unix;
++    mainProgram = "LanPlayServer";
 +  };
 +})
