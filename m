@@ -1,57 +1,116 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gscan2pdf: 2.13.4 -> 2.13.5 (and fix build with imagemagick7)
-Date: Tue, 04 Nov 2025 02:42:05 +0000
-Message-ID: <458322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gscan2pdf: 2.13.4 -> 2.13.5 (and fix build)
+Date: Tue, 04 Nov 2025 02:42:06 +0000
+Message-ID: <458322.patch.5ea380bca358@nixpkgs.nixlore.dev>
+In-Reply-To: <458322@nixpkgs.nixlore.dev>
+References: <458322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458322/commits/5ea380bca358203a7397a0fa87c56239e31bd4c8
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also re-enables two disabled tests which are now passing.
+This release fixes issues with imagemagick 7.
+
+This change also re-enables two disabled tests which are now passing.
 The font init has been fixed upstream.
 The Tesseract input is aligned to the currently supported version.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gs/gscan2pdf/package.nix | 47 ++++++---------------------
+ 1 file changed, 10 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458322
-base-commit: a7808b41c3cfd040fbe03e12a68654db3c02d5bc
+diff --git a/pkgs/by-name/gs/gscan2pdf/package.nix b/pkgs/by-name/gs/gscan2pdf/package.nix
+index c0ac37768c9d..3091f396e1b0 100644
+--- a/pkgs/by-name/gs/gscan2pdf/package.nix
++++ b/pkgs/by-name/gs/gscan2pdf/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchurl,
++  fetchpatch,
+   perlPackages,
+   wrapGAppsHook3,
+   # libs
+@@ -17,18 +18,17 @@
+   pdftk,
+   # test dependencies
+   xvfb-run,
+-  liberation_ttf,
+   file,
+-  tesseract3,
++  tesseract,
+ }:
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "gscan2pdf";
+-  version = "2.13.4";
++  version = "2.13.5";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gscan2pdf/gscan2pdf-${version}.tar.xz";
+-    hash = "sha256-4HcTkVJBscBb8AxeN6orMQFVR0w4hFfkGhxQOzP3mWk=";
++    hash = "sha256-DUME9nI9B2+Gj+sBPj176SXfuxDc3CMXfby/Zga31fo=";
+   };
+ 
+   patches = [
+@@ -74,18 +74,11 @@ perlPackages.buildPerlPackage rec {
+     SubOverride
+   ]);
+ 
+-  postPatch =
+-    let
+-      fontSubstitute = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
+-    in
+-    ''
+-      # Required for the program to properly load its SVG assets
+-      substituteInPlace bin/gscan2pdf \
+-        --replace "/usr/share" "$out/share"
+-
+-      # Substitute the non-free Helvetica font in the tests
+-      sed -i 's|-pointsize|-font ${fontSubstitute} -pointsize|g' t/*.t
+-    '';
++  # Required for the program to properly load its SVG assets
++  postPatch = ''
++    substituteInPlace bin/gscan2pdf \
++      --replace-fail "/usr/share" "$out/share"
++  '';
+ 
+   postInstall = ''
+     # Remove impurity
+@@ -123,33 +116,13 @@ perlPackages.buildPerlPackage rec {
+ 
+     xvfb-run
+     file
+-    tesseract3 # tests are expecting tesseract 3.x precisely
++    tesseract
+   ]
+   ++ (with perlPackages; [
+     TestPod
+   ]);
+ 
+   checkPhase = ''
+-    # Temporarily disable a dubiously failing test:
+-    # t/169_import_scan.t ........................... 1/1
+-    # #   Failed test 'variable-height scan imported with expected size'
+-    # #   at t/169_import_scan.t line 50.
+-    # #          got: '179'
+-    # #     expected: '296'
+-    # # Looks like you failed 1 test of 1.
+-    # t/169_import_scan.t ........................... Dubious, test returned 1 (wstat 256, 0x100)
+-    rm t/169_import_scan.t
+-
+-    # Disable a test failing because of a warning interfering with the pinned output
+-    # t/3722_user_defined.t ......................... 1/2
+-    #   Failed test 'user_defined caught error injected in queue'
+-    #   at t/3722_user_defined.t line 41.
+-    #          got: 'error
+-    # WARNING: The convert command is deprecated in IMv7, use "magick" instead of "convert" or "magick convert"'
+-    #     expected: 'error'
+-    # Looks like you failed 1 test of 2.
+-    rm t/3722_user_defined.t
+-
+     export XDG_CACHE_HOME="$(mktemp -d)"
+     xvfb-run -s '-screen 0 800x600x24' \
+       make test
