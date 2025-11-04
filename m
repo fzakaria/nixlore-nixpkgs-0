@@ -1,51 +1,27 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gemstash: qualify lib attributes, hardcode pname
-Date: Tue, 04 Nov 2025 14:55:44 +0000
-Message-ID: <458497.patch.02e7276eeeb5@nixpkgs.nixlore.dev>
-In-Reply-To: <458497@nixpkgs.nixlore.dev>
-References: <458497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magika: 0.6.2 -> 1.0.1
+Date: Tue, 04 Nov 2025 14:55:57 +0000
+Message-ID: <458389.c3486400564@nixpkgs.nixlore.dev>
+In-Reply-To: <458389@nixpkgs.nixlore.dev>
+References: <458389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458497/commits/02e7276eeeb54e2d9968c2373da6cfb3ac3945bf
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458389#issuecomment-3486400564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemstash/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+@mihaimaruseac wants to merge this PR.
 
-diff --git a/pkgs/by-name/ge/gemstash/package.nix b/pkgs/by-name/ge/gemstash/package.nix
-index 8256c82baa28..9d71a784750a 100644
---- a/pkgs/by-name/ge/gemstash/package.nix
-+++ b/pkgs/by-name/ge/gemstash/package.nix
-@@ -5,20 +5,22 @@
-   nixosTests,
- }:
- 
--bundlerApp rec {
-+bundlerApp {
-   pname = "gemstash";
-   gemdir = ./.;
--  exes = [ pname ];
-+  exes = [ "gemstash" ];
- 
-   passthru = {
--    updateScript = bundlerUpdateScript pname;
-+    updateScript = bundlerUpdateScript "gemstash";
-     tests = { inherit (nixosTests) gemstash; };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Cache for RubyGems.org and a private gem server";
-     homepage = "https://github.com/rubygems/gemstash";
--    license = licenses.mit;
--    maintainers = [ maintainers.viraptor ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      viraptor
-+    ];
-   };
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mihaimaruseac is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
