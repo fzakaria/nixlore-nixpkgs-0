@@ -1,54 +1,51 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cryptpad: 2025.3.0 -> 2025.6.0
-Date: Tue, 04 Nov 2025 10:40:57 +0000
-Message-ID: <434721.rc2489885614@nixpkgs.nixlore.dev>
-In-Reply-To: <434721.patch.447aaff2fd16@nixpkgs.nixlore.dev>
-References: <434721@nixpkgs.nixlore.dev> <434721.patch.447aaff2fd16@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 11:20:01 +0000
+Message-ID: <434721.c3485446298@nixpkgs.nixlore.dev>
+In-Reply-To: <434721@nixpkgs.nixlore.dev>
+References: <434721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434721#discussion_r2489885614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434721#issuecomment-3485446298
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
-> @@ -14,22 +14,51 @@
-> [...]
-> +
-> +  # New method for v7+ versions that use ZIP releases
-> +  onlyoffice_newfetch =
-> +    version: hash:
-> +    fetchurl {
-> +      url = "https://github.com/cryptpad/onlyoffice-editor/releases/download/${version}/onlyoffice-editor.zip";
-> +      inherit hash;
-> +    };
+## `nixpkgs-review` result
 
-This can be refactored into a single function. Then, to use it, you can just pass `onlyoffice_fetch oo`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```suggestion
-  onlyoffice_fetch =
-    {
-      rev ? null,
-      version ? null,
-      hash,
-      ...
-    }:
-    assert (
-      lib.assertMsg (lib.xor (rev == null) (
-        version == null
-      )) "onlyoffice_fetch requires one of either `rev` or `version` to be provided (not both)."
-    );
-    if rev != null then
-      fetchFromGitHub {
-        inherit rev hash;
-        owner = "cryptpad";
-        repo = "onlyoffice-builds";
-      }
-    # New method for v7+ versions that use ZIP releases
-    else
-      fetchurl {
-        url = "https://github.com/cryptpad/onlyoffice-editor/releases/download/${version}/onlyoffice-editor.zip";
-        inherit hash;
-      };
-```
+Command: `nixpkgs-review pr 434721`
+Commit: [`06b08e536f1d219564f9512563334b913bfbbdb9`](https://github.com/NixOS/nixpkgs/commit/06b08e536f1d219564f9512563334b913bfbbdb9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06b08e536f1d219564f9512563334b913bfbbdb9..pull/434721/head))
+Merge: [`29716a5c1dc93aca3dc9db0566b9d75afb0be472`](https://github.com/NixOS/nixpkgs/commit/29716a5c1dc93aca3dc9db0566b9d75afb0be472)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/19066454560
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cryptpad
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cryptpad
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- cryptpad
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- cryptpad
