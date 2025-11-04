@@ -1,15 +1,17 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.entsoe-apy: init at 0.5.1
-Date: Tue, 04 Nov 2025 09:56:48 +0000
-Message-ID: <451742.c3484997488@nixpkgs.nixlore.dev>
-In-Reply-To: <451742@nixpkgs.nixlore.dev>
-References: <451742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-toc: init at 1.2.0
+Date: Tue, 04 Nov 2025 17:40:29 +0000
+Message-ID: <452048.c3487291028@nixpkgs.nixlore.dev>
+In-Reply-To: <452048@nixpkgs.nixlore.dev>
+References: <452048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451742#issuecomment-3484997488
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452048#issuecomment-3487291028
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 could you maybe take a look again? 😇
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6031
