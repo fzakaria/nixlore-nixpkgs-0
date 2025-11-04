@@ -1,15 +1,15 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_mbedtls:_3.6.4_=E2=86=92_4.0.0?=
-Date: Tue, 04 Nov 2025 17:12:24 +0000
-Message-ID: <458508.c3487133342@nixpkgs.nixlore.dev>
-In-Reply-To: <458508@nixpkgs.nixlore.dev>
-References: <458508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-11-03
+Date: Tue, 04 Nov 2025 17:13:19 +0000
+Message-ID: <458509.merged.1762276399@nixpkgs.nixlore.dev>
+In-Reply-To: <458509@nixpkgs.nixlore.dev>
+References: <458509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458508#issuecomment-3487133342
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458509
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We probably need a `mbedtls_4` package (along with its new `tf-psa-crypto` dependency). I'll give it a try.
+Merged into release-25.05 as d2ace0af5c972ca46c7e48b87df73443234c33b8.
