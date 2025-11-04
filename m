@@ -1,17 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: Add option createCommand
-Date: Tue, 04 Nov 2025 18:04:58 +0000
-Message-ID: <456803.c3487401988@nixpkgs.nixlore.dev>
-In-Reply-To: <456803@nixpkgs.nixlore.dev>
-References: <456803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] c-blosc2: 2.21.3 -> 2.22.0
+Date: Tue, 04 Nov 2025 18:38:08 +0000
+Message-ID: <456676.r3418149750@nixpkgs.nixlore.dev>
+In-Reply-To: <456676@nixpkgs.nixlore.dev>
+References: <456676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456803#issuecomment-3487401988
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456676#pullrequestreview-3418149750
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I forgot that we read those from files. I think this might need some revising in that case, but it's probably out of scope for this PR.
+Approved.
 
-What you proposed above should be okay for now. Perhaps update the descriptions of exclude and pattern to mention that they are ignored/omitted when using create-tar
+`nixpkgs-review` reveals no new failures, macos 12 x86_64, nixos x86_64 & aarch64-linux
+
+(unable to test macos packages that require a qt build as it will no longer build on macos 12)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
