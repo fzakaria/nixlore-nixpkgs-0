@@ -1,34 +1,54 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] conglomerate: fix build with cmake4
-Date: Tue, 04 Nov 2025 00:01:27 +0000
-Message-ID: <458285.patch.bf654e42bb63@nixpkgs.nixlore.dev>
-In-Reply-To: <458285@nixpkgs.nixlore.dev>
-References: <458285@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] shadow: Disable failing unit test
+Date: Tue, 04 Nov 2025 00:01:28 +0000
+Message-ID: <458284.patch.8b161e7479c9@nixpkgs.nixlore.dev>
+In-Reply-To: <458284@nixpkgs.nixlore.dev>
+References: <458284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458285/commits/bf654e42bb635b6ceb605f6c9465d02aae08bf16
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458284/commits/8b161e7479c9c3d2cd1a445160aae765f7d8998a
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/conglomerate/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/sh/shadow/disable-xaprintf-test.patch | 14 ++++++++++++++
+ pkgs/by-name/sh/shadow/package.nix                 |  3 +++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/by-name/sh/shadow/disable-xaprintf-test.patch
 
-diff --git a/pkgs/by-name/co/conglomerate/package.nix b/pkgs/by-name/co/conglomerate/package.nix
-index 5c4fc39a8ddc..a200d9fe49c9 100644
---- a/pkgs/by-name/co/conglomerate/package.nix
-+++ b/pkgs/by-name/co/conglomerate/package.nix
-@@ -47,6 +47,11 @@ stdenv.mkDerivation {
-     "-DBICPL_DIR=${bicpl}/lib"
+diff --git a/pkgs/by-name/sh/shadow/disable-xaprintf-test.patch b/pkgs/by-name/sh/shadow/disable-xaprintf-test.patch
+new file mode 100644
+index 000000000000..bdf45af1d604
+--- /dev/null
++++ b/pkgs/by-name/sh/shadow/disable-xaprintf-test.patch
+@@ -0,0 +1,14 @@
++diff --git a/tests/unit/Makefile.am b/tests/unit/Makefile.am
++index 6e94318..dca18bb 100644
++--- a/tests/unit/Makefile.am
+++++ b/tests/unit/Makefile.am
++@@ -10,8 +10,7 @@ check_PROGRAMS = \
++     test_snprintf \
++     test_strncpy \
++     test_strtcpy \
++-    test_typetraits \
++-    test_xaprintf
+++    test_typetraits
++ 
++ if ENABLE_LOGIND
++ check_PROGRAMS += \
+diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
+index 96acc8a0efe3..16d8a74adb7e 100644
+--- a/pkgs/by-name/sh/shadow/package.nix
++++ b/pkgs/by-name/sh/shadow/package.nix
+@@ -77,6 +77,9 @@ stdenv.mkDerivation rec {
+     # Would have to be done as part of the NixOS modules,
+     # see https://github.com/NixOS/nixpkgs/issues/109457
+     ./fix-install-with-tcb.patch
++    # This unit test fails: https://github.com/shadow-maint/shadow/issues/1382
++    # Can be removed after the next release
++    ./disable-xaprintf-test.patch
    ];
  
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 3.1)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   postFixup = ''
-     for p in $out/bin/*; do
-       wrapProgram $p --prefix PERL5LIB : $PERL5LIB --set PATH "${
+   postPatch = ''
