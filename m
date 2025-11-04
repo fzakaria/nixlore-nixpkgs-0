@@ -1,30 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/github-script/merge: improve merge operation and error messages
-Date: Tue, 04 Nov 2025 14:05:23 +0000
-Message-ID: <458412.rc2490657813@nixpkgs.nixlore.dev>
-In-Reply-To: <458412.rc2490193621@nixpkgs.nixlore.dev>
-References: <458412@nixpkgs.nixlore.dev> <458412.rc2490193621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.files-to-prompt: Fix build
+Date: Tue, 04 Nov 2025 14:05:32 +0000
+Message-ID: <458441.rc2490658405@nixpkgs.nixlore.dev>
+In-Reply-To: <458441.patch.b337d6e74d14@nixpkgs.nixlore.dev>
+References: <458441@nixpkgs.nixlore.dev> <458441.patch.b337d6e74d14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458412#discussion_r2490657813
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458441#discussion_r2490658405
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -291,6 +292,22 @@ async function handleMerge({
->        '',
->      ]
+> diff --git a/pkgs/development/python-modules/files-to-prompt/default.nix b/pkgs/development/python-modules/files-to-prompt/default.nix
+> @@ -29,6 +30,15 @@ buildPythonPackage rec {
+> [...]
 >  
-> +    if (!eligible.has(comment.user.id)) {
+> +  patches = [
+> +    (fetchpatch {
+> +      # https://github.com/simonw/files-to-prompt/pull/47/
+> +      name = "click820t.patch";
+> +      url = "https://patch-diff.githubusercontent.com/raw/simonw/files-to-prompt/pull/47.patch";
+> +      hash = "sha256-dZdag1UOz8M0zwRO5KNY/9WAqGxSaBal5dDX7EYn88k=";
+> +    })
 
-> Elsewhere, checking package maintainers is additionally gated behind `allByName`:
-
-Ah, right. We can just check on `eligible.size > 0`, which has the same effect and also avoids posting an empty-list-thing when a package has no maintainers.
-
-> Do we also need to null-check `user` : `comment.user?.id` or `comment.user && !eligible.has(comment.user.id)`
-> 
-> e.g. if the comment was posted and then the user deleted before we handle it.
-
-I purposefully ignored this case before - i.e. the `comment.user.login` in the first line of the body would already fail. I'm fine with throwing an error in this edge-case.
+Please [vendor the patch](https://github.com/NixOS/nixpkgs/blob/32a1561a8b5b2f8d860fa4d3d7ed861f0c3dcb6e/pkgs/README.md#vendoring-patches) as it hasn't been merged yet.
