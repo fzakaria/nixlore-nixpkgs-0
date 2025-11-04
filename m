@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.owslib: 0.34.1 -> 0.35.0
-Date: Tue, 04 Nov 2025 07:39:41 +0000
-Message-ID: <458044.merged.1762241981@nixpkgs.nixlore.dev>
-In-Reply-To: <458044@nixpkgs.nixlore.dev>
-References: <458044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-10-24 -> 0.2.0-nightly-2025-11-03
+Date: Tue, 04 Nov 2025 07:43:14 +0000
+Message-ID: <457973.c3484328693@nixpkgs.nixlore.dev>
+In-Reply-To: <457973@nixpkgs.nixlore.dev>
+References: <457973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458044
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457973#issuecomment-3484328693
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ee0d99c5d4e3678c8abf9890351e8d1867ada26.
+@NixOS/nixpkgs-merge-bot merge
