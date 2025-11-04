@@ -1,52 +1,31 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.joblib: 1.5.1 -> 1.5.2
-Date: Tue, 04 Nov 2025 23:20:48 +0000
-Message-ID: <458652.patch.650612cf2dda@nixpkgs.nixlore.dev>
-In-Reply-To: <458652@nixpkgs.nixlore.dev>
-References: <458652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-smarttub: 0.0.44 -> 0.0.45
+Date: Tue, 04 Nov 2025 23:21:18 +0000
+Message-ID: <458650.c3488352285@nixpkgs.nixlore.dev>
+In-Reply-To: <458650@nixpkgs.nixlore.dev>
+References: <458650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458652/commits/650612cf2ddae788572f14e9fa0ffef2aeb3edc3
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458650#issuecomment-3488352285
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/joblib/joblib/issues/1478 seems to be fixed
----
- pkgs/development/python-modules/joblib/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-index 4959b53e2283..0914e3ad3020 100644
---- a/pkgs/development/python-modules/joblib/default.nix
-+++ b/pkgs/development/python-modules/joblib/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "joblib";
--  version = "1.5.1";
-+  version = "1.5.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9PhuNR85/j0NMqnyw9ivHuTOwoWq/LJwA92lIFV2tEQ=";
-+    hash = "sha256-P6pcOQVLLwPKVH2psvUv3mfAYkDDGFPzBq6pfxNke1U=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
-@@ -53,11 +53,6 @@ buildPythonPackage rec {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     "test_dispatch_multiprocessing" # test_dispatch_multiprocessing is broken only on Darwin.
--  ]
--  ++ lib.optionals (pythonAtLeast "3.12") [
--    # deprecation warnings with python3.12 https://github.com/joblib/joblib/issues/1478
--    "test_main_thread_renamed_no_warning"
--    "test_background_thread_parallelism"
-   ];
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458650`
+Commit: `b41eb2c4b0baf81dec8aa27156f74245234da498`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.smarttub
+- python312Packages.python-smarttub
+- python312Packages.python-smarttub.dist
+- python313Packages.python-smarttub
+- python313Packages.python-smarttub.dist
