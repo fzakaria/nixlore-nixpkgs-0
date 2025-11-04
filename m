@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astal.source: 0-unstable-2025-10-23 -> 0-unstable-2025-11-03
-Date: Tue, 04 Nov 2025 09:33:56 +0000
-Message-ID: <458340.r3415115577@nixpkgs.nixlore.dev>
-In-Reply-To: <458340@nixpkgs.nixlore.dev>
-References: <458340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.76.0 -> 7.77.1
+Date: Tue, 04 Nov 2025 09:34:18 +0000
+Message-ID: <458068.merged.1762248858@nixpkgs.nixlore.dev>
+In-Reply-To: <458068@nixpkgs.nixlore.dev>
+References: <458068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458340#pullrequestreview-3415115577
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Merged into release-25.05 as d9b10f952ed39f3504b1c69435b81c8db790cdfe.
