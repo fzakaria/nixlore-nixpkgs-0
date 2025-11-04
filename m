@@ -1,19 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta: defaultCPEParts: accomodate null pname
-Date: Tue, 04 Nov 2025 22:07:25 +0000
-Message-ID: <458529.c3488177635@nixpkgs.nixlore.dev>
-In-Reply-To: <458529@nixpkgs.nixlore.dev>
-References: <458529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-hack: modernize, adopt
+Date: Tue, 04 Nov 2025 22:08:12 +0000
+Message-ID: <458483.r3418789987@nixpkgs.nixlore.dev>
+In-Reply-To: <458483@nixpkgs.nixlore.dev>
+References: <458483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458529#issuecomment-3488177635
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458483#pullrequestreview-3418789987
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Looks like CPE field itself _wasn't_ backported, so this doesn't need backporting after all: https://github.com/NixOS/nixpkgs/pull/439074#issuecomment-3312693362
+Diff and nix-review LGTM
 
-There's also discussion around postponing until after 25.11: https://github.com/NixOS/nixpkgs/pull/439074#issuecomment-3476375331
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
