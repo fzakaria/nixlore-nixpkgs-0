@@ -1,67 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.aiohomematic-test-support: init at 2025.11.5
-Date: Tue, 04 Nov 2025 15:19:33 +0000
-Message-ID: <458504.patch.a46a61e39caa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant-custom-components.homematicip_local: run tests
+Date: Tue, 04 Nov 2025 15:19:34 +0000
+Message-ID: <458504.patch.6b21cd238dba@nixpkgs.nixlore.dev>
 In-Reply-To: <458504@nixpkgs.nixlore.dev>
 References: <458504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458504/commits/a46a61e39caa9736fbff66cf9f2437028b6217f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458504/commits/6b21cd238dba101d156803226e4ea31c310ec946
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aiohomematic-test-support/default.nix     | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohomematic-test-support/default.nix
+ .../homematicip_local/package.nix                | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiohomematic-test-support/default.nix b/pkgs/development/python-modules/aiohomematic-test-support/default.nix
-new file mode 100644
-index 000000000000..4121f93725a2
---- /dev/null
-+++ b/pkgs/development/python-modules/aiohomematic-test-support/default.nix
-@@ -0,0 +1,28 @@
-+{
-+  aiohomematic,
-+  buildPythonPackage,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aiohomematic-test-support";
-+  inherit (aiohomematic) version src;
-+  pyproject = true;
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-+  '';
-+
-+  sourceRoot = "${src.name}/aiohomematic_test_support";
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "aiohomematic_test_support" ];
-+
-+  meta = {
-+    description = "Support-only package for AioHomematic (tests/dev)";
-+    homepage = "https://github.com/SukramJ/aiohomematic/tree/devel/aiohomematic_test_support";
-+    inherit (aiohomematic.meta) license maintainers;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 41059f238981..f22805eed7cc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -296,6 +296,8 @@ self: super: with self; {
+diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+index c0d5320eb45b..f0a178c08d2b 100644
+--- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+@@ -1,9 +1,13 @@
+ {
+   lib,
++  async-upnp-client,
+   buildHomeAssistantComponent,
+   fetchFromGitHub,
+   aiohomematic,
++  aiohomematic-test-support,
+   home-assistant,
++  pytest-homeassistant-custom-component,
++  pytestCheckHook,
+ }:
  
-   aiohomematic = callPackage ../development/python-modules/aiohomematic { };
+ buildHomeAssistantComponent rec {
+@@ -29,6 +33,18 @@ buildHomeAssistantComponent rec {
+     aiohomematic
+   ];
  
-+  aiohomematic-test-support = callPackage ../development/python-modules/aiohomematic-test-support { };
++  nativeCheckInputs = [
++    aiohomematic-test-support
++    async-upnp-client
++    pytest-homeassistant-custom-component
++    pytestCheckHook
++  ];
 +
-   aiohttp = callPackage ../development/python-modules/aiohttp { };
- 
-   aiohttp-apispec = callPackage ../development/python-modules/aiohttp-apispec { };
++  disabledTests = [
++    # custom_components.homematicip_local.support.InvalidConfig: C
++    "test_async_validate_config_and_get_system_information"
++  ];
++
+   meta = {
+     changelog = "https://github.com/SukramJ/custom_homematic/blob/${src.tag}/changelog.md";
+     description = "Custom Home Assistant Component for HomeMatic";
