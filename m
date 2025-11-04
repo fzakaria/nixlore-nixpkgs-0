@@ -1,38 +1,38 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] opencloud: 3.6.0 -> 3.7.0
-Date: Tue, 04 Nov 2025 14:35:11 +0000
-Message-ID: <458488.patch.7781c7dfae4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] mopac: 23.2.1 -> 23.2.2
+Date: Tue, 04 Nov 2025 14:35:12 +0000
+Message-ID: <458488.patch.45ac6c0e313d@nixpkgs.nixlore.dev>
 In-Reply-To: <458488@nixpkgs.nixlore.dev>
 References: <458488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458488/commits/7781c7dfae4aa7bd59db7349562053d22ef15f14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458488/commits/45ac6c0e313dbcc9ad88dea1caf6b72670fcc891
 X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opencloud/package.nix | 4 ++--
+ pkgs/by-name/mo/mopac/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index f592b11447de..efb29b0847ec 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -28,13 +28,13 @@ let
- in
- buildGoModule rec {
-   pname = "opencloud";
--  version = "3.6.0";
-+  version = "3.7.0";
+diff --git a/pkgs/by-name/mo/mopac/package.nix b/pkgs/by-name/mo/mopac/package.nix
+index 24406e3a619a..e2191b1330f4 100644
+--- a/pkgs/by-name/mo/mopac/package.nix
++++ b/pkgs/by-name/mo/mopac/package.nix
+@@ -13,13 +13,13 @@ assert blas.isILP64 == lapack.isILP64;
+ 
+ stdenv.mkDerivation rec {
+   pname = "mopac";
+-  version = "23.2.1";
++  version = "23.2.2";
  
    src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "opencloud";
-     tag = "v${version}";
--    hash = "sha256-D9bqTsRMOgaeAj8k1H2Jz1zhagnaq1SCSzN8HHy4A3k=";
-+    hash = "sha256-EseQbzQ/YRdv4b7cMl+563aQN5IcRMIZZtVqf9C4XCw=";
+     owner = "openmopac";
+     repo = "mopac";
+     rev = "v${version}";
+-    hash = "sha256-2+6mIxawYOqgsKRWDBLXMhP53VJTTGFN4AKunq4YD4o=";
++    hash = "sha256-VBbW0N67ZbTymYfLrT625rkWeeYbFrEdTxPOCanFT0c=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
