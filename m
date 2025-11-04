@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.multimethod: 2.0 -> 2.0.2
-Date: Tue, 04 Nov 2025 11:47:52 +0000
-Message-ID: <458437.patch.67f26780c17e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.multimethod: fix meta.changelog
+Date: Tue, 04 Nov 2025 11:47:53 +0000
+Message-ID: <458437.patch.dc78a21c3b27@nixpkgs.nixlore.dev>
 In-Reply-To: <458437@nixpkgs.nixlore.dev>
 References: <458437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458437/commits/67f26780c17eb151d772aea99b09dac892729db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458437/commits/dc78a21c3b277db09c520a071213a270a237f27f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/multimethod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/multimethod/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/multimethod/default.nix b/pkgs/development/python-modules/multimethod/default.nix
-index e8f3d7fe965b..5f1fa004f08b 100644
+index 5f1fa004f08b..b26a7b0829f1 100644
 --- a/pkgs/development/python-modules/multimethod/default.nix
 +++ b/pkgs/development/python-modules/multimethod/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "multimethod";
--  version = "2.0";
-+  version = "2.0.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "coady";
-     repo = "multimethod";
-     tag = "v${version}";
--    hash = "sha256-/91re2K+nVKULJOjDoimpOukQlLlsMS9blkVQWit2eI=";
-+    hash = "sha256-0En3NdLLmS/4bw0I3z9xxKa85tECi1rjmpZyxYuZk3w=";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Multiple argument dispatching";
+     homepage = "https://coady.github.io/multimethod/";
+-    changelog = "https://github.com/coady/multimethod/tree/${src.tag}#changes";
++    changelog = "https://github.com/coady/multimethod/blob/${src.tag}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = [ ];
    };
- 
-   nativeBuildInputs = [ setuptools ];
