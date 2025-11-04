@@ -1,53 +1,49 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wlock: 0-unstable-2024-09-13 -> 1.0
-Date: Tue, 04 Nov 2025 17:18:14 +0000
-Message-ID: <458530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wlock: 0-unstable-2024-09-13 -> 1.0
+Date: Tue, 04 Nov 2025 17:18:15 +0000
+Message-ID: <458530.patch.8bf0dabc0ec8@nixpkgs.nixlore.dev>
+In-Reply-To: <458530@nixpkgs.nixlore.dev>
+References: <458530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458530/commits/8bf0dabc0ec81aa0157f330011af25ae0b48f8a6
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wl/wlock/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458530
-base-commit: 789031a2f23d28f695e61fd129ffd5c2d5bdf3e6
+diff --git a/pkgs/by-name/wl/wlock/package.nix b/pkgs/by-name/wl/wlock/package.nix
+index b6870e7fd0ff..b9001a86d369 100644
+--- a/pkgs/by-name/wl/wlock/package.nix
++++ b/pkgs/by-name/wl/wlock/package.nix
+@@ -9,16 +9,16 @@
+   libxkbcommon,
+   wayland-scanner,
+ }:
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "wlock";
+-  version = "0-unstable-2024-09-13";
++  version = "1.0";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "sewn";
+     repo = "wlock";
+-    rev = "be975445fa0da7252f8e13b610c518dd472652d0";
+-    hash = "sha256-Xt7Q51RhFG+UXYukxfORIhc4Df86nxtpDhAhaSmI38A=";
++    tag = finalAttrs.version;
++    hash = "sha256-vbGrePrZN+IWwzwoNUzMHmb6k9nQbRLVZmbWIAsYneY=";
+   };
+ 
+   postPatch = ''
+@@ -52,4 +52,4 @@ stdenv.mkDerivation {
+     maintainers = with lib.maintainers; [ fliegendewurst ];
+     mainProgram = "wlock";
+   };
+-}
++})
