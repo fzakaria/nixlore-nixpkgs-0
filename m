@@ -1,49 +1,31 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asciinema-agg: refactor and adopt
-Date: Tue, 04 Nov 2025 19:00:44 +0000
-Message-ID: <458553.c3487599563@nixpkgs.nixlore.dev>
-In-Reply-To: <458553@nixpkgs.nixlore.dev>
-References: <458553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/github-script/merge: improve merge operation and error messages
+Date: Tue, 04 Nov 2025 19:01:00 +0000
+Message-ID: <458412.rc2491743433@nixpkgs.nixlore.dev>
+In-Reply-To: <458412.rc2491677580@nixpkgs.nixlore.dev>
+References: <458412@nixpkgs.nixlore.dev> <458412.rc2491677580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458553#issuecomment-3487599563
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458412#discussion_r2491743433
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+> @@ -96,6 +96,41 @@ module.exports = async ({ github, context, core, dry }) => {
+> [...]
+> +
+> +  // Caching users saves API requests when running the bot on the schedule and processing
+> +  // many PRs at once. It also helps to encapsulate the special logic we need, because
+> +  // actions/github doesn't support that endpoint fully, yet.
+> +  const users = {}
+> +  function getUser(id) {
+> +    if (!users[id]) {
+> +      users[id] = github.request(`GET /user/${id}`).then((resp) => resp.data)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Ah, very good. I didn't find the right docs, then.
 
-Command: `nixpkgs-review pr 458553`
+> The upstream examples also show explicitly passing `headers.authorization`,
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/19079475790
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
+I'm pretty sure this is pre-configured by actions/github-script.
