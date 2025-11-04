@@ -1,66 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ci/github-script/reviewers: improve "needs: reviewers" label
-Date: Tue, 04 Nov 2025 21:11:35 +0000
-Message-ID: <458604.patch.e68b0aef13a4@nixpkgs.nixlore.dev>
-In-Reply-To: <458604@nixpkgs.nixlore.dev>
-References: <458604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/parsoid: remove; nodePackages.parsoid: drop
+Date: Tue, 04 Nov 2025 21:11:47 +0000
+Message-ID: <458605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604/commits/e68b0aef13a46e378255aa5a9eb22f13e9baf10c
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458605
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the bug where the "needs: reviewer" label was set too
-early, just to be removed immediately, because reviewers were then
-requested.
----
- ci/github-script/bot.js       |  5 ++++-
- ci/github-script/reviewers.js | 10 +++++++++-
- 2 files changed, 13 insertions(+), 2 deletions(-)
+MediaWiki comes with a new version of the Parsoid parser built-in now, and this module and package are no longer needed. The package is also unmaintained upstream and doesn't work with versions of MW in nixpkgs. I didn't include release notes as I think this would be a better fit for 26.05, but if this is approved for 25.11 I can add them in before this is merged.
 
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index e249e9c8cdbe..1b807b30ec7d 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -375,7 +375,10 @@ module.exports = async ({ github, context, core, dry }) => {
-       })
- 
-       if (!pull_request.draft) {
--        await handleReviewers({
-+        // We set this label earlier already, but the current PR state can be very different
-+        // after handleReviewers has requested reviews, so update it in this case to prevent
-+        // this label from flip-flopping.
-+        prLabels['9.needs: reviewer'] = await handleReviewers({
-           github,
-           context,
-           core,
-diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
-index 56dc3ec8439a..81ad151264a1 100644
---- a/ci/github-script/reviewers.js
-+++ b/ci/github-script/reviewers.js
-@@ -68,7 +68,8 @@ async function handleReviewers({
-     log(
-       `Too many reviewers (${reviewers.join(', ')}), skipping review requests.`,
-     )
--    return
-+    // false indicates, that we do have reviewers and don't need the "needs: reviewers" label.
-+    return false
-   }
- 
-   const requested_reviewers = new Set(
-@@ -113,6 +114,13 @@ async function handleReviewers({
-       reviewers,
-     })
-   }
-+
-+  // Return a boolean on whether the "needs: reviewers" label should be set.
-+  return (
-+    new_reviewers.size === 0 &&
-+    existing_reviewers.size === 0 &&
-+    requested_reviewers.size === 0
-+  )
- }
- 
- module.exports = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458605
+base-commit: 127b5b1862914dc7284822ba6c3c3f660c8f1585
