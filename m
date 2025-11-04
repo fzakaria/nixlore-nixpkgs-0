@@ -1,48 +1,27 @@
 From: "f64u" <f64u@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] umka-lang: init at 1.5.4
-Date: Tue, 04 Nov 2025 00:59:01 +0000
-Message-ID: <457910.c3483255259@nixpkgs.nixlore.dev>
-In-Reply-To: <457910@nixpkgs.nixlore.dev>
-References: <457910@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 00:59:20 +0000
+Message-ID: <457910.rc2488301543@nixpkgs.nixlore.dev>
+In-Reply-To: <457910.rc2485401789@nixpkgs.nixlore.dev>
+References: <457910@nixpkgs.nixlore.dev> <457910.rc2485401789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457910#issuecomment-3483255259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457910#discussion_r2488301543
 X-GitHub-Login: f64u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/um/umka/package.nix b/pkgs/by-name/um/umka/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "vtereshkov";
+> +    repo = "umka-lang";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-UerEmJdD0/Hx/Pqw3NI3cZwjkX9lRWqI5rL0GGYKFwc=";
+> +  };
+> +
+> +  outputs = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457910`
-Commit: `4590d57d3144dd59ee9c778ec13dbf7f9ae1a73d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- umka
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- umka
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- umka
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- umka
+@sikmir Upstream they said the `umka` expects doubles to be aligned on 8-byte boundaries. Fortunately this is the default aarch64 ABI behavior. I still added a conditional removal of `-malign-double` for non-x86 machines so that we can use `stdenv`.
