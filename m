@@ -1,64 +1,43 @@
-From: "Ethan Thoma" <ethanthoma@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] popcorn-cli: init at 1.3.30
-Date: Tue, 04 Nov 2025 19:48:53 +0000
-Message-ID: <458569.patch.0304c5f4223c@nixpkgs.nixlore.dev>
-In-Reply-To: <458569@nixpkgs.nixlore.dev>
-References: <458569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "wprkflows/bot: increase frequency to every 5 minutes"
+Date: Tue, 04 Nov 2025 19:49:12 +0000
+Message-ID: <458570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458569/commits/0304c5f4223c45055d31fb05d3fc1a43affd08aa
-X-GitHub-Login: ethanthoma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458570
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/popcorn-cli/package.nix | 39 +++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/po/popcorn-cli/package.nix
+This partially reverts commit 1197fe48da1d45506a3e95702ce5fb6437368598.
 
-diff --git a/pkgs/by-name/po/popcorn-cli/package.nix b/pkgs/by-name/po/popcorn-cli/package.nix
-new file mode 100644
-index 000000000000..ae54612bb51a
---- /dev/null
-+++ b/pkgs/by-name/po/popcorn-cli/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-+  pname = "popcorn-cli";
-+  version = "1.3.30";
-+
-+  src = fetchFromGitHub {
-+    owner = "gpu-mode";
-+    repo = "popcorn-cli";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8bP9oQiAoCqtUsqaMVUa6Y59wNw0hCszczbRSLraLg0=";
-+  };
-+
-+  cargoHash = "sha256-hVmsLNBZLXP6fqc30Q6ZAVYlLTIJKWujNStuEPFDeYk=";
-+
-+  env.CLI_VERSION = finalAttrs.version;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "CLI for submitting solutions to the Popcorn Discord Bot";
-+    homepage = "https://github.com/gpu-mode/popcorn-cli";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ethanthoma ];
-+    mainProgram = "popcorn-cli";
-+  };
-+})
+GitHub just doesn't schedule these narrow intervals. 10 minutes is alright in practice.
+
+(also, this commit really needs to be reverted given the misspelling in the commit message, phew...)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458570
+base-commit: 91d7dd8a815c710c3c63e35994ccb2ec1b9e918b
