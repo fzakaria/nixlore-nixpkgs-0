@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildDartApplication: add workspace-package-config.py
-Date: Tue, 04 Nov 2025 01:16:06 +0000
-Message-ID: <454169.c3483287453@nixpkgs.nixlore.dev>
-In-Reply-To: <454169@nixpkgs.nixlore.dev>
-References: <454169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pounce: replace libressl with libretls
+Date: Tue, 04 Nov 2025 04:58:13 +0000
+Message-ID: <454372.c3483860906@nixpkgs.nixlore.dev>
+In-Reply-To: <454372@nixpkgs.nixlore.dev>
+References: <454372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454169#issuecomment-3483287453
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454372#issuecomment-3483860906
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy Can this be merged?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6025
