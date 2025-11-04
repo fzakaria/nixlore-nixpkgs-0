@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.128.0 -> 1.129.1
-Date: Tue, 04 Nov 2025 20:09:37 +0000
-Message-ID: <458549.c3487839060@nixpkgs.nixlore.dev>
-In-Reply-To: <458549@nixpkgs.nixlore.dev>
-References: <458549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/clickhouse: allow configuring with Nix attribute set
+Date: Tue, 04 Nov 2025 20:18:45 +0000
+Message-ID: <458319.rc2491937563@nixpkgs.nixlore.dev>
+In-Reply-To: <458319.rc2491862147@nixpkgs.nixlore.dev>
+References: <458319@nixpkgs.nixlore.dev> <458319.rc2491862147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458549#issuecomment-3487839060
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458319#discussion_r2491937563
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #458577
+> diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
+> @@ -40,19 +125,28 @@ in
+> [...]
+>        serviceConfig = {
+>          Type = "notify";
+> +
+>          User = "clickhouse";
+>          Group = "clickhouse";
+> +
+> +        StateDirectory = "clickhouse";
+> +        RuntimeDirectory = "clickhouse";
+
+Let me revert service unit changes; I'd better solve it separately, together with https://github.com/ClickHouse/ClickHouse/issues/86072.
