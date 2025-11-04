@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libnest2d, python3Packages.libsavitar: fix build with cmake4; python3Packages.libarcus, python3Packages.pynest2d: fix build
-Date: Tue, 04 Nov 2025 20:47:36 +0000
-Message-ID: <458513.c3487957259@nixpkgs.nixlore.dev>
-In-Reply-To: <458513@nixpkgs.nixlore.dev>
-References: <458513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim[-unwrapped]: 0.11.4 -> 0.11.5
+Date: Tue, 04 Nov 2025 20:49:49 +0000
+Message-ID: <458120.merged.1762289389@nixpkgs.nixlore.dev>
+In-Reply-To: <458120@nixpkgs.nixlore.dev>
+References: <458120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458513#issuecomment-3487957259
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458120
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm, now I get it why the other packages didn't show in the nixpkgs-review-gha... one is marked as broken. Let me see if I can fix those.
+Merged into master as 275b2907acd9653e7090503909458c90effbaf0c.
