@@ -1,67 +1,37 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wlock: 0-unstable-2024-09-13 -> 1.0
-Date: Tue, 04 Nov 2025 17:26:30 +0000
-Message-ID: <458530.c3487216121@nixpkgs.nixlore.dev>
-In-Reply-To: <458530@nixpkgs.nixlore.dev>
-References: <458530@nixpkgs.nixlore.dev>
+Subject: Re: [RFC]python-venv: append system python's home when activating python venv
+Date: Tue, 04 Nov 2025 17:27:16 +0000
+Message-ID: <458510.c3487220610@nixpkgs.nixlore.dev>
+In-Reply-To: <458510@nixpkgs.nixlore.dev>
+References: <458510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458530#issuecomment-3487216121
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458510#issuecomment-3487220610
+X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 458530`
-Commit: [`fb8e34fd61bc1087065240d173e6e388f015f610`](https://github.com/NixOS/nixpkgs/commit/fb8e34fd61bc1087065240d173e6e388f015f610) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb8e34fd61bc1087065240d173e6e388f015f610..pull/458530/head))
-Merge: [`8113d1a951fc22cef8000a17078de00004e97863`](https://github.com/NixOS/nixpkgs/commit/8113d1a951fc22cef8000a17078de00004e97863)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/19077096483
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-458530-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/3zd8alblcnagm3zdka8zpnbi005mw1qv-wlock-1.0
+I think that in general, virtual environments aren't expected to restore `PATH` to the value that was set during their creation. For example, if I did
+```sh
+export PATH="/extra-custom-packages/bin:${PATH}"
+/arbitrary-version-of/python -m venv --system-site-packages venv
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-458530-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/bzyhgcd6g79mv2y894kxvzaik86y2h7d-wlock-1.0
+then I wouldn't expect that running `source venv/bin/activate` in another shell would make `/extra-custom-packages/bin` available on the `PATH` again, only the `/arbitrary-version-of/python` itself.
+
+It seems to me that what you are doing is just a special case of that nuance.
+
+The "correct" way to do what you are attempting to do would be to do it in 3 steps:
+```sh
+# enter a nix shell where all of the nix-provided packages are available
+nix-shell -p "python3.withPackages (ps: [ps.pytest])"
+# (the remaining commands are ran iniside this subshell)
+
+# create a python virtual environment
+python -m venv --system-site-packages venv
+
+# enter the created python virtual environment
+source venv/bin/activate
 ```
----
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- wlock
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wlock
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Of course, reentering this `venv` at a later time won't automatically enter the nix shell, however this seems like expected behavior to me. If you want the things provided by the initial `nix-shell` invocation to be available, you just need to run the same `nix-shell` command again.
