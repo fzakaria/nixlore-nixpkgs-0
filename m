@@ -1,17 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: hide rhino behind withJava option
-Date: Tue, 04 Nov 2025 15:57:09 +0000
-Message-ID: <457932.c3486737153@nixpkgs.nixlore.dev>
-In-Reply-To: <457932@nixpkgs.nixlore.dev>
-References: <457932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [25.05] immich: 2.0.1 -> 2.2.2
+Date: Tue, 04 Nov 2025 16:27:17 +0000
+Message-ID: <457807.c3486889121@nixpkgs.nixlore.dev>
+In-Reply-To: <457807@nixpkgs.nixlore.dev>
+References: <457807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457932#issuecomment-3486737153
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457807#issuecomment-3486889121
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback, it's good to know tweaking the `sourceProvenance` is something that would be accepted if I can prove it :)
-
-I'd prefer to do that separately from this PR though - this already removes the issue of eval'ing the Java stuff.
+@matteo-pacini or @dotlambda can you merge this?
