@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdns-scanner: 0.24.0 -> 0.25.0
-Date: Tue, 04 Nov 2025 21:14:42 +0000
-Message-ID: <458391.c3488038208@nixpkgs.nixlore.dev>
-In-Reply-To: <458391@nixpkgs.nixlore.dev>
-References: <458391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dinish: 4.006 -> 4.007
+Date: Tue, 04 Nov 2025 21:14:55 +0000
+Message-ID: <458277.merged.1762290895@nixpkgs.nixlore.dev>
+In-Reply-To: <458277@nixpkgs.nixlore.dev>
+References: <458277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458391#issuecomment-3488038208
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458277
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Cameo007 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Cameo007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Cameo007 is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Merged into master as b7ddf4571acd144cedff4bac9261f42be48280e4.
