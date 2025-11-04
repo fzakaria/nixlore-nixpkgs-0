@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openrct2: 0.4.26 -> 0.4.28
-Date: Tue, 04 Nov 2025 01:41:24 +0000
-Message-ID: <448537.closed.1762220484@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 01:41:25 +0000
+Message-ID: <448537.reopened.1762220485@nixpkgs.nixlore.dev>
 In-Reply-To: <448537@nixpkgs.nixlore.dev>
 References: <448537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
