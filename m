@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fritzconnection: fix tests on Darwin
-Date: Tue, 04 Nov 2025 04:38:55 +0000
-Message-ID: <457962.rc2488634458@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 05:09:46 +0000
+Message-ID: <457962.rc2488705149@nixpkgs.nixlore.dev>
 In-Reply-To: <457962.rc2488601997@nixpkgs.nixlore.dev>
 References: <457962@nixpkgs.nixlore.dev> <457962.rc2488601997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457962#discussion_r2488634458
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457962#discussion_r2488705149
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Fails on macOS due to local networking restrictions
 > +    "fritzconnection/tests/test_fritzmonitor.py::test_terminate_thread_on_failed_reconnection[data7-5-5-False]"
 
-Are you, perhaps, on linux instead of darwin? Or is this a aarch64-only issue?
+I built it on the aarch64-darwin community builder.
