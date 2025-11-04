@@ -1,15 +1,36 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple-binary-encoding: 1.36.0 -> 1.36.1
-Date: Tue, 04 Nov 2025 19:05:48 +0000
-Message-ID: <458469.merged.1762283148@nixpkgs.nixlore.dev>
-In-Reply-To: <458469@nixpkgs.nixlore.dev>
-References: <458469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sidplayfp: 2.15.1 -> 2.15.2
+Date: Tue, 04 Nov 2025 19:06:15 +0000
+Message-ID: <458318.r3418259752@nixpkgs.nixlore.dev>
+In-Reply-To: <458318@nixpkgs.nixlore.dev>
+References: <458318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458469
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458318#pullrequestreview-3418259752
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06615252cf51ec744431e6b2e59dc67f0b37a41e.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458318`
+Commit: `b57f7c5f41ba23d0adaa0413a54ec38627e4d565`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- sidplayfp
+
+---
+
+Runs fine.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
