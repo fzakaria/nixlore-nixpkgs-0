@@ -1,17 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nominatim: 5.1.0 -> 5.2.0
-Date: Tue, 04 Nov 2025 21:24:03 +0000
-Message-ID: <458062.rc2492086814@nixpkgs.nixlore.dev>
-In-Reply-To: <458062.rc2490085089@nixpkgs.nixlore.dev>
-References: <458062@nixpkgs.nixlore.dev> <458062.rc2490085089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codecrafters-cli: 43 -> 44
+Date: Tue, 04 Nov 2025 21:24:34 +0000
+Message-ID: <458357.merged.1762291474@nixpkgs.nixlore.dev>
+In-Reply-To: <458357@nixpkgs.nixlore.dev>
+References: <458357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458062#discussion_r2492086814
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458357
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nominatim/package.nix b/pkgs/by-name/no/nominatim/package.nix
-
-Thanks.
+Merged into master as a2e59fb8554f910dff2e43ef754fd05833c647eb.
