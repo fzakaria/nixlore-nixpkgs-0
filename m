@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
-Date: Tue, 04 Nov 2025 14:20:49 +0000
-Message-ID: <457803.rc2490718571@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 14:21:39 +0000
+Message-ID: <457803.rc2490721500@nixpkgs.nixlore.dev>
 In-Reply-To: <457803.rc2487919334@nixpkgs.nixlore.dev>
 References: <457803@nixpkgs.nixlore.dev> <457803.rc2487919334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803#discussion_r2490718571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803#discussion_r2490721500
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    remove-references-to -t "${cudaPackages.cuda_nvcc}" $out/lib/libonnxruntime_providers_cuda.so
 > +  '';
 
-> Wdym? This patch is necessary to get rid of nvcc, otherwise:
+> Is it possible it's a result of my making NVCC a single output? As
 
-No it shouldn't, not with the other PR?
+Considered in the other thread, inclined to reject because the outputs were `[ "out" "static" ]`, no `dev` and no `include`
