@@ -1,57 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/52] nixos/gnome: Replace totem with showtime
-Date: Tue, 04 Nov 2025 02:56:45 +0000
-Message-ID: <458325.patch.809e79828ad6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_48/52]_ghex:_48.1_=E2=86=92_48.3?=
+Date: Tue, 04 Nov 2025 02:56:46 +0000
+Message-ID: <458325.patch.b757b4e03e68@nixpkgs.nixlore.dev>
 In-Reply-To: <458325@nixpkgs.nixlore.dev>
 References: <458325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/809e79828ad66d37fffb0d7dec4798dce9062dac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/b757b4e03e68b56a79e49ff17b8490f978e8df81
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-build-meta/-/commit/1889a6c96b4ae777f2321f9909e3f666b4811f9b
-https://gitlab.gnome.org/GNOME/gnome-build-meta/-/commit/ee7940d7b4842d9eee20c2a0d383e8eb08a859c0
----
- nixos/doc/manual/release-notes/rl-2511.section.md | 1 +
- nixos/modules/services/desktop-managers/gnome.nix | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
+https://gitlab.gnome.org/GNOME/ghex/-/compare/48.1...48.3
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 98d4f5085e5b..7263c13f4bd6 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -28,6 +28,7 @@
-   - gnome-session’s custom service manager was removed in favour of using systemd.
-   - GDM now allows multiple seats, which is useful for e.g. remote logins. Though we currently [limit this to five greeter instances](https://github.com/NixOS/nixpkgs/issues/458058).
-   - `papers` document viewer is now installed by default, replacing `evince`. Though we still include `evince` transitively by `sushi` (quick previewer used by Files/Nautilus) You can disable either using [](#opt-environment.gnome.excludePackages) and restore `evince` with [](#opt-programs.evince.enable).
-+  - `showtime` video player is now installed by default, replacing `totem`. You can disable it using [](#opt-environment.gnome.excludePackages) and restore `totem` with [](#opt-environment.systemPackages).
+Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
+---
+ pkgs/by-name/gh/ghex/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghex/package.nix b/pkgs/by-name/gh/ghex/package.nix
+index e1aeacd674dc..61cc33efbcf8 100644
+--- a/pkgs/by-name/gh/ghex/package.nix
++++ b/pkgs/by-name/gh/ghex/package.nix
+@@ -21,7 +21,7 @@
  
-   Refer to the [GNOME release notes](https://release.gnome.org/49/) for more details.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ghex";
+-  version = "48.1";
++  version = "48.3";
  
-diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
-index b2966715e737..faa5085cc9e7 100644
---- a/nixos/modules/services/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/desktop-managers/gnome.nix
-@@ -232,7 +232,7 @@ in
+   outputs = [
+     "out"
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-     environment.gnome.excludePackages = mkOption {
-       default = [ ];
--      example = literalExpression "[ pkgs.totem ]";
-+      example = literalExpression "[ pkgs.showtime ]";
-       type = types.listOf types.package;
-       description = "Which packages gnome should exclude from the default environment";
-     };
-@@ -467,9 +467,9 @@ in
-         pkgs.nautilus
-         pkgs.papers
-         pkgs.gnome-connections
-+        pkgs.showtime
-         pkgs.simple-scan
-         pkgs.snapshot
--        pkgs.totem
-         pkgs.yelp
-       ] config.environment.gnome.excludePackages;
+   src = fetchurl {
+     url = "mirror://gnome/sources/ghex/${lib.versions.major finalAttrs.version}/ghex-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-T+q4r5Z+J2Pyi8d6Tdz1SjZ6odhUlv7wUBmGvYA9ifI=";
++    hash = "sha256-y8hEJ7Kt6pQDUCoSXzZrnyiIE/cugb9rGRVGBvFZ3Tk=";
+   };
  
+   nativeBuildInputs = [
