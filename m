@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.11.1 -> 10.11.2
-Date: Tue, 04 Nov 2025 09:09:00 +0000
-Message-ID: <458030.c3484759368@nixpkgs.nixlore.dev>
-In-Reply-To: <458030@nixpkgs.nixlore.dev>
-References: <458030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {libbladeRF,uhd}: fix darwin-aarch64 builds
+Date: Tue, 04 Nov 2025 09:11:49 +0000
+Message-ID: <457704.rc2489400797@nixpkgs.nixlore.dev>
+In-Reply-To: <457704.patch.e2914ffd33b6@nixpkgs.nixlore.dev>
+References: <457704@nixpkgs.nixlore.dev> <457704.patch.e2914ffd33b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458030#issuecomment-3484759368
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457704#discussion_r2489400797
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre wants to merge this PR.
+> diff --git a/pkgs/by-name/uh/uhd/package.nix b/pkgs/by-name/uh/uhd/package.nix
+> @@ -181,7 +188,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    # many tests fails on darwin, according to ofborg
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nyanloutre is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Speaking of Darwin, have you tried to enable the tests?
