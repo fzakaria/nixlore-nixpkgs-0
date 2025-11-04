@@ -1,28 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.19.0 -> 0.20.0
-Date: Tue, 04 Nov 2025 14:56:20 +0000
-Message-ID: <458383.c3486402287@nixpkgs.nixlore.dev>
-In-Reply-To: <458383@nixpkgs.nixlore.dev>
-References: <458383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemstash: migrate to by name & refactor
+Date: Tue, 04 Nov 2025 14:57:34 +0000
+Message-ID: <458497.r3416916688@nixpkgs.nixlore.dev>
+In-Reply-To: <458497@nixpkgs.nixlore.dev>
+References: <458497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458383#issuecomment-3486402287
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458497#pullrequestreview-3416916688
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vinnymeller wants to merge this PR.
+## Pull Request Overview
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vinnymeller is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vinnymeller is a maintainer of all touched packages.
+This PR migrates the `gemstash` package from the legacy `pkgs/development/tools/` directory structure to the modern `pkgs/by-name/` directory structure, following Nixpkgs' organizational conventions. Additionally, it refactors the package definition to improve code style.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+- Moves gemstash from `pkgs/development/tools/gemstash/` to `pkgs/by-name/ge/gemstash/`
+- Removes the old package reference from `all-packages.nix`
+- Updates package.nix to follow modern Nix best practices
+
+### Reviewed Changes
+
+Copilot reviewed 2 out of 5 changed files in this pull request and generated no comments.
+
+Show a summary per file
+| File | Description |
+| ---- | ----------- |
+| pkgs/top-level/all-packages.nix | Removes the legacy callPackage reference for gemstash |
+| pkgs/by-name/ge/gemstash/package.nix | Refactors package definition with improved style (removes `rec`, uses explicit strings, qualifies lib references) |
+| pkgs/by-name/ge/gemstash/gemset.nix | Adds complete gem dependency specification for bundler |
+| pkgs/by-name/ge/gemstash/Gemfile.lock | Adds bundler lockfile with pinned gem versions |
+| pkgs/by-name/ge/gemstash/Gemfile | Adds minimal Gemfile for bundler |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
