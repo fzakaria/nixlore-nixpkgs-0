@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bglebrun" <bglebrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.hourly-weather: 6.7.1 -> 6.8.0
-Date: Tue, 04 Nov 2025 01:29:44 +0000
-Message-ID: <458309.patch.93009eb40137@nixpkgs.nixlore.dev>
-In-Reply-To: <458309@nixpkgs.nixlore.dev>
-References: <458309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_svp_4.6.263_=E2=86=92_4.7.305?=
+Date: Tue, 04 Nov 2025 01:35:20 +0000
+Message-ID: <458310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458309/commits/93009eb401378d2b4a31cbdeeab0f7c63965b415
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458310
+X-GitHub-Login: bglebrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/hourly-weather/package.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
-index 21ce5b746df2..f1ce637f5048 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "hourly-weather";
--  version = "6.7.1";
-+  version = "6.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "decompil3d";
-     repo = "lovelace-hourly-weather";
-     rev = version;
--    hash = "sha256-o2whcxLcPQcSvv9aMpZxAk7iqGez2yqhwdB+zU7OwMY=";
-+    hash = "sha256-vpV4BQVSaHm06fjSMzsN2IGeaK9ygV3/E0QvCko0Drc=";
-   };
- 
--  npmDepsHash = "sha256-C4ca6bTXzNmmzA5yK825JwdOYa3KKtGK+eYuKxgspUY=";
-+  npmDepsHash = "sha256-J089Schvtdv1xJTY0XAwe2QU/SeM/yoWplKq799xFMg=";
- 
-   env.CYPRESS_INSTALL_BINARY = "0";
- 
+- Stable (25.05)
+
+### Package name
+
+svp
+
+### Upstream version
+
+4.7.305
+
+### Nixpkgs version
+
+25.05
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Stable and unstable are the same version. All builds fail because the URL associated to 4.6.263 gives a 404 error, as SVP doesn't archive old versions.
+
+### Notify maintainers
+
+@xddxdd 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/458310
