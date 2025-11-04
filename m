@@ -1,19 +1,28 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joplin-cli: migrate from nodePackages
-Date: Tue, 04 Nov 2025 19:15:47 +0000
-Message-ID: <457963.c3487654018@nixpkgs.nixlore.dev>
-In-Reply-To: <457963@nixpkgs.nixlore.dev>
-References: <457963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ravedude: 0.2.1 -> 0.2.2
+Date: Tue, 04 Nov 2025 19:16:51 +0000
+Message-ID: <457951.c3487657981@nixpkgs.nixlore.dev>
+In-Reply-To: <457951@nixpkgs.nixlore.dev>
+References: <457951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457963#issuecomment-3487654018
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457951#issuecomment-3487657981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good overall, builds and works for me. +1 for calling it `joplin-cli`.
-> 
-> Maybe some parts of this could be shared with `joplin-desktop`? Everything before buildPhase seems to be the same. Dependency installation could also be shared, it seems to just be using `joplin` vs `@joplin/app-desktop` workspaces.
+@liff wants to merge this PR.
 
-It could maybe be shared in the future, but right now I'm just focused on making sure that things are migrated from nodePackages. ATM I think this is also fairly maintainable, but maybe they could become a single combined package in the future. I'll leave that up to other folks though, since that's not the focus of my work atm. Good idea!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: liff is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: liff is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
