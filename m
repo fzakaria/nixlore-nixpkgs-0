@@ -1,39 +1,56 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC]python-venv: append system python's home when activating python venv
-Date: Tue, 04 Nov 2025 18:24:58 +0000
-Message-ID: <458510.c3487473742@nixpkgs.nixlore.dev>
-In-Reply-To: <458510@nixpkgs.nixlore.dev>
-References: <458510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victoriametrics: 1.128.0 -> 1.129.1
+Date: Tue, 04 Nov 2025 18:25:44 +0000
+Message-ID: <458549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458510#issuecomment-3487473742
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458549
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I understand that you proposed this as a convenience feature, however I still think that this kind of dark magic should be avoided.
+https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.129.0
+https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.129.1
 
-1) Settings `PATH` is not the only thing done by `nix-shell`, so special casing only `PATH` seems weird.
+## Things done
 
-2) As far as I can tell from your example, your proposed patch would only add the `PATH` of the `python3-*-env` derivation, so for example this:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-    ```sh
-    nix-shell \
-        --packages \
-            "gcc" \
-            "python3.withPackages (ps: [ps.pytest])" \
-        --command "python -m venv --system-site-packages venv"
-    ```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-    would result in a "magic" `venv/bin/activate` script that makes `pytest` available on `PATH`, but not `gcc`.
-
-3) Adding this dark magic to "vanilla" `venv`s establishes an incorrect model / expectation for the users. Would you also patch `virtualenv` / `pipenv` / `uv venv` / `pipx` / etc to match your proposed behavior of vanilla `venv`?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-> It seems to me the natural behavior we have access to system python's scripts if only we enable system-site-packages.
+Add a :+1: [reaction] to [pull requests you find important].
 
-But in this case, these are not **system** python scripts. These scripts are from the temporary ephemeral nix shell.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-System scripts would naturally be available for the same reason why they are on non-NixOS systems - because they are already in `PATH` when `venv/bin/activate` is sourced.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458549
+base-commit: 81b9e161a0e96c1aac7d6fee672e9765c681bc90
