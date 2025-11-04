@@ -1,12 +1,12 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] guile: Clean up derivations, make a generic guile builder
-Date: Tue, 04 Nov 2025 17:37:25 +0000
-Message-ID: <447898.rc2491488502@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 17:39:41 +0000
+Message-ID: <447898.rc2491499607@nixpkgs.nixlore.dev>
 In-Reply-To: <447898.rc2491251022@nixpkgs.nixlore.dev>
 References: <447898@nixpkgs.nixlore.dev> <447898.rc2491251022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898#discussion_r2491488502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898#discussion_r2491499607
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  enableParallelBuilding = true;
 
-That is mainly copied from the previous setup, but my guess is reproducibility.
+I'll give it a run to see if it is reproducible
