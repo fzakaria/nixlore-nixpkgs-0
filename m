@@ -1,48 +1,19 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gh-copilot: 1.1.1 -> 1.2.0
-Date: Tue, 04 Nov 2025 09:31:51 +0000
-Message-ID: <458170.c3484878681@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 09:31:52 +0000
+Message-ID: <458170.r3415101078@nixpkgs.nixlore.dev>
 In-Reply-To: <458170@nixpkgs.nixlore.dev>
 References: <458170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458170#issuecomment-3484878681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458170#pullrequestreview-3415101078
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 458170`
-Commit: `9a9014be38daab1e94226ea9d7065b53bf583c08`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gh-copilot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gh-copilot
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gh-copilot
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gh-copilot
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
