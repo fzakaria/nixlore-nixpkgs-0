@@ -1,8 +1,8 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bash-pinyin-completion-rs: 1.0.0 -> 1.0.1
-Date: Tue, 04 Nov 2025 06:03:22 +0000
-Message-ID: <458327.closed.1762236202@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2025 06:03:27 +0000
+Message-ID: <458327.reopened.1762236207@nixpkgs.nixlore.dev>
 In-Reply-To: <458327@nixpkgs.nixlore.dev>
 References: <458327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
