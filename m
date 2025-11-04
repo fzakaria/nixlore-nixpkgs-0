@@ -1,15 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.22.2390 -> 0.24.420
-Date: Tue, 04 Nov 2025 15:51:11 +0000
-Message-ID: <457986.c3486696707@nixpkgs.nixlore.dev>
-In-Reply-To: <457986@nixpkgs.nixlore.dev>
-References: <457986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: hide rhino behind withJava option
+Date: Tue, 04 Nov 2025 15:57:09 +0000
+Message-ID: <457932.c3486737153@nixpkgs.nixlore.dev>
+In-Reply-To: <457932@nixpkgs.nixlore.dev>
+References: <457932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457986#issuecomment-3486696707
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457932#issuecomment-3486737153
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping me if you need a merge for this.
+Thanks for the feedback, it's good to know tweaking the `sourceProvenance` is something that would be accepted if I can prove it :)
+
+I'd prefer to do that separately from this PR though - this already removes the issue of eval'ing the Java stuff.
