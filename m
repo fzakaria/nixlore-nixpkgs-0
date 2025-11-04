@@ -1,73 +1,118 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "Tom Vincent" <git@tlvince.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rapidocr-onnxruntime: fix aarch64-linux build
-Date: Tue, 04 Nov 2025 20:01:09 +0000
-Message-ID: <458575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rapidocr-onnxruntime: fix aarch64-linux build
+Date: Tue, 04 Nov 2025 20:01:10 +0000
+Message-ID: <458575.patch.3f0c046c5b41@nixpkgs.nixlore.dev>
+In-Reply-To: <458575@nixpkgs.nixlore.dev>
+References: <458575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458575/commits/3f0c046c5b41319aa8d651e054f9349dcc527676
 X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reason for change: immich recently added OCR support (via https://github.com/NixOS/nixpkgs/pull/457059), depending on rapidocr, which has been [marked as "bad" on aarch64-linux](https://github.com/pluiedev/nixpkgs/blob/0951d8faa324c89ff2e206c21d44d6218472b38c/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix#L123-L125) since it was added to nixpkgs. When building with `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1`, it currently throws:
-```
-       > Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible
-       > Error in cpuinfo: failed to parse the list of present processors in /sys/devices/system/cpu/present
-       > Error in cpuinfo: failed to parse both lists of possible and present processors
-       > terminate called after throwing an instance of 'onnxruntime::OnnxRuntimeException'
-       >   what():  /build/source/include/onnxruntime/core/common/logging/logging.h:371 static const onnxruntime::logging::Logger& onnxruntime::logging::LoggingManager::DefaultLogger() Attempt to use DefaultLogger but none has been registered.
-       >
-       > /nix/store/j31jxdli48d90d96iwq40fb1bbwfq9z5-python-imports-check-hook.sh/nix-support/setup-hook: line 6:   272 Aborted                    (core dumped) ( cd "$pythonImportsCheckOutput" && /nix/store/m0b67b3lmjcxa8aplpl75qpb26gr5vsf-python3-3.13.8/bin/python3.13 -c 'import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))' ${pythonImportsCheck[*]} )
-       For full logs, run:
-         nix log /nix/store/a3ma9547bqkk895qqm1r5aj8m6pabcgq-python3.13-rapidocr-onnxruntime-1.4.4.drv
-```
- (Unsure why [hydra immich aarch64-linux builds](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.immich.aarch64-linux) are passing though. @dotlambda?).
-
-This backports some fixes from https://github.com/microsoft/onnxruntime/pull/25228, which _should_ get pulled in by https://github.com/NixOS/nixpkgs/pull/450587, but that's currently broken by another issue.
-
-[Built](https://github.com/tlvince/nixos-config/pull/371#issuecomment-3487509746) and tested (in immich):
-```
-cm3588 machine-learning[252983]: [INFO] 2025-11-04 19:52:42,606 [RapidOCR] base.py:22: Using engine_name: onnxruntime
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../on/onnxruntime/cpuinfo-logging.patch      | 45 +++++++++++++++++++
+ pkgs/by-name/on/onnxruntime/package.nix       |  6 +++
+ .../rapidocr-onnxruntime/default.nix          |  3 --
+ .../python-modules/rapidocr/default.nix       |  3 --
+ 4 files changed, 51 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/on/onnxruntime/cpuinfo-logging.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458575
-base-commit: afa6d065ea11f4103f707993c43a796f3e269f32
+diff --git a/pkgs/by-name/on/onnxruntime/cpuinfo-logging.patch b/pkgs/by-name/on/onnxruntime/cpuinfo-logging.patch
+new file mode 100644
+index 000000000000..e071b24afec3
+--- /dev/null
++++ b/pkgs/by-name/on/onnxruntime/cpuinfo-logging.patch
+@@ -0,0 +1,45 @@
++diff --git a/onnxruntime/core/common/cpuid_info.cc b/onnxruntime/core/common/cpuid_info.cc
++--- a/onnxruntime/core/common/cpuid_info.cc
+++++ b/onnxruntime/core/common/cpuid_info.cc
++@@ -3,6 +3,7 @@
++ #include "core/common/cpuid_info.h"
++ #include "core/common/logging/logging.h"
++ #include "core/common/logging/severity.h"
+++#include <iostream>
++ 
++ #ifdef __linux__
++ 
++@@ -364,8 +365,14 @@
++ #if defined(CPUINFO_SUPPORTED)
++   pytorch_cpuinfo_init_ = cpuinfo_initialize();
++   if (!pytorch_cpuinfo_init_) {
++-    LOGS_DEFAULT(WARNING) << "Failed to initialize PyTorch cpuinfo library. May cause CPU EP performance degradation "
++-                             "due to undetected CPU features.";
+++    constexpr const char* message =
+++        "Failed to initialize PyTorch cpuinfo library. May cause CPU EP performance degradation due to undetected CPU "
+++        "features.";
+++    if (logging::LoggingManager::HasDefaultLogger()) {
+++      LOGS_DEFAULT(WARNING) << message;
+++    } else {
+++      std::cerr << "onnxruntime cpuid_info warning: " << message << std::endl;
+++    }
++   }
++ #endif  // defined(CPUINFO_SUPPORTED)
++ #if defined(__linux__)
++diff --git a/onnxruntime/core/platform/posix/env.cc b/onnxruntime/core/platform/posix/env.cc
++--- a/onnxruntime/core/platform/posix/env.cc
+++++ b/onnxruntime/core/platform/posix/env.cc
++@@ -605,7 +605,12 @@
++   PosixEnv() {
++     cpuinfo_available_ = cpuinfo_initialize();
++     if (!cpuinfo_available_) {
++-      LOGS_DEFAULT(INFO) << "cpuinfo_initialize failed";
+++      constexpr const char* message = "cpuinfo_initialize failed";
+++      if (logging::LoggingManager::HasDefaultLogger()) {
+++        LOGS_DEFAULT(INFO) << message;
+++      } else {
+++        std::cerr << "onnxruntime cpuid_info warning: " << message << std::endl;
+++      }
++     }
++   }
++   bool cpuinfo_available_{false};
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index dcbea042fe7d..25166af7fb2a 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -92,6 +92,12 @@ effectiveStdenv.mkDerivation rec {
+       url = "https://github.com/microsoft/onnxruntime/commit/f7619dc93f592ddfc10f12f7145f9781299163a0.patch";
+       hash = "sha256-jxfMB+/Zokcu5DSfZP7QV1E8mTrsLe/sMr+ZCX/Y3m0=";
+     })
++    # Handle missing default logger when cpuinfo initialization fails in the build sandbox
++    # TODO: Remove on next release
++    # https://github.com/microsoft/onnxruntime/issues/10038
++    # https://github.com/microsoft/onnxruntime/pull/15661
++    # https://github.com/microsoft/onnxruntime/pull/20509
++    ./cpuinfo-logging.patch
+   ]
+   ++ lib.optionals cudaSupport [
+     # We apply the referenced 1064.patch ourselves to our nix dependency.
+diff --git a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
+index 6e369d6dcc97..6e4f3efadadb 100644
+--- a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
++++ b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
+@@ -120,9 +120,6 @@ buildPythonPackage {
+   passthru.skipBulkUpdate = true;
+ 
+   meta = {
+-    # This seems to be related to https://github.com/microsoft/onnxruntime/issues/10038
+-    # Also some related issue: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2167713362
+-    badPlatforms = [ "aarch64-linux" ];
+     changelog = "https://github.com/RapidAI/RapidOCR/releases/tag/${src.tag}";
+     description = "Cross platform OCR Library based on OnnxRuntime";
+     homepage = "https://github.com/RapidAI/RapidOCR";
+diff --git a/pkgs/development/python-modules/rapidocr/default.nix b/pkgs/development/python-modules/rapidocr/default.nix
+index 5734de8c8bc6..e70f956e6809 100644
+--- a/pkgs/development/python-modules/rapidocr/default.nix
++++ b/pkgs/development/python-modules/rapidocr/default.nix
+@@ -110,9 +110,6 @@ buildPythonPackage {
+   doCheck = false;
+ 
+   meta = {
+-    # This seems to be related to https://github.com/microsoft/onnxruntime/issues/10038
+-    # Also some related issue: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2167713362
+-    badPlatforms = [ "aarch64-linux" ];
+     changelog = "https://github.com/RapidAI/RapidOCR/releases/tag/${src.tag}";
+     description = "Cross platform OCR Library based on OnnxRuntime";
+     homepage = "https://github.com/RapidAI/RapidOCR";
