@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boogie: fix build
-Date: Tue, 04 Nov 2025 18:11:19 +0000
-Message-ID: <452404.merged.1762279879@nixpkgs.nixlore.dev>
-In-Reply-To: <452404@nixpkgs.nixlore.dev>
-References: <452404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] vrcx: 2025.09.10 -> 2025.10.11+ make more overridable
+Date: Tue, 04 Nov 2025 20:01:41 +0000
+Message-ID: <452151.c3487813136@nixpkgs.nixlore.dev>
+In-Reply-To: <452151@nixpkgs.nixlore.dev>
+References: <452151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452404
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452151#issuecomment-3487813136
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8541e00d7b3468020cc6ece7e739e33922fe6d1.
+completed in #458564 and #451037
