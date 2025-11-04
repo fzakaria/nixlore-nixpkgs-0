@@ -1,77 +1,53 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_43/52]_papers:_48.5_=E2=86=92_49.1?=
-Date: Tue, 04 Nov 2025 02:56:41 +0000
-Message-ID: <458325.patch.62cdfd7e2fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/52] nixos/gnome: Replace evince with papers
+Date: Tue, 04 Nov 2025 02:56:42 +0000
+Message-ID: <458325.patch.404b8ce70d2a@nixpkgs.nixlore.dev>
 In-Reply-To: <458325@nixpkgs.nixlore.dev>
 References: <458325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/62cdfd7e2fb7fa20320e1ba3065b67e29a399455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325/commits/404b8ce70d2a695625e1fa79ccf14ecb40851f91
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/papers/-/compare/48.5...49.1
-
-Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
+https://gitlab.gnome.org/GNOME/gnome-build-meta/-/commit/a392cd2c8b3d027e0595da24f655085c9b61bc17
+https://gitlab.gnome.org/GNOME/gnome-build-meta/-/commit/920445bde786b2793840db748b3d6086627bf3d1
 ---
- pkgs/by-name/pa/papers/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-2511.section.md | 1 +
+ nixos/modules/services/desktop-managers/gnome.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
-index 399cef8184f0..5285fd828211 100644
---- a/pkgs/by-name/pa/papers/package.nix
-+++ b/pkgs/by-name/pa/papers/package.nix
-@@ -6,6 +6,7 @@
-   ninja,
-   pkg-config,
-   appstream,
-+  blueprint-compiler,
-   desktop-file-utils,
-   gtk4,
-   glib,
-@@ -40,7 +41,7 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 8b228d409752..98d4f5085e5b 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -27,6 +27,7 @@
+   - Removes X11 session support. Though you can still run X11 apps using XWayland.
+   - gnome-session’s custom service manager was removed in favour of using systemd.
+   - GDM now allows multiple seats, which is useful for e.g. remote logins. Though we currently [limit this to five greeter instances](https://github.com/NixOS/nixpkgs/issues/458058).
++  - `papers` document viewer is now installed by default, replacing `evince`. Though we still include `evince` transitively by `sushi` (quick previewer used by Files/Nautilus) You can disable either using [](#opt-environment.gnome.excludePackages) and restore `evince` with [](#opt-programs.evince.enable).
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "papers";
--  version = "48.5";
-+  version = "49.1";
+   Refer to the [GNOME release notes](https://release.gnome.org/49/) for more details.
  
-   outputs = [
-     "out"
-@@ -50,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/papers/${lib.versions.major finalAttrs.version}/papers-${finalAttrs.version}.tar.xz";
--    hash = "sha256-DMjXLHHT2KqxvhCuGUGkzZLNHip+gwq3aA4sgt+xnAs=";
-+    hash = "sha256-SrI6Z4l73da+LWKYIQ//YCz+wPNWiLxb/ycDYLB4TCk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -59,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-       pname
-       version
-       ;
--    hash = "sha256-1HFecOTn84m9lT166HlmYjqP+KN/ZOTWW4ztigrpqNQ=";
-+    hash = "sha256-Pjhpo44Zau2z6aWEQEcIPy3aUYplwdF/XIkO/1Zl+kg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -74,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapGAppsHook4
-     yelp-tools
-     cargo
-+    blueprint-compiler
-     rustPlatform.cargoSetupHook
-   ];
- 
-@@ -112,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
-   env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
- 
-   postPatch = ''
--    substituteInPlace shell/src/meson.build --replace-fail \
-+    substituteInPlace shell/src/meson.build thumbnailer/meson.build --replace-fail \
-       "meson.current_build_dir() / rust_target / meson.project_name()" \
-       "meson.current_build_dir() / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / meson.project_name()"
-   '';
+diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
+index 62b6df1ed4e4..b2966715e737 100644
+--- a/nixos/modules/services/desktop-managers/gnome.nix
++++ b/nixos/modules/services/desktop-managers/gnome.nix
+@@ -465,6 +465,7 @@ in
+         pkgs.gnome-weather
+         pkgs.loupe
+         pkgs.nautilus
++        pkgs.papers
+         pkgs.gnome-connections
+         pkgs.simple-scan
+         pkgs.snapshot
+@@ -476,7 +477,6 @@ in
+       # Since some of these have a corresponding package, we only
+       # enable that program module if the package hasn't been excluded
+       # through `environment.gnome.excludePackages`
+-      programs.evince.enable = notExcluded pkgs.evince;
+       programs.file-roller.enable = notExcluded pkgs.file-roller;
+       programs.geary.enable = notExcluded pkgs.geary;
+       programs.gnome-disks.enable = notExcluded pkgs.gnome-disk-utility;
