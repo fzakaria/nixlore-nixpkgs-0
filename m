@@ -1,44 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hgrep: 0.3.8 -> 0.3.9
-Date: Tue, 04 Nov 2025 01:45:30 +0000
-Message-ID: <458314.patch.75d174cef118@nixpkgs.nixlore.dev>
-In-Reply-To: <458314@nixpkgs.nixlore.dev>
-References: <458314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inspectrum: fix build on cmake 4
+Date: Tue, 04 Nov 2025 01:48:18 +0000
+Message-ID: <458311.c3483357630@nixpkgs.nixlore.dev>
+In-Reply-To: <458311@nixpkgs.nixlore.dev>
+References: <458311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458314/commits/75d174cef1182c4ec4c75d7d916370f74035bc75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458311#issuecomment-3483357630
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hg/hgrep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hg/hgrep/package.nix b/pkgs/by-name/hg/hgrep/package.nix
-index c110c9814d37..2fb66a2f19b5 100644
---- a/pkgs/by-name/hg/hgrep/package.nix
-+++ b/pkgs/by-name/hg/hgrep/package.nix
-@@ -7,7 +7,7 @@
- }:
- 
- let
--  version = "0.3.8";
-+  version = "0.3.9";
- in
- rustPlatform.buildRustPackage {
-   pname = "hgrep";
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
-     owner = "rhysd";
-     repo = "hgrep";
-     tag = "v${version}";
--    hash = "sha256-GcV6tZLhAtBE0/husOqZ3Gib9nXXg7kcxrNp9IK0eTo=";
-+    hash = "sha256-xBLpEs0PvYb7sIca9yb3vhi2Bsr1BFqB0jlD+bZT2EI=";
-   };
- 
--  cargoHash = "sha256-NxfWY9OoMNASlWE48njuAdTI11JAV+rzjD0OU2cHLsc=";
-+  cargoHash = "sha256-TP+PClv7FX3kRBwJ0RAKbKoTKpi7hTZgw/Z/ktFKbwQ=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458311`
+Commit: [`b3bdf5d99b6d3e3d1590ebfb667d04a680bb34bb`](https://github.com/NixOS/nixpkgs/commit/b3bdf5d99b6d3e3d1590ebfb667d04a680bb34bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3bdf5d99b6d3e3d1590ebfb667d04a680bb34bb..pull/458311/head))
+Merge: [`09fe56d36d558aab248f6b35f86474b57894830f`](https://github.com/NixOS/nixpkgs/commit/09fe56d36d558aab248f6b35f86474b57894830f)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/19054977855
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inspectrum
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inspectrum
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
