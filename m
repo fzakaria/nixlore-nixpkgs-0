@@ -1,23 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opensfm: fix build
-Date: Tue, 04 Nov 2025 08:17:19 +0000
-Message-ID: <457989.rc2489162963@nixpkgs.nixlore.dev>
-In-Reply-To: <457989.rc2487947121@nixpkgs.nixlore.dev>
-References: <457989@nixpkgs.nixlore.dev> <457989.rc2487947121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: don't build ui/gtk3 in parallel
+Date: Tue, 04 Nov 2025 08:26:00 +0000
+Message-ID: <458035.closed.1762244760@nixpkgs.nixlore.dev>
+In-Reply-To: <458035@nixpkgs.nixlore.dev>
+References: <458035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457989#discussion_r2489162963
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-> @@ -57,6 +57,9 @@ buildPythonPackage rec {
->    ];
->  
->    postPatch = ''
-> +    substituteInPlace opensfm/src/CMakeLists.txt \
-> +      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
-
-I think this not applying cleanly will mean that the version have changed, making the fix no longer needed. Using a patch for this would only make the diff bigger
+Closed without merging.
