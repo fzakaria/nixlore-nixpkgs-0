@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sameboy: 1.0.1 -> 1.0.2
-Date: Mon, 03 Nov 2025 21:59:00 +0000
-Message-ID: <451845.merged.1762207140@nixpkgs.nixlore.dev>
-In-Reply-To: <451845@nixpkgs.nixlore.dev>
-References: <451845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] go_1_25: 1.25.2 -> 1.25.3
+Date: Tue, 04 Nov 2025 08:37:18 +0000
+Message-ID: <451815.c3484591162@nixpkgs.nixlore.dev>
+In-Reply-To: <451815@nixpkgs.nixlore.dev>
+References: <451815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451845
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451815#issuecomment-3484591162
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc3eff6b7cbdf13728f5ac449c0387139338d1ec.
+@katexochen it looks like this went into 25.05 but not into master (see #456759), which in turn causes cosign build to fail (#456842). Can we port this to master?
