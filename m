@@ -1,40 +1,73 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ci/github-script/bot: request reviewers
-Date: Tue, 04 Nov 2025 21:11:32 +0000
-Message-ID: <458604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ci/github-script/bot: disregard bot and ghost approvals
+Date: Tue, 04 Nov 2025 21:11:33 +0000
+Message-ID: <458604.patch.df6a9a739db5@nixpkgs.nixlore.dev>
+In-Reply-To: <458604@nixpkgs.nixlore.dev>
+References: <458604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604/commits/df6a9a739db569cb11f2a57aa15035067b95ba77
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This migrates the bash code to request reviewers to github-script. This will allow multiple nice improvements later on, but at this stage it's mostly a reduction in code and complexity.
+We technically counted bot approvals and approvals by deleted users for
+the approval labels as well. The former don't exist, yet, but if they
+were, I don't think we'd count them. The latter should arguably *not* be
+counted, because we can't tell anymore *who* approved, so we can't put
+any weight on it as reviewers.
 
-## Things done
-
-- [x] Tested locally.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This simplifies the logic, too.
 ---
+ ci/github-script/bot.js | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458604
-base-commit: c8a1d627fe274156683279282166d90e4f18d22a
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index 654ca84d2367..438ed08d9a78 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -209,10 +209,16 @@ module.exports = async ({ github, context, core, dry }) => {
+       }
+     }
+ 
+-    const reviews = await github.paginate(github.rest.pulls.listReviews, {
+-      ...context.repo,
+-      pull_number,
+-    })
++    // Check for any human reviews other than GitHub actions and other GitHub apps.
++    // Accounts could be deleted as well, so don't count them.
++    const reviews = (
++      await github.paginate(github.rest.pulls.listReviews, {
++        ...context.repo,
++        pull_number,
++      })
++    ).filter(
++      (r) => r.user && !r.user.login.endsWith('[bot]') && r.user.type !== 'Bot',
++    )
+ 
+     const approvals = new Set(
+       reviews
+@@ -282,13 +288,6 @@ module.exports = async ({ github, context, core, dry }) => {
+     log('Last eval run', run_id ?? '<n/a>')
+ 
+     if (conclusion === 'success') {
+-      // Check for any human reviews other than GitHub actions and other GitHub apps.
+-      // Accounts could be deleted as well, so don't count them.
+-      const humanReviews = reviews.filter(
+-        (r) =>
+-          r.user && !r.user.login.endsWith('[bot]') && r.user.type !== 'Bot',
+-      )
+-
+       Object.assign(prLabels, {
+         // We only set this label if the latest eval run was successful, because if it was not, it
+         // *could* have requested reviewers. We will let the PR author fix CI first, before "escalating"
+@@ -301,7 +300,7 @@ module.exports = async ({ github, context, core, dry }) => {
+         '9.needs: reviewer':
+           !pull_request.draft &&
+           pull_request.requested_reviewers.length === 0 &&
+-          humanReviews.length === 0,
++          reviews.length === 0,
+       })
+     }
+ 
