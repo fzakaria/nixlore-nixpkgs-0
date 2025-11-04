@@ -1,44 +1,23 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
-Date: Tue, 04 Nov 2025 23:29:31 +0000
-Message-ID: <458083.c3488370398@nixpkgs.nixlore.dev>
-In-Reply-To: <458083@nixpkgs.nixlore.dev>
-References: <458083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] getdp: 3.6.0 -> 3.6.0-unstable-2025-10-25, gmsh: 4.14.0 -> 4.15.0, adopt
+Date: Tue, 04 Nov 2025 23:32:18 +0000
+Message-ID: <458308.c3488377583@nixpkgs.nixlore.dev>
+In-Reply-To: <458308@nixpkgs.nixlore.dev>
+References: <458308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#issuecomment-3488370398
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458308#issuecomment-3488377583
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar nix build --rebuild -Lf. tuxguitar.passthru.mavenDeps is fixed
+> can we mark it broken until 4.0 is released and someone really use it. It's more import to test the functionality than pass the build.
 
-```diff
-diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
-index 07d1326a0bfb..e75a35881211 100644
---- a/pkgs/by-name/tu/tuxguitar/package.nix
-+++ b/pkgs/by-name/tu/tuxguitar/package.nix
-@@ -148,8 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tests.nixos = nixosTests.tuxguitar;
-     swtArtifactId =
-       "org.eclipse.swt."
--      + (if stdenv.hostPlatform.isDarwin then "cocoa.macosx" else "gtk.linux")
--      + stdenv.hostPlatform.parsed.cpu.name;
-+      + (if stdenv.hostPlatform.isDarwin then "cocoa.macosx" else "gtk.linux");
- 
-     buildDir =
-       "desktop/build-scripts/tuxguitar-"
-@@ -255,9 +254,9 @@ stdenv.mkDerivation (finalAttrs: {
-       outputHashAlgo = "sha256";
-       outputHash =
-         if stdenv.hostPlatform.isDarwin then
--          "sha256-+KGa+D+bHN/75FBKvh6+5nTQigQh7uCxVv+3o5VoT4w="
-+          "sha256-8Oj6DP9bQ8M/U4JeeX3Q4s0cJqMdEAJfwyOwJLjjvio="
-         else
--          "sha256-Pcxr3ab8kqTIs5bfcm4zGbva0evUYYiBr1vBwjWFMl4=";
-+          "sha256-p0YVx0ZvFaJ9kWu9oIP+uxk4AWzcTAUgBPMsmgounkQ=";
-     };
-   };
- 
-```
+Mate, not cool. I understand @iedame does *a lot* of cmake fixes, and that is monotonous work. However, having reviewed a few of those PRs, i can say these fixes are all reasonably clean and an effort is made to keep packages maintainable and up to date where appropriate. If the very first iteration of a PR adds an adoption already, it is not okay to claim someone "does not care" about a package. We should be happy about more things being adopted by motivated people, not demotivate people. Checkbox-driven development is not good, but this PR does more than the bare minimum. It is a reasonable cleanup PR. Cleanup for which *you* did not want to invest the time, neither fixing the cmake nor adjusting all the other current best-practices. You don't need to fix anything either, but make up your mind: either you fix things, then you get to have a say - or you let things go their own way, then you can't complain if someone picks up the slack.
+
+Now if you have actual reproducible issues with this bump to an unstable version, i am happy to hear those. But lacking those issues, i don't see how a broken package would benefit anyone more than an unstable-versioned package. In the case you do have breaks caused by this that require a revert, we should not roll back to 3.5.0, but instead figure out what source tree version was 3.6.0 and use that revision, then patch on top of that. If the website had listed a release, chances are upstream just forgot to add the git tag.
+
+I will say though: If 4.0.0 is not released yet, the unstable tag should be `3.6.0-unstable-...` according to our package readme: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+
+It is on @iedame whether they reopen and finish this. I'd be happy to review too. In general i believe changes should have a documented *reason*. Update and fixing something broken is an inherent and good reason. Fear of breakage (on something that is already broken) is not a good reason, barring documented reproducible fallout.
