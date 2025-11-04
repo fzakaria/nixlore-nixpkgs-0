@@ -1,74 +1,177 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ryuldn-web: init at 0-unstable-2025-11-05
-Date: Tue, 04 Nov 2025 23:03:25 +0000
-Message-ID: <458646.patch.9105877e62d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/ryuldn: init module
+Date: Tue, 04 Nov 2025 23:03:26 +0000
+Message-ID: <458646.patch.79fbc86d6cc2@nixpkgs.nixlore.dev>
 In-Reply-To: <458646@nixpkgs.nixlore.dev>
 References: <458646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458646/commits/9105877e62d786bc6ecda3231d5e172ea47bd20e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458646/commits/79fbc86d6cc2bc1edb36db5f3127581b5f0a56bd
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ry/ryuldn-web/package.nix | 49 ++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/ry/ryuldn-web/package.nix
+ nixos/modules/module-list.nix                |   1 +
+ nixos/modules/services/networking/ryuldn.nix | 139 +++++++++++++++++++
+ 2 files changed, 140 insertions(+)
+ create mode 100644 nixos/modules/services/networking/ryuldn.nix
 
-diff --git a/pkgs/by-name/ry/ryuldn-web/package.nix b/pkgs/by-name/ry/ryuldn-web/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 60de0e6262b4..4ae124eff122 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1451,6 +1451,7 @@
+   ./services/networking/routinator.nix
+   ./services/networking/rpcbind.nix
+   ./services/networking/rxe.nix
++  ./services/networking/ryuldn.nix
+   ./services/networking/sabnzbd
+   ./services/networking/scion/scion-control.nix
+   ./services/networking/scion/scion-daemon.nix
+diff --git a/nixos/modules/services/networking/ryuldn.nix b/nixos/modules/services/networking/ryuldn.nix
 new file mode 100644
-index 000000000000..fcd6cca2c2f1
+index 000000000000..190980ea8410
 --- /dev/null
-+++ b/pkgs/by-name/ry/ryuldn-web/package.nix
-@@ -0,0 +1,49 @@
++++ b/nixos/modules/services/networking/ryuldn.nix
+@@ -0,0 +1,139 @@
 +{
++  config,
 +  lib,
-+  buildNpmPackage,
-+  fetchFromGitLab,
-+  nodejs,
++  pkgs,
++  ...
 +}:
++let
++  cfg = config.services.ryuldn;
++  user = "ryuldn";
++  dataDir = "/var/lib/${user}";
++in
++{
++  config = lib.mkIf cfg.enable {
++    networking.firewall.allowedTCPPorts = [ cfg.settings.port ];
 +
-+buildNpmPackage (finalAttrs: {
-+  pname = "ryuldn-web";
-+  version = "0-unstable-2025-11-05";
++    services.redis.servers.ryuldn = {
++      enable = cfg.redis.enable;
++      port = 0;
++      save = [ ];
++      settings.loadmodule = [ "${pkgs.redisjson}/lib/librejson.so" ];
++      inherit user;
++    };
 +
-+  src = fetchFromGitLab {
-+    domain = "git.ryujinx.app";
-+    owner = "Ryubing";
-+    repo = "ldnweb";
-+    rev = "af8fd6a09b7a4edc34a6bab803e980b7c28093a5";
-+    hash = "sha256-KNAeNoj0R6D7kWYvzyRs5vOfDrIAJPlYWjLJEJXwTEE=";
++    systemd.services = {
++      ryuldn = {
++        after = [ "network.target" ];
++        environment =
++          lib.concatMapAttrs (n: v: {
++            ${"LDN_" + lib.toUpper n} = if lib.isBool v then lib.boolToString v else toString v;
++          }) cfg.settings
++          // {
++            LDN_REDIS_SOCKET = lib.optionalString cfg.redis.enable config.services.redis.servers.ryuldn.unixSocket;
++          };
++        script = lib.getExe cfg.package;
++        serviceConfig = {
++          User = user;
++          WorkingDirectory = dataDir;
++        };
++        wantedBy = [ "multi-user.target" ];
++      };
++      ryuldn-web = {
++        enable = cfg.web.enable;
++        after = [
++          "network.target"
++          "ryuldn.service"
++        ];
++        environment =
++          lib.concatMapAttrs (n: v: {
++            ${lib.toUpper n} = if lib.isBool v then lib.boolToString v else toString v;
++          }) cfg.web.settings
++          // {
++            DATA_PATH = dataDir;
++            REDIS_SOCKET = lib.optionalString cfg.redis.enable config.services.redis.servers.ryuldn.unixSocket;
++          };
++        script = lib.getExe cfg.web.package;
++        serviceConfig = {
++          User = user;
++          WorkingDirectory = dataDir;
++        };
++        wantedBy = [ "multi-user.target" ];
++      };
++    };
++
++    users = {
++      groups.${user} = { };
++      users.${user} = {
++        createHome = true;
++        group = user;
++        home = dataDir;
++        isSystemUser = true;
++      };
++    };
 +  };
 +
-+  npmDepsHash = "sha256-fqvUE5/M2VyIL5CyDEuUGye27e9fJJImMYL1wwZNFPg=";
-+
-+  postPatch = ''
-+    substituteInPlace src/titleIdManager.ts \
-+      --replace-fail "this.filePath = \`\''${dataDirectory}/ryuldn/otherTitleIds.txt\`;" \
-+                     "this.filePath = \`\''${dataDirectory}/otherTitleIds.txt\`;"
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    cp -r dist $out
-+    cp -r package.json package-lock.json node_modules public $out
-+
-+    makeWrapper '${nodejs}/bin/node' "$out/bin/ryujinx-ldn-website" --add-flags "$out/index.js"
-+
-+    runHook postInstall
-+  '';
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  meta = {
-+    homepage = "https://ldn.ryujinx.app";
-+    description = "Website which connects to a RyuLDN server";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.SchweGELBin ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "ryujinx-ldn-website";
++  options.services.ryuldn = {
++    enable = lib.mkEnableOption "RyuLDN Multiplayer Server";
++    package = lib.mkPackageOption pkgs "ryuldn" { };
++    redis.enable = lib.mkEnableOption "Analytics via Redis" // {
++      default = true;
++    };
++    settings = lib.mkOption {
++      description = "Configuration options for the RyuLDN Multiplayer Server";
++      type = lib.types.submodule {
++        options = {
++          gamelist_path = lib.mkOption {
++            default = "${cfg.package}/gamelist.json";
++            defaultText = lib.literalExpression "\${config.services.ryuldn.package}/gamelist.json";
++            description = "The path to the file containing a mapping of application ids and names";
++            type = lib.types.path;
++          };
++          host = lib.mkOption {
++            default = "0.0.0.0";
++            description = "The address the server should be listening on";
++            type = lib.types.str;
++          };
++          port = lib.mkOption {
++            default = 30456;
++            description = "The port the server should be using";
++            type = lib.types.int;
++          };
++        };
++      };
++    };
++    web = lib.mkOption {
++      description = "RyuLDN Website for the RyuLDN Multiplayer Server";
++      type = lib.types.submodule {
++        options = {
++          enable = lib.mkEnableOption "RyuLDN Website";
++          package = lib.mkPackageOption pkgs "ryuldn-web" { };
++          settings = lib.mkOption {
++            description = "Configuration options for the RyuLDN Website";
++            type = lib.types.submodule {
++              options = {
++                node_env = lib.mkOption {
++                  default = "production";
++                  description = "This should be set to production or development depending on the current environment";
++                  example = "development";
++                  type = lib.types.str;
++                };
++                host = lib.mkOption {
++                  default = "127.0.0.1";
++                  description = "The address this server should be listening on";
++                  type = lib.types.str;
++                };
++                port = lib.mkOption {
++                  default = 3000;
++                  description = "The port this server should be using";
++                  type = lib.types.int;
++                };
++              };
++            };
++          };
++        };
++      };
++    };
 +  };
-+})
++
++  meta.maintainers = [ lib.maintainers.SchweGELBin ];
++}
