@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddns-go: 6.13.0 -> 6.13.2
-Date: Tue, 04 Nov 2025 17:18:17 +0000
-Message-ID: <458531.patch.66638eace9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <458531@nixpkgs.nixlore.dev>
-References: <458531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.9.0-envoy -> 1.10.0-envoy
+Date: Tue, 04 Nov 2025 17:18:29 +0000
+Message-ID: <458353.c3487170797@nixpkgs.nixlore.dev>
+In-Reply-To: <458353@nixpkgs.nixlore.dev>
+References: <458353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458531/commits/66638eace9d09abbef1d5359b25d15dfd9bfd981
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458353#issuecomment-3487170797
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddns-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@charlieegan3 wants to merge this PR.
 
-diff --git a/pkgs/by-name/dd/ddns-go/package.nix b/pkgs/by-name/dd/ddns-go/package.nix
-index 74e9cba939ec..2c659c4cfe88 100644
---- a/pkgs/by-name/dd/ddns-go/package.nix
-+++ b/pkgs/by-name/dd/ddns-go/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "ddns-go";
--  version = "6.13.0";
-+  version = "6.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "jeessy2";
-     repo = "ddns-go";
-     rev = "v${version}";
--    hash = "sha256-JGwTYvV0ZyT6gKAaoVPxyIPQzfFBWKkzTdwtMk/bSPc=";
-+    hash = "sha256-Jko5cVcCMrBsfcOOSh6ETlk1jdTCbSj1zOgTwhXnxzQ=";
-   };
- 
-   vendorHash = "sha256-URPCqItQ/xg8p0EdkMS6z8vuSJ1YaCicsvyb+Jvj2CU=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: charlieegan3 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: charlieegan3 is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
