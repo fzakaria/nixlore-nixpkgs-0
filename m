@@ -1,113 +1,74 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ryuldn: init at 0-unstable-2025-11-10
-Date: Tue, 04 Nov 2025 23:03:24 +0000
-Message-ID: <458646.patch.6339c806d277@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ryuldn-web: init at 0-unstable-2025-11-05
+Date: Tue, 04 Nov 2025 23:03:25 +0000
+Message-ID: <458646.patch.9105877e62d7@nixpkgs.nixlore.dev>
 In-Reply-To: <458646@nixpkgs.nixlore.dev>
 References: <458646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458646/commits/6339c806d27737322c9a8ffea0dfe34c7a73d6a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458646/commits/9105877e62d786bc6ecda3231d5e172ea47bd20e
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ry/ryuldn/deps.json   | 37 +++++++++++++++++++++++++
- pkgs/by-name/ry/ryuldn/package.nix | 43 ++++++++++++++++++++++++++++++
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/ry/ryuldn/deps.json
- create mode 100644 pkgs/by-name/ry/ryuldn/package.nix
+ pkgs/by-name/ry/ryuldn-web/package.nix | 49 ++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ry/ryuldn-web/package.nix
 
-diff --git a/pkgs/by-name/ry/ryuldn/deps.json b/pkgs/by-name/ry/ryuldn/deps.json
+diff --git a/pkgs/by-name/ry/ryuldn-web/package.nix b/pkgs/by-name/ry/ryuldn-web/package.nix
 new file mode 100644
-index 000000000000..e38f1cdc95df
+index 000000000000..fcd6cca2c2f1
 --- /dev/null
-+++ b/pkgs/by-name/ry/ryuldn/deps.json
-@@ -0,0 +1,37 @@
-+[
-+  {
-+    "pname": "NetCoreServer",
-+    "version": "8.0.7",
-+    "hash": "sha256-RUYic8uAgJGdhUCrMJQULKlHB6xvw9H1lnNGU1axNZw="
-+  },
-+  {
-+    "pname": "NetTopologySuite",
-+    "version": "2.5.0",
-+    "hash": "sha256-nIjkrfQwb8BDbtyLFoKLn5+KklbfW60Dxb1Op9t58lM="
-+  },
-+  {
-+    "pname": "NRedisStack",
-+    "version": "0.11.0",
-+    "hash": "sha256-UxMIB8q5QQHtrLG9rOUIm3YlDXHtRKXVA589S8U5pko="
-+  },
-+  {
-+    "pname": "Pipelines.Sockets.Unofficial",
-+    "version": "2.2.8",
-+    "hash": "sha256-4wKlgwM14Ik6WyB/MBDPKhfx9GHeZD2R20OLyRz2sF0="
-+  },
-+  {
-+    "pname": "StackExchange.Redis",
-+    "version": "2.6.122",
-+    "hash": "sha256-MIIM8KZSLsGvYnBKFto4RnXV4h5GFQp5Y7UmNopiDIo="
-+  },
-+  {
-+    "pname": "System.IO.Pipelines",
-+    "version": "5.0.1",
-+    "hash": "sha256-2zT5uBiyYm+jLIoJppIKJttTtpcMNKxd7Li0QEVjbv8="
-+  },
-+  {
-+    "pname": "System.Memory",
-+    "version": "4.5.4",
-+    "hash": "sha256-3sCEfzO4gj5CYGctl9ZXQRRhwAraMQfse7yzKoRe65E="
-+  }
-+]
-diff --git a/pkgs/by-name/ry/ryuldn/package.nix b/pkgs/by-name/ry/ryuldn/package.nix
-new file mode 100644
-index 000000000000..98fb5bbb4605
---- /dev/null
-+++ b/pkgs/by-name/ry/ryuldn/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/ry/ryuldn-web/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
-+  buildDotnetModule,
++  buildNpmPackage,
 +  fetchFromGitLab,
++  nodejs,
 +}:
 +
-+buildDotnetModule (finalAttrs: {
-+  pname = "ryuldn";
-+  version = "0-unstable-2025-11-10";
++buildNpmPackage (finalAttrs: {
++  pname = "ryuldn-web";
++  version = "0-unstable-2025-11-05";
 +
 +  src = fetchFromGitLab {
 +    domain = "git.ryujinx.app";
 +    owner = "Ryubing";
-+    repo = "ldn";
-+    rev = "a0c24aab984cfeb93428cae29e35296a880ff6fa";
-+    hash = "sha256-l4twKew1+nMQIslFUiZzX2La1uptGx3Fqmh30pZlyuk=";
++    repo = "ldnweb";
++    rev = "af8fd6a09b7a4edc34a6bab803e980b7c28093a5";
++    hash = "sha256-KNAeNoj0R6D7kWYvzyRs5vOfDrIAJPlYWjLJEJXwTEE=";
 +  };
 +
-+  projectFile = "LanPlayServer.csproj";
-+  nugetDeps = ./deps.json;
++  npmDepsHash = "sha256-fqvUE5/M2VyIL5CyDEuUGye27e9fJJImMYL1wwZNFPg=";
 +
-+  dotnetFlags = [ "-p:PublishAOT=false" ];
++  postPatch = ''
++    substituteInPlace src/titleIdManager.ts \
++      --replace-fail "this.filePath = \`\''${dataDirectory}/ryuldn/otherTitleIds.txt\`;" \
++                     "this.filePath = \`\''${dataDirectory}/otherTitleIds.txt\`;"
++  '';
 +
-+  postInstall = "cp ${finalAttrs.src}/Utils/gamelist.json $out";
++  installPhase = ''
++    runHook preInstall
++    cp -r dist $out
++    cp -r package.json package-lock.json node_modules public $out
++
++    makeWrapper '${nodejs}/bin/node' "$out/bin/ryujinx-ldn-website" --add-flags "$out/index.js"
++
++    runHook postInstall
++  '';
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  meta = {
 +    homepage = "https://ldn.ryujinx.app";
-+    description = "Backend server for using LDN functionality for playing with those who aren't local.";
-+    longDescription = ''
-+      This server drives multiplayer "matchmaking" in Ryujinx's local wireless implementation.
-+      Players can create "networks" on the server, which can then be scanned and found by other players
-+      as if they were within that network's range. The server entirely manages the network information
-+      and player join/leave lifecycle for all games created.
-+    '';
++    description = "Website which connects to a RyuLDN server";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.SchweGELBin ];
 +    platforms = lib.platforms.unix;
-+    mainProgram = "LanPlayServer";
++    mainProgram = "ryujinx-ldn-website";
 +  };
 +})
