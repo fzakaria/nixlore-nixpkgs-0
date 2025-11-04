@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] signal-desktop-bin: 7.71.0 -> 7.77.1
-Date: Mon, 03 Nov 2025 10:58:51 +0000
-Message-ID: <452580.c3479947904@nixpkgs.nixlore.dev>
-In-Reply-To: <452580@nixpkgs.nixlore.dev>
-References: <452580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-container-toolkit: wait for all device nodes to be present
+Date: Tue, 04 Nov 2025 14:28:58 +0000
+Message-ID: <452645.rc2490746026@nixpkgs.nixlore.dev>
+In-Reply-To: <452645.patch.f246b4444454@nixpkgs.nixlore.dev>
+References: <452645@nixpkgs.nixlore.dev> <452645.patch.f246b4444454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452580#issuecomment-3479947904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452645#discussion_r2490746026
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #458069
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+> @@ -188,6 +188,10 @@
+>          ])
+>        ];
+>  
+> +      services.udev.extraRules = ''
+> +        KERNEL=="nvidia", RUN+="${pkgs.systemd}/bin/systemctl restart nvidia-container-toolkit-cdi-generator.service'"
+
+`getExe' config.systemd.package "systemctl"` to avoid pulling in multiple variants of systemd into the closure
