@@ -1,55 +1,53 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hurl: modernize, adopt
-Date: Tue, 04 Nov 2025 16:03:29 +0000
-Message-ID: <458514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hurl: use finalAttrs pattern
+Date: Tue, 04 Nov 2025 16:03:30 +0000
+Message-ID: <458514.patch.d64d5f8aff14@nixpkgs.nixlore.dev>
+In-Reply-To: <458514@nixpkgs.nixlore.dev>
+References: <458514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458514/commits/d64d5f8aff14bb66279ca45a6bf99d9b1148b229
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#458096
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hu/hurl/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458514
-base-commit: 6a69866b36166c4dfd60b55a0cc6d67f1ed36af6
+diff --git a/pkgs/by-name/hu/hurl/package.nix b/pkgs/by-name/hu/hurl/package.nix
+index 107a5a22de31..a4e4f73b97a9 100644
+--- a/pkgs/by-name/hu/hurl/package.nix
++++ b/pkgs/by-name/hu/hurl/package.nix
+@@ -10,14 +10,14 @@
+   versionCheckHook,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hurl";
+   version = "7.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Orange-OpenSource";
+     repo = "hurl";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-dmPXI2RHEi/wcdVVwBRtBgNXyBXFnm44236pqYjxgBs=";
+   };
+ 
+@@ -55,11 +55,11 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Command line tool that performs HTTP requests defined in a simple plain text format";
+     homepage = "https://hurl.dev/";
+-    changelog = "https://github.com/Orange-OpenSource/hurl/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/Orange-OpenSource/hurl/blob/${finalAttrs.version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [
+       eonpatapon
+     ];
+     license = lib.licenses.asl20;
+     mainProgram = "hurl";
+   };
+-}
++})
