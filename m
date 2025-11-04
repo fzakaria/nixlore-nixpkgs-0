@@ -1,24 +1,19 @@
-From: "marcdonaldoconnor" <marcdonaldoconnor@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddns-updater: Fix stuck-in-dns-resolver error
-Date: Wed, 29 Oct 2025 09:36:13 +0000
-Message-ID: <432758.c3460591635@nixpkgs.nixlore.dev>
-In-Reply-To: <432758@nixpkgs.nixlore.dev>
-References: <432758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
+Date: Tue, 04 Nov 2025 14:09:58 +0000
+Message-ID: <432957.c3486199245@nixpkgs.nixlore.dev>
+In-Reply-To: <432957@nixpkgs.nixlore.dev>
+References: <432957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432758#issuecomment-3460591635
-X-GitHub-Login: marcdonaldoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#issuecomment-3486199245
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround, you can also pass an environment variable using the existing NixOS module:
+> > 3. The situation with `derivationArgs` priority and overlap.
+> 
+> I can't find that discussion thread 👀
 
-```
-services.ddns-updater = {
-  enable = true;
-  environment = {
-    GODEBUG = "netdns=go";
-  };
-};
-```
+Here it is: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2410599625
