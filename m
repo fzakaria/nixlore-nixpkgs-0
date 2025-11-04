@@ -1,38 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: fix non-deterministic builds on darwin
-Date: Tue, 04 Nov 2025 06:43:20 +0000
-Message-ID: <458002.c3484132363@nixpkgs.nixlore.dev>
-In-Reply-To: <458002@nixpkgs.nixlore.dev>
-References: <458002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.trajeR: fix build
+Date: Tue, 04 Nov 2025 06:43:29 +0000
+Message-ID: <457912.c3484132635@nixpkgs.nixlore.dev>
+In-Reply-To: <457912@nixpkgs.nixlore.dev>
+References: <457912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458002#issuecomment-3484132363
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457912#issuecomment-3484132635
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 458002`
-Commit: `aef812c6e38fffa548d3f5821713b6b1efbd74b6`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- borgbackup
-- borgbackup.dist
-- borgbackup.doc
-- borgbackup.man
-- borgmatic
-- borgmatic.dist
-- emborg (python313Packages.emborg)
-- emborg.dist (python313Packages.emborg.dist)
-- prometheus-borgmatic-exporter
-- prometheus-borgmatic-exporter.dist
-- python312Packages.emborg
-- python312Packages.emborg.dist
+Indeed, I already created an issue (https://github.com/gitedric/trajeR/issues/10). But nixos is a bit special in that it has no strip binary. So the author won't get rejected from cran or anything. Let's hope it'll get fixed, but there's no guarantee. I thought it's better to fix it now, we can revert later
