@@ -1,54 +1,75 @@
 From: "azey" <me@azey.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libmnl: modernize, add azey7f as maintainer
-Date: Tue, 04 Nov 2025 02:28:16 +0000
-Message-ID: <458321.patch.3f5e8cb94964@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] subunit: modernize, add azey7f as maintainer
+Date: Tue, 04 Nov 2025 02:28:17 +0000
+Message-ID: <458321.patch.1d2029b4c344@nixpkgs.nixlore.dev>
 In-Reply-To: <458321@nixpkgs.nixlore.dev>
 References: <458321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458321/commits/3f5e8cb94964decf7a7d3e74f933ee6085744447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458321/commits/1d2029b4c34456cf86fe07f1753844ff3169427f
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libmnl/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/su/subunit/package.nix | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/li/libmnl/package.nix b/pkgs/by-name/li/libmnl/package.nix
-index 4c6502e617c0..d43676f1af15 100644
---- a/pkgs/by-name/li/libmnl/package.nix
-+++ b/pkgs/by-name/li/libmnl/package.nix
-@@ -4,13 +4,13 @@
-   fetchurl,
+diff --git a/pkgs/by-name/su/subunit/package.nix b/pkgs/by-name/su/subunit/package.nix
+index a40e846e4fd3..3342e4d58b46 100644
+--- a/pkgs/by-name/su/subunit/package.nix
++++ b/pkgs/by-name/su/subunit/package.nix
+@@ -9,23 +9,26 @@
+   python3Packages,
  }:
+ 
+-# NOTE: for subunit python library see pkgs/top-level/python-packages.nix
++# NOTE: for the subunit python library see pkgs/top-level/python-packages.nix
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "libmnl";
-   version = "1.0.5";
+   pname = "subunit";
+   version = "1.4.2";
  
    src = fetchurl {
--    url = "https://netfilter.org/projects/libmnl/files/${pname}-${version}.tar.bz2";
--    sha256 = "09851ns07399rbz0y8slrlmnw3fn1nakr8d37pxjn5gkks8rnjr7";
-+    url = "https://netfilter.org/projects/libmnl/files/libmnl-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-J0ubkZ7zFSv7PaOhPJUN1g1uK81UIw/+yimNA7QNBSU=";
+-    url = "https://launchpad.net/subunit/trunk/${version}/+download/${pname}-${version}.tar.gz";
++    url = "https://launchpad.net/subunit/trunk/${finalAttrs.version}/+download/subunit-${finalAttrs.version}.tar.gz";
+     hash = "sha256-hlOOv6kIC97w7ICVsuXeWrsUbVu3tCSzEVKUHXYG2dI=";
    };
  
-   meta = {
-@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
-       libmnl is a minimalistic user-space library oriented to Netlink developers.
-       There are a lot of common tasks in parsing, validating, constructing of both the Netlink
-       header and TLVs that are repetitive and easy to get wrong.
--      This library aims to provide simple helpers that allows you to re-use code and to avoid
-+      This library aims to provide simple helpers that allow you to re-use code and avoid
-       re-inventing the wheel.
-     '';
-     homepage = "https://netfilter.org/projects/libmnl/index.html";
-     license = lib.licenses.lgpl21Plus;
--
-     platforms = lib.platforms.linux;
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    perl
++    python3Packages.wrapPython
++    python3Packages.testscenarios
++  ];
+   buildInputs = [
+     check
+     cppunit
+-    perl
+-    python3Packages.wrapPython
+   ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -33,13 +36,16 @@ stdenv.mkDerivation rec {
+     testscenarios
+   ];
+ 
++  strictDeps = true;
++
+   postFixup = "wrapPythonPrograms";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Streaming protocol for test results";
+     mainProgram = "subunit-diff";
+     homepage = "https://launchpad.net/subunit";
+-    license = licenses.asl20;
+-    platforms = platforms.all;
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ azey7f ];
    };
 -}
