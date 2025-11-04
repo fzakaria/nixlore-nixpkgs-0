@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] selene: add liberodark to maintainers
-Date: Tue, 04 Nov 2025 20:30:38 +0000
-Message-ID: <458446.r3418533531@nixpkgs.nixlore.dev>
-In-Reply-To: <458446@nixpkgs.nixlore.dev>
-References: <458446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/clickhouse: allow configuring with Nix attribute set
+Date: Tue, 04 Nov 2025 20:31:32 +0000
+Message-ID: <458319.rc2491967275@nixpkgs.nixlore.dev>
+In-Reply-To: <458319.rc2491865150@nixpkgs.nixlore.dev>
+References: <458319@nixpkgs.nixlore.dev> <458319.rc2491865150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458446#pullrequestreview-3418533531
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458319#discussion_r2491967275
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please, split changes into two commits.
-- `selene: cleanup`
-- `selene: add liberodark to maintainers`
+> diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
+> @@ -40,19 +125,28 @@ in
+> [...]
+>          Type = "notify";
+> +
+>          User = "clickhouse";
+>          Group = "clickhouse";
+> +
+> +        StateDirectory = "clickhouse";
+> +        RuntimeDirectory = "clickhouse";
+> +        LogsDirectory = "clickhouse-server";
+
+Yes, this is not necessary.
