@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deye-dummycloud: init at c36009e
-Date: Wed, 05 Nov 2025 14:04:45 +0000
-Message-ID: <458603.rc2494658964@nixpkgs.nixlore.dev>
-In-Reply-To: <458603.patch.8cf0821001c0@nixpkgs.nixlore.dev>
-References: <458603@nixpkgs.nixlore.dev> <458603.patch.8cf0821001c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.48.0 -> 1.48.1
+Date: Wed, 05 Nov 2025 14:04:54 +0000
+Message-ID: <458802.c3491396372@nixpkgs.nixlore.dev>
+In-Reply-To: <458802@nixpkgs.nixlore.dev>
+References: <458802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458603#discussion_r2494658964
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458802#issuecomment-3491396372
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deye-dummycloud/package.nix b/pkgs/by-name/de/deye-dummycloud/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +buildNpmPackage {
-> +  pname = "deye-dummycloud";
-> +  version = "unstable-2025-05-20";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Hypfer";
-> +    repo = "deye-microinverter-cloud-free";
-> +    rev = "master";
-
-ah, missed one thing: you mustn't use branch refs, as they are unstable. use specific commit hash instead
+@NixOS/nixpkgs-merge-bot merge
