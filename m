@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rszyma" <rszyma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 3.0.42 -> 3.0.43
-Date: Wed, 05 Nov 2025 20:16:21 +0000
-Message-ID: <458916.r3424152405@nixpkgs.nixlore.dev>
-In-Reply-To: <458916@nixpkgs.nixlore.dev>
-References: <458916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airshipper: fix panic on wayland
+Date: Wed, 05 Nov 2025 20:16:56 +0000
+Message-ID: <458641.c3493170874@nixpkgs.nixlore.dev>
+In-Reply-To: <458641@nixpkgs.nixlore.dev>
+References: <458641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458916#pullrequestreview-3424152405
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458641#issuecomment-3493170874
+X-GitHub-Login: rszyma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Actually, isn't the `patchelf` on line 115 is unnecessary now? I've removed it.
