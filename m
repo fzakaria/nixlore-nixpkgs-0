@@ -1,8 +1,8 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Remove most usages of `allowSubstitutes = false` and `preferLocalBuild = true` from the tree
-Date: Wed, 05 Nov 2025 18:10:02 +0000
-Message-ID: <458878.closed.1762366202@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 18:10:10 +0000
+Message-ID: <458878.reopened.1762366210@nixpkgs.nixlore.dev>
 In-Reply-To: <458878@nixpkgs.nixlore.dev>
 References: <458878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
