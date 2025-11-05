@@ -1,69 +1,55 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "buildMozillaMach: use llvmPackages_20 on aarch64-darwin"
-Date: Wed, 05 Nov 2025 02:47:51 +0000
-Message-ID: <458701.patch.91bfc2f4493d@nixpkgs.nixlore.dev>
-In-Reply-To: <458701@nixpkgs.nixlore.dev>
-References: <458701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.Rsubbotools: fix build
+Date: Wed, 05 Nov 2025 02:48:50 +0000
+Message-ID: <458702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458701/commits/91bfc2f4493dd40c7bb7130bdd73eea9d44a2c7b
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458702
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 40eea21c1e7baf2ec02fbc5cf0a58805371c3ef4.
----
- .../build-mozilla-mach/default.nix            | 22 ++++---------------
- 1 file changed, 4 insertions(+), 18 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/457385
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index e2d9d2088232..4d915dfb0237 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -58,7 +58,9 @@ in
-   pkgsCross, # wasm32 rlbox
-   python3,
-   runCommand,
-+  rustc,
-   rust-cbindgen,
-+  rustPlatform,
-   unzip,
-   which,
-   wrapGAppsHook3,
-@@ -199,25 +201,9 @@ assert elfhackSupport -> isElfhackPlatform stdenv;
- let
-   inherit (lib) enableFeature;
- 
--  rustPackages =
--    pkgs:
--    (pkgs.rust.override (
--      # aarch64-darwin firefox crashes on loading favicons due to a llvm 21 bug:
--      # https://github.com/NixOS/nixpkgs/issues/453372
--      # https://bugzilla.mozilla.org/show_bug.cgi?id=1995582#c16
--      lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) {
--        llvmPackages = pkgs.llvmPackages_20;
--      }
--    )).packages.stable;
--
--  toRustC = pkgs: (rustPackages pkgs).rustc;
--
--  rustc = toRustC pkgs;
--  inherit (rustPackages pkgs) rustPlatform;
--
-   # Target the LLVM version that rustc is built with for LTO.
-   llvmPackages0 = rustc.llvmPackages;
--  llvmPackagesBuildBuild0 = (toRustC pkgsBuildBuild).llvmPackages;
-+  llvmPackagesBuildBuild0 = pkgsBuildBuild.rustc.llvmPackages;
- 
-   # Force the use of lld and other llvm tools for LTO
-   llvmPackages = llvmPackages0.override {
-@@ -232,7 +218,7 @@ let
-   # LTO requires LLVM bintools including ld.lld and llvm-ar.
-   buildStdenv = overrideCC llvmPackages.stdenv (
-     llvmPackages.stdenv.cc.override {
--      bintools = if ltoSupport then (toRustC buildPackages).llvmPackages.bintools else stdenv.cc.bintools;
-+      bintools = if ltoSupport then buildPackages.rustc.llvmPackages.bintools else stdenv.cc.bintools;
-     }
-   );
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458702
+base-commit: fcf034c39e405e5783a59448b1d7cfc48d5e06b1
