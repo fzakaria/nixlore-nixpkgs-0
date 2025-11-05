@@ -1,15 +1,26 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.22.2390 -> 0.24.420
-Date: Wed, 05 Nov 2025 14:11:07 +0000
-Message-ID: <457986.c3491433249@nixpkgs.nixlore.dev>
-In-Reply-To: <457986@nixpkgs.nixlore.dev>
-References: <457986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
+Date: Wed, 05 Nov 2025 14:33:07 +0000
+Message-ID: <457803.rc2494787615@nixpkgs.nixlore.dev>
+In-Reply-To: <457803.rc2494350551@nixpkgs.nixlore.dev>
+References: <457803@nixpkgs.nixlore.dev> <457803.rc2494350551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457986#issuecomment-3491433249
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803#discussion_r2494787615
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only have one darwin machine available and it builds. IDK
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+> @@ -318,6 +321,12 @@ effectiveStdenv.mkDerivation rec {
+>        ../include/onnxruntime/core/session/onnxruntime_*.h
+>    '';
+>  
+> +  # See comments in `cudaPackages.nccl`
+> +  postFixup = lib.optionalString cudaSupport ''
+> +    remove-references-to -t "${lib.getBin cuda_nvcc}" ''${!outputLib}/lib/libonnxruntime_providers_cuda.so
+> +  '';
+> +  disallowedRequisites = [ (lib.getBin cuda_nvcc) ];
+
+Nice catch @wegank. Opened https://github.com/NixOS/nixpkgs/pull/458835.
