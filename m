@@ -1,175 +1,332 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/30] coc-yank: migrate from nodePackages
-Date: Wed, 05 Nov 2025 22:37:13 +0000
-Message-ID: <458970.patch.c3a23aaf853a@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/30] vimPlugins.coc-*: make much smarter
+Date: Wed, 05 Nov 2025 22:37:14 +0000
+Message-ID: <458970.patch.f95ad6a83082@nixpkgs.nixlore.dev>
 In-Reply-To: <458970@nixpkgs.nixlore.dev>
 References: <458970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970/commits/c3a23aaf853a4a3d8507ed8cfd0d1e73aa9bf3d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970/commits/f95ad6a830824029d47f599bd200cd28031fe4f4
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+based on the nodePackagePlugins set function, this is a lot simpler than
+the previous function per derivation
 ---
- .../editors/vim/plugins/cocPlugins.nix        |  6 ++
- .../vim/plugins/nodePackagePlugins.nix        |  1 -
- pkgs/by-name/co/coc-yank/package.nix          | 58 +++++++++++++++++++
- pkgs/development/node-packages/aliases.nix    |  1 +
- .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 18 ------
- 6 files changed, 65 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/by-name/co/coc-yank/package.nix
+ .../editors/vim/plugins/cocPlugins.nix        | 304 ++++--------------
+ 1 file changed, 59 insertions(+), 245 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/cocPlugins.nix b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
-index bd12588c9f87..51bfed6af45b 100644
+index 51bfed6af45b..c073c194ca1e 100644
 --- a/pkgs/applications/editors/vim/plugins/cocPlugins.nix
 +++ b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
-@@ -39,6 +39,7 @@
-   coc-vimtex,
-   coc-wxml,
-   coc-yaml,
-+  coc-yank,
- }:
- final: prev: {
-   coc-basedpyright = buildVimPlugin {
-@@ -239,4 +240,9 @@ final: prev: {
-     inherit (coc-yaml) pname version meta;
-     src = "${coc-yaml}/lib/node_modules/coc-yaml";
-   };
-+
-+  coc-yank = buildVimPlugin {
-+    inherit (coc-yank) pname version meta;
-+    src = "${coc-yank}/lib/node_modules/coc-yank";
-+  };
- }
-diff --git a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
-index bfcd0c253693..03fe172d2380 100644
---- a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
-+++ b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
-@@ -10,7 +10,6 @@ let
-     "coc-ltex"
-     "coc-tsserver"
-     "coc-ultisnips"
--    "coc-yank"
-     "coc-nginx"
-   ];
- 
-diff --git a/pkgs/by-name/co/coc-yank/package.nix b/pkgs/by-name/co/coc-yank/package.nix
-new file mode 100644
-index 000000000000..e6e433f48e85
---- /dev/null
-+++ b/pkgs/by-name/co/coc-yank/package.nix
-@@ -0,0 +1,58 @@
-+{
+@@ -1,248 +1,62 @@
+ {
 +  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  esbuild,
-+  buildGoModule,
-+}:
-+let
-+  esbuild' =
-+    let
-+      version = "0.25.0";
-+    in
-+    esbuild.override {
-+      buildGoModule =
-+        args:
-+        buildGoModule (
-+          args
-+          // {
-+            inherit version;
-+            src = fetchFromGitHub {
-+              owner = "evanw";
-+              repo = "esbuild";
-+              rev = "v${version}";
-+              hash = "sha256-L9jm94Epb22hYsU3hoq1lZXb5aFVD4FC4x2qNt0DljA=";
-+            };
-+            vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
-+          }
-+        );
-+    };
-+in
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "coc-yank";
-+  version = "1.2.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "neoclide";
-+    repo = "coc-yank";
-+    tag = finalAttrs.version;
-+    hash = "sha256-AREGlb8YDRwma9QtLeoted5S0ordS8Hcd2umYQfKq9g=";
-+  };
-+
-+  npmDepsHash = "sha256-ISHILT/FBy2Y0UWaQkjMm5ZsYacNt3M54IJ8ckYjq3A=";
-+
-+  nativeBuildInputs = [ esbuild' ];
-+
-+  env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Yank highlight and persist yank history support for vim";
-+    homepage = "https://github.com/neoclide/coc-yank";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pyrox0 ];
-+  };
-+})
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 6550e5d3865e..3c5dd23fe4db 100644
---- a/pkgs/development/node-packages/aliases.nix
-+++ b/pkgs/development/node-packages/aliases.nix
-@@ -116,6 +116,7 @@ mapAliases {
-   inherit (pkgs) coc-vimtex; # Added 2025-11-05
-   inherit (pkgs) coc-wxml; # Added 2025-11-05
-   inherit (pkgs) coc-yaml; # Added 2025-11-05
-+  inherit (pkgs) coc-yank; # Added 2025-11-05
-   coinmon = throw "coinmon was removed since it was abandoned upstream"; # added 2024-03-19
-   coffee-script = pkgs.coffeescript; # added 2023-08-18
-   inherit (pkgs) concurrently; # added 2024-08-05
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 82e37e9f7bf2..cf169620b98d 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -25,7 +25,6 @@
- , "coc-ltex"
- , "coc-tsserver"
- , "coc-ultisnips"
--, "coc-yank"
- , "code-theme-converter"
- , "conventional-changelog-cli"
- , "cpy-cli"
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index ed2b84d8683a..85e0694b1337 100644
---- a/pkgs/development/node-packages/node-packages.nix
-+++ b/pkgs/development/node-packages/node-packages.nix
-@@ -37068,24 +37068,6 @@ in
-     bypassCache = true;
-     reconstructLock = true;
-   };
--  coc-yank = nodeEnv.buildNodePackage {
--    name = "coc-yank";
--    packageName = "coc-yank";
--    version = "1.2.4";
--    src = fetchurl {
--      url = "https://registry.npmjs.org/coc-yank/-/coc-yank-1.2.4.tgz";
--      sha512 = "tNCysSDUKNHAE/cBbfB9kbaSkDbeTleRwfho0vXuaxA6TLAbHqKPA81ecF4pHG4JJm9V156d7uhotYsm4InuyA==";
--    };
--    buildInputs = globalBuildInputs;
--    meta = {
--      description = "Yank extension for coc.nvim";
--      homepage = "https://github.com/neoclide/coc-yank#readme";
--      license = "MIT";
--    };
--    production = true;
--    bypassCache = true;
--    reconstructLock = true;
+   buildVimPlugin,
+-  coc-basedpyright,
+-  coc-clangd,
+-  coc-cmake,
+-  coc-css,
+-  coc-diagnostic,
+-  coc-docker,
+-  coc-emmet,
+-  coc-eslint,
+-  coc-explorer,
+-  coc-flutter,
+-  coc-git,
+-  coc-haxe,
+-  coc-highlight,
+-  coc-html,
+-  coc-java,
+-  coc-jest,
+-  coc-json,
+-  coc-lists,
+-  coc-markdownlint,
+-  coc-pairs,
+-  coc-prettier,
+-  coc-pyright,
+-  coc-r-lsp,
+-  coc-rust-analyzer,
+-  coc-sh,
+-  coc-smartf,
+-  coc-snippets,
+-  coc-solargraph,
+-  coc-spell-checker,
+-  coc-sqlfluff,
+-  coc-stylelint,
+-  coc-sumneko-lua,
+-  coc-tabnine,
+-  coc-texlab,
+-  coc-toml,
+-  coc-vimlsp,
+-  coc-vimtex,
+-  coc-wxml,
+-  coc-yaml,
+-  coc-yank,
++  pkgs,
+ }:
+-final: prev: {
+-  coc-basedpyright = buildVimPlugin {
+-    inherit (coc-basedpyright) pname version meta;
+-    src = "${coc-basedpyright}/lib/node_modules/coc-basedpyright";
 -  };
-   code-theme-converter = nodeEnv.buildNodePackage {
-     name = "code-theme-converter";
-     packageName = "code-theme-converter";
+-
+-  coc-clangd = buildVimPlugin {
+-    inherit (coc-clangd) pname version meta;
+-    src = "${coc-clangd}/lib/node_modules/coc-clangd";
+-  };
+-
+-  coc-cmake = buildVimPlugin {
+-    inherit (coc-cmake) pname version meta;
+-    src = "${coc-cmake}/lib/node_modules/coc-cmake";
+-  };
+-
+-  coc-css = buildVimPlugin {
+-    inherit (coc-css) pname version meta;
+-    src = "${coc-css}/lib/node_modules/coc-css";
+-  };
+-
+-  coc-diagnostic = buildVimPlugin {
+-    inherit (coc-diagnostic) pname version meta;
+-    src = "${coc-diagnostic}/lib/node_modules/coc-diagnostic";
+-  };
+-
+-  coc-docker = buildVimPlugin {
+-    inherit (coc-docker) pname version meta;
+-    src = "${coc-docker}/lib/node_modules/coc-docker";
+-  };
+-
+-  coc-emmet = buildVimPlugin {
+-    inherit (coc-emmet) pname version meta;
+-    src = "${coc-emmet}/lib/node_modules/coc-emmet";
+-  };
+-
+-  coc-eslint = buildVimPlugin {
+-    inherit (coc-eslint) pname version meta;
+-    src = "${coc-eslint}/lib/node_modules/coc-eslint";
+-  };
+-
+-  coc-explorer = buildVimPlugin {
+-    inherit (coc-explorer) pname version meta;
+-    src = "${coc-explorer}/lib/node_modules/coc-explorer";
+-  };
+-
+-  coc-flutter = buildVimPlugin {
+-    inherit (coc-flutter) pname version meta;
+-    src = "${coc-flutter}/lib/node_modules/coc-flutter";
+-  };
+-
+-  coc-git = buildVimPlugin {
+-    inherit (coc-git) pname version meta;
+-    src = "${coc-git}/lib/node_modules/coc-git";
+-  };
+-
+-  coc-haxe = buildVimPlugin {
+-    inherit (coc-haxe) pname version meta;
+-    src = "${coc-haxe}/lib/node_modules/coc-haxe";
+-  };
+-
+-  coc-highlight = buildVimPlugin {
+-    inherit (coc-highlight) pname version meta;
+-    src = "${coc-highlight}/lib/node_modules/coc-highlight";
+-  };
+-
+-  coc-html = buildVimPlugin {
+-    inherit (coc-html) pname version meta;
+-    src = "${coc-html}/lib/node_modules/coc-html";
+-  };
+-
+-  coc-java = buildVimPlugin {
+-    inherit (coc-java) pname version meta;
+-    src = "${coc-java}/lib/node_modules/coc-java";
+-  };
+-
+-  coc-jest = buildVimPlugin {
+-    inherit (coc-jest) pname version meta;
+-    src = "${coc-jest}/lib/node_modules/coc-jest";
+-  };
+-
+-  coc-json = buildVimPlugin {
+-    inherit (coc-json) pname version meta;
+-    src = "${coc-json}/lib/node_modules/coc-json";
+-  };
+-
+-  coc-lists = buildVimPlugin {
+-    inherit (coc-lists) pname version meta;
+-    src = "${coc-lists}/lib/node_modules/coc-lists";
+-  };
+-
+-  coc-markdownlint = buildVimPlugin {
+-    inherit (coc-markdownlint) pname version meta;
+-    src = "${coc-markdownlint}/lib/node_modules/coc-markdownlint";
+-  };
+-
+-  coc-pairs = buildVimPlugin {
+-    inherit (coc-pairs) pname version meta;
+-    src = "${coc-pairs}/lib/node_modules/coc-pairs";
+-  };
+-
+-  coc-prettier = buildVimPlugin {
+-    inherit (coc-prettier) pname version meta;
+-    src = "${coc-prettier}/lib/node_modules/coc-prettier";
+-  };
+-
+-  coc-pyright = buildVimPlugin {
+-    pname = "coc-pyright";
+-    inherit (coc-pyright) version meta;
+-    src = "${coc-pyright}/lib/node_modules/coc-pyright";
+-  };
+-
+-  coc-r-lsp = buildVimPlugin {
+-    inherit (coc-r-lsp) pname version meta;
+-    src = "${coc-r-lsp}/lib/node_modules/coc-r-lsp";
+-  };
+-
+-  coc-rust-analyzer = buildVimPlugin {
+-    inherit (coc-rust-analyzer) pname version meta;
+-    src = "${coc-rust-analyzer}/lib/node_modules/coc-rust-analyzer";
+-  };
+-
+-  coc-sh = buildVimPlugin {
+-    pname = "coc-sh";
+-    inherit (coc-sh) version meta;
+-    src = "${coc-sh}/lib/node_modules/coc-sh";
+-  };
+-
+-  coc-smartf = buildVimPlugin {
+-    inherit (coc-smartf) pname version meta;
+-    src = "${coc-smartf}/lib/node_modules/coc-smartf";
+-  };
+-
+-  coc-snippets = buildVimPlugin {
+-    inherit (coc-snippets) pname version meta;
+-    src = "${coc-snippets}/lib/node_modules/coc-snippets";
+-  };
+-
+-  coc-solargraph = buildVimPlugin {
+-    inherit (coc-solargraph) pname version meta;
+-    src = "${coc-solargraph}/lib/node_modules/coc-solargraph";
+-  };
+-
+-  coc-spell-checker = buildVimPlugin {
+-    pname = "coc-spell-checker";
+-    inherit (coc-spell-checker) version meta;
+-    src = "${coc-spell-checker}/lib/node_modules/coc-spell-checker";
+-  };
+-
+-  coc-sqlfluff = buildVimPlugin {
+-    inherit (coc-sqlfluff) pname version meta;
+-    src = "${coc-sqlfluff}/lib/node_modules/coc-sqlfluff";
+-  };
+-
+-  coc-stylelint = buildVimPlugin {
+-    inherit (coc-stylelint) pname version meta;
+-    src = "${coc-stylelint}/lib/node_modules/coc-stylelint";
+-  };
+-
+-  coc-sumneko-lua = buildVimPlugin {
+-    inherit (coc-sumneko-lua) pname version meta;
+-    src = "${coc-sumneko-lua}/lib/node_modules/coc-sumneko-lua";
+-  };
+-
+-  coc-tabnine = buildVimPlugin {
+-    inherit (coc-tabnine) pname version meta;
+-    src = "${coc-tabnine}/lib/node_modules/coc-tabnine";
+-  };
+-
+-  coc-texlab = buildVimPlugin {
+-    inherit (coc-texlab) pname version meta;
+-    src = "${coc-texlab}/lib/node_modules/coc-texlab";
+-  };
+-
+-  coc-toml = buildVimPlugin {
+-    pname = "coc-toml";
+-    inherit (coc-toml) version meta;
+-    src = "${coc-toml}/lib/node_modules/coc-toml";
+-  };
+-
+-  coc-vimlsp = buildVimPlugin {
+-    inherit (coc-vimlsp) pname version meta;
+-    src = "${coc-vimlsp}/lib/node_modules/coc-vimlsp";
+-  };
+-
+-  coc-vimtex = buildVimPlugin {
+-    inherit (coc-vimtex) pname version meta;
+-    src = "${coc-vimtex}/lib/node_modules/coc-vimtex";
+-  };
+-
+-  coc-wxml = buildVimPlugin {
+-    inherit (coc-wxml) pname version meta;
+-    src = "${coc-wxml}/lib/node_modules/coc-wxml";
+-  };
+-
+-  coc-yaml = buildVimPlugin {
+-    inherit (coc-yaml) pname version meta;
+-    src = "${coc-yaml}/lib/node_modules/coc-yaml";
+-  };
+-
+-  coc-yank = buildVimPlugin {
+-    inherit (coc-yank) pname version meta;
+-    src = "${coc-yank}/lib/node_modules/coc-yank";
+-  };
+-}
++final: prev:
++let
++  cocPackages = [
++    "coc-clangd"
++    "coc-cmake"
++    "coc-css"
++    "coc-diagnostic"
++    "coc-docker"
++    "coc-emmet"
++    "coc-eslint"
++    "coc-explorer"
++    "coc-flutter"
++    "coc-git"
++    "coc-haxe"
++    "coc-highlight"
++    "coc-html"
++    "coc-java"
++    "coc-jest"
++    "coc-json"
++    "coc-lists"
++    "coc-markdownlint"
++    "coc-pairs"
++    "coc-prettier"
++    "coc-pyright"
++    "coc-r-lsp"
++    "coc-rust-analyzer"
++    "coc-sh"
++    "coc-sh"
++    "coc-smartf"
++    "coc-snippets"
++    "coc-solargraph"
++    "coc-spell-checker"
++    "coc-sqlfluff"
++    "coc-stylelint"
++    "coc-sumneko-lua"
++    "coc-tabnine"
++    "coc-texlab"
++    "coc-toml"
++    "coc-toml"
++    "coc-vimlsp"
++    "coc-vimtex"
++    "coc-wxml"
++    "coc-basedpyright"
++    "coc-yaml"
++    "coc-yank"
++  ];
++in
++lib.genAttrs cocPackages (
++  pkg:
++  let
++    cocPkg = pkgs.${pkg};
++  in
++  buildVimPlugin {
++    inherit (cocPkg) pname version meta;
++    src = "${cocPkg}/lib/node_modules/${cocPkg.pname}";
++  }
++)
