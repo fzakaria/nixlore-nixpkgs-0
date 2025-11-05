@@ -1,27 +1,27 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] komikazba: init at 0-unstable-2000-10-30
-Date: Wed, 05 Nov 2025 04:24:31 +0000
-Message-ID: <458716.patch.6d920082128e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] komikaze: init at 0-unstable-2000-09-23
+Date: Wed, 05 Nov 2025 04:24:32 +0000
+Message-ID: <458716.patch.868d79e1cc2d@nixpkgs.nixlore.dev>
 In-Reply-To: <458716@nixpkgs.nixlore.dev>
 References: <458716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458716/commits/6d920082128e067761eaa2f1a9994db261eaae66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458716/commits/868d79e1cc2dc4d2d7f34bd87906746b80b16111
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ko/komikazba/package.nix | 29 +++++++++++++++++++++++++++
+ pkgs/by-name/ko/komikaze/package.nix | 29 ++++++++++++++++++++++++++++
  1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/ko/komikazba/package.nix
+ create mode 100644 pkgs/by-name/ko/komikaze/package.nix
 
-diff --git a/pkgs/by-name/ko/komikazba/package.nix b/pkgs/by-name/ko/komikazba/package.nix
+diff --git a/pkgs/by-name/ko/komikaze/package.nix b/pkgs/by-name/ko/komikaze/package.nix
 new file mode 100644
-index 000000000000..159ef68da2cc
+index 000000000000..a203174dc643
 --- /dev/null
-+++ b/pkgs/by-name/ko/komikazba/package.nix
++++ b/pkgs/by-name/ko/komikaze/package.nix
 @@ -0,0 +1,29 @@
 +{
 +  stdenvNoCC,
@@ -30,12 +30,12 @@ index 000000000000..159ef68da2cc
 +}:
 +
 +stdenvNoCC.mkDerivation {
-+  pname = "komikazba";
-+  version = "0-unstable-2000-10-30";
++  pname = "komikaze";
++  version = "0-unstable-2000-09-23";
 +
 +  src = fetchzip {
-+    url = "https://www.1001fonts.com/download/komikazba.zip";
-+    hash = "sha256-SGJMP0OdZ/AEImN5S3QshCbWSLXO4qTjHnSQYqoy3Pc=";
++    url = "https://www.1001fonts.com/download/komikaze.zip";
++    hash = "sha256-daJRwgkzL5v224KwkaGMK2FqVnfin8+8WvMTvXTkCGE=";
 +    stripRoot = false;
 +  };
 +
@@ -46,7 +46,7 @@ index 000000000000..159ef68da2cc
 +  '';
 +
 +  meta = {
-+    homepage = "https://pedroreina.net/apostrophiclab/0052-Komikazba/komikazba.html";
++    homepage = "https://pedroreina.net/apostrophiclab/0045-Komikaze/komikaze.html";
 +    license = lib.licenses.unfree;
 +    maintainers = with lib.maintainers; [ pancaek ];
 +    platforms = lib.platforms.all;
