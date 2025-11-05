@@ -1,43 +1,39 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] cosmic-initial-setup: 1.0.0-beta.4 -> 1.0.0-beta.5
-Date: Wed, 05 Nov 2025 21:34:33 +0000
-Message-ID: <458949.patch.210e6d2907f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] cosmic-launcher: 1.0.0-beta.4 -> 1.0.0-beta.5
+Date: Wed, 05 Nov 2025 21:34:34 +0000
+Message-ID: <458949.patch.829f0a24ea26@nixpkgs.nixlore.dev>
 In-Reply-To: <458949@nixpkgs.nixlore.dev>
 References: <458949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/210e6d2907f4dabd6ebf7ae21129b941af9b2954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/829f0a24ea26aec3d128748185436f7b0746e8e7
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-initial-setup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-launcher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
-index a08c70737f5a..9eb2a90ba0fb 100644
---- a/pkgs/by-name/co/cosmic-initial-setup/package.nix
-+++ b/pkgs/by-name/co/cosmic-initial-setup/package.nix
-@@ -14,17 +14,17 @@
- }:
+diff --git a/pkgs/by-name/co/cosmic-launcher/package.nix b/pkgs/by-name/co/cosmic-launcher/package.nix
+index 3da71420e66c..728aa16fd143 100644
+--- a/pkgs/by-name/co/cosmic-launcher/package.nix
++++ b/pkgs/by-name/co/cosmic-launcher/package.nix
+@@ -11,14 +11,14 @@
+ 
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-initial-setup";
+   pname = "cosmic-launcher";
 -  version = "1.0.0-beta.4";
 +  version = "1.0.0-beta.5";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-initial-setup";
+     repo = "cosmic-launcher";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-sgtZioUvBDSqlBVWbqGc2iVpZKF0fn/Mr1qo1qlzdlA=";
-+    hash = "sha256-SDLdVTY7Fj8ZLHpZLaTlGy7sAqs/4eAVSjwBugownFM=";
+-    hash = "sha256-xhK80oKZFFvz+dPKBm1hcVXk9G7GofqEmwAdyzhOJqI=";
++    hash = "sha256-WLvntcBgzG1iTDN5zPAa9gYaUb1yxyQPbqXZPDaycfo=";
    };
  
--  cargoHash = "sha256-orwK9gcFXK4/+sfwRubcz0PP6YAFqsENRHnlSLttLxM=";
-+  cargoHash = "sha256-jOPJiKPE3UUD/QHmb+6s6l2RVhtUFls3QRGQ6DmEFSE=";
- 
-   buildFeatures = [ "nixos" ];
- 
+   cargoHash = "sha256-2kkKPU4iEsInLwJyEyJ15/T1pVfDsKD69DISGilNWws=";
