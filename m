@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] airshipper: fix panic on wayland
-Date: Wed, 05 Nov 2025 00:43:48 +0000
-Message-ID: <458641.closed.1762303428@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 00:43:53 +0000
+Message-ID: <458641.reopened.1762303433@nixpkgs.nixlore.dev>
 In-Reply-To: <458641@nixpkgs.nixlore.dev>
 References: <458641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
