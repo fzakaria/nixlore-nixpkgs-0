@@ -1,44 +1,50 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.swh-core: relax dependency, disable failing test, unbreak
-Date: Wed, 05 Nov 2025 17:50:00 +0000
-Message-ID: <458890.patch.d83390db7e15@nixpkgs.nixlore.dev>
-In-Reply-To: <458890@nixpkgs.nixlore.dev>
-References: <458890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.holidays: 0.83 -> 0.84
+Date: Wed, 05 Nov 2025 17:50:26 +0000
+Message-ID: <458880.c3492573502@nixpkgs.nixlore.dev>
+In-Reply-To: <458880@nixpkgs.nixlore.dev>
+References: <458880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458890/commits/d83390db7e150dab735113b610db74ea94c9dfeb
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458880#issuecomment-3492573502
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/swh-core/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/swh-core/default.nix b/pkgs/development/python-modules/swh-core/default.nix
-index abe4979eb1f1..b88fcb58def8 100644
---- a/pkgs/development/python-modules/swh-core/default.nix
-+++ b/pkgs/development/python-modules/swh-core/default.nix
-@@ -69,6 +69,8 @@ buildPythonPackage rec {
-     tenacity
-   ];
- 
-+  pythonRelaxDeps = [ "click" ];
-+
-   pythonImportsCheck = [ "swh.core" ];
- 
-   __darwinAllowLocalNetworking = true;
-@@ -100,7 +102,11 @@ buildPythonPackage rec {
-     pkgs.zstd
-   ];
- 
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTests = [
-+    "test_cli_swh_db_upgrade_new_api"
-+    "test_cli_swh_db_upgrade_from_config"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # FileExistsError: [Errno 17] File exists:
-     "test_uncompress_upper_archive_extension"
-     # AssertionError: |500 - 632.1152460000121| not within 100
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458880`
+Commit: `0f69eb4a86760b27cbc1e1b178a28662992b718b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- arelle (python313Packages.arelle)
+- arelle.dist (python313Packages.arelle.dist)
+- arelle.doc (python313Packages.arelle.doc)
+- calcure
+- calcure.dist
+- home-assistant-component-tests.holiday
+- home-assistant-component-tests.workday
+- python312Packages.arelle
+- python312Packages.arelle-headless
+- python312Packages.arelle-headless.dist
+- python312Packages.arelle-headless.doc
+- python312Packages.arelle.dist
+- python312Packages.arelle.doc
+- python312Packages.holidays
+- python312Packages.holidays.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist
+- python313Packages.arelle-headless
+- python313Packages.arelle-headless.dist
+- python313Packages.arelle-headless.doc
+- python313Packages.holidays
+- python313Packages.holidays.dist
+- python313Packages.prophet
+- python313Packages.prophet.dist
