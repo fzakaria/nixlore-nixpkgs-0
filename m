@@ -1,54 +1,65 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sensor-state-data: 2.19.0 -> 2.20.0
-Date: Wed, 05 Nov 2025 17:28:38 +0000
-Message-ID: <458889.patch.02876ddc2f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ruuvitag-ble: 0.2.1 -> 0.3.0
+Date: Wed, 05 Nov 2025 17:28:39 +0000
+Message-ID: <458889.patch.45c71da6205b@nixpkgs.nixlore.dev>
 In-Reply-To: <458889@nixpkgs.nixlore.dev>
 References: <458889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458889/commits/02876ddc2f4e390519087446348f01fae5b07504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458889/commits/45c71da6205b6c2e8de301873c6e86c94c6aec37
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/sensor-state-data/compare/v2.19.0...v2.20.0
+Diff: https://github.com/Bluetooth-Devices/ruuvitag-ble/compare/v0.2.1...v0.3.0
 
-Changelog: https://github.com/Bluetooth-Devices/sensor-state-data/releases/tag/v2.20.0
+Changelog: https://github.com/Bluetooth-Devices/ruuvitag-ble/releases/tag/v0.3.0
 ---
- .../python-modules/sensor-state-data/default.nix      | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../python-modules/ruuvitag-ble/default.nix        | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sensor-state-data/default.nix b/pkgs/development/python-modules/sensor-state-data/default.nix
-index 12a40c0af256..3576f71ef934 100644
---- a/pkgs/development/python-modules/sensor-state-data/default.nix
-+++ b/pkgs/development/python-modules/sensor-state-data/default.nix
-@@ -5,24 +5,21 @@
-   poetry-core,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/ruuvitag-ble/default.nix b/pkgs/development/python-modules/ruuvitag-ble/default.nix
+index 12077d4878e7..22d199c71f94 100644
+--- a/pkgs/development/python-modules/ruuvitag-ble/default.nix
++++ b/pkgs/development/python-modules/ruuvitag-ble/default.nix
+@@ -8,22 +8,19 @@
+   home-assistant-bluetooth,
    pytest-cov-stub,
+   pytestCheckHook,
 -  pythonOlder,
+   sensor-state-data,
  }:
  
  buildPythonPackage rec {
-   pname = "sensor-state-data";
--  version = "2.19.0";
--  format = "pyproject";
--
--  disabled = pythonOlder "3.9";
-+  version = "2.20.0";
-+  pyproject = true;
+   pname = "ruuvitag-ble";
+-  version = "0.2.1";
++  version = "0.3.0";
+   pyproject = true;
  
+-  disabled = pythonOlder "3.9";
+-
    src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
-     repo = "sensor-state-data";
+     repo = "ruuvitag-ble";
      tag = "v${version}";
--    hash = "sha256-Jl+kyr9WhYEzvsnSdqfeDDWgcEU9Yi6Snd67YQ+1MqQ=";
-+    hash = "sha256-ONAM1WxKnzRCJsuJa+4zDaOXPkTj+zcTH54SgktpMR8=";
+-    hash = "sha256-9aaAKb5Av2OMDGaSM9+tT0s++YYE0g1D01Le6RrMoMk=";
++    hash = "sha256-5hlO2/YCTc65ImwjJVyWhFe2PTPlQ33aNdqEIxH/lms=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+   build-system = [ hatchling ];
+@@ -42,10 +39,11 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [
-     pytestCheckHook
+   pythonImportsCheck = [ "ruuvitag_ble" ];
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/Bluetooth-Devices/ruuvitag-ble/releases/tag/${src.tag}";
+     description = "Library for Ruuvitag BLE devices";
+     homepage = "https://github.com/Bluetooth-Devices/ruuvitag-ble";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }
