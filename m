@@ -1,29 +1,51 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
+Subject: Re: [PATCH 0/2] {topfew, topfew-rs}: add liberodark to maintainers
 Date: Wed, 05 Nov 2025 12:11:11 +0000
-Message-ID: <458083.rc2494199598@nixpkgs.nixlore.dev>
-In-Reply-To: <458083.rc2493205049@nixpkgs.nixlore.dev>
-References: <458083@nixpkgs.nixlore.dev> <458083.rc2493205049@nixpkgs.nixlore.dev>
+Message-ID: <458432.c3490867467@nixpkgs.nixlore.dev>
+In-Reply-To: <458432@nixpkgs.nixlore.dev>
+References: <458432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2494199598
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458432#issuecomment-3490867467
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
-> @@ -1,70 +1,262 @@
-> [...]
-> +  ''
-> +  + lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    # Linux: Install traditional layout
-> +    TUXGUITAR_DIR=$(ls -d target/tuxguitar-* | head -n 1)
->      mkdir -p $out/bin
-> -    cp -r dist lib share $out/
-> -    cp tuxguitar.sh $out/bin/tuxguitar
-> +    cp -r $TUXGUITAR_DIR/dist $out/
+## `nixpkgs-review` result
 
-> That's almost what I did, but I chose to put everything in `$out/lib/tuxguitar/`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I saw the change. `$out/lib/tuxguitar/` is good
+Command: `nixpkgs-review pr 458432`
+Commit: [`d2b2bd34a43b552ed05a0d93e931db1778f978ff`](https://github.com/NixOS/nixpkgs/commit/d2b2bd34a43b552ed05a0d93e931db1778f978ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2b2bd34a43b552ed05a0d93e931db1778f978ff..pull/458432/head))
+Merge: [`99ce01ddae7afae2524981a1a57e3dcb39e29aa6`](https://github.com/NixOS/nixpkgs/commit/99ce01ddae7afae2524981a1a57e3dcb39e29aa6)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/19101276449
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topfew
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topfew
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- topfew
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- topfew
