@@ -1,13 +1,13 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
-Date: Wed, 05 Nov 2025 11:21:21 +0000
-Message-ID: <458083.rc2494050507@nixpkgs.nixlore.dev>
-In-Reply-To: <458083.rc2493205049@nixpkgs.nixlore.dev>
-References: <458083@nixpkgs.nixlore.dev> <458083.rc2493205049@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 11:21:46 +0000
+Message-ID: <458083.rc2494051612@nixpkgs.nixlore.dev>
+In-Reply-To: <458083.rc2493196689@nixpkgs.nixlore.dev>
+References: <458083@nixpkgs.nixlore.dev> <458083.rc2493196689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2494050507
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2494051612
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
 > @@ -1,70 +1,262 @@
 > [...]
-> +  ''
-> +  + lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    # Linux: Install traditional layout
-> +    TUXGUITAR_DIR=$(ls -d target/tuxguitar-* | head -n 1)
->      mkdir -p $out/bin
-> -    cp -r dist lib share $out/
-> -    cp tuxguitar.sh $out/bin/tuxguitar
-> +    cp -r $TUXGUITAR_DIR/dist $out/
+>    };
+>  
+> +  patches = [
+> +    ./fix-lv2-include.patch
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    ./fix-audiounit-makefile.patch
+> +  ];
 
-I prefer to follow the upstream project's directory layout
+I think using `$CC` should work.
