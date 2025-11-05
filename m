@@ -1,30 +1,28 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.saeMSPE: add missing dep
-Date: Wed, 05 Nov 2025 21:59:26 +0000
-Message-ID: <458959.patch.dc9dd3350daf@nixpkgs.nixlore.dev>
-In-Reply-To: <458959@nixpkgs.nixlore.dev>
-References: <458959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] itsycal: 0.15.6 -> 0.15.7
+Date: Wed, 05 Nov 2025 22:00:06 +0000
+Message-ID: <458955.c3493698709@nixpkgs.nixlore.dev>
+In-Reply-To: <458955@nixpkgs.nixlore.dev>
+References: <458955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458959/commits/dc9dd3350daf616f6431444ad75f75d7916e0206
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458955#issuecomment-3493698709
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 4df2ec6c11d9..b70ee2f6de7a 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1200,6 +1200,7 @@ let
-       quantlib.dev
-       boost.dev
-     ];
-+    saeMSPE = [ pkgs.gsl.dev ];
-     sf = with pkgs; [
-       pkg-config
-       sqlite.dev
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
