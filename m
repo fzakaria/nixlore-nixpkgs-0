@@ -1,35 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stegsnow: init at 20130616-8
-Date: Wed, 05 Nov 2025 09:17:49 +0000
-Message-ID: <458693.rc2493630971@nixpkgs.nixlore.dev>
-In-Reply-To: <458693.patch.d7bf46e113f3@nixpkgs.nixlore.dev>
-References: <458693@nixpkgs.nixlore.dev> <458693.patch.d7bf46e113f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] neovim[-unwrapped]: 0.11.4 -> 0.11.5
+Date: Wed, 05 Nov 2025 09:17:56 +0000
+Message-ID: <458594.r3420744660@nixpkgs.nixlore.dev>
+In-Reply-To: <458594@nixpkgs.nixlore.dev>
+References: <458594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458693#discussion_r2493630971
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458594#pullrequestreview-3420744660
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stegsnow/package.nix b/pkgs/by-name/st/stegsnow/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    hash = "sha256-5GmU2HfWSLJ8DwjZZmWW277rJhA73is6606YZAKo4r8=";
-> +  };
-> +
-> +  postPatch = ''
-> +    for i in $(cat debian/patches/series); do
-> +      patch -p1 < "debian/patches/$i"
-> +    done
-> +
+Changes requested.
 
-this better be done in `prePatch` to use the $patches variable
-```suggestion
-  prePatch = ''
-    for i in $(< debian/patches/series); do
-      patches=+("debian/patches/$i")
-    done
-  '';
-  postPatch = ''
-```
+> @GaetanLepage If you retry adding to the merge queue, it should succeed now thanks to #458660
+
+This should not be merged until someone will rerun nixpkgs-review on the actual hardware (doing this now)
