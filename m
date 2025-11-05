@@ -1,29 +1,29 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] cosmic-icons: 1.0.0-beta.4 -> 1.0.0-beta.5
-Date: Wed, 05 Nov 2025 10:21:26 +0000
-Message-ID: <458778.patch.6c0e020df481@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] cosmic-idle: 1.0.0-beta.4 -> 1.0.0-beta.5
+Date: Wed, 05 Nov 2025 10:21:27 +0000
+Message-ID: <458778.patch.5a2424e0db16@nixpkgs.nixlore.dev>
 In-Reply-To: <458778@nixpkgs.nixlore.dev>
 References: <458778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458778/commits/6c0e020df48174a72286fb29617c4a282c77d47f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458778/commits/5a2424e0db16939fde3688813c6dbdbba8778cd2
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-icons/package.nix | 2 +-
+ pkgs/by-name/co/cosmic-idle/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
-index a2cb92b79d64..9f4af0957ca0 100644
---- a/pkgs/by-name/co/cosmic-icons/package.nix
-+++ b/pkgs/by-name/co/cosmic-icons/package.nix
-@@ -9,7 +9,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cosmic-icons";
+diff --git a/pkgs/by-name/co/cosmic-idle/package.nix b/pkgs/by-name/co/cosmic-idle/package.nix
+index b8b755639230..fd92cf7b5658 100644
+--- a/pkgs/by-name/co/cosmic-idle/package.nix
++++ b/pkgs/by-name/co/cosmic-idle/package.nix
+@@ -16,7 +16,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-idle";
 -  version = "1.0.0-beta.4";
 +  version = "1.0.0-beta.5";
  
