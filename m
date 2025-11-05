@@ -1,68 +1,88 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] or-tools: downgrade highs to 1.10.0 again
-Date: Wed, 05 Nov 2025 10:54:17 +0000
-Message-ID: <458786.patch.4a0ac9806f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] Revert "abseil-cpp_202505: drop"
+Date: Wed, 05 Nov 2025 10:54:18 +0000
+Message-ID: <458786.patch.fb236b375f66@nixpkgs.nixlore.dev>
 In-Reply-To: <458786@nixpkgs.nixlore.dev>
 References: <458786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458786/commits/4a0ac9806f3a25b3e656813b6b7aff74215bead6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458786/commits/fb236b375f662801c22d98f1fa7c0e879de12de2
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a local revert of 58daf511687f191829238fc7f571e08dc9dedf56,
-working around https://github.com/google/or-tools/issues/4911.
----
- pkgs/by-name/or/or-tools/package.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+This reverts commit 7559006efc5254e8e096084fd8dd349306430acd.
 
-diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
-index 3d13cdf0b797..c8e9ba327ff1 100644
---- a/pkgs/by-name/or/or-tools/package.nix
-+++ b/pkgs/by-name/or/or-tools/package.nix
-@@ -35,6 +35,25 @@ let
-   python-protobuf = python3.pkgs.protobuf5.override { inherit protobuf; };
-   pybind11-protobuf = python3.pkgs.pybind11-protobuf.override { protobuf_29 = protobuf; };
- 
-+  # local revert of 58daf511687f191829238fc7f571e08dc9dedf56,
-+  # working around https://github.com/google/or-tools/issues/4911
-+  _highs = highs.overrideAttrs (old: rec {
-+    version = "1.10.0";
-+    src = fetchFromGitHub {
-+      owner = "ERGO-Code";
-+      repo = "HiGHS";
-+      rev = "v${version}";
-+      hash = "sha256-CzHE2d0CtScexdIw95zHKY1Ao8xFodtfSNNkM6dNCac=";
-+    };
-+    # CMake Error in CMakeLists.txt:
-+    #   Imported target "highs::highs" includes non-existent path
-+    #     "/include"
-+    #   in its INTERFACE_INCLUDE_DIRECTORIES.
-+    postPatch = ''
-+      sed -i "/CMAKE_CUDA_PATH/d" src/CMakeLists.txt
-+    '';
-+  });
+It is needed for the current or-tools release, 9.14:
+
+https://github.com/google/or-tools/blob/93dafb79a0261b5211f4eb17437aeebd7f45e543/MODULE.bazel#L16
+---
+ pkgs/by-name/ab/abseil-cpp_202505/package.nix | 45 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 -
+ 2 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ab/abseil-cpp_202505/package.nix
+
+diff --git a/pkgs/by-name/ab/abseil-cpp_202505/package.nix b/pkgs/by-name/ab/abseil-cpp_202505/package.nix
+new file mode 100644
+index 000000000000..c1884d4a953d
+--- /dev/null
++++ b/pkgs/by-name/ab/abseil-cpp_202505/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  gtest,
++  static ? stdenv.hostPlatform.isStatic,
++  cxxStandard ? null,
++}:
 +
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "or-tools";
-@@ -124,7 +143,7 @@ stdenv.mkDerivation (finalAttrs: {
-     glpk
-     gbenchmark
-     gtest
--    highs
-+    _highs
-     python3.pkgs.absl-py
-     python3.pkgs.pybind11
-     python3.pkgs.pybind11-abseil
-@@ -138,7 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   propagatedBuildInputs = [
-     abseil-cpp
--    highs
-+    _highs
-     protobuf
-     python-protobuf
-     python3.pkgs.immutabledict
++stdenv.mkDerivation (finalAttrs: {
++  pname = "abseil-cpp";
++  version = "20250512.1";
++
++  src = fetchFromGitHub {
++    owner = "abseil";
++    repo = "abseil-cpp";
++    tag = finalAttrs.version;
++    hash = "sha256-eB7OqTO9Vwts9nYQ/Mdq0Ds4T1KgmmpYdzU09VPWOhk=";
++  };
++
++  cmakeFlags = [
++    (lib.cmakeBool "ABSL_BUILD_TEST_HELPERS" true)
++    (lib.cmakeBool "ABSL_USE_EXTERNAL_GOOGLETEST" true)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!static))
++  ]
++  ++ lib.optionals (cxxStandard != null) [
++    (lib.cmakeFeature "CMAKE_CXX_STANDARD" cxxStandard)
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ gtest ];
++
++  meta = {
++    description = "Open-source collection of C++ code designed to augment the C++ standard library";
++    homepage = "https://abseil.io/";
++    changelog = "https://github.com/abseil/abseil-cpp/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 61b6b6f12bdd..6d5348c9f90d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -268,7 +268,6 @@ mapAliases {
+   a4term = throw "'a4term' has been renamed to/replaced by 'a4'"; # Converted to throw 2025-10-27
+   abseil-cpp_202301 = throw "abseil-cpp_202301 has been removed as it was unused in tree"; # Added 2025-08-09
+   abseil-cpp_202501 = throw "abseil-cpp_202501 has been removed as it was unused in tree"; # Added 2025-09-15
+-  abseil-cpp_202505 = throw "abseil-cpp_202505 has been removed as it was unused in tree"; # Added 2025-09-15
+   adminer-pematon = throw "'adminer-pematon' has been renamed to/replaced by 'adminneo'"; # Converted to throw 2025-10-27
+   adminerneo = throw "'adminerneo' has been renamed to/replaced by 'adminneo'"; # Converted to throw 2025-10-27
+   adobe-reader = throw "'adobe-reader' has been removed, as it was broken, outdated and insecure"; # added 2025-05-31
