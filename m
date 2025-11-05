@@ -1,17 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] ocamlPackages.raven: init at 1.0.0_alpha2
-Date: Mon, 03 Nov 2025 11:33:46 +0000
-Message-ID: <445206.c3480071943@nixpkgs.nixlore.dev>
-In-Reply-To: <445206@nixpkgs.nixlore.dev>
-References: <445206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.9.1 -> 0.9.2
+Date: Wed, 05 Nov 2025 12:17:38 +0000
+Message-ID: <445195.c3490899417@nixpkgs.nixlore.dev>
+In-Reply-To: <445195@nixpkgs.nixlore.dev>
+References: <445195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445206#issuecomment-3480071943
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445195#issuecomment-3490899417
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alpha 2 is out, i'll do an update later this week
-
-https://github.com/raven-ml/raven/releases/tag/1.0.0_alpha2
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/458734
