@@ -1,15 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "poeschel" <poeschel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
-Date: Wed, 05 Nov 2025 13:51:39 +0000
-Message-ID: <458604.r3422139816@nixpkgs.nixlore.dev>
-In-Reply-To: <458604@nixpkgs.nixlore.dev>
-References: <458604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deye-dummycloud: init at c36009e
+Date: Wed, 05 Nov 2025 13:51:46 +0000
+Message-ID: <458603.c3491334540@nixpkgs.nixlore.dev>
+In-Reply-To: <458603@nixpkgs.nixlore.dev>
+References: <458603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604#pullrequestreview-3422139816
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458603#issuecomment-3491334540
+X-GitHub-Login: poeschel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly LGTM. I found one nitpick, one possibility for a future change, and one behavior change from the old script.
+> Our title conventions apply to both commits and PRs. You got the commits right, just rename the PR
+
+Thanks for pointing this out.
