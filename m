@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-unstable: 3.2.8-unstable-2025-10-28 -> 3.2.8-unstable-2025-11-04
-Date: Wed, 05 Nov 2025 21:16:04 +0000
-Message-ID: <458924.merged.1762377364@nixpkgs.nixlore.dev>
-In-Reply-To: <458924@nixpkgs.nixlore.dev>
-References: <458924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-cli: 1.0.27 -> 1.0.28
+Date: Wed, 05 Nov 2025 21:17:41 +0000
+Message-ID: <458885.merged.1762377461@nixpkgs.nixlore.dev>
+In-Reply-To: <458885@nixpkgs.nixlore.dev>
+References: <458885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458885
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cd22d24ac224e6e8d82515f35cce10078c5a9ca.
+Merged into master as cbdbf992aa6c16b615dcb045d8b781c9cac2986f.
