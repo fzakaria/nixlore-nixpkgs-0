@@ -1,37 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/83]_gnome-system-monitor:_49.0_=E2=86=92_49.1?=
-Date: Wed, 05 Nov 2025 13:11:43 +0000
-Message-ID: <458816.patch.0ffc15707932@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/83]_gnome-usage:_48.rc_=E2=86=92_48.0?=
+Date: Wed, 05 Nov 2025 13:11:44 +0000
+Message-ID: <458816.patch.7f3c23b4b433@nixpkgs.nixlore.dev>
 In-Reply-To: <458816@nixpkgs.nixlore.dev>
 References: <458816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/0ffc157079322e03a3b8c9f099fbb697566e8043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/7f3c23b4b433da034f6d9207514702cabdf63c3e
 X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-system-monitor/-/compare/49.0...49.1
+https://gitlab.gnome.org/GNOME/gnome-usage/-/compare/48.rc...48.0
 ---
- pkgs/by-name/gn/gnome-system-monitor/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-usage/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-system-monitor/package.nix b/pkgs/by-name/gn/gnome-system-monitor/package.nix
-index 4bb82e4f716b..6a5ea9560478 100644
---- a/pkgs/by-name/gn/gnome-system-monitor/package.nix
-+++ b/pkgs/by-name/gn/gnome-system-monitor/package.nix
-@@ -25,11 +25,11 @@
+diff --git a/pkgs/by-name/gn/gnome-usage/package.nix b/pkgs/by-name/gn/gnome-usage/package.nix
+index 059aadd85b82..9bcbb5d885c0 100644
+--- a/pkgs/by-name/gn/gnome-usage/package.nix
++++ b/pkgs/by-name/gn/gnome-usage/package.nix
+@@ -23,11 +23,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-system-monitor";
--  version = "49.0";
-+  version = "49.1";
+   pname = "gnome-usage";
+-  version = "48.rc";
++  version = "48.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-system-monitor/${lib.versions.major finalAttrs.version}/gnome-system-monitor-${finalAttrs.version}.tar.xz";
--    hash = "sha256-3MhE3XDkoHfwZlJNvRT5z+BLCYMdcLfWmlGBZyPNSqA=";
-+    hash = "sha256-kVtqMhraEuunv1eMIMn+XkH1XVMoR8vRJLvdquwR1w8=";
+     url = "mirror://gnome/sources/gnome-usage/${lib.versions.major finalAttrs.version}/gnome-usage-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-LUbc2QcKkY/sMUdxaaQDI2CdCFa5XHo3wBusqULTk+w=";
++    hash = "sha256-UB3jxtTWU9Wc4NcHdY3M+D3D6oGi7RSS0vMzFi/uChc=";
    };
  
-   patches = [
+   nativeBuildInputs = [
