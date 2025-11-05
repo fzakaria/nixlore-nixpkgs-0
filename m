@@ -1,41 +1,15 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.narwhals: disable tests that segfault on darwin
-Date: Wed, 05 Nov 2025 18:57:39 +0000
-Message-ID: <458901.patch.bffc1c97f457@nixpkgs.nixlore.dev>
-In-Reply-To: <458901@nixpkgs.nixlore.dev>
-References: <458901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microhs: init at 0.14.21.0
+Date: Wed, 05 Nov 2025 19:00:19 +0000
+Message-ID: <458599.merged.1762369219@nixpkgs.nixlore.dev>
+In-Reply-To: <458599@nixpkgs.nixlore.dev>
+References: <458599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458901/commits/bffc1c97f45716164464d7782146b75b1bfa9a1e
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458599
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/narwhals/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/narwhals/default.nix b/pkgs/development/python-modules/narwhals/default.nix
-index a33dad202948..049411653ca0 100644
---- a/pkgs/development/python-modules/narwhals/default.nix
-+++ b/pkgs/development/python-modules/narwhals/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   dask,
-   duckdb,
-@@ -82,6 +83,11 @@ buildPythonPackage rec {
-     "test_collect_empty"
-   ];
- 
-+  disabledTestPaths = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-+    # Segfault in included polars/lazyframe
-+    "tests/tpch_q1_test.py"
-+  ];
-+
-   pytestFlags = [
-     "-Wignore::DeprecationWarning"
-   ];
+Merged into master as c237ca1c93c0e820c02840201efabd0072f47fd3.
