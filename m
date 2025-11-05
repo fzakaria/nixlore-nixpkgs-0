@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/pinned: update
-Date: Wed, 05 Nov 2025 11:39:02 +0000
-Message-ID: <458791.c3490717331@nixpkgs.nixlore.dev>
-In-Reply-To: <458791@nixpkgs.nixlore.dev>
-References: <458791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: 2025.10.6 -> 2025.11.1
+Date: Wed, 05 Nov 2025 11:39:04 +0000
+Message-ID: <458642.r3421440120@nixpkgs.nixlore.dev>
+In-Reply-To: <458642@nixpkgs.nixlore.dev>
+References: <458642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458791#issuecomment-3490717331
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458642#pullrequestreview-3421440120
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess so. I'd hope that upstream (treefmt-nix) can find a better fix. I haven't seen these hashes change in months, so I'm not sure why they did.
+Approved.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
