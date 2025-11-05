@@ -1,85 +1,54 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] komika-fonts: correct meta/version, remove incorrect fonts
-Date: Wed, 05 Nov 2025 04:24:28 +0000
-Message-ID: <458716.patch.e10036994b83@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] komikahuna: init at 0-unstable-2000-10-14
+Date: Wed, 05 Nov 2025 04:24:29 +0000
+Message-ID: <458716.patch.dfd717fa20bd@nixpkgs.nixlore.dev>
 In-Reply-To: <458716@nixpkgs.nixlore.dev>
 References: <458716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458716/commits/e10036994b83d17052660fe79921973b6e5a8946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458716/commits/dfd717fa20bd59dbb74d6602a04043497a0cc6f8
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ko/komika-fonts/package.nix | 33 +++---------------------
- 1 file changed, 3 insertions(+), 30 deletions(-)
+ pkgs/by-name/ko/komikahuna/package.nix | 29 ++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/ko/komikahuna/package.nix
 
-diff --git a/pkgs/by-name/ko/komika-fonts/package.nix b/pkgs/by-name/ko/komika-fonts/package.nix
-index c6473d2c8445..76b47f9d258b 100644
---- a/pkgs/by-name/ko/komika-fonts/package.nix
-+++ b/pkgs/by-name/ko/komika-fonts/package.nix
-@@ -8,11 +8,6 @@
-     "poster"
-     "text"
-     "title"
--    "komikahuna"
--    "komikandy"
--    "komikazba"
--    "komikaze"
--    "komikazoom"
-   ],
- }:
- 
-@@ -57,26 +52,6 @@ let
-         "Referer: https://www.1001freefonts.com/komika-title.font"
-       ];
-     };
--    "komikahuna" = {
--      url = "https://www.1001fonts.com/download/komikahuna.zip";
--      hash = "sha256-TjGxQA3ZyIOyJUNP+MVkYiSDk9WDIDPy3d2ttWC1aoc=";
--    };
--    "komikandy" = {
--      url = "https://www.1001fonts.com/download/komikandy.zip";
--      hash = "sha256-NqpR+gM2giTHGUBYoJlO8vkzOD0ep7LzAry3nIagjLY=";
--    };
--    "komikazba" = {
--      url = "https://www.1001fonts.com/download/komikazba.zip";
--      hash = "sha256-SGJMP0OdZ/AEImN5S3QshCbWSLXO4qTjHnSQYqoy3Pc=";
--    };
--    "komikaze" = {
--      url = "https://www.1001fonts.com/download/komikaze.zip";
--      hash = "sha256-daJRwgkzL5v224KwkaGMK2FqVnfin8+8WvMTvXTkCGE=";
--    };
--    "komikazoom" = {
--      url = "https://www.1001fonts.com/download/komikazoom.zip";
--      hash = "sha256-/o2QPPPiQBkNU0XRxJyI0+5CKFEv4FKU3A5ku1zyVX4=";
--    };
- 
-   };
-   knownFonts = lib.attrNames fontMap;
-@@ -95,20 +70,18 @@ let
- in
- stdenvNoCC.mkDerivation {
-   pname = "komika-fonts";
--  version = "0-unstable-2024-08-12";
-+  version = "0-unstable-2001-06-16";
-   sourceRoot = ".";
- 
-   srcs = map (variant: fetchFont fontMap.${variant}) selectedFonts;
-   installPhase = ''
-     runHook preInstall
--    mkdir -p $out/share/fonts/ttf
--    mv **/*.ttf $out/share/fonts/ttf
-+    install -Dm444 **/*.ttf -t $out/share/fonts/ttf
-     runHook postInstall
-   '';
- 
-   meta = {
--    homepage = "https://moorstation.org/typoasis/designers/lab/index.htm";
--    # description from archive here: http://web.archive.org/web/20030422173903fw_/http://www.hardcovermedia.com/lab/Pages/Fontpages/komikahands.html
-+    homepage = "https://pedroreina.net/apostrophiclab/";
-     description = "First ever comic lettering super family";
-     longDescription = ''
-       50 fonts, covering everything the comic artist needs when it comes to lettering. 10 text faces, 10 display faces, 10 tiling faces, 10 hand variations, 9 poster faces, and 20 balloons in a font.
+diff --git a/pkgs/by-name/ko/komikahuna/package.nix b/pkgs/by-name/ko/komikahuna/package.nix
+new file mode 100644
+index 000000000000..be5a71eba227
+--- /dev/null
++++ b/pkgs/by-name/ko/komikahuna/package.nix
+@@ -0,0 +1,29 @@
++{
++  stdenvNoCC,
++  lib,
++  fetchzip,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "komikahuna";
++  version = "0-unstable-2000-10-14";
++
++  src = fetchzip {
++    url = "https://www.1001fonts.com/download/komikahuna.zip";
++    hash = "sha256-TjGxQA3ZyIOyJUNP+MVkYiSDk9WDIDPy3d2ttWC1aoc=";
++    stripRoot = false;
++  };
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm444 *.ttf -t $out/share/fonts/ttf
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://pedroreina.net/apostrophiclab/0049-Komikahuna/komikahuna.html";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ pancaek ];
++    platforms = lib.platforms.all;
++  };
++}
