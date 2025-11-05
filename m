@@ -1,17 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ringracers: darwin support
-Date: Wed, 05 Nov 2025 23:33:35 +0000
-Message-ID: <458891.rc2496520910@nixpkgs.nixlore.dev>
-In-Reply-To: <458891.rc2496408368@nixpkgs.nixlore.dev>
-References: <458891@nixpkgs.nixlore.dev> <458891.rc2496408368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vega-lite: migrate from nodePackages
+Date: Wed, 05 Nov 2025 23:33:47 +0000
+Message-ID: <458583.r3424959020@nixpkgs.nixlore.dev>
+In-Reply-To: <458583@nixpkgs.nixlore.dev>
+References: <458583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458891#discussion_r2496520910
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458583#pullrequestreview-3424959020
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ringracers/package.nix b/pkgs/by-name/ri/ringracers/package.nix
+Approved.
 
-Fixed, thanks for catching this @niklaskorz !
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
