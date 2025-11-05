@@ -1,15 +1,60 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wemeet: 3.19.2.400 -> 3.26.10.400
-Date: Wed, 05 Nov 2025 03:21:45 +0000
-Message-ID: <458022.merged.1762312905@nixpkgs.nixlore.dev>
-In-Reply-To: <458022@nixpkgs.nixlore.dev>
-References: <458022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boltztrap2: fix build
+Date: Wed, 05 Nov 2025 04:15:22 +0000
+Message-ID: <457984.c3489222702@nixpkgs.nixlore.dev>
+In-Reply-To: <457984@nixpkgs.nixlore.dev>
+References: <457984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458022
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457984#issuecomment-3489222702
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d468b88002a05348ff23a9a727abdcd6337759d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457984`
+Commit: `2752e97f4cbe92873de6722ee6f70eff5c0e7653`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.boltztrap2
+- python312Packages.boltztrap2.dist
+- python313Packages.boltztrap2
+- python313Packages.boltztrap2.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.boltztrap2
+- python312Packages.boltztrap2.dist
+- python313Packages.boltztrap2
+- python313Packages.boltztrap2.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.boltztrap2
+- python312Packages.boltztrap2.dist
+- python313Packages.boltztrap2
+- python313Packages.boltztrap2.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.boltztrap2
+- python312Packages.boltztrap2.dist
+- python313Packages.boltztrap2
+- python313Packages.boltztrap2.dist
