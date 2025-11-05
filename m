@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.26 -> 0.11.27
-Date: Wed, 05 Nov 2025 23:34:46 +0000
-Message-ID: <458865.rc2496523225@nixpkgs.nixlore.dev>
-In-Reply-To: <458865.rc2496508420@nixpkgs.nixlore.dev>
-References: <458865@nixpkgs.nixlore.dev> <458865.rc2496508420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatsby-cli: migrate from nodePackages
+Date: Wed, 05 Nov 2025 23:35:12 +0000
+Message-ID: <458847.c3494064474@nixpkgs.nixlore.dev>
+In-Reply-To: <458847@nixpkgs.nixlore.dev>
+References: <458847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458865#discussion_r2496523225
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458847#issuecomment-3494064474
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-> @@ -79,7 +79,7 @@ buildPythonPackage rec {
->      mock
->      optax
->      portpicker
-> -    pytest-xdist
-> +    # pytest-xdist
-
-I forgot to enable it back. Done.
+Merge conflict again
