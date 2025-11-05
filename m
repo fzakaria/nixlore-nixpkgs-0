@@ -1,23 +1,32 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC]python-venv: append system python's home when activating python venv
-Date: Wed, 05 Nov 2025 09:50:47 +0000
-Message-ID: <458510.c3490231590@nixpkgs.nixlore.dev>
-In-Reply-To: <458510@nixpkgs.nixlore.dev>
-References: <458510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] getdp: 3.6.0 -> 3.6.0-unstable-2025-10-25, gmsh: 4.14.0 -> 4.15.0, adopt
+Date: Wed, 05 Nov 2025 09:52:33 +0000
+Message-ID: <458308.rc2493755637@nixpkgs.nixlore.dev>
+In-Reply-To: <458308.rc2493688971@nixpkgs.nixlore.dev>
+References: <458308@nixpkgs.nixlore.dev> <458308.rc2493688971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458510#issuecomment-3490231590
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458308#discussion_r2493755637
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I expected that the source command will add all necessary stuff to PATH such that also pytest (which is an executable in the python3.withPackages derivation (?)) works. But that is not the case correct ?
+> diff --git a/pkgs/by-name/ge/getdp/package.nix b/pkgs/by-name/ge/getdp/package.nix
+> @@ -14,12 +14,16 @@
+> [...]
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.onelab.info";
+> +    owner = "getdp";
+> +    repo = "getdp";
+> +    rev = "cac7f393ac34be1618b588083d2e391efd4976f7";
+> +    hash = "sha256-yiqi9Fb3UM81iJtpU+Mg71BB73injdkWCzbJGgor4ww=";
+>    };
 
-Yes, that's the issue i mean.
+AFAIK it was never listed as official release. It was a development release, and it was the bot that updated to it https://github.com/NixOS/nixpkgs/pull/293632
 
-> But I am puzzled why it works on other Distros (they also dont add what you add to the path but pytest still works???): why is that?
+https://repology.org/project/getdp/versions
 
-I think python on other linux distro has no special different than that on nixos. however, those preinstalled system python scripts live in /usr/bin (e.g. on debian apt install python3-pytest), which is always in the PATH. so we always have access to pytest script no mater how we create the python-venv. That might explain why venv's activation script does not append base python's path to PATH. 
-
-Anyway, i think the proposed change an enhancement to python venv's activation script and it has no conflict on other platforms.
+Only nixpkgs have 3.6.0
+correction: fedora too, so it might be fine
