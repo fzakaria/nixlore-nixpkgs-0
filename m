@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "no1melman" <no1melman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: 0.14.7 -> 0.15.3
-Date: Wed, 05 Nov 2025 08:27:58 +0000
-Message-ID: <457421.merged.1762331278@nixpkgs.nixlore.dev>
-In-Reply-To: <457421@nixpkgs.nixlore.dev>
-References: <457421@nixpkgs.nixlore.dev>
+Subject: Re: yt6801: kernel build errors in 6.17.5
+Date: Wed, 05 Nov 2025 09:41:01 +0000
+Message-ID: <457272.c3490180849@nixpkgs.nixlore.dev>
+In-Reply-To: <457272@nixpkgs.nixlore.dev>
+References: <457272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457421
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457272#issuecomment-3490180849
+X-GitHub-Login: no1melman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f950facf65903353bf15d1715f326f6994821663.
+How do you apply patches? I'm not experienced at all with that yet
