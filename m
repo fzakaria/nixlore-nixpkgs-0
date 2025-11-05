@@ -1,33 +1,53 @@
-From: "Jamie Quigley" <jamie@quigley.xyz>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dr14_t.meter: update homepage
-Date: Wed, 05 Nov 2025 20:10:17 +0000
-Message-ID: <458923.patch.8f58d081214c@nixpkgs.nixlore.dev>
-In-Reply-To: <458923@nixpkgs.nixlore.dev>
-References: <458923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.7.52 -> 2.0.64; use .deb packages
+Date: Wed, 05 Nov 2025 20:10:29 +0000
+Message-ID: <458871.c3493138014@nixpkgs.nixlore.dev>
+In-Reply-To: <458871@nixpkgs.nixlore.dev>
+References: <458871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458923/commits/8f58d081214cf2bbc9f310939fcda0c96a81761b
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458871#issuecomment-3493138014
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/dr14_tmeter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dr/dr14_tmeter/package.nix b/pkgs/by-name/dr/dr14_tmeter/package.nix
-index 887c046e2d13..921b920cc613 100644
---- a/pkgs/by-name/dr/dr14_tmeter/package.nix
-+++ b/pkgs/by-name/dr/dr14_tmeter/package.nix
-@@ -33,8 +33,8 @@ python3Packages.buildPythonApplication {
-   meta = {
-     description = "Compute the DR14 of a given audio file according to the procedure described by the Pleasurize Music Foundation";
-     mainProgram = "dr14_tmeter";
-+    homepage = "https://github.com/hboetes/dr14_t.meter";
-+    maintainers = with lib.maintainers; [ sciencentistguy ];
-     license = lib.licenses.gpl3Plus;
--    homepage = "http://dr14tmeter.sourceforge.net/";
--    maintainers = with maintainers; [ sciencentistguy ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458871`
+Commit: [`10591af4c4b626d54d5866add09f359e06248b75`](https://github.com/NixOS/nixpkgs/commit/10591af4c4b626d54d5866add09f359e06248b75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10591af4c4b626d54d5866add09f359e06248b75..pull/458871/head))
+Merge: [`43f836303fc81fb7cb190638a78b232e0b61001a`](https://github.com/NixOS/nixpkgs/commit/43f836303fc81fb7cb190638a78b232e0b61001a)
+
+Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/19114699048
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
