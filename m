@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.narwhals: disable tests that segfault on darwin
-Date: Wed, 05 Nov 2025 21:37:19 +0000
-Message-ID: <458901.c3493612612@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 21:39:57 +0000
+Message-ID: <458901.c3493620390@nixpkgs.nixlore.dev>
 In-Reply-To: <458901@nixpkgs.nixlore.dev>
 References: <458901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458901#issuecomment-3493612612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458901#issuecomment-3493620390
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,28 +20,20 @@ Command: `nixpkgs-review pr 458901`
 Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :x: 8 packages failed to build:
 
-- picosnitch
-- picosnitch.dist
-
-  :x: 11 packages failed to build:
-
-- alpaca
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
+- prowler
+- prowler.dist
 - python312Packages.torchcrepe
 - python312Packages.torchcrepe.dist
 - python313Packages.ax-platform
 - python313Packages.ax-platform.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
 - python313Packages.torchcrepe
 - python313Packages.torchcrepe.dist
 
-  :white_check_mark: 578 packages built:
+  :white_check_mark: 490 packages built:
 
 - aider-chat-full
 - aider-chat-full.dist
@@ -55,37 +47,25 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - beets.dist (python313Packages.beets.dist)
 - beets.doc (python313Packages.beets.doc)
 - beets.man (python313Packages.beets.man)
-- calibre
 - checkov
 - checkov.dist
-- contact
-- contact.dist
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
 - cve-bin-tool
 - cve-bin-tool.dist
 - das
 - das.dist
 - deeptools
 - deeptools.dist
-- exo
-- exo.dist
 - flattenReferencesGraph
 - flattenReferencesGraph.dist
-- hp2p
 - jadx
 - marimo (python313Packages.marimo)
 - marimo.dist (python313Packages.marimo.dist)
 - multiqc
 - multiqc.dist
-- newelle
 - pianotrans
 - pianotrans.dist
 - piper-tts
 - piper-tts.dist
-- pitivi
-- prowler
-- prowler.dist
 - python312Packages.altair
 - python312Packages.altair.dist
 - python312Packages.ax-platform
@@ -110,18 +90,12 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python312Packages.coiled.dist
 - python312Packages.compressai
 - python312Packages.compressai.dist
-- python312Packages.crewai
-- python312Packages.crewai.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
 - python312Packages.dash
 - python312Packages.dash-bootstrap-components
 - python312Packages.dash-bootstrap-components.dist
 - python312Packages.dash-bootstrap-templates
 - python312Packages.dash-bootstrap-templates.dist
 - python312Packages.dash.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
 - python312Packages.energyflow
 - python312Packages.energyflow.dist
 - python312Packages.experiment-utilities
@@ -136,8 +110,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python312Packages.gradio.dist
 - python312Packages.great-tables
 - python312Packages.great-tables.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
 - python312Packages.holistic-trace-analysis
 - python312Packages.holistic-trace-analysis.dist
 - python312Packages.holoviews
@@ -162,8 +134,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python312Packages.leidenalg.dist
 - python312Packages.librosa
 - python312Packages.librosa.dist
-- python312Packages.lida
-- python312Packages.lida.dist
 - python312Packages.lifelines
 - python312Packages.lifelines.dist
 - python312Packages.linearmodels
@@ -229,8 +199,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python312Packages.llama-index-vector-stores-google.dist
 - python312Packages.llama-index-vector-stores-milvus
 - python312Packages.llama-index-vector-stores-milvus.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
@@ -238,8 +206,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python312Packages.llama-parse.dist
 - python312Packages.marimo
 - python312Packages.marimo.dist
-- python312Packages.meshtastic
-- python312Packages.meshtastic.dist
 - python312Packages.mlcroissant
 - python312Packages.mlcroissant.dist
 - python312Packages.msticpy
@@ -252,10 +218,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python312Packages.neurokit2.dist
 - python312Packages.niaarm
 - python312Packages.niaarm.dist
-- python312Packages.nipype
-- python312Packages.nipype.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
 - python312Packages.optuna
 - python312Packages.optuna-dashboard
 - python312Packages.optuna-dashboard.dist
@@ -272,16 +234,12 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python312Packages.pdfplumber.dist
 - python312Packages.piano-transcription-inference
 - python312Packages.piano-transcription-inference.dist
-- python312Packages.plopp
-- python312Packages.plopp.dist
 - python312Packages.plotly
 - python312Packages.plotly.dist
 - python312Packages.pyannote-audio
 - python312Packages.pyannote-audio.dist
 - python312Packages.pyannote-pipeline
 - python312Packages.pyannote-pipeline.dist
-- python312Packages.pybids
-- python312Packages.pybids.dist
 - python312Packages.pymatgen
 - python312Packages.pymatgen.dist
 - python312Packages.pyreadstat
@@ -302,12 +260,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python312Packages.skops.dist
 - python312Packages.skrl
 - python312Packages.skrl.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
 - python312Packages.smolagents
 - python312Packages.smolagents.dist
 - python312Packages.spacy
@@ -328,22 +280,14 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python312Packages.sumo.dist
 - python312Packages.synergy
 - python312Packages.synergy.dist
-- python312Packages.templateflow
-- python312Packages.templateflow.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
 - python312Packages.textacy
 - python312Packages.textacy.dist
 - python312Packages.textnets
 - python312Packages.textnets.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
 - python312Packages.torch-audiomentations
 - python312Packages.torch-audiomentations.dist
 - python312Packages.torchlibrosa
 - python312Packages.torchlibrosa.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
 - python312Packages.unstructured-inference
 - python312Packages.unstructured-inference.dist
 - python312Packages.vega
@@ -370,16 +314,12 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python313Packages.coiled.dist
 - python313Packages.compressai
 - python313Packages.compressai.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
 - python313Packages.dash
 - python313Packages.dash-bootstrap-components
 - python313Packages.dash-bootstrap-components.dist
 - python313Packages.dash-bootstrap-templates
 - python313Packages.dash-bootstrap-templates.dist
 - python313Packages.dash.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
 - python313Packages.energyflow
 - python313Packages.energyflow.dist
 - python313Packages.experiment-utilities
@@ -394,8 +334,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python313Packages.gradio.dist
 - python313Packages.great-tables
 - python313Packages.great-tables.dist
-- python313Packages.heudiconv
-- python313Packages.heudiconv.dist
 - python313Packages.holistic-trace-analysis
 - python313Packages.holistic-trace-analysis.dist
 - python313Packages.holoviews
@@ -420,8 +358,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python313Packages.leidenalg.dist
 - python313Packages.librosa
 - python313Packages.librosa.dist
-- python313Packages.lida
-- python313Packages.lida.dist
 - python313Packages.lifelines
 - python313Packages.lifelines.dist
 - python313Packages.linearmodels
@@ -485,15 +421,11 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python313Packages.llama-index-vector-stores-google.dist
 - python313Packages.llama-index-vector-stores-milvus
 - python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
 - python313Packages.llama-index-vector-stores-qdrant
 - python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist
 - python313Packages.llama-parse
 - python313Packages.llama-parse.dist
-- python313Packages.meshtastic
-- python313Packages.meshtastic.dist
 - python313Packages.mlcroissant
 - python313Packages.mlcroissant.dist
 - python313Packages.msticpy
@@ -506,10 +438,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python313Packages.neurokit2.dist
 - python313Packages.niaarm
 - python313Packages.niaarm.dist
-- python313Packages.nipype
-- python313Packages.nipype.dist
-- python313Packages.niworkflows
-- python313Packages.niworkflows.dist
 - python313Packages.optuna
 - python313Packages.optuna-dashboard
 - python313Packages.optuna-dashboard.dist
@@ -526,16 +454,12 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python313Packages.pdfplumber.dist
 - python313Packages.piano-transcription-inference
 - python313Packages.piano-transcription-inference.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
 - python313Packages.plotly
 - python313Packages.plotly.dist
 - python313Packages.pyannote-audio
 - python313Packages.pyannote-audio.dist
 - python313Packages.pyannote-pipeline
 - python313Packages.pyannote-pipeline.dist
-- python313Packages.pybids
-- python313Packages.pybids.dist
 - python313Packages.pyreadstat
 - python313Packages.pyreadstat.dist
 - python313Packages.reflex
@@ -554,12 +478,6 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - python313Packages.skops.dist
 - python313Packages.skrl
 - python313Packages.skrl.dist
-- python313Packages.skytemple-dtef
-- python313Packages.skytemple-dtef.dist
-- python313Packages.skytemple-files
-- python313Packages.skytemple-files.dist
-- python313Packages.skytemple-ssb-debugger
-- python313Packages.skytemple-ssb-debugger.dist
 - python313Packages.smolagents
 - python313Packages.smolagents.dist
 - python313Packages.spacy
@@ -578,22 +496,14 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - streamlit.dist (python313Packages.streamlit.dist)
 - python313Packages.synergy
 - python313Packages.synergy.dist
-- python313Packages.templateflow
-- python313Packages.templateflow.dist
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
 - python313Packages.textnets
 - python313Packages.textnets.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
 - python313Packages.torch-audiomentations
 - python313Packages.torch-audiomentations.dist
 - python313Packages.torchlibrosa
 - python313Packages.torchlibrosa.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
 - python313Packages.unstructured-inference
 - python313Packages.unstructured-inference.dist
 - python313Packages.vega
@@ -604,18 +514,12 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 - whisperx.dist (python313Packages.whisperx.dist)
 - quark-engine
 - quark-engine.dist
-- rembg
-- rembg.dist
-- skytemple
-- skytemple.dist
-- supergee
 - theharvester
 - theharvester.dist
 - tocpdf
 - tocpdf.dist
 - tts
 - tts.dist
-- unbook
 - unstructured-api
 - whisper-ctranslate2
 - whisper-ctranslate2.dist
@@ -624,29 +528,7 @@ Commit: `505587cdf642c111087967397be7424dcf2b8ab6`
 
 ---
 
-Error logs: `x86_64-linux`
-
-python312Packages.lerobot
-<pre>tests/datasets/test_dataset_utils.py ........                            [ 12%]
-tests/datasets/test_datasets.py ........................ss...........    [ 16%]
-tests/datasets/test_delta_timestamps.py ......                           [ 16%]
-tests/datasets/test_image_transforms.py .............................    [ 19%]
-tests/datasets/test_image_writer.py ................................     [ 22%]
-tests/datasets/test_online_buffer.py .........                           [ 22%]
-tests/datasets/test_quantiles_dataset_integration.py ......              [ 23%]
-tests/datasets/test_sampler.py ....                                      [ 23%]
-tests/datasets/test_streaming.py .............                           [ 24%]
-tests/datasets/test_visualize_dataset.py s                               [ 25%]
-tests/envs/test_envs.py sssssssss                                        [ 25%]
-tests/motors/test_motors_bus.py .............................            [ 28%]
-tests/optim/test_optimizers.py ............                              [ 29%]
-tests/optim/test_schedulers.py ..                                        [ 29%]
-tests/policies/hilserl/test_modeling_classifier.py .ssss                 [ 30%]
-tests/policies/pi0_pi05/test_pi0.py ss                                   [ 30%]
-tests/policies/pi0_pi05/test_pi05.py ss                                  [ 30%]
-tests/policies/test_policies.py ....ssssssss...                          [ 31%]
-tests/policies/test_sac_config.py ..........                             [ 32%]
-tests/policies/test_sac_policy.py ......../nix/store/zmxd2m3pzig3zz9lasc61qf36nndhmgm-pytest-check-hook/nix-support/setup-hook: line 23:  1378 Killed                     /nix/store/qlz1jypzdb320jp0ci0igxg2ghf0974d-python3-3.12.11/bin/python3.12 &quot;${flagsArray[@]}&quot;</pre>
+Error logs: `aarch64-darwin`
 
 python312Packages.torchcrepe
 <pre>        try:
@@ -657,29 +539,29 @@ python312Packages.torchcrepe
             ) from e
 E           ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
 
-/nix/store/5rzyfgbgyv3lq26dr4fq7zvpn968zi7i-python3.12-torchaudio-2.9.0/lib/python3.12/site-packages/torchaudio/_torchcodec.py:84: ImportError
+/nix/store/yv6ldb4s4kzw9pi062z448a4s02ix7qd-python3.12-torchaudio-2.9.0/lib/python3.12/site-packages/torchaudio/_torchcodec.py:84: ImportError
 =============================== warnings summary ===============================
 tests/test_core.py::test_infer_tiny
 tests/test_core.py::test_infer_tiny
-  /build/source/tests/test_core.py:25: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  /nix/var/nix/builds/nix-build-python3.12-torchcrepe-0.0.24.drv-0/b/source/tests/test_core.py:25: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
     diff = np.abs(activation - activation_tiny)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
 ERROR tests/test_core.py::test_embed_tiny - ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
 ERROR tests/test_core.py::test_embed_full - ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
-============= 5 passed, 1 skipped, 2 warnings, 2 errors in 15.44s ==============</pre>
+============= 5 passed, 1 skipped, 2 warnings, 2 errors in 44.06s ==============</pre>
 
 python313Packages.ax-platform
 <pre>  invalid value encountered in divide
 
 ax/service/tests/test_report_utils.py::ReportUtilsTest::test_skip_contour_high_dimensional
-  /build/source/ax/service/tests/test_report_utils.py:512: DeprecationWarning:
+  /nix/var/nix/builds/nix-build-python3.13-ax-platform-1.1.2.drv-0/b/source/ax/service/tests/test_report_utils.py:512: DeprecationWarning:
 
   Passing in a `search_space` to initialize a generator from a registry is being deprecated. `experiment` is now a required input for initializing `Adapters`. Please use `experiment` when initializing generators going forward. Support for `search_space` will be removed in Ax 0.7.0.
 
 ax/utils/testing/tests/test_mock.py::TestMock::test_optimize_with_nsgaii_mocks
-  /nix/store/x1rdpx37v2q51yvcyjk531fajgd5drhh-python3.13-botorch-0.16.0/lib/python3.13/site-packages/botorch/acquisition/analytic.py:340: NumericsWarning:
+  /nix/store/a1a5kzdflq92niyjcy471baljxsim4dj-python3.13-botorch-0.16.0/lib/python3.13/site-packages/botorch/acquisition/analytic.py:340: NumericsWarning:
 
   ExpectedImprovement has known numerical issues that lead to suboptimal optimization performance. It is strongly recommended to simply replace
 
@@ -689,30 +571,8 @@ ax/utils/testing/tests/test_mock.py::TestMock::test_optimize_with_nsgaii_mocks
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
-FAILED ax/adapter/tests/test_torch_adapter.py::TorchAdapterTest::test_fitting_auxiliary_experiment_dataset - TimeoutError: Test took longer than 120 seconds. To see a profiler output, set `TestCase.PROFILE_TESTS` to `True`. To specify a reason for a long running test, utilize the @ax_long_test decorator. If your test is long because it&#x27;s doing modeling, please use the @mock_botorch_optimize decorator and see if that helps.
-== 1 failed, 1473 passed, 100 deselected, 7180 warnings in 1187.43s (0:19:47) ==</pre>
-
-python313Packages.lerobot
-<pre>tests/datasets/test_dataset_utils.py ........                            [ 12%]
-tests/datasets/test_datasets.py ........................ss...........    [ 16%]
-tests/datasets/test_delta_timestamps.py ......                           [ 16%]
-tests/datasets/test_image_transforms.py .............................    [ 19%]
-tests/datasets/test_image_writer.py ................................     [ 22%]
-tests/datasets/test_online_buffer.py .........                           [ 22%]
-tests/datasets/test_quantiles_dataset_integration.py ......              [ 23%]
-tests/datasets/test_sampler.py ....                                      [ 23%]
-tests/datasets/test_streaming.py .............                           [ 24%]
-tests/datasets/test_visualize_dataset.py s                               [ 25%]
-tests/envs/test_envs.py sssssssss                                        [ 25%]
-tests/motors/test_motors_bus.py .............................            [ 28%]
-tests/optim/test_optimizers.py ............                              [ 29%]
-tests/optim/test_schedulers.py ..                                        [ 29%]
-tests/policies/hilserl/test_modeling_classifier.py .ssss                 [ 30%]
-tests/policies/pi0_pi05/test_pi0.py ss                                   [ 30%]
-tests/policies/pi0_pi05/test_pi05.py ss                                  [ 30%]
-tests/policies/test_policies.py ....ssssssss...                          [ 31%]
-tests/policies/test_sac_config.py ..........                             [ 32%]
-tests/policies/test_sac_policy.py ......../nix/store/44nfmrh2ny1csdk0z2xz3lj1s83l6aj6-pytest-check-hook/nix-support/setup-hook: line 23:  1379 Killed                     /nix/store/cfapjd2rvqrpry4grb0kljnp8bvnvfxz-python3-3.13.8/bin/python3.13 &quot;${flagsArray[@]}&quot;</pre>
+FAILED ax/analysis/tests/test_overview.py::TestOverview::test_offline - AssertionError: &lt;ax.analysis.analysis_card.ErrorAnalysisCard object at 0x369149a50&gt; is an instance of &lt;class &#x27;ax.analysis.analysis_card.ErrorAnalysisCard&#x27;&gt;
+== 1 failed, 1472 passed, 101 deselected, 7107 warnings in 1053.55s (0:17:33) ==</pre>
 
 python313Packages.torchcrepe
 <pre>        try:
@@ -723,15 +583,15 @@ python313Packages.torchcrepe
             ) from e
 E           ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
 
-/nix/store/85xy60bqj6p0crhvm7kadynk15fyyrrq-python3.13-torchaudio-2.9.0/lib/python3.13/site-packages/torchaudio/_torchcodec.py:84: ImportError
+/nix/store/wylfs2vfnjiapk63g9dzwfsq584kl405-python3.13-torchaudio-2.9.0/lib/python3.13/site-packages/torchaudio/_torchcodec.py:84: ImportError
 =============================== warnings summary ===============================
 tests/test_core.py::test_infer_tiny
 tests/test_core.py::test_infer_tiny
-  /build/source/tests/test_core.py:25: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  /nix/var/nix/builds/nix-build-python3.13-torchcrepe-0.0.24.drv-0/b/source/tests/test_core.py:25: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
     diff = np.abs(activation - activation_tiny)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
 ERROR tests/test_core.py::test_embed_tiny - ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
 ERROR tests/test_core.py::test_embed_full - ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
-============= 5 passed, 1 skipped, 2 warnings, 2 errors in 14.96s ==============</pre>
+============= 5 passed, 1 skipped, 2 warnings, 2 errors in 50.21s ==============</pre>
