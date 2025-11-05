@@ -1,70 +1,80 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] toml-test: init at 1.6.0
-Date: Wed, 05 Nov 2025 02:26:50 +0000
-Message-ID: <458692.patch.e110e409abbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] taplo: add toml-test
+Date: Wed, 05 Nov 2025 02:26:51 +0000
+Message-ID: <458692.patch.74cfe4614562@nixpkgs.nixlore.dev>
 In-Reply-To: <458692@nixpkgs.nixlore.dev>
 References: <458692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458692/commits/e110e409abbba6ff7dd76ed0115fb91fd42789a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458692/commits/74cfe4614562bff690aaf4ac5516bd552a00ed70
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/toml-test/package.nix | 45 +++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/to/toml-test/package.nix
+ pkgs/by-name/ta/taplo/package.nix | 41 +++++++++++++++++++++++++++++--
+ 1 file changed, 39 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/to/toml-test/package.nix b/pkgs/by-name/to/toml-test/package.nix
-new file mode 100644
-index 000000000000..14cbd6b129fe
---- /dev/null
-+++ b/pkgs/by-name/to/toml-test/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
+diff --git a/pkgs/by-name/ta/taplo/package.nix b/pkgs/by-name/ta/taplo/package.nix
+index aafc29f7a8a1..c866d85ee39f 100644
+--- a/pkgs/by-name/ta/taplo/package.nix
++++ b/pkgs/by-name/ta/taplo/package.nix
+@@ -5,10 +5,16 @@
+   fetchFromGitHub,
+   pkg-config,
+   openssl,
+-  withLsp ? true,
+   installShellFiles,
+   versionCheckHook,
 +
-+buildGoModule (finalAttrs: {
-+  pname = "toml-test";
-+  version = "1.6.0";
++  # passthru dependencies
+   nix-update-script,
++  runCommand,
++  toml-test,
 +
-+  src = fetchFromGitHub {
-+    owner = "toml-lang";
-+    repo = "toml-test";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jOFkSEDNvvx8svgyYYpAbveQsclMsQRKJ2ocA6ty1Kw=";
++  # Optional feature
++  withLsp ? true,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -52,7 +58,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests = {
++      toml-test =
++        let
++          # Unfortunately, taplo does not yet pass all toml-test v1.6.0 tests.
++          # Some of the failures are reported issues, others may not be.
++          # https://github.com/tamasfe/taplo/issues/486
++          skips = [
++            "valid/comment/nonascii"
++            "valid/datetime/edge"
++            "valid/key/quoted-unicode"
++            "valid/string/quoted-unicode"
++            "invalid/control/multi-cr"
++            "invalid/control/rawmulti-cr"
++            "invalid/table/super-twice"
++          ];
++        in
++        runCommand "taplo-toml-test"
++          {
++            nativeBuildInputs = [
++              finalAttrs.finalPackage
++              toml-test
++            ];
++          }
++          ''
++            toml-test taplo ${lib.concatMapStringsSep " " (a: "-skip ${a}") skips} -- toml-test
++            touch "$out"
++          '';
++    };
 +  };
-+
-+  vendorHash = "sha256-yt5rwpYzO38wEUhcyG4G367Byek20Uz3u+buAazq/5A=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X zgo.at/zli.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Language agnostic test suite for TOML parsers";
-+    homepage = "https://github.com/toml-lang/toml-test";
-+    changelog = "https://github.com/toml-lang/toml-test/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      yzx9
-+      defelo
-+    ];
-+    mainProgram = "toml-test";
-+  };
-+})
+ 
+   meta = {
+     description = "TOML toolkit written in Rust";
