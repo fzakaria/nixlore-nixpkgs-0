@@ -1,15 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.buildRustPackage: miscelaneous modernization to unify `unpackPhase` and `cargoDeps.unpackPhase`
-Date: Tue, 04 Nov 2025 15:50:23 +0000
-Message-ID: <435278.merged.1762271423@nixpkgs.nixlore.dev>
-In-Reply-To: <435278@nixpkgs.nixlore.dev>
-References: <435278@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: list-generations showing wrong "Build-date" after nix store optimise
+Date: Wed, 05 Nov 2025 10:26:52 +0000
+Message-ID: <435555.c3490391571@nixpkgs.nixlore.dev>
+In-Reply-To: <435555@nixpkgs.nixlore.dev>
+References: <435555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435278
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435555#issuecomment-3490391571
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e43e53fadf30751c390e1dbb3bd212fc6cab5c37.
+I think Python just merged support for `os.statx`, that seems to support `st_birthtime`, so this should be eventually possible to implement: https://github.com/python/cpython/issues/83714.
+
+Considering that we don't need to support old versions of Python anyway (or even anything outside Linux), I think once Python 3.15 (assuming that is the version that is going to have this) is the default in nixpkgs we can implement this.
+
+But this is probably only going to happen in release 26.05 or even 26.11, so until then I would prefer us to keep the current flawed approach to not increase complexity.
