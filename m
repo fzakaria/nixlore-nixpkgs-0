@@ -1,17 +1,17 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "gradientvera" <gradientvera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-alertmanager: 0.28.1 -> 0.29.0
-Date: Wed, 05 Nov 2025 07:27:22 +0000
-Message-ID: <458265.r3420290288@nixpkgs.nixlore.dev>
-In-Reply-To: <458265@nixpkgs.nixlore.dev>
-References: <458265@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec: notifications don't work due to missing binaries
+Date: Wed, 05 Nov 2025 07:28:29 +0000
+Message-ID: <458213.c3489730931@nixpkgs.nixlore.dev>
+In-Reply-To: <458213@nixpkgs.nixlore.dev>
+References: <458213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458265#pullrequestreview-3420290288
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458213#issuecomment-3489730931
+X-GitHub-Login: gradientvera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@TornaxO7 Here, on the [latest Crowdsec release](https://github.com/crowdsecurity/crowdsec/releases/download/v1.7.3/crowdsec-release.tgz), under `cmd`. From what I read in the [documentation](https://docs.crowdsec.net/docs/local_api/notification_plugins/intro#configuration), usually all of these `notification-*` binaries go under the plugins folder.
 
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+Checking the Crowdsec source, it seems the notification binaries are Go subpackages that the nix package here doesn't seem to compile.
