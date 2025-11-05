@@ -1,40 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lerobot: skip unreliable tests (hanging forever)
+Subject: [PATCH 0/1] [Backport release-25.05] itsycal: 0.15.6 -> 0.15.7
 Date: Wed, 05 Nov 2025 21:44:13 +0000
-Message-ID: <458933.c3493632018@nixpkgs.nixlore.dev>
-In-Reply-To: <458933@nixpkgs.nixlore.dev>
-References: <458933@nixpkgs.nixlore.dev>
+Message-ID: <458955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458933#issuecomment-3493632018
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #456888.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 458933`
-Commit: `cc61a46f2d184e1bdfd17b8e9414fff77c9bc136`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/458955
+base-commit: 433ba361f4f104938ad6c476556a9e967990cd61
