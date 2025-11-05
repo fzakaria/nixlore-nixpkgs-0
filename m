@@ -1,32 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microhs: init at 0.14.21.0
-Date: Wed, 05 Nov 2025 11:33:17 +0000
-Message-ID: <458599.rc2494082828@nixpkgs.nixlore.dev>
-In-Reply-To: <458599.patch.5d3f02782f21@nixpkgs.nixlore.dev>
-References: <458599@nixpkgs.nixlore.dev> <458599.patch.5d3f02782f21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/pinned: update
+Date: Wed, 05 Nov 2025 11:33:21 +0000
+Message-ID: <458791.c3490694689@nixpkgs.nixlore.dev>
+In-Reply-To: <458791@nixpkgs.nixlore.dev>
+References: <458791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458599#discussion_r2494082828
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458791#issuecomment-3490694689
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microhs/test-hello-world.nix b/pkgs/by-name/mi/microhs/test-hello-world.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +      echo "Failed to execute ($?)"
-> +      exit 1
-> +    fi
-> +    if [[ "$ExeOutput" != *"Hello World"* ]]; then
-> +      echo "Bad output ($ExeOutput)"
-> +      exit 1
-> +    fi
-> +    echo "Hello world program compiled and executed ok"
-
-Can't we simplify this to something like the following?
-
-
-```suggestion
-    ./Exe | grep "Hello World"
-```
+If the biome hashes change won't this break again?
