@@ -1,30 +1,15 @@
-From: "mrtnvgr" <martynovegorOF@yandex.ru>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsp-plugins: mention vst3 support in longDescription
-Date: Wed, 05 Nov 2025 01:56:09 +0000
-Message-ID: <458688.patch.e0335fb85ca2@nixpkgs.nixlore.dev>
-In-Reply-To: <458688@nixpkgs.nixlore.dev>
-References: <458688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv.composeAndroidPackages: fix eval when minor versions are specified
+Date: Wed, 05 Nov 2025 01:57:29 +0000
+Message-ID: <458654.merged.1762307849@nixpkgs.nixlore.dev>
+In-Reply-To: <458654@nixpkgs.nixlore.dev>
+References: <458654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458688/commits/e0335fb85ca29a816ee1992e07247e12f4802103
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458654
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lsp-plugins/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ls/lsp-plugins/package.nix b/pkgs/by-name/ls/lsp-plugins/package.nix
-index 006ca5f0e8e5..071c3b9b0534 100644
---- a/pkgs/by-name/ls/lsp-plugins/package.nix
-+++ b/pkgs/by-name/ls/lsp-plugins/package.nix
-@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
-       - LADSPA - set of plugins for Linux Audio Developer's Simple Plugin API
-       - LV2 - set of plugins and UIs for Linux Audio Developer's Simple Plugin API (LADSPA) version 2
-       - LinuxVST - set of plugins and UIs for Steinberg's VST 2.4 format ported on GNU/Linux Platform
-+      - VST3 - set of plugins and UIs for Steinberg's VST 3 format
-       - JACK - Standalone versions for JACK Audio connection Kit with UI
- 
-       Contains the following plugins (https://lsp-plug.in/?page=plugins)
+Merged into master as f0b872bd4064e679d16353942584f76d02dcf8fb.
