@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.cloudflare_cloudflare: 5.11.0 -> 5.12.0
-Date: Wed, 05 Nov 2025 23:01:28 +0000
-Message-ID: <458953.merged.1762383688@nixpkgs.nixlore.dev>
-In-Reply-To: <458953@nixpkgs.nixlore.dev>
-References: <458953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.markitdown: relax magika dependency
+Date: Wed, 05 Nov 2025 23:01:36 +0000
+Message-ID: <458761.r3424881064@nixpkgs.nixlore.dev>
+In-Reply-To: <458761@nixpkgs.nixlore.dev>
+References: <458761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458953
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458761#pullrequestreview-3424881064
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28ff4579eb5d8ca11d5b3bea82da5d429c0647be.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
