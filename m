@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: add externalPath
-Date: Tue, 04 Nov 2025 21:56:56 +0000
-Message-ID: <447832.c3488150809@nixpkgs.nixlore.dev>
-In-Reply-To: <447832@nixpkgs.nixlore.dev>
-References: <447832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arch-install-scripts: 29 -> 31
+Date: Wed, 05 Nov 2025 15:15:58 +0000
+Message-ID: <447746.c3491816417@nixpkgs.nixlore.dev>
+In-Reply-To: <447746@nixpkgs.nixlore.dev>
+References: <447746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447832#issuecomment-3488150809
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447746#issuecomment-3491816417
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hsjobeki give me a second to resolve the conflicts
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6037
