@@ -1,33 +1,140 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] writeTextFile: reference finalAttrs destination and executable
-Date: Wed, 05 Nov 2025 17:27:25 +0000
-Message-ID: <458888.patch.363654f8e5b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] writeTextFile: reformat after restructuring with stdenvNoCC.mkDerivation
+Date: Wed, 05 Nov 2025 17:27:26 +0000
+Message-ID: <458888.patch.2670ee064002@nixpkgs.nixlore.dev>
 In-Reply-To: <458888@nixpkgs.nixlore.dev>
 References: <458888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888/commits/363654f8e5b8ddb69cbb864bcde90b630eb39f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888/commits/2670ee064002906af2cfdc2ef6e16a0c50a6cf64
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/trivial-builders/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../trivial-builders/default.nix              | 106 +++++++++---------
+ 1 file changed, 52 insertions(+), 54 deletions(-)
 
 diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index c1caa4eb1eda..891e3f2109be 100644
+index 891e3f2109be..5115ed60569c 100644
 --- a/pkgs/build-support/trivial-builders/default.nix
 +++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -155,8 +155,8 @@ rec {
+@@ -112,65 +112,63 @@ rec {
+       pos ? builtins.unsafeGetAttrPos "name" args,
+     }@args:
  
-           meta =
-             let
--              matches = builtins.match "/bin/([^/]+)" destination;
--              isProgram = executable && matches != null;
-+              matches = builtins.match "/bin/([^/]+)" finalAttrs.destination;
-+              isProgram = finalAttrs.executable && matches != null;
-             in
-             {
-               ${if isProgram then "mainProgram" else null} = lib.head matches;
+-    stdenvNoCC.mkDerivation
+-      (
+-        finalAttrs:
+-        {
+-          inherit
+-            pos
+-            name
+-            text
+-            executable
+-            checkPhase
+-            allowSubstitutes
+-            preferLocalBuild
+-            ;
+-          destination =
+-            assert lib.assertMsg (destination != "" -> (lib.hasPrefix "/" destination && destination != "/")) ''
+-              destination must be an absolute path, relative to the derivation's out path,
+-              got '${destination}' instead.
+-
+-              Ensure that the path starts with a / and specifies at least the filename.
+-            '';
+-            destination;
+-          passAsFile = [ "text" ] ++ derivationArgs.passAsFile or [ ];
++    stdenvNoCC.mkDerivation (
++      finalAttrs:
++      {
++        inherit
++          pos
++          name
++          text
++          executable
++          checkPhase
++          allowSubstitutes
++          preferLocalBuild
++          ;
++        destination =
++          assert lib.assertMsg (destination != "" -> (lib.hasPrefix "/" destination && destination != "/")) ''
++            destination must be an absolute path, relative to the derivation's out path,
++            got '${destination}' instead.
+ 
+-          buildCommand =
+-            ''
+-              target=$out$destination
+-              mkdir -p "$(dirname "$target")"
++            Ensure that the path starts with a / and specifies at least the filename.
++          '';
++          destination;
++        passAsFile = [ "text" ] ++ derivationArgs.passAsFile or [ ];
++
++        buildCommand = ''
++          target=$out$destination
++          mkdir -p "$(dirname "$target")"
+ 
+-              if [ -e "$textPath" ]; then
+-                mv "$textPath" "$target"
+-              else
+-                echo -n "$text" > "$target"
+-              fi
++          if [ -e "$textPath" ]; then
++            mv "$textPath" "$target"
++          else
++            echo -n "$text" > "$target"
++          fi
+ 
+-              if [ -n "$executable" ]; then
+-                chmod +x "$target"
+-              fi
++          if [ -n "$executable" ]; then
++            chmod +x "$target"
++          fi
+ 
+-              eval "$checkPhase"
+-            '';
++          eval "$checkPhase"
++        '';
+ 
+-          meta =
+-            let
+-              matches = builtins.match "/bin/([^/]+)" finalAttrs.destination;
+-              isProgram = finalAttrs.executable && matches != null;
+-            in
+-            {
+-              ${if isProgram then "mainProgram" else null} = lib.head matches;
+-            }
+-            // meta
+-            // derivationArgs.meta or { };
+-          passthru = passthru // derivationArgs.passthru or { };
+-        }
+-        // removeAttrs derivationArgs [
+-          "passAsFile"
+-          "meta"
+-          "passthru"
+-        ]
+-      );
++        meta =
++          let
++            matches = builtins.match "/bin/([^/]+)" finalAttrs.destination;
++            isProgram = finalAttrs.executable && matches != null;
++          in
++          {
++            ${if isProgram then "mainProgram" else null} = lib.head matches;
++          }
++          // meta
++          // derivationArgs.meta or { };
++        passthru = passthru // derivationArgs.passthru or { };
++      }
++      // removeAttrs derivationArgs [
++        "passAsFile"
++        "meta"
++        "passthru"
++      ]
++    );
+ 
+   # See doc/build-helpers/trivial-build-helpers.chapter.md
+   # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-text-writing
