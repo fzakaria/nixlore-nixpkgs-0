@@ -1,30 +1,17 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.tidypopgen: add missing dep
-Date: Wed, 05 Nov 2025 21:53:52 +0000
-Message-ID: <458957.patch.fff5f21e4dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <458957@nixpkgs.nixlore.dev>
-References: <458957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] itsycal: 0.15.6 -> 0.15.7
+Date: Wed, 05 Nov 2025 21:55:56 +0000
+Message-ID: <458955.r3424624069@nixpkgs.nixlore.dev>
+In-Reply-To: <458955@nixpkgs.nixlore.dev>
+References: <458955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458957/commits/fff5f21e4dbf0b9624d20aaf5cde1ba3728d7143
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458955#pullrequestreview-3424624069
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 4df2ec6c11d9..dd4abf85e7f5 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1248,6 +1248,7 @@ let
-       zlib.dev
-     ];
-     GrafGen = [ pkgs.zlib ];
-+    tidypopgen = [pkgs.zlib.dev ];
-     tikzDevice = with pkgs; [
-       which
-       texliveMedium
+Reviewed-by: iedame <iedame@users.noreply.github.com>
