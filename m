@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.terraform-routeros_routeros: 1.89.0 -> 1.90.0
-Date: Wed, 05 Nov 2025 15:57:38 +0000
-Message-ID: <458856.patch.396e01f9fb9c@nixpkgs.nixlore.dev>
-In-Reply-To: <458856@nixpkgs.nixlore.dev>
-References: <458856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/pinned: update
+Date: Wed, 05 Nov 2025 15:59:31 +0000
+Message-ID: <458791.rc2495174138@nixpkgs.nixlore.dev>
+In-Reply-To: <458791.rc2495087632@nixpkgs.nixlore.dev>
+References: <458791@nixpkgs.nixlore.dev> <458791.rc2495087632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458856/commits/396e01f9fb9c6c0ae6eb95bad4f4dfe37735a2e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458791#discussion_r2495174138
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/default.nix b/ci/default.nix
+> @@ -48,8 +48,9 @@ let
+>          programs.actionlint.enable = true;
+>  
+>          programs.biome = {
+> -          # FIXME: Disabled temporarily due to https://github.com/numtide/treefmt-nix/pull/430
+> -          enable = false;
+> +          enable = true;
+> +          # Disable settings validation because its inputs are liable to hash mismatch
+> +          validate.enable = false;
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7f5952b7bba0..56ea2baf2ac1 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1354,11 +1354,11 @@
-     "vendorHash": "sha256-AlB9tC3KejgUAjjT2pY7Q2mTS/AV4QRusSnyPiOheXE="
-   },
-   "terraform-routeros_routeros": {
--    "hash": "sha256-ixqTSPKaLyzIRjdBDkq/4XmWEYEP5ZnaV54SR++Dl70=",
-+    "hash": "sha256-X7HyHSVYNTOM1gPc9MEfs50o2pquKT8SbFXtVfQ44eQ=",
-     "homepage": "https://registry.terraform.io/providers/terraform-routeros/routeros",
-     "owner": "terraform-routeros",
-     "repo": "terraform-provider-routeros",
--    "rev": "v1.89.0",
-+    "rev": "v1.90.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-AHl0rUuAASk+3qH0C1bRl8IgKWKY+g5rMhzf5/IHQIA="
-   },
+Based on my reading of the treefmt-nix code, that's not correct. We'd have to vendor `https://biomejs.dev/schemas/2.1.2/schema.json` and set it in `programs.biome.validate.schema` to avoid that.
