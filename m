@@ -1,19 +1,30 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 4.10.1 -> 4.10.2
-Date: Wed, 05 Nov 2025 14:12:43 +0000
-Message-ID: <458811.r3422313829@nixpkgs.nixlore.dev>
-In-Reply-To: <458811@nixpkgs.nixlore.dev>
-References: <458811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deye-dummycloud: init at c36009e
+Date: Wed, 05 Nov 2025 14:13:12 +0000
+Message-ID: <458603.rc2494692785@nixpkgs.nixlore.dev>
+In-Reply-To: <458603.patch.8cf0821001c0@nixpkgs.nixlore.dev>
+References: <458603@nixpkgs.nixlore.dev> <458603.patch.8cf0821001c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458811#pullrequestreview-3422313829
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458603#discussion_r2494692785
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/home-automation/deye-dummycloud.nix b/nixos/modules/services/home-automation/deye-dummycloud.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.deye-dummycloud;
+> +in
+> +{
+> +  options.services.deye-dummycloud = {
+> +    enable = mkEnableOption "Enable the deye-dummycloud service";
 
-LGTM
-
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+the final description is generated as `Whether to enable Enable the deye-dummycloud service.`
+```suggestion
+    enable = mkEnableOption "the deye-dummycloud service";
+```
