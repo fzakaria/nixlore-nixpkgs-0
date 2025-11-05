@@ -1,50 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_43/83]_librsvg:_2.61.2_=E2=86=92_2.61.3?=
-Date: Wed, 05 Nov 2025 13:12:21 +0000
-Message-ID: <458816.patch.96aa2fa12c7b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_44/83]_at-spi2-core:_2.58.0_=E2=86=92_2.58.1?=
+Date: Wed, 05 Nov 2025 13:12:22 +0000
+Message-ID: <458816.patch.a416b727bd20@nixpkgs.nixlore.dev>
 In-Reply-To: <458816@nixpkgs.nixlore.dev>
 References: <458816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/96aa2fa12c7b01133e9d4e6f10761a698e5c7ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/a416b727bd206d0285730d5ae41803427cfbb0f9
 X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/librsvg/-/compare/2.61.2...2.61.3
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.58.0...2.58.1
 ---
- pkgs/by-name/li/librsvg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/librsvg/package.nix b/pkgs/by-name/li/librsvg/package.nix
-index 978cc3cad3b7..fe8b0a171e8f 100644
---- a/pkgs/by-name/li/librsvg/package.nix
-+++ b/pkgs/by-name/li/librsvg/package.nix
-@@ -50,7 +50,7 @@
+diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
+index 2309dd97e286..1ca88332ea10 100644
+--- a/pkgs/by-name/at/at-spi2-core/package.nix
++++ b/pkgs/by-name/at/at-spi2-core/package.nix
+@@ -28,7 +28,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librsvg";
--  version = "2.61.2";
-+  version = "2.61.3";
+ stdenv.mkDerivation rec {
+   pname = "at-spi2-core";
+-  version = "2.58.0";
++  version = "2.58.1";
  
    outputs = [
      "out"
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
--    hash = "sha256-RkTYNiPdYcxEecKzw3Lh2isoFVLryQA1yNGsUC6x3AA=";
-+    hash = "sha256-pW0sgNdErS8nGPhd9Gb+cdJP8fm8Pl71iL3k1+h4FfI=";
+     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor version}/at-spi2-core-${version}.tar.xz";
+-    hash = "sha256-390zANong6IZaf+t4oiYF/t8GQak75JJfrpllps9q1o=";
++    hash = "sha256-fzdKajjNcP9LMsnToDEL+oBNlG/tTJ5pp9SfrNy5Xpw=";
    };
  
-   patches = [
-@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
-     name = "librsvg-deps-${finalAttrs.version}";
--    hash = "sha256-OZspQg9ryDNILUZMiB77vIF0uGCMyVe7blX5BJk102k=";
-+    hash = "sha256-5uNkjfZhETuG8Sjw66zapYXOj4dgz9Ziry2kAV+pvZQ=";
-     dontConfigure = true;
-   };
- 
+   nativeBuildInputs = [
