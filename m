@@ -1,29 +1,20 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "gradientvera" <gradientvera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastddsgen: unpin gradle and openjdk
-Date: Wed, 05 Nov 2025 07:19:24 +0000
-Message-ID: <458546.rc2493285100@nixpkgs.nixlore.dev>
-In-Reply-To: <458546.patch.ffc5fcf3369b@nixpkgs.nixlore.dev>
-References: <458546@nixpkgs.nixlore.dev> <458546.patch.ffc5fcf3369b@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec: old notification config files aren't removed
+Date: Wed, 05 Nov 2025 07:22:28 +0000
+Message-ID: <458206.c3489714638@nixpkgs.nixlore.dev>
+In-Reply-To: <458206@nixpkgs.nixlore.dev>
+References: <458206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458546#discussion_r2493285100
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458206#issuecomment-3489714638
+X-GitHub-Login: gradientvera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastddsgen/package.nix b/pkgs/by-name/fa/fastddsgen/package.nix
-> @@ -3,36 +3,59 @@
-> [...]
->      fetchSubmodules = true;
->      hash = "sha256-weGS340MvPitWMgWx1cWTgYgGcQfJSTUus8EcBob7hY=";
->    };
->  
-> +  patches = [
-> +    # Note: PR is not yet merged
-> +    (fetchpatch2 {
-> +      url = "https://github.com/eProsima/IDL-Parser/pull/179.diff";
-
-I'm not sure whether using "squashed PR diff" is good. When the PR is amended or rebased its hash will change and Nix builds will fail. Adding individual commits of the PR, like [this](https://github.com/eProsima/IDL-Parser/pull/179/commits/801ed2f671322c0134b8db180529c9a400d5ed2b.patch), might be better, because the hash of the commit patch never changes. 
-
-In nixpkgs, there is a few places where `pull/xxx.{diff,patch}` is used.  Maybe it is acceptable because hydra will cache the patches and it will be possible to always retrieve the patch from the NixOS binary cache. However if the PR changes before hydra builds it, it will be a problem. I've not found any guideline on this, but I think that using individual commits will be better.
+For what it's worth, today I ran into this:
+```
+> cscli postoverflows list
+WARNING multiple parsers named myips/whitelist: ignoring /etc/crowdsec/parsers/s02-enrich/bvdy8ik58vidh09afwakh241mwilvy20-parsers-s02-enrich.yaml 
+```
+And after investigating I found an old copy of a parser under `/etc/crowdsec/parsers/s02-enrich/`
