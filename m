@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-rebuild-ng: also consider `--no-build-output` with flake rebuilds
-Date: Wed, 05 Nov 2025 20:51:09 +0000
-Message-ID: <458863.merged.1762375869@nixpkgs.nixlore.dev>
-In-Reply-To: <458863@nixpkgs.nixlore.dev>
-References: <458863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: add versionCheckHook
+Date: Wed, 05 Nov 2025 20:51:40 +0000
+Message-ID: <458726.rc2496115039@nixpkgs.nixlore.dev>
+In-Reply-To: <458726.rc2494523830@nixpkgs.nixlore.dev>
+References: <458726@nixpkgs.nixlore.dev> <458726.rc2494523830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458863
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458726#discussion_r2496115039
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as ae5a16929c3388fc7cc4271a52c72aa9a846c5b6.
+> diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
+> @@ -218,12 +225,16 @@ llvmStdenv.mkDerivation (finalAttrs: {
+> [...]
+>      description = "Column-oriented database management system";
+>      license = licenses.asl20;
+> -    maintainers = with maintainers; [
+> -      thevar1able
+> -    ];
+> +    changelog = "https://github.com/ClickHouse/ClickHouse/blob/v${version}/CHANGELOG.md";
+> +
+> +    mainProgram = "clickhouse";
+
+Please elaborate.
