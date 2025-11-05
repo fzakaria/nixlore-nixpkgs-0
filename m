@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spider: 2.37.159 -> 2.37.165
-Date: Wed, 05 Nov 2025 21:02:39 +0000
-Message-ID: <458548.merged.1762376559@nixpkgs.nixlore.dev>
-In-Reply-To: <458548@nixpkgs.nixlore.dev>
-References: <458548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/facter: add graphics hardware detection
+Date: Wed, 05 Nov 2025 21:27:15 +0000
+Message-ID: <458177.rc2496235035@nixpkgs.nixlore.dev>
+In-Reply-To: <458177.patch.484feccb9f07@nixpkgs.nixlore.dev>
+References: <458177@nixpkgs.nixlore.dev> <458177.patch.484feccb9f07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458548
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458177#discussion_r2496235035
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fefa3d47a211c96683e5cf3c8b0d3896ed36ef5.
+> diff --git a/nixos/modules/hardware/facter/system.nix b/nixos/modules/hardware/facter/system.nix
+> @@ -6,10 +6,12 @@
+> [...]
+> -      (config.hardware.facter.report.system or null != null && !options.nixpkgs.hostPlatform.readOnly)
+> -      {
+> -        hostPlatform = lib.mkDefault config.hardware.facter.report.system;
+> -      };
+> +  config = lib.mkIf (config.hardware.facter.reportPath != null) {
+> +    nixpkgs =
+> +      lib.optionalAttrs
+> +        (config.hardware.facter.report.system or null != null && !options.nixpkgs.hostPlatform.readOnly)
+
+Evaluation fails on `hostPlatform.readOnly`. Occurs when building my configuration off of this PR branch.
