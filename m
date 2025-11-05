@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crawley: 1.7.14 -> 1.7.15
-Date: Wed, 05 Nov 2025 00:38:02 +0000
-Message-ID: <458640.closed.1762303082@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 00:38:07 +0000
+Message-ID: <458640.reopened.1762303087@nixpkgs.nixlore.dev>
 In-Reply-To: <458640@nixpkgs.nixlore.dev>
 References: <458640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
