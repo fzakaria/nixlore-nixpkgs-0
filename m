@@ -1,101 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.beautysh: 6.2.1 -> 6.4.1
-Date: Wed, 05 Nov 2025 19:57:11 +0000
-Message-ID: <458919.patch.ae3159d475e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.mdformat-beautysh: 0.1.1 -> 1.0.0
+Date: Wed, 05 Nov 2025 19:57:12 +0000
+Message-ID: <458919.patch.8e88d6a868ae@nixpkgs.nixlore.dev>
 In-Reply-To: <458919@nixpkgs.nixlore.dev>
 References: <458919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458919/commits/ae3159d475e2b2eb3a3f9d908a69a4fc145c5265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458919/commits/8e88d6a868aeb591bae3575aeeb0b7240e687e0e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lovesegfault/beautysh/releases/tag/v6.4.1
----
- .../python-modules/beautysh/default.nix       | 48 ++++++++-----------
- 1 file changed, 19 insertions(+), 29 deletions(-)
+Diff: https://github.com/hukkin/mdformat-beautysh/compare/0.1.1...1.0.0
 
-diff --git a/pkgs/development/python-modules/beautysh/default.nix b/pkgs/development/python-modules/beautysh/default.nix
-index 245615bd7ccd..199e6bab6ed5 100644
---- a/pkgs/development/python-modules/beautysh/default.nix
-+++ b/pkgs/development/python-modules/beautysh/default.nix
-@@ -2,58 +2,48 @@
-   lib,
-   buildPythonPackage,
-   colorama,
-+  editorconfig,
-   fetchFromGitHub,
--  fetchpatch,
--  poetry-core,
--  pytest7CheckHook,
--  setuptools,
-+  hatchling,
-+  hypothesis,
-+  pytestCheckHook,
-+  pyyaml,
-   types-colorama,
--  types-setuptools,
+Changelog: https://github.com/hukkin/mdformat-beautysh/releases/tag/1.0.0
+---
+ .../python-modules/mdformat-beautysh/default.nix     | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mdformat-beautysh/default.nix b/pkgs/development/python-modules/mdformat-beautysh/default.nix
+index 2b5d8fd23fab..015b26f27b87 100644
+--- a/pkgs/development/python-modules/mdformat-beautysh/default.nix
++++ b/pkgs/development/python-modules/mdformat-beautysh/default.nix
+@@ -8,26 +8,23 @@
+   mdit-py-plugins,
+   poetry-core,
+   pytestCheckHook,
+-  pythonOlder,
  }:
  
  buildPythonPackage rec {
-   pname = "beautysh";
--  version = "6.2.1";
--  format = "pyproject";
-+  version = "6.4.1";
-+  pyproject = true;
+   pname = "mdformat-beautysh";
+-  version = "0.1.1";
++  version = "1.0.0";
+   pyproject = true;
  
+-  disabled = pythonOlder "3.7";
+-
    src = fetchFromGitHub {
-     owner = "lovesegfault";
-     repo = "beautysh";
--    rev = "v${version}";
--    hash = "sha256-rPeGRcyNK45Y7OvtzaIH93IIzexBf/jM1SzYP0phQ1o=";
-+    tag = "v${version}";
-+    hash = "sha256-B+1qwivb9MZ+W0u7hccDt3aTjDOcbEQ89Alc8mWd2Sg=";
+     owner = "hukkin";
+     repo = "mdformat-beautysh";
+     tag = version;
+-    hash = "sha256-mH9PN6QsPmnIzh/0vxa+5mYLzANUHRruXC0ql4h8myw=";
++    hash = "sha256-Wzwy2FSknohmgrZ/ACliBDD2lOaQKKHyacAL57Ci3SU=";
    };
  
--  patches = [
--    # https://github.com/lovesegfault/beautysh/pull/247
--    (fetchpatch {
--      name = "poetry-to-poetry-core.patch";
--      url = "https://github.com/lovesegfault/beautysh/commit/5f4fcac083fa68568a50f3c2bcee3ead0f3ca7c5.patch";
--      hash = "sha256-H/kIJKww5ouWu8rmRkaMOXcsq2daZWDdwxBqbc99x0s=";
--    })
--  ];
--
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'types-setuptools = "^57.4.0"' 'types-setuptools = "*"'
--  '';
-+  build-system = [ hatchling ];
- 
 -  nativeBuildInputs = [ poetry-core ];
--
++  build-system = [ poetry-core ];
+ 
 -  propagatedBuildInputs = [
 +  dependencies = [
-     colorama
--    setuptools
-+    editorconfig
-     types-colorama
--    types-setuptools
-   ];
- 
--  nativeCheckInputs = [ pytest7CheckHook ];
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
-+    pyyaml
-+  ];
- 
-   pythonImportsCheck = [ "beautysh" ];
- 
+     beautysh
+     mdformat
+     mdformat-gfm
+@@ -41,6 +38,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Tool for beautifying Bash scripts";
-     homepage = "https://github.com/lovesegfault/beautysh";
--    license = with licenses; [ asl20 ];
-+    changelog = "https://github.com/lovesegfault/beautysh/releases/tag/${src.tag}";
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "beautysh";
+     description = "Mdformat plugin to beautify Bash scripts";
+     homepage = "https://github.com/hukkin/mdformat-beautysh";
++    changelog = "https://github.com/hukkin/mdformat-beautysh/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ aldoborrero ];
    };
