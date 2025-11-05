@@ -1,27 +1,57 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: add versionCheckHook
-Date: Wed, 05 Nov 2025 21:23:09 +0000
-Message-ID: <458726.rc2496222590@nixpkgs.nixlore.dev>
-In-Reply-To: <458726.rc2494523830@nixpkgs.nixlore.dev>
-References: <458726@nixpkgs.nixlore.dev> <458726.rc2494523830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openhmd: drop
+Date: Wed, 05 Nov 2025 21:23:18 +0000
+Message-ID: <458945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458726#discussion_r2496222590
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458945
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
-> @@ -218,12 +225,16 @@ llvmStdenv.mkDerivation (finalAttrs: {
-> [...]
->      description = "Column-oriented database management system";
->      license = licenses.asl20;
-> -    maintainers = with maintainers; [
-> -      thevar1able
-> -    ];
-> +    changelog = "https://github.com/ClickHouse/ClickHouse/blob/v${version}/CHANGELOG.md";
-> +
-> +    mainProgram = "clickhouse";
+openhmd is not maintained upstream
 
-There is also local, keeper-client and other utilities. I suggest to leave it as is, and not to override default launch behavior ClickHouse maintains.
+Fixes: #445575
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458945
+base-commit: fcfac9c6b84e965f4e2301f89a57583d6eee0fb1
