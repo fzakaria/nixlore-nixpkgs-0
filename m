@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.8.0 -> 5.8.1
-Date: Wed, 05 Nov 2025 20:53:56 +0000
-Message-ID: <458745.c3493376862@nixpkgs.nixlore.dev>
-In-Reply-To: <458745@nixpkgs.nixlore.dev>
-References: <458745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tageditor: 3.9.7 -> 3.9.8
+Date: Wed, 05 Nov 2025 20:54:40 +0000
+Message-ID: <458651.merged.1762376080@nixpkgs.nixlore.dev>
+In-Reply-To: <458651@nixpkgs.nixlore.dev>
+References: <458651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458745#issuecomment-3493376862
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458651
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@js6pak wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: js6pak is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: js6pak is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Merged into master as 766f4bd080ababe075b972a39fd7061beaa23135.
