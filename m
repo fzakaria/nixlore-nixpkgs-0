@@ -1,28 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-wanxiang: 13.1.9 -> 13.2.4
-Date: Wed, 05 Nov 2025 12:42:49 +0000
-Message-ID: <457699.c3491012436@nixpkgs.nixlore.dev>
-In-Reply-To: <457699@nixpkgs.nixlore.dev>
-References: <457699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jameica: 2.10.5 -> 2.12.0
+Date: Wed, 05 Nov 2025 12:45:17 +0000
+Message-ID: <457801.c3491021645@nixpkgs.nixlore.dev>
+In-Reply-To: <457801@nixpkgs.nixlore.dev>
+References: <457801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457699#issuecomment-3491012436
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457801#issuecomment-3491021645
+X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rc-zb wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: rc-zb is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
+@flokli the Dev now also tagged the commit. Should we change it to the Tag or keep it with the commit hash for this version?
+https://github.com/willuhn/jameica/releases/tag/2.12.0
