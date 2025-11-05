@@ -1,27 +1,31 @@
-From: "poeschel" <poeschel@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deye-dummycloud: init at c36009e
+Subject: [PATCH 007/100] rare-regex: add liberodark to maintainers
 Date: Wed, 05 Nov 2025 21:33:47 +0000
-Message-ID: <458603.rc2496257166@nixpkgs.nixlore.dev>
-In-Reply-To: <458603.rc2494666013@nixpkgs.nixlore.dev>
-References: <458603@nixpkgs.nixlore.dev> <458603.rc2494666013@nixpkgs.nixlore.dev>
+Message-ID: <458949.patch.18052753d631@nixpkgs.nixlore.dev>
+In-Reply-To: <458949@nixpkgs.nixlore.dev>
+References: <458949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458603#discussion_r2496257166
-X-GitHub-Login: poeschel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/18052753d631af3ca5aa670455d412816fbf039c
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deye-dummycloud/package.nix b/pkgs/by-name/de/deye-dummycloud/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "sha256-ARd2Vi305lErYAZ3FN+hXocHCHxC3gr6mbrPn032zxc=";
-> +  };
-> +  sourceRoot = "source/dummycloud";
-> +  npmDepsHash = "sha256-zN+iE9M12osr72z9Jvp80SdLeGahz7drvF+kx7914AE=";
-> +
-> +  patches = [ ./0001-packge.json-Remove-dev-dependencies-for-repoducible-.patch ];
-> +
-> +  buildInputs = [ nodejs ];
+---
+ pkgs/by-name/ra/rare-regex/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-It does indeed work without that. I removed it.
+diff --git a/pkgs/by-name/ra/rare-regex/package.nix b/pkgs/by-name/ra/rare-regex/package.nix
+index 64926044ed24..fa73b413b681 100644
+--- a/pkgs/by-name/ra/rare-regex/package.nix
++++ b/pkgs/by-name/ra/rare-regex/package.nix
+@@ -50,7 +50,7 @@ buildGoModule (finalAttrs: {
+   meta = {
+     description = "Fast text scanner/regex extractor and realtime summarizer";
+     homepage = "https://rare.zdyn.net";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ liberodark ];
+     changelog = "https://github.com/zix99/rare/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "rare";
