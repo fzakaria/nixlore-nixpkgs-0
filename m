@@ -1,56 +1,56 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.prompt-toolkit: build from github, add maintainer
-Date: Wed, 05 Nov 2025 19:14:55 +0000
-Message-ID: <458904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.prompt-toolkit: build from GitHub
+Date: Wed, 05 Nov 2025 19:14:56 +0000
+Message-ID: <458904.patch.430d7c65508c@nixpkgs.nixlore.dev>
+In-Reply-To: <458904@nixpkgs.nixlore.dev>
+References: <458904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458904/commits/430d7c65508c5609b3124d2eb2864adfdd2a5014
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. `fetchFromPypi -> fetchFromGitHub`
-2. Added self as maintainer
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/prompt-toolkit/default.nix       | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458904
-base-commit: 7fd0646827c270520354e7bac3ff1f06dff9b2a0
+diff --git a/pkgs/development/python-modules/prompt-toolkit/default.nix b/pkgs/development/python-modules/prompt-toolkit/default.nix
+index b88ff4b53bab..aa13eaaf7ac9 100644
+--- a/pkgs/development/python-modules/prompt-toolkit/default.nix
++++ b/pkgs/development/python-modules/prompt-toolkit/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   pytestCheckHook,
+   setuptools,
+   wcwidth,
+@@ -12,10 +12,11 @@ buildPythonPackage rec {
+   version = "3.0.52";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    pname = "prompt_toolkit";
+-    inherit version;
+-    hash = "sha256-KM3hkpKcjnMh3oXeHdvnNvE3UUiwLy4X7dhABCsb6FU=";
++  src = fetchFromGitHub {
++    owner = "prompt-toolkit";
++    repo = "python-prompt-toolkit";
++    tag = version;
++    hash = "sha256-ggCy7xTvOkjy6DgsO/rPNtQiAQ4FjsK4ShrvkIHioNQ=";
+   };
+ 
+   postPatch = ''
+@@ -47,7 +48,7 @@ buildPythonPackage rec {
+       with a nice interactive Python shell (called ptpython) built on top.
+     '';
+     homepage = "https://github.com/jonathanslenders/python-prompt-toolkit";
+-    changelog = "https://github.com/prompt-toolkit/python-prompt-toolkit/blob/${version}/CHANGELOG";
++    changelog = "https://github.com/prompt-toolkit/python-prompt-toolkit/releases/tag/${src.tag}";
+     license = licenses.bsd3;
+     maintainers = [ ];
+   };
