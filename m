@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.ly: adapt test to new user selection login
-Date: Wed, 05 Nov 2025 20:32:07 +0000
-Message-ID: <455191.c3493258683@nixpkgs.nixlore.dev>
-In-Reply-To: <455191@nixpkgs.nixlore.dev>
-References: <455191@nixpkgs.nixlore.dev>
+Subject: Re: systemd bootloop bug which could brick some devices
+Date: Wed, 05 Nov 2025 23:15:31 +0000
+Message-ID: <455398.c3494011481@nixpkgs.nixlore.dev>
+In-Reply-To: <455398@nixpkgs.nixlore.dev>
+References: <455398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455191#issuecomment-3493258683
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455398#issuecomment-3494011481
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol it seems it was not due to my changes https://github.com/NixOS/nixpkgs/pull/427541#issuecomment-3111046240
-
-edit: pushed a fix for that.
+This also has bitten me and it took me a while to find this. Would like to see this pinned but the other issues also look important...
