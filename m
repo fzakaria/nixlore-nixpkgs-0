@@ -1,63 +1,57 @@
-From: "7c6f434c" <7c6f434c@mail.ru>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreoffice: disable tests that break after global Noto fonts bump
-Date: Wed, 05 Nov 2025 11:04:28 +0000
-Message-ID: <458789.patch.e62c3f9317c2@nixpkgs.nixlore.dev>
-In-Reply-To: <458789@nixpkgs.nixlore.dev>
-References: <458789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rke2_1_34: init at 1.34.1+rke2r1
+Date: Wed, 05 Nov 2025 11:13:58 +0000
+Message-ID: <458790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458789/commits/e62c3f9317c22f3560d5bb660140c55b856113f1
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458790
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libreoffice/skip-broken-tests.patch       | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
+https://github.com/rancher/rke2/releases/tag/v1.34.1%2Brke2r1
 
-diff --git a/pkgs/applications/office/libreoffice/skip-broken-tests.patch b/pkgs/applications/office/libreoffice/skip-broken-tests.patch
-index 244935348161..fa66144a0cca 100644
---- a/pkgs/applications/office/libreoffice/skip-broken-tests.patch
-+++ b/pkgs/applications/office/libreoffice/skip-broken-tests.patch
-@@ -151,3 +151,40 @@ index e37df27fd817..937c12e8c4c5 100644
-      createSwDoc();
-      SwDoc* pDoc = getSwDoc();
-      IDocumentMarkAccess* pMarkAccess = pDoc->getIDocumentMarkAccess();
-+
-+--- a/sw/qa/extras/layout/layout4.cxx	2025-11-05 10:23:47.982125220 +0100
-++++ b/sw/qa/extras/layout/layout4.cxx	2025-11-05 10:24:21.813125756 +0100
-+@@ -1647,6 +1647,7 @@
-+ 
-+ CPPUNIT_TEST_FIXTURE(SwLayoutWriter4, TestTdf162314)
-+ {
-++    return ; // Missing glyphs in the system font version
-+     // Regression test for bidi portion line breaking where the portion layout ends with underflow,
-+     // but the bidi portion should not be truncated.
-+     createSwDoc("tdf162314.fodt");
-+--- a/vcl/qa/cppunit/pdfexport/pdfexport2.cxx	2025-11-05 10:25:25.693126767 +0100
-++++ b/vcl/qa/cppunit/pdfexport/pdfexport2.cxx	2025-11-05 10:27:38.216128865 +0100
-+@@ -5127,6 +5127,7 @@
-+ // tdf#134226 - Tests that shaping is not broken by invisible spans
-+ CPPUNIT_TEST_FIXTURE(PdfExportTest2, testTdf134226)
-+ {
-++    return ; // flaky layout test; depends on system font versions?
-+     saveAsPDF(u"tdf134226-shadda-in-hidden-span.fodt");
-+     std::unique_ptr<vcl::pdf::PDFiumDocument> pPdfDocument = parsePDFExport();
-+ 
-+@@ -5605,6 +5606,7 @@
-+ // tdf#151748 - Textboxes should validate kashida positions
-+ CPPUNIT_TEST_FIXTURE(PdfExportTest2, testTdf151748KashidaSpace)
-+ {
-++    return ; // flaky layout test; depends on the system font versions?
-+     saveAsPDF(u"tdf151748.fodt");
-+ 
-+     auto pPdfDocument = parsePDFExport();
-+@@ -5665,6 +5667,7 @@
-+ // tdf#163105 - Writer kashida justification should expand spaces
-+ CPPUNIT_TEST_FIXTURE(PdfExportTest2, testTdf163105SwKashidaSpaceExpansion)
-+ {
-++    return ; // flaky layout test; depends on the system font versions?
-+     saveAsPDF(u"tdf163105-kashida-spaces.fodt");
-+ 
-+     auto pPdfDocument = parsePDFExport();
+@zimbatm @stefan-bordei @phanirithvij
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458790
+base-commit: c52122680f06af82f891460afefc950251b03800
