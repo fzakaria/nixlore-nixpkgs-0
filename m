@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchcrepe: cleanup, add missing torchcodec dependency
-Date: Wed, 05 Nov 2025 23:14:18 +0000
-Message-ID: <458936.r3424912184@nixpkgs.nixlore.dev>
-In-Reply-To: <458936@nixpkgs.nixlore.dev>
-References: <458936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: add versionCheckHook
+Date: Wed, 05 Nov 2025 23:14:24 +0000
+Message-ID: <458726.c3494008754@nixpkgs.nixlore.dev>
+In-Reply-To: <458726@nixpkgs.nixlore.dev>
+References: <458726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458936#pullrequestreview-3424912184
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458726#issuecomment-3494008754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-torchcodec is not listed as a dependency? https://github.com/maxrmorrison/torchcrepe/blob/19e2ec3d494c0797a5ff2a11408ec5838fba6681/setup.py#L15
+@thevar1able wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: thevar1able is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thevar1able is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
