@@ -1,15 +1,17 @@
-From: "no1melman" <no1melman@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt6801: kernel build errors in 6.17.5
-Date: Wed, 05 Nov 2025 09:41:01 +0000
-Message-ID: <457272.c3490180849@nixpkgs.nixlore.dev>
-In-Reply-To: <457272@nixpkgs.nixlore.dev>
-References: <457272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] copyparty: init at 1.19.20
+Date: Wed, 05 Nov 2025 10:12:54 +0000
+Message-ID: <457402.r3421035680@nixpkgs.nixlore.dev>
+In-Reply-To: <457402@nixpkgs.nixlore.dev>
+References: <457402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457272#issuecomment-3490180849
-X-GitHub-Login: no1melman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457402#pullrequestreview-3421035680
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do you apply patches? I'm not experienced at all with that yet
+Approved.
+
+Reviewed-by: toast003 <toast003@users.noreply.github.com>
