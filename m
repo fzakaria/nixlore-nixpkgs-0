@@ -1,15 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_clickhouse:_25.9.4.58_=E2=86=92_25.10.1.3832,_c?= =?utf-8?q?lickhouse-lts:_25.8.10.7_=E2=86=92_25.8.11.66?=
-Date: Wed, 05 Nov 2025 10:56:31 +0000
-Message-ID: <458300.merged.1762340191@nixpkgs.nixlore.dev>
-In-Reply-To: <458300@nixpkgs.nixlore.dev>
-References: <458300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
+Date: Wed, 05 Nov 2025 10:59:33 +0000
+Message-ID: <458083.rc2493980203@nixpkgs.nixlore.dev>
+In-Reply-To: <458083.rc2493205049@nixpkgs.nixlore.dev>
+References: <458083@nixpkgs.nixlore.dev> <458083.rc2493205049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458300
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2493980203
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c52122680f06af82f891460afefc950251b03800.
+> diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
+> @@ -1,70 +1,262 @@
+> [...]
+> +  ''
+> +  + lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    # Linux: Install traditional layout
+> +    TUXGUITAR_DIR=$(ls -d target/tuxguitar-* | head -n 1)
+>      mkdir -p $out/bin
+> -    cp -r dist lib share $out/
+> -    cp tuxguitar.sh $out/bin/tuxguitar
+> +    cp -r $TUXGUITAR_DIR/dist $out/
+
+Hmm I tried something else and it launched for me. Please see my last force push.
