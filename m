@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma-language-server: 6.18.0 -> 6.19.0
-Date: Wed, 05 Nov 2025 21:14:15 +0000
-Message-ID: <458849.merged.1762377255@nixpkgs.nixlore.dev>
-In-Reply-To: <458849@nixpkgs.nixlore.dev>
-References: <458849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade-unstable: 3.2.8-unstable-2025-10-28 -> 3.2.8-unstable-2025-11-04
+Date: Wed, 05 Nov 2025 21:16:04 +0000
+Message-ID: <458924.merged.1762377364@nixpkgs.nixlore.dev>
+In-Reply-To: <458924@nixpkgs.nixlore.dev>
+References: <458924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458849
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458924
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f29276f5c1097bed5a8e74e6efa08c084b609e37.
+Merged into master as 5cd22d24ac224e6e8d82515f35cce10078c5a9ca.
