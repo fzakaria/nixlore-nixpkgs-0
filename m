@@ -1,19 +1,28 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ringracers: darwin support
-Date: Wed, 05 Nov 2025 21:05:14 +0000
-Message-ID: <458891.r3424406126@nixpkgs.nixlore.dev>
-In-Reply-To: <458891@nixpkgs.nixlore.dev>
-References: <458891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma-language-server: 6.18.0 -> 6.19.0
+Date: Wed, 05 Nov 2025 21:05:16 +0000
+Message-ID: <458849.c3493447263@nixpkgs.nixlore.dev>
+In-Reply-To: <458849@nixpkgs.nixlore.dev>
+References: <458849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458891#pullrequestreview-3424406126
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458849#issuecomment-3493447263
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@mmkaram wants to merge this PR.
 
-LGTM, thank you!!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mmkaram is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mmkaram is a maintainer of all touched packages.
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+:heavy_check_mark: Enabled Auto Merge (#306934)
