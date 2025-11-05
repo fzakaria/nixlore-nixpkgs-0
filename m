@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
-Date: Wed, 05 Nov 2025 00:47:09 +0000
-Message-ID: <458083.closed.1762303629@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 00:47:25 +0000
+Message-ID: <458083.reopened.1762303645@nixpkgs.nixlore.dev>
 In-Reply-To: <458083@nixpkgs.nixlore.dev>
 References: <458083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
