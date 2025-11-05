@@ -1,35 +1,88 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] writeTextFile: simplify meta.mainProgram
-Date: Wed, 05 Nov 2025 17:27:23 +0000
-Message-ID: <458888.patch.55f0cfdc928e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] writeTextFile: restructure with stdenvNoCC.mkDerivation
+Date: Wed, 05 Nov 2025 17:27:24 +0000
+Message-ID: <458888.patch.fc0e29b4a688@nixpkgs.nixlore.dev>
 In-Reply-To: <458888@nixpkgs.nixlore.dev>
 References: <458888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888/commits/55f0cfdc928ee4866cc44a44444433e4ed9d2243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888/commits/fc0e29b4a68867b6f56be8c03ba8d343361d5798
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/trivial-builders/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../trivial-builders/default.nix              | 41 +++++++++++--------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 813d9cadbe22..4102719a639b 100644
+index 4102719a639b..c1caa4eb1eda 100644
 --- a/pkgs/build-support/trivial-builders/default.nix
 +++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -135,9 +135,10 @@ rec {
+@@ -112,11 +112,13 @@ rec {
+       pos ? builtins.unsafeGetAttrPos "name" args,
+     }@args:
+ 
+-    runCommand name
++    stdenvNoCC.mkDerivation
+       (
++        finalAttrs:
+         {
+           inherit
+             pos
++            name
+             text
+             executable
+             checkPhase
+@@ -132,6 +134,25 @@ rec {
+             '';
+             destination;
+           passAsFile = [ "text" ] ++ derivationArgs.passAsFile or [ ];
++
++          buildCommand =
++            ''
++              target=$out$destination
++              mkdir -p "$(dirname "$target")"
++
++              if [ -e "$textPath" ]; then
++                mv "$textPath" "$target"
++              else
++                echo -n "$text" > "$target"
++              fi
++
++              if [ -n "$executable" ]; then
++                chmod +x "$target"
++              fi
++
++              eval "$checkPhase"
++            '';
++
            meta =
              let
                matches = builtins.match "/bin/([^/]+)" destination;
-+              isProgram = executable && matches != null;
-             in
--            lib.optionalAttrs (executable && matches != null) {
--              mainProgram = lib.head matches;
-+            {
-+              ${if isProgram then "mainProgram" else null} = lib.head matches;
-             }
-             // meta
-             // derivationArgs.meta or { };
+@@ -149,23 +170,7 @@ rec {
+           "meta"
+           "passthru"
+         ]
+-      )
+-      ''
+-        target=$out$destination
+-        mkdir -p "$(dirname "$target")"
+-
+-        if [ -e "$textPath" ]; then
+-          mv "$textPath" "$target"
+-        else
+-          echo -n "$text" > "$target"
+-        fi
+-
+-        if [ -n "$executable" ]; then
+-          chmod +x "$target"
+-        fi
+-
+-        eval "$checkPhase"
+-      '';
++      );
+ 
+   # See doc/build-helpers/trivial-build-helpers.chapter.md
+   # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-text-writing
