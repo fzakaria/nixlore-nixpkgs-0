@@ -1,15 +1,15 @@
-From: "ysomad" <ysomad@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] throne: init at 1.0.8-unstable-2025-10-29 (renamed from nekoray); nixos/throne: rename from nekoray
-Date: Tue, 04 Nov 2025 09:07:03 +0000
-Message-ID: <430949.c3484748590@nixpkgs.nixlore.dev>
-In-Reply-To: <430949@nixpkgs.nixlore.dev>
-References: <430949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.basswood-av: drop
+Date: Wed, 05 Nov 2025 04:42:16 +0000
+Message-ID: <430780.c3489291339@nixpkgs.nixlore.dev>
+In-Reply-To: <430780@nixpkgs.nixlore.dev>
+References: <430780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430949#issuecomment-3484748590
-X-GitHub-Login: ysomad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430780#issuecomment-3489291339
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any updates?
+python3Packages.av was updated to 15.1.0 on master
