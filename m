@@ -1,30 +1,29 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cuda_compat: failed to build after nixpkgs update
-Date: Wed, 05 Nov 2025 17:29:18 +0000
-Message-ID: <458799.c3492482859@nixpkgs.nixlore.dev>
-In-Reply-To: <458799@nixpkgs.nixlore.dev>
-References: <458799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
+Date: Wed, 05 Nov 2025 17:30:42 +0000
+Message-ID: <458604.rc2495501136@nixpkgs.nixlore.dev>
+In-Reply-To: <458604.rc2494584079@nixpkgs.nixlore.dev>
+References: <458604@nixpkgs.nixlore.dev> <458604.rc2494584079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458799#issuecomment-3492482859
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604#discussion_r2495501136
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```shell
-❯  nix why-depends --derivation /nix/store/bxihrchlgg79bmjv0y2z00lfnnba35ad-nixos-system-Nix-graphical-workstation-25.11.20251105.dirty.drv^* /nix/store/rzybfrchp622im3gw4vyln8wnzjcy9sa-cuda12.8-cuda_compat-12.8.39468522.drv^*
-/nix/store/bxihrchlgg79bmjv0y2z00lfnnba35ad-nixos-system-Nix-graphical-workstation-25.11.20251105.dirty.drv
-└───/nix/store/k31i2p0v160r3hcxm2fky4jjaib94zgl-system-path.drv
-    └───/nix/store/mhnc09jll0jymmafkm5iz2hfsw6prpxc-nvtop-3.2.0.drv
-        └───/nix/store/nv3vyllw1r739y36x6iyixkym1m2x1wb-cuda-merged-12.8.drv
-            └───/nix/store/d6dm4jb42wanjkw0k2gblafp40w0nc46-cuda12.8-cuda_cudart-12.8.90.drv
-                └───/nix/store/rzybfrchp622im3gw4vyln8wnzjcy9sa-cuda12.8-cuda_compat-12.8.39468522.drv
-```
-At first, it pointed to ollama. After disabling it, now it's points to nvtop.
-I'm sorry for slowness and for returning mostly useless info, I feel like i'm bashing against the wall whole day :/
+> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
+> @@ -0,0 +1,129 @@
+> [...]
+> +    )
+> +  } else {
+> +    await github.rest.pulls.requestReviewers({
+> +      ...context.repo,
+> +      pull_number,
+> +      reviewers,
+> +    })
+> +  }
 
-cuda-rt.drv
-```nix
-Derive([("out","/nix/store/8ghj4121a34kj9wlk7l650qidpdf4drw-cuda12.8-cuda_cudart-12.8.90","","")],[("/nix/store/2g97wg03fpfn0ws4khbpsn13ba1kg3im-cuda_cudart-12.8.90-source.drv",["out"]),("/nix/store/6kln5jc2vrflzhqjik73bq8d1bi351hj-bash-5.3p3.drv",["out"]),("/nix/store/8ppw14a504chxsas935a7lda8bj61ra0-stdenv-linux.drv",["out"]),("/nix/store/ch0iixvhmwcnjfn4x30x2z086dx809vk-auto-add-cuda-compat-runpath-hook.drv",["out"]),("/nix/store/csn2adchl5yyh8kiy4mcaf3bb490zh7n-gcc-14.3.0.drv",["lib"]),("/nix/store/j47yqdf7fm8y9x3j6ydg7xjz9hf61ryk-auto-patchelf-hook.drv",["out"]),("/nix/store/rzybfrchp622im3gw4vyln8wnzjcy9sa-cuda12.8-cuda_compat-12.8.39468522.drv",["out"]),("/nix/store/vrh1naccl3kc07flbzzgndvrhw6kbhh2-cuda12.8-cuda_cccl-12.8.90.drv",["out"]),("/nix/store/xqikspfipck04bx7645gsyg46665nnn3-mark-for-cudatoolkit-root-hook.drv",["out"]),("/nix/store/z4bgpmhcnzjnfqfpyrfzlcggyrlrv65a-auto-add-driver-runpath-hook.drv",["out"])],["/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh","/nix/store/rd3j6arqyx228zk1ds4gn5c48q1g536h-buildRedistHook.bash","/nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh"],"x86_64-linux","/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash",["-e","/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh","/nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh"],[("__json","{\"allowFHSReferences\":false,\"appendRunpaths\":[\"$ORIGIN\"],\"buildInputs\":[\"/nix/store/z7a34j3xnp66rpddayyxrxwsahxccbip-gcc-14.3.0-lib\"],\"builder\":\"/nix/store/ciarnmsx8lvsrmdbjddpmx0pqjrm8imb-bash-5.3p3/bin/bash\",\"cmakeFlags\":[],\"configureFlags\":[],\"cudaMajorMinorVersion\":\"12.8\",\"cudaMajorVersion\":\"12\",\"depsBuildBuild\":[],\"depsBuildBuildPropagated\":[],\"depsBuildTarget\":[],\"depsBuildTargetPropagated\":[],\"depsHostHost\":[],\"depsHostHostPropagated\":[],\"depsTargetTarget\":[],\"depsTargetTargetPropagated\":[],\"doCheck\":false,\"doInstallCheck\":true,\"dontBuild\":true,\"env\":{},\"installPhase\":\"runHook preInstall\\nmkdir -p \\\"$out\\\"\\nnixLog \\\"moving tree to output out\\\"\\nmv * \\\"$out\\\"\\n\\nrunHook postInstall\\n\",\"mesonFlags\":[],\"name\":\"cuda12.8-cuda_cudart-12.8.90\",\"nativeBuildInputs\":[\"/nix/store/rd3j6arqyx228zk1ds4gn5c48q1g536h-buildRedistHook.bash\",\"/nix/store/fp0h0aq7qcjfqsy258ha9fdb3h8alkg4-auto-patchelf-hook\",\"/nix/store/58yxkq9cxy0r5zbbv0g6hzk31filvrj1-auto-add-driver-runpath-hook\",\"/nix/store/cf1igmhra5p798azjwv4dxnga3w13k02-mark-for-cudatoolkit-root-hook\",\"/nix/store/4zya584dfp321hgi5d0yp82ab232wadn-auto-add-cuda-compat-runpath-hook\"],\"outputBin\":\"out\",\"outputChecks\":{\"out\":{\"disallowedRequisites\":[\"/nix/store/nx3zrq28qgajxyg50rk1xa0vph8ns71f-cuda12.8-cuda_nvcc-12.8.93\"]}},\"outputDev\":\"out\",\"outputDoc\":\"out\",\"outputInclude\":\"out\",\"outputLib\":\"out\",\"outputOut\":\"out\",\"outputPython\":\"out\",\"outputSamples\":\"out\",\"outputStatic\":\"out\",\"outputStubs\":\"out\",\"outputs\":[\"out\"],\"patches\":[],\"pname\":\"cuda_cudart\",\"postInstall\":\"pushd \\\"${!outputStubs:?}/lib/stubs\\\" >/dev/null\\nif [[ -f libcuda.so && ! -f libcuda.so.1 ]]; then\\n  nixLog \\\"creating versioned symlink for libcuda.so stub\\\"\\n  ln -srv libcuda.so libcuda.so.1\\nfi\\npopd >/dev/null\\n\",\"postPatch\":\"local path=\\\"\\\"\\nwhile IFS= read -r -d $'\\\\0' path; do\\n  nixLog \\\"patching $path\\\"\\n  sed -i \\\\\\n    -e \\\"s|^cudaroot\\\\s*=.*\\\\$||\\\" \\\\\\n    -e \\\"s|^Libs\\\\s*:\\\\(.*\\\\)\\\\$|Libs: \\\\1 -Wl,-rpath,/run/opengl-driver/lib|\\\" \\\\\\n    \\\"$path\\\"\\ndone < <(find -iname 'cudart-*.pc' -print0)\\nunset -v path\\nlocal path=\\\"\\\"\\nwhile IFS= read -r -d $'\\\\0' path; do\\n  nixLog \\\"patching $path\\\"\\n  sed -i \\\\\\n    -e \\\"s|^cudaroot\\\\s*=.*\\\\$||\\\" \\\\\\n    -e \\\"s|^libdir\\\\s*=.*/lib\\\\$|libdir=${!outputStubs:?}/lib/stubs|\\\" \\\\\\n    -e \\\"s|^Libs\\\\s*:\\\\(.*\\\\)\\\\$|Libs: \\\\1 -Wl,-rpath,/run/opengl-driver/lib|\\\" \\\\\\n    \\\"$path\\\"\\ndone < <(find -iname 'cuda-*.pc' -print0)\\nunset -v path\\n\",\"propagatedBuildInputs\":[\"/nix/store/03372430dmi7rx8dv4i9wym0mh20mx3s-cuda12.8-cuda_cccl-12.8.90\",\"/nix/store/6lnv84qhzjsdyiqli7wdw5a6v5fl108d-cuda12.8-cuda_compat-12.8.39468522\"],\"propagatedBuildOutputs\":[],\"propagatedNativeBuildInputs\":[],\"src\":\"/nix/store/7zv9wvyr77dzbxjs2swpna1zjwpjrj3d-cuda_cudart-12.8.90-source\",\"stdenv\":\"/nix/store/jsj1sql9id9c10sxmg7rvq3pj0f1l19b-stdenv-linux\",\"strictDeps\":true,\"system\":\"x86_64-linux\",\"version\":\"12.8.90\"}"),("out","/nix/store/8ghj4121a34kj9wlk7l650qidpdf4drw-cuda12.8-cuda_cudart-12.8.90")])
-```
+Ah, I didn't remember correctly, I guess. I thought this was about the collaborator check, which we added later on.
+
+I'm still tempted to try it again, because we have a lot more experience with GitHub's API now and because the javascript tooling has much better test-ability. So I'm actually keen on finding another example of this and debugging it some more.
