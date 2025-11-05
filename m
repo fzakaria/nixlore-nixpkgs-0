@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lwc: add liberodark to maintainers
-Date: Wed, 05 Nov 2025 09:23:18 +0000
-Message-ID: <458423.merged.1762334598@nixpkgs.nixlore.dev>
-In-Reply-To: <458423@nixpkgs.nixlore.dev>
-References: <458423@nixpkgs.nixlore.dev>
+Subject: Re: woeusb-ng: not starting
+Date: Wed, 05 Nov 2025 09:28:32 +0000
+Message-ID: <458524.c3490133781@nixpkgs.nixlore.dev>
+In-Reply-To: <458524@nixpkgs.nixlore.dev>
+References: <458524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458423
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458524#issuecomment-3490133781
+X-GitHub-Login: mhkarimi1383
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ffbb4b72658a115e4ad854152425fab3d1e4288.
+Is there any alternatives to this when we want to mark this as deprecated
