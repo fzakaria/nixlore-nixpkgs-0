@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/treefmt: disable biome for now
-Date: Wed, 05 Nov 2025 00:40:17 +0000
-Message-ID: <458660.merged.1762303217@nixpkgs.nixlore.dev>
-In-Reply-To: <458660@nixpkgs.nixlore.dev>
-References: <458660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: specify default-user-shell
+Date: Wed, 05 Nov 2025 00:42:52 +0000
+Message-ID: <458591.c3488587422@nixpkgs.nixlore.dev>
+In-Reply-To: <458591@nixpkgs.nixlore.dev>
+References: <458591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458660
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458591#issuecomment-3488587422
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 139de9c2cb757650424fe8aa2a980eaa93a9e733.
+@mdaniels5757 Looks like it's [still broken](https://github.com/NixOS/nixpkgs/actions/runs/19087378984/job/54530614537?pr=458591) 😕
