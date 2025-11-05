@@ -1,30 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.markitdown: relax dependency on magika
-Date: Wed, 05 Nov 2025 22:50:35 +0000
-Message-ID: <458927.c3493939585@nixpkgs.nixlore.dev>
-In-Reply-To: <458927@nixpkgs.nixlore.dev>
-References: <458927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gymnasium: 1.2.1 -> 1.2.2
+Date: Wed, 05 Nov 2025 22:51:51 +0000
+Message-ID: <458584.r3424843589@nixpkgs.nixlore.dev>
+In-Reply-To: <458584@nixpkgs.nixlore.dev>
+References: <458584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458927#issuecomment-3493939585
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458584#pullrequestreview-3424843589
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 458927`
-Commit: `72f6705f494dd6cb5a90b14d53e5896da27ca452`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
