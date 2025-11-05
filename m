@@ -1,13 +1,13 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
-Date: Wed, 05 Nov 2025 13:13:04 +0000
-Message-ID: <457803.rc2494425273@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 13:16:18 +0000
+Message-ID: <457803.rc2494439053@nixpkgs.nixlore.dev>
 In-Reply-To: <457803.rc2494350551@nixpkgs.nixlore.dev>
 References: <457803@nixpkgs.nixlore.dev> <457803.rc2494350551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803#discussion_r2494425273
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803#discussion_r2494439053
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +  disallowedRequisites = [ (lib.getBin cuda_nvcc) ];
 
-shouldn't it be `!cudaSupport` ?
+@matdibu no, the irony is that evaluating `disallowedRequisites` without wegank's fix would require `allowUnfree`
