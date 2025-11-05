@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
-Date: Wed, 05 Nov 2025 11:57:05 +0000
-Message-ID: <458083.rc2494154179@nixpkgs.nixlore.dev>
-In-Reply-To: <458083.rc2493196689@nixpkgs.nixlore.dev>
-References: <458083@nixpkgs.nixlore.dev> <458083.rc2493196689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.XLConnect: fix build
+Date: Wed, 05 Nov 2025 12:05:08 +0000
+Message-ID: <458515.c3490840571@nixpkgs.nixlore.dev>
+In-Reply-To: <458515@nixpkgs.nixlore.dev>
+References: <458515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2494154179
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458515#issuecomment-3490840571
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
-> @@ -1,70 +1,262 @@
-> [...]
->    };
->  
-> +  patches = [
-> +    ./fix-lv2-include.patch
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    ./fix-audiounit-makefile.patch
-> +  ];
-
-Upstream also should be glad that someone is distributing their software on a distribution that's not homebrew and thus make their software more portable.
+Thanks for the review @Kupac !
