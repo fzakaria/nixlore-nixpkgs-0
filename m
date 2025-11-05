@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] luau: 0.695 -> 0.698
-Date: Wed, 05 Nov 2025 21:34:14 +0000
-Message-ID: <458949.patch.03e4df2b20d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.sagemaker-core: 1.0.61 -> 1.0.62
+Date: Wed, 05 Nov 2025 21:34:15 +0000
+Message-ID: <458949.patch.a00cf09447f2@nixpkgs.nixlore.dev>
 In-Reply-To: <458949@nixpkgs.nixlore.dev>
 References: <458949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/03e4df2b20d497cacf758ad404318fee120b43b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/a00cf09447f2465c54831d8dc3cf7d7a2249cebb
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/luau/package.nix | 4 ++--
+ pkgs/development/python-modules/sagemaker-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lu/luau/package.nix b/pkgs/by-name/lu/luau/package.nix
-index 64cfe16c4a20..987c86616ac5 100644
---- a/pkgs/by-name/lu/luau/package.nix
-+++ b/pkgs/by-name/lu/luau/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/sagemaker-core/default.nix b/pkgs/development/python-modules/sagemaker-core/default.nix
+index b7c084fcd143..2b40a66c31bc 100644
+--- a/pkgs/development/python-modules/sagemaker-core/default.nix
++++ b/pkgs/development/python-modules/sagemaker-core/default.nix
+@@ -28,14 +28,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luau";
--  version = "0.695";
-+  version = "0.698";
+ buildPythonPackage rec {
+   pname = "sagemaker-core";
+-  version = "1.0.61";
++  version = "1.0.62";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "luau-lang";
-     repo = "luau";
-     tag = finalAttrs.version;
--    hash = "sha256-7ByLeKSUvaKVGJUwDb1tkxfScw8B9K6abTNk0gD2CqI=";
-+    hash = "sha256-OfOBbO1FHLEvqeCo8cojVpMPZl6pjWF5z+BL2uffwIU=";
+     owner = "aws";
+     repo = "sagemaker-core";
+     tag = "v${version}";
+-    hash = "sha256-RTobN/YZm9YC/wFw1990ZHm8XUqO54LYFG4H++qqSxI=";
++    hash = "sha256-1fFgR7BeMmt3SYYiHQ3yR2pK1eTKtosH3vTwna9mOCs=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   build-system = [
