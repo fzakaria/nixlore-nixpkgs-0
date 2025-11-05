@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-debug-toolbar: 6.0.0 -> 6.1.0
-Date: Wed, 05 Nov 2025 09:06:02 +0000
-Message-ID: <458766.patch.fc47b35d0525@nixpkgs.nixlore.dev>
-In-Reply-To: <458766@nixpkgs.nixlore.dev>
-References: <458766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-10-29 -> 0-unstable-2025-11-04
+Date: Wed, 05 Nov 2025 09:06:34 +0000
+Message-ID: <458676.r3420687346@nixpkgs.nixlore.dev>
+In-Reply-To: <458676@nixpkgs.nixlore.dev>
+References: <458676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458766/commits/fc47b35d0525380cc8d6ccc2f18a47f44c6f4c2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458676#pullrequestreview-3420687346
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-debug-toolbar/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/django-debug-toolbar/default.nix b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-index 84c68dda3a03..d8e2c79568b7 100644
---- a/pkgs/development/python-modules/django-debug-toolbar/default.nix
-+++ b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-debug-toolbar";
--  version = "6.0.0";
-+  version = "6.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "jazzband";
-     repo = "django-debug-toolbar";
-     tag = version;
--    hash = "sha256-ZNevSqEpTdk0cZeMzOpbtatEiV9SAsVUlRb9YddcAGY=";
-+    hash = "sha256-gDBir6xf4BBo3KwfVGEUo+Ve5vsmuB12cQqy9sdXSUg=";
-   };
- 
-   postPatch = ''
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458676`
+Commit: `ffa2fa10c7e8e0677d8a3b67efa3e8e26fb72a5f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
