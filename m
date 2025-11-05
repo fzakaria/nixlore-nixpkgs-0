@@ -1,59 +1,59 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/31] lxqt.xdg-desktop-portal-lxqt: 1.2.0 -> 1.3.0
-Date: Wed, 05 Nov 2025 22:43:39 +0000
-Message-ID: <458971.patch.c39bc84a3081@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/31] lxqt.screengrab: 3.0.0 -> 3.1.0
+Date: Wed, 05 Nov 2025 22:43:40 +0000
+Message-ID: <458971.patch.ed676ede30ed@nixpkgs.nixlore.dev>
 In-Reply-To: <458971@nixpkgs.nixlore.dev>
 References: <458971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458971/commits/c39bc84a30811d30aa56bc771d695383519ed7bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458971/commits/ed676ede30ed91f43c44cfcb6ee46e01f5a9819b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/xdg-desktop-portal-lxqt/compare/1.2.0...1.3.0
+Diff: https://github.com/lxqt/screengrab/compare/3.0.0...3.1.0
 ---
- .../lxqt/xdg-desktop-portal-lxqt/default.nix      | 15 ++-------------
+ pkgs/desktops/lxqt/screengrab/default.nix | 15 ++-------------
  1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix b/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
-index 2836344f6ddc..9a45f570dbf7 100644
---- a/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
-+++ b/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
+diff --git a/pkgs/desktops/lxqt/screengrab/default.nix b/pkgs/desktops/lxqt/screengrab/default.nix
+index e93d0afce933..292985ceb2db 100644
+--- a/pkgs/desktops/lxqt/screengrab/default.nix
++++ b/pkgs/desktops/lxqt/screengrab/default.nix
 @@ -2,7 +2,6 @@
    lib,
    stdenv,
    fetchFromGitHub,
 -  fetchpatch,
    cmake,
-   kwindowsystem,
-   libexif,
-@@ -17,25 +16,15 @@
+   autoPatchelfHook,
+   gitUpdater,
+@@ -23,25 +22,15 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal-lxqt";
--  version = "1.2.0";
-+  version = "1.3.0";
+   pname = "screengrab";
+-  version = "3.0.0";
++  version = "3.1.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "xdg-desktop-portal-lxqt";
+     repo = "screengrab";
      tag = finalAttrs.version;
--    hash = "sha256-y3VqDuFagKcG8O5m5qjRGtlUZXfIXV0tclvZLChhWkg=";
-+    hash = "sha256-DNlvqZzTzZURuHTURBUXaLvMKy2HxVpgI9JwJq6A5Sw=";
+-    hash = "sha256-6cGj3Ijv4DsAdJjcHKUg5et+yYc5miIHHZOTD2D9ASk=";
++    hash = "sha256-LORWv3qLgQF2feKodOg72g5DCfWZvB8vi0bw9jbr+tQ=";
    };
  
 -  patches = [
--    # fix build against Qt >= 6.10 (https://github.com/lxqt/xdg-desktop-portal-lxqt/pull/50)
--    # TODO: drop when upgrading beyond version 1.2.0
+-    # fix build against Qt >= 6.10 (https://github.com/lxqt/screengrab/pull/434)
+-    # TODO: drop when upgrading beyond version 3.0.0
 -    (fetchpatch {
 -      name = "cmake-fix-build-with-Qt-6.10.patch";
--      url = "https://github.com/lxqt/xdg-desktop-portal-lxqt/commit/15fae3c57a8e8149ef19a8c919f5728016390e3f.patch";
--      hash = "sha256-oReYMEr+tBDHtnFDZahBwTtzgtL/BABZO64yob9tem4=";
+-      url = "https://github.com/lxqt/screengrab/commit/1621ef5df9461cdd1dcef3faee36e9419f1ca08c.patch";
+-      hash = "sha256-+rpCDLnHmgy/1PME3QaN+978W+jR6PDmiZ/5hAx8Djg=";
 -    })
 -  ];
 -
    nativeBuildInputs = [
      cmake
-     wrapQtAppsHook
+     lxqt-build-tools
