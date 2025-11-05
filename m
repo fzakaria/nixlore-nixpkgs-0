@@ -2,14 +2,14 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.librehardwaremonitor-api: 1.4.0 -> 1.5.0
 Date: Wed, 05 Nov 2025 01:04:17 +0000
-Message-ID: <458663.c3488637786@nixpkgs.nixlore.dev>
+Message-ID: <458663.closed.1762304657@nixpkgs.nixlore.dev>
 In-Reply-To: <458663@nixpkgs.nixlore.dev>
 References: <458663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458663#issuecomment-3488637786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458663
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-included in #457380
+Closed without merging.
