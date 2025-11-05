@@ -1,15 +1,18 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv.composeAndroidPackages: fix eval when minor versions are specified
-Date: Wed, 05 Nov 2025 01:57:29 +0000
-Message-ID: <458654.merged.1762307849@nixpkgs.nixlore.dev>
-In-Reply-To: <458654@nixpkgs.nixlore.dev>
-References: <458654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.21 -> 2025.21.1
+Date: Wed, 05 Nov 2025 02:01:51 +0000
+Message-ID: <458682.c3488803205@nixpkgs.nixlore.dev>
+In-Reply-To: <458682@nixpkgs.nixlore.dev>
+References: <458682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458654
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458682#issuecomment-3488803205
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0b872bd4064e679d16353942584f76d02dcf8fb.
+
+nix-build was successful! Marking this PR as ready for review.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/19088486703)
