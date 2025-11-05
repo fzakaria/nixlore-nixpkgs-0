@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] q: 0.19.9 -> 0.19.10
-Date: Wed, 05 Nov 2025 02:16:11 +0000
-Message-ID: <458689.patch.42d3f3c1a4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <458689@nixpkgs.nixlore.dev>
-References: <458689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lsp-plugins: add build options
+Date: Wed, 05 Nov 2025 02:22:41 +0000
+Message-ID: <458690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458689/commits/42d3f3c1a4e6759f3f201a8c146b89f2cf1174ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458690
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/q/q/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Exposes `SUB_FEATURES`make flag in a set of boolean options.
 
-diff --git a/pkgs/by-name/q/q/package.nix b/pkgs/by-name/q/q/package.nix
-index cc1c1e92ace8..31748a51c2ee 100644
---- a/pkgs/by-name/q/q/package.nix
-+++ b/pkgs/by-name/q/q/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "q";
--  version = "0.19.9";
-+  version = "0.19.10";
- 
-   src = fetchFromGitHub {
-     owner = "natesales";
-     repo = "q";
-     tag = "v${version}";
--    hash = "sha256-QYSy2RaEWNkitehsmcfGYTCvpHtu1aVRuwBVNMjOHZ0=";
-+    hash = "sha256-bP4aFoGv7VlzCXkMYzDHp3VzgA3MpqugmNE3Vyta4iM=";
-   };
- 
--  vendorHash = "sha256-g5ZrzkPqkvoz0Q0ERXYlNk7lDf+6V27yKa+5NLVZHCI=";
-+  vendorHash = "sha256-4W0lS7qh3CCSbAtohc/1EbwdiO75tELTp1aBMyPeh/o=";
- 
-   ldflags = [
-     "-s"
+Does this seem excessive? Maybe it would be better just add a meta option (`subFeatures`)?
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458690
+base-commit: c81871f789d41b4627e77eb5c7a4bc9fa6f4e069
