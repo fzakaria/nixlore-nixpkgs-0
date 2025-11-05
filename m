@@ -1,78 +1,55 @@
-From: "Christoph Jabs" <contact@christophjabs.info>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.clingo: init at 5.8.0
-Date: Wed, 05 Nov 2025 10:27:45 +0000
-Message-ID: <458780.patch.2144661f06c7@nixpkgs.nixlore.dev>
-In-Reply-To: <458780@nixpkgs.nixlore.dev>
-References: <458780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i18next-cli: init at 1.20.4
+Date: Wed, 05 Nov 2025 10:27:54 +0000
+Message-ID: <458781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458780/commits/2144661f06c794057adeb6a1d516b07f1791c1bc
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458781
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clingo/package.nix | 23 ++++++++++++++++++++++-
- pkgs/top-level/python-packages.nix |  7 +++++++
- 2 files changed, 29 insertions(+), 1 deletion(-)
+New package for https://github.com/i18next/i18next-cli, a unified, high-performance i18next CLI.
 
-diff --git a/pkgs/by-name/cl/clingo/package.nix b/pkgs/by-name/cl/clingo/package.nix
-index 28474d20c47f..af8d7f3372c8 100644
---- a/pkgs/by-name/cl/clingo/package.nix
-+++ b/pkgs/by-name/cl/clingo/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  withPython ? false,
-+  python ? null,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -18,7 +20,26 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  cmakeFlags = [ "-DCLINGO_BUILD_WITH_PYTHON=OFF" ];
-+  cmakeFlags =
-+    if withPython then
-+      [
-+        "-DCLINGO_BUILD_WITH_PYTHON=ON"
-+        "-DPYTHON_EXECUTABLE=${lib.getExe python.pythonOnBuildForHost}"
-+      ]
-+    else
-+      [ "-DCLINGO_BUILD_WITH_PYTHON=OFF" ];
-+
-+  propagatedBuildInputs = lib.optionals withPython (
-+    with python.pkgs;
-+    [
-+      python
-+      cffi
-+    ]
-+  );
-+
-+  pythonImportsCheck = [
-+    "clingo"
-+  ];
- 
-   meta = {
-     description = "ASP system to ground and solve logic programs";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f22805eed7cc..cf71f63dfc80 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2717,6 +2717,13 @@ self: super: with self; {
- 
-   clikit = callPackage ../development/python-modules/clikit { };
- 
-+  clingo = toPythonModule (
-+    pkgs.clingo.override {
-+      inherit python;
-+      withPython = true;
-+    }
-+  );
-+
-   clint = callPackage ../development/python-modules/clint { };
- 
-   clintermission = callPackage ../development/python-modules/clintermission { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458781
+base-commit: 9aced175e9cc44332f28e6a9f355ef168be8ba66
