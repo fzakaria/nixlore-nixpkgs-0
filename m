@@ -1,64 +1,39 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "botnk" <github-botnk@korz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodi: 21.2 -> 21.3
+Subject: [PATCH 1/1] shader-slang: 2025.21 -> 2025.21.1
 Date: Wed, 05 Nov 2025 01:43:41 +0000
-Message-ID: <458681.patch.fd752c0e9575@nixpkgs.nixlore.dev>
-In-Reply-To: <458681@nixpkgs.nixlore.dev>
-References: <458681@nixpkgs.nixlore.dev>
+Message-ID: <458682.patch.ee1aa6f556f4@nixpkgs.nixlore.dev>
+In-Reply-To: <458682@nixpkgs.nixlore.dev>
+References: <458682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458681/commits/fd752c0e957521eb59e77710d3bf659a1769d609
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458682/commits/ee1aa6f556f431800eb145b20e902a840c8c79b5
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/shader-slang/slang/releases/tag/v2025.21.1
 ---
- pkgs/applications/video/kodi/unwrapped.nix | 20 ++------------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+ pkgs/by-name/sh/shader-slang/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index 22719bf31bb4..6d1275a055f3 100644
---- a/pkgs/applications/video/kodi/unwrapped.nix
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -3,7 +3,6 @@
-   lib,
-   fetchFromGitHub,
-   fetchzip,
--  fetchpatch,
-   autoconf,
-   automake,
-   libtool,
-@@ -245,31 +244,16 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "kodi";
--    version = "21.2";
-+    version = "21.3";
-     kodiReleaseName = "Omega";
+diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
+index 4f509f8a22e8..368c9ae48397 100644
+--- a/pkgs/by-name/sh/shader-slang/package.nix
++++ b/pkgs/by-name/sh/shader-slang/package.nix
+@@ -20,13 +20,13 @@
  
-     src = fetchFromGitHub {
-       owner = "xbmc";
-       repo = "xbmc";
-       rev = "${finalAttrs.version}-${finalAttrs.kodiReleaseName}";
--      hash = "sha256-RdTJcq6FPerQx05dU3r8iyaorT4L7162hg5RdywsA88=";
-+      hash = "sha256-36wBAqGEDCRZ4t1ygTg03Pyk7Gg9quUTUGD3SBp6nCk=";
-     };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shader-slang";
+-  version = "2025.21";
++  version = "2025.21.1";
  
--    patches = [
--      # Backport to fix build with Pipewire 1.4
--      # FIXME: remove in the next update
--      (fetchpatch {
--        url = "https://github.com/xbmc/xbmc/commit/269053ebbfd3cc4a3156a511f54ab7f08a09a730.patch";
--        hash = "sha256-JzzrMJvAufrxTxtWnzknUS9JLJEed+qdtVnIYYe9LCw=";
--      })
--      # Backport to fix build with cURL 8.16
--      # FIXME: remove in the next update
--      (fetchpatch {
--        url = "https://github.com/xbmc/xbmc/commit/957b4faa0b765bc91e64c6d33f07e853decae0d0.patch";
--        hash = "sha256-zsqcZSjsApcgs/oEdFFlcwldGCVZxCsDG02ogs+q2uw=";
--      })
--    ];
--
-     # make  derivations declared in the let binding available here, so
-     # they can be overridden
-     inherit
+   src = fetchFromGitHub {
+     owner = "shader-slang";
+     repo = "slang";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BObV2Yj84i2AE9L929yRjz68nxzGKDNUcFLySjVpc1U=";
++    hash = "sha256-Z6nTgVQaXFKmFeTZTltrlv46IdptwaOssh0PQIBUv+U=";
+     fetchSubmodules = true;
+   };
+ 
