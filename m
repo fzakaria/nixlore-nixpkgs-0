@@ -1,15 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxguitar: 1.6.6 -> 2.0.1
-Date: Wed, 05 Nov 2025 08:02:56 +0000
-Message-ID: <457896.c3489832836@nixpkgs.nixlore.dev>
-In-Reply-To: <457896@nixpkgs.nixlore.dev>
-References: <457896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] nextcloudPackages: update
+Date: Wed, 05 Nov 2025 08:16:34 +0000
+Message-ID: <457851.c3489876395@nixpkgs.nixlore.dev>
+In-Reply-To: <457851@nixpkgs.nixlore.dev>
+References: <457851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457896#issuecomment-3489832836
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457851#issuecomment-3489876395
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/458083
+@ma27 can you merge?
