@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci: unbreak
-Date: Wed, 05 Nov 2025 00:24:52 +0000
-Message-ID: <458647.rc2492399879@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 00:26:45 +0000
+Message-ID: <458647.rc2492402251@nixpkgs.nixlore.dev>
 In-Reply-To: <458647.rc2492383487@nixpkgs.nixlore.dev>
 References: <458647@nixpkgs.nixlore.dev> <458647.rc2492383487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458647#discussion_r2492399879
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458647#discussion_r2492402251
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +        name = "unbreak-ci-20251104";
 > +        patches = [ ./treefmt-nix-biome-fix.patch ];
 
-That patch did not exist at the time I committed mine :)
+> patches referencing open pull requests will change when the PR is updated
 
-It's quite plausible that daniel-fahey chooses to amend to address the comment about not using an eval-time fetcher. I therefore should not fetch the patch because "patches referencing open pull requests will change when the PR is updated and code forges (such as GitHub) usually garbage collect commits that are no longer reachable due to rebases/amends."
+Yep, that's why I linked the _commit_ patch not the _PR_ patch 😉 
+
+> GitHub usually garbage collect commits that are no longer reachable due to rebases/amends
+
+I haven't observed that in practice, but that's fair.
+
+(Regardless, this is only for future reference. This PR will be closed by #458658)
