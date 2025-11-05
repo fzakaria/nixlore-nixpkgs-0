@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 4.26.0 -> 4.27.1
-Date: Wed, 05 Nov 2025 23:05:48 +0000
-Message-ID: <458937.merged.1762383948@nixpkgs.nixlore.dev>
-In-Reply-To: <458937@nixpkgs.nixlore.dev>
-References: <458937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.markitdown: relax magika dependency
+Date: Wed, 05 Nov 2025 23:07:08 +0000
+Message-ID: <458761.merged.1762384028@nixpkgs.nixlore.dev>
+In-Reply-To: <458761@nixpkgs.nixlore.dev>
+References: <458761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458937
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458761
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 128faa8b0236d8ff43bdaa03534ce1b004808d2f.
+Merged into master as cede150a2415371eb09bd959c4cb707a9e194ce2.
