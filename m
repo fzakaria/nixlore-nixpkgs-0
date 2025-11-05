@@ -1,15 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "r17x" <r17x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: 144.0 crashes on page load in `nsPNGEncoder::ConvertHostARGBRow` when favicons are enabled when official Homebrew builds unaffected on macOS 26 aarch64-darwin
-Date: Wed, 05 Nov 2025 04:57:34 +0000
-Message-ID: <453372.c3489338328@nixpkgs.nixlore.dev>
-In-Reply-To: <453372@nixpkgs.nixlore.dev>
-References: <453372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/komodo-periphery: init module
+Date: Wed, 05 Nov 2025 11:59:28 +0000
+Message-ID: <453406.rc2494161714@nixpkgs.nixlore.dev>
+In-Reply-To: <453406.rc2479765780@nixpkgs.nixlore.dev>
+References: <453406@nixpkgs.nixlore.dev> <453406.rc2479765780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453372#issuecomment-3489338328
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453406#discussion_r2494161714
+X-GitHub-Login: r17x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building again with both variables set. Will report tomorrow how it went.
+> diff --git a/nixos/modules/services/admin/komodo-periphery.nix b/nixos/modules/services/admin/komodo-periphery.nix
+> @@ -0,0 +1,343 @@
+> [...]
+> +
+> +        NoNewPrivileges = true;
+> +        PrivateTmp = true;
+> +        ProtectSystem = "full";
+> +        ProtectHome = true;
+> +      };
+> +    };
+> +  };
+
+I have same thing with @ChanningHe, put `virtualisation.docker.enable` inside `mkIf` block of komodo-periphery.
