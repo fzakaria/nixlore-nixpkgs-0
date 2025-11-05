@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/pinned: update
-Date: Wed, 05 Nov 2025 18:54:40 +0000
-Message-ID: <458791.merged.1762368880@nixpkgs.nixlore.dev>
-In-Reply-To: <458791@nixpkgs.nixlore.dev>
-References: <458791@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages.rocblas: unnecessary reference to tensile in output
+Date: Wed, 05 Nov 2025 18:54:42 +0000
+Message-ID: <458707.closed.1762368882@nixpkgs.nixlore.dev>
+In-Reply-To: <458707@nixpkgs.nixlore.dev>
+References: <458707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458791
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458707
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 531b06974bd5006a479b7448ca8581449c717f2c.
+Closed.
