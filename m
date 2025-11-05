@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "AnderssonPeter" <AnderssonPeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zerotierone_1.14.2_=E2=86=92_1.16.0?=
-Date: Tue, 04 Nov 2025 21:57:59 +0000
-Message-ID: <448694.closed.1762293479@nixpkgs.nixlore.dev>
-In-Reply-To: <448694@nixpkgs.nixlore.dev>
-References: <448694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.39.4 -> 5.0.0
+Date: Wed, 05 Nov 2025 08:28:07 +0000
+Message-ID: <448898.c3489913116@nixpkgs.nixlore.dev>
+In-Reply-To: <448898@nixpkgs.nixlore.dev>
+References: <448898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448694
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448898#issuecomment-3489913116
+X-GitHub-Login: AnderssonPeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This will also fix https://github.com/docker/compose/security/advisories/GHSA-gv8h-7v7w-r22q
