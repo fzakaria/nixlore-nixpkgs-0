@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microhs: init at 0.14.21.0
-Date: Wed, 05 Nov 2025 10:03:48 +0000
-Message-ID: <458599.rc2493791784@nixpkgs.nixlore.dev>
-In-Reply-To: <458599.patch.5d3f02782f21@nixpkgs.nixlore.dev>
-References: <458599@nixpkgs.nixlore.dev> <458599.patch.5d3f02782f21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clblas: fix build with cmake4, fix build on darwin
+Date: Wed, 05 Nov 2025 10:05:40 +0000
+Message-ID: <458760.c3490303648@nixpkgs.nixlore.dev>
+In-Reply-To: <458760@nixpkgs.nixlore.dev>
+References: <458760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458599#discussion_r2493791784
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458760#issuecomment-3490303648
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microhs/package.nix b/pkgs/by-name/mi/microhs/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    repo = "MicroHs";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Tq8fjI3LCP4NWrmbMP0xyhY2fjRmsMCEvgfDQ/SB5Bo=";
-> +  };
-> +
-> +  # mcabal doesn't seem to respect the make flag and fails with /homeless-shelter
-> +  # This works around the issue
-> +  HOME = "/tmp/fakehome";
-
-```suggestion
-  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
-```
+`clmagma` uses `mkl` that is unfree and is unrelated to this PR. `clblas` looks fine now, no build errors.
