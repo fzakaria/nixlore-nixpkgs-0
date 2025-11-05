@@ -1,17 +1,27 @@
-From: "d2weber" <d2weber@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltatouch: 1.14.3 -> 2.22.0
-Date: Wed, 05 Nov 2025 14:08:44 +0000
-Message-ID: <457975.r3421413345@nixpkgs.nixlore.dev>
-In-Reply-To: <457975@nixpkgs.nixlore.dev>
-References: <457975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.22.2390 -> 0.24.420
+Date: Wed, 05 Nov 2025 14:10:16 +0000
+Message-ID: <457986.c3491427890@nixpkgs.nixlore.dev>
+In-Reply-To: <457986@nixpkgs.nixlore.dev>
+References: <457986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457975#pullrequestreview-3421413345
-X-GitHub-Login: d2weber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457986#issuecomment-3491427890
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope this feedback helps getting the package to work. To test it, I had to use nixGL but this is probably expected for a x11 app with nix.
+## `nixpkgs-review` result
 
-I noticed, that the version of libdeltachat is more recent than the one of deltatouch. This can lead to incompatibility problems but I'm not sure how to fix that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457986 --checkout commit`
+Commit: `17203f796e2fb4942e9855324edd50542d020db2`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jackett
