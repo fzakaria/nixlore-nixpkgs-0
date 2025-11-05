@@ -1,32 +1,57 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] doc: cargoAuditHook documentation for the reference
-Date: Wed, 05 Nov 2025 17:19:16 +0000
-Message-ID: <458881.patch.8788957d2907@nixpkgs.nixlore.dev>
-In-Reply-To: <458881@nixpkgs.nixlore.dev>
-References: <458881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.libpyfoscamcgi: 0.0.8 -> 0.0.9
+Date: Wed, 05 Nov 2025 17:21:20 +0000
+Message-ID: <458883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881/commits/8788957d290786549137b80c91f54ef6c96caf0f
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458883
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/rust.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+Diff: https://github.com/Foscam-wangzhengyu/libfoscamcgi/compare/v0.0.8...v0.0.9
 
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index b79e6e60493a..9f56330e3f7b 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -515,6 +515,9 @@ you of the correct hash.
-   environment variable. Features can be specified with
-   `cargoBuildNoDefaultFeatures` and `cargoBuildFeatures`. Additional
-   Cargo build flags can be passed through `cargoBuildFlags`.
-+* `cargoAuditHook`: Use [cargo-audit](https://github.com/rustsec/rustsec/tree/main/cargo-audit) to audit a package's dependencies.
-+  Uses RustSec's advisory database to analyse dependencies of a package
-+  to see if there are CVEs and other vulnerabilities.
- * `maturinBuildHook`: use [Maturin](https://github.com/PyO3/maturin)
-   to build a Python wheel. Similar to `cargoBuildHook`, the optional
-   variable `buildAndTestSubdir` can be used to build a crate in a
+Changelog: https://github.com/Foscam-wangzhengyu/libfoscamcgi/releases/tag/v0.0.9
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458883
+base-commit: 9ca440cd0acccda37e3e00120918e1165028ff36
