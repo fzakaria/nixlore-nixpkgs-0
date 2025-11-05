@@ -1,17 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pgvectorscale: 0.7.0 -> 0.9.0
-Date: Wed, 05 Nov 2025 07:31:43 +0000
-Message-ID: <458672.r3420312257@nixpkgs.nixlore.dev>
-In-Reply-To: <458672@nixpkgs.nixlore.dev>
-References: <458672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.32 -> 2.0.33
+Date: Wed, 05 Nov 2025 07:32:58 +0000
+Message-ID: <458747.c3489744280@nixpkgs.nixlore.dev>
+In-Reply-To: <458747@nixpkgs.nixlore.dev>
+References: <458747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458672#pullrequestreview-3420312257
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458747#issuecomment-3489744280
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458747`
+Commit: `a2d0e4737aae27d04ef12d5a4a63855d2763bdc9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
