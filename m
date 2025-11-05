@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylitterbot: 2024.2.7 -> 2025.0.0
-Date: Wed, 05 Nov 2025 10:30:16 +0000
-Message-ID: <458782.patch.6fdd0281e0ee@nixpkgs.nixlore.dev>
-In-Reply-To: <458782@nixpkgs.nixlore.dev>
-References: <458782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: e8850c3-unstable-2025-10-20 -> 65aeacf-unstable-2025-11-03
+Date: Wed, 05 Nov 2025 10:31:35 +0000
+Message-ID: <458777.c3490410145@nixpkgs.nixlore.dev>
+In-Reply-To: <458777@nixpkgs.nixlore.dev>
+References: <458777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458782/commits/6fdd0281e0eeee660b040613d3d9a2b5045a91d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458777#issuecomment-3490410145
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylitterbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
-index 918ad759c9a7..e2bb6014c31d 100644
---- a/pkgs/development/python-modules/pylitterbot/default.nix
-+++ b/pkgs/development/python-modules/pylitterbot/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylitterbot";
--  version = "2024.2.7";
-+  version = "2025.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "natekspencer";
-     repo = "pylitterbot";
-     tag = "v${version}";
--    hash = "sha256-gBY9+cd0DKqzHKyB86NzfKkULjVXn3oBSHxyRhmMAno=";
-+    hash = "sha256-Rr7QseViy6i13QbZVb8BxMWDsE9meG4NqT5B1Z+TZbc=";
-   };
- 
-   pythonRelaxDeps = [ "deepdiff" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458777`
+Commit: `191d006b9c3032ad628266a884f4e85a374b1342`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
