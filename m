@@ -1,27 +1,27 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microhs: init at 0.14.21.0
-Date: Wed, 05 Nov 2025 13:43:02 +0000
-Message-ID: <458599.rc2494563132@nixpkgs.nixlore.dev>
-In-Reply-To: <458599.rc2493791784@nixpkgs.nixlore.dev>
-References: <458599@nixpkgs.nixlore.dev> <458599.rc2493791784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
+Date: Wed, 05 Nov 2025 13:43:13 +0000
+Message-ID: <458604.rc2494564403@nixpkgs.nixlore.dev>
+In-Reply-To: <458604.patch.e68b0aef13a4@nixpkgs.nixlore.dev>
+References: <458604@nixpkgs.nixlore.dev> <458604.patch.e68b0aef13a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458599#discussion_r2494563132
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604#discussion_r2494564403
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microhs/package.nix b/pkgs/by-name/mi/microhs/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
+> @@ -0,0 +1,129 @@
 > [...]
-> +    repo = "MicroHs";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Tq8fjI3LCP4NWrmbMP0xyhY2fjRmsMCEvgfDQ/SB5Bo=";
-> +  };
 > +
-> +  # mcabal doesn't seem to respect the make flag and fails with /homeless-shelter
-> +  # This works around the issue
-> +  HOME = "/tmp/fakehome";
+> +  if (reviewers.length > 15) {
+> +    log(
+> +      `Too many reviewers (${reviewers.join(', ')}), skipping review requests.`,
+> +    )
+> +    // false indicates, that we do have reviewers and don't need the "needs: reviewers" label.
+> +    return false
+> +  }
 
-Thanks!
+I know this is the old behavior, but maybe we should still request reviews in cases like this, maybe limiting to the "first" 15 reviewers (by some stable sorting method).
