@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.17.5 -> 6.17.7
-Date: Wed, 05 Nov 2025 12:05:15 +0000
-Message-ID: <458796.c3490841169@nixpkgs.nixlore.dev>
-In-Reply-To: <458796@nixpkgs.nixlore.dev>
-References: <458796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2_1_34: init at 1.34.1+rke2r1
+Date: Wed, 05 Nov 2025 12:05:39 +0000
+Message-ID: <458790.c3490843021@nixpkgs.nixlore.dev>
+In-Reply-To: <458790@nixpkgs.nixlore.dev>
+References: <458790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458796#issuecomment-3490841169
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458790#issuecomment-3490843021
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #458800
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458790`
+Commit: `2c3b4887bcb7626300137db36512fc7b1fd2128c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rke2_1_34 (rke2_latest)
