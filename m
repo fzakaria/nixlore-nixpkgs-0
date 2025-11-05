@@ -1,37 +1,23 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: PURL fetcher introduction
-Date: Wed, 05 Nov 2025 17:04:03 +0000
-Message-ID: <454333.c3492358650@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 17:48:46 +0000
+Message-ID: <454333.c3492567046@nixpkgs.nixlore.dev>
 In-Reply-To: <454333@nixpkgs.nixlore.dev>
 References: <454333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#issuecomment-3492358650
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#issuecomment-3492567046
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @h0nIg Could you please post here a summary of your discussion in Matrix? I am interested to see if there's some context I'm missing that surfaced there.
->
-> @adisbladis Are you against just any new features in `meta`? With such stance we'll end up stagnating on some very important aspects of Nixpkgs development, like security in these cases ([#439074 (comment)](https://github.com/NixOS/nixpkgs/pull/439074#issuecomment-3476360970) and this PR). As I mentioned in that PR, we did a round of optimisation of this performace-critical code that should allow us to land some features without slowing us down overall.
+Unfortunate but understandable. Having meta hard dependent on src is imho a no-go, for various reasons described elsewhere. On the other hand, _some_ kind of SBOM is needed if we want Nix(OS) to be taken seriously by certain businesses. For me PURL is just _a_ way to achieve SBOM, not necessarily the _only_ way.
 
-doesn't look like he is interested in a conversation
+While I support having PURL as (imho) the most reasonable choice, I think the real issue is having a SBOM in some form at least, and soon :tm: 
 
-https://github.com/user-attachments/assets/27d597fc-30c8-4e0c-a785-36cd37cf9505
+For starters, I'd be happy with just `pname+version` available, just to bootstrap the thing (and create, for example, an osquery table for nix packages). PURL can be the next step - as it will apparently require more testing and possibly workarounds around some nixpkgs hacks.
 
-@jerith666 @jficz @bivsk @oneingan @stigtsp @CathalMullan @eclairevoyant @tomberek @pbsds @arianvp @06kellyjac @pombredanne @ConnorBaker @nikstur and others:
+On the other hand, having hacks in nixpkgs is... unfortunate on its own so perhaps fight at both fronts? Work towards PURL in some reasonable form and at the same time make package maintainers fix their hacks or make them PURL-compatible. This could be done in long(is) term, let's say warnings about hacks in 26.05 and remove (still) affected packages in 26.11.
 
-sorry, no PURL - can someone help please?
-
-I'm tired and frustrated that we still have bogus discussions about 8MB additional memory out of 2600MB of evaluation memory. Even with a feature flag we continue to have this discussion - wtf.
-
-https://github.com/NixOS/nixpkgs/actions/runs/18996522700?pr=454333
-(4695549 + 191270 + 2088348 + 2150061) / 1024 / 1024 = 8,7MB diff
-(590957759 + 83464891 + 1266555136 + 800003130) / 1024 / 1024 = 2614MB absolute
-
-People would like to address security issues, but they can not because the tracking information is not available in an appropriate way. Without CPE PR and this pURL PR, people need to continue reading various channels / mailing lists / ... to have CVE on their radar, instead of falling back to automated processes.
-Requesting CPE is even a formal process, not every software vendor / developer would like to go this way. The universal pURL identifier has benefits which may solve this "formal gap" problem, but different story and the two standards can get combined to achieve a maximum of coverage.....
-
-I reverted the old PR to avoid further fallout, fixed the issue and added a feature flag for further surprises.
-@mweinelt do you want to reduce the work for the security team, by enabling others to track vulnerabilities? CVE schema with PURL information has been released: https://github.com/CVEProject/cve-schema/releases/tag/v5.2.0
+I'm pretty sure there's no way for this to land in 25.11 in any form.
