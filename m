@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
-Date: Wed, 05 Nov 2025 02:11:24 +0000
-Message-ID: <457803.merged.1762308684@nixpkgs.nixlore.dev>
-In-Reply-To: <457803@nixpkgs.nixlore.dev>
-References: <457803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wemeet: 3.19.2.400 -> 3.26.10.400
+Date: Wed, 05 Nov 2025 03:21:45 +0000
+Message-ID: <458022.merged.1762312905@nixpkgs.nixlore.dev>
+In-Reply-To: <458022@nixpkgs.nixlore.dev>
+References: <458022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458022
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c81871f789d41b4627e77eb5c7a4bc9fa6f4e069.
+Merged into master as 8d468b88002a05348ff23a9a727abdcd6337759d.
