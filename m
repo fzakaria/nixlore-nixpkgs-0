@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "jjramsey" <jjramsey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harper: 0.68.0 -> 0.70.0
-Date: Wed, 05 Nov 2025 16:48:23 +0000
-Message-ID: <454650.merged.1762361303@nixpkgs.nixlore.dev>
-In-Reply-To: <454650@nixpkgs.nixlore.dev>
-References: <454650@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rpi-imager
+Date: Wed, 05 Nov 2025 18:25:26 +0000
+Message-ID: <454826.c3492717212@nixpkgs.nixlore.dev>
+In-Reply-To: <454826@nixpkgs.nixlore.dev>
+References: <454826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454650
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454826#issuecomment-3492717212
+X-GitHub-Login: jjramsey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de9f13345a05cad31cc934b76a101d48f7445d00.
+> This will be solved with v2.0.0 [#454282](https://github.com/NixOS/nixpkgs/pull/454282)
+
+That's all well and good, but what can be done in the meantime?
