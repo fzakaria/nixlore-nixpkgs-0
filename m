@@ -1,17 +1,27 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.ventura-psychrometric-panel: 5.0.3 -> 5.0.4
-Date: Wed, 05 Nov 2025 21:46:11 +0000
-Message-ID: <458902.r3424589147@nixpkgs.nixlore.dev>
-In-Reply-To: <458902@nixpkgs.nixlore.dev>
-References: <458902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringracers: darwin support
+Date: Wed, 05 Nov 2025 21:46:16 +0000
+Message-ID: <458891.rc2496287748@nixpkgs.nixlore.dev>
+In-Reply-To: <458891.rc2496283132@nixpkgs.nixlore.dev>
+References: <458891@nixpkgs.nixlore.dev> <458891.rc2496283132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458902#pullrequestreview-3424589147
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458891#discussion_r2496287748
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ri/ringracers/package.nix b/pkgs/by-name/ri/ringracers/package.nix
+> @@ -78,22 +78,34 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    ''
+> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      runHook preInstall
+> +
+> +      mkdir -p $out/Applications
+> +      cp -r bin/ringracers.app $out/Applications/
+> +
+> +      wrapProgram $out/Applications/ringracers.app/Contents/MacOS/ringracers \
 
-Reviewed-by: nagisa <nagisa@users.noreply.github.com>
+Never mind, the limitation is only relevant for the scenario where a wrapper is referenced in a script's shebang
