@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 3.5.2 -> 3.5.3
-Date: Wed, 05 Nov 2025 23:15:18 +0000
-Message-ID: <458763.c3494011012@nixpkgs.nixlore.dev>
-In-Reply-To: <458763@nixpkgs.nixlore.dev>
-References: <458763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: don't treat warning as errors
+Date: Wed, 05 Nov 2025 23:17:08 +0000
+Message-ID: <458906.c3494015719@nixpkgs.nixlore.dev>
+In-Reply-To: <458906@nixpkgs.nixlore.dev>
+References: <458906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458763#issuecomment-3494011012
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458906#issuecomment-3494015719
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+There's also https://github.com/NixOS/nixpkgs/pull/457724 though I'd personally prefer this PR here.
