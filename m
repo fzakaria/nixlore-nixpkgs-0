@@ -1,39 +1,66 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_49/83]_gi-docgen:_2025.4_=E2=86=92_2025.5?=
-Date: Wed, 05 Nov 2025 13:12:27 +0000
-Message-ID: <458816.patch.04e3b22d192d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_50/83]_squash!_dconf:_0.40.0_=E2=86=92_0.49.0?=
+Date: Wed, 05 Nov 2025 13:12:28 +0000
+Message-ID: <458816.patch.f6420b013a2b@nixpkgs.nixlore.dev>
 In-Reply-To: <458816@nixpkgs.nixlore.dev>
 References: <458816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/04e3b22d192d628b7d3ec7d206c050dd9b8d6ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/f6420b013a2b53ee164fa91f80a989b49e8d11f8
 X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gi-docgen/-/compare/2025.4...2025.5
+Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gi/gi-docgen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/dc/dconf/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gi-docgen/package.nix b/pkgs/by-name/gi/gi-docgen/package.nix
-index 1ff554f2f4a5..9e04c3425914 100644
---- a/pkgs/by-name/gi/gi-docgen/package.nix
-+++ b/pkgs/by-name/gi/gi-docgen/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/dc/dconf/package.nix b/pkgs/by-name/dc/dconf/package.nix
+index 24e65044fcb4..70ef73c20761 100644
+--- a/pkgs/by-name/dc/dconf/package.nix
++++ b/pkgs/by-name/dc/dconf/package.nix
+@@ -25,7 +25,7 @@
+   withDocs ? withIntrospection,
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "gi-docgen";
--  version = "2025.4";
-+  version = "2025.5";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dconf";
+   version = "0.49.0";
  
-   format = "other";
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   ++ lib.optional withDocs "devdoc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gi-docgen/${lib.versions.major version}/gi-docgen-${version}.tar.xz";
--    hash = "sha256-Zshl1Fn+vfteQHiojfBhg2IMPpH3JtHcYI2I7jYFUm4=";
-+    hash = "sha256-JXmjP/h7Yi0Q0QLJG30OzlBjQLcONNu2UiFj4WyQrKM=";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/dconf/${lib.versions.majorMinor finalAttrs.version}/dconf-${finalAttrs.version}.tar.xz";
+     sha256 = "FqR+SaWBVtu5ZXjhcIMlKZ5MGe6pvhKNW9Ev0JY9bDY=";
    };
  
-   depsBuildBuild = [
+@@ -79,15 +79,13 @@ stdenv.mkDerivation rec {
+     !stdenv.hostPlatform.isAarch32 && !stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isDarwin;
+ 
+   postPatch = ''
+-    chmod +x meson_post_install.py tests/test-dconf.py
+-    patchShebangs meson_post_install.py
+-    patchShebangs tests/test-dconf.py
++    chmod +x tests/test-dconf.py tests/shellcheck.sh
++    patchShebangs tests/test-dconf.py tests/shellcheck.sh
+   '';
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
+-      versionPolicy = "odd-unstable";
++      packageName = "dconf";
+     };
+     tests = { inherit (nixosTests) dconf; };
+   };
+@@ -103,4 +101,4 @@ stdenv.mkDerivation rec {
+     teams = [ teams.gnome ];
+     mainProgram = "dconf";
+   };
+-}
++})
