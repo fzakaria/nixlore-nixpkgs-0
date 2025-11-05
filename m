@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flaresolverr: 3.4.3 -> 3.4.6
-Date: Wed, 05 Nov 2025 11:43:47 +0000
-Message-ID: <458795.patch.bf1f0b4a8566@nixpkgs.nixlore.dev>
-In-Reply-To: <458795@nixpkgs.nixlore.dev>
-References: <458795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.maestral: 1.9.5 -> 1.9.6
+Date: Wed, 05 Nov 2025 11:43:53 +0000
+Message-ID: <458675.c3490743395@nixpkgs.nixlore.dev>
+In-Reply-To: <458675@nixpkgs.nixlore.dev>
+References: <458675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458795/commits/bf1f0b4a8566293ab843f5cd67dab54f185dd83b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458675#issuecomment-3490743395
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flaresolverr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flaresolverr/package.nix b/pkgs/by-name/fl/flaresolverr/package.nix
-index 3b580e41b82e..694c515dae06 100644
---- a/pkgs/by-name/fl/flaresolverr/package.nix
-+++ b/pkgs/by-name/fl/flaresolverr/package.nix
-@@ -31,13 +31,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flaresolverr";
--  version = "3.4.3";
-+  version = "3.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "FlareSolverr";
-     repo = "FlareSolverr";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5insO3XfIN9vGuPIeVBcLhsYPCO29mR41MFtIy8jeXE=";
-+    hash = "sha256-DeFp76VwMGBAWOsI3S3jm1qNbPw554zJZfE7hotUedY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458675`
+Commit: `e91840a7b2af8d7b16966b93050bb403f7b6af74`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- maestral (python313Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python313Packages.maestral.dist)
+- python312Packages.maestral
+- python312Packages.maestral.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- maestral (python313Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python313Packages.maestral.dist)
+- python312Packages.maestral
+- python312Packages.maestral.dist
