@@ -1,22 +1,17 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: default for users.users.<name>.autoSubUidGidRange incorrect
-Date: Wed, 05 Nov 2025 01:25:22 +0000
-Message-ID: <459079@nixpkgs.nixlore.dev>
+Subject: Re: default for users.users.<name>.autoSubUidGidRange incorrect
+Date: Wed, 05 Nov 2025 08:12:22 +0000
+Message-ID: <459079.c3495906978@nixpkgs.nixlore.dev>
+In-Reply-To: <459079@nixpkgs.nixlore.dev>
+References: <459079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459079
-X-GitHub-Login: agowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459079#issuecomment-3495906978
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, the default value for `users.users.<name>.autoSubUidGidRange` and `users.extraUsers.<name>.autoSubUidGidRange` is currently listed incorrectly
-https://search.nixos.org/options?channel=25.05&query=users.*users.%3Cname%3E.autoSubUidGidRange
+Right, so the 'default default' is `false` (https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/config/users-groups.nix#L328) but indeed that changes based on all kinds of conditions.
 
-According to the code it defaults to true for regular users when no explicit ranges are defined:
-https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/config/users-groups.nix#L493-L494
-
-(This probably needs to into a separate issue over at nixpkgs, but also having some information about how the allocation algorithm works within the description would be great too. Is it the common `(uid + 1) * 65536` and `(usersPrimaryGid + 1) * 65536` that often gets used at other places like e.g. LDAP directories? Or how does NixOS do it?)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/459079
+I agree this is probably best solved by explaining more about this logic in the description. That'd be a nixpkgs change. Do you want me to move this issue to that repository?
