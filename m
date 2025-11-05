@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron-source.electron_36: remove, electron_36-bin: mark as insecure
-Date: Wed, 05 Nov 2025 17:47:48 +0000
-Message-ID: <458485.c3492563035@nixpkgs.nixlore.dev>
-In-Reply-To: <458485@nixpkgs.nixlore.dev>
-References: <458485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat-uos: fix build and 4.0.1.12 -> 4.1.0.12
+Date: Wed, 05 Nov 2025 17:47:53 +0000
+Message-ID: <458335.r3423556194@nixpkgs.nixlore.dev>
+In-Reply-To: <458335@nixpkgs.nixlore.dev>
+References: <458335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458485#issuecomment-3492563035
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458335#pullrequestreview-3423556194
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pluiedev since gfn-electron was already behind in the last round and is now the last package depending on electron_35, and has also been officially abandoned upstream, I have removed it for now. Feel free to revert if you want to re-add your own updated fork.
+Approved.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
