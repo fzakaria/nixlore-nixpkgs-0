@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ringracers: darwin support
-Date: Wed, 05 Nov 2025 21:46:41 +0000
-Message-ID: <458891.rc2496289134@nixpkgs.nixlore.dev>
-In-Reply-To: <458891.rc2496283531@nixpkgs.nixlore.dev>
-References: <458891@nixpkgs.nixlore.dev> <458891.rc2496283531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zoom-us: fix compatibility issue with pipewire
+Date: Wed, 05 Nov 2025 21:46:43 +0000
+Message-ID: <458736.c3493642815@nixpkgs.nixlore.dev>
+In-Reply-To: <458736@nixpkgs.nixlore.dev>
+References: <458736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458891#discussion_r2496289134
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458736#issuecomment-3493642815
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ringracers/package.nix b/pkgs/by-name/ri/ringracers/package.nix
-
-(optional, see other comment)
+I'm violating my own rule about merging NixOS modules, but I _think_ this is sane.
