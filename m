@@ -1,43 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] evcc: 0.209.6 -> 0.209.7
-Date: Wed, 05 Nov 2025 21:34:08 +0000
-Message-ID: <458949.patch.a2058f8b0e46@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] home-assistant-custom-components.octopus_energy: 17.1.0 -> 17.1.1
+Date: Wed, 05 Nov 2025 21:34:09 +0000
+Message-ID: <458949.patch.889174030030@nixpkgs.nixlore.dev>
 In-Reply-To: <458949@nixpkgs.nixlore.dev>
 References: <458949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/a2058f8b0e46e0ef9f9068e5b6810335129d5f0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/889174030030514081e1c9a0bf6206c6cd6b30c5
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.209.7
 ---
- pkgs/by-name/ev/evcc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../custom-components/octopus_energy/package.nix              | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 31534c0271de..c0d45f536689 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,16 +17,16 @@
- }:
- 
- let
--  version = "0.209.6";
-+  version = "0.209.7";
+diff --git a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
+index b4c68e0d81bb..83ac738cb0c4 100644
+--- a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
+@@ -11,13 +11,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "BottlecapDave";
+   domain = "octopus_energy";
+-  version = "17.1.0";
++  version = "17.1.1";
  
    src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-WTfLnd2w9maCrCVHkJUZrry4LloiimNWZxRYVgHRyT8=";
-+    hash = "sha256-sBngxb4NoKXkVyBRlK3ZaF2ZDIIv0hG9+jkyQGZR6Ts=";
+     inherit owner;
+     repo = "HomeAssistant-OctopusEnergy";
+     tag = "v${version}";
+-    hash = "sha256-2xfchJUFi8c+DK84p8bdersb/BSTclSz0JU7P9uYatM=";
++    hash = "sha256-L1LqH9QMasVCZdsnHpKdxYGpsc/2vaIPAbiYc6vVshM=";
    };
  
--  vendorHash = "sha256-SVdoeioBtUa+V2n717ckYCQBFmYSXdi7ryRVfb9xKnY=";
-+  vendorHash = "sha256-UriOVwZerNTtrqHNS9rW3PIEHbCkIrkiKLnA4lGuIN0=";
- 
-   commonMeta = with lib; {
-     license = licenses.mit;
+   dependencies = [ pydantic ];
