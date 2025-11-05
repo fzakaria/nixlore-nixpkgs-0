@@ -1,17 +1,17 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_clickhouse:_25.9.4.58_=E2=86=92_25.10.1.3832,_c?= =?utf-8?q?lickhouse-lts:_25.8.10.7_=E2=86=92_25.8.11.66?=
-Date: Wed, 05 Nov 2025 04:15:45 +0000
-Message-ID: <458300.r3419717480@nixpkgs.nixlore.dev>
-In-Reply-To: <458300@nixpkgs.nixlore.dev>
-References: <458300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk_5_2: fix build with cmake4
+Date: Wed, 05 Nov 2025 04:22:34 +0000
+Message-ID: <458279.r3419736984@nixpkgs.nixlore.dev>
+In-Reply-To: <458279@nixpkgs.nixlore.dev>
+References: <458279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458300#pullrequestreview-3419717480
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458279#pullrequestreview-3419736984
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
