@@ -1,17 +1,48 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: 144.0 crashes on page load in `nsPNGEncoder::ConvertHostARGBRow` when favicons are enabled when official Homebrew builds unaffected on macOS 26 aarch64-darwin
-Date: Wed, 05 Nov 2025 02:48:56 +0000
-Message-ID: <453372.c3488956075@nixpkgs.nixlore.dev>
-In-Reply-To: <453372@nixpkgs.nixlore.dev>
-References: <453372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libxls: fix build against gettext >= 0.25
+Date: Wed, 05 Nov 2025 03:06:47 +0000
+Message-ID: <453347.c3489021014@nixpkgs.nixlore.dev>
+In-Reply-To: <453347@nixpkgs.nixlore.dev>
+References: <453347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453372#issuecomment-3488956075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453347#issuecomment-3489021014
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@steven-michaud I've tried your suggestion: https://github.com/NixOS/nixpkgs/pull/458701
+## `nixpkgs-review` result
 
-Sadly, FF still crashes with this change for me. (I confirmed the flags from CFLAGS are passed to clang++ in the compilation output.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453347`
+Commit: `ced6225c49d2abe66b550b5e83ebc970b7744d80`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libxls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libxls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- libxls
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- libxls
