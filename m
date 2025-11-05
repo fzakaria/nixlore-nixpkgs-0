@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.json-stream: 2.3.3 -> 2.4.0
-Date: Wed, 05 Nov 2025 02:36:32 +0000
-Message-ID: <458698.patch.aec01c579886@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.json-stream: remove disabled
+Date: Wed, 05 Nov 2025 02:36:33 +0000
+Message-ID: <458698.patch.2b06a2226c01@nixpkgs.nixlore.dev>
 In-Reply-To: <458698@nixpkgs.nixlore.dev>
 References: <458698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458698/commits/aec01c579886dd3a810ba551717524c30ed675b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458698/commits/2b06a2226c01d39a9e24bf5a44c09ee514b3c26f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/json-stream/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/json-stream/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/json-stream/default.nix b/pkgs/development/python-modules/json-stream/default.nix
-index c791112357d0..890a29940f39 100644
+index 890a29940f39..a08869b01070 100644
 --- a/pkgs/development/python-modules/json-stream/default.nix
 +++ b/pkgs/development/python-modules/json-stream/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "json-stream";
--  version = "2.3.3";
-+  version = "2.4.0";
+@@ -6,7 +6,6 @@
+   httpx,
+   iconv,
+   pytestCheckHook,
+-  pythonOlder,
+   requests,
+   json-stream-rs-tokenizer,
+   setuptools,
+@@ -17,8 +16,6 @@ buildPythonPackage rec {
+   version = "2.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
      owner = "daggaz";
      repo = "json-stream";
-     tag = "v${version}";
--    hash = "sha256-/GDEC/Poy84TGuXM34OW4+K/qMJELFfO+lNQ5M5VsdI=";
-+    hash = "sha256-bhyoTvILap0/dKpmob6P1l9st7JwuHaLp7Y8FGfgLZA=";
-   };
- 
-   build-system = [ setuptools ];
