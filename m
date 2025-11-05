@@ -1,27 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/facter: add graphics hardware detection
-Date: Wed, 05 Nov 2025 21:27:15 +0000
-Message-ID: <458177.rc2496235035@nixpkgs.nixlore.dev>
-In-Reply-To: <458177.patch.484feccb9f07@nixpkgs.nixlore.dev>
-References: <458177@nixpkgs.nixlore.dev> <458177.patch.484feccb9f07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: mitigate the change of pname/version special value
+Date: Wed, 05 Nov 2025 21:33:37 +0000
+Message-ID: <458150.c3493596232@nixpkgs.nixlore.dev>
+In-Reply-To: <458150@nixpkgs.nixlore.dev>
+References: <458150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458177#discussion_r2496235035
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458150#issuecomment-3493596232
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/facter/system.nix b/nixos/modules/hardware/facter/system.nix
-> @@ -6,10 +6,12 @@
-> [...]
-> -      (config.hardware.facter.report.system or null != null && !options.nixpkgs.hostPlatform.readOnly)
-> -      {
-> -        hostPlatform = lib.mkDefault config.hardware.facter.report.system;
-> -      };
-> +  config = lib.mkIf (config.hardware.facter.reportPath != null) {
-> +    nixpkgs =
-> +      lib.optionalAttrs
-> +        (config.hardware.facter.report.system or null != null && !options.nixpkgs.hostPlatform.readOnly)
-
-Evaluation fails on `hostPlatform.readOnly`. Occurs when building my configuration off of this PR branch.
+Can you cite an out-of-tree user that was broken?
