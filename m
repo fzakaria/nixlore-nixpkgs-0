@@ -1,48 +1,27 @@
-From: "HHR2020" <76608828+HHR2020@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linyaps: 1.9.13 -> 1.10.0
-Date: Wed, 05 Nov 2025 03:15:19 +0000
-Message-ID: <458706.patch.cb33838bff52@nixpkgs.nixlore.dev>
-In-Reply-To: <458706@nixpkgs.nixlore.dev>
-References: <458706@nixpkgs.nixlore.dev>
+Subject: rocmPackages.rocblas: unnecessary reference to tensile in output
+Date: Wed, 05 Nov 2025 03:18:13 +0000
+Message-ID: <458707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458706/commits/cb33838bff5251919ced1839bf4938945107e1e1
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458707
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/OpenAtom-Linyaps/linyaps/releases/tag/1.10.0
----
- pkgs/by-name/li/linyaps/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+```
+$ nix why-depends --precise .#gfx1030.llama-cpp /nix/store/z6rlfl6h2v1cnwkja7azg76j5m0gspim-python3.13-pandas-2.3.1
+/nix/store/fwhvk8rsjlrgihp3v2az2zdszpkjw63z-llama-cpp-6908
+└───lib/libggml-hip.so: …7r-hipblas-6.4.3/lib:/nix/store/zggwlwji0jca2cvhgl4ick7l3fwlwsfb-rocblas-gfx1030-6.4.3/lib:/nix/…
+    → /nix/store/zggwlwji0jca2cvhgl4ick7l3fwlwsfb-rocblas-gfx1030-6.4.3
+    └───lib/librocblas.so.4.4.60403: …3_lT4_lT_li.Error in /nix/store/4p1hr2lb6sc03fanj9h8dbdqwv8z0f32-python3.13-tensile-6.4-unstable…
+        → /nix/store/4p1hr2lb6sc03fanj9h8dbdqwv8z0f32-python3.13-tensile-6.4-unstable-2025-06-12
+        └───bin/.Tensile-wrapped: …3.13/site-packages','/nix/store/z6rlfl6h2v1cnwkja7azg76j5m0gspim-python3.13-pandas-2.3.1/lib/pyt…
+            → /nix/store/z6rlfl6h2v1cnwkja7azg76j5m0gspim-python3.13-pandas-2.3.1
+```
 
-diff --git a/pkgs/by-name/li/linyaps/package.nix b/pkgs/by-name/li/linyaps/package.nix
-index b1fdeae4014d..252c6725db7a 100644
---- a/pkgs/by-name/li/linyaps/package.nix
-+++ b/pkgs/by-name/li/linyaps/package.nix
-@@ -39,22 +39,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "linyaps";
--  version = "1.9.13";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenAtom-Linyaps";
-     repo = finalAttrs.pname;
-     tag = finalAttrs.version;
--    hash = "sha256-sAxHDvhRz7okElk8vdISJt/yrNnCdu95hW3ImHOjiyw=";
-+    hash = "sha256-C5rP6r3V+hxTjM+kmXjS4MnuL6P5wxSVP9nNmlQbcB8=";
-   };
- 
-   patches = [
-     ./fix-host-path.patch
--    # Fix for Qt 6.10
--    (fetchpatch {
--      url = "https://github.com/OpenAtom-Linyaps/linyaps/commit/c49e6cfab304ffa2b5b1657da247a6eda6f46c3a.patch";
--      hash = "sha256-lFyPb8YiaXJl2yzPElUR1jYwdOxA0h+db4sv/N70N4E=";
--    })
-   ];
- 
-   postPatch = ''
+rocblas has a ref to tensile which refers to multiple python packages and increases rocblas's closure size somewhat. We should remove the tensile reference since that's supposed to be a build time only dep.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/458707
