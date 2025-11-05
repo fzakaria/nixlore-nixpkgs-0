@@ -1,113 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.timm: 1.0.21 -> 1.0.22
-Date: Wed, 05 Nov 2025 09:18:11 +0000
-Message-ID: <458765.c3490093221@nixpkgs.nixlore.dev>
-In-Reply-To: <458765@nixpkgs.nixlore.dev>
-References: <458765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stegsnow: init at 20130616-8
+Date: Wed, 05 Nov 2025 09:18:42 +0000
+Message-ID: <458693.rc2493633608@nixpkgs.nixlore.dev>
+In-Reply-To: <458693.patch.d7bf46e113f3@nixpkgs.nixlore.dev>
+References: <458693@nixpkgs.nixlore.dev> <458693.patch.d7bf46e113f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458765#issuecomment-3490093221
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458693#discussion_r2493633608
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/st/stegsnow/package.nix b/pkgs/by-name/st/stegsnow/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 stegsnow $out/bin/stegsnow
+> +    install -Dm644 stegsnow.1 $out/share/man/man1/stegsnow.1
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`with` before attrsets (especially `with lib;`, _especially_ file-wide ones, _**especially**_ multiple ones) has been abused to death in the past and is now frowned upon[^1]. Just prepend `lib.` where necessary
 
-Command: `nixpkgs-review pr 458765`
-Commit: `a8ad34a9419004997c4eb41578df812238ad4fd0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 23 packages built:
-
-- python312Packages.effdet
-- python312Packages.effdet.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.timm
-- python312Packages.timm.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python312Packages.unstructured-inference
-- python312Packages.unstructured-inference.dist
-- python313Packages.effdet
-- python313Packages.effdet.dist
-- python313Packages.open-clip-torch
-- python313Packages.open-clip-torch.dist
-- python313Packages.timm
-- python313Packages.timm.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python313Packages.unstructured-inference
-- python313Packages.unstructured-inference.dist
-- rclip
-- rclip.dist
-- unstructured-api
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- python312Packages.effdet
-- python312Packages.effdet.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.timm
-- python312Packages.timm.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.effdet
-- python313Packages.effdet.dist
-- python313Packages.open-clip-torch
-- python313Packages.open-clip-torch.dist
-- python313Packages.timm
-- python313Packages.timm.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- rclip
-- rclip.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.effdet
-- python312Packages.effdet.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.timm
-- python312Packages.timm.dist
-- python313Packages.effdet
-- python313Packages.effdet.dist
-- python313Packages.open-clip-torch
-- python313Packages.open-clip-torch.dist
-- python313Packages.timm
-- python313Packages.timm.dist
-- rclip
-- rclip.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.effdet
-- python312Packages.effdet.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.timm
-- python312Packages.timm.dist
-- python313Packages.effdet
-- python313Packages.effdet.dist
-- python313Packages.open-clip-torch
-- python313Packages.open-clip-torch.dist
-- python313Packages.timm
-- python313Packages.timm.dist
-- rclip
-- rclip.dist
+[^1]: `with` before small scopes, like lists, is fine
