@@ -1,230 +1,165 @@
-From: "Daste745" <Daste745@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma,prisma-engines: 6.18.0 -> 6.19.0
+Subject: [PATCH 07/30] coc-html: migrate from nodePackages
 Date: Wed, 05 Nov 2025 22:36:51 +0000
-Message-ID: <458913.c3493890070@nixpkgs.nixlore.dev>
-In-Reply-To: <458913@nixpkgs.nixlore.dev>
-References: <458913@nixpkgs.nixlore.dev>
+Message-ID: <458970.patch.5028d9b64419@nixpkgs.nixlore.dev>
+In-Reply-To: <458970@nixpkgs.nixlore.dev>
+References: <458970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458913#issuecomment-3493890070
-X-GitHub-Login: Daste745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970/commits/5028d9b6441991f24988e6439cf8f2f06b648ae3
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#458913](https://github.com/NixOS/nixpkgs/pull/458913)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 458913`
-Commit: [`156a7dd5342df2801bd03a80c63e825819a0e000`](https://github.com/NixOS/nixpkgs/commit/156a7dd5342df2801bd03a80c63e825819a0e000) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/156a7dd5342df2801bd03a80c63e825819a0e000..pull/458913/head))
-Merge: [`b0a6731252264ff6a06f10677ba563b95471db1a`](https://github.com/NixOS/nixpkgs/commit/b0a6731252264ff6a06f10677ba563b95471db1a)
-
-Logs: https://github.com/Daste745/nixpkgs-review-gha/actions/runs/19114320447
-
 ---
-### `x86_64-linux`
+ .../editors/vim/plugins/cocPlugins.nix        |  6 +++
+ .../vim/plugins/nodePackagePlugins.nix        |  1 -
+ pkgs/by-name/co/coc-html/package.nix          | 43 +++++++++++++++++++
+ pkgs/development/node-packages/aliases.nix    |  1 +
+ .../node-packages/node-packages.json          |  1 -
+ .../node-packages/node-packages.nix           | 21 ---------
+ 6 files changed, 50 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/by-name/co/coc-html/package.nix
 
-  :x: 1 package failed to build:
-
-- pingvin-share.backend
-
-  :white_check_mark: 6 packages built:
-
-- documenso
-- ghostfolio
-- linkwarden
-- prisma
-- prisma-engines
-- zipline
-
----
-
-Error logs: `x86_64-linux`
-
-pingvin-share.backend
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing npmBuildHook
-warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
-For more information, see: https://pris.ly/prisma-config
-
-prisma:warn Prisma failed to detect the libssl/openssl version to use, and may not work as expected. Defaulting to &quot;openssl-1.1.x&quot;.
-Please manually install OpenSSL and try installing Prisma again.
-Environment variables loaded from prisma/.env
-Prisma schema loaded from prisma/schema.prisma
-Error:
-Cannot find module &#x27;/build/backend/node_modules/@prisma/client/runtime/query_engine_bg.sqlite.wasm-base64.js&#x27;
-Require stack:
-- /nix/store/hk98w52mjs3mq6c2svvh01zcqggxx9cx-prisma-6.19.0/lib/prisma/packages/cli/build/index.js
-
-</pre>
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pingvin-share.backend
-
-  :white_check_mark: 5 packages built:
-
-- documenso
-- ghostfolio
-- prisma
-- prisma-engines
-- zipline
-
----
-
-Error logs: `aarch64-linux`
-
-pingvin-share.backend
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing npmBuildHook
-warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
-For more information, see: https://pris.ly/prisma-config
-
-prisma:warn Prisma failed to detect the libssl/openssl version to use, and may not work as expected. Defaulting to &quot;openssl-1.1.x&quot;.
-Please manually install OpenSSL and try installing Prisma again.
-Environment variables loaded from prisma/.env
-prisma:warn Prisma failed to detect the libssl/openssl version to use, and may not work as expected. Defaulting to &quot;openssl-1.1.x&quot;.
-Please manually install OpenSSL and try installing Prisma again.
-Prisma schema loaded from prisma/schema.prisma
-Error:
-Cannot find module &#x27;/build/backend/node_modules/@prisma/client/runtime/query_engine_bg.sqlite.wasm-base64.js&#x27;
-Require stack:
-- /nix/store/p917pilr77p4n2403799xr2rr90qdx5l-prisma-6.19.0/lib/prisma/packages/cli/build/index.js
-
-</pre>
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- documenso
-- pingvin-share.backend
-
-  :white_check_mark: 3 packages built:
-
-- ghostfolio
-- prisma
-- prisma-engines
-
----
-
-Error logs: `x86_64-darwin`
-
-documenso
-<pre>npm error gyp ERR! System Darwin 24.6.0
-npm error gyp ERR! command &quot;/nix/store/mh8lhrbhxnpxflx984l48c9hjwbpab8v-nodejs-22.20.0/bin/node&quot; &quot;/nix/store/mh8lhrbhxnpxflx984l48c9hjwbpab8v-nodejs-22.20.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js&quot; &quot;build&quot; &quot;--fallback-to-build&quot; &quot;--update-binary&quot; &quot;--module=/nix/build/nix-14925-4035818221/source/node_modules/canvas/build/Release/canvas.node&quot; &quot;--module_name=canvas&quot; &quot;--module_path=/nix/build/nix-14925-4035818221/source/node_modules/canvas/build/Release&quot; &quot;--napi_version=10&quot; &quot;--node_abi_napi=napi&quot; &quot;--napi_build_version=0&quot; &quot;--node_napi_label=node-v127&quot;
-npm error gyp ERR! cwd /nix/build/nix-14925-4035818221/source/node_modules/canvas
-npm error gyp ERR! node -v v22.20.0
-npm error gyp ERR! node-gyp -v v11.2.0
-npm error gyp ERR! not ok
-npm error node-pre-gyp ERR! build error
-npm error node-pre-gyp ERR! stack Error: Failed to execute &#x27;/nix/store/mh8lhrbhxnpxflx984l48c9hjwbpab8v-nodejs-22.20.0/bin/node /nix/store/mh8lhrbhxnpxflx984l48c9hjwbpab8v-nodejs-22.20.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js build --fallback-to-build --update-binary --module=/nix/build/nix-14925-4035818221/source/node_modules/canvas/build/Release/canvas.node --module_name=canvas --module_path=/nix/build/nix-14925-4035818221/source/node_modules/canvas/build/Release --napi_version=10 --node_abi_napi=napi --napi_build_version=0 --node_napi_label=node-v127&#x27; (1)
-npm error node-pre-gyp ERR! stack     at ChildProcess.&lt;anonymous&gt; (/nix/build/nix-14925-4035818221/source/node_modules/@mapbox/node-pre-gyp/lib/util/compile.js:89:23)
-npm error node-pre-gyp ERR! stack     at ChildProcess.emit (node:events:519:28)
-npm error node-pre-gyp ERR! stack     at maybeClose (node:internal/child_process:1101:16)
-npm error node-pre-gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:304:5)
-npm error node-pre-gyp ERR! System Darwin 24.6.0
-npm error node-pre-gyp ERR! command &quot;/nix/store/mh8lhrbhxnpxflx984l48c9hjwbpab8v-nodejs-22.20.0/bin/node&quot; &quot;/nix/build/nix-14925-4035818221/source/node_modules/.bin/node-pre-gyp&quot; &quot;install&quot; &quot;--fallback-to-build&quot; &quot;--update-binary&quot;
-npm error node-pre-gyp ERR! cwd /nix/build/nix-14925-4035818221/source/node_modules/canvas
-npm error node-pre-gyp ERR! node -v v22.20.0
-npm error node-pre-gyp ERR! node-pre-gyp -v v1.0.11
-npm error node-pre-gyp ERR! not ok
-npm error Log files were not written due to an error writing to the directory: /nix/store/m4d0hckndwadljinshlbzmbfcbz8xcmg-documenso-1.12.6-npm-deps/_logs
-npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal</pre>
-
-pingvin-share.backend
-<pre>patching script interpreter paths in node_modules
-Finished npmConfigHook
-patchPhase completed in 7 minutes 26 seconds
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing npmBuildHook
-warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
-For more information, see: https://pris.ly/prisma-config
-
-Environment variables loaded from prisma/.env
-Prisma schema loaded from prisma/schema.prisma
-Error:
-Cannot find module &#x27;/nix/build/nix-14925-4035818223/backend/node_modules/@prisma/client/runtime/query_engine_bg.sqlite.wasm-base64.js&#x27;
-Require stack:
-- /nix/store/awda4ck99xvnvs1cm95gy7dh22an1fms-prisma-6.19.0/lib/prisma/packages/cli/build/index.js
-
-</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- documenso
-- pingvin-share.backend
-
-  :white_check_mark: 3 packages built:
-
-- ghostfolio
-- prisma
-- prisma-engines
-
----
-
-Error logs: `aarch64-darwin`
-
-documenso
-<pre>npm error gyp ERR! System Darwin 24.6.0
-npm error gyp ERR! command &quot;/nix/store/4whakvkkpcgbdzxl1y32vq7rb73k4faq-nodejs-22.20.0/bin/node&quot; &quot;/nix/store/4whakvkkpcgbdzxl1y32vq7rb73k4faq-nodejs-22.20.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js&quot; &quot;build&quot; &quot;--fallback-to-build&quot; &quot;--update-binary&quot; &quot;--module=/nix/build/nix-5463-2620750420/source/node_modules/canvas/build/Release/canvas.node&quot; &quot;--module_name=canvas&quot; &quot;--module_path=/nix/build/nix-5463-2620750420/source/node_modules/canvas/build/Release&quot; &quot;--napi_version=10&quot; &quot;--node_abi_napi=napi&quot; &quot;--napi_build_version=0&quot; &quot;--node_napi_label=node-v127&quot;
-npm error gyp ERR! cwd /nix/build/nix-5463-2620750420/source/node_modules/canvas
-npm error gyp ERR! node -v v22.20.0
-npm error gyp ERR! node-gyp -v v11.2.0
-npm error gyp ERR! not ok
-npm error node-pre-gyp ERR! build error
-npm error node-pre-gyp ERR! stack Error: Failed to execute &#x27;/nix/store/4whakvkkpcgbdzxl1y32vq7rb73k4faq-nodejs-22.20.0/bin/node /nix/store/4whakvkkpcgbdzxl1y32vq7rb73k4faq-nodejs-22.20.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js build --fallback-to-build --update-binary --module=/nix/build/nix-5463-2620750420/source/node_modules/canvas/build/Release/canvas.node --module_name=canvas --module_path=/nix/build/nix-5463-2620750420/source/node_modules/canvas/build/Release --napi_version=10 --node_abi_napi=napi --napi_build_version=0 --node_napi_label=node-v127&#x27; (1)
-npm error node-pre-gyp ERR! stack     at ChildProcess.&lt;anonymous&gt; (/nix/build/nix-5463-2620750420/source/node_modules/@mapbox/node-pre-gyp/lib/util/compile.js:89:23)
-npm error node-pre-gyp ERR! stack     at ChildProcess.emit (node:events:519:28)
-npm error node-pre-gyp ERR! stack     at maybeClose (node:internal/child_process:1101:16)
-npm error node-pre-gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:304:5)
-npm error node-pre-gyp ERR! System Darwin 24.6.0
-npm error node-pre-gyp ERR! command &quot;/nix/store/4whakvkkpcgbdzxl1y32vq7rb73k4faq-nodejs-22.20.0/bin/node&quot; &quot;/nix/build/nix-5463-2620750420/source/node_modules/.bin/node-pre-gyp&quot; &quot;install&quot; &quot;--fallback-to-build&quot; &quot;--update-binary&quot;
-npm error node-pre-gyp ERR! cwd /nix/build/nix-5463-2620750420/source/node_modules/canvas
-npm error node-pre-gyp ERR! node -v v22.20.0
-npm error node-pre-gyp ERR! node-pre-gyp -v v1.0.11
-npm error node-pre-gyp ERR! not ok
-npm error Log files were not written due to an error writing to the directory: /nix/store/m4d0hckndwadljinshlbzmbfcbz8xcmg-documenso-1.12.6-npm-deps/_logs
-npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal</pre>
-
-pingvin-share.backend
-<pre>patchPhase completed in 59 seconds
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing npmBuildHook
-warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
-For more information, see: https://pris.ly/prisma-config
-
-Environment variables loaded from prisma/.env
-Prisma schema loaded from prisma/schema.prisma
-Error:
-Cannot find module &#x27;/nix/build/nix-5463-2620750422/backend/node_modules/@prisma/client/runtime/query_engine_bg.sqlite.wasm-base64.js&#x27;
-Require stack:
-- /nix/store/iw9x60ixlk21z53zz3zbyjcww6pk75sc-prisma-6.19.0/lib/prisma/packages/cli/build/index.js
-
-</pre>
+diff --git a/pkgs/applications/editors/vim/plugins/cocPlugins.nix b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
+index ad047a6edec0..72041c1658a5 100644
+--- a/pkgs/applications/editors/vim/plugins/cocPlugins.nix
++++ b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
+@@ -13,6 +13,7 @@
+   coc-git,
+   coc-haxe,
+   coc-highlight,
++  coc-html,
+   coc-pyright,
+   coc-sh,
+   coc-spell-checker,
+@@ -84,6 +85,11 @@ final: prev: {
+     src = "${coc-highlight}/lib/node_modules/coc-highlight";
+   };
+ 
++  coc-html = buildVimPlugin {
++    inherit (coc-html) pname version meta;
++    src = "${coc-html}/lib/node_modules/coc-html";
++  };
++
+   coc-pyright = buildVimPlugin {
+     pname = "coc-pyright";
+     inherit (coc-pyright) version meta;
+diff --git a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
+index 5ea1f4f27b5d..9c0072aadb14 100644
+--- a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
++++ b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
+@@ -7,7 +7,6 @@ final: prev:
+ let
+   nodePackageNames = [
+     "coc-go"
+-    "coc-html"
+     "coc-java"
+     "coc-jest"
+     "coc-json"
+diff --git a/pkgs/by-name/co/coc-html/package.nix b/pkgs/by-name/co/coc-html/package.nix
+new file mode 100644
+index 000000000000..b1cb3dc0b246
+--- /dev/null
++++ b/pkgs/by-name/co/coc-html/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  yarnConfigHook,
++  yarnBuildHook,
++  yarnInstallHook,
++  nodejs,
++  nix-update-script,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "coc-html";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "neoclide";
++    repo = "coc-html";
++    tag = finalAttrs.version;
++    hash = "sha256-dMjkG/djycRhRPIMCQ1PYvfXVxlWHtcNjouW+bCm59I=";
++  };
++
++  yarnOfflineCache = fetchYarnDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-hb8H7tI4OouLBTwuSx3UVw7I52HTYxOFkAVJGaIKHzI=";
++  };
++
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    yarnInstallHook
++    nodejs
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Html language server extension for coc.nvim";
++    homepage = "https://github.com/neoclide/coc-html";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pyrox0 ];
++  };
++})
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 79a20cc46c01..f3e7213e750c 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -83,6 +83,7 @@ mapAliases {
+   inherit (pkgs) coc-git; # added 2025-10-01
+   inherit (pkgs) coc-haxe; # Added 2025-11-05
+   inherit (pkgs) coc-highlight; # Added 2025-11-05
++  inherit (pkgs) coc-html; # Added 2025-11-05
+   coc-imselect = throw "coc-imselect was removed because it was broken"; # added 2023-08-21
+   inherit (pkgs) coc-pyright; # added 2024-07-14
+   coc-metals = throw "coc-metals was removed because it was deprecated upstream. vimPlugins.nvim-metals is its official replacement."; # Added 2024-10-16
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index e2c788b4009c..23b4797648c1 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -22,7 +22,6 @@
+ , "cdk8s-cli"
+ , "clipboard-cli"
+ , "coc-go"
+-, "coc-html"
+ , "coc-java"
+ , "coc-jest"
+ , "coc-json"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index 944468075c9b..a17628a0d3b0 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -37668,27 +37668,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  coc-html = nodeEnv.buildNodePackage {
+-    name = "coc-html";
+-    packageName = "coc-html";
+-    version = "1.8.0";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/coc-html/-/coc-html-1.8.0.tgz";
+-      sha512 = "NXmTfHF/TxysUeSstDyLUcfv6LlK08PnltVZCe1J7XpG/QHRRq0sjhkNqkHJVfFT/Vo2NC4lv5Bc9UIWdjGGuw==";
+-    };
+-    dependencies = [
+-      sources."typescript-4.9.5"
+-    ];
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "Html extension for coc.nvim";
+-      homepage = "https://github.com/neoclide/coc-html#readme";
+-      license = "MIT";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   coc-java = nodeEnv.buildNodePackage {
+     name = "coc-java";
+     packageName = "coc-java";
