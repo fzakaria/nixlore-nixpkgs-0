@@ -1,50 +1,22 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv/freebsd: update gnu-config scripts of autotools packages
-Date: Fri, 11 Dec 2026 05:01:25 +0000
-Message-ID: <600626.patch.c729ec346184@nixpkgs.nixlore.dev>
-In-Reply-To: <600626@nixpkgs.nixlore.dev>
-References: <600626@nixpkgs.nixlore.dev>
+Subject: default for users.users.<name>.autoSubUidGidRange incorrect
+Date: Wed, 05 Nov 2025 01:25:22 +0000
+Message-ID: <459079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600626/commits/c729ec346184c8b5c89f36a4f702f99dd99af562
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459079
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/freebsd/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+Hi, the default value for `users.users.<name>.autoSubUidGidRange` and `users.extraUsers.<name>.autoSubUidGidRange` is currently listed incorrectly
+https://search.nixos.org/options?channel=25.05&query=users.*users.%3Cname%3E.autoSubUidGidRange
 
-diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index 0192238b7ae8..89fc7f01da3f 100644
---- a/pkgs/stdenv/freebsd/default.nix
-+++ b/pkgs/stdenv/freebsd/default.nix
-@@ -412,7 +412,14 @@ let
-         extraNativeBuildInputs = [
-           ./unpack-source.sh
-           ./always-patchelf.sh
--        ];
-+        ]
-+        # Many tarballs come with obsolete config.guess and config.sub scripts,
-+        # which run programs missing from the build sandbox, such as
-+        # /usr/bin/uname.  The first stage goes without, as its previous stage
-+        # holds only the bootstrap tools.
-+        ++ lib.optional (
-+          prevStage ? updateAutotoolsGnuConfigScriptsHook
-+        ) prevStage.updateAutotoolsGnuConfigScriptsHook;
-         cc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
-           inherit lib stdenvNoCC;
-           name = "${name}-cc";
-@@ -561,6 +568,11 @@ in
-         ninja
-         ;
-       fetchurlReal = super.fetchurl;
-+      # The final stdenv copies these scripts into source trees, and some
-+      # packages, such as automake and libtool, install them with their
-+      # #! line as it is.  Keep it #! /bin/sh, as in the bootstrap stages of
-+      # the GNU/Linux and Darwin stdenvs, rather than the bootstrap shell.
-+      gnu-config = super.gnu-config.overrideAttrs { dontPatchShebangs = true; };
-       freebsd = super.freebsd.overrideScope (
-         self': super': {
-           locales = prevStage.freebsd.locales;
+According to the code it defaults to true for regular users when no explicit ranges are defined:
+https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/config/users-groups.nix#L493-L494
+
+(This probably needs to into a separate issue over at nixpkgs, but also having some information about how the allocation algorithm works within the description would be great too. Is it the common `(uid + 1) * 65536` and `(usersPrimaryGid + 1) * 65536` that often gets used at other places like e.g. LDAP directories? Or how does NixOS do it?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/459079
