@@ -1,27 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourceHanPackages: move packages to toplevel only
-Date: Tue, 04 Nov 2025 19:05:13 +0000
-Message-ID: <437190.rc2491754073@nixpkgs.nixlore.dev>
-In-Reply-To: <437190.rc2488979931@nixpkgs.nixlore.dev>
-References: <437190@nixpkgs.nixlore.dev> <437190.rc2488979931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldapdomaindump: 0.10.0-unstable-2025-04-06 -> 0.10.0
+Date: Wed, 05 Nov 2025 09:38:44 +0000
+Message-ID: <437425.c3490172235@nixpkgs.nixlore.dev>
+In-Reply-To: <437425@nixpkgs.nixlore.dev>
+References: <437425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437190#discussion_r2491754073
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437425#issuecomment-3490172235
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1385,6 +1384,13 @@ mapAliases {
-> [...]
->    source-han-serif-traditional-chinese = throw "'source-han-serif-traditional-chinese' has been renamed to/replaced by 'source-han-serif'"; # Converted to throw 2025-10-27
-> +  sourceHanPackages.mono = source-han-mono; # Added 2025-11-03
-> +  sourceHanPackages.sans = source-han-sans; # Added 2025-11-03
-> +  sourceHanPackages.sans-vf-otf = source-han-sans-vf-otf; # Added 2025-11-03
-> +  sourceHanPackages.sans-vf-ttf = source-han-sans-vf-ttf; # Added 2025-11-03
-> +  sourceHanPackages.serif = source-han-serif; # Added 2025-11-03
-> +  sourceHanPackages.serif-vf-otf = source-han-serif-vf-otf; # Added 2025-11-03
-> +  sourceHanPackages.serif-vf-ttf = source-han-serif-vf-ttf; # Added 2025-11-03
-
-added the warnings
+This can be closed, as we are on the latest commit.
+We are already on Tag 0.10.0 and with the unstable-2025-04-06 the three latest Commits are also included:
+https://github.com/dirkjanm/ldapdomaindump/commits/master/
