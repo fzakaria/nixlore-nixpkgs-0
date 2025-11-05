@@ -1,116 +1,195 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: mark as broken on darwin (last successful Hydra build in 2023)
-Date: Wed, 05 Nov 2025 11:50:20 +0000
-Message-ID: <458798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: mark as broken on darwin (last successful Hydra build in 2023)
+Date: Wed, 05 Nov 2025 11:50:21 +0000
+Message-ID: <458798.patch.80f024cbd771@nixpkgs.nixlore.dev>
+In-Reply-To: <458798@nixpkgs.nixlore.dev>
+References: <458798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458798/commits/80f024cbd771b5a622027015f6f1a71d9caa93f4
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/457852
-
-Actions Taken:
-- Identified Darwin builds on Hydra that were last successful in 2023.
-- Checked each identified build to see if it currently has any open Pull Requests.
-- Verified whether the failures for these builds are due to being outdated.
-```
-cccc
-cpp-ipfs-http-client
-doomseeker
-gforth
-glew110
-glicol-cli
-gloox
-gtkgnutella
-irrlicht
-l-smash
-pmenu
-xchainkeys
-yaegi
-```
-Given how cryptic and niche the troubleshooting for Darwin failures can be, and considering the extended period these builds have been failing, this PR marks them as broken.
-
-This action is necessary to conserve compute resources and avoid further waste on inevitable build failures.
-
-Hydra logs:
-https://hydra.nixos.org/job/nixpkgs/trunk/gtkgnutella.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/gtkgnutella.aarch64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/cccc.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/cccc.aarch64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/cpp-ipfs-http-client.x86_64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/doomseeker.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/doomseeker.aarch64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/gforth.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/gforth.aarch64-darwin (already marked as broken)
-
-https://hydra.nixos.org/job/nixpkgs/trunk/glew110.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/glew110.aarch64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/glicol-cli.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/glicol-cli.aarch64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/gloox.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/gloox.aarch64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/irrlicht.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/irrlicht.aarch64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/l-smash.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/l-smash.aarch64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/pmenu.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/pmenu.aarch64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/yaegi.x86_64-darwin
-
-https://hydra.nixos.org/job/nixpkgs/trunk/xchainkeys.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/xchainkeys.aarch64-darwin
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cc/cccc/package.nix                 | 2 ++
+ pkgs/by-name/cp/cpp-ipfs-http-client/package.nix | 2 ++
+ pkgs/by-name/do/doomseeker/package.nix           | 2 ++
+ pkgs/by-name/gf/gforth/package.nix               | 4 +++-
+ pkgs/by-name/gl/glicol-cli/package.nix           | 2 ++
+ pkgs/by-name/gl/gloox/package.nix                | 2 ++
+ pkgs/by-name/gt/gtkgnutella/package.nix          | 2 ++
+ pkgs/by-name/pm/pmenu/package.nix                | 2 ++
+ pkgs/by-name/xc/xchainkeys/package.nix           | 2 ++
+ pkgs/by-name/ya/yaegi/package.nix                | 3 +++
+ pkgs/development/libraries/glew/1.10.nix         | 2 ++
+ pkgs/development/libraries/irrlicht/default.nix  | 2 ++
+ pkgs/development/libraries/l-smash/default.nix   | 2 ++
+ 13 files changed, 28 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458798
-base-commit: 76dd45a7facb6802392df9c800950b4765e7dd09
+diff --git a/pkgs/by-name/cc/cccc/package.nix b/pkgs/by-name/cc/cccc/package.nix
+index e6b65fc32799..437a93ea8e5b 100644
+--- a/pkgs/by-name/cc/cccc/package.nix
++++ b/pkgs/by-name/cc/cccc/package.nix
+@@ -38,5 +38,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2;
+     platforms = lib.platforms.unix;
+     maintainers = [ ];
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
+diff --git a/pkgs/by-name/cp/cpp-ipfs-http-client/package.nix b/pkgs/by-name/cp/cpp-ipfs-http-client/package.nix
+index 322f911d3026..736481da41b9 100644
+--- a/pkgs/by-name/cp/cpp-ipfs-http-client/package.nix
++++ b/pkgs/by-name/cp/cpp-ipfs-http-client/package.nix
+@@ -43,5 +43,7 @@ stdenv.mkDerivation {
+       "x86_64-linux"
+       "x86_64-darwin"
+     ];
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
+diff --git a/pkgs/by-name/do/doomseeker/package.nix b/pkgs/by-name/do/doomseeker/package.nix
+index 476c522b4a87..ff1a248d5a5c 100644
+--- a/pkgs/by-name/do/doomseeker/package.nix
++++ b/pkgs/by-name/do/doomseeker/package.nix
+@@ -56,5 +56,7 @@ stdenv.mkDerivation {
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
+     maintainers = [ ];
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
+diff --git a/pkgs/by-name/gf/gforth/package.nix b/pkgs/by-name/gf/gforth/package.nix
+index 81d57c1b3ff6..6259606c5cce 100644
+--- a/pkgs/by-name/gf/gforth/package.nix
++++ b/pkgs/by-name/gf/gforth/package.nix
+@@ -60,7 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.gnu.org/software/gforth";
+     downloadPage = "https://github.com/forthy42/gforth";
+     license = lib.licenses.gpl3Plus;
+-    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64; # segfault when running ./gforthmi
++    # segfault when running ./gforthmi on aarch64 darwin
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+     platforms = lib.platforms.all;
+     mainProgram = "gforth";
+   };
+diff --git a/pkgs/by-name/gl/glicol-cli/package.nix b/pkgs/by-name/gl/glicol-cli/package.nix
+index 9cfbbc9b691b..fea22fd02b22 100644
+--- a/pkgs/by-name/gl/glicol-cli/package.nix
++++ b/pkgs/by-name/gl/glicol-cli/package.nix
+@@ -36,5 +36,7 @@ rustPlatform.buildRustPackage rec {
+     license = licenses.mit;
+     maintainers = [ ];
+     mainProgram = "glicol-cli";
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
+diff --git a/pkgs/by-name/gl/gloox/package.nix b/pkgs/by-name/gl/gloox/package.nix
+index 71fe57dbeafe..b4d490c2176a 100644
+--- a/pkgs/by-name/gl/gloox/package.nix
++++ b/pkgs/by-name/gl/gloox/package.nix
+@@ -39,5 +39,7 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     maintainers = [ ];
+     platforms = platforms.unix;
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
+diff --git a/pkgs/by-name/gt/gtkgnutella/package.nix b/pkgs/by-name/gt/gtkgnutella/package.nix
+index c27d79e5be10..eaaf9a136916 100644
+--- a/pkgs/by-name/gt/gtkgnutella/package.nix
++++ b/pkgs/by-name/gt/gtkgnutella/package.nix
+@@ -67,5 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ maintainers.doronbehar ];
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
+diff --git a/pkgs/by-name/pm/pmenu/package.nix b/pkgs/by-name/pm/pmenu/package.nix
+index 5905b02197bc..71319a7a532a 100644
+--- a/pkgs/by-name/pm/pmenu/package.nix
++++ b/pkgs/by-name/pm/pmenu/package.nix
+@@ -59,5 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
+     mainProgram = "pmenu";
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
+diff --git a/pkgs/by-name/xc/xchainkeys/package.nix b/pkgs/by-name/xc/xchainkeys/package.nix
+index dfe0c036e4b2..ac6ec9aa0d47 100644
+--- a/pkgs/by-name/xc/xchainkeys/package.nix
++++ b/pkgs/by-name/xc/xchainkeys/package.nix
+@@ -22,5 +22,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3;
+     platforms = lib.platforms.unix;
+     mainProgram = "xchainkeys";
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
+diff --git a/pkgs/by-name/ya/yaegi/package.nix b/pkgs/by-name/ya/yaegi/package.nix
+index 2727ab51586a..030b296e7a92 100644
+--- a/pkgs/by-name/ya/yaegi/package.nix
++++ b/pkgs/by-name/ya/yaegi/package.nix
+@@ -1,4 +1,5 @@
+ {
++  stdenv,
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+@@ -43,5 +44,7 @@ buildGoModule rec {
+     changelog = "https://github.com/traefik/yaegi/releases/tag/${src.rev}";
+     license = licenses.asl20;
+     maintainers = [ ];
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
+diff --git a/pkgs/development/libraries/glew/1.10.nix b/pkgs/development/libraries/glew/1.10.nix
+index 30dd8e2a0401..fb53da723d1a 100644
+--- a/pkgs/development/libraries/glew/1.10.nix
++++ b/pkgs/development/libraries/glew/1.10.nix
+@@ -67,5 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     #["BSD" "GLX" "SGI-B" "GPL2"]
+     pkgConfigModules = [ "glew" ];
+     inherit (mesa.meta) platforms;
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
+diff --git a/pkgs/development/libraries/irrlicht/default.nix b/pkgs/development/libraries/irrlicht/default.nix
+index 0995fb7563a0..5215d7d78947 100644
+--- a/pkgs/development/libraries/irrlicht/default.nix
++++ b/pkgs/development/libraries/irrlicht/default.nix
+@@ -57,5 +57,7 @@ stdenv.mkDerivation {
+     license = lib.licenses.zlib;
+     description = "Open source high performance realtime 3D engine written in C++";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
+diff --git a/pkgs/development/libraries/l-smash/default.nix b/pkgs/development/libraries/l-smash/default.nix
+index 455223596877..c8e33ae7f07f 100644
+--- a/pkgs/development/libraries/l-smash/default.nix
++++ b/pkgs/development/libraries/l-smash/default.nix
+@@ -29,5 +29,7 @@ stdenv.mkDerivation rec {
+     license = licenses.isc;
+     maintainers = [ ];
+     platforms = platforms.all;
++    # The last successful Darwin Hydra build was in 2023
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
