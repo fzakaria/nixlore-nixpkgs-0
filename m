@@ -1,51 +1,23 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rare-regex: add liberodark to maintainers
-Date: Wed, 05 Nov 2025 09:50:29 +0000
-Message-ID: <458420.c3490229409@nixpkgs.nixlore.dev>
-In-Reply-To: <458420@nixpkgs.nixlore.dev>
-References: <458420@nixpkgs.nixlore.dev>
+Subject: Re: [RFC]python-venv: append system python's home when activating python venv
+Date: Wed, 05 Nov 2025 09:50:47 +0000
+Message-ID: <458510.c3490231590@nixpkgs.nixlore.dev>
+In-Reply-To: <458510@nixpkgs.nixlore.dev>
+References: <458510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458420#issuecomment-3490229409
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458510#issuecomment-3490231590
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I expected that the source command will add all necessary stuff to PATH such that also pytest (which is an executable in the python3.withPackages derivation (?)) works. But that is not the case correct ?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Yes, that's the issue i mean.
 
-Command: `nixpkgs-review pr 458420`
-Commit: [`7bd3c7c0b62a12bb589f9b133c550083ee8101c7`](https://github.com/NixOS/nixpkgs/commit/7bd3c7c0b62a12bb589f9b133c550083ee8101c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7bd3c7c0b62a12bb589f9b133c550083ee8101c7..pull/458420/head))
-Merge: [`9459d2987bbbef15bded68116d1ea99748ea067e`](https://github.com/NixOS/nixpkgs/commit/9459d2987bbbef15bded68116d1ea99748ea067e)
+> But I am puzzled why it works on other Distros (they also dont add what you add to the path but pytest still works???): why is that?
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/19097550306
+I think python on other linux distro has no special different than that on nixos. however, those preinstalled system python scripts live in /usr/bin (e.g. on debian apt install python3-pytest), which is always in the PATH. so we always have access to pytest script no mater how we create the python-venv. That might explain why venv's activation script does not append base python's path to PATH. 
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rare-regex
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rare-regex
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- rare-regex
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- rare-regex
+Anyway, i think the proposed change an enhancement to python venv's activation script and it has no conflict on other platforms.
