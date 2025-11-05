@@ -1,44 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_4: 4.2.25 -> 4.2.26
-Date: Wed, 05 Nov 2025 16:10:49 +0000
-Message-ID: <458862.patch.1e7d8a4584ab@nixpkgs.nixlore.dev>
-In-Reply-To: <458862@nixpkgs.nixlore.dev>
-References: <458862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2025.10.3 -> 2025.10.4
+Date: Wed, 05 Nov 2025 16:12:22 +0000
+Message-ID: <458824.c3492095517@nixpkgs.nixlore.dev>
+In-Reply-To: <458824@nixpkgs.nixlore.dev>
+References: <458824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458862/commits/1e7d8a4584abc39dbe1034c6f4efced03752400e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458824#issuecomment-3492095517
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/4.2/releases/4.2.26/
-https://www.djangoproject.com/weblog/2025/nov/05/security-releases/
+@mweinelt platformio works fine for me, that is with this patch applied: https://github.com/NixOS/nixpkgs/pull/456587
 
-Fixes: CVE-2025-64458, CVE-2025-64459
----
- pkgs/development/python-modules/django/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index a661b22f939f..570ee2e03b8b 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -45,7 +45,7 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "4.2.25";
-+  version = "4.2.26";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-     owner = "django";
-     repo = "django";
-     rev = "refs/tags/${version}";
--    hash = "sha256-HUNKvLDLZ1VmcyIN0QVMUJZgmd1zBulhzGzGgkZ/84E=";
-+    hash = "sha256-2NkkQcsY+BDvLGtvjYfGwgAK2S6LDbbcl7CwbwuF5a0=";
-   };
- 
-   patches = [
+Esphome is a different beast however. But I'm confident we can get it to work again
