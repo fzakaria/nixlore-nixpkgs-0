@@ -1,8 +1,8 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] taizen: 0-unstable-2023-06-05 -> 0-unstable-2024-11-16
-Date: Wed, 05 Nov 2025 13:52:22 +0000
-Message-ID: <458443.closed.1762350742@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 13:52:28 +0000
+Message-ID: <458443.reopened.1762350748@nixpkgs.nixlore.dev>
 In-Reply-To: <458443@nixpkgs.nixlore.dev>
 References: <458443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
