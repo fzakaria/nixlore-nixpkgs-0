@@ -1,42 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.rns: 1.0.0 -> 1.0.1
-Date: Wed, 05 Nov 2025 20:08:17 +0000
-Message-ID: <458922.patch.c4dbc1bc6bf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.lxmf: 0.8.0 -> 0.9.1
+Date: Wed, 05 Nov 2025 20:08:18 +0000
+Message-ID: <458922.patch.e0ca3800016a@nixpkgs.nixlore.dev>
 In-Reply-To: <458922@nixpkgs.nixlore.dev>
 References: <458922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458922/commits/c4dbc1bc6bf3c35aec9aa077edfae342857b3be8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458922/commits/e0ca3800016a14fa450fe8927aa921619ddc475b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/1.0.0...1.0.1
-
-Changelog: https://github.com/markqvist/Reticulum/blob/1.0.1/Changelog.md
+Changelog: https://github.com/markqvist/LXMF/releases/tag/0.9.1
 ---
- pkgs/development/python-modules/rns/default.nix | 4 ++--
+ pkgs/development/python-modules/lxmf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 9e41698053a2..c0bea018a117 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
+index 5509557505d0..c795432c45bd 100644
+--- a/pkgs/development/python-modules/lxmf/default.nix
++++ b/pkgs/development/python-modules/lxmf/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "rns";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "lxmf";
+-  version = "0.8.0";
++  version = "0.9.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "markqvist";
-     repo = "Reticulum";
+     repo = "lxmf";
      tag = version;
--    hash = "sha256-d227mAVJKcm3Dx2HS7CvVsyWyLl7GoPSA/YrWjs7jm0=";
-+    hash = "sha256-fbUoZSJtg5RFyZOC4I0d7wbPNcZ1RwmrD/1lHUoNos8=";
+-    hash = "sha256-toxie5QdrgwyvC9v0G7mvGS6/ZEqA5gpRtEeaHgspD0=";
++    hash = "sha256-5sY6Sf4oRwSXQR0YAfqeSmW1aASTT2iZLd5+BFx+5Mw=";
    };
  
-   patches = [
+   build-system = [ setuptools ];
