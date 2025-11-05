@@ -1,27 +1,28 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 4.10.1 -> 4.10.2
-Date: Wed, 05 Nov 2025 14:11:44 +0000
-Message-ID: <458811.c3491437041@nixpkgs.nixlore.dev>
-In-Reply-To: <458811@nixpkgs.nixlore.dev>
-References: <458811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deye-dummycloud: init at c36009e
+Date: Wed, 05 Nov 2025 14:12:11 +0000
+Message-ID: <458603.rc2494688086@nixpkgs.nixlore.dev>
+In-Reply-To: <458603.patch.8cf0821001c0@nixpkgs.nixlore.dev>
+References: <458603@nixpkgs.nixlore.dev> <458603.patch.8cf0821001c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458811#issuecomment-3491437041
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458603#discussion_r2494688086
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/home-automation/deye-dummycloud.nix b/nixos/modules/services/home-automation/deye-dummycloud.nix
+> @@ -0,0 +1,58 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +with lib;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`with` before attrsets (especially `with lib;`, _especially_ file-wide ones, _**especially**_ multiple ones) has been abused to death in the past and is now frowned upon[^1]. Just prepend `lib.` where necessary
 
-Command: `nixpkgs-review pr 458811`
-Commit: `d6baefd543080a3271c49bf6f56dd6bbf6cc6ffd`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cinny (cinny-unwrapped)
+[^1]: `with` before small scopes, like lists, is fine
