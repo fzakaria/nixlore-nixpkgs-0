@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildstream: 2.5.0 -> 2.6.0
-Date: Wed, 05 Nov 2025 00:43:41 +0000
-Message-ID: <450036.closed.1762303421@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 00:43:50 +0000
+Message-ID: <450036.reopened.1762303430@nixpkgs.nixlore.dev>
 In-Reply-To: <450036@nixpkgs.nixlore.dev>
 References: <450036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
