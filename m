@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
-Date: Wed, 05 Nov 2025 00:50:29 +0000
-Message-ID: <457803.closed.1762303829@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 00:50:39 +0000
+Message-ID: <457803.reopened.1762303839@nixpkgs.nixlore.dev>
 In-Reply-To: <457803@nixpkgs.nixlore.dev>
 References: <457803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
