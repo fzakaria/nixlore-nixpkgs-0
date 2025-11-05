@@ -1,169 +1,201 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/30] coc-prettier: migrate from nodePackages
-Date: Wed, 05 Nov 2025 22:36:58 +0000
-Message-ID: <458970.patch.5b047f88c5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/30] coc-r-lsp: migrate from nodePackages
+Date: Wed, 05 Nov 2025 22:36:59 +0000
+Message-ID: <458970.patch.8d8538bdc19c@nixpkgs.nixlore.dev>
 In-Reply-To: <458970@nixpkgs.nixlore.dev>
 References: <458970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970/commits/5b047f88c5eab03db5ffae1c97b894aacf83f1e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970/commits/8d8538bdc19c0c02104f1eb23410957b301d52b8
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/cocPlugins.nix        |  6 ++++
+ .../editors/vim/plugins/cocPlugins.nix        |  6 +++
  .../vim/plugins/nodePackagePlugins.nix        |  1 -
- pkgs/by-name/co/coc-prettier/package.nix      | 31 +++++++++++++++++++
+ pkgs/by-name/co/coc-r-lsp/package.nix         | 45 +++++++++++++++++++
  pkgs/development/node-packages/aliases.nix    |  1 +
  .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 30 ------------------
- 6 files changed, 38 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/by-name/co/coc-prettier/package.nix
+ .../node-packages/node-packages.nix           | 41 -----------------
+ 6 files changed, 52 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/by-name/co/coc-r-lsp/package.nix
 
 diff --git a/pkgs/applications/editors/vim/plugins/cocPlugins.nix b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
-index a0daa890a590..6f97d234a45e 100644
+index 6f97d234a45e..96a0d3668fda 100644
 --- a/pkgs/applications/editors/vim/plugins/cocPlugins.nix
 +++ b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
-@@ -20,6 +20,7 @@
-   coc-lists,
-   coc-markdownlint,
+@@ -22,6 +22,7 @@
    coc-pairs,
-+  coc-prettier,
+   coc-prettier,
    coc-pyright,
++  coc-r-lsp,
    coc-sh,
    coc-spell-checker,
-@@ -126,6 +127,11 @@ final: prev: {
-     src = "${coc-pairs}/lib/node_modules/coc-pairs";
+   coc-toml,
+@@ -138,6 +139,11 @@ final: prev: {
+     src = "${coc-pyright}/lib/node_modules/coc-pyright";
    };
  
-+  coc-prettier = buildVimPlugin {
-+    inherit (coc-prettier) pname version meta;
-+    src = "${coc-prettier}/lib/node_modules/coc-prettier";
++  coc-r-lsp = buildVimPlugin {
++    inherit (coc-r-lsp) pname version meta;
++    src = "${coc-r-lsp}/lib/node_modules/coc-r-lsp";
 +  };
 +
-   coc-pyright = buildVimPlugin {
-     pname = "coc-pyright";
-     inherit (coc-pyright) version meta;
+   coc-sh = buildVimPlugin {
+     pname = "coc-sh";
+     inherit (coc-sh) version meta;
 diff --git a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
-index 75c0b98e19cc..eaf61edc4852 100644
+index eaf61edc4852..0f06c534971b 100644
 --- a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
 +++ b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
 @@ -8,7 +8,6 @@ let
    nodePackageNames = [
      "coc-go"
      "coc-ltex"
--    "coc-prettier"
-     "coc-r-lsp"
+-    "coc-r-lsp"
      "coc-rust-analyzer"
      "coc-smartf"
-diff --git a/pkgs/by-name/co/coc-prettier/package.nix b/pkgs/by-name/co/coc-prettier/package.nix
+     "coc-snippets"
+diff --git a/pkgs/by-name/co/coc-r-lsp/package.nix b/pkgs/by-name/co/coc-r-lsp/package.nix
 new file mode 100644
-index 000000000000..d632e4ec547a
+index 000000000000..af8c885ff0ac
 --- /dev/null
-+++ b/pkgs/by-name/co/coc-prettier/package.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/by-name/co/coc-r-lsp/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  buildNpmPackage,
++  stdenvNoCC,
 +  fetchFromGitHub,
++  fetchYarnDeps,
++  yarnConfigHook,
++  yarnBuildHook,
++  yarnInstallHook,
++  nodejs,
 +  nix-update-script,
 +}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "coc-prettier";
-+  version = "11.0.1";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "coc-r-lsp";
++  version = "1.2.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "neoclide";
-+    repo = "coc-prettier";
++    repo = "coc-r-lsp";
 +    tag = finalAttrs.version;
-+    hash = "sha256-QD31kF7HIsh7C6ykt+x7utLEmN7msprGstoRa3PC7j8=";
++    hash = "sha256-pjxnNzWOqlVWNNvEF9Yx1aQa4i3BpJoenuGQmY/k1QA=";
 +  };
 +
-+  npmDepsHash = "sha256-vKkW3PbeN3KtJHLvr0HBMiDx9XZgyBZD40gENDnoOSs=";
++  yarnOfflineCache = fetchYarnDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-BUg1ZhJn3pF2cQB6b1Fe0jsd9gi2ZyMhCt7SXtjvY54=";
++  };
 +
-+  npmBuildScript = "prepare";
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    yarnInstallHook
++    nodejs
++  ];
++
++  NODE_OPTIONS = "--openssl-legacy-provider";
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Prettier extension for coc.nvim";
-+    homepage = "https://github.com/neoclide/coc-prettier";
++    description = "R LSP client for coc.nvim";
++    homepage = "https://github.com/neoclide/coc-r-lsp";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +})
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index f41719a54684..5912ce1b158d 100644
+index 5912ce1b158d..443b606592bd 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -92,6 +92,7 @@ mapAliases {
-   inherit (pkgs) coc-markdownlint; # Added 2025-11-05
-   coc-metals = throw "coc-metals was removed because it was deprecated upstream. vimPlugins.nvim-metals is its official replacement."; # Added 2024-10-16
-   inherit (pkgs) coc-pairs; # added 2025-11-05
-+  inherit (pkgs) coc-prettier; # added 2025-11-05
+@@ -95,6 +95,7 @@ mapAliases {
+   inherit (pkgs) coc-prettier; # added 2025-11-05
    inherit (pkgs) coc-pyright; # added 2024-07-14
    coc-python = throw "coc-python was removed because it was abandoned upstream on 2020-12-24. Upstream now recommends using coc-pyright or coc-jedi instead."; # added 2024-10-15
++  inherit (pkgs) coc-r-lsp; # added 2025-11-05
    coc-rls = throw "coc-rls was removed because rls was deprecated in 2022. You should use coc-rust-analyzer instead, as rust-analyzer is maintained."; # added 2025-10-01
+   inherit (pkgs) coc-sh; # added 2025-10-02
+   inherit (pkgs) coc-spell-checker; # added 2025-10-01
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 7accc20a6cfd..836422e69316 100644
+index 836422e69316..c5a7326a4943 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
 @@ -23,7 +23,6 @@
  , "clipboard-cli"
  , "coc-go"
  , "coc-ltex"
--, "coc-prettier"
- , "coc-r-lsp"
+-, "coc-r-lsp"
  , "coc-rust-analyzer"
  , "coc-smartf"
+ , "coc-snippets"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index a81ae174a66b..43d47b8e11c4 100644
+index 43d47b8e11c4..4c6316b03fdd 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -24776,15 +24776,6 @@ let
-         sha512 = "tdN8qQGvNjw4CHbY+XXk0JgCXn9QiF21a55rBe5LJAU+kDyC4WQn4+awm2Xfk2lQMk5fKup9XgzTZtGkjBdP9Q==";
+@@ -32525,15 +32525,6 @@ let
+         sha512 = "6TDy/abTQk+zDGYazgbIPc+4JoXdwC8NHU9Pbn4UJP1fehUyZmM4RHp5IthX7A6L5KS30PRui+j+tbbMMMafdw==";
        };
      };
--    "prettier-3.5.3" = {
--      name = "prettier";
--      packageName = "prettier";
--      version = "3.5.3";
+-    "vscode-jsonrpc-8.2.0" = {
+-      name = "vscode-jsonrpc";
+-      packageName = "vscode-jsonrpc";
+-      version = "8.2.0";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/prettier/-/prettier-3.5.3.tgz";
--        sha512 = "QQtaxnoDJeAkDvDKWCLiwIXkTgRhwYDEQCghU9Z6q03iyek/rxRh/2lC3HB7P8sWT2xC/y5JDctPLBIGzHKbhw==";
+-        url = "https://registry.npmjs.org/vscode-jsonrpc/-/vscode-jsonrpc-8.2.0.tgz";
+-        sha512 = "C+r0eKJUIfiDIfwJhria30+TYWPtuHJXHtI7J0YlOmKAo7ogxP20T0zxB7HZQIFhIyvoBPwWskjxrvAtfjyZfA==";
 -      };
 -    };
-     "pretty-hrtime-1.0.3" = {
-       name = "pretty-hrtime";
-       packageName = "pretty-hrtime";
-@@ -37686,27 +37677,6 @@ in
+     "vscode-jsonrpc-8.2.1" = {
+       name = "vscode-jsonrpc";
+       packageName = "vscode-jsonrpc";
+@@ -32597,15 +32588,6 @@ let
+         sha512 = "924/h0AqsMtA5yK22GgMtCYiMdCOtWTSGgUOkgEDX+wk2b0x4sAfLiO4NxBxqbiVtz7K7/1/RgVrVI0NClZwqA==";
+       };
+     };
+-    "vscode-languageserver-protocol-3.17.5" = {
+-      name = "vscode-languageserver-protocol";
+-      packageName = "vscode-languageserver-protocol";
+-      version = "3.17.5";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/vscode-languageserver-protocol/-/vscode-languageserver-protocol-3.17.5.tgz";
+-        sha512 = "mb1bvRJN8SVznADSGWM9u/b07H7Ecg0I3OgXDuLdn307rl/J3A9YD6/eYOssqhecL27hK1IPZAsaqh00i/Jljg==";
+-      };
+-    };
+     "vscode-languageserver-textdocument-1.0.11" = {
+       name = "vscode-languageserver-textdocument";
+       packageName = "vscode-languageserver-textdocument";
+@@ -37677,29 +37659,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  coc-prettier = nodeEnv.buildNodePackage {
--    name = "coc-prettier";
--    packageName = "coc-prettier";
--    version = "11.0.0";
+-  coc-r-lsp = nodeEnv.buildNodePackage {
+-    name = "coc-r-lsp";
+-    packageName = "coc-r-lsp";
+-    version = "1.2.1";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/coc-prettier/-/coc-prettier-11.0.0.tgz";
--      sha512 = "QksBbo3rpqNdVljuzhnjyJGb6J6O+Q7vKhIqyB7nt4Jz3s9eAPI1NAqMaVhptE+V95D2A6srMl+YiBObZu94Qg==";
+-      url = "https://registry.npmjs.org/coc-r-lsp/-/coc-r-lsp-1.2.1.tgz";
+-      sha512 = "SOsCwIuQeE4eiX/Scgs2nL1WnR0JwFZ2/Edh3dx5ijmZSlEPxdc0PnMUN0hT9y96jK5/ZHAByC3qEperpWqPUA==";
 -    };
 -    dependencies = [
--      sources."prettier-3.5.3"
+-      sources."vscode-jsonrpc-8.2.0"
+-      sources."vscode-languageserver-protocol-3.17.5"
+-      sources."vscode-languageserver-textdocument-1.0.12"
+-      sources."vscode-languageserver-types-3.17.5"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "Prettier extension for coc.nvim";
--      homepage = "https://github.com/neoclide/coc-prettier#readme";
+-      description = "R language server extension for coc.nvim";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   coc-r-lsp = nodeEnv.buildNodePackage {
-     name = "coc-r-lsp";
-     packageName = "coc-r-lsp";
+   coc-rust-analyzer = nodeEnv.buildNodePackage {
+     name = "coc-rust-analyzer";
+     packageName = "coc-rust-analyzer";
