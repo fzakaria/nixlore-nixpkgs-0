@@ -1,15 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Remove most usages of `allowSubstitutes = false` and `preferLocalBuild = true` from the tree
-Date: Wed, 05 Nov 2025 17:37:35 +0000
-Message-ID: <458878.reopened.1762364255@nixpkgs.nixlore.dev>
-In-Reply-To: <458878@nixpkgs.nixlore.dev>
-References: <458878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: 2024.2.7 -> 2025.0.0
+Date: Wed, 05 Nov 2025 17:38:03 +0000
+Message-ID: <458886.c3492527397@nixpkgs.nixlore.dev>
+In-Reply-To: <458886@nixpkgs.nixlore.dev>
+References: <458886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458878
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458886#issuecomment-3492527397
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458886`
+Commit: `8fdfa024e270d54324c429cdf5bca9671c4c4603`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.litterrobot
+- python312Packages.pylitterbot
+- python312Packages.pylitterbot.dist
+- python313Packages.pylitterbot
+- python313Packages.pylitterbot.dist
