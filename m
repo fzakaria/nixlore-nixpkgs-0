@@ -1,39 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_13/83]_accerciser:_3.46.2_=E2=86=92_3.48.0?=
-Date: Wed, 05 Nov 2025 13:11:51 +0000
-Message-ID: <458816.patch.fe18aa5d3313@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_14/83]_gnome-console:_49.0_=E2=86=92_49.1?=
+Date: Wed, 05 Nov 2025 13:11:52 +0000
+Message-ID: <458816.patch.43ec8323ea62@nixpkgs.nixlore.dev>
 In-Reply-To: <458816@nixpkgs.nixlore.dev>
 References: <458816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/fe18aa5d3313635a19ed1a576b37338330c5f498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/43ec8323ea62df734062343a8ff77d138eed043f
 X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/accerciser/-/compare/3.46.2...3.48.0
+https://gitlab.gnome.org/GNOME/gnome-console/-/compare/49.0...49.1
 ---
- pkgs/by-name/ac/accerciser/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-console/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ac/accerciser/package.nix b/pkgs/by-name/ac/accerciser/package.nix
-index d3c133575abb..bc41b5d9be94 100644
---- a/pkgs/by-name/ac/accerciser/package.nix
-+++ b/pkgs/by-name/ac/accerciser/package.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/by-name/gn/gnome-console/package.nix b/pkgs/by-name/gn/gnome-console/package.nix
+index e6c37c1433de..dca8e48b97ec 100644
+--- a/pkgs/by-name/gn/gnome-console/package.nix
++++ b/pkgs/by-name/gn/gnome-console/package.nix
+@@ -21,11 +21,11 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "accerciser";
--  version = "3.46.2";
-+  version = "3.48.0";
- 
-   format = "other";
+ stdenv.mkDerivation rec {
+   pname = "gnome-console";
+-  version = "49.0";
++  version = "49.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/accerciser/${lib.versions.majorMinor version}/accerciser-${version}.tar.xz";
--    hash = "sha256-r/RpRR8k5YdpPE9/en+GpQU8ZrIDOndDrZ2DhHSWdw4=";
-+    hash = "sha256-kCiOiQCidKOu4gUw6zkWRZlK6YZyIJFroPXEZ3v+n00=";
+     url = "mirror://gnome/sources/gnome-console/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-no6WRvRz0B9LSnvOLEetImtK6D+r8ky7tKyU9qxdXMI=";
++    hash = "sha256-/KOf0EHgXufKbSpcggAZN9Aq4VE/PzZRvTeuDi72bj4=";
    };
  
    nativeBuildInputs = [
