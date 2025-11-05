@@ -1,15 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: old notification config files aren't removed
-Date: Wed, 05 Nov 2025 00:26:06 +0000
-Message-ID: <458206.c3488546716@nixpkgs.nixlore.dev>
-In-Reply-To: <458206@nixpkgs.nixlore.dev>
-References: <458206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20251028 -> 20251102
+Date: Wed, 05 Nov 2025 00:26:15 +0000
+Message-ID: <458472.c3488547006@nixpkgs.nixlore.dev>
+In-Reply-To: <458472@nixpkgs.nixlore.dev>
+References: <458472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458206#issuecomment-3488546716
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458472#issuecomment-3488547006
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm.. fair enough, we could add a "cleanup" step first which wipes everything under `/etc/crowdsec/notifications/` before adding the new files. Any opinions on this approach?
+@NixOS/nixpkgs-merge-bot merge
