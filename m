@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyvesync: 3.1.2 -> 3.1.4
-Date: Wed, 05 Nov 2025 22:12:36 +0000
-Message-ID: <458962.patch.173fa573ba2e@nixpkgs.nixlore.dev>
-In-Reply-To: <458962@nixpkgs.nixlore.dev>
-References: <458962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] librewolf-unwrapped: 144.0 -> 144.0.2
+Date: Wed, 05 Nov 2025 22:13:48 +0000
+Message-ID: <458588.c3493775161@nixpkgs.nixlore.dev>
+In-Reply-To: <458588@nixpkgs.nixlore.dev>
+References: <458588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458962/commits/173fa573ba2eace377b34bc7dcbe3b9f6e481f7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458588#issuecomment-3493775161
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvesync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On x86_64-linux:
+- [x] starts
+- [ ] check about:support 
+    - [X] library versions are what you expect to make sure no unexpected things get vendored
+    - [ ] encoding/decoding support
+        I'm on WSL, so all of mine is software support.
+- [x] check media (video) is playing
+- [ ] check media (audio) is playing
+    I don't have audio set up on my WSL instance.
+- [X] check librewolf patches have an effect (e.g. checking the librewolf cookie toggle), we had bugs where LW patches would just be ignored and the browser would be virtually identical to upstream firefox.
 
-diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
-index a51d9d831cf8..540d2ef158e3 100644
---- a/pkgs/development/python-modules/pyvesync/default.nix
-+++ b/pkgs/development/python-modules/pyvesync/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyvesync";
--  version = "3.1.2";
-+  version = "3.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "webdjoe";
-     repo = "pyvesync";
-     tag = version;
--    hash = "sha256-SZ1ZL79f1FHTnNEU9oew8JcWA20NphIX4fXr3NS7THU=";
-+    hash = "sha256-l+b53B8Bdd/WnM2Oe9srST2T2KXaQfXtfc5+BwNte90=";
-   };
- 
-   build-system = [ setuptools ];
+I don't have ability to test the unchecked ones now.
