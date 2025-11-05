@@ -1,52 +1,19 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ramalama: 0.13.0 -> 0.14.0
-Date: Wed, 05 Nov 2025 02:19:37 +0000
-Message-ID: <458288.c3488869555@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 02:19:38 +0000
+Message-ID: <458288.r3419372362@nixpkgs.nixlore.dev>
 In-Reply-To: <458288@nixpkgs.nixlore.dev>
 References: <458288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458288#issuecomment-3488869555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458288#pullrequestreview-3419372362
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 458288`
-Commit: `8e4e580dbf28fe19af84334dab1f15ffa913ac79`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
+Reviewed-by: booxter <booxter@users.noreply.github.com>
