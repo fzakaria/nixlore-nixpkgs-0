@@ -1,65 +1,55 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parlance: init at 0-unstable-2025-11-09
-Date: Wed, 05 Nov 2025 01:53:24 +0000
-Message-ID: <458687.patch.ed0296be6a99@nixpkgs.nixlore.dev>
-In-Reply-To: <458687@nixpkgs.nixlore.dev>
-References: <458687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lsp-plugins: mention vst3 support in longDescription
+Date: Wed, 05 Nov 2025 01:56:08 +0000
+Message-ID: <458688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458687/commits/ed0296be6a994b72e2aeaa53681c997958aadd0b
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458688
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parlance/package.nix | 40 ++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/pa/parlance/package.nix
+https://github.com/lsp-plugins/lsp-plugins#building
 
-diff --git a/pkgs/by-name/pa/parlance/package.nix b/pkgs/by-name/pa/parlance/package.nix
-new file mode 100644
-index 000000000000..898c49b3b417
---- /dev/null
-+++ b/pkgs/by-name/pa/parlance/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "parlance";
-+  version = "0-unstable-2025-11-09";
-+
-+  __structuredAttrs = true;
-+  # Tests bind servers to localhost
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "buyukakyuz";
-+    repo = "parlance";
-+    rev = "e663c3bec86faf9b2eb0a1df30e287797571776f";
-+    hash = "sha256-4OG2MZkLoQua4ehiEW3whOIBWfjtxRYOx4QwXgsmEhE=";
-+  };
-+
-+  cargoHash = "sha256-P4VDLSbshdeWlYCoJxLzlmpUYP9cq3EXc3KYesTvHLs=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ];
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-+    description = "Peer-to-peer messaging with LAN multicast or bootstrap server discovery";
-+    homepage = "https://github.com/buyukakyuz/parlance";
-+    license = lib.licenses.unfree; # https://github.com/buyukakyuz/parlance/issues/1
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "parlance";
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458688
+base-commit: 0462958bc8a64fad75e5e71506d8990b72cf659f
