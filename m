@@ -1,34 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-facter: 0.4.1 -> 0.4.2
-Date: Wed, 05 Nov 2025 11:23:14 +0000
-Message-ID: <458600.c3490652024@nixpkgs.nixlore.dev>
-In-Reply-To: <458600@nixpkgs.nixlore.dev>
-References: <458600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: shebang had space "#! /nix/store/..."
+Date: Wed, 05 Nov 2025 11:25:52 +0000
+Message-ID: <458775.c3490662873@nixpkgs.nixlore.dev>
+In-Reply-To: <458775@nixpkgs.nixlore.dev>
+References: <458775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458600#issuecomment-3490652024
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458775#issuecomment-3490662873
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Do you have any evidence at all that this might cause problems? [This page](https://www.in-ulm.de/~mascheck/various/shebang/#blankforbidden), last updated in 2021, claims otherwise. See also [this StackExchange question](https://unix.stackexchange.com/questions/276751/is-space-allowed-between-shebang-and-bin-bash).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 458600`
-Commit: `303e0aa77dc2dd7a8c2646436a37616f42c25dac`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nixos-facter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nixos-facter
+If not I don't think this is worth the rebuilds.
