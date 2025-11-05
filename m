@@ -1,15 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_djv_2.0.8_=E2=86=92_3.0.0?=
-Date: Tue, 04 Nov 2025 09:47:10 +0000
-Message-ID: <426523.closed.1762249630@nixpkgs.nixlore.dev>
-In-Reply-To: <426523@nixpkgs.nixlore.dev>
-References: <426523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: shorten inline comments
+Date: Wed, 05 Nov 2025 11:51:35 +0000
+Message-ID: <426309.rc2494139768@nixpkgs.nixlore.dev>
+In-Reply-To: <426309.rc2215266490@nixpkgs.nixlore.dev>
+References: <426309@nixpkgs.nixlore.dev> <426309.rc2215266490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426523
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426309#discussion_r2494139768
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -1,21 +1,18 @@
+> 
+>  ## Things done
+> 
+> -
+> +
+
+Since https://github.com/NixOS/nixpkgs/pull/425516 has not progressed in months, I'd like to proceed here.
