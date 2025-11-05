@@ -1,8 +1,8 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] typstfmt: drop
-Date: Wed, 05 Nov 2025 10:19:21 +0000
-Message-ID: <455686.reopened.1762337961@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 10:26:52 +0000
+Message-ID: <455686.merged.1762338412@nixpkgs.nixlore.dev>
 In-Reply-To: <455686@nixpkgs.nixlore.dev>
 References: <455686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 9aced175e9cc44332f28e6a9f355ef168be8ba66.
