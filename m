@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20251028 -> 20251102
-Date: Wed, 05 Nov 2025 00:38:45 +0000
-Message-ID: <458472.c3488573408@nixpkgs.nixlore.dev>
-In-Reply-To: <458472@nixpkgs.nixlore.dev>
-References: <458472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
+Date: Wed, 05 Nov 2025 00:47:09 +0000
+Message-ID: <458083.c3488599545@nixpkgs.nixlore.dev>
+In-Reply-To: <458083@nixpkgs.nixlore.dev>
+References: <458083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458472#issuecomment-3488573408
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#issuecomment-3488599545
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malob wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: malob is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: malob is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Re-running CI due to a since-fixed unrelated treefmt-nix failure
