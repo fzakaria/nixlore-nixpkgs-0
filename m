@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Lunar-Client Version 3.5.3 update
-Date: Wed, 05 Nov 2025 22:50:15 +0000
-Message-ID: <458972.reopened.1762383015@nixpkgs.nixlore.dev>
-In-Reply-To: <458972@nixpkgs.nixlore.dev>
-References: <458972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.markitdown: relax dependency on magika
+Date: Wed, 05 Nov 2025 22:50:35 +0000
+Message-ID: <458927.c3493939585@nixpkgs.nixlore.dev>
+In-Reply-To: <458927@nixpkgs.nixlore.dev>
+References: <458927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458972
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458927#issuecomment-3493939585
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458927`
+Commit: `72f6705f494dd6cb5a90b14d53e5896da27ca452`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
