@@ -1,80 +1,57 @@
-From: "Zexin Yuan" <git@yzx9.xyz>
+From: "nikitawootten" <nikitawootten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] taplo: add toml-test
-Date: Wed, 05 Nov 2025 02:26:51 +0000
-Message-ID: <458692.patch.74cfe4614562@nixpkgs.nixlore.dev>
-In-Reply-To: <458692@nixpkgs.nixlore.dev>
-References: <458692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stegsnow: init at 20130616-8
+Date: Wed, 05 Nov 2025 02:29:08 +0000
+Message-ID: <458693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458692/commits/74cfe4614562bff690aaf4ac5516bd552a00ed70
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458693
+X-GitHub-Login: nikitawootten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taplo/package.nix | 41 +++++++++++++++++++++++++++++--
- 1 file changed, 39 insertions(+), 2 deletions(-)
+This PR packages [stegsnow](https://darkside.com.au/snow/), a utility for hiding messages in whitespace at the end of lines of a file.
 
-diff --git a/pkgs/by-name/ta/taplo/package.nix b/pkgs/by-name/ta/taplo/package.nix
-index aafc29f7a8a1..c866d85ee39f 100644
---- a/pkgs/by-name/ta/taplo/package.nix
-+++ b/pkgs/by-name/ta/taplo/package.nix
-@@ -5,10 +5,16 @@
-   fetchFromGitHub,
-   pkg-config,
-   openssl,
--  withLsp ? true,
-   installShellFiles,
-   versionCheckHook,
-+
-+  # passthru dependencies
-   nix-update-script,
-+  runCommand,
-+  toml-test,
-+
-+  # Optional feature
-+  withLsp ? true,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -52,7 +58,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+
-+    tests = {
-+      toml-test =
-+        let
-+          # Unfortunately, taplo does not yet pass all toml-test v1.6.0 tests.
-+          # Some of the failures are reported issues, others may not be.
-+          # https://github.com/tamasfe/taplo/issues/486
-+          skips = [
-+            "valid/comment/nonascii"
-+            "valid/datetime/edge"
-+            "valid/key/quoted-unicode"
-+            "valid/string/quoted-unicode"
-+            "invalid/control/multi-cr"
-+            "invalid/control/rawmulti-cr"
-+            "invalid/table/super-twice"
-+          ];
-+        in
-+        runCommand "taplo-toml-test"
-+          {
-+            nativeBuildInputs = [
-+              finalAttrs.finalPackage
-+              toml-test
-+            ];
-+          }
-+          ''
-+            toml-test taplo ${lib.concatMapStringsSep " " (a: "-skip ${a}") skips} -- toml-test
-+            touch "$out"
-+          '';
-+    };
-+  };
- 
-   meta = {
-     description = "TOML toolkit written in Rust";
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458693
+base-commit: c81871f789d41b4627e77eb5c7a4bc9fa6f4e069
