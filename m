@@ -1,190 +1,150 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/30] coc-flutter: migrate from nodePackages
-Date: Wed, 05 Nov 2025 22:36:48 +0000
-Message-ID: <458970.patch.57a98fb28394@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/30] coc-haxe: migrate from nodePackages
+Date: Wed, 05 Nov 2025 22:36:49 +0000
+Message-ID: <458970.patch.9ec68a08a425@nixpkgs.nixlore.dev>
 In-Reply-To: <458970@nixpkgs.nixlore.dev>
 References: <458970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970/commits/57a98fb2839429ba0330dd465395058e9ed81a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970/commits/9ec68a08a425c0a56de07bd711d41235ba44f4fc
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/cocPlugins.nix        |  6 ++
+ .../editors/vim/plugins/cocPlugins.nix        |  6 ++++
  .../vim/plugins/nodePackagePlugins.nix        |  1 -
- pkgs/by-name/co/coc-flutter/package.nix       | 72 +++++++++++++++++++
+ pkgs/by-name/co/coc-haxe/package.nix          | 31 +++++++++++++++++++
  pkgs/development/node-packages/aliases.nix    |  1 +
  .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 17 -----
- 6 files changed, 79 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/by-name/co/coc-flutter/package.nix
+ .../node-packages/node-packages.nix           | 18 -----------
+ 6 files changed, 38 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/by-name/co/coc-haxe/package.nix
 
 diff --git a/pkgs/applications/editors/vim/plugins/cocPlugins.nix b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
-index 386ca166259c..4d8d6d752d1b 100644
+index 4d8d6d752d1b..779c2f122198 100644
 --- a/pkgs/applications/editors/vim/plugins/cocPlugins.nix
 +++ b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
-@@ -9,6 +9,7 @@
-   coc-emmet,
-   coc-eslint,
+@@ -11,6 +11,7 @@
    coc-explorer,
-+  coc-flutter,
+   coc-flutter,
    coc-git,
++  coc-haxe,
    coc-pyright,
    coc-sh,
-@@ -61,6 +62,11 @@ final: prev: {
-     src = "${coc-explorer}/lib/node_modules/coc-explorer";
+   coc-spell-checker,
+@@ -72,6 +73,11 @@ final: prev: {
+     src = "${coc-git}/lib/node_modules/coc-git";
    };
  
-+  coc-flutter = buildVimPlugin {
-+    inherit (coc-flutter) pname version meta;
-+    src = "${coc-flutter}/lib/node_modules/coc-flutter";
++  coc-haxe = buildVimPlugin {
++    inherit (coc-haxe) pname version meta;
++    src = "${coc-haxe}/lib/node_modules/coc-haxe";
 +  };
 +
-   coc-git = buildVimPlugin {
-     inherit (coc-git) pname version meta;
-     src = "${coc-git}/lib/node_modules/coc-git";
+   coc-pyright = buildVimPlugin {
+     pname = "coc-pyright";
+     inherit (coc-pyright) version meta;
 diff --git a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
-index 2aa9373bf7be..be6d66429ff2 100644
+index be6d66429ff2..ef789c87c9ee 100644
 --- a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
 +++ b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
-@@ -6,7 +6,6 @@
- final: prev:
+@@ -7,7 +7,6 @@ final: prev:
  let
    nodePackageNames = [
--    "coc-flutter"
      "coc-go"
-     "coc-haxe"
+-    "coc-haxe"
      "coc-highlight"
-diff --git a/pkgs/by-name/co/coc-flutter/package.nix b/pkgs/by-name/co/coc-flutter/package.nix
+     "coc-html"
+     "coc-java"
+diff --git a/pkgs/by-name/co/coc-haxe/package.nix b/pkgs/by-name/co/coc-haxe/package.nix
 new file mode 100644
-index 000000000000..e720ed66bc48
+index 000000000000..ba184cbf75fe
 --- /dev/null
-+++ b/pkgs/by-name/co/coc-flutter/package.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/by-name/co/coc-haxe/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  stdenv,
-+  esbuild,
-+  buildGoModule,
-+  yarnBuildHook,
-+  yarnInstallHook,
-+  yarnConfigHook,
-+  nodejs,
-+  fetchYarnDeps,
++  buildNpmPackage,
 +  fetchFromGitHub,
 +  nix-update-script,
 +}:
-+let
-+  esbuild' =
-+    let
-+      version = "0.9.0";
-+    in
-+    esbuild.override {
-+      buildGoModule =
-+        args:
-+        buildGoModule (
-+          args
-+          // {
-+            inherit version;
-+            src = fetchFromGitHub {
-+              owner = "evanw";
-+              repo = "esbuild";
-+              rev = "v${version}";
-+              hash = "sha256-+4oNM39cN7zCld4WwLVDHQFyvVhdsqKTLLiF2a9+KP0=";
-+            };
-+            vendorHash = "sha256-2ABWPqhK2Cf4ipQH7XvRrd+ZscJhYPc3SV2cGT0apdg=";
-+          }
-+        );
-+    };
-+in
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "coc-flutter";
-+  version = "0-unstable-2023-03-22";
++buildNpmPackage (finalAttrs: {
++  pname = "coc-haxe";
++  version = "0.21.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "iamcco";
-+    repo = "coc-flutter";
-+    rev = "883c269eaacbeddbd4fb08e32e6a05051933429d";
-+    hash = "sha256-K3NvqZnAEj/qfsvomYl7dPtEo3ad7w1dCfZHjMRwbAA=";
++    owner = "vantreeseba";
++    repo = "coc-haxe";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iveWhxkrX8EaBfh8IwKrTLw1AiGBmNva9G0p3rMwOi8=";
 +  };
 +
-+  yarnOfflineCache = fetchYarnDeps {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-aEjfhjkMlHSdISfG9baRfaUiTUbj8TPZi2edAFiqKlg=";
-+  };
++  npmDepsHash = "sha256-1RrhUyICnYDM9qC9dEZLDPQdsFqcu8Nn/enfm+PgM00=";
 +
-+  nativeBuildInputs = [
-+    yarnBuildHook
-+    yarnConfigHook
-+    yarnInstallHook
-+    nodejs
-+    esbuild'
-+  ];
++  npmBuildScript = "prepare";
 +
-+  env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Flutter support for (Neo)vim";
-+    homepage = "https://github.com/iamcco/coc-flutter";
++    description = "Haxe language server extension for coc.nvim";
++    homepage = "https://github.com/vantreeseba/coc-haxe";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +})
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index fc4ddcf9e584..03ec60b68424 100644
+index 03ec60b68424..f58b18ef74cd 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -79,6 +79,7 @@ mapAliases {
-   inherit (pkgs) coc-emmet; # Added 2025-11-05
-   inherit (pkgs) coc-eslint; # Added 2025-11-05;
+@@ -81,6 +81,7 @@ mapAliases {
    inherit (pkgs) coc-explorer; # added 2025-10-01
-+  inherit (pkgs) coc-flutter; # Added 2025-11-05
+   inherit (pkgs) coc-flutter; # Added 2025-11-05
    inherit (pkgs) coc-git; # added 2025-10-01
++  inherit (pkgs) coc-haxe; # Added 2025-11-05
    coc-imselect = throw "coc-imselect was removed because it was broken"; # added 2023-08-21
    inherit (pkgs) coc-pyright; # added 2024-07-14
+   coc-metals = throw "coc-metals was removed because it was deprecated upstream. vimPlugins.nvim-metals is its official replacement."; # Added 2024-10-16
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index a49371e2cbed..099817681e41 100644
+index 099817681e41..d62643d581f3 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -21,7 +21,6 @@
- , "browser-sync"
+@@ -22,7 +22,6 @@
  , "cdk8s-cli"
  , "clipboard-cli"
--, "coc-flutter"
  , "coc-go"
- , "coc-haxe"
+-, "coc-haxe"
  , "coc-highlight"
+ , "coc-html"
+ , "coc-java"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index f58b8c1d4c14..745982865423 100644
+index 745982865423..f3018c07041c 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -37643,23 +37643,6 @@ in
+@@ -37668,24 +37668,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  coc-flutter = nodeEnv.buildNodePackage {
--    name = "coc-flutter";
--    packageName = "coc-flutter";
--    version = "1.9.10";
+-  coc-haxe = nodeEnv.buildNodePackage {
+-    name = "coc-haxe";
+-    packageName = "coc-haxe";
+-    version = "0.21.1";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/coc-flutter/-/coc-flutter-1.9.10.tgz";
--      sha512 = "Of3V4dn76ZdBp0ZjUq0c600Z1IMzT9k6574a7V/pnxMIb1gYP8+MgDqO1Mw/YzNTU/ovXQLb2zGJm6UnJhgQ3g==";
+-      url = "https://registry.npmjs.org/coc-haxe/-/coc-haxe-0.21.1.tgz";
+-      sha512 = "oz4kKSH/rw3pk/T3Ecro2qDpG4nt64BuyKyJkiETEIf2HMgbmYzFdz6e8TklobclQTbOic903+3azwze95BVsQ==";
 -    };
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "flutter support for (Neo)vim";
+-      description = "Haxe language server extension for coc.nvim";
+-      homepage = "https://github.com/vantreeseba/coc-haxe#readme";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   coc-go = nodeEnv.buildNodePackage {
-     name = "coc-go";
-     packageName = "coc-go";
+   coc-highlight = nodeEnv.buildNodePackage {
+     name = "coc-highlight";
+     packageName = "coc-highlight";
