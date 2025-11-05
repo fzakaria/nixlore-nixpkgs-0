@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 4.10.1 -> 4.10.2
-Date: Wed, 05 Nov 2025 14:18:59 +0000
-Message-ID: <458811.c3491474093@nixpkgs.nixlore.dev>
-In-Reply-To: <458811@nixpkgs.nixlore.dev>
-References: <458811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 11.2.0 -> 11.3.0
+Date: Wed, 05 Nov 2025 14:24:11 +0000
+Message-ID: <458668.r3422386870@nixpkgs.nixlore.dev>
+In-Reply-To: <458668@nixpkgs.nixlore.dev>
+References: <458668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458811#issuecomment-3491474093
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458668#pullrequestreview-3422386870
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wahjava wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: wahjava is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: wahjava is a maintainer of all touched packages.
+Tests pass and I checked the upstream diff. LGTM, thanks!
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
