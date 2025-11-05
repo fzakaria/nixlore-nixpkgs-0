@@ -1,125 +1,45 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rustPlatform.cargoAuditHook: init
+Subject: [PATCH 1/1] python3Packages.django_5_1: 5.1.13 -> 5.1.14
 Date: Wed, 05 Nov 2025 17:19:14 +0000
-Message-ID: <458881.patch.815d4e1f457e@nixpkgs.nixlore.dev>
-In-Reply-To: <458881@nixpkgs.nixlore.dev>
-References: <458881@nixpkgs.nixlore.dev>
+Message-ID: <458882.patch.da677ebcc76f@nixpkgs.nixlore.dev>
+In-Reply-To: <458882@nixpkgs.nixlore.dev>
+References: <458882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881/commits/815d4e1f457eea593129f5e8826926dd21ca1708
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458882/commits/da677ebcc76f9b48e31dd9f7587ee4c2dc706add
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../rust/hooks/cargo-audit-hook.sh            | 50 +++++++++++++++++++
- pkgs/build-support/rust/hooks/default.nix     | 20 +++++++-
- 2 files changed, 68 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/build-support/rust/hooks/cargo-audit-hook.sh
+https://docs.djangoproject.com/en/5.1/releases/5.1.14/
+https://www.djangoproject.com/weblog/2025/nov/05/security-releases/
 
-diff --git a/pkgs/build-support/rust/hooks/cargo-audit-hook.sh b/pkgs/build-support/rust/hooks/cargo-audit-hook.sh
-new file mode 100644
-index 000000000000..0b238a3115a7
---- /dev/null
-+++ b/pkgs/build-support/rust/hooks/cargo-audit-hook.sh
-@@ -0,0 +1,50 @@
-+
-+cargoAuditHook() {
-+    echo "Executing cargoAuditHook"
-+
-+    local -a dirsArray
-+    concatTo dirsArray "$(getAllOutputNames)"
-+
-+    # Get all the files created with cargo-auditable
-+    local -a auditableFiles
-+    mapfile -d $'\0' auditableFiles < <(grep --null -rl "AUDITABLE_VERSION_INFO" "${dirsArray[@]}" )
-+    nixDebugLog "cargo-auditable files:"
-+    nixDebugLog "${auditableFiles[*]}"
-+
-+    local auditArgs=(
-+      # If someone has an old checkout don't complain
-+      "--stale"
-+      # Don't try to fetch an updated database
-+      "--no-fetch"
-+      # Only look at the OS and CPU arch we are building for
-+      "--target-os" "@os@"
-+      "--target-arch" "@arch@"
-+      # Use the Nixpkgs database
-+      "--db" "@auditDatabase@"
-+      # Ignore yanked because we cannot look that up in the sandbox
-+      "--ignore" "yanked"
-+      "bin"
-+    )
-+
-+    if (( ${#auditableFiles[@]} == 0 )); then
-+      # If there's nothing to audit, don't do anything.
-+      return
-+    fi
-+
-+    local json human
-+    # Only audit one executable per cargo lock file since cargo-audit doesn't know what was used
-+    # where
-+    json="$(cargo audit --json "${auditArgs[@]}" "${auditableFiles[0]}" 2> /dev/null || true)"
-+    human="$(cargo audit "${auditArgs[@]}" "${auditableFiles[0]}" 2> /dev/null || true)"
-+
-+    echo "cargo-audit report of $pname"
-+    echo "note that there may be false-positives."
-+    nixDebugLog "$(echo "$json" | jq -c)"
-+    echo "$human"
-+
-+    echo "Finished cargoAuditHook"
-+}
-+
-+if [[ ! -v runCargoAudit ]]; then
-+  postFixupHooks+=(cargoAuditHook)
-+fi
-diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-index d57f1b09c40a..decd0a3238aa 100644
---- a/pkgs/build-support/rust/hooks/default.nix
-+++ b/pkgs/build-support/rust/hooks/default.nix
-@@ -2,6 +2,7 @@
-   cargo-nextest,
-   clang,
-   diffutils,
-+  rust-advisory-db,
-   lib,
-   makeSetupHook,
-   rust,
-@@ -16,7 +17,19 @@
-   tests,
-   pkgsCross,
- }:
--{
-+lib.fix (self: {
-+  cargoAuditHook = makeSetupHook {
-+    name = "cargo-audit-hook.sh";
-+    substitutions = {
-+      inherit (stdenv.targetPlatform.rust.platform) arch os;
-+      auditDatabase = rust-advisory-db;
-+    };
-+    propagatedBuildInputs = [
-+      pkgsHostTarget.cargo-audit
-+      pkgsHostTarget.jq
-+    ];
-+  } ./cargo-audit-hook.sh;
-+
-   cargoBuildHook = makeSetupHook {
-     name = "cargo-build-hook.sh";
-     substitutions = {
-@@ -24,6 +37,9 @@
-       inherit (rust.envVars) setEnv;
+Fixes: CVE-2025-64458, CVE-2025-64459
+(cherry picked from commit de33b86b68708b0278b7f26cb5dbbf3f13738fba)
+---
+ pkgs/development/python-modules/django/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index 74f6ac073d88..387261e812a6 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -44,7 +44,7 @@
  
-     };
-+    propagatedBuildInputs = [
-+      self.cargoAuditHook
-+    ];
-     passthru.tests = {
-       test = tests.rust-hooks.cargoBuildHook;
-       ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
-@@ -135,4 +151,4 @@
-     };
-     meta.license = lib.licenses.mit;
-   } ./rust-bindgen-hook.sh;
--}
-+})
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "5.1.13";
++  version = "5.1.14";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-y6wBMQ2BA6UUOJDWGhidCFwthtXZU2r0oGOUUSwKvQE=";
++    hash = "sha256-zRyI1aSRTyOjRogRj2Kgtr1jMPUTvoGHKypK2vQumhw=";
+   };
+ 
+   patches = [
