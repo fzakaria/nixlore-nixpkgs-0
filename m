@@ -1,58 +1,113 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Alessandro Di Federico" <ale.nix@clearmind.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.torchcrepe: cleanup, add missing torchcodec dependency
-Date: Wed, 05 Nov 2025 20:43:15 +0000
-Message-ID: <458936@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] uclibc-ng: detect CONFIG_ARM_EABI from platform
+Date: Wed, 05 Nov 2025 20:43:16 +0000
+Message-ID: <458935.patch.90b59828be45@nixpkgs.nixlore.dev>
+In-Reply-To: <458935@nixpkgs.nixlore.dev>
+References: <458935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458936
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935/commits/90b59828be4571927f60d56acdc54f2c598509cc
+X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.torchcrepe: cleanup**
-- **python3Packages.torchcrepe: add missing torchcodec dependency**
-
-cc @DerDennisOP
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This commit introduces a `isEabi` predicate for platforms and employs it
+to detect whether to configure uclibc with CONFIG_ARM_EABI or not.
 ---
+ lib/systems/inspect.nix               |  5 +++++
+ lib/systems/parse.nix                 | 12 +++++++++++-
+ pkgs/by-name/uc/uclibc-ng/package.nix |  4 +++-
+ 3 files changed, 19 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458936
-base-commit: 61c44034286cd1c8b3237a169be6406170323e24
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index c1876093600d..0a8e1ac8e702 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -440,6 +440,11 @@ rec {
+     isPE = {
+       kernel.execFormat = execFormats.pe;
+     };
++
++    isEabi = {
++      abi.eabi = true;
++    };
++
+   };
+ 
+   # given two patterns, return a pattern which is their logical AND.
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index c76aa592fc28..86f8c169d901 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -662,15 +662,19 @@ rec {
+     # On ARM, this corresponds to ARMEABI.
+     eabi = {
+       float = "soft";
++      eabi = true;
+     };
+     eabihf = {
+       float = "hard";
++      eabi = true;
+     };
+ 
+     # Other architectures should use ELF in embedded situations.
+     elf = { };
+ 
+-    androideabi = { };
++    androideabi = {
++      eabi = true;
++    };
+     android = {
+       assertions = [
+         {
+@@ -684,9 +688,11 @@ rec {
+ 
+     gnueabi = {
+       float = "soft";
++      eabi = true;
+     };
+     gnueabihf = {
+       float = "hard";
++      eabi = true;
+     };
+     gnu = {
+       assertions = [
+@@ -730,17 +736,21 @@ rec {
+ 
+     musleabi = {
+       float = "soft";
++      eabi = true;
+     };
+     musleabihf = {
+       float = "hard";
++      eabi = true;
+     };
+     musl = { };
+ 
+     uclibceabi = {
+       float = "soft";
++      eabi = true;
+     };
+     uclibceabihf = {
+       float = "hard";
++      eabi = true;
+     };
+     uclibc = { };
+ 
+diff --git a/pkgs/by-name/uc/uclibc-ng/package.nix b/pkgs/by-name/uc/uclibc-ng/package.nix
+index c6aca9bbd3d1..e1396b34c2d0 100644
+--- a/pkgs/by-name/uc/uclibc-ng/package.nix
++++ b/pkgs/by-name/uc/uclibc-ng/package.nix
+@@ -51,8 +51,10 @@ let
+   + lib.optionalString (stdenv.hostPlatform.gcc.float or "" == "soft") ''
+     UCLIBC_HAS_FPU n
+   ''
+-  + lib.optionalString stdenv.hostPlatform.isAarch32 ''
++  + lib.optionalString stdenv.hostPlatform.isEabi ''
+     CONFIG_ARM_EABI y
++  ''
++  + lib.optionalString stdenv.hostPlatform.isAarch32 ''
+     ARCH_WANTS_BIG_ENDIAN n
+     ARCH_BIG_ENDIAN n
+     ARCH_WANTS_LITTLE_ENDIAN y
