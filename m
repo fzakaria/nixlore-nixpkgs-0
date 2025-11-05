@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certinfo: 1.0.38 -> 1.0.39
-Date: Wed, 05 Nov 2025 21:13:55 +0000
-Message-ID: <458875.r3424451505@nixpkgs.nixlore.dev>
-In-Reply-To: <458875@nixpkgs.nixlore.dev>
-References: <458875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma-language-server: 6.18.0 -> 6.19.0
+Date: Wed, 05 Nov 2025 21:14:15 +0000
+Message-ID: <458849.merged.1762377255@nixpkgs.nixlore.dev>
+In-Reply-To: <458849@nixpkgs.nixlore.dev>
+References: <458849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458875#pullrequestreview-3424451505
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458849
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f29276f5c1097bed5a8e74e6efa08c084b609e37.
