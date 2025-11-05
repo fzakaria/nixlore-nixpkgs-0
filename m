@@ -1,15 +1,15 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] xsstrike: init at 3.1.6
-Date: Wed, 05 Nov 2025 21:56:17 +0000
-Message-ID: <458949.closed.1762379777@nixpkgs.nixlore.dev>
-In-Reply-To: <458949@nixpkgs.nixlore.dev>
-References: <458949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] itsycal: 0.15.6 -> 0.15.7
+Date: Wed, 05 Nov 2025 21:56:29 +0000
+Message-ID: <458955.c3493686475@nixpkgs.nixlore.dev>
+In-Reply-To: <458955@nixpkgs.nixlore.dev>
+References: <458955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458955#issuecomment-3493686475
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
