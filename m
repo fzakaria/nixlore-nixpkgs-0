@@ -1,66 +1,107 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos-rebuild-ng: update manual
-Date: Wed, 05 Nov 2025 16:14:15 +0000
-Message-ID: <458863.patch.85bc1a430539@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos-rebuild-ng: move grouping of nix args to parse_args
+Date: Wed, 05 Nov 2025 16:14:16 +0000
+Message-ID: <458863.patch.d48645aa660a@nixpkgs.nixlore.dev>
 In-Reply-To: <458863@nixpkgs.nixlore.dev>
 References: <458863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458863/commits/85bc1a4305399c70fff673795ee93532c9be22be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458863/commits/d48645aa660a34a0edd139fbb236fca4ebadb7db
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ni/nixos-rebuild-ng/nixos-rebuild.8.scd   | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ .../src/nixos_rebuild/__init__.py             | 17 +++++++++--------
+ .../nixos-rebuild-ng/src/tests/test_main.py   | 19 +++++++++++++------
+ 2 files changed, 22 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-index fdb3b1382d99..610549f68204 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-@@ -18,13 +18,11 @@ nixos-rebuild - reconfigure a NixOS machine
- # SYNOPSIS
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index d6b719faa300..a0e0ebed2f6e 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -198,13 +198,15 @@ def get_main_parser() -> argparse.ArgumentParser:
  
- ; document here only non-deprecated flags
--_nixos-rebuild_ \[--verbose] [--max-jobs MAX_JOBS] [--cores CORES] [--log-format LOG_FORMAT] [--keep-going] [--keep-failed] [--fallback] [--repair] [--option OPTION OPTION] [--builders BUILDERS]++
--	\[--include INCLUDE] [--quiet] [--print-build-logs] [--show-trace] [--accept-flake-config] [--refresh] [--impure] [--offline] [--no-net] [--recreate-lock-file]++
--	\[--no-update-lock-file] [--no-write-lock-file] [--no-registries] [--commit-lock-file] [--update-input UPDATE_INPUT] [--override-input OVERRIDE_INPUT OVERRIDE_INPUT]++
--	\[--no-build-output] [--use-substitutes] [--help] [--file FILE] [--attr ATTR] [--flake [FLAKE]] [--no-flake] [--install-bootloader] [--profile-name PROFILE_NAME]++
--	\[--specialisation SPECIALISATION] [--rollback] [--upgrade] [--upgrade-all] [--json] [--ask-sudo-password] [--sudo] [--no-reexec]++
--	\[--image-variant VARIANT]++
--	\[--build-host BUILD_HOST] [--target-host TARGET_HOST]++
-+_nixos-rebuild_ \[--verbose] [--quiet] [--max-jobs MAX_JOBS] [--cores CORES] [--log-format LOG_FORMAT] [--keep-going] [--keep-failed] [--fallback] [--repair] [--option OPTION OPTION] [--builders BUILDERS] [--include INCLUDE]++
-+	\[--print-build-logs] [--show-trace] [--accept-flake-config] [--refresh] [--impure] [--offline] [--no-net] [--recreate-lock-file] [--no-update-lock-file] [--no-write-lock-file] [--no-registries] [--commit-lock-file]++
-+	\[--update-input UPDATE_INPUT] [--override-input OVERRIDE_INPUT OVERRIDE_INPUT] [--no-build-output] [--use-substitutes] [--help] [--debug] [--file FILE] [--attr ATTR] [--flake [FLAKE]] [--no-flake] [--install-bootloader]++
-+	\[--profile-name PROFILE_NAME] [--specialisation SPECIALISATION] [--rollback] [--upgrade] [--upgrade-all] [--json] [--ask-sudo-password] [--sudo] [--no-reexec]++
-+	\[--build-host BUILD_HOST] [--target-host TARGET_HOST] [--no-build-nix] [--image-variant IMAGE_VARIANT]++
- 	\[{switch,boot,test,build,edit,repl,dry-build,dry-run,dry-activate,build-image,build-vm,build-vm-with-bootloader,list-generations}]
+ def parse_args(
+     argv: list[str],
+-) -> tuple[argparse.Namespace, dict[str, argparse.Namespace]]:
++) -> tuple[argparse.Namespace, GroupedNixArgs]:
+     parser, sub_parsers = get_parser()
+     args = parser.parse_args(argv[1:])
+-    args_groups = {
+-        group: parser.parse_known_args(argv[1:])[0]
+-        for group, parser in sub_parsers.items()
+-    }
++    grouped_nix_args = GroupedNixArgs.from_parsed_args_groups(
++        {
++            group: parser.parse_known_args(argv[1:])[0]
++            for group, parser in sub_parsers.items()
++        }
++    )
  
- # DESCRIPTION
-@@ -260,9 +258,10 @@ It must be one of the following:
- 	When set, *nixos-rebuild* prefixes activation commands with sudo.
- 	Setting this option allows deploying as a non-root user.
+     if args.help or args.action is None:
+         if WITH_SHELL_FILES:
+@@ -266,12 +268,11 @@ def parse_args(
+     if args.flake and (args.file or args.attr):
+         parser.error("--flake cannot be used with --file or --attr")
  
--*--ask-sudo-password*
-+*--ask-sudo-password*, *-S*
- 	When set, *nixos-rebuild* will ask for sudo password for remote
- 	activation (i.e.: on *--target-host*) at the start of the build process.
-+	Implies *--sudo*.
+-    return args, args_groups
++    return args, grouped_nix_args
  
- *--file* _path_, *-f* _path_
- 	Enable and build the NixOS system from the specified file. The file must
-@@ -305,9 +304,9 @@ Flake-related options:
- Builder options:
  
- *--verbose,*  *-v*,  *--quiet*,  *--log-format*,  *--no-build-output*, *-Q*,
--*--max-jobs*, *-j*, *--cores*, *--keep-going*, *-k*, *--keep-failed*, *-K*,
--*--fallback*, *--include*, *-I*, *--option*, *--repair*, *--builders*,
--*--print-build-logs*, *-L*, *--show-trace*
-+*--no-link*, *--max-jobs*, *-j*, *--cores*, *--keep-going*, *-k*,
-+*--keep-failed*, *-K*, *--fallback*, *--include*, *-I*, *--option*, *--repair*,
-+*--builders*, *--print-build-logs*, *-L*, *--show-trace*
+ def execute(argv: list[str]) -> None:
+-    args, args_groups = parse_args(argv)
+-    grouped_nix_args = GroupedNixArgs.from_parsed_args_groups(args_groups)
++    args, grouped_nix_args = parse_args(argv)
  
- See the Nix manual, *nix flake lock --help* or *nix-build --help* for details.
- 
+     if args.upgrade or args.upgrade_all:
+         nix.upgrade_channels(args.upgrade_all, args.sudo)
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index 73187861c780..4c5f67196234 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -65,8 +65,7 @@ def test_parse_args() -> None:
+     assert r1.install_grub is True
+     assert r1.profile_name == "system"
+     assert r1.action == "switch"
+-    # round-trip test (ensure that we have the same flags as parsed)
+-    assert nr.utils.dict_to_flags(vars(g1["common_flags"])) == [
++    assert nr.utils.dict_to_flags(g1.common_flags) == [
+         "--option",
+         "foo1",
+         "bar1",
+@@ -74,7 +73,13 @@ def test_parse_args() -> None:
+         "foo2",
+         "bar2",
+     ]
+-    assert nr.utils.dict_to_flags(vars(g1["flake_common_flags"])) == [
++    assert nr.utils.dict_to_flags(g1.flake_common_flags) == [
++        "--option",
++        "foo1",
++        "bar1",
++        "--option",
++        "foo2",
++        "bar2",
+         "--update-input",
+         "input1",
+         "--update-input",
+@@ -112,13 +117,15 @@ def test_parse_args() -> None:
+     assert r2.action == "dry-build"
+     assert r2.file == "foo"
+     assert r2.attr == "bar"
+-    # round-trip test (ensure that we have the same flags as parsed)
+-    assert nr.utils.dict_to_flags(vars(g2["common_flags"])) == [
++    assert nr.utils.dict_to_flags(g2.common_flags) == [
+         "-vvv",
+         "--quiet",
+         "--quiet",
+     ]
+-    assert nr.utils.dict_to_flags(vars(g2["common_build_flags"])) == [
++    assert nr.utils.dict_to_flags(g2.build_flags) == [
++        "-vvv",
++        "--quiet",
++        "--quiet",
+         "--include",
+         "include1",
+         "--include",
