@@ -1,15 +1,29 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron-source.electron_36: remove, electron_36-bin: mark as insecure
-Date: Wed, 05 Nov 2025 19:18:18 +0000
-Message-ID: <458485.c3492925255@nixpkgs.nixlore.dev>
-In-Reply-To: <458485@nixpkgs.nixlore.dev>
-References: <458485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mopsa: fix propagated inputs
+Date: Wed, 05 Nov 2025 20:18:52 +0000
+Message-ID: <458538.c3493181210@nixpkgs.nixlore.dev>
+In-Reply-To: <458538@nixpkgs.nixlore.dev>
+References: <458538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458485#issuecomment-3492925255
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458538#issuecomment-3493181210
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries! It's sad that upstream is in this abandoned state, but I might consider packaging https://github.com/AstralVixen/GeForce-Infinity in its stead if I ever felt like it
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458538`
+Commit: `5c644ee904683c3ef96d56dbc448720e0f876540`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mopsa (mopsa.bin, ocamlPackages.mopsa.bin)
+- nixpkgs-manual
+- ocamlPackages.mopsa
