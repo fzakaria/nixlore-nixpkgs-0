@@ -1,38 +1,69 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_52/83]_python3.pkgs.pyatspi:_2.46.1_=E2=86=92_2.58.0?=
-Date: Wed, 05 Nov 2025 13:12:30 +0000
-Message-ID: <458816.patch.8c1f55949bd3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_53/83]_fixup!_gdm:_49.0.1_=E2=86=92_49.1?=
+Date: Wed, 05 Nov 2025 13:12:31 +0000
+Message-ID: <458816.patch.c080fcc722fa@nixpkgs.nixlore.dev>
 In-Reply-To: <458816@nixpkgs.nixlore.dev>
 References: <458816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/8c1f55949bd3ae780ab643258a7f5b618e02cd02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/c080fcc722fa4006f395679712c721a9254eec9d
 X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pyatspi/-/compare/2.46.1...2.58.0
 ---
- pkgs/development/python-modules/pyatspi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gd/gdm/fix-paths.patch | 12 ++++--------
+ pkgs/by-name/gd/gdm/package.nix     |  2 --
+ 2 files changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatspi/default.nix b/pkgs/development/python-modules/pyatspi/default.nix
-index df80e01731ee..564c7af8d456 100644
---- a/pkgs/development/python-modules/pyatspi/default.nix
-+++ b/pkgs/development/python-modules/pyatspi/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyatspi";
--  version = "2.46.1";
-+  version = "2.58.0";
-   format = "other";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "+R9qV0NOnAfRPVxL+BndeOjuYFqsKuRdjGTCgRT7BBs=";
-+    sha256 = "6dKQ1TzH4wZtly/RilDuiF77i+CqJSYvGe9/iE/qDv8=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/by-name/gd/gdm/fix-paths.patch b/pkgs/by-name/gd/gdm/fix-paths.patch
+index bd4e92e4aadb..2de3f651a327 100644
+--- a/pkgs/by-name/gd/gdm/fix-paths.patch
++++ b/pkgs/by-name/gd/gdm/fix-paths.patch
+@@ -1,13 +1,9 @@
+ diff --git a/daemon/gdm-local-display-factory.c b/daemon/gdm-local-display-factory.c
+-index 513b9733d..0c1c8007f 100644
++index ad2e65cf7..61fb78db8 100644
+ --- a/daemon/gdm-local-display-factory.c
+ +++ b/daemon/gdm-local-display-factory.c
+-@@ -269,10 +269,10 @@ struct GdmDisplayServerConfiguration {
+-         const char *session_type;
+- } display_server_configuration[] = {
+- #ifdef ENABLE_WAYLAND_SUPPORT
+--        { "wayland", GDM_KEY_WAYLAND_ENABLE, "/usr/bin/Xwayland", "wayland" },
+-+        { "wayland", GDM_KEY_WAYLAND_ENABLE, "@xwayland@/bin/Xwayland", "wayland" },
++@@ -272,7 +272,7 @@ struct GdmDisplayServerConfiguration {
++         { "wayland", GDM_KEY_WAYLAND_ENABLE, NULL, "wayland" },
+  #endif
+  #ifdef ENABLE_X11_SUPPORT
+ -        { "xorg", GDM_KEY_XORG_ENABLE, "/usr/bin/Xorg", "x11" },
+@@ -16,7 +12,7 @@ index 513b9733d..0c1c8007f 100644
+          { NULL, NULL, NULL },
+  };
+ diff --git a/daemon/gdm-manager.c b/daemon/gdm-manager.c
+-index 9568e963f..b1bc8800a 100644
++index 457dcf88d..a71b89ba8 100644
+ --- a/daemon/gdm-manager.c
+ +++ b/daemon/gdm-manager.c
+ @@ -154,7 +154,7 @@ plymouth_is_running (void)
+diff --git a/pkgs/by-name/gd/gdm/package.nix b/pkgs/by-name/gd/gdm/package.nix
+index 550e1e4f40eb..b47e16314df3 100644
+--- a/pkgs/by-name/gd/gdm/package.nix
++++ b/pkgs/by-name/gd/gdm/package.nix
+@@ -27,7 +27,6 @@
+   plymouth,
+   coreutils,
+   xorgserver,
+-  xwayland,
+   dbus,
+   nixos-icons,
+   runCommand,
+@@ -112,7 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
+         coreutils
+         plymouth
+         xorgserver
+-        xwayland
+         dbus
+         ;
+     })
