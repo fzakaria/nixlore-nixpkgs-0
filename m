@@ -1,26 +1,15 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
-Date: Wed, 05 Nov 2025 13:49:42 +0000
-Message-ID: <457803.rc2494595634@nixpkgs.nixlore.dev>
-In-Reply-To: <457803.rc2494350551@nixpkgs.nixlore.dev>
-References: <457803@nixpkgs.nixlore.dev> <457803.rc2494350551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.22.2390 -> 0.24.420
+Date: Wed, 05 Nov 2025 13:53:09 +0000
+Message-ID: <457986.c3491342669@nixpkgs.nixlore.dev>
+In-Reply-To: <457986@nixpkgs.nixlore.dev>
+References: <457986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803#discussion_r2494595634
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457986#issuecomment-3491342669
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-> @@ -318,6 +321,12 @@ effectiveStdenv.mkDerivation rec {
->        ../include/onnxruntime/core/session/onnxruntime_*.h
->    '';
->  
-> +  # See comments in `cudaPackages.nccl`
-> +  postFixup = lib.optionalString cudaSupport ''
-> +    remove-references-to -t "${lib.getBin cuda_nvcc}" ''${!outputLib}/lib/libonnxruntime_providers_cuda.so
-> +  '';
-> +  disallowedRequisites = [ (lib.getBin cuda_nvcc) ];
-
-ah, that makes sense, thank you!
+Unsure whether the failures on Darwin are new (does nixpkgs build using sandbox=true there?), but if they're not new then I'm happy for this to be merged.
