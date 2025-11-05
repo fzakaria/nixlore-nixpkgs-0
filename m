@@ -1,57 +1,41 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.rust-tools-nvim: recommend switching to rustaceanvim
-Date: Wed, 05 Nov 2025 12:44:28 +0000
-Message-ID: <458806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.rust-tools-nvim: recommend switching to rustaceanvim
+Date: Wed, 05 Nov 2025 12:44:29 +0000
+Message-ID: <458806.patch.a8ff0638e5a0@nixpkgs.nixlore.dev>
+In-Reply-To: <458806@nixpkgs.nixlore.dev>
+References: <458806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458806/commits/a8ff0638e5a050f0feabf409df179ac85e137e4c
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The project is archived, but still functions, so no need to remove it yet
-
-Closes https://github.com/NixOS/nixpkgs/issues/454172
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The project is archived, but still functions, so no need to remove it
+yet
 ---
+ pkgs/applications/editors/vim/plugins/aliases.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458806
-base-commit: 09d3831f44af7689a2bc1b190ee69160561da363
+diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+index d3099a3b5b51..7dad6f4e806e 100644
+--- a/pkgs/applications/editors/vim/plugins/aliases.nix
++++ b/pkgs/applications/editors/vim/plugins/aliases.nix
+@@ -42,7 +42,7 @@ mapAliases (
+     blueballs-neovim = throw "`blueballs-neovim` has been removed"; # added 2025-06-17
+     BufOnly = BufOnly-vim;
+     calendar = calendar-vim;
+-    coc-rls = throw "coc-rls has been removed, as rls has been archived since 2022. You should use coc-rust-analyzer instead, as rust-analyzer is maintained."; # addedd 2025-10-01
++    coc-rls = throw "coc-rls has been removed, as rls has been archived since 2022. You should use coc-rust-analyzer instead, as rust-analyzer is maintained."; # added 2025-10-01
+     coc-vetur = throw "coc-vetur was removed, as vetur is unmaintained by Vue. You should switch to Volar, which supports Vue 3"; # added 2025-10-01
+     coffee-script = vim-coffee-script;
+     coffeeScript = vim-coffee-script; # backwards compat, added 2014-10-18
+@@ -120,6 +120,7 @@ mapAliases (
+     repeat = vim-repeat;
+     riv = riv-vim;
+     rhubarb = vim-rhubarb;
++    rust-tools-nvim = lib.warnOnInstantiate "rust-tools-nvim is abandoned by upstream; you should use rustaceanvim" rust-tools-nvim;
+     sensible = vim-sensible;
+     signature = vim-signature;
+     snipmate = vim-snipmate;
