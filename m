@@ -1,31 +1,34 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestro: 2.0.8 -> 2.0.9
-Date: Wed, 05 Nov 2025 23:19:32 +0000
-Message-ID: <458770.r3424922303@nixpkgs.nixlore.dev>
-In-Reply-To: <458770@nixpkgs.nixlore.dev>
-References: <458770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: don't treat warning as errors
+Date: Wed, 05 Nov 2025 23:24:15 +0000
+Message-ID: <458906.c3494037570@nixpkgs.nixlore.dev>
+In-Reply-To: <458906@nixpkgs.nixlore.dev>
+References: <458906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458770#pullrequestreview-3424922303
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458906#issuecomment-3494037570
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 458770`
-Commit: `e687c0a5027967b74e07f8da6a9f57a9ca46561a`
+Command: `nixpkgs-review pr 458906`
+Commit: `2ac6240d36cc51472f2aa0792f508db8bb5c6096`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- maestro
+- warzone2100
 
-Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- warzone2100
