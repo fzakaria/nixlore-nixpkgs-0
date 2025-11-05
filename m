@@ -1,25 +1,91 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
-Date: Wed, 05 Nov 2025 14:44:34 +0000
-Message-ID: <458604.rc2494848720@nixpkgs.nixlore.dev>
-In-Reply-To: <458604.rc2494812510@nixpkgs.nixlore.dev>
-References: <458604@nixpkgs.nixlore.dev> <458604.rc2494812510@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: kdePackages.libplasma
+Date: Wed, 05 Nov 2025 14:44:57 +0000
+Message-ID: <458839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604#discussion_r2494848720
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458839
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
-> @@ -0,0 +1,129 @@
-> +// Caching the list of team members saves API requests when running the bot on the schedule and
-> +// processing many PRs at once.
-> +const members = {}
+### Nixpkgs Revision
 
-I believe this was added in preparation for this TODO:
+2fb006b87f04
 
-https://github.com/wolfgangwalther/nixpkgs/blob/fc69b69871461448b6549962ed9b2a7e5bd6fcd7/ci/github-script/bot.js#L389-L393
+### Introduction
 
-However, a better way to handle that may be for `bot.js` to pass `reviewers.js` a reference to its `getTeamMembers` function.
+Building **kdePackages.libplasma** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A kdePackages.libplasma && nix-build '<nixpkgs>' -A kdePackages.libplasma --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#kdePackages.libplasma && nix build nixpkgs#kdePackages.libplasma --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A kdePackages.libplasma)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#kdePackages.libplasma)
+```
+Seems similar to #384761
+
+### Diffoscope log
+
+https://reproducible.nixos.org/diffoscope/libplasma-2fb006b87f04
+
+### Notify maintainers
+
+@NixOS/qt-kde
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/458839
