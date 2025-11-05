@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] libminc: 2.4.06 -> 2.4.07
-Date: Wed, 05 Nov 2025 21:34:53 +0000
-Message-ID: <458949.patch.ec5d1743cfd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.f3d: 3.2.0 -> 3.3.0
+Date: Wed, 05 Nov 2025 21:34:54 +0000
+Message-ID: <458949.patch.fe02b74882ba@nixpkgs.nixlore.dev>
 In-Reply-To: <458949@nixpkgs.nixlore.dev>
 References: <458949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/ec5d1743cfd6a4e4d31866355a33af8f008ce7c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/fe02b74882ba39258e5f989e1b6ca8b384c8b37e
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libminc/package.nix | 4 ++--
+ pkgs/by-name/f3/f3d/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libminc/package.nix b/pkgs/by-name/li/libminc/package.nix
-index c30eab86fe5b..207f215e5653 100644
---- a/pkgs/by-name/li/libminc/package.nix
-+++ b/pkgs/by-name/li/libminc/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
+index f79b09b643c7..2c5f0895bd9b 100644
+--- a/pkgs/by-name/f3/f3d/package.nix
++++ b/pkgs/by-name/f3/f3d/package.nix
+@@ -22,7 +22,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libminc";
--  version = "2.4.06";
-+  version = "2.4.07";
+ stdenv.mkDerivation rec {
+   pname = "f3d";
+-  version = "3.2.0";
++  version = "3.3.0";
  
-   src = fetchFromGitHub {
-     owner = "BIC-MNI";
-     repo = "libminc";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-HTt3y0AFM9pkEkWPb9cDmvUz4iBQWfpX7wLF9Vlg8hc=";
-+    hash = "sha256-F5c0S4fybkrdpDJQ0nz6MvTdjq1qM1nJVxXuxXbCeSI=";
+   outputs = [ "out" ] ++ lib.optionals withManual [ "man" ];
+ 
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     owner = "f3d-app";
+     repo = "f3d";
+     tag = "v${version}";
+-    hash = "sha256-p1Cqam3sYDXJCU1A2sC/fV1ohxS3FGiVrxeGooNXVBQ=";
++    hash = "sha256-nZXz5FiGAcDqTi5hlSH7rq2QazhqYg1IoNDog35dygA=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
