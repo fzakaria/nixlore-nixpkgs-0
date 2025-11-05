@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] certinfo: 1.0.38 -> 1.0.39
-Date: Wed, 05 Nov 2025 16:56:45 +0000
-Message-ID: <458875.patch.e00aded22eca@nixpkgs.nixlore.dev>
-In-Reply-To: <458875@nixpkgs.nixlore.dev>
-References: <458875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.21 -> 2025.21.1
+Date: Wed, 05 Nov 2025 16:59:08 +0000
+Message-ID: <458682.c3492326969@nixpkgs.nixlore.dev>
+In-Reply-To: <458682@nixpkgs.nixlore.dev>
+References: <458682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458875/commits/e00aded22eca8b73bc46593b2e9ef7de040ebcb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458682#issuecomment-3492326969
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/certinfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> "Hello, world!" works on `aarch64-darwin` :)
+> Expand to see the `flake.nix`.
+> 
+> @niklaskorz I apologize for not yet adding this as an automated test like we discussed in [#452752 (review)](https://github.com/NixOS/nixpkgs/pull/452752#pullrequestreview-3347234593); it's still on my todo list.
 
-diff --git a/pkgs/by-name/ce/certinfo/package.nix b/pkgs/by-name/ce/certinfo/package.nix
-index 7d51f9738edd..a60a6e8da809 100644
---- a/pkgs/by-name/ce/certinfo/package.nix
-+++ b/pkgs/by-name/ce/certinfo/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "certinfo";
--  version = "1.0.38";
-+  version = "1.0.39";
- 
-   src = fetchFromGitHub {
-     owner = "pete911";
-     repo = "certinfo";
-     rev = "v${version}";
--    sha256 = "sha256-3CAl/Kf20JMcq7aLOviwxpHkYXnOd2WXqC8o2TLEXGY=";
-+    sha256 = "sha256-U3uVQiALtI7aWkIPQyHxSzMTD6AjAMoOEjkbPO07SdA=";
-   };
- 
-   # clipboard functionality not working on Darwin
+I actually have the commit for that ready on my local clone but was waiting for the upstream fix to be merged first. 😄
