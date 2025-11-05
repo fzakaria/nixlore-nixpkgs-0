@@ -1,140 +1,57 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] writeTextFile: reformat after restructuring with stdenvNoCC.mkDerivation
-Date: Wed, 05 Nov 2025 17:27:26 +0000
-Message-ID: <458888.patch.2670ee064002@nixpkgs.nixlore.dev>
-In-Reply-To: <458888@nixpkgs.nixlore.dev>
-References: <458888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.ruuvitag-ble: 0.2.1 -> 0.3.0
+Date: Wed, 05 Nov 2025 17:28:37 +0000
+Message-ID: <458889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888/commits/2670ee064002906af2cfdc2ef6e16a0c50a6cf64
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458889
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../trivial-builders/default.nix              | 106 +++++++++---------
- 1 file changed, 52 insertions(+), 54 deletions(-)
+Diff: https://github.com/Bluetooth-Devices/ruuvitag-ble/compare/v0.2.1...v0.3.0
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 891e3f2109be..5115ed60569c 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -112,65 +112,63 @@ rec {
-       pos ? builtins.unsafeGetAttrPos "name" args,
-     }@args:
- 
--    stdenvNoCC.mkDerivation
--      (
--        finalAttrs:
--        {
--          inherit
--            pos
--            name
--            text
--            executable
--            checkPhase
--            allowSubstitutes
--            preferLocalBuild
--            ;
--          destination =
--            assert lib.assertMsg (destination != "" -> (lib.hasPrefix "/" destination && destination != "/")) ''
--              destination must be an absolute path, relative to the derivation's out path,
--              got '${destination}' instead.
--
--              Ensure that the path starts with a / and specifies at least the filename.
--            '';
--            destination;
--          passAsFile = [ "text" ] ++ derivationArgs.passAsFile or [ ];
-+    stdenvNoCC.mkDerivation (
-+      finalAttrs:
-+      {
-+        inherit
-+          pos
-+          name
-+          text
-+          executable
-+          checkPhase
-+          allowSubstitutes
-+          preferLocalBuild
-+          ;
-+        destination =
-+          assert lib.assertMsg (destination != "" -> (lib.hasPrefix "/" destination && destination != "/")) ''
-+            destination must be an absolute path, relative to the derivation's out path,
-+            got '${destination}' instead.
- 
--          buildCommand =
--            ''
--              target=$out$destination
--              mkdir -p "$(dirname "$target")"
-+            Ensure that the path starts with a / and specifies at least the filename.
-+          '';
-+          destination;
-+        passAsFile = [ "text" ] ++ derivationArgs.passAsFile or [ ];
-+
-+        buildCommand = ''
-+          target=$out$destination
-+          mkdir -p "$(dirname "$target")"
- 
--              if [ -e "$textPath" ]; then
--                mv "$textPath" "$target"
--              else
--                echo -n "$text" > "$target"
--              fi
-+          if [ -e "$textPath" ]; then
-+            mv "$textPath" "$target"
-+          else
-+            echo -n "$text" > "$target"
-+          fi
- 
--              if [ -n "$executable" ]; then
--                chmod +x "$target"
--              fi
-+          if [ -n "$executable" ]; then
-+            chmod +x "$target"
-+          fi
- 
--              eval "$checkPhase"
--            '';
-+          eval "$checkPhase"
-+        '';
- 
--          meta =
--            let
--              matches = builtins.match "/bin/([^/]+)" finalAttrs.destination;
--              isProgram = finalAttrs.executable && matches != null;
--            in
--            {
--              ${if isProgram then "mainProgram" else null} = lib.head matches;
--            }
--            // meta
--            // derivationArgs.meta or { };
--          passthru = passthru // derivationArgs.passthru or { };
--        }
--        // removeAttrs derivationArgs [
--          "passAsFile"
--          "meta"
--          "passthru"
--        ]
--      );
-+        meta =
-+          let
-+            matches = builtins.match "/bin/([^/]+)" finalAttrs.destination;
-+            isProgram = finalAttrs.executable && matches != null;
-+          in
-+          {
-+            ${if isProgram then "mainProgram" else null} = lib.head matches;
-+          }
-+          // meta
-+          // derivationArgs.meta or { };
-+        passthru = passthru // derivationArgs.passthru or { };
-+      }
-+      // removeAttrs derivationArgs [
-+        "passAsFile"
-+        "meta"
-+        "passthru"
-+      ]
-+    );
- 
-   # See doc/build-helpers/trivial-build-helpers.chapter.md
-   # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-text-writing
+Changelog: https://github.com/Bluetooth-Devices/ruuvitag-ble/releases/tag/v0.3.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458889
+base-commit: e0241afd94b42c1bc8bb4041a54d14fa44e9144d
