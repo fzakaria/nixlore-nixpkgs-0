@@ -1,39 +1,55 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] writeTextFile: pass destination and make it overridable
-Date: Wed, 05 Nov 2025 17:27:20 +0000
-Message-ID: <458888.patch.e269b3843b2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] writeTextFile: lower destination assertion to its value
+Date: Wed, 05 Nov 2025 17:27:21 +0000
+Message-ID: <458888.patch.26a8b0882916@nixpkgs.nixlore.dev>
 In-Reply-To: <458888@nixpkgs.nixlore.dev>
 References: <458888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888/commits/e269b3843b2d96d7c2ab15c1e595361fd028433e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888/commits/26a8b0882916e6b257220d0e9da0c33b3446b396
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/trivial-builders/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/build-support/trivial-builders/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 4c7a35e15bb6..ac90c92d6fa0 100644
+index ac90c92d6fa0..b3df2346160c 100644
 --- a/pkgs/build-support/trivial-builders/default.nix
 +++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -128,6 +128,7 @@ rec {
+@@ -111,12 +111,6 @@ rec {
+       derivationArgs ? { },
+       pos ? builtins.unsafeGetAttrPos "name" args,
+     }@args:
+-    assert lib.assertMsg (destination != "" -> (lib.hasPrefix "/" destination && destination != "/")) ''
+-      destination must be an absolute path, relative to the derivation's out path,
+-      got '${destination}' instead.
+-
+-      Ensure that the path starts with a / and specifies at least the filename.
+-    '';
+ 
+     let
+       matches = builtins.match "/bin/([^/]+)" destination;
+@@ -128,11 +122,18 @@ rec {
              pos
              text
              executable
-+            destination
+-            destination
              checkPhase
              allowSubstitutes
              preferLocalBuild
-@@ -148,7 +149,7 @@ rec {
-         ]
-       )
-       ''
--        target=$out${lib.escapeShellArg destination}
-+        target=$out$destination
-         mkdir -p "$(dirname "$target")"
- 
-         if [ -e "$textPath" ]; then
+             ;
++          destination =
++            assert lib.assertMsg (destination != "" -> (lib.hasPrefix "/" destination && destination != "/")) ''
++              destination must be an absolute path, relative to the derivation's out path,
++              got '${destination}' instead.
++
++              Ensure that the path starts with a / and specifies at least the filename.
++            '';
++            destination;
+           passAsFile = [ "text" ] ++ derivationArgs.passAsFile or [ ];
+           meta =
+             lib.optionalAttrs (executable && matches != null) {
