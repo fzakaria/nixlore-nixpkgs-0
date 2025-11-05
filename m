@@ -1,15 +1,15 @@
-From: "noisesfromspace" <noisesfromspace@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citrix_workspace: installation not wokring anymore due to removed 'webkitgtk_4_0' dependency
-Date: Wed, 05 Nov 2025 08:44:28 +0000
-Message-ID: <454151.c3489967787@nixpkgs.nixlore.dev>
-In-Reply-To: <454151@nixpkgs.nixlore.dev>
-References: <454151@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.rust-tools-nvim: deprecated by upstream (will be broken with nvim-lspconfig v3)
+Date: Wed, 05 Nov 2025 13:17:29 +0000
+Message-ID: <454172.closed.1762348649@nixpkgs.nixlore.dev>
+In-Reply-To: <454172@nixpkgs.nixlore.dev>
+References: <454172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454151#issuecomment-3489967787
-X-GitHub-Login: noisesfromspace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454172
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what their ticket solution situation is like but if I can +1 or leave a comment you should drop a link.
+Closed.
