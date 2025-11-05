@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] itsycal: 0.15.6 -> 0.15.7
-Date: Wed, 05 Nov 2025 21:56:29 +0000
-Message-ID: <458955.c3493686475@nixpkgs.nixlore.dev>
-In-Reply-To: <458955@nixpkgs.nixlore.dev>
-References: <458955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter.tests: fix
+Date: Wed, 05 Nov 2025 21:57:00 +0000
+Message-ID: <458803.merged.1762379820@nixpkgs.nixlore.dev>
+In-Reply-To: <458803@nixpkgs.nixlore.dev>
+References: <458803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458955#issuecomment-3493686475
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458803
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 146b74e1d3917da07c69c8a26cf8a4323b5bd900.
