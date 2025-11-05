@@ -1,15 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 349 -> 350
-Date: Wed, 05 Nov 2025 02:05:56 +0000
-Message-ID: <458372.merged.1762308356@nixpkgs.nixlore.dev>
-In-Reply-To: <458372@nixpkgs.nixlore.dev>
-References: <458372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramalama: 0.13.0 -> 0.14.0
+Date: Wed, 05 Nov 2025 02:19:37 +0000
+Message-ID: <458288.c3488869555@nixpkgs.nixlore.dev>
+In-Reply-To: <458288@nixpkgs.nixlore.dev>
+References: <458288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458372
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458288#issuecomment-3488869555
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98c59fb65fb9ef817c4f37fa01b1d725e9b28b0c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458288`
+Commit: `8e4e580dbf28fe19af84334dab1f15ffa913ac79`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
