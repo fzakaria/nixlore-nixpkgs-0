@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrtnvgr" <martynovegorOF@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] signalbackup-tools: 20251028 -> 20251102
-Date: Wed, 05 Nov 2025 21:33:59 +0000
-Message-ID: <458949.patch.56ce0285ea8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] lsp-plugins: mention vst3 support in longDescription
+Date: Wed, 05 Nov 2025 21:34:00 +0000
+Message-ID: <458949.patch.f4b132921d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <458949@nixpkgs.nixlore.dev>
 References: <458949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/56ce0285ea8f090773ea5b7402dcff86990dd2f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/f4b132921d9be12845bb2bdb155aa36c579432e1
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ls/lsp-plugins/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
-index fcefdda07a17..5a24c0f73b9a 100644
---- a/pkgs/by-name/si/signalbackup-tools/package.nix
-+++ b/pkgs/by-name/si/signalbackup-tools/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/ls/lsp-plugins/package.nix b/pkgs/by-name/ls/lsp-plugins/package.nix
+index 006ca5f0e8e5..071c3b9b0534 100644
+--- a/pkgs/by-name/ls/lsp-plugins/package.nix
++++ b/pkgs/by-name/ls/lsp-plugins/package.nix
+@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+       - LADSPA - set of plugins for Linux Audio Developer's Simple Plugin API
+       - LV2 - set of plugins and UIs for Linux Audio Developer's Simple Plugin API (LADSPA) version 2
+       - LinuxVST - set of plugins and UIs for Steinberg's VST 2.4 format ported on GNU/Linux Platform
++      - VST3 - set of plugins and UIs for Steinberg's VST 3 format
+       - JACK - Standalone versions for JACK Audio connection Kit with UI
  
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20251028";
-+  version = "20251102";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = "signalbackup-tools";
-     tag = version;
--    hash = "sha256-tTg2I6h5WjcUXPQB7yBTBc3e2osEYRQ2e5ptsya4MTk=";
-+    hash = "sha256-UlBFXn9l4eKLWCEIhLtQmYRuMK179e9PDfANDUMfVcs=";
-   };
- 
-   nativeBuildInputs = [
+       Contains the following plugins (https://lsp-plug.in/?page=plugins)
