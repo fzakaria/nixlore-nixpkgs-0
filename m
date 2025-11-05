@@ -1,13 +1,13 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fakesip: init at 0.9.1
-Date: Tue, 04 Nov 2025 23:33:31 +0000
-Message-ID: <457160.rc2492316175@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 00:28:10 +0000
+Message-ID: <457160.rc2492404191@nixpkgs.nixlore.dev>
 In-Reply-To: <457160.rc2492137566@nixpkgs.nixlore.dev>
 References: <457160@nixpkgs.nixlore.dev> <457160.rc2492137566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457160#discussion_r2492316175
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457160#discussion_r2492404191
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/MikeWang000000/FakeSIP";
 > +    changelog = "https://github.com/MikeWang000000/FakeSIP/releases/tag/${finalAttrs.src.tag}";
 
-that's a valid point but with `finalAttrs` and package overrides, `src.tag` is not guaranteed to always be defined, `version` is.
-for example, if i wanted to use this package directly in the repo, instead of copying it over, i could do
-```nix
-{ fakesip }:
+After digging through nixpkgs issues for a while, I found that this problem [hasn’t been resolved yet](https://github.com/NixOS/nixpkgs/issues/367739#issuecomment-2941978115). Both approaches have their own issues, but from a semantic perspective, I tend to prefer finalAttrs.src.tag, even though it may have the overrideAttrs problem you mentioned. However, due to lazy evaluation, this is usually not an issue locally. Metadata is typically extracted from nixpkgs and used in places like Repology — we just need to ensure it’s correct within nixpkgs itself.
 
-fakesip.overrideAttrs (old: {
-  src = ./.;
-})
-```
-and with this example, `src.tag` doesn't exist.
+FYI:
+ - https://github.com/NixOS/nixpkgs/issues/277994
+ - https://github.com/NixOS/nixpkgs/issues/367739
+ - https://github.com/NixOS/nixpkgs/pull/355973
+ - https://github.com/NixOS/nixpkgs/pull/368177
