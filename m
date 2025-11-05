@@ -1,27 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {lima,colima}: use pkill from nixpkgs on non-darwin
-Date: Wed, 05 Nov 2025 21:11:14 +0000
-Message-ID: <458941.c3493478325@nixpkgs.nixlore.dev>
-In-Reply-To: <458941@nixpkgs.nixlore.dev>
-References: <458941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ovh_ovh: 2.8.0 -> 2.9.0
+Date: Wed, 05 Nov 2025 21:12:07 +0000
+Message-ID: <458854.r3424441541@nixpkgs.nixlore.dev>
+In-Reply-To: <458854@nixpkgs.nixlore.dev>
+References: <458854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458941#issuecomment-3493478325
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458854#pullrequestreview-3424441541
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 458941`
-Commit: `73c9b4319dc4327001dc46ba912d937c3ba51fe6`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- colima
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
