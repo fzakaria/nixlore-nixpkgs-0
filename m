@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] qq: 3.2.19-2025-09-04 -> 3.2.20-2025-10-23
-Date: Wed, 05 Nov 2025 15:35:47 +0000
-Message-ID: <457450.merged.1762356947@nixpkgs.nixlore.dev>
-In-Reply-To: <457450@nixpkgs.nixlore.dev>
-References: <457450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ath9k-htc-blobless-firmware-{unstable}: fix cmake 4 error
+Date: Wed, 05 Nov 2025 16:03:31 +0000
+Message-ID: <457087.c3492058708@nixpkgs.nixlore.dev>
+In-Reply-To: <457087@nixpkgs.nixlore.dev>
+References: <457087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457450
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457087#issuecomment-3492058708
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as dddddf43e8dc57b57e92a8f99fc911295704e232.
+I am marking both as broken on darwin in another PR, so no need to do it here. Not sure about the aarch64-linux failure, but everything else LGTM.
