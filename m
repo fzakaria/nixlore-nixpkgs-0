@@ -1,150 +1,191 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/30] coc-snippets: migrate from nodePackages
-Date: Wed, 05 Nov 2025 22:37:02 +0000
-Message-ID: <458970.patch.63bccd4eaba0@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/30] coc-solargraph: migrate from nodePackages
+Date: Wed, 05 Nov 2025 22:37:03 +0000
+Message-ID: <458970.patch.65dc92e99a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <458970@nixpkgs.nixlore.dev>
 References: <458970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970/commits/63bccd4eaba04ce8dbb51baf68c476f947f73c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970/commits/65dc92e99a6a3f7d35993e7aea8b72a3a8b7b7c6
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/cocPlugins.nix        |  6 ++++
+ .../editors/vim/plugins/cocPlugins.nix        |  6 ++
  .../vim/plugins/nodePackagePlugins.nix        |  1 -
- pkgs/by-name/co/coc-snippets/package.nix      | 31 +++++++++++++++++++
+ pkgs/by-name/co/coc-solargraph/package.nix    | 73 +++++++++++++++++++
  pkgs/development/node-packages/aliases.nix    |  1 +
  .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 18 -----------
- 6 files changed, 38 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/by-name/co/coc-snippets/package.nix
+ .../node-packages/node-packages.nix           | 17 -----
+ 6 files changed, 80 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/by-name/co/coc-solargraph/package.nix
 
 diff --git a/pkgs/applications/editors/vim/plugins/cocPlugins.nix b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
-index f86ceb25dcf7..5b4c054f068f 100644
+index 5b4c054f068f..ed66d9d73186 100644
 --- a/pkgs/applications/editors/vim/plugins/cocPlugins.nix
 +++ b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
-@@ -26,6 +26,7 @@
-   coc-rust-analyzer,
+@@ -27,6 +27,7 @@
    coc-sh,
    coc-smartf,
-+  coc-snippets,
+   coc-snippets,
++  coc-solargraph,
    coc-spell-checker,
    coc-toml,
  }:
-@@ -162,6 +163,11 @@ final: prev: {
-     src = "${coc-smartf}/lib/node_modules/coc-smartf";
+@@ -168,6 +169,11 @@ final: prev: {
+     src = "${coc-snippets}/lib/node_modules/coc-snippets";
    };
  
-+  coc-snippets = buildVimPlugin {
-+    inherit (coc-snippets) pname version meta;
-+    src = "${coc-snippets}/lib/node_modules/coc-snippets";
++  coc-solargraph = buildVimPlugin {
++    inherit (coc-solargraph) pname version meta;
++    src = "${coc-solargraph}/lib/node_modules/coc-solargraph";
 +  };
 +
    coc-spell-checker = buildVimPlugin {
      pname = "coc-spell-checker";
      inherit (coc-spell-checker) version meta;
 diff --git a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
-index 0156472f578a..71ce5e823b7e 100644
+index 71ce5e823b7e..1a6b0c4aeda7 100644
 --- a/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
 +++ b/pkgs/applications/editors/vim/plugins/nodePackagePlugins.nix
 @@ -8,7 +8,6 @@ let
    nodePackageNames = [
      "coc-go"
      "coc-ltex"
--    "coc-snippets"
-     "coc-solargraph"
+-    "coc-solargraph"
      "coc-sqlfluff"
      "coc-stylelint"
-diff --git a/pkgs/by-name/co/coc-snippets/package.nix b/pkgs/by-name/co/coc-snippets/package.nix
+     "coc-sumneko-lua"
+diff --git a/pkgs/by-name/co/coc-solargraph/package.nix b/pkgs/by-name/co/coc-solargraph/package.nix
 new file mode 100644
-index 000000000000..68a13262d155
+index 000000000000..a21fb429acc1
 --- /dev/null
-+++ b/pkgs/by-name/co/coc-snippets/package.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/by-name/co/coc-solargraph/package.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
-+  buildNpmPackage,
++  stdenvNoCC,
 +  fetchFromGitHub,
++  fetchYarnDeps,
++  yarnConfigHook,
++  yarnBuildHook,
++  yarnInstallHook,
++  nodejs,
 +  nix-update-script,
++  esbuild,
++  buildGoModule,
 +}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "coc-snippets";
-+  version = "3.4.7";
++let
++  esbuild' =
++    let
++      version = "0.8.29";
++    in
++    esbuild.override {
++      buildGoModule =
++        args:
++        buildGoModule (
++          args
++          // {
++            inherit version;
++            src = fetchFromGitHub {
++              owner = "evanw";
++              repo = "esbuild";
++              rev = "v${version}";
++              hash = "sha256-WpnWdx0Oi1KBWiS/CEd88hYU/3ka1x1AA71ipYJgT5A=";
++            };
++            vendorHash = "sha256-2ABWPqhK2Cf4ipQH7XvRrd+ZscJhYPc3SV2cGT0apdg=";
++          }
++        );
++    };
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "coc-solargraph";
++  version = "1.2.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "neoclide";
-+    repo = "coc-snippets";
++    repo = "coc-solargraph";
 +    tag = finalAttrs.version;
-+    hash = "sha256-xaExEsNy6uuYUTeyXaon4DAoRIF6OpIZis59oetR36c=";
++    hash = "sha256-AUulj0tcgkXrQS9k1zhB0LKWJxvIlVtxSQK+nYGm73s=";
 +  };
 +
-+  npmDepsHash = "sha256-tRyFtfL3Jc+uajELVdJoDteY3lnq0Bx8UQTaz2HtbW0=";
++  yarnOfflineCache = fetchYarnDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-FPxvwqx7TfJBM+O8TY64swJVYlWIbCvVbzVJYthHjO0=";
++  };
 +
-+  npmBuildScript = "prepare";
++  yarnBuildScript = "prepare";
++
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    yarnInstallHook
++    nodejs
++    esbuild'
++  ];
++
++  env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Snippets solution for coc.nvim";
-+    homepage = "https://github.com/neoclide/coc-snippets";
++    description = "Solargraph extension for coc.nvim";
++    homepage = "https://github.com/neoclide/coc-solargraph";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +})
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 9aad98a54adb..5b12e45fcd40 100644
+index 5b12e45fcd40..19efdeff046e 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -100,6 +100,7 @@ mapAliases {
-   inherit (pkgs) coc-rust-analyzer; # added 2025-11-05
+@@ -101,6 +101,7 @@ mapAliases {
    inherit (pkgs) coc-sh; # added 2025-10-02
    inherit (pkgs) coc-smartf; # Added 2025-11-05
-+  inherit (pkgs) coc-snippets; # Added 2025-11-05
+   inherit (pkgs) coc-snippets; # Added 2025-11-05
++  inherit (pkgs) coc-solargraph; # Added 2025-11-05
    inherit (pkgs) coc-spell-checker; # added 2025-10-01
    inherit (pkgs) coc-toml;
    coc-tslint = throw "coc-tslint was removed because it was deprecated upstream; coc-eslint offers comparable features for eslint, which replaced tslint"; # Added 2024-10-18
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 09b34386277e..8c45daf5160e 100644
+index 8c45daf5160e..d2b8bbd537c3 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
 @@ -23,7 +23,6 @@
  , "clipboard-cli"
  , "coc-go"
  , "coc-ltex"
--, "coc-snippets"
- , "coc-solargraph"
+-, "coc-solargraph"
  , "coc-stylelint"
  , "coc-sumneko-lua"
+ , "coc-sqlfluff"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 05bfffb84e8c..73da382cfc1d 100644
+index 73da382cfc1d..96997488c015 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -37659,24 +37659,6 @@ in
+@@ -37659,23 +37659,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  coc-snippets = nodeEnv.buildNodePackage {
--    name = "coc-snippets";
--    packageName = "coc-snippets";
--    version = "3.4.0";
+-  coc-solargraph = nodeEnv.buildNodePackage {
+-    name = "coc-solargraph";
+-    packageName = "coc-solargraph";
+-    version = "1.2.4";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/coc-snippets/-/coc-snippets-3.4.0.tgz";
--      sha512 = "p7nxP/ii+iRADnvFEuHz4iDhuspg3W08hj4J0IFz/OYrzJwEON3c+5i0DJEXyr8qrt0c2Vd+3rekRE8J2AhwGQ==";
+-      url = "https://registry.npmjs.org/coc-solargraph/-/coc-solargraph-1.2.4.tgz";
+-      sha512 = "Z00v8HmgQyJgv/FKo7FkqWWTPNHeiOgEDqsI4RT9457rEQ8ZF/wLeq38DRihTfIra93GZ3EprVKYCOels6JHgQ==";
 -    };
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "Snippets extension for coc.nvim";
--      homepage = "https://github.com/neoclide/coc-snippets#readme";
+-      description = "Ruby languageserver extension for coc.nvim, using solargraph";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   coc-solargraph = nodeEnv.buildNodePackage {
-     name = "coc-solargraph";
-     packageName = "coc-solargraph";
+   coc-stylelint = nodeEnv.buildNodePackage {
+     name = "coc-stylelint";
+     packageName = "coc-stylelint";
