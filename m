@@ -1,81 +1,54 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "yechielw" <yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clblas: fix build with cmake4, fix build on darwin
-Date: Wed, 05 Nov 2025 09:46:38 +0000
-Message-ID: <458760.c3490206388@nixpkgs.nixlore.dev>
-In-Reply-To: <458760@nixpkgs.nixlore.dev>
-References: <458760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] burpsuite: fix update script to avoid downgrades
+Date: Wed, 05 Nov 2025 09:48:24 +0000
+Message-ID: <458771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458760#issuecomment-3490206388
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458771
+X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR attempts to fix situations such as https://github.com/NixOS/nixpkgs/pull/458767#issuecomment-3490158049
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 458760`
-Commit: [`41fbabea29bc3cf57afd4e9a0802abbeb7e61994`](https://github.com/NixOS/nixpkgs/commit/41fbabea29bc3cf57afd4e9a0802abbeb7e61994) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41fbabea29bc3cf57afd4e9a0802abbeb7e61994..pull/458760/head))
-Merge: [`1f1cb6b5edb7a12c1a756260db83157cdc769888`](https://github.com/NixOS/nixpkgs/commit/1f1cb6b5edb7a12c1a756260db83157cdc769888)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19097505029
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- clmagma
-
-  :white_check_mark: 1 package built:
-
-- clblas
-
----
-
-Error logs: `x86_64-linux`
-
-clmagma
-<pre>Warning: Unused dummy argument &#x27;ilo&#x27; at (1) [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gfortran/Error-and-Warning-Options.html#index-Wunused-dummy-argument-Wunused-dummy-argument8;;]
-ssyt21.f:303:9:
-
-  303 |       IF( ANORM.GT.WNORM ) THEN
-      |         ^
-Warning: &#x27;wnorm&#x27; may be used uninitialized [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wmaybe-uninitialized-Wmaybe-uninitialized8;;]
-ssyt21.f:149:55:
-
-  149 |       REAL               ANORM, ULP, UNFL, VSAVE, WNORM
-      |                                                       ^
-note: &#x27;wnorm&#x27; was declared here
-gfortran -fPIC -O3 -DADD_ -Wall -I/nix/store/m056xphljsfwwww6j33a2j5a0igccz91-clblas-2.12/include -I../../include -I../../control -c sort01.f -o sort01.o
-gfortran -fPIC -O3 -DADD_ -Wall -I/nix/store/m056xphljsfwwww6j33a2j5a0igccz91-clblas-2.12/include -I../../include -I../../control -c sqrt02.f -o sqrt02.o
-gfortran -fPIC -O3 -DADD_ -Wall -I/nix/store/m056xphljsfwwww6j33a2j5a0igccz91-clblas-2.12/include -I../../include -I../../control -c slarfy.f -o slarfy.o
-gfortran -fPIC -O3 -DADD_ -Wall -I/nix/store/m056xphljsfwwww6j33a2j5a0igccz91-clblas-2.12/include -I../../include -I../../control -c sstt21.f -o sstt21.o
-ar cr liblapacktest.a zbdt01.o zget22.o zhet21.o zhst01.o zunt01.o zqrt02.o zlarfy.o zstt21.o cbdt01.o cget22.o chet21.o chst01.o cunt01.o cqrt02.o clarfy.o cstt21.o dbdt01.o dget22.o dsyt21.o dhst01.o dort01.o dqrt02.o dlarfy.o dstt21.o sbdt01.o sget22.o ssyt21.o shst01.o sort01.o sqrt02.o slarfy.o sstt21.o
-ranlib liblapacktest.a
-make[2]: Leaving directory &#x27;/build/clmagma-1.3.0/testing/lin&#x27;
-make[1]: Leaving directory &#x27;/build/clmagma-1.3.0/testing&#x27;
-make: *** [Makefile:32: test] Error 2</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- clblas
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- clblas
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- clblas
+GitHub: https://github.com/NixOS/nixpkgs/pull/458771
+base-commit: 4db0f100176b0ed5f7a1d104d2ababde4491c37f
