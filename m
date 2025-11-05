@@ -1,21 +1,23 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/miniflux: add apparmor paths for new go runtime
-Date: Wed, 05 Nov 2025 20:23:44 +0000
-Message-ID: <444413.c3493211063@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 21:04:38 +0000
+Message-ID: <444413.r3424402695@nixpkgs.nixlore.dev>
 In-Reply-To: <444413@nixpkgs.nixlore.dev>
 References: <444413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444413#issuecomment-3493211063
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444413#pullrequestreview-3424402695
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is still no new apparmor release, but it is ZHF season.
+Approved.
 
-Pinging apparmor people (from maintainers/team-list.nix): @ju1m @thoughtpolice @LordGrimmauld
+Ah, thanks for the reminder. I wouldn't really know how to test `miniflux`.
 
-Alternative approach: I could add the [the upstream apparmor commit](https://gitlab.com/apparmor/apparmor/-/commit/01f6dd375538bce72126da05ff4da3f2260e5683) as a patch to libapparmor and change the abstraction in *nixos/modules/security/apparmor/includes.nix* to `include "${pkgs.apparmor-profiles}/etc/apparmor.d/abstractions/golang"`. That way the abstraction does not need to be touched on the next apparmor version bump.
+That said, if JJ merged the abstraction upstream, i see little issue in adding it as a nix abstraction. Patching libapparmor would cause mass rebuilds and going through staging, that takes time and is not strictly necessary here.
 
-Either way requires small manual effort on the next apparmor release. Dropping the patch *or* changing the abstraction. I am willing to do the PR for that.
+You have my approval for apparmor things. @emilylange has voiced her dissatisfaction about apparmor in nixpkgs in https://github.com/NixOS/nixpkgs/pull/444352#issuecomment-3312592431. Taking that into consideration, i'll not be waiting for her approval and merge this as soon as the miniflux VM test succeeds on my machine.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
