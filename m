@@ -1,21 +1,51 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
-Date: Wed, 05 Nov 2025 17:33:24 +0000
-Message-ID: <458604.rc2495509547@nixpkgs.nixlore.dev>
-In-Reply-To: <458604.rc2494812510@nixpkgs.nixlore.dev>
-References: <458604@nixpkgs.nixlore.dev> <458604.rc2494812510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.20 -> 1.0.25
+Date: Wed, 05 Nov 2025 17:34:19 +0000
+Message-ID: <458866.c3492511338@nixpkgs.nixlore.dev>
+In-Reply-To: <458866@nixpkgs.nixlore.dev>
+References: <458866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604#discussion_r2495509547
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458866#issuecomment-3492511338
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
-> @@ -0,0 +1,129 @@
-> +// Caching the list of team members saves API requests when running the bot on the schedule and
-> +// processing many PRs at once.
-> +const members = {}
+## `nixpkgs-review` result
 
-This is a left-over from copying that file from merge.js. :facepalm:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458866`
+Commit: [`3806c68cef1f3022426fc6afb0d3c25d9c72cb79`](https://github.com/NixOS/nixpkgs/commit/3806c68cef1f3022426fc6afb0d3c25d9c72cb79) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3806c68cef1f3022426fc6afb0d3c25d9c72cb79..pull/458866/head))
+Merge: [`ca297b61b9dd0eaa78d81ee33565d220e3b32e8e`](https://github.com/NixOS/nixpkgs/commit/ca297b61b9dd0eaa78d81ee33565d220e3b32e8e)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19110591046
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
