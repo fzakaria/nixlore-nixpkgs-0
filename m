@@ -1,52 +1,83 @@
-From: "Robert Sliwinski" <r@sliwi.org>
+From: "DUOLabs333" <DUOLabs333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ansible_2_16: remove
-Date: Wed, 05 Nov 2025 20:21:00 +0000
-Message-ID: <458928.patch.47b2c8d0affd@nixpkgs.nixlore.dev>
-In-Reply-To: <458928@nixpkgs.nixlore.dev>
-References: <458928@nixpkgs.nixlore.dev>
+Subject: glib: glib-2.0.pc isn't provided
+Date: Wed, 05 Nov 2025 20:22:57 +0000
+Message-ID: <458929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458928/commits/47b2c8d0affdd4bdef0a12387c6967b0a9acc849
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458929
+X-GitHub-Login: DUOLabs333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix      |  1 +
- pkgs/top-level/all-packages.nix | 10 ----------
- 2 files changed, 1 insertion(+), 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 07fe4fc56e96..558365928cb2 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -289,6 +289,7 @@ mapAliases {
-   animeko = throw "'animeko' has been removed since it is unmaintained"; # Added 2025-08-20
-   ansible-language-server = throw "ansible-language-server was removed, because it was unmaintained in nixpkgs."; # Added 2025-09-24
-   ansible-later = throw "ansible-later has been discontinued. The author recommends switching to ansible-lint"; # Added 2025-08-24
-+  ansible_2_16 = throw "ansible_2_16 has been removed, as it is EOL"; # Added 2025-11-10
-   ansible_2_17 = throw "ansible_2_17 has been removed, as it is EOL"; # Added 2025-11-10
-   ansible_2_18 = throw "ansible_2_18 has been removed; use overridePythonAttrs if you need a specific version"; # Added 2025-11-10
-   ansible_2_19 = throw "ansible_2_19 has been removed; use overridePythonAttrs if you need a specific version"; # Added 2025-11-10
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index efc7bcf24578..24c7ccfb7f78 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6030,16 +6030,6 @@ with pkgs;
-   anybadge = with python3Packages; toPythonApplication anybadge;
- 
-   ansible = python3Packages.toPythonApplication python3Packages.ansible-core;
--  ansible_2_16 = python3Packages.toPythonApplication (
--    python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
--      version = "2.16.14";
--      src = fetchPypi {
--        pname = "ansible_core";
--        inherit version;
--        hash = "sha256-gCef/9mGhrrfqjLh7HhdmKbfGy/B5Al97AWXZA10ZBU=";
--      };
--    })
--  );
- 
-   ansible-builder = with python3Packages; toPythonApplication ansible-builder;
- 
+- Stable (25.05)
+
+### Describe the bug
+
+Installing the "glib" package does not provide "glib-2.0.pc"
+
+### Steps to reproduce
+
+1. Install "glib"
+2. Search using `fd glib-2.0.pc /nix`
+3. See that no results show up.
+
+### Expected behaviour
+
+glib-2.0.pc being available
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+warning: unknown experimental feature 'repl-flake'
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 11.7.10`
+ - multi-user?: `yes`
+ - sandbox: `no`
+warning: unknown experimental feature 'repl-flake'
+ - version: `nix-env (Nix) 2.31.0`
+ - nixpkgs: `/nix/store/gbcxxnc5wkgsgiccx7s8xwfiqvrblf4w-source`
+
+### Are you using nix-darwin?
+
+No, I am not using nix-darwin.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/458929
