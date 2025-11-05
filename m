@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbls: 1.91.1 -> 1.91.2
-Date: Wed, 05 Nov 2025 07:17:42 +0000
-Message-ID: <458746.patch.e82187c76226@nixpkgs.nixlore.dev>
-In-Reply-To: <458746@nixpkgs.nixlore.dev>
-References: <458746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] toml-test: init at 1.6.0; taplo: add test
+Date: Wed, 05 Nov 2025 07:18:37 +0000
+Message-ID: <458692.rc2493283527@nixpkgs.nixlore.dev>
+In-Reply-To: <458692.patch.e110e409abbb@nixpkgs.nixlore.dev>
+References: <458692@nixpkgs.nixlore.dev> <458692.patch.e110e409abbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458746/commits/e82187c76226a14c813294d88400b76dc32c64b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458692#discussion_r2493283527
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tb/tbls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/to/toml-test/package.nix b/pkgs/by-name/to/toml-test/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Language agnostic test suite for TOML parsers ";
+> +    homepage = "https://github.com/toml-lang/toml-test";
+> +    changelog = "https://github.com/toml-lang/toml-test/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [
+> +      yzx9
 
-diff --git a/pkgs/by-name/tb/tbls/package.nix b/pkgs/by-name/tb/tbls/package.nix
-index 24daf0ce3d22..abfe58d17510 100644
---- a/pkgs/by-name/tb/tbls/package.nix
-+++ b/pkgs/by-name/tb/tbls/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "tbls";
--  version = "1.91.1";
-+  version = "1.91.2";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
-     tag = "v${version}";
--    hash = "sha256-H0gL8EDJLIUhW5zV57zmWs2VU21GmqyKNTqB6AiXrKk=";
-+    hash = "sha256-iL8d8fvc0zawe5UyeOwp5cfnE1K58IY39RSzq/jCc4c=";
-   };
- 
-   vendorHash = "sha256-HE3/h77APsNRitAAo4R/5tWrX36IPcJRAUFv6M6P6x4=";
+```suggestion
+      yzx9
+      defelo
+```
