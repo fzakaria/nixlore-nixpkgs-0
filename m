@@ -1,8 +1,8 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] androidenv.composeAndroidPackages: fix eval when minor versions are specified
-Date: Wed, 05 Nov 2025 01:32:17 +0000
-Message-ID: <458654.closed.1762306337@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 01:32:28 +0000
+Message-ID: <458654.reopened.1762306348@nixpkgs.nixlore.dev>
 In-Reply-To: <458654@nixpkgs.nixlore.dev>
 References: <458654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
