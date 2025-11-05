@@ -1,36 +1,48 @@
-From: "Disyer" <daniel@tohka.us>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jpexs: 22.0.2 -> 24.1.0
-Date: Wed, 05 Nov 2025 22:02:47 +0000
-Message-ID: <458960.patch.693e8a778130@nixpkgs.nixlore.dev>
-In-Reply-To: <458960@nixpkgs.nixlore.dev>
-References: <458960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-dotenv: init at 2024-06-05
+Date: Wed, 05 Nov 2025 22:05:34 +0000
+Message-ID: <458958.c3493735597@nixpkgs.nixlore.dev>
+In-Reply-To: <458958@nixpkgs.nixlore.dev>
+References: <458958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458960/commits/693e8a778130956cd38823368a524c9c82417941
-X-GitHub-Login: darktohka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458958#issuecomment-3493735597
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jp/jpexs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jp/jpexs/package.nix b/pkgs/by-name/jp/jpexs/package.nix
-index 5a81f3d79daa..5146f27d3be8 100644
---- a/pkgs/by-name/jp/jpexs/package.nix
-+++ b/pkgs/by-name/jp/jpexs/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jpexs";
--  version = "22.0.2";
-+  version = "24.1.0";
- 
-   src = fetchzip {
-     url = "https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version${version}/ffdec_${version}.zip";
--    hash = "sha256-YgcUzJYGbC0KTfMg3eQFxQyyLtjmer3VkQmb6XrlCFY=";
-+    hash = "sha256-k6cnyiRyU4B5UdsVnY9LpzTO/o7Q9/aRS0Il2jV4PQ0=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458958 --package vimPlugins.cmp-dotenv`
+Commit: `5445c5dfd24dbb8416c88169a8d77077bd21e737`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-dotenv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-dotenv
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-dotenv
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-dotenv
