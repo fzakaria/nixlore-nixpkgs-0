@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unison: 2.53.7 -> 2.53.8
-Date: Wed, 05 Nov 2025 02:39:41 +0000
-Message-ID: <458700.patch.724b87a46a91@nixpkgs.nixlore.dev>
-In-Reply-To: <458700@nixpkgs.nixlore.dev>
-References: <458700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] toml-test: init at 1.6.0; taplo: add test
+Date: Wed, 05 Nov 2025 02:41:40 +0000
+Message-ID: <458692.c3488929015@nixpkgs.nixlore.dev>
+In-Reply-To: <458692@nixpkgs.nixlore.dev>
+References: <458692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458700/commits/724b87a46a91a03135478da111eb2d238b251314
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458692#issuecomment-3488929015
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unison/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/un/unison/package.nix b/pkgs/by-name/un/unison/package.nix
-index 0f6dbf3a698f..0907a7faca36 100644
---- a/pkgs/by-name/un/unison/package.nix
-+++ b/pkgs/by-name/un/unison/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unison";
--  version = "2.53.7";
-+  version = "2.53.8";
- 
-   src = fetchFromGitHub {
-     owner = "bcpierce00";
-     repo = "unison";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-QmYcxzsnbRDQdqkLh82OLWrLF6v3qzf1aOIcnz0kwEk=";
-+    hash = "sha256-ynsu9jLGFtjlzmHZtOdLEH5G6eXFAhZs9UayYrmKqp0=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458692 --package taplo.passthru.tests.toml-test`
+Commit: `463f7a44c84241fadd6d0adeb999cfccc138d363`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- taplo.passthru.tests.toml-test
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- taplo.passthru.tests.toml-test
