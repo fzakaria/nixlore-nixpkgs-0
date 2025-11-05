@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.roadrecon: 1.7.1 -> 1.7.2
-Date: Wed, 05 Nov 2025 20:21:01 +0000
-Message-ID: <458547.r3424176788@nixpkgs.nixlore.dev>
-In-Reply-To: <458547@nixpkgs.nixlore.dev>
-References: <458547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mopsa: fix propagated inputs
+Date: Wed, 05 Nov 2025 20:25:14 +0000
+Message-ID: <458538.merged.1762374314@nixpkgs.nixlore.dev>
+In-Reply-To: <458538@nixpkgs.nixlore.dev>
+References: <458538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458547#pullrequestreview-3424176788
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458538
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 225be843c07822258b57b96279d200e699a60128.
