@@ -1,44 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] sydbox: 3.41.0 -> 3.41.4
-Date: Wed, 05 Nov 2025 21:34:52 +0000
-Message-ID: <458949.patch.2321d3ec5990@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] libminc: 2.4.06 -> 2.4.07
+Date: Wed, 05 Nov 2025 21:34:53 +0000
+Message-ID: <458949.patch.ec5d1743cfd6@nixpkgs.nixlore.dev>
 In-Reply-To: <458949@nixpkgs.nixlore.dev>
 References: <458949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/2321d3ec59907bc500ff0d3b5fdafe79757c4083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/ec5d1743cfd6a4e4d31866355a33af8f008ce7c4
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/sydbox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libminc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
-index d848b16bb536..2ae0939f2706 100644
---- a/pkgs/by-name/sy/sydbox/package.nix
-+++ b/pkgs/by-name/sy/sydbox/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/li/libminc/package.nix b/pkgs/by-name/li/libminc/package.nix
+index c30eab86fe5b..207f215e5653 100644
+--- a/pkgs/by-name/li/libminc/package.nix
++++ b/pkgs/by-name/li/libminc/package.nix
+@@ -11,13 +11,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sydbox";
--  version = "3.41.0";
-+  version = "3.41.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libminc";
+-  version = "2.4.06";
++  version = "2.4.07";
  
-   outputs = [
-     "out"
-@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Sydbox";
-     repo = "sydbox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Qb7BYBMHKb+hCLNADOgBL8r/YeTiw9Rmy0pTV/jk93o=";
-+    hash = "sha256-RILehKm5DzhCLfhGRUuoXYmrpO/b5TSTnzrVNvhSNrg=";
+   src = fetchFromGitHub {
+     owner = "BIC-MNI";
+     repo = "libminc";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-HTt3y0AFM9pkEkWPb9cDmvUz4iBQWfpX7wLF9Vlg8hc=";
++    hash = "sha256-F5c0S4fybkrdpDJQ0nz6MvTdjq1qM1nJVxXuxXbCeSI=";
    };
  
--  cargoHash = "sha256-dx/AP5CiKz6asfYPEmjo+7ZELMyyxaEHZ5virL68IB4=";
-+  cargoHash = "sha256-t9p4RDQnz/C5TLgbDug3vnod+osY7oEPtW+dNzz9pEE=";
- 
-   nativeBuildInputs = [
-     mandoc
+   postPatch = ''
