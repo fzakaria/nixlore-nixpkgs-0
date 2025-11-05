@@ -1,93 +1,75 @@
-From: "Winter M" <winter@antithesis.com>
+From: "CyberDruga" <CyberDruga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] trivial-builders: flip most instances of `preferLocalBuild = true`
-Date: Wed, 05 Nov 2025 17:10:08 +0000
-Message-ID: <458878.patch.3dd44e91b200@nixpkgs.nixlore.dev>
-In-Reply-To: <458878@nixpkgs.nixlore.dev>
-References: <458878@nixpkgs.nixlore.dev>
+Subject: PACKAGENAME: protonplus
+Date: Wed, 05 Nov 2025 17:12:17 +0000
+Message-ID: <458879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458878/commits/3dd44e91b200fa4fd0bf01df8fae200c56efbfcb
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458879
+X-GitHub-Login: CyberDruga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skipped a small amount that are empty and derivations that intentionally
-fail.
----
- doc/build-helpers/trivial-build-helpers.chapter.md | 7 ++-----
- pkgs/build-support/trivial-builders/default.nix    | 8 ++------
- 2 files changed, 4 insertions(+), 11 deletions(-)
+### Nixpkgs version
 
-diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-index 9cfc87988695..198b42900ee5 100644
---- a/doc/build-helpers/trivial-build-helpers.chapter.md
-+++ b/doc/build-helpers/trivial-build-helpers.chapter.md
-@@ -346,10 +346,7 @@ Write a text file to the Nix store.
- 
-   Passed through to [`preferLocalBuild`](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-preferLocalBuild) of the underlying call to `derivation`.
- 
--  It defaults to `true`, as running the derivation's simple `builder` executable locally is assumed to be faster than network operations.
--  Set it to false if the `checkPhase` step is expensive.
--
--  Default: `true`
-+  Default: `false`
- 
- `derivationArgs` (Attribute set, _optional_)
- 
-@@ -381,7 +378,7 @@ writeTextFile {
-     license = pkgs.lib.licenses.cc0;
-   };
-   allowSubstitutes = false;
--  preferLocalBuild = false;
-+  preferLocalBuild = true;
- }
- ```
- :::
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 01a5225d70b1..d565e6fa3ddd 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -108,7 +108,7 @@ rec {
-       meta ? { },
-       passthru ? { },
-       allowSubstitutes ? true,
--      preferLocalBuild ? true,
-+      preferLocalBuild ? false,
-       derivationArgs ? { },
-     }:
-     assert lib.assertMsg (destination != "" -> (lib.hasPrefix "/" destination && destination != "/")) ''
-@@ -398,8 +398,6 @@ rec {
-         inherit pname code;
-         executable = true;
-         passAsFile = [ "code" ];
--        # Pointless to do this on a remote machine.
--        preferLocalBuild = true;
-         meta = {
-           mainProgram = pname;
-         };
-@@ -577,7 +575,7 @@ rec {
-         "${args_.pname}-${args_.version}",
-       paths,
-       stripPrefix ? "",
--      preferLocalBuild ? true,
-+      preferLocalBuild ? false,
-       allowSubstitutes ? true,
-       postBuild ? "",
-       failOnMissing ? stripPrefix == "",
-@@ -672,7 +670,6 @@ rec {
-     in
-     runCommand name
-       {
--        preferLocalBuild = true;
-         passthru.entries = entries';
-       }
-       ''
-@@ -1045,7 +1042,6 @@ rec {
-             prePatch
-             postPatch
-             ;
--          preferLocalBuild = true;
-           phases = "unpackPhase patchPhase installPhase";
-           installPhase = "cp -R ./ $out";
-         }
+- Stable (25.05)
+
+### Describe the bug
+
+The field `mainProgram` in protonplus is listing what appears to be the flatpak executable of the application as the main binary, which causes the execution through `nix run nixpkgs#protonplus` to fail.
+
+### Steps to reproduce
+
+In a new terminal, with flakes support enabled, just executing `nix run nixpkgs#protonplus` will cause the error.
+
+Executing `nix shell nixpkgs#protonplus --command protonplus` runs as expected.
+
+### Expected behaviour
+
+`nix run nixpkgs#protonplus` should run the correct binary `protonplus`.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/24177c13-dacb-41c0-a22d-05e9543fa64e
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41-xanmod1, NixOS, 25.05 (Warbler), 25.05.20250808.fc756aa`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/yxybxd4lwf7maqdq78v6qw6pb1vkqbdv-source`
+
+### Notify maintainers
+
+@getchoo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/458879
