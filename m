@@ -1,20 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] or-tools: 9.12 -> 9.14
-Date: Wed, 05 Nov 2025 20:30:25 +0000
-Message-ID: <458786.c3493248564@nixpkgs.nixlore.dev>
-In-Reply-To: <458786@nixpkgs.nixlore.dev>
-References: <458786@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_camelot_0.11.0_=E2=86=92_1.0.9?=
+Date: Wed, 05 Nov 2025 20:31:48 +0000
+Message-ID: <458932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458786#issuecomment-3493248564
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458932
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The last successful build for openroad on aarch64-linux was in 2023-03-27: https://hydra.nixos.org/build/311798039, so this can be ignored. This smells like an upstream issue, assuming math (and due to this synthesis) behaves the same on all architectures.
-> 
-> I can take a look at the Darwin failures. Can you link the build logs somewhere?
+### Nixpkgs version
 
-Yes, let's forget about the failing ARM build.
-The darwin failures are unrelated too.
+- Unstable (25.11)
+
+### Package name
+
+camelot
+
+### Upstream version
+
+1.0.9
+
+### Nixpkgs version
+
+0.11.0
+
+### Changelog
+
+https://github.com/camelot-dev/camelot/releases
+
+### Additional context
+
+https://github.com/camelot-dev/camelot/issues/652
+
+### Notify maintainers
+
+@2gn 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/458932
