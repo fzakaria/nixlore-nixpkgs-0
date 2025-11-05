@@ -1,55 +1,42 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] writeTextFile: lower destination assertion to its value
-Date: Wed, 05 Nov 2025 17:27:21 +0000
-Message-ID: <458888.patch.26a8b0882916@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] writeTextFile: lower matches let-in down to meta's value
+Date: Wed, 05 Nov 2025 17:27:22 +0000
+Message-ID: <458888.patch.6efcea0362c5@nixpkgs.nixlore.dev>
 In-Reply-To: <458888@nixpkgs.nixlore.dev>
 References: <458888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888/commits/26a8b0882916e6b257220d0e9da0c33b3446b396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888/commits/6efcea0362c574022c4bc7643c10403eaecb57fe
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/trivial-builders/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/build-support/trivial-builders/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index ac90c92d6fa0..b3df2346160c 100644
+index b3df2346160c..813d9cadbe22 100644
 --- a/pkgs/build-support/trivial-builders/default.nix
 +++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -111,12 +111,6 @@ rec {
-       derivationArgs ? { },
+@@ -112,9 +112,6 @@ rec {
        pos ? builtins.unsafeGetAttrPos "name" args,
      }@args:
--    assert lib.assertMsg (destination != "" -> (lib.hasPrefix "/" destination && destination != "/")) ''
--      destination must be an absolute path, relative to the derivation's out path,
--      got '${destination}' instead.
--
--      Ensure that the path starts with a / and specifies at least the filename.
--    '';
  
-     let
-       matches = builtins.match "/bin/([^/]+)" destination;
-@@ -128,11 +122,18 @@ rec {
-             pos
-             text
-             executable
--            destination
-             checkPhase
-             allowSubstitutes
-             preferLocalBuild
-             ;
-+          destination =
-+            assert lib.assertMsg (destination != "" -> (lib.hasPrefix "/" destination && destination != "/")) ''
-+              destination must be an absolute path, relative to the derivation's out path,
-+              got '${destination}' instead.
-+
-+              Ensure that the path starts with a / and specifies at least the filename.
-+            '';
-+            destination;
+-    let
+-      matches = builtins.match "/bin/([^/]+)" destination;
+-    in
+     runCommand name
+       (
+         {
+@@ -136,6 +133,9 @@ rec {
+             destination;
            passAsFile = [ "text" ] ++ derivationArgs.passAsFile or [ ];
            meta =
++            let
++              matches = builtins.match "/bin/([^/]+)" destination;
++            in
              lib.optionalAttrs (executable && matches != null) {
+               mainProgram = lib.head matches;
+             }
