@@ -1,32 +1,32 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_010/100]_clickhouse:_25.9.4.58_=E2=86=92_25.10.1.3832?=
-Date: Wed, 05 Nov 2025 21:33:50 +0000
-Message-ID: <458949.patch.f4ba499cbe1f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_011/100]_clickhouse-lts:_25.8.10.7_=E2=86=92_25.8.11.66?=
+Date: Wed, 05 Nov 2025 21:33:51 +0000
+Message-ID: <458949.patch.89da93c0ce7c@nixpkgs.nixlore.dev>
 In-Reply-To: <458949@nixpkgs.nixlore.dev>
 References: <458949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/f4ba499cbe1f9a88f0aa6ccef66203a8335fb5de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/89da93c0ce7c1ea3bf9ad2a3cd96d66dcd8d6324
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clickhouse/package.nix | 6 +++---
+ pkgs/by-name/cl/clickhouse/lts.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
-index 6752d05e2f9f..c787f82df7aa 100644
---- a/pkgs/by-name/cl/clickhouse/package.nix
-+++ b/pkgs/by-name/cl/clickhouse/package.nix
+diff --git a/pkgs/by-name/cl/clickhouse/lts.nix b/pkgs/by-name/cl/clickhouse/lts.nix
+index ed949f77f551..e7818bfc885d 100644
+--- a/pkgs/by-name/cl/clickhouse/lts.nix
++++ b/pkgs/by-name/cl/clickhouse/lts.nix
 @@ -1,6 +1,6 @@
  import ./generic.nix {
--  version = "25.9.4.58-stable";
--  rev = "08afb4f28eefe01513442c3647a2e00b703d5922";
--  hash = "sha256-HRbqVSyDuvhkv0+PSgps9AXKdLlukrLA65OLx5gZ3c0=";
-+  version = "25.10.1.3832-stable";
-+  rev = "f95c1af632a1c4fb9c69a501d05ae04a393b8f81";
-+  hash = "sha256-UqdwZRJWMo2KTlZ1W3MnbXg1EhK/ifjQRciPcWiFYTk=";
-   lts = false;
+-  version = "25.8.10.7-lts";
+-  rev = "02ec3a1ea1e08fb18d2d9638f00b2b557fa1cc1c";
+-  hash = "sha256-EOZ2AfeBeXAWQqa25eQX3loE+xegt03lsCU1aQt/Ebs=";
++  version = "25.8.11.66-lts";
++  rev = "fa393206741c830da77b8f1bcf18c753161932c8";
++  hash = "sha256-VUdT5STQqcWevYJjtuLdTeDGZHNl3JkkDSgcckjSZbw=";
+   lts = true;
  }
