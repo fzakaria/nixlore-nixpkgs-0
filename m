@@ -1,30 +1,47 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] toml-test: init at 1.6.0; taplo: add test
-Date: Wed, 05 Nov 2025 07:18:37 +0000
-Message-ID: <458692.rc2493283527@nixpkgs.nixlore.dev>
-In-Reply-To: <458692.patch.e110e409abbb@nixpkgs.nixlore.dev>
-References: <458692@nixpkgs.nixlore.dev> <458692.patch.e110e409abbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapzap: 6.2.1 -> 6.2.2
+Date: Wed, 05 Nov 2025 07:19:57 +0000
+Message-ID: <458712.c3489708321@nixpkgs.nixlore.dev>
+In-Reply-To: <458712@nixpkgs.nixlore.dev>
+References: <458712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458692#discussion_r2493283527
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458712#issuecomment-3489708321
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/toml-test/package.nix b/pkgs/by-name/to/toml-test/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Language agnostic test suite for TOML parsers ";
-> +    homepage = "https://github.com/toml-lang/toml-test";
-> +    changelog = "https://github.com/toml-lang/toml-test/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [
-> +      yzx9
+## `nixpkgs-review` result
 
-```suggestion
-      yzx9
-      defelo
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 458712`
+Commit: [`0d4e684eb4e0426b47edb9fe6151cb6a112041a2`](https://github.com/NixOS/nixpkgs/commit/0d4e684eb4e0426b47edb9fe6151cb6a112041a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d4e684eb4e0426b47edb9fe6151cb6a112041a2..pull/458712/head))
+Merge: [`07e48da10ee7f1528f1943a0be33986a8455808a`](https://github.com/NixOS/nixpkgs/commit/07e48da10ee7f1528f1943a0be33986a8455808a)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/19094174640
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zapzap
+- zapzap.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zapzap
+- zapzap.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
