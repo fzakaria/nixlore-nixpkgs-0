@@ -1,32 +1,58 @@
-From: "Alessandro Di Federico" <ale.nix@clearmind.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] uclibc-ng: do not disable hardware floating point support for ARM
+Subject: [PATCH 0/2] python3Packages.torchcrepe: cleanup, add missing torchcodec dependency
 Date: Wed, 05 Nov 2025 20:43:15 +0000
-Message-ID: <458935.patch.73146ea35c7f@nixpkgs.nixlore.dev>
-In-Reply-To: <458935@nixpkgs.nixlore.dev>
-References: <458935@nixpkgs.nixlore.dev>
+Message-ID: <458936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935/commits/73146ea35c7f50e768f0cd5550fa1ce3df9d19c2
-X-GitHub-Login: aleclearmind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458936
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original author had probably in mind some specific device without
-hardware floating point support.
----
- pkgs/by-name/uc/uclibc-ng/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/uc/uclibc-ng/package.nix b/pkgs/by-name/uc/uclibc-ng/package.nix
-index 3019d0b38b07..c6aca9bbd3d1 100644
---- a/pkgs/by-name/uc/uclibc-ng/package.nix
-+++ b/pkgs/by-name/uc/uclibc-ng/package.nix
-@@ -57,7 +57,6 @@ let
-     ARCH_BIG_ENDIAN n
-     ARCH_WANTS_LITTLE_ENDIAN y
-     ARCH_LITTLE_ENDIAN y
--    UCLIBC_HAS_FPU n
-   '';
- in
- stdenv.mkDerivation (finalAttrs: {
+- **python3Packages.torchcrepe: cleanup**
+- **python3Packages.torchcrepe: add missing torchcodec dependency**
+
+cc @DerDennisOP
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458936
+base-commit: 61c44034286cd1c8b3237a169be6406170323e24
