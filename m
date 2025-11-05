@@ -1,48 +1,51 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctest: disable tests on `isStatic` platforms
-Date: Wed, 05 Nov 2025 22:28:11 +0000
-Message-ID: <458967.patch.bc905dffb221@nixpkgs.nixlore.dev>
-In-Reply-To: <458967@nixpkgs.nixlore.dev>
-References: <458967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringracers: darwin support
+Date: Wed, 05 Nov 2025 22:30:15 +0000
+Message-ID: <458891.c3493861960@nixpkgs.nixlore.dev>
+In-Reply-To: <458891@nixpkgs.nixlore.dev>
+References: <458891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458967/commits/bc905dffb221b5795f4dfe32cbf9278ba5154ddb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458891#issuecomment-3493861960
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `doctest` can't be built as
-https://hydra.nixos.org/build/311427996:
+## `nixpkgs-review` result
 
-    [ 80%] Linking CXX shared library libimplementation.so
-    ld: crtbeginT.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
-    ld: failed to set dynamic section sizes: bad value
-    collect2: error: ld returned 1 exit status
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Thus is fail `nixStatic` and `lixStatic` packages
-in `master`. Let's disable tests that require
-stared libraries.
+Command: `nixpkgs-review pr 458891`
+Commit: [`f57b0d0774a941eaab986a9a92f46ea5b82893a3`](https://github.com/NixOS/nixpkgs/commit/f57b0d0774a941eaab986a9a92f46ea5b82893a3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f57b0d0774a941eaab986a9a92f46ea5b82893a3..pull/458891/head))
+Merge: [`b02f840330a28bc26280f13c5392bff5e28a5547`](https://github.com/NixOS/nixpkgs/commit/b02f840330a28bc26280f13c5392bff5e28a5547)
 
-ZHF: #457852
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19117908214
+
 ---
- pkgs/by-name/do/doctest/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/do/doctest/package.nix b/pkgs/by-name/do/doctest/package.nix
-index 590252b0fdad..d9d8769f102b 100644
---- a/pkgs/by-name/do/doctest/package.nix
-+++ b/pkgs/by-name/do/doctest/package.nix
-@@ -29,6 +29,12 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = lib.optionals stdenv.hostPlatform.isStatic [
-+    # One of the examples tests shared library support
-+    # and fails linking.
-+    "-DDOCTEST_WITH_TESTS=OFF"
-+  ];
-+
-   doCheck = true;
- 
-   # Fix the build with LLVM 21 / GCC 15.
+  :white_check_mark: 1 package built:
+
+- ringracers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ringracers
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ringracers
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ringracers
