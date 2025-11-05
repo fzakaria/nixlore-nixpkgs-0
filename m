@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: specify default-user-shell
-Date: Wed, 05 Nov 2025 00:38:44 +0000
-Message-ID: <458591.reopened.1762303124@nixpkgs.nixlore.dev>
-In-Reply-To: <458591@nixpkgs.nixlore.dev>
-References: <458591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonplaceholder: migrate from nodePackages
+Date: Wed, 05 Nov 2025 00:38:45 +0000
+Message-ID: <458659.r3419099969@nixpkgs.nixlore.dev>
+In-Reply-To: <458659@nixpkgs.nixlore.dev>
+References: <458659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458591
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458659#pullrequestreview-3419099969
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
