@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {cudaPackages.nccl, onnxruntime}: remove reference to nvcc in binary
-Date: Wed, 05 Nov 2025 00:50:39 +0000
-Message-ID: <457803.reopened.1762303839@nixpkgs.nixlore.dev>
-In-Reply-To: <457803@nixpkgs.nixlore.dev>
-References: <457803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vite: unstable-2022-05-17 -> 1.4, adopt
+Date: Wed, 05 Nov 2025 01:12:38 +0000
+Message-ID: <457915.c3488660355@nixpkgs.nixlore.dev>
+In-Reply-To: <457915@nixpkgs.nixlore.dev>
+References: <457915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457803
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457915#issuecomment-3488660355
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+can you migrate `vite` to `pkgs/by-name` and add a passthru script to auto update the pkgs
