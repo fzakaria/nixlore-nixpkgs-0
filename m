@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: mention vst3 support in longDescription
-Date: Wed, 05 Nov 2025 12:19:53 +0000
-Message-ID: <458688.merged.1762345193@nixpkgs.nixlore.dev>
-In-Reply-To: <458688@nixpkgs.nixlore.dev>
-References: <458688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark as broken on darwin (last successful Hydra build in 2023)
+Date: Wed, 05 Nov 2025 12:21:57 +0000
+Message-ID: <458798.r3421650339@nixpkgs.nixlore.dev>
+In-Reply-To: <458798@nixpkgs.nixlore.dev>
+References: <458798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458688
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458798#pullrequestreview-3421650339
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb4b92fbccc9a8a5fa4349f0688b67b3a9f24f40.
+Approved.
+
+Changes look good. Thanks for doing this. We should wait for at least 1 or 2 more approvals.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
