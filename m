@@ -1,63 +1,50 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] flann: fix build with cmake4, modernize; dartsim: fix build on darwin
-Date: Wed, 05 Nov 2025 08:02:30 +0000
-Message-ID: <458755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] flann: fix build with cmake4
+Date: Wed, 05 Nov 2025 08:02:31 +0000
+Message-ID: <458755.patch.edcd6ac60553@nixpkgs.nixlore.dev>
+In-Reply-To: <458755@nixpkgs.nixlore.dev>
+References: <458755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458755/commits/edcd6ac60553a4133647d7b9f1653d882f2edf0d
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/457852
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-This PR fixes the build with cmake4 on darwin for flann by using unconditionally the LZ4 patch hunk that already addresses the cmake minimum version bump for linux.
-
-It also fixes the build on darwin for dartsim, which failed build with this error:
-`error: identifier '_deg' preceded by whitespace in a literal operator declaration is deprecated [-Werror,-Wdeprecated-literal-operator`
-
-There is already an open PR (https://github.com/NixOS/nixpkgs/pull/224817) to update flann to 1.9.2 but that one is stale since March 2024, so I hope to fix build now and get traction to the update PR later. The 1.9.2 version will also need the same cmake4 patch since upstream didn't fix it yet.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
+ pkgs/by-name/fl/flann/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458755
-base-commit: 53f0f2d770dd2ce5a2ada969f7d175530683096f
+diff --git a/pkgs/by-name/fl/flann/package.nix b/pkgs/by-name/fl/flann/package.nix
+index 40d4f54fc45b..ca8c475242c4 100644
+--- a/pkgs/by-name/fl/flann/package.nix
++++ b/pkgs/by-name/fl/flann/package.nix
+@@ -33,6 +33,14 @@ stdenv.mkDerivation rec {
+       url = "https://salsa.debian.org/science-team/flann/-/raw/debian/1.9.1+dfsg-9/debian/patches/0001-src-cpp-fix-cmake-3.11-build.patch";
+       sha256 = "REsBnbe6vlrZ+iCcw43kR5wy2o6q10RM73xjW5kBsr4=";
+     })
++    # Fix cmake4 build: https://github.com/flann-lib/flann/pull/480
++    (fetchpatch {
++      name = "fix-cmake4-build.patch";
++      url = "https://github.com/flann-lib/flann/commit/25eb56ec78472bd419a121c6905095a793cf8992.patch";
++      sha256 = "sha256-wj1z3Z1eTvvKEeWiqPHbNZkF1hsruh4AZ22ALbRWi8M=";
++      includes = [ "CMakeLists.txt" ];
++      hunks = [ "1" ];
++    })
+   ]
+   ++ lib.optionals (!stdenv.cc.isClang) [
+     # Avoid the bundled version of LZ4 and instead use the system one.
+@@ -42,8 +50,10 @@ stdenv.mkDerivation rec {
+     })
+     # Fix LZ4 string separator issue, see: https://github.com/flann-lib/flann/pull/480
+     (fetchpatch {
++      name = "fix-lz4-string-separator.patch";
+       url = "https://github.com/flann-lib/flann/commit/25eb56ec78472bd419a121c6905095a793cf8992.patch";
+-      sha256 = "qt8h576Gn8uR7+T9u9bEBIRz6e6AoTKpa1JfdZVvW9s=";
++      sha256 = "sha256-iIztL1LtAO427SD12q2TV2HgMiFysQ4di2AEpUoMKfY=";
++      hunks = [ "2-" ];
+     })
+   ]
+   ++ lib.optionals stdenv.cc.isClang [
