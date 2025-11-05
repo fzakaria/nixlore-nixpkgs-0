@@ -1,31 +1,39 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] fetchurl: fix pname and version overriding
-Date: Wed, 05 Nov 2025 21:34:58 +0000
-Message-ID: <458949.patch.82982c08e815@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] linuxPackages.tuxedo-drivers: 4.16.0 -> 4.18.0
+Date: Wed, 05 Nov 2025 21:34:59 +0000
+Message-ID: <458949.patch.2464f8a6f5a8@nixpkgs.nixlore.dev>
 In-Reply-To: <458949@nixpkgs.nixlore.dev>
 References: <458949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/82982c08e815ba65825ac61bd25a5ea877de91f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458949/commits/2464f8a6f5a802a55c98698498f8a57b37295397
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/tuxedo-drivers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index b9a640563e36..5ffb70e3a9f8 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -239,7 +239,7 @@ lib.extendMkDerivation {
-     derivationArgs
-     // {
-       name =
--        if pname != null && version != null then
-+        if finalAttrs.pname or null != null && finalAttrs.version or null != null then
-           "${finalAttrs.pname}-${finalAttrs.version}"
-         else if showURLs then
-           "urls"
+diff --git a/pkgs/os-specific/linux/tuxedo-drivers/default.nix b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+index db9efc0dc13a..e8ce6ff5198e 100644
+--- a/pkgs/os-specific/linux/tuxedo-drivers/default.nix
++++ b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+@@ -13,14 +13,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tuxedo-drivers-${kernel.version}";
+-  version = "4.16.0";
++  version = "4.18.0";
+ 
+   src = fetchFromGitLab {
+     group = "tuxedocomputers";
+     owner = "development/packages";
+     repo = "tuxedo-drivers";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-NjKhr8wsnoKSFx5kEXVaQ2SQzAX8XG8ENpYKOSMB2yc=";
++    hash = "sha256-9XtogovzAWaMkJI5CxszY5qO3q6NOACZ7pnejyobJlY=";
+   };
+ 
+   patches = [ ./no-cp-usr.patch ];
