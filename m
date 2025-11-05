@@ -1,39 +1,41 @@
-From: "GwendalBeaumont" <GwendalBeaumont@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/83] calls: 48.2 -> 49.1.1
-Date: Wed, 05 Nov 2025 13:11:38 +0000
-Message-ID: <458816@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_01/83]_gnome-session:_49.0_=E2=86=92_49.1?=
+Date: Wed, 05 Nov 2025 13:11:39 +0000
+Message-ID: <458816.patch.a4df268fb1f6@nixpkgs.nixlore.dev>
+In-Reply-To: <458816@nixpkgs.nixlore.dev>
+References: <458816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458816/commits/a4df268fb1f6517617855b55523e5b72fb3d7512
 X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/calls/-/compare/v48.2...v49.1.1
-
-Built without errors on Linux 6.17.5, NixOS, 25.11 (Xantusia), 25.11.20251102.b3d51a0 (x86_64-linux).
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://gitlab.gnome.org/GNOME/gnome-session/-/compare/49.0...49.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/458816
-base-commit: b3a4e1d44b01068845c3a2f6d4d0c72fc12afd68
+ pkgs/by-name/gn/gnome-session/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-session/package.nix b/pkgs/by-name/gn/gnome-session/package.nix
+index 7bc805c8bc09..b449a7b8b0cb 100644
+--- a/pkgs/by-name/gn/gnome-session/package.nix
++++ b/pkgs/by-name/gn/gnome-session/package.nix
+@@ -34,7 +34,7 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-session";
+   # Also bump ./ctl.nix when bumping major version.
+-  version = "49.0";
++  version = "49.1";
+ 
+   outputs = [
+     "out"
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-session/${lib.versions.major finalAttrs.version}/gnome-session-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-WnViLmPRt1FFyevmfoKDZ6dfWs5LYjf2TlRmHmpUXvM=";
++    hash = "sha256-F5UQvjc2KNeb56xYk+nTpeqUnAhhfX0uId45DjIN8fY=";
+   };
+ 
+   patches = [
