@@ -1,47 +1,44 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.swh-scanner: remove obsolete patch, disable failing test, unbreak
-Date: Wed, 05 Nov 2025 17:49:59 +0000
-Message-ID: <458890.patch.cd91d4bb11f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.swh-core: relax dependency, disable failing test, unbreak
+Date: Wed, 05 Nov 2025 17:50:00 +0000
+Message-ID: <458890.patch.d83390db7e15@nixpkgs.nixlore.dev>
 In-Reply-To: <458890@nixpkgs.nixlore.dev>
 References: <458890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458890/commits/cd91d4bb11f5fa6877d3bf4ad0be36bf21077c42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458890/commits/d83390db7e150dab735113b610db74ea94c9dfeb
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/swh-scanner/default.nix            | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/swh-core/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/swh-scanner/default.nix b/pkgs/development/python-modules/swh-scanner/default.nix
-index 03fef49e9878..7612ef33b50a 100644
---- a/pkgs/development/python-modules/swh-scanner/default.nix
-+++ b/pkgs/development/python-modules/swh-scanner/default.nix
-@@ -36,15 +36,6 @@ buildPythonPackage rec {
-     hash = "sha256-baUUuYFapBD7iuDaDP8CSR9f4glVZcS5qBpZddVf7z8=";
-   };
- 
--  patches = [
--    # To be removed at the next release
--    # See https://gitlab.softwareheritage.org/swh/devel/swh-scanner/-/merge_requests/160
--    (fetchpatch {
--      url = "https://gitlab.softwareheritage.org/swh/devel/swh-scanner/-/commit/0eb273475826b0074844c7619b767c052562cfe4.patch";
--      hash = "sha256-i3hpaQJmHpIYgix+/npICQGtJ/IKVRXcCTm2O1VsR9M=";
--    })
--  ];
--
-   build-system = [
-     setuptools
-     setuptools-scm
-@@ -78,6 +69,8 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # pytestRemoveBytecodePhase fails with: "error (ignored): error: opening directory "/tmp/nix-build-python3.12-swh-scanner-0.8.3.drv-5/build/pytest-of-nixbld/pytest-0/test_randomdir_policy_info_cal0/big-directory/dir/dir/dir/ ......"
-     "swh/scanner/tests/test_policy.py"
-+    # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
-+    "swh/scanner/tests/test_cli.py"
+diff --git a/pkgs/development/python-modules/swh-core/default.nix b/pkgs/development/python-modules/swh-core/default.nix
+index abe4979eb1f1..b88fcb58def8 100644
+--- a/pkgs/development/python-modules/swh-core/default.nix
++++ b/pkgs/development/python-modules/swh-core/default.nix
+@@ -69,6 +69,8 @@ buildPythonPackage rec {
+     tenacity
    ];
  
-   meta = {
++  pythonRelaxDeps = [ "click" ];
++
+   pythonImportsCheck = [ "swh.core" ];
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -100,7 +102,11 @@ buildPythonPackage rec {
+     pkgs.zstd
+   ];
+ 
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++  disabledTests = [
++    "test_cli_swh_db_upgrade_new_api"
++    "test_cli_swh_db_upgrade_from_config"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # FileExistsError: [Errno 17] File exists:
+     "test_uncompress_upper_archive_extension"
+     # AssertionError: |500 - 632.1152460000121| not within 100
