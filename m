@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.bloodyad: 2.1.21 -> 2.5.0 (includes fixes to dependencies)
-Date: Wed, 05 Nov 2025 18:15:14 +0000
-Message-ID: <457902.c3492679987@nixpkgs.nixlore.dev>
-In-Reply-To: <457902@nixpkgs.nixlore.dev>
-References: <457902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libfprint-2-tod1-broadcom: 5.12.018 -> 5.15.285-5.15.010.0; libfprint-2-tod1-broadcom-cv3plus: init at 6.3.299-6.3.040.0
+Date: Wed, 05 Nov 2025 18:54:03 +0000
+Message-ID: <457679.c3492826676@nixpkgs.nixlore.dev>
+In-Reply-To: <457679@nixpkgs.nixlore.dev>
+References: <457679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457902#issuecomment-3492679987
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457679#issuecomment-3492826676
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff ping
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6038
