@@ -1,16 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appium-inspector: bump to electron_38
-Date: Wed, 05 Nov 2025 08:43:42 +0000
-Message-ID: <458571.c3489965545@nixpkgs.nixlore.dev>
-In-Reply-To: <458571@nixpkgs.nixlore.dev>
-References: <458571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linyaps: 1.9.13 -> 1.10.0
+Date: Wed, 05 Nov 2025 08:44:26 +0000
+Message-ID: <458706.merged.1762332266@nixpkgs.nixlore.dev>
+In-Reply-To: <458706@nixpkgs.nixlore.dev>
+References: <458706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458571#issuecomment-3489965545
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458706
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuyuyureka 
-Thanks for noting. On a second thought, I'll pin to a newer version instead.
+Merged into master as 5343b9968f2dc902b7a2b0e16377026bfcd19b42.
