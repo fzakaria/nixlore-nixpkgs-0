@@ -1,18 +1,15 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spectacle: copy does not work in selection mode
-Date: Wed, 05 Nov 2025 14:28:10 +0000
-Message-ID: <458748.c3491524646@nixpkgs.nixlore.dev>
-In-Reply-To: <458748@nixpkgs.nixlore.dev>
-References: <458748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 11.2.0 -> 11.3.0
+Date: Wed, 05 Nov 2025 14:29:37 +0000
+Message-ID: <458668.merged.1762352977@nixpkgs.nixlore.dev>
+In-Reply-To: <458668@nixpkgs.nixlore.dev>
+References: <458668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458748#issuecomment-3491524646
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458668
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a bit of a stupid suggestion but have you tried clicking copy multiple times? (like 3-5)
-
-I also sometimes feel like spectacle isn't copying things into my clipboard properly _after_ "accepting", but usually clicking copy _again_ works just fine.
-Not sure if we're experiencing the same thing though, I haven't updated in a while and it might be _more broken_ now
+Merged into master as 63184feb96b44c6153c2741a852b81ca84c5159b.
