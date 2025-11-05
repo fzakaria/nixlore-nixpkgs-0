@@ -1,17 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.12.2 -> 0.12.3
-Date: Wed, 05 Nov 2025 11:40:53 +0000
-Message-ID: <458784.r3421450295@nixpkgs.nixlore.dev>
-In-Reply-To: <458784@nixpkgs.nixlore.dev>
-References: <458784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/pinned: update
+Date: Wed, 05 Nov 2025 11:41:45 +0000
+Message-ID: <458791.c3490730960@nixpkgs.nixlore.dev>
+In-Reply-To: <458791@nixpkgs.nixlore.dev>
+References: <458791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458784#pullrequestreview-3421450295
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458791#issuecomment-3490730960
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+I was expecting this formatter to stay disabled until it was properly fixed in treefmt-nix.
