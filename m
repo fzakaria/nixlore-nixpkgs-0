@@ -1,59 +1,33 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duat: init at 0.7.2
-Date: Wed, 05 Nov 2025 03:54:51 +0000
-Message-ID: <458714.patch.a494f3723eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <458714@nixpkgs.nixlore.dev>
-References: <458714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: add build options
+Date: Wed, 05 Nov 2025 04:06:43 +0000
+Message-ID: <458690.c3489200339@nixpkgs.nixlore.dev>
+In-Reply-To: <458690@nixpkgs.nixlore.dev>
+References: <458690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458714/commits/a494f3723eb1b7f61e81e5c97d0e3b6dd218eec6
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458690#issuecomment-3489200339
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/duat/package.nix | 34 ++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/du/duat/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/du/duat/package.nix b/pkgs/by-name/du/duat/package.nix
-new file mode 100644
-index 000000000000..f59c9156fe95
---- /dev/null
-+++ b/pkgs/by-name/du/duat/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "duat";
-+  version = "0.7.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "AhoyISki";
-+    repo = "duat";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Q8HeUN6JeT0OktOrmX3/ohUxCUvbEnlYKukFmtuuA44=";
-+  };
-+
-+  cargoHash = "sha256-Wv2EdOGGsDqdXLvqyZ1sExqTlF+hHYEJu+RON7Ge398=";
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Modern and customizable text editor, built and configured in Rust";
-+    homepage = "https://github.com/AhoyISki/duat";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "duat";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458690`
+Commit: `24e11988ea2d9ec82158cfe484fd9fb6c521f24d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+- lsp-plugins
+- lsp-plugins.dev
+- lsp-plugins.doc
+- pulseeffects-legacy
