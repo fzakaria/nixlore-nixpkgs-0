@@ -1,18 +1,17 @@
-From: "usovalx" <usovalx@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/config/users-groups.nix: Fix shellcheck errors when building with systemd.enableStrictShellChecks
-Date: Thu, 06 Nov 2025 14:57:32 +0000
-Message-ID: <453407.c3497655147@nixpkgs.nixlore.dev>
-In-Reply-To: <453407@nixpkgs.nixlore.dev>
-References: <453407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groovy: 5.0.1 -> 5.0.2
+Date: Thu, 06 Nov 2025 16:03:21 +0000
+Message-ID: <453211.r3429058402@nixpkgs.nixlore.dev>
+In-Reply-To: <453211@nixpkgs.nixlore.dev>
+References: <453211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453407#issuecomment-3497655147
-X-GitHub-Login: usovalx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453211#pullrequestreview-3429058402
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, nice. As long as it’s fixed, I fine with either one.
-I’m wondering re my observation about inconsistency of linger settings.
-It’s effectively three-valued now (no linger enabled, and then on/off).
-I wonder if it should be actually three-valued - leave as is (null?), enable/disable linger on reboot?
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
