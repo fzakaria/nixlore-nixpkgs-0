@@ -1,42 +1,36 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jujutsu: 0.34.0 -> 0.35.0
-Date: Thu, 06 Nov 2025 03:13:31 +0000
-Message-ID: <459016.patch.0cc5e16a2dda@nixpkgs.nixlore.dev>
-In-Reply-To: <459016@nixpkgs.nixlore.dev>
-References: <459016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ispc: unbreak on darwin
+Date: Thu, 06 Nov 2025 03:14:25 +0000
+Message-ID: <458797.c3494678951@nixpkgs.nixlore.dev>
+In-Reply-To: <458797@nixpkgs.nixlore.dev>
+References: <458797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459016/commits/0cc5e16a2dda10dc4b1f6bbd516fe35765202944
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458797#issuecomment-3494678951
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/jujutsu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ju/jujutsu/package.nix b/pkgs/by-name/ju/jujutsu/package.nix
-index ac1bdb377641..62c50c0bb234 100644
---- a/pkgs/by-name/ju/jujutsu/package.nix
-+++ b/pkgs/by-name/ju/jujutsu/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jujutsu";
--  version = "0.34.0";
-+  version = "0.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "jj-vcs";
-     repo = "jj";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OW8kSDBBSZr0G3U27AAkZ3cH3TJmSARbg9Pc4qZ6tA0=";
-+    hash = "sha256-YUrjP2tzABdy4eAV1hPmgYWU8ChcJ5B4IlmQUGm95ro=";
-   };
- 
--  cargoHash = "sha256-/zC2z0evYs8VKta0uClTtl4l3tbDRcsVedGF2jtfQGA=";
-+  cargoHash = "sha256-9VCAmtY029+CFNFcYLdA/VyT5CIvJnuA3iwPOKZpYV0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+@alexfmpe Thanks for your help! I've built it with Rosetta. Here’s the error message on `x86_64-darwin`:
+```sh
+> nix log /nix/store/kyl4kf4zi6la53g6b602abj13xmy661b-ispc-1.28.2.drv | grep ".ispc failed" -B2 -A5
+Running:  ./tests/func-tests/ptr-null-func-arg.ispc.run
+Running: /nix/var/nix/builds/nix-34069-4230430288/source/build/bin/ispc  -I /nix/var/nix/builds/nix-34069-4230430288/source/tests --pic --woff /nix/var/nix/builds/nix-34069-4230430288/source/tests/func-tests/1546.ispc -o ./tests/func-tests/1546.ispc.o --arch=x86-64 --target=sse2-i32x4 -DTEST_SIG=1 -O2 -h /nix/var/nix/builds/nix-34069-4230430288/source/tests/func-tests/1546.ispc.h
+Compilation of test ./tests/func-tests/round-float16-uniform.ispc failed            
+Undefined symbols for architecture x86_64:
+  "_roundevenf", referenced from:
+      _f_f___un_3C_unf_3E_un_3C_unf_3E_ in round-float16-uniform.ispc.o
+ld: symbol(s) not found for architecture x86_64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+--
+Running: clang++ -O2 -I tests/ -m64 tests/test_static.cpp -DTEST_SIG=0 -DTEST_WIDTH=4 ./tests/func-tests/test-23.ispc.o -o ./tests/func-tests/test-23.ispc.run -fPIE -DTEST_HEADER="</nix/var/nix/builds/nix-34069-4230430288/source/tests/func-tests/test-23.ispc.h>"
+Running: /nix/var/nix/builds/nix-34069-4230430288/source/build/bin/ispc  -I /nix/var/nix/builds/nix-34069-4230430288/source/tests --pic --woff /nix/var/nix/builds/nix-34069-4230430288/source/tests/func-tests/struct-forward-decl.ispc -o ./tests/func-tests/struct-forward-decl.ispc.o --arch=x86-64 --target=sse2-i32x4 -DTEST_SIG=1 -O2 -h /nix/var/nix/builds/nix-34069-4230430288/source/tests/func-tests/struct-forward-decl.ispc.h
+Compilation of test ./tests/func-tests/round-float16-varying.ispc failed            
+Undefined symbols for architecture x86_64:
+  "_roundevenf", referenced from:
+      _f_f___un_3C_unf_3E_un_3C_unf_3E_ in round-float16-varying.ispc.o
+ld: symbol(s) not found for architecture x86_64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+I also tried switching to LLVM 19, but that didn’t fix the issue on x86_64-darwin. I found a similar issue (ispc/ispc#3529), so we might be able to just skip these tests on `x86_64-darwin`.
