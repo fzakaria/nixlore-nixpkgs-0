@@ -1,50 +1,47 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cosign
-Date: Thu, 06 Nov 2025 08:15:30 +0000
-Message-ID: <456842.c3495770962@nixpkgs.nixlore.dev>
-In-Reply-To: <456842@nixpkgs.nixlore.dev>
-References: <456842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
+Date: Thu, 06 Nov 2025 08:25:51 +0000
+Message-ID: <456882.c3495814447@nixpkgs.nixlore.dev>
+In-Reply-To: <456882@nixpkgs.nixlore.dev>
+References: <456882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456842#issuecomment-3495770962
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3495814447
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here is an overlay that minimizes the number of rebuilds by limiting the change to cosign.
-
-@06kellyjac I tried the workaround above, but it's failing with the same error for me, which indicates that the toolchain version is not the problem here.
-
+@jetpham the Linux ARM64 AppImage is now available and  2.0.64 has been released!
+```bash
+curl --silent https://api2.cursor.sh/updates/api/download/stable/linux-arm64/cursor | jq
 ```
-error: builder for '/nix/store/qgdhy8z62141v3gp4f8j1ga335jy1z3h-cosign-3.0.2.drv' failed with exit code 1;
-       last 25 log lines:
-       > Running phase: configurePhase
-       > Running phase: buildPhase
-       > Building subPackage ./cmd/cosign
-       > buildPhase completed in 1 minutes 24 seconds
-       > Running phase: checkPhase
-       > ok          github.com/sigstore/cosign/v3/cmd/cosign/cli    0.511s
-       > --- FAIL: TestAttestBlobCmdLocalKeyAndCert (0.00s)
-       > panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
-       > [signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x2550183]
-       >
-       > goroutine 38 [running]:
-       > testing.tRunner.func1.2({0x299bd80, 0x4edda10})
-       >       /nix/store/k60ifxsbjg57jpkwq597li9kg5h5csx8-go-1.25.3/share/go/src/testing/testing.go:1872 +0x237
-       > testing.tRunner.func1()
-       >       /nix/store/k60ifxsbjg57jpkwq597li9kg5h5csx8-go-1.25.3/share/go/src/testing/testing.go:1875 +0x35b
-       > panic({0x299bd80?, 0x4edda10?})
-       >       /nix/store/k60ifxsbjg57jpkwq597li9kg5h5csx8-go-1.25.3/share/go/src/runtime/panic.go:783 +0x132
-       > github.com/sigstore/cosign/v3/cmd/cosign/cli/attest.TestAttestBlobCmdLocalKeyAndCert(0xc0004b3340)
-       >       /build/source/cmd/cosign/cli/attest/attest_blob_test.go:98 +0x2c3
-       > testing.tRunner(0xc0004b3340, 0x3175568)
-       >      /nix/store/k60ifxsbjg57jpkwq597li9kg5h5csx8-go-1.25.3/share/go/src/testing/testing.go:1934 +0xea
-       > created by testing.(*T).Run in goroutine 1
-       >     /nix/store/k60ifxsbjg57jpkwq597li9kg5h5csx8-go-1.25.3/share/go/src/testing/testing.go:1997 +0x465
-       > FAIL  github.com/sigstore/cosign/v3/cmd/cosign/cli/attest     0.488s
-       > FAIL
-       For full logs, run:
-         nix log /nix/store/qgdhy8z62141v3gp4f8j1ga335jy1z3h-cosign-3.0.2.drv
-error: 1 dependencies of derivation '/nix/store/0i4y75sd5ygpzjrvqfawfnlw8i3rbr2j-cosign-3.0.2-fish-completions.drv' failed to build
+```json
+{
+  "downloadUrl": "https://downloads.cursor.com/production/25412918da7e74b2686b25d62da1f01cfcd27683/linux/arm64/Cursor-2.0.64-aarch64.AppImage",
+  "rehUrl": "https://cursor.blob.core.windows.net/remote-releases/25412918da7e74b2686b25d62da1f01cfcd27680/vscode-reh-linux-arm64.tar.gz",
+  "debUrl": "https://downloads.cursor.com/production/25412918da7e74b2686b25d62da1f01cfcd27683/linux/arm64/deb/arm64/deb/cursor_2.0.64_arm64.deb",
+  "rpmUrl": "https://downloads.cursor.com/production/25412918da7e74b2686b25d62da1f01cfcd27683/linux/arm64/rpm/aarch64/cursor-2.0.64.el8.aarch64.rpm",
+  "version": "2.0.64",
+  "commitSha": "25412918da7e74b2686b25d62da1f01cfcd27683"
+}
+```
+```bash
+curl --head $(curl --silent https://api2.cursor.sh/updates/api/download/stable/linux-arm64/cursor | jq -r .downloadUrl)
+```
+```http
+HTTP/2 200 
+date: Thu, 06 Nov 2025 08:24:07 GMT
+content-type: application/octet-stream
+content-length: 218020360
+cf-ray: 99a331535d73318f-LHR
+x-amz-id-2: IQguA7WigpVW35axTzTRpj0ozanO8tM8ZR1M77jXdcIbIEQgPAFu7EJaoIENGICWnPm7wztti6ldCoF9j5nLRX19UO7COB9Q
+x-amz-request-id: BH08SN7SEQEP1CN7
+last-modified: Thu, 06 Nov 2025 04:50:16 GMT
+etag: "adbc5ceaf205bef5d31d487e0edb3fab-42"
+x-amz-server-side-encryption: AES256
+x-amz-version-id: Vrs6k0kKh6YkJy3jdAzmVSMO44f1UVkO
+accept-ranges: bytes
+cf-cache-status: DYNAMIC
+server: cloudflare
 ```
