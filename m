@@ -1,15 +1,15 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.27.3 -> 1.28.0
-Date: Thu, 06 Nov 2025 08:38:49 +0000
-Message-ID: <458920.c3495881895@nixpkgs.nixlore.dev>
-In-Reply-To: <458920@nixpkgs.nixlore.dev>
-References: <458920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
+Date: Thu, 06 Nov 2025 08:39:35 +0000
+Message-ID: <458604.merged.1762418375@nixpkgs.nixlore.dev>
+In-Reply-To: <458604@nixpkgs.nixlore.dev>
+References: <458604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458920#issuecomment-3495881895
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as f095a1f2f0f6ed306a6dbd13a47edab08a386dc0.
