@@ -1,50 +1,148 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "AmethystNightshade" <AmethystNightshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 2.24.0 -> 2.25.0
-Date: Thu, 06 Nov 2025 18:30:33 +0000
-Message-ID: <459223.patch.e9d6401c5b86@nixpkgs.nixlore.dev>
-In-Reply-To: <459223@nixpkgs.nixlore.dev>
-References: <459223@nixpkgs.nixlore.dev>
+Subject: nixos/services.crowdsec: Cannot enable local api
+Date: Thu, 06 Nov 2025 18:34:41 +0000
+Message-ID: <459224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459223/commits/e9d6401c5b86e054a60693f9ff5c9f8b2ec11854
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459224
+X-GitHub-Login: AmethystNightshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chatmail/core/compare/v2.24.0...v2.25.0
+### Nixpkgs version
 
-Changelog: https://github.com/chatmail/core/blob/v2.25.0/CHANGELOG.md
+- Unstable (25.11)
+
+### Describe the bug
+
+When i try to install the NixOS CrowdSec module and enable the local api, it fails to start, digging a bit turns up `/nix/store/22r4s6lqhl43jkazn51f3c18qwk894g4-gnugrep-3.12/bin/grep: ]: Permission denied
+WARNING crowdsec local API is disabled because 'enable' is set to false 
+Error: cscli capi register: local API is disabled -- this command must be run on the local API machine`
+
+### Steps to reproduce
+
+crowdsec portion of my system flake. a number of these are required for nixos to not complain about missing settings on a rebuild. the problem im getting seems to be when `services.crowdsec.settings.lapi.credentialsFile` is set
+
+```
+config.services.crowdsec = {
+        enable = true;
+        localConfig.acquisitions = [
+          {
+            journalctl_filter = [
+              "_TRANSPORT=journal"
+             ];
+            labels = {
+              type = "syslog";
+            };
+            source = "journalctl";
+          }
+          {
+            journalctl_filter = [
+              "_TRANSPORT=syslog"
+             ];
+            labels = {
+              type = "syslog";
+            };
+            source = "journalctl";
+          }
+          {
+            journalctl_filter = [
+              "_TRANSPORT=stdout"
+             ];
+            labels = {
+              type = "syslog";
+            };
+            source = "journalctl";
+          }
+          {
+            journalctl_filter = [
+              "_TRANSPORT=kernel"
+             ];
+            labels = {
+              type = "syslog";
+            };
+            source = "journalctl";
+          }
+          {
+            filenames = [
+              "/var/log/audit"
+            ];
+            labels = {
+              type = "syslog";
+            };
+            source = "file";
+          }
+        ];
+        settings = {
+          capi = {
+            credentialsFile = "/etc/crowdsec/online_api_credentials.yaml";
+          };
+          lapi = {
+            credentialsFile = "/etc/crowdsec/local_api_credentials.yaml";
+          };
+        };
+      };
+      crowdsec-firewall-bouncer.enable = true;
+```
+
+### Expected behaviour
+
+for crowdsec setup to work with the local api enabled
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+my nixos flake config: [link](https://gitlab.com/Amethyst_Nightshade/nixos-flakes)
+
+
+the [code](https://github.com/NixOS/nixpkgs/blob/50a3ecb498b77600e7140c6601752b3abda66539/nixos/modules/services/security/crowdsec.nix#L597) at line 597 seems to be missing a `[`
+
+it should likely be 
+
+`if [ ! ${lib.getExe pkgs.gnugrep} -q password "${cfg.settings.capi.credentialsFile}" ]; then`
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.7, NixOS, 25.11 (Xantusia), 25.11.20251105.ffcdcf9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/ndig4f4dx8bmrmyr5vfm19g02r9l9ggm-source`
+
+### Notify maintainers
+
+@m0ustach3 
+@TornaxO7
+@acuteaangle 
+
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index 1a117efebfc6..faa0400b20d8 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdeltachat";
--  version = "2.24.0";
-+  version = "2.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${version}";
--    hash = "sha256-OCC1qHeDSJJcbTmsyVKiwzXiIQAmofu/EhF56cRJ3kE=";
-+    hash = "sha256-pW1+9aljtnYJmlJOj+m0aQekYO5IsL0fduR7kIAPdN8=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit version src;
--    hash = "sha256-/PRIVdW2pnioqaYoIX/87cBbPezRaSbX5RWN6yuwpe8=";
-+    hash = "sha256-iIC9wE7P2SKeCMtc/hFTRaOGXD2F7kh1TptOoes/Qi0=";
-   };
- 
-   nativeBuildInputs = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/459224
