@@ -1,15 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.52 -> 2.0.64; use .deb packages
-Date: Thu, 06 Nov 2025 08:33:00 +0000
-Message-ID: <458871.c3495857762@nixpkgs.nixlore.dev>
-In-Reply-To: <458871@nixpkgs.nixlore.dev>
-References: <458871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtconnectivity: fix build on darwin
+Date: Thu, 06 Nov 2025 08:34:07 +0000
+Message-ID: <459045.c3495864954@nixpkgs.nixlore.dev>
+In-Reply-To: <459045@nixpkgs.nixlore.dev>
+References: <459045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458871#issuecomment-3495857762
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459045#issuecomment-3495864954
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably unnecessary as Linux ARM64 AppImages are available again, see https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3495814447.
+Can you reorder the list back to how it was, so we don't need to eat the rebuilds on Linux?
