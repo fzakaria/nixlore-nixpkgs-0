@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2025.10.0 -> 2025.10.1
-Date: Thu, 06 Nov 2025 19:08:01 +0000
-Message-ID: <459231.patch.10cf625fb9fe@nixpkgs.nixlore.dev>
-In-Reply-To: <459231@nixpkgs.nixlore.dev>
-References: <459231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.yamlloader: cleanup, disable broken test
+Date: Thu, 06 Nov 2025 19:08:56 +0000
+Message-ID: <459226.c3498987148@nixpkgs.nixlore.dev>
+In-Reply-To: <459226@nixpkgs.nixlore.dev>
+References: <459226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459231/commits/10cf625fb9fe4bba3f844e39ec0ba0011399c1db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459226#issuecomment-3498987148
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudflared/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
-index b6e17a5f80a7..f666fc411b1d 100644
---- a/pkgs/by-name/cl/cloudflared/package.nix
-+++ b/pkgs/by-name/cl/cloudflared/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2025.10.0";
-+  version = "2025.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cloudflared";
-     tag = version;
--    hash = "sha256-20w702JEdW+4gENvP5heleE09tJPeG4QiW5F4qcdVp0=";
-+    hash = "sha256-5GEvmal1ZaUp1wOEsjngDSXj9AuAm1PyUw92xq/YT58=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459226`
+Commit: `f6b02253633d8a085404213198f05f16c4289153`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- nagiosPlugins.check_esxi_hardware
+- python312Packages.pywbem
+- python312Packages.pywbem.dist
+- python312Packages.yamlloader
+- python312Packages.yamlloader.dist
+- python313Packages.pywbem
+- python313Packages.pywbem.dist
+- python313Packages.yamlloader
+- python313Packages.yamlloader.dist
