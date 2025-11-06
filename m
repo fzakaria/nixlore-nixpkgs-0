@@ -1,39 +1,36 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/40] phpPackages.castor: update `vendorHash`
-Date: Thu, 06 Nov 2025 20:33:50 +0000
-Message-ID: <459254.patch.0265a6e1bf6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/40] phpPackages.grumphp: update `vendorHash`
+Date: Thu, 06 Nov 2025 20:33:51 +0000
+Message-ID: <459254.patch.cc8d8aaf1b56@nixpkgs.nixlore.dev>
 In-Reply-To: <459254@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/0265a6e1bf6c0c023948c18453b5e8884e3e9dfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/cc8d8aaf1b56c0f81685e4e0e25c67f3ba006a77
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/castor/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/php-packages/grumphp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-index 2d4000abe649..71b5ce0c09ac 100644
---- a/pkgs/development/php-packages/castor/default.nix
-+++ b/pkgs/development/php-packages/castor/default.nix
-@@ -18,7 +18,7 @@ php.buildComposerProject2 (finalAttrs: {
-     hash = "sha256-ot4akuKhNtEXukiDSy69q75phx6EvkJsL0XHAN+el+M=";
+diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
+index d9c42c328551..29db90bd5a7a 100644
+--- a/pkgs/development/php-packages/grumphp/default.nix
++++ b/pkgs/development/php-packages/grumphp/default.nix
+@@ -12,11 +12,11 @@ php.buildComposerProject2 (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "phpro";
+     repo = "grumphp";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-g2V2clNI0+KzKAPStq1vJZ3gHpBV1EbduWBmzRnuzv8=";
    };
  
--  vendorHash = "sha256-S5NCV3wd/EA282NA0Wbtj7gbZw9YU835cr5CmpAnapc=";
-+  vendorHash = "sha256-fLx4uLS9708IFKnBus3R7nt6V/BCsZZflYEhwzUkXzc=";
+-  vendorHash = "sha256-wDxrLsBA8TMc6Fk+voeHlxQNfJaaef1ydg0ppuJgO2E=";
++  vendorHash = "sha256-lgXDxfBTCtGlrDzi+leeE8J8VIsaKpwyB1CUTUvdpMg=";
  
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -39,7 +39,6 @@ php.buildComposerProject2 (finalAttrs: {
-   };
- 
-   meta = {
--    broken = lib.versionOlder php.version "8.2";
-     changelog = "https://github.com/jolicode/castor/blob/v${finalAttrs.version}/CHANGELOG.md";
-     description = "DX oriented task runner and command launcher built with PHP";
-     homepage = "https://github.com/jolicode/castor";
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
