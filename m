@@ -1,27 +1,18 @@
-From: "ElXreno" <ElXreno@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lens-desktop: 2024.11.261604 -> 2026.3.251250, add update script
-Date: Thu, 06 Nov 2025 14:38:55 +0000
-Message-ID: <453474.c3497562259@nixpkgs.nixlore.dev>
-In-Reply-To: <453474@nixpkgs.nixlore.dev>
-References: <453474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/config/users-groups.nix: Fix shellcheck errors when building with systemd.enableStrictShellChecks
+Date: Thu, 06 Nov 2025 14:57:32 +0000
+Message-ID: <453407.c3497655147@nixpkgs.nixlore.dev>
+In-Reply-To: <453407@nixpkgs.nixlore.dev>
+References: <453407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453474#issuecomment-3497562259
-X-GitHub-Login: ElXreno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453407#issuecomment-3497655147
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 453474`
-Commit: `8ef14a11e0110893668b2bbaa6b896e690387bb3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lens
+Ah, nice. As long as it’s fixed, I fine with either one.
+I’m wondering re my observation about inconsistency of linger settings.
+It’s effectively three-valued now (no linger enabled, and then on/off).
+I wonder if it should be actually three-valued - leave as is (null?), enable/disable linger on reboot?
