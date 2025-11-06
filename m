@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: 1.5.0 -> 1.5.1
-Date: Thu, 06 Nov 2025 21:17:56 +0000
-Message-ID: <458823.r3430601985@nixpkgs.nixlore.dev>
-In-Reply-To: <458823@nixpkgs.nixlore.dev>
-References: <458823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] promtail: 3.5.7 -> 3.5.8
+Date: Thu, 06 Nov 2025 21:17:58 +0000
+Message-ID: <458905.merged.1762463878@nixpkgs.nixlore.dev>
+In-Reply-To: <458905@nixpkgs.nixlore.dev>
+References: <458905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458823#pullrequestreview-3430601985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458905
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as de80861b9c83786895c1822361b4a03f96eeb66a.
