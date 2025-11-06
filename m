@@ -1,15 +1,22 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Nikisys" <Nikisys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.50-hardened1 -> v6.12.56-hardened1
-Date: Thu, 06 Nov 2025 05:49:23 +0000
-Message-ID: <458992.merged.1762408163@nixpkgs.nixlore.dev>
-In-Reply-To: <458992@nixpkgs.nixlore.dev>
-References: <458992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Lunar-Client Version 3.5.3 update
+Date: Thu, 06 Nov 2025 05:51:08 +0000
+Message-ID: <458972.rc2497568585@nixpkgs.nixlore.dev>
+In-Reply-To: <458972.rc2496478186@nixpkgs.nixlore.dev>
+References: <458972@nixpkgs.nixlore.dev> <458972.rc2496478186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458992
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458972#discussion_r2497568585
+X-GitHub-Login: Nikisys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8f9f47b3bf3fa7ae50bc7d5fee3513f5e98dca1.
+> diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
+> @@ -21,8 +21,6 @@ appimageTools.wrapType2 rec {
+>        contents = appimageTools.extract { inherit pname version src; };
+>      in
+>      ''
+> -      wrapProgram $out/bin/lunarclient \
+
+Because it didn't work otherwise
