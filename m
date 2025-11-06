@@ -1,8 +1,8 @@
 From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] comaps: 2025.10.20-1 -> 2025.11.01-7
-Date: Thu, 06 Nov 2025 08:36:08 +0000
-Message-ID: <459003.closed.1762418168@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 08:36:13 +0000
+Message-ID: <459003.reopened.1762418173@nixpkgs.nixlore.dev>
 In-Reply-To: <459003@nixpkgs.nixlore.dev>
 References: <459003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
