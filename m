@@ -1,123 +1,91 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.slack-sdk: disable tests that require network access
-Date: Thu, 06 Nov 2025 00:16:08 +0000
-Message-ID: <458917.c3494197290@nixpkgs.nixlore.dev>
-In-Reply-To: <458917@nixpkgs.nixlore.dev>
-References: <458917@nixpkgs.nixlore.dev>
+Subject: Build failure: nodejs on/for ppc64
+Date: Thu, 06 Nov 2025 00:17:06 +0000
+Message-ID: <458983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458917#issuecomment-3494197290
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458983
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 458917`
-Commit: `ad90d6231b685f8737a490abb4211cb133839437`
+### Steps to reproduce
 
----
-### `x86_64-linux`
+On 64-bit big-endian POWER hardware, try building `nodejs` (currently pointing to `nodejs_22`).
 
-  :white_check_mark: 13 packages built:
+On any other system, try building `pkgsCross.ppc64-elfv1.nodejs`.
 
-- home-assistant-component-tests.slack
-- ntfy
-- ntfy.dist
-- prowler
-- prowler.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.slack-sdk
-- python312Packages.slack-sdk.dist
-- python313Packages.slack-bolt
-- python313Packages.slack-bolt.dist
-- python313Packages.slack-sdk
-- python313Packages.slack-sdk.dist
+### Can Hydra reproduce this build failure?
 
----
-### `aarch64-linux`
+Hydra doesn’t try to build the package.
 
-  :white_check_mark: 13 packages built:
+### Link to Hydra build job
 
-- home-assistant-component-tests.slack
-- ntfy
-- ntfy.dist
-- prowler
-- prowler.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.slack-sdk
-- python312Packages.slack-sdk.dist
-- python313Packages.slack-bolt
-- python313Packages.slack-bolt.dist
-- python313Packages.slack-sdk
-- python313Packages.slack-sdk.dist
+_No response_
 
----
-### `x86_64-darwin`
+### Relevant log output
 
-  :x: 8 packages failed to build:
+```console
+[2040/2099] LINK mksnapshot
+[2041/2099] STAMP obj/tools/v8_gypfiles/v8_snapshot.actions_depends.stamp
+[2042/2099] ACTION generating: "obj/tools/v8_gypfiles/v8_snapshot.gen/snapshot.cc" "obj/tools/v8_gypfiles/v8_snapshot.gen/embedded.S"
+FAILED: [code=267] obj/tools/v8_gypfiles/v8_snapshot.gen/snapshot.cc obj/tools/v8_gypfiles/v8_snapshot.gen/embedded.S 
+cd ../../tools/v8_gypfiles; /nix/store/bdm85np0dj2wdhqrgggypydrkjwh2ybh-qemu-user-10.1.2/bin/qemu-ppc64 /build/node-v22.20.0/out/Release/mksnapshot --turbo_instruction_scheduling --stress-turbo-late-spilling "--target_os=linux" "--target_arch=ppc64" --startup_src /build/node-v22.20.0/out/Release/obj/tools/v8_gypfiles/v8_snapshot.gen/snapshot.cc --embedded_variant Default --embedded_src /build/node-v22.20.0/out/Release/obj/tools/v8_gypfiles/v8_snapshot.gen/embedded.S --no-native-code-counters
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+ninja: build stopped: subcommand failed.
+```
 
-- ntfy
-- ntfy.dist
-- prowler
-- prowler.dist
-- python313Packages.slack-bolt
-- python313Packages.slack-bolt.dist
-- python313Packages.slack-sdk
-- python313Packages.slack-sdk.dist
+### Additional context
 
-  :white_check_mark: 4 packages built:
+Making a build with `--debug` added to `configureFlags`, and running the Debug version of `mksnapshot`, fails some debug assertions related to page sizes. Unsure if related: https://github.com/NixOS/nixpkgs/issues/458983#issuecomment-3504184857
 
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.slack-sdk
-- python312Packages.slack-sdk.dist
+Backtrace of the crash, without the assertions enabled: https://github.com/NixOS/nixpkgs/issues/458983#issuecomment-3504147552
 
----
-### `aarch64-darwin`
+### System metadata
 
-  :white_check_mark: 12 packages built:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.3, NixOS, 25.11 (Xantusia), 25.11pre880095.5e2a59a5b1a8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.3
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/puna/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/puna/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/puna/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/puna/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/store/v9g3jiyip4zqfsmalwzglsl2mn1fjxm2-gnome-settings-daemon-48.1/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/zxl9ivn2v7xcrzlf4j036fl6av34zwv9-lix-2.93.3/share`
+ - channels(bt1cn): `"unstable"`
+ - channels(root): `"nixos, nixos-25.05-25.05, unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-- ntfy
-- ntfy.dist
-- prowler
-- prowler.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.slack-sdk
-- python312Packages.slack-sdk.dist
-- python313Packages.slack-bolt
-- python313Packages.slack-bolt.dist
-- python313Packages.slack-sdk
-- python313Packages.slack-sdk.dist
+### Notify maintainers
+
+@aduh95
 
 ---
 
-Error logs: `x86_64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-python313Packages.slack-sdk
-<pre>
-tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_coverage
-tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_legacy_coverage
-  /nix/var/nix/builds/nix-15160-2156325322/source/slack_sdk/web/internal_utils.py:298: UserWarning: The top-level `text` argument is missing in the request payload for a chat.postEphemeral call - It&#x27;s a best practice to always provide a `text` argument when posting a message. The `text` argument is used in places where content cannot be rendered such as: system push notifications, assistive technology such as screen readers, etc.
-    warnings.warn(missing_text_message, UserWarning)
 
-tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_coverage
-tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_legacy_coverage
-  /nix/var/nix/builds/nix-15160-2156325322/source/slack_sdk/web/internal_utils.py:298: UserWarning: The top-level `text` argument is missing in the request payload for a chat.postMessage call - It&#x27;s a best practice to always provide a `text` argument when posting a message. The `text` argument is used in places where content cannot be rendered such as: system push notifications, assistive technology such as screen readers, etc.
-    warnings.warn(missing_text_message, UserWarning)
+### I assert that this issue is relevant for Nixpkgs
 
-tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_coverage
-tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_legacy_coverage
-  /nix/var/nix/builds/nix-15160-2156325322/source/slack_sdk/web/internal_utils.py:298: UserWarning: The top-level `text` argument is missing in the request payload for a chat.update call - It&#x27;s a best practice to always provide a `text` argument when posting a message. The `text` argument is used in places where content cannot be rendered such as: system push notifications, assistive technology such as screen readers, etc.
-    warnings.warn(missing_text_message, UserWarning)
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/web/test_web_client.py::TestWebClient::test_issue_690_oauth_access - ConnectionResetError: [Errno 54] Connection reset by peer
-= 1 failed, 869 passed, 5 skipped, 26 deselected, 123 warnings in 244.35s (0:04:04) =</pre>
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/458983
