@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: exclude more tests on darwin to allow building
-Date: Thu, 06 Nov 2025 07:56:41 +0000
-Message-ID: <458934.c3495657610@nixpkgs.nixlore.dev>
-In-Reply-To: <458934@nixpkgs.nixlore.dev>
-References: <458934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.3.2 -> 2.3.4
+Date: Thu, 06 Nov 2025 07:58:03 +0000
+Message-ID: <459019.merged.1762415883@nixpkgs.nixlore.dev>
+In-Reply-To: <459019@nixpkgs.nixlore.dev>
+References: <459019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458934#issuecomment-3495657610
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 153430494e7f8f2746d132cbb605324ea87b943d.
