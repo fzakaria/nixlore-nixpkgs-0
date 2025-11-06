@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rootlyhq_rootly: 4.3.5 -> 4.3.7
-Date: Thu, 06 Nov 2025 05:04:00 +0000
-Message-ID: <459037.merged.1762405440@nixpkgs.nixlore.dev>
-In-Reply-To: <459037@nixpkgs.nixlore.dev>
-References: <459037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
+Date: Thu, 06 Nov 2025 05:08:26 +0000
+Message-ID: <458604.r3426143040@nixpkgs.nixlore.dev>
+In-Reply-To: <458604@nixpkgs.nixlore.dev>
+References: <458604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459037
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604#pullrequestreview-3426143040
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23ec23e0960774ac4d8ca016ed14e86451e45a88.
+Approved.
+
+Reviewed-by: balsoft <balsoft@users.noreply.github.com>
