@@ -1,27 +1,24 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.files-to-prompt: Fix build
-Date: Thu, 06 Nov 2025 11:42:39 +0000
-Message-ID: <458441.rc2498637828@nixpkgs.nixlore.dev>
-In-Reply-To: <458441.rc2490658405@nixpkgs.nixlore.dev>
-References: <458441@nixpkgs.nixlore.dev> <458441.rc2490658405@nixpkgs.nixlore.dev>
+Subject: Re: nixos/config/i18n: unsupported locales detected: "C"
+Date: Thu, 06 Nov 2025 13:11:49 +0000
+Message-ID: <458078.c3497204241@nixpkgs.nixlore.dev>
+In-Reply-To: <458078@nixpkgs.nixlore.dev>
+References: <458078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458441#discussion_r2498637828
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458078#issuecomment-3497204241
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/files-to-prompt/default.nix b/pkgs/development/python-modules/files-to-prompt/default.nix
-> @@ -29,6 +30,15 @@ buildPythonPackage rec {
-> [...]
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      # https://github.com/simonw/files-to-prompt/pull/47/
-> +      name = "click820t.patch";
-> +      url = "https://patch-diff.githubusercontent.com/raw/simonw/files-to-prompt/pull/47.patch";
-> +      hash = "sha256-dZdag1UOz8M0zwRO5KNY/9WAqGxSaBal5dDX7EYn88k=";
-> +    })
+Again this goes back to the locale module trying to be too "smart", yet now we have to set _two_ NixOS options just to configure a locale. (And because the `/` is forcibly added, using the `C` locale is currently impossible.)
 
-I opted for skipping the test as I'm not sure what the process should be for vendoring a patch in regards to attribution.
+Though realistically any proper overhaul won't happen for at least a month. Your best option is to add the NixOS module to `disabledModules` and add your own module that works for your case, or use `applyPatches`, or a nixpkgs fork that you constantly rebase.
+
+* #445666
+* #409306
+* #404758
+
+
+@doronbehar @musjj
