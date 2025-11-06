@@ -1,42 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1482 -> 3.0.1483
-Date: Thu, 06 Nov 2025 16:22:28 +0000
-Message-ID: <459193.patch.bbf15c116066@nixpkgs.nixlore.dev>
-In-Reply-To: <459193@nixpkgs.nixlore.dev>
-References: <459193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everest: 5935 -> 5961
+Date: Thu, 06 Nov 2025 16:23:03 +0000
+Message-ID: <459177.r3429184720@nixpkgs.nixlore.dev>
+In-Reply-To: <459177@nixpkgs.nixlore.dev>
+References: <459177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459193/commits/bbf15c1160665d1d907371963e8c29613cc84d9f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459177#pullrequestreview-3429184720
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.0.1482...3.0.1483
+Approved.
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1483/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 8e282138421e..e639430287ce 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1482";
-+  version = "3.0.1483";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-dllmMdjI4osrtdTN5qo2k/KtEKDpF9G1Ul3JkegvMt0=";
-+    hash = "sha256-yidKh50qnikyhBeuMKxiVD4xdqRO2ReJp1SuD266lHM=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
