@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: needs to be build locally when config.rocmSupport is enabled
-Date: Thu, 06 Nov 2025 14:12:59 +0000
-Message-ID: <459100.c3497452350@nixpkgs.nixlore.dev>
-In-Reply-To: <459100@nixpkgs.nixlore.dev>
-References: <459100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.extendMkDerivation: add argument excludeFunctionArgNames and improve argument documentation
+Date: Thu, 06 Nov 2025 14:13:03 +0000
+Message-ID: <459124.c3497452722@nixpkgs.nixlore.dev>
+In-Reply-To: <459124@nixpkgs.nixlore.dev>
+References: <459124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459100#issuecomment-3497452350
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459124#issuecomment-3497452722
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hoped it would be covered by https://github.com/NixOS/nixpkgs/pull/446976.
+I feel really queasy about backporting this change. Could you make a strong argument for changing/extending the function semantics two months before the branch goes quiescent?
