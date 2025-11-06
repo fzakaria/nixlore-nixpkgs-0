@@ -1,29 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deltatouch: 1.14.3 -> 2.22.0
-Date: Thu, 06 Nov 2025 19:38:49 +0000
-Message-ID: <457975.rc2500558678@nixpkgs.nixlore.dev>
-In-Reply-To: <457975.rc2494089705@nixpkgs.nixlore.dev>
-References: <457975@nixpkgs.nixlore.dev> <457975.rc2494089705@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 19:42:52 +0000
+Message-ID: <457975.c3499105839@nixpkgs.nixlore.dev>
+In-Reply-To: <457975@nixpkgs.nixlore.dev>
+References: <457975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457975#discussion_r2500558678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457975#issuecomment-3499105839
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deltatouch/package.nix b/pkgs/by-name/de/deltatouch/package.nix
-> @@ -32,50 +32,29 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    substituteInPlace deltatouch.desktop.in \
-> -      --replace-fail 'Icon=assets/logo.svg' 'Icon=deltatouch'
-> -  '';
-> -
->    postInstall = ''
-> -    # Remove clickable metadata & helpers from out
-> -    rm $out/{manifest.json,share/push*}
-> +    install -Dt "$out/share/icons/hicolor/scalable/apps" assets/deltatouch.svg
+> I noticed, that the version of libdeltachat is more recent than the one of deltatouch. This can lead to incompatibility problems but I'm not sure how to fix that.
 
-> I had to comment this out to make the build work for me.
-
-I forgot to push a fix for that. It should have been `../assets/deltatouch.svg`.
+We pin a specific version for deltachat-desktop:
+https://github.com/NixOS/nixpkgs/blob/9ede257e039202d04295f9429660b12d66731e88/pkgs/by-name/de/deltachat-desktop/package.nix#L21-L34
+I'll do the same for deltatouch.
