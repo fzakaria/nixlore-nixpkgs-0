@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.46.2 -> 0.47.0
-Date: Thu, 06 Nov 2025 11:12:51 +0000
-Message-ID: <459049.r3427634735@nixpkgs.nixlore.dev>
-In-Reply-To: <459049@nixpkgs.nixlore.dev>
-References: <459049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.radish-bdd: 0.18.2 -> 0.18.3
+Date: Thu, 06 Nov 2025 11:42:40 +0000
+Message-ID: <459055.c3496782489@nixpkgs.nixlore.dev>
+In-Reply-To: <459055@nixpkgs.nixlore.dev>
+References: <459055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459049#pullrequestreview-3427634735
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459055#issuecomment-3496782489
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+@fliiiix when you're trying to merge a PR where r-ryantm has more failing than passing builds, you should really leave a comment explaining why that is OK to do.
