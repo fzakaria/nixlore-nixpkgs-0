@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] booklore: init at 1.18.5, nixos/booklore: init module, nixos/tests/booklore: init tests
-Date: Sat, 01 Nov 2025 15:15:38 +0000
-Message-ID: <425872.c3476451155@nixpkgs.nixlore.dev>
-In-Reply-To: <425872@nixpkgs.nixlore.dev>
-References: <425872@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_modrinth-app-unwrapped_(modrinth-app)_0.9.5?= =?utf-8?q?_=E2=86=92_0.10.3?=
+Date: Thu, 06 Nov 2025 15:34:45 +0000
+Message-ID: <425751.closed.1762443285@nixpkgs.nixlore.dev>
+In-Reply-To: <425751@nixpkgs.nixlore.dev>
+References: <425751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425872#issuecomment-3476451155
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425751
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to the lastest version and addressed review comments
+Closed.
