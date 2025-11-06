@@ -1,20 +1,27 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ryuldn: init at 0-unstable-2025-11-10
-Date: Thu, 06 Nov 2025 13:32:12 +0000
-Message-ID: <458646.c3497285583@nixpkgs.nixlore.dev>
-In-Reply-To: <458646@nixpkgs.nixlore.dev>
-References: <458646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.3.21 -> 1.3.23
+Date: Thu, 06 Nov 2025 14:00:49 +0000
+Message-ID: <459014.c3497402958@nixpkgs.nixlore.dev>
+In-Reply-To: <459014@nixpkgs.nixlore.dev>
+References: <459014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458646#issuecomment-3497285583
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459014#issuecomment-3497402958
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+## `nixpkgs-review` result
 
-I've added a patch from ryuldn-web upstream and updated the package here.
-And there was a build error on aarch64 because of the deps.json file, I've fixed that now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Have a great day!
+Command: `nixpkgs-review pr 459014`
+Commit: `708fd6dd0afb261a52f53edf713f781bfcb39f1c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-tube
