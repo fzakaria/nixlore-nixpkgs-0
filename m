@@ -1,27 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/facter: add graphics hardware detection
-Date: Thu, 06 Nov 2025 19:54:52 +0000
-Message-ID: <458177.rc2500610337@nixpkgs.nixlore.dev>
-In-Reply-To: <458177.rc2496235035@nixpkgs.nixlore.dev>
-References: <458177@nixpkgs.nixlore.dev> <458177.rc2496235035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epeg: replace license with mit-enna
+Date: Thu, 06 Nov 2025 20:04:41 +0000
+Message-ID: <458238.merged.1762459481@nixpkgs.nixlore.dev>
+In-Reply-To: <458238@nixpkgs.nixlore.dev>
+References: <458238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458177#discussion_r2500610337
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458238
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/facter/system.nix b/nixos/modules/hardware/facter/system.nix
-> @@ -6,10 +6,12 @@
-> [...]
-> -      (config.hardware.facter.report.system or null != null && !options.nixpkgs.hostPlatform.readOnly)
-> -      {
-> -        hostPlatform = lib.mkDefault config.hardware.facter.report.system;
-> -      };
-> +  config = lib.mkIf (config.hardware.facter.reportPath != null) {
-> +    nixpkgs =
-> +      lib.optionalAttrs
-> +        (config.hardware.facter.report.system or null != null && !options.nixpkgs.hostPlatform.readOnly)
-
-Weird that `readOnly` is not set unless explicitly given to `mkOption`.. Maybe it's a good idea to do something like `!(options.nixpkgs.hostPlatform.readOnly or false)`, to protect the cases where it's not defined for users?
+Merged into master as f255d722451a03a93bdcb5dd48e6e5a3019adb94.
