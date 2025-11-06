@@ -1,44 +1,51 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go-away: add passthru.updateScript
-Date: Thu, 06 Nov 2025 19:28:41 +0000
-Message-ID: <459235.patch.e9c3642c327f@nixpkgs.nixlore.dev>
-In-Reply-To: <459235@nixpkgs.nixlore.dev>
-References: <459235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.18.11 -> 4.18.12
+Date: Thu, 06 Nov 2025 19:29:10 +0000
+Message-ID: <459227.c3499055116@nixpkgs.nixlore.dev>
+In-Reply-To: <459227@nixpkgs.nixlore.dev>
+References: <459227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459235/commits/e9c3642c327f5047c9ec22e5c5880bd63294fc8d
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459227#issuecomment-3499055116
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
----
- pkgs/by-name/go/go-away/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-away/package.nix b/pkgs/by-name/go/go-away/package.nix
-index a7235a4a7268..612fe330b962 100644
---- a/pkgs/by-name/go/go-away/package.nix
-+++ b/pkgs/by-name/go/go-away/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitea,
-+  nix-update-script,
- 
-   # asset compression
-   brotli,
-@@ -57,6 +58,12 @@ buildGoModule (finalAttrs: {
-     cp -rv examples/snippets $out/lib/go-away/
-   '';
- 
-+  passthru.updateScript = nix-update-script {
-+    # the main repository does not have the releases feed enabled, so use the
-+    # codeberg mirror
-+    url = "https://codeberg.org/gone/go-away";
-+  };
-+
-   meta = {
-     changelog = "https://git.gammaspectra.live/git/go-away/releases/tag/${finalAttrs.src.tag}";
-     description = "Self-hosted abuse detection and rule enforcement against low-effort mass AI scraping and bots";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459227`
+Commit: [`d87cf12725769045615b3dccca15df1143fea43c`](https://github.com/NixOS/nixpkgs/commit/d87cf12725769045615b3dccca15df1143fea43c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d87cf12725769045615b3dccca15df1143fea43c..pull/459227/head))
+Merge: [`34c819ac524b6b2b807213303049c1a6d6dd5966`](https://github.com/NixOS/nixpkgs/commit/34c819ac524b6b2b807213303049c1a6d6dd5966)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19147232081
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- unciv
