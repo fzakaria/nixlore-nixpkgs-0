@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.environs: 14.4.0 -> 14.5.0
-Date: Thu, 06 Nov 2025 21:44:52 +0000
-Message-ID: <458981.merged.1762465492@nixpkgs.nixlore.dev>
-In-Reply-To: <458981@nixpkgs.nixlore.dev>
-References: <458981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-ninja: 0.2.0.2-unstable-2025-08-07 -> 0.2.0.2-unstable-2025-11-01
+Date: Thu, 06 Nov 2025 21:47:21 +0000
+Message-ID: <459032.merged.1762465641@nixpkgs.nixlore.dev>
+In-Reply-To: <459032@nixpkgs.nixlore.dev>
+References: <459032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459032
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 010e04f75f979db1e70507b07d61c6fc0972c1c3.
+Merged into master as 2b46922cc138b73c581bf1cbafe07eb47f316313.
