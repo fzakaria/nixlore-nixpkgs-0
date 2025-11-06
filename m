@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poliedros: 1.5.0 -> 1.5.2
-Date: Thu, 06 Nov 2025 01:13:17 +0000
-Message-ID: <458997.patch.1efdfd67b431@nixpkgs.nixlore.dev>
-In-Reply-To: <458997@nixpkgs.nixlore.dev>
-References: <458997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] toml-test: init at 1.6.0; taplo: add test
+Date: Thu, 06 Nov 2025 01:17:07 +0000
+Message-ID: <458692.rc2496699810@nixpkgs.nixlore.dev>
+In-Reply-To: <458692.rc2493283527@nixpkgs.nixlore.dev>
+References: <458692@nixpkgs.nixlore.dev> <458692.rc2493283527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458997/commits/1efdfd67b43188b7638864756359dc6eb5a26cdb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458692#discussion_r2496699810
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poliedros/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/to/toml-test/package.nix b/pkgs/by-name/to/toml-test/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Language agnostic test suite for TOML parsers ";
+> +    homepage = "https://github.com/toml-lang/toml-test";
+> +    changelog = "https://github.com/toml-lang/toml-test/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [
+> +      yzx9
 
-diff --git a/pkgs/by-name/po/poliedros/package.nix b/pkgs/by-name/po/poliedros/package.nix
-index 8ac5093b4f09..184f06e4cae0 100644
---- a/pkgs/by-name/po/poliedros/package.nix
-+++ b/pkgs/by-name/po/poliedros/package.nix
-@@ -14,7 +14,7 @@
-   nix-update-script,
- }:
- let
--  version = "1.5.0";
-+  version = "1.5.2";
- in
- python3Packages.buildPythonApplication {
-   pname = "poliedros";
-@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication {
-     owner = "kriptolix";
-     repo = "Poliedros";
-     tag = "v${version}";
--    hash = "sha256-1itBovF5xGB8zMedtKKcQ2FJeOd5gT1COrJtwEOgdbk=";
-+    hash = "sha256-1xrXR0kY4zq2cafhVgPvWcJD7pEEiZX7tW1/T3Mfe+A=";
-   };
- 
-   nativeBuildInputs = [
+Thanks for your review! I’ve resolved your suggestions, and I’m happy to co-maintain the package with you!
