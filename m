@@ -1,19 +1,22 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.25 -> 1.0.35 (built from source)
-Date: Thu, 06 Nov 2025 20:19:12 +0000
-Message-ID: <457816.r3430359506@nixpkgs.nixlore.dev>
-In-Reply-To: <457816@nixpkgs.nixlore.dev>
-References: <457816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fickling: 0.1.3 -> 0.1.4
+Date: Thu, 06 Nov 2025 20:22:08 +0000
+Message-ID: <457948.rc2500711752@nixpkgs.nixlore.dev>
+In-Reply-To: <457948.patch.eabba2c232f2@nixpkgs.nixlore.dev>
+References: <457948@nixpkgs.nixlore.dev> <457948.patch.eabba2c232f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457816#pullrequestreview-3430359506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457948#discussion_r2500711752
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/fickling/default.nix b/pkgs/development/python-modules/fickling/default.nix
+> @@ -34,6 +32,7 @@ buildPythonPackage rec {
+>  
+>    optional-dependencies = {
+>      torch = [
+> +      numpy
 
-Thanks @delafthi! I can run it on my system.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+This change should be in the other commit ;)
