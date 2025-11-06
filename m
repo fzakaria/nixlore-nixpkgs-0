@@ -1,53 +1,62 @@
-From: "shimunn" <shimunn@users.noreply.github.com>
+From: "shimun" <shimun@shimun.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdpdf
-Date: Thu, 06 Nov 2025 19:36:20 +0000
-Message-ID: <459240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdpdf: init at 3.1.0
+Date: Thu, 06 Nov 2025 19:36:21 +0000
+Message-ID: <459240.patch.3f620d03778a@nixpkgs.nixlore.dev>
+In-Reply-To: <459240@nixpkgs.nixlore.dev>
+References: <459240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459240/commits/3f620d03778a4742a9b6a4d9b8d2f9a4eb234b0f
 X-GitHub-Login: shimunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/md/mdpdf/package.nix | 37 +++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdpdf/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459240
-base-commit: 0260f927b7c1578b5c7cdefd7db7b660565cd362
+diff --git a/pkgs/by-name/md/mdpdf/package.nix b/pkgs/by-name/md/mdpdf/package.nix
+new file mode 100644
+index 000000000000..ee7988f80cfc
+--- /dev/null
++++ b/pkgs/by-name/md/mdpdf/package.nix
+@@ -0,0 +1,37 @@
++{
++  buildNpmPackage,
++  fetchFromGitHub,
++  makeWrapper,
++  lib,
++  chromium,
++}:
++buildNpmPackage rec {
++  pname = "mdpdf";
++
++  version = "3.1.0";
++
++  src = fetchFromGitHub {
++    owner = "elliotblackburn";
++    repo = "mdpdf";
++    tag = version;
++    sha256 = "sha256-g6sk4p88wEQ027e2UXnm+BQQXiawZrAc2hrAIpjX8As=";
++  };
++
++  npmDepsHash = "sha256-aoemlFrT7lsBFx3/odspzgqfsoD8Izd/UGn4ickqzFc=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  PUPPETEER_SKIP_DOWNLOAD = "true";
++
++  postInstall = ''
++    	wrapProgram "$out/bin/mdpdf" --set PUPPETEER_EXECUTABLE_PATH ${lib.escapeShellArg (lib.getExe chromium)}
++  '';
++
++  meta = {
++    description = "Markdown to PDF command line app with support for stylesheets";
++    homepage = "https://github.com/elliotblackburn/mdpdf";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.shimun ];
++    mainProgram = "mdpdf";
++  };
++}
