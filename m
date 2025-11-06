@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.extendMkDerivation: add argument excludeFunctionArgNames and improve argument documentation
-Date: Thu, 06 Nov 2025 14:40:39 +0000
-Message-ID: <459124.r3428517497@nixpkgs.nixlore.dev>
-In-Reply-To: <459124@nixpkgs.nixlore.dev>
-References: <459124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsbck: 1.0.0 -> 1.0.1
+Date: Thu, 06 Nov 2025 14:41:20 +0000
+Message-ID: <459141.merged.1762440080@nixpkgs.nixlore.dev>
+In-Reply-To: <459141@nixpkgs.nixlore.dev>
+References: <459141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459124#pullrequestreview-3428517497
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459141
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM % Matt's suggestions about the documentation.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as 372fa12938dab2d763f0ff965071de0961d5ef13.
