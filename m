@@ -1,66 +1,57 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/bot: fix needs reviewer label
-Date: Thu, 06 Nov 2025 10:22:23 +0000
-Message-ID: <459106.patch.4658d0d5a3af@nixpkgs.nixlore.dev>
-In-Reply-To: <459106@nixpkgs.nixlore.dev>
-References: <459106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wmiexec-pro: init at 0.4.1-unstable-2026-03-24
+Date: Thu, 06 Nov 2025 10:22:29 +0000
+Message-ID: <459107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459106/commits/4658d0d5a3affe8457c74351bf012fc9e17fa417
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459107
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The recent change to use the result of requesting reviewers for setting
-the `needs: reviewer` label caused a regression: It would not set the
-label for PRs where no reviewers were requested, because *too many were
-eligible*. Still - these PRs don't have reviewers, so they need
-attention otherwise - via the label.
----
- ci/github-script/reviewers.js | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+This adds wmiexec-pro: https://github.com/XiaoliChan/wmiexec-Pro
 
-diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
-index 2ac0d346f369..c5f79c11d992 100644
---- a/ci/github-script/reviewers.js
-+++ b/ci/github-script/reviewers.js
-@@ -64,14 +64,6 @@ async function handleReviewers({
-   ).filter(Boolean)
-   log('reviewers - reviewers', reviewers.join(', '))
- 
--  if (reviewers.length > 15) {
--    log(
--      `Too many reviewers (${reviewers.join(', ')}), skipping review requests.`,
--    )
--    // false indicates, that we do have reviewers and don't need the "needs: reviewers" label.
--    return false
--  }
--
-   const requested_reviewers = new Set(
-     pull_request.requested_reviewers.map(({ login }) => login),
-   )
-@@ -88,6 +80,14 @@ async function handleReviewers({
-     Array.from(existing_reviewers).join(', '),
-   )
- 
-+  if (reviewers.length > 15) {
-+    log(
-+      `Too many reviewers (${reviewers.join(', ')}), skipping review requests.`,
-+    )
-+    // Return a boolean on whether the "needs: reviewers" label should be set.
-+    return existing_reviewers.size === 0 && requested_reviewers.size === 0
-+  }
-+
-   const non_requested_reviewers = new Set(reviewers)
-     .difference(requested_reviewers)
-     // We don't want to rerequest reviews from people who already reviewed.
-@@ -117,7 +117,7 @@ async function handleReviewers({
- 
-   // Return a boolean on whether the "needs: reviewers" label should be set.
-   return (
--    new_reviewers.size === 0 &&
-+    non_requested_reviewers.size === 0 &&
-     existing_reviewers.size === 0 &&
-     requested_reviewers.size === 0
-   )
+A modernized and enhanced version of impacket’s `wmiexec.py` tool with AV evasion features and multiple remote execution modules.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459107
+base-commit: 3d4b61b07786480f01be030632f9935ece068d8b
