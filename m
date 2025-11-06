@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests.overriding: refactor and allow non-bool expected value
-Date: Thu, 06 Nov 2025 00:57:56 +0000
-Message-ID: <456848.merged.1762390676@nixpkgs.nixlore.dev>
-In-Reply-To: <456848@nixpkgs.nixlore.dev>
-References: <456848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptoverif: 2.11 -> 2.12
+Date: Thu, 06 Nov 2025 04:20:47 +0000
+Message-ID: <457000.merged.1762402847@nixpkgs.nixlore.dev>
+In-Reply-To: <457000@nixpkgs.nixlore.dev>
+References: <457000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456848
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457000
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbafefcf3da816484f7d92add9934c6aead109e0.
+Merged into master as 82d2b121ba0109cffb5bfdeb447323629d1a8966.
