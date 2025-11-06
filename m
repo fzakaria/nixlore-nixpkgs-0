@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.yamlloader: cleanup, disable broken test
-Date: Thu, 06 Nov 2025 19:08:56 +0000
-Message-ID: <459226.c3498987148@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 19:08:59 +0000
+Message-ID: <459226.c3498987292@nixpkgs.nixlore.dev>
 In-Reply-To: <459226@nixpkgs.nixlore.dev>
 References: <459226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459226#issuecomment-3498987148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459226#issuecomment-3498987292
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 459226`
 Commit: `f6b02253633d8a085404213198f05f16c4289153`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 9 packages built:
 
