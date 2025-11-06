@@ -1,15 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.4.2->1.4.5
-Date: Thu, 06 Nov 2025 16:00:44 +0000
-Message-ID: <456425.c3498037653@nixpkgs.nixlore.dev>
-In-Reply-To: <456425@nixpkgs.nixlore.dev>
-References: <456425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxyman: 3.2.0 -> 3.4.0
+Date: Thu, 06 Nov 2025 16:09:46 +0000
+Message-ID: <456183.merged.1762445386@nixpkgs.nixlore.dev>
+In-Reply-To: <456183@nixpkgs.nixlore.dev>
+References: <456183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456425#issuecomment-3498037653
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456183
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as 62b6119e6af7779d02230e566d3b62de45babc00.
