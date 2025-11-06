@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tarball: generate packages.json in nix
-Date: Thu, 06 Nov 2025 17:52:02 +0000
-Message-ID: <451424.r3429660561@nixpkgs.nixlore.dev>
-In-Reply-To: <451424@nixpkgs.nixlore.dev>
-References: <451424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliphist: 0.6.1 -> 0.7.0
+Date: Thu, 06 Nov 2025 20:18:37 +0000
+Message-ID: <451138.r3430357062@nixpkgs.nixlore.dev>
+In-Reply-To: <451138@nixpkgs.nixlore.dev>
+References: <451138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451424#pullrequestreview-3429660561
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451138#pullrequestreview-3430357062
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I have only looked at this one aspect, not at the actual `packages-info.nix` file.
+Approved.
+
+Reviewed-by: zspher <zspher@users.noreply.github.com>
