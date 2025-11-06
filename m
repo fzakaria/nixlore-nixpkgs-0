@@ -1,31 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/40] bookstack: update `vendorHash`
-Date: Thu, 06 Nov 2025 20:33:26 +0000
-Message-ID: <459254.patch.ee566476c133@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/40] composer-require-checker: update `vendorHash`
+Date: Thu, 06 Nov 2025 20:33:27 +0000
+Message-ID: <459254.patch.ba1510c5e90e@nixpkgs.nixlore.dev>
 In-Reply-To: <459254@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/ee566476c133e4fd35500ce846dd80b40d1b2be4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/ba1510c5e90e56d29f475d91e0b8981ebe0a4b82
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bookstack/package.nix | 2 +-
+ pkgs/by-name/co/composer-require-checker/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
-index 1bfd9cf6d8b8..04c481a763cf 100644
---- a/pkgs/by-name/bo/bookstack/package.nix
-+++ b/pkgs/by-name/bo/bookstack/package.nix
-@@ -17,7 +17,7 @@ php83.buildComposerProject2 (finalAttrs: {
-     hash = "sha256-2JyWCP2ISgl82P6W5dL5Zbl+phgREQEonQ+12fu3q/E=";
+diff --git a/pkgs/by-name/co/composer-require-checker/package.nix b/pkgs/by-name/co/composer-require-checker/package.nix
+index af00224e4b3d..b600f997f041 100644
+--- a/pkgs/by-name/co/composer-require-checker/package.nix
++++ b/pkgs/by-name/co/composer-require-checker/package.nix
+@@ -16,7 +16,7 @@ php.buildComposerProject2 (finalAttrs: {
+     hash = "sha256-cTXXPsHI2yiHSakiWuuxripGLvkwmzIAADqKtwHOI7c=";
    };
  
--  vendorHash = "sha256-7T2pdzjqkT0bRw1d7IVVFHjJ22qKNj4czf5q8Xbs/aw=";
-+  vendorHash = "sha256-tuVei2GRTrYyJQtX7Y7A4pgCjqhS+xjaH1FoCwjrHUg=";
+-  vendorHash = "sha256-ZUAXo4X4B7Z6wfcmv7L1DFvD4Lx1sSoMmw1gR5nDEP0=";
++  vendorHash = "sha256-1c0PtgqHttqiOPdlHHTE4qRQx8xMsX/nXqsj3iyTgnQ=";
  
-   passthru = {
-     phpPackage = php83;
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
