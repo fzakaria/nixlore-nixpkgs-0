@@ -1,35 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/40] postfixadmin: update `vendorHash`
-Date: Thu, 06 Nov 2025 20:33:44 +0000
-Message-ID: <459254.patch.9c9bcadd0300@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/40] pretty-php: update `vendorHash`
+Date: Thu, 06 Nov 2025 20:33:45 +0000
+Message-ID: <459254.patch.1acbd8ef1896@nixpkgs.nixlore.dev>
 In-Reply-To: <459254@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/9c9bcadd0300b1160533684e3474fce3f486e3b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/1acbd8ef1896965ffce4d1f3d9651ee4bc7b62df
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/postfixadmin/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/pr/pretty-php/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/po/postfixadmin/package.nix b/pkgs/by-name/po/postfixadmin/package.nix
-index e7b72492e147..baea81c99de4 100644
---- a/pkgs/by-name/po/postfixadmin/package.nix
-+++ b/pkgs/by-name/po/postfixadmin/package.nix
-@@ -18,11 +18,10 @@ php.buildComposerProject2 (finalAttrs: {
-     hash = "sha256-mr5FBURTGP2J3JMlcexXjz4GFJNqPR4rZyqHVN7+6iM=";
+diff --git a/pkgs/by-name/pr/pretty-php/package.nix b/pkgs/by-name/pr/pretty-php/package.nix
+index 16c1974f1c69..288a3550622f 100644
+--- a/pkgs/by-name/pr/pretty-php/package.nix
++++ b/pkgs/by-name/pr/pretty-php/package.nix
+@@ -15,7 +15,7 @@ php.buildComposerProject2 (finalAttrs: {
+     hash = "sha256-V+xncL02fY0olGxqjWBWqD6N1J0XOeOPe55aULuN2bA=";
    };
  
--  vendorHash = "sha256-gv6QYuHGo2r2WgtLPLco/PmKxYSijDkpWoF/vIR5y5s=";
--
-   # Upstream does not ship a lock file, we have to maintain our own for now.
-   # https://github.com/postfixadmin/postfixadmin/issues/948
-   composerLock = ./composer.lock;
-+  vendorHash = "sha256-uyHEfWCC6V4d+ez7FbqBKrh4IfbQ2pgD4UvbdGEfobI=";
+-  vendorHash = "sha256-62KnzttuLsDP7DlEING/koS7lxf5A673F5DwppJs3vw=";
++  vendorHash = "sha256-r5LhN2OjEpiHR0RtK7d/pMd8bqFJbM8CuCXEDGjgG4A=";
  
-   postInstall = ''
-     out_dir="$out"/share/php/postfixadmin/
+   passthru = {
+     tests.version = testers.testVersion {
