@@ -1,17 +1,15 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] graylog-6_0: 6.0.8 -> 6.0.14
-Date: Tue, 04 Nov 2025 19:22:19 +0000
-Message-ID: <439009.r3418316058@nixpkgs.nixlore.dev>
-In-Reply-To: <439009@nixpkgs.nixlore.dev>
-References: <439009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lm-format-enforcer: 0.10.12 -> 0.11.3
+Date: Thu, 06 Nov 2025 09:35:51 +0000
+Message-ID: <438793.c3496168686@nixpkgs.nixlore.dev>
+In-Reply-To: <438793@nixpkgs.nixlore.dev>
+References: <438793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439009#pullrequestreview-3418316058
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438793#issuecomment-3496168686
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbenno <bbenno@users.noreply.github.com>
+@cfhammill it looks like you are not part of the @NixOS/nixpkgs-maintainers team, you likely missed the invite when you became maintainer / the team was created. This means you can't be requested for review properly. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for how to do that.
