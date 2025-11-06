@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.XLConnect: fix build
-Date: Thu, 06 Nov 2025 23:07:04 +0000
-Message-ID: <458515.merged.1762470424@nixpkgs.nixlore.dev>
-In-Reply-To: <458515@nixpkgs.nixlore.dev>
-References: <458515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] music-assistant: 2.6.0 -> 2.6.2, librespot-ma: 0.6.0-unstable-2025-08-10 -> 0.7.1-unstable-2025-11-06
+Date: Thu, 06 Nov 2025 23:12:21 +0000
+Message-ID: <458500.r3430909824@nixpkgs.nixlore.dev>
+In-Reply-To: <458500@nixpkgs.nixlore.dev>
+References: <458500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458515
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458500#pullrequestreview-3430909824
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 51e3050d04cee6f8e4d7fd13be4b749f1461d165.
+Approved.
+
+Reviewed-by: sweenu <sweenu@users.noreply.github.com>
