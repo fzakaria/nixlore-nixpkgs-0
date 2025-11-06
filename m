@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.50-hardened1 -> v6.12.56-hardened1
-Date: Thu, 06 Nov 2025 05:42:18 +0000
-Message-ID: <458992.r3426294367@nixpkgs.nixlore.dev>
-In-Reply-To: <458992@nixpkgs.nixlore.dev>
-References: <458992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zbar: patch out segfault from overoptimization on darwin
+Date: Thu, 06 Nov 2025 05:42:43 +0000
+Message-ID: <459044.c3495179312@nixpkgs.nixlore.dev>
+In-Reply-To: <459044@nixpkgs.nixlore.dev>
+References: <459044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458992#pullrequestreview-3426294367
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459044#issuecomment-3495179312
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+I think the recommended approach is to vendorize patches that are not merged upstream because otherwise commits may vanish.
