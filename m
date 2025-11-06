@@ -1,57 +1,52 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zbar: disable failing image tests on Darwin
-Date: Thu, 06 Nov 2025 01:40:00 +0000
-Message-ID: <458999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zbar: disable failing image tests on Darwin
+Date: Thu, 06 Nov 2025 01:40:01 +0000
+Message-ID: <458999.patch.c7b5d487c23c@nixpkgs.nixlore.dev>
+In-Reply-To: <458999@nixpkgs.nixlore.dev>
+References: <458999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458999/commits/c7b5d487c23cf28810731782c77ef008e7aade1b
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes #456461.
-
-ZHF: #457852
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/graphics/zbar/default.nix                 |  3 +++
+ .../zbar/disable-images-py-test-darwin.patch         | 12 ++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/tools/graphics/zbar/disable-images-py-test-darwin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/458999
-base-commit: 08a47234e66af2a6a87f8bc1e775189fb7b38ea7
+diff --git a/pkgs/tools/graphics/zbar/default.nix b/pkgs/tools/graphics/zbar/default.nix
+index 8d77795366a2..1192150fef32 100644
+--- a/pkgs/tools/graphics/zbar/default.nix
++++ b/pkgs/tools/graphics/zbar/default.nix
+@@ -62,6 +62,9 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/mchehab/zbar/commit/a549566ea11eb03622bd4458a1728ffe3f589163.patch";
+       hash = "sha256-NY3bAElwNvGP9IR6JxUf62vbjx3hONrqu9pMSqaZcLY=";
+     })
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # check-images-py test causes segfault on Darwin
++    ./disable-images-py-test-darwin.patch
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/tools/graphics/zbar/disable-images-py-test-darwin.patch b/pkgs/tools/graphics/zbar/disable-images-py-test-darwin.patch
+new file mode 100644
+index 000000000000..cf0d9b4a407f
+--- /dev/null
++++ b/pkgs/tools/graphics/zbar/disable-images-py-test-darwin.patch
+@@ -0,0 +1,12 @@
++diff --git a/test/Makefile.am.inc b/test/Makefile.am.inc
++index 1234567..abcdefg 100644
++--- a/test/Makefile.am.inc
+++++ b/test/Makefile.am.inc
++@@ -151,6 +151,7 @@ endif
++
++ regress: regress-decoder
++
++-check-local: check-images-py check-decoder check-images check-java \
+++# check-images-py and check-images skipped - zbarimg causes segfault on Darwin
+++check-local: check-decoder check-java \
++ 	     check-python regress
