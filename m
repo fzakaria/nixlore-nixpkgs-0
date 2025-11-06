@@ -1,53 +1,38 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulumi-bin: 3.205.0 -> 3.206.0
-Date: Thu, 06 Nov 2025 18:24:22 +0000
-Message-ID: <459222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pulumi-bin: allows to use gh account for update instead of GITHUB_TOKEN
+Date: Thu, 06 Nov 2025 18:24:23 +0000
+Message-ID: <459222.patch.5be113d1360a@nixpkgs.nixlore.dev>
+In-Reply-To: <459222@nixpkgs.nixlore.dev>
+References: <459222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459222/commits/5be113d1360a9a82d1cf16e8551835cf26d98958
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/admin/pulumi-bin/update.sh | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459222
-base-commit: e609e00221c3a226c047dc006b9a547b5e57be02
+diff --git a/pkgs/tools/admin/pulumi-bin/update.sh b/pkgs/tools/admin/pulumi-bin/update.sh
+index fb583e5ad18e..16385373a272 100755
+--- a/pkgs/tools/admin/pulumi-bin/update.sh
++++ b/pkgs/tools/admin/pulumi-bin/update.sh
+@@ -3,9 +3,12 @@
+ # shellcheck shell=bash
+ # Bash 3 compatible for Darwin
+ 
+-if [ -z "${GITHUB_TOKEN}" ] || [ $# -ne 1 ]; then
+-  echo >&2 "usage: GITHUB_TOKEN=… ./update.sh pulumi-version"
+-  exit 1
++if ! gh auth status --hostname github.com >/dev/null 2>&1; then
++  if [ -z "${GITHUB_TOKEN}" ] || [ $# -ne 1 ]; then
++    echo >&2 "Login to github.com with gh or provide GITHUB_TOKEN env"
++    echo >&2 "usage: GITHUB_TOKEN=… ./update.sh pulumi-version"
++    exit 1
++  fi
+ fi
+ 
+ SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
