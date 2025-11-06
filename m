@@ -1,226 +1,55 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] minimal-bootstrap.gnutar-static: init at 1.35
-Date: Thu, 06 Nov 2025 01:47:56 +0000
-Message-ID: <459002.patch.5e289682c977@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] minimal-bootstrap.binutils-static: init at 2.41
+Date: Thu, 06 Nov 2025 01:47:57 +0000
+Message-ID: <459002.patch.f50c0e7c8c42@nixpkgs.nixlore.dev>
 In-Reply-To: <459002@nixpkgs.nixlore.dev>
 References: <459002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459002/commits/5e289682c9775860abc75d32c33ebb9b4b4a8693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459002/commits/f50c0e7c8c4210436b8795b5b2f8cdec16215388
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       | 102 ++++++++++--------
- .../linux/minimal-bootstrap/gnutar/common.nix |  11 ++
- .../linux/minimal-bootstrap/gnutar/latest.nix |  12 +--
- .../linux/minimal-bootstrap/gnutar/mes.nix    |  12 +--
- .../linux/minimal-bootstrap/gnutar/musl.nix   |  12 +--
- .../linux/minimal-bootstrap/gnutar/static.nix |  72 +++++++++++++
- 6 files changed, 144 insertions(+), 77 deletions(-)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnutar/common.nix
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnutar/static.nix
+ .../minimal-bootstrap/binutils/common.nix     |  10 ++
+ .../minimal-bootstrap/binutils/default.nix    |  11 +-
+ .../minimal-bootstrap/binutils/static.nix     | 101 ++++++++++++++++++
+ .../linux/minimal-bootstrap/default.nix       |   7 ++
+ 4 files changed, 120 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/binutils/common.nix
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index c2d78e1e079e..5caa3759a537 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -52,18 +52,18 @@ lib.makeScope
-         gnutar = gnutar-musl;
-       };
- 
--    coreutils = callPackage ./coreutils { tinycc = tinycc-mes; };
--    coreutils-musl = callPackage ./coreutils/musl.nix {
--      bash = bash_2_05;
--      tinycc = tinycc-musl;
--      gnumake = gnumake-musl;
--      gnutar = gnutar-musl;
--    };
--    coreutils-static = callPackage ./coreutils/static.nix {
--      gcc = gcc-latest;
--      gnumake = gnumake-musl;
--      gnutar = gnutar-latest;
--    };
-+      coreutils = callPackage ./coreutils { tinycc = tinycc-mes; };
-+      coreutils-musl = callPackage ./coreutils/musl.nix {
-+        bash = bash_2_05;
-+        tinycc = tinycc-musl;
-+        gnumake = gnumake-musl;
-+        gnutar = gnutar-musl;
-+      };
-+      coreutils-static = callPackage ./coreutils/static.nix {
-+        gcc = gcc-latest;
-+        gnumake = gnumake-musl;
-+        gnutar = gnutar-latest;
-+      };
- 
-       diffutils = callPackage ./diffutils {
-         bash = bash_2_05;
-@@ -155,17 +155,23 @@ lib.makeScope
-         gnused = gnused-mes;
-       };
- 
-+      # FIXME: better package naming scheme
-+      gnutar-latest = callPackage ./gnutar/latest.nix {
-+        gcc = gcc46;
-+        gnumake = gnumake-musl;
-+        gnutarBoot = gnutar-musl;
-+      };
-+
-       gnutar-musl = callPackage ./gnutar/musl.nix {
-         bash = bash_2_05;
-         tinycc = tinycc-musl;
-         gnused = gnused-mes;
-       };
- 
--      # FIXME: better package naming scheme
--      gnutar-latest = callPackage ./gnutar/latest.nix {
--        gcc = gcc46;
-+      gnutar-static = callPackage ./gnutar/static.nix {
-+        gcc = gcc-latest;
-         gnumake = gnumake-musl;
--        gnutarBoot = gnutar-musl;
-+        gnutarBoot = gnutar-latest;
-       };
- 
-       gzip = callPackage ./gzip {
-@@ -239,34 +245,36 @@ lib.makeScope
- 
-       inherit (callPackage ./utils.nix { }) derivationWithMeta writeTextFile writeText;
- 
--    test = kaem.runCommand "minimal-bootstrap-test" {} ''
--      echo ${bash.tests.get-version}
--      echo ${bash_2_05.tests.get-version}
--      echo ${binutils.tests.get-version}
--      echo ${bzip2.tests.get-version}
--      echo ${coreutils-musl.tests.get-version}
--      echo ${coreutils-static.tests.get-version}
--      echo ${diffutils.tests.get-version}
--      echo ${findutils.tests.get-version}
--      echo ${gawk-mes.tests.get-version}
--      echo ${gawk.tests.get-version}
--      echo ${gcc46.tests.get-version}
--      echo ${gcc46-cxx.tests.hello-world}
--      echo ${gcc8.tests.hello-world}
--      echo ${gcc-latest.tests.hello-world}
--      echo ${gnugrep.tests.get-version}
--      echo ${gnused.tests.get-version}
--      echo ${gnused-mes.tests.get-version}
--      echo ${gnutar.tests.get-version}
--      echo ${gnutar-musl.tests.get-version}
--      echo ${gnutar-latest.tests.get-version}
--      echo ${gzip.tests.get-version}
--      echo ${heirloom.tests.get-version}
--      echo ${mes.compiler.tests.get-version}
--      echo ${musl.tests.hello-world}
--      echo ${tinycc-mes.compiler.tests.chain}
--      echo ${tinycc-musl.compiler.tests.hello-world}
--      echo ${xz.tests.get-version}
--      mkdir ''${out}
--    '';
--  })
-+      test = kaem.runCommand "minimal-bootstrap-test" { } ''
-+        echo ${bash.tests.get-version}
-+        echo ${bash_2_05.tests.get-version}
-+        echo ${binutils.tests.get-version}
-+        echo ${bzip2.tests.get-version}
-+        echo ${coreutils-musl.tests.get-version}
-+        echo ${coreutils-static.tests.get-version}
-+        echo ${diffutils.tests.get-version}
-+        echo ${findutils.tests.get-version}
-+        echo ${gawk-mes.tests.get-version}
-+        echo ${gawk.tests.get-version}
-+        echo ${gcc46.tests.get-version}
-+        echo ${gcc46-cxx.tests.hello-world}
-+        echo ${gcc8.tests.hello-world}
-+        echo ${gcc-latest.tests.hello-world}
-+        echo ${gnugrep.tests.get-version}
-+        echo ${gnused.tests.get-version}
-+        echo ${gnused-mes.tests.get-version}
-+        echo ${gnutar.tests.get-version}
-+        echo ${gnutar-latest.tests.get-version}
-+        echo ${gnutar-musl.tests.get-version}
-+        echo ${gnutar-static.tests.get-version}
-+        echo ${gzip.tests.get-version}
-+        echo ${heirloom.tests.get-version}
-+        echo ${mes.compiler.tests.get-version}
-+        echo ${musl.tests.hello-world}
-+        echo ${tinycc-mes.compiler.tests.chain}
-+        echo ${tinycc-musl.compiler.tests.hello-world}
-+        echo ${xz.tests.get-version}
-+        mkdir ''${out}
-+      '';
-+    }
-+  )
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/common.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/common.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/common.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/common.nix
 new file mode 100644
-index 000000000000..7301d47a01de
+index 000000000000..64982339f3fc
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/common.nix
-@@ -0,0 +1,11 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/common.nix
+@@ -0,0 +1,10 @@
 +{ lib }:
 +{
 +  meta = {
-+    description = "GNU implementation of the `tar' archiver";
-+    homepage = "https://www.gnu.org/software/tar";
++    description = "Tools for manipulating binaries (linker, assembler, etc.)";
++    homepage = "https://www.gnu.org/software/binutils";
 +    license = lib.licenses.gpl3Plus;
 +    teams = [ lib.teams.minimal-bootstrap ];
-+    mainProgram = "tar";
 +    platforms = lib.platforms.unix;
 +  };
 +}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/latest.nix
-index 094e1c1250d1..c52636ca0273 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/latest.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/latest.nix
-@@ -15,6 +15,7 @@
-   gnutarBoot,
- }:
- let
-+  inherit (import ./common.nix { inherit lib; }) meta;
-   pname = "gnutar";
-   version = "1.35";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
+index 8cee29b10634..a84d35f09b56 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
+@@ -18,6 +18,7 @@
  
-@@ -25,7 +26,7 @@ let
- in
- bash.runCommand "${pname}-${version}"
-   {
--    inherit pname version;
-+    inherit pname version meta;
- 
-     nativeBuildInputs = [
-       gcc
-@@ -45,15 +46,6 @@ bash.runCommand "${pname}-${version}"
-         ${result}/bin/tar --version
-         mkdir $out
-       '';
--
--    meta = {
--      description = "GNU implementation of the `tar' archiver";
--      homepage = "https://www.gnu.org/software/tar";
--      license = lib.licenses.gpl3Plus;
--      teams = [ lib.teams.minimal-bootstrap ];
--      mainProgram = "tar";
--      platforms = lib.platforms.unix;
--    };
-   }
-   ''
-     # Unpack
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/mes.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/mes.nix
-index 96df8b509185..4cad3b1abf14 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/mes.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/mes.nix
-@@ -10,6 +10,7 @@
-   gnugrep,
- }:
  let
+   # Based on https://github.com/ZilchOS/bootstrap-from-tcc/blob/2e0c68c36b3437386f786d619bc9a16177f2e149/using-nix/2a1-static-binutils.nix
 +  inherit (import ./common.nix { inherit lib; }) meta;
-   pname = "gnutar";
-   # >= 1.13 is incompatible with mes-libc
-   version = "1.12";
-@@ -21,7 +22,7 @@ let
+   pname = "binutils";
+   version = "2.41";
+ 
+@@ -53,7 +54,7 @@ let
  in
  bash.runCommand "${pname}-${version}"
    {
@@ -229,65 +58,27 @@ index 96df8b509185..4cad3b1abf14 100644
  
      nativeBuildInputs = [
        tinycc.compiler
-@@ -36,15 +37,6 @@ bash.runCommand "${pname}-${version}"
-         ${result}/bin/tar --version
+@@ -73,14 +74,6 @@ bash.runCommand "${pname}-${version}"
+         ${result}/bin/ld --version
          mkdir $out
        '';
 -
 -    meta = {
--      description = "GNU implementation of the `tar' archiver";
--      homepage = "https://www.gnu.org/software/tar";
+-      description = "Tools for manipulating binaries (linker, assembler, etc.)";
+-      homepage = "https://www.gnu.org/software/binutils";
 -      license = lib.licenses.gpl3Plus;
 -      teams = [ lib.teams.minimal-bootstrap ];
--      mainProgram = "tar";
 -      platforms = lib.platforms.unix;
 -    };
    }
    ''
      # Unpack
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix
-index 97900363d6c7..08d77ab5d1ae 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix
-@@ -12,6 +12,7 @@
- let
-   # gnutar with musl preserves modify times, allowing make to not try
-   # rebuilding pregenerated files
-+  inherit (import ./common.nix { inherit lib; }) meta;
-   pname = "gnutar-musl";
-   version = "1.12";
- 
-@@ -22,7 +23,7 @@ let
- in
- bash.runCommand "${pname}-${version}"
-   {
--    inherit pname version;
-+    inherit pname version meta;
- 
-     nativeBuildInputs = [
-       tinycc.compiler
-@@ -37,15 +38,6 @@ bash.runCommand "${pname}-${version}"
-         ${result}/bin/tar --version
-         mkdir $out
-       '';
--
--    meta = {
--      description = "GNU implementation of the `tar' archiver";
--      homepage = "https://www.gnu.org/software/tar";
--      license = lib.licenses.gpl3Plus;
--      teams = [ lib.teams.minimal-bootstrap ];
--      mainProgram = "tar";
--      platforms = lib.platforms.unix;
--    };
-   }
-   ''
-     # Unpack
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/static.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
 new file mode 100644
-index 000000000000..ec325ad8895d
+index 000000000000..b33f296e89a5
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/static.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
+@@ -0,0 +1,101 @@
 +{
 +  lib,
 +  buildPlatform,
@@ -298,23 +89,52 @@ index 000000000000..ec325ad8895d
 +  musl,
 +  binutils,
 +  gnumake,
++  gnupatch,
 +  gnused,
 +  gnugrep,
 +  gawk,
 +  diffutils,
 +  findutils,
-+  gnutarBoot,
-+  gzip,
++  gnutar,
++  xz,
 +}:
 +let
 +  inherit (import ./common.nix { inherit lib; }) meta;
-+  pname = "gnutar-static";
-+  version = "1.35";
++  pname = "binutils-static";
++  version = "2.41";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/tar/tar-${version}.tar.gz";
-+    hash = "sha256-FNVeMgY+qVJuBX+/Nfyr1TN452l4fv95GcN1WwLStX4=";
++    url = "mirror://gnu/binutils/binutils-${version}.tar.xz";
++    hash = "sha256-rppXieI0WeWWBuZxRyPy0//DHAMXQZHvDQFb3wYAdFA=";
 +  };
++
++  patches = [
++    # Make binutils output deterministic by default.
++    ./deterministic.patch
++  ];
++
++  configureFlags = [
++    "CC=musl-gcc"
++    "LDFLAGS=--static"
++    "--prefix=${placeholder "out"}"
++    "--build=${buildPlatform.config}"
++    "--host=${hostPlatform.config}"
++
++    "--with-sysroot=/"
++    "--enable-deterministic-archives"
++    # depends on bison
++    "--disable-gprofng"
++
++    # Turn on --enable-new-dtags by default to make the linker set
++    # RUNPATH instead of RPATH on binaries.  This is important because
++    # RUNPATH can be overridden using LD_LIBRARY_PATH at runtime.
++    "--enable-new-dtags"
++
++    # By default binutils searches $libdir for libraries. This brings in
++    # libbfd and libopcodes into a default visibility. Drop default lib
++    # path to force users to declare their use of these libraries.
++    "--with-lib-path=:"
++  ];
 +in
 +bash.runCommand "${pname}-${version}"
 +  {
@@ -325,38 +145,63 @@ index 000000000000..ec325ad8895d
 +      musl
 +      binutils
 +      gnumake
++      gnupatch
 +      gnused
 +      gnugrep
 +      gawk
 +      diffutils
 +      findutils
-+      gnutarBoot
-+      gzip
++      gnutar
++      xz
 +    ];
 +
 +    passthru.tests.get-version =
 +      result:
 +      bash.runCommand "${pname}-get-version-${version}" { } ''
-+        ${result}/bin/tar --version
++        ${result}/bin/ld --version
 +        mkdir $out
 +      '';
 +  }
 +  ''
 +    # Unpack
-+    tar xzf ${src}
-+    cd tar-${version}
++    tar xf ${src}
++    cd binutils-${version}
++
++    # Patch
++    ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
 +
 +    # Configure
-+    bash ./configure \
-+      --prefix=$out \
-+      --build=${buildPlatform.config} \
-+      --host=${hostPlatform.config} \
-+      CC=musl-gcc \
-+      CFLAGS=-static
++    bash ./configure ${lib.concatStringsSep " " configureFlags}
 +
 +    # Build
 +    make -j $NIX_BUILD_CORES
 +
 +    # Install
-+    make -j $NIX_BUILD_CORES install
++    # strip to remove build dependency store path references
++    make -j $NIX_BUILD_CORES install-strip
 +  ''
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index 5caa3759a537..c8e502c7b7be 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -46,6 +46,12 @@ lib.makeScope
+         gnutar = gnutar-musl;
+       };
+ 
++      binutils-static = callPackage ./binutils/static.nix {
++        gcc = gcc-latest;
++        gnumake = gnumake-musl;
++        gnutar = gnutar-latest;
++      };
++
+       bzip2 = callPackage ./bzip2 {
+         tinycc = tinycc-musl;
+         gnumake = gnumake-musl;
+@@ -249,6 +255,7 @@ lib.makeScope
+         echo ${bash.tests.get-version}
+         echo ${bash_2_05.tests.get-version}
+         echo ${binutils.tests.get-version}
++        echo ${binutils-static.tests.get-version}
+         echo ${bzip2.tests.get-version}
+         echo ${coreutils-musl.tests.get-version}
+         echo ${coreutils-static.tests.get-version}
