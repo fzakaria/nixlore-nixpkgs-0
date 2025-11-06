@@ -1,30 +1,21 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pcloud: add link to changelog
-Date: Thu, 06 Nov 2025 08:40:33 +0000
-Message-ID: <459077.patch.ccb79a925cce@nixpkgs.nixlore.dev>
-In-Reply-To: <459077@nixpkgs.nixlore.dev>
-References: <459077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] ci/github-script/bot: request reviewers
+Date: Thu, 06 Nov 2025 08:40:37 +0000
+Message-ID: <459078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459077/commits/ccb79a925cceee939612830849ac0e7f70147ad2
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459078
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pc/pcloud/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.05`, triggered by a label in #458604.
 
-diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
-index 0026c25d77ce..69fb7076ceec 100644
---- a/pkgs/by-name/pc/pcloud/package.nix
-+++ b/pkgs/by-name/pc/pcloud/package.nix
-@@ -121,6 +121,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Secure and simple to use cloud storage for your files; pCloud Drive, Electron Edition";
-     homepage = "https://www.pcloud.com/";
-+    changelog = "https://www.pcloud.com/release-notes/linux.html";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
-     maintainers = with maintainers; [ patryk27 ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459078
+base-commit: ed0cc5d67883dab5df6758bf7f99b9d7f7acc86c
