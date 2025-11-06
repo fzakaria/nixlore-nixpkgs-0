@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] safety-cli: 3.6.2 -> 3.7.0
-Date: Thu, 06 Nov 2025 22:09:11 +0000
-Message-ID: <459278.patch.0c35d4b4a9e4@nixpkgs.nixlore.dev>
-In-Reply-To: <459278@nixpkgs.nixlore.dev>
-References: <459278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 142.0.7444.59-2 -> 142.0.7444.134-1
+Date: Thu, 06 Nov 2025 22:09:14 +0000
+Message-ID: <459279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459278/commits/0c35d4b4a9e4bc77d631a4aac01e927ea5b13007
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459279
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/safety/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #459271.
 
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index 6a4d9e61249c..e28902e92a67 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "safety";
--  version = "3.6.2";
-+  version = "3.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyupio";
-     repo = "safety";
-     tag = version;
--    hash = "sha256-oGz2ZHGYaHi4RusNbZ5iqxuz2JBbchP5ip+uHHV10U0=";
-+    hash = "sha256-BPLK/V7YQBCGopfRFAWdra8ve8Ww5KN1+oZKyoEPiFc=";
-   };
- 
-   patches = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459279
+base-commit: 0f42dcb5480c534fc6045b318fcc79115fd55fac
