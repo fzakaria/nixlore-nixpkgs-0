@@ -1,12 +1,12 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] minimal-bootstrap.gnupatch-static: init at 2.8
-Date: Thu, 06 Nov 2025 01:48:11 +0000
-Message-ID: <459002.patch.ba4c121062af@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] minimal-bootstrap.gzip-static: init at 1.13
+Date: Thu, 06 Nov 2025 01:48:12 +0000
+Message-ID: <459002.patch.97370d4eabfa@nixpkgs.nixlore.dev>
 In-Reply-To: <459002@nixpkgs.nixlore.dev>
 References: <459002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459002/commits/ba4c121062afb361ed037a2839093d5048db0606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459002/commits/97370d4eabfae8f4f65ac9c043e4783fbf99e60d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../linux/minimal-bootstrap/default.nix       |  7 ++
- .../minimal-bootstrap/gnupatch/static.nix     | 80 +++++++++++++++++++
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnupatch/static.nix
+ .../linux/minimal-bootstrap/gzip/static.nix   | 79 +++++++++++++++++++
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 2e421222d5b1..47ddd502a726 100644
+index 47ddd502a726..4582a932aa51 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -195,6 +195,12 @@ lib.makeScope
+@@ -243,6 +243,12 @@ lib.makeScope
+         gnutarBoot = gnutar-latest;
+       };
  
-       gnupatch = callPackage ./gnupatch { tinycc = tinycc-mes; };
- 
-+      gnupatch-static = callPackage ./gnupatch/static.nix {
++      gzip-static = callPackage ./gzip/static.nix {
 +        gcc = gcc-latest;
 +        gnumake = gnumake-musl;
 +        gnutar = gnutar-latest;
 +      };
 +
-       gnused = callPackage ./gnused {
+       gzip = callPackage ./gzip {
          bash = bash_2_05;
-         tinycc = tinycc-musl;
-@@ -362,6 +368,7 @@ lib.makeScope
-         echo ${gnum4.tests.get-version}
-         echo ${gnumake-musl.tests.get-version}
-         echo ${gnumake-static.tests.get-version}
-+        echo ${gnupatch-static.tests.get-version}
-         echo ${gnused.tests.get-version}
-         echo ${gnused-mes.tests.get-version}
-         echo ${gnused-static.tests.get-version}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/static.nix
+         tinycc = tinycc-bootstrappable;
+@@ -377,6 +383,7 @@ lib.makeScope
+         echo ${gnutar-musl.tests.get-version}
+         echo ${gnutar-static.tests.get-version}
+         echo ${gzip.tests.get-version}
++        echo ${gzip-static.tests.get-version}
+         echo ${heirloom.tests.get-version}
+         echo ${mes.compiler.tests.get-version}
+         echo ${musl.tests.hello-world}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
 new file mode 100644
-index 000000000000..7dcd3798c26a
+index 000000000000..c3d266748670
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/static.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
 +  buildPlatform,
@@ -68,12 +68,12 @@ index 000000000000..7dcd3798c26a
 +  xz,
 +}:
 +let
-+  pname = "gnupatch-static";
-+  version = "2.8";
++  pname = "gzip-static";
++  version = "1.13";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/patch/patch-${version}.tar.xz";
-+    hash = "sha256-+Hzuae7CtPy/YKOWsDCtaqNBXxkqpffuhMrV4R9/WuM=";
++    url = "mirror://gnu/gzip/gzip-${version}.tar.xz";
++    hash = "sha256-dFTraTXbF8ZlVXbC4bD6vv04tNCTbg+H9IzQYs6RoFc=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}"
@@ -97,15 +97,14 @@ index 000000000000..7dcd3798c26a
 +    passthru.tests.get-version =
 +      result:
 +      bash.runCommand "${pname}-get-version-${version}" { } ''
-+        ${result}/bin/patch --version
++        ${result}/bin/gzip --version
 +        mkdir $out
 +      '';
 +
 +    meta = {
-+      description = "GNU Patch, a program to apply differences to files";
-+      homepage = "https://www.gnu.org/software/patch";
++      description = "GNU zip compression program";
++      homepage = "https://www.gnu.org/software/gzip";
 +      license = lib.licenses.gpl3Plus;
-+      mainProgram = "patch";
 +      platforms = lib.platforms.unix;
 +      teams = [ lib.teams.minimal-bootstrap ];
 +    };
@@ -113,7 +112,7 @@ index 000000000000..7dcd3798c26a
 +  ''
 +    # Unpack
 +    tar xf ${src}
-+    cd patch-${version}
++    cd gzip-${version}
 +
 +    # Configure
 +    bash ./configure \
@@ -124,8 +123,8 @@ index 000000000000..7dcd3798c26a
 +      CFLAGS=-static
 +
 +    # Build
-+    make -j $NIX_BUILD_CORES
++    make -j $NIX_BUILD_CORES bin_SCRIPTS=
 +
 +    # Install
-+    make -j $NIX_BUILD_CORES install
++    make -j $NIX_BUILD_CORES bin_SCRIPTS= install
 +  ''
