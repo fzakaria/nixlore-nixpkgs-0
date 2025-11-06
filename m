@@ -1,31 +1,43 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/40] flarum: update `vendorHash`
-Date: Thu, 06 Nov 2025 20:33:33 +0000
-Message-ID: <459254.patch.256989483710@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/40] grocy: update `vendorHash`
+Date: Thu, 06 Nov 2025 20:33:34 +0000
+Message-ID: <459254.patch.0900c7a43205@nixpkgs.nixlore.dev>
 In-Reply-To: <459254@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/256989483710b8ac324af86fdcf01cb36f09bc92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/0900c7a43205aa4e6f3898e29f235eabefe4101d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flarum/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gr/grocy/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flarum/package.nix b/pkgs/by-name/fl/flarum/package.nix
-index 5cf89b56063d..227eb5b395fe 100644
---- a/pkgs/by-name/fl/flarum/package.nix
-+++ b/pkgs/by-name/fl/flarum/package.nix
-@@ -17,7 +17,7 @@ php.buildComposerProject2 (finalAttrs: {
+diff --git a/pkgs/by-name/gr/grocy/package.nix b/pkgs/by-name/gr/grocy/package.nix
+index 0de3c56b4dc8..9dcbbad5d67c 100644
+--- a/pkgs/by-name/gr/grocy/package.nix
++++ b/pkgs/by-name/gr/grocy/package.nix
+@@ -19,7 +19,9 @@ php.buildComposerProject2 (finalAttrs: {
+     hash = "sha256-MnN6TIkNZWT+pAQf0+z5l3hj/7K/d3BfI7VAaUEKG8s=";
+   };
  
-   composerLock = ./composer.lock;
-   composerStrictValidation = false;
--  vendorHash = "sha256-peQMR7+Jx+oXo0HdXOHzTYB9Fn0AkELm43fiV4ssLnI=";
-+  vendorHash = "sha256-EHl+Mr6y5A51EpLPAWUGtiPkLOky6KvsSY4JWHeyO28=";
+-  vendorHash = "sha256-6vWV8+4tETUFBLeEoG7d8lHKILXvM7ezWbDiG11GA/s=";
++  # Upstream composer.json file is missing the name, description and license fields
++  composerStrictValidation = false;
++  vendorHash = "sha256-11+NIZX8i9uwcImwSE0HAeMc/WOCsecpMRqiba1mkrs=";
  
-   meta = {
-     changelog = "https://github.com/flarum/framework/blob/main/CHANGELOG.md";
+   offlineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock";
+@@ -31,9 +33,6 @@ php.buildComposerProject2 (finalAttrs: {
+     fixup-yarn-lock
+   ];
+ 
+-  # Upstream composer.json file is missing the name, description and license fields
+-  composerStrictValidation = false;
+-
+   # NOTE: if patches are created from a git checkout, those should be modified
+   # with `unix2dos` to make sure those apply here.
+   patches = [
