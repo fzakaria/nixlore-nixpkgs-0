@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] freecad: improve FEM mesher logic
-Date: Thu, 06 Nov 2025 22:27:11 +0000
-Message-ID: <458943.rc2501058520@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 22:32:46 +0000
+Message-ID: <458943.rc2501069896@nixpkgs.nixlore.dev>
 In-Reply-To: <458943.rc2498014577@nixpkgs.nixlore.dev>
 References: <458943@nixpkgs.nixlore.dev> <458943.rc2498014577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458943#discussion_r2501058520
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458943#discussion_r2501069896
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "--add-flag UseLegacyNetgen"
 > +      "--add-flag 0"
 
-> OpenFile0='--set-config'
-OpenFile1=UseLegacyNetgen
-OpenFile2=0
-
-That is weird...
+Still, you can fallback to vendor the patch https://github.com/FreeCAD/FreeCAD/pull/23387/commits/71e73f18133ca3cb28305ad24fc3e881eef95915, the original [commit](https://github.com/FreeCAD/FreeCAD/commit/307915f99772d3635155c3124fc7b481d1eb0c02) did not work cause the default value for UseLegacyNetgen is unset and we have to modify src/Mod/Fem/femcommands/commands.py too.
