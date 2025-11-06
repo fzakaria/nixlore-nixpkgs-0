@@ -1,55 +1,35 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-cuda: remove references to nix-community
-Date: Thu, 06 Nov 2025 04:40:26 +0000
-Message-ID: <459035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-cuda: remove references to nix-community
+Date: Thu, 06 Nov 2025 04:40:27 +0000
+Message-ID: <459035.patch.332b503c4030@nixpkgs.nixlore.dev>
+In-Reply-To: <459035@nixpkgs.nixlore.dev>
+References: <459035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459035/commits/332b503c40306d772cbda7f7da6cfd81ad976a6e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 cuda work has moved out of nix-community and the jobset on the community hydra will be disabled
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/release-cuda.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459035
-base-commit: 82d2b121ba0109cffb5bfdeb447323629d1a8966
+diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+index 37b2dd807036..9ca2ab7dc30f 100644
+--- a/pkgs/top-level/release-cuda.nix
++++ b/pkgs/top-level/release-cuda.nix
+@@ -2,10 +2,7 @@
+     Test CUDA packages.
+ 
+     This release file is currently not tested on hydra.nixos.org
+-    because it requires unfree software, but it is tested by
+-    https://hydra.nix-community.org/jobset/nixpkgs/cuda-nixos-unstable.
+-
+-    Cf. https://github.com/nix-community/infra/pull/1335
++    because it requires unfree software.
+ 
+     Test for example like this:
+ 
