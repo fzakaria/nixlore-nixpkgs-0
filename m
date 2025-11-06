@@ -1,13 +1,13 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arc_unpacker: fix `cmake-4` build
-Date: Wed, 05 Nov 2025 21:55:22 +0000
-Message-ID: <457462.rc2496311693@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 00:26:09 +0000
+Message-ID: <457462.rc2496622612@nixpkgs.nixlore.dev>
 In-Reply-To: <457462.rc2496303501@nixpkgs.nixlore.dev>
 References: <457462@nixpkgs.nixlore.dev> <457462.rc2496303501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457462#discussion_r2496311693
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457462#discussion_r2496622612
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      'cmake_minimum_required(VERSION 2.8.8)' \
 > +      'cmake_minimum_required(VERSION 3.10)'
 
-That won't fail if upstream changes cmake minimum version, using upstream patches or substituteInPlace is preferred because it will fail and need to be removed cleanly on updates. See the whole explanation here: https://github.com/NixOS/nixpkgs/issues/445447
+Oh, I see. Thanks.
