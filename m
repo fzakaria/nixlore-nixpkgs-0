@@ -1,71 +1,89 @@
 From: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Christ?= <dev@ntr.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/traccar: update default config
-Date: Thu, 06 Nov 2025 21:35:07 +0000
-Message-ID: <459267.patch.676697d35951@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] traccar: init integration test
+Date: Thu, 06 Nov 2025 21:35:08 +0000
+Message-ID: <459267.patch.ff0c18d4a86e@nixpkgs.nixlore.dev>
 In-Reply-To: <459267@nixpkgs.nixlore.dev>
 References: <459267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459267/commits/676697d35951582d78e5dd9325f4dad9030ce3c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459267/commits/ff0c18d4a86eb7c5ffbca5c98eba57ddc07b1d47
 X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to an upstream change, traccar tries to create an `override`
-directory in it's working directory. Since traccar's working
-directory is read-only in this NixOS module, traccar crashes.
-
-This contribution resolves this by setting the `web.override`
-configuration to a directory below traccar's state directory.
 ---
- nixos/modules/services/monitoring/traccar.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/traccar.nix   | 51 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 nixos/tests/traccar.nix
 
-diff --git a/nixos/modules/services/monitoring/traccar.nix b/nixos/modules/services/monitoring/traccar.nix
-index 9ff8e01e91c7..e1e73dc93e02 100644
---- a/nixos/modules/services/monitoring/traccar.nix
-+++ b/nixos/modules/services/monitoring/traccar.nix
-@@ -35,8 +35,7 @@ let
-       user = "sa";
-     };
-     logger.console = "true";
--    media.path = "${stateDirectory}/media";
--    templates.root = "${stateDirectory}/templates";
-+    web.override = "${stateDirectory}/override";
-   };
- 
- in
-@@ -95,11 +94,9 @@ in
-         wants = [ "network-online.target" ];
- 
-         preStart = ''
--          # Copy new templates into our state directory.
--          cp -a --update=none ${pkgs.traccar}/templates ${stateDirectory}
-           test -f '${configFilePath}' && rm -f '${configFilePath}'
- 
--          # Substitute the configFile from Envvars read from EnvironmentFile
-+          # Perform envvars substition read from environmentFile
-           old_umask=$(umask)
-           umask 0177
-           ${lib.getExe pkgs.envsubst} \
-@@ -110,6 +107,7 @@ in
- 
-         serviceConfig = {
-           DynamicUser = true;
-+          WorkingDirectory = "${pkgs.traccar}";
-           EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-           ExecStart = "${lib.getExe pkgs.traccar} ${configFilePath}";
-           LockPersonality = true;
-@@ -132,11 +130,6 @@ in
-           StateDirectory = "traccar";
-           SuccessExitStatus = 143;
-           Type = "simple";
--          # Set the working directory to traccar's package.
--          # Traccar only searches for the DB migrations relative to it's WorkingDirectory and nothing worked to
--          # work around this. To avoid copying the migrations over to the state directory, we use the package as
--          # WorkingDirectory.
--          WorkingDirectory = "${pkgs.traccar}";
-         };
-       };
-     };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7ef0a3a4a368..de6bd2654a4c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1531,6 +1531,7 @@ in
+   tor = runTest ./tor.nix;
+   tpm-ek = handleTest ./tpm-ek { };
+   tpm2 = runTest ./tpm2.nix;
++  traccar = runTest ./traccar.nix;
+   # tracee requires bpf
+   tracee = handleTestOn [ "x86_64-linux" ] ./tracee.nix { };
+   traefik = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./traefik.nix;
+diff --git a/nixos/tests/traccar.nix b/nixos/tests/traccar.nix
+new file mode 100644
+index 000000000000..73b0c637e620
+--- /dev/null
++++ b/nixos/tests/traccar.nix
+@@ -0,0 +1,51 @@
++{
++  pkgs,
++  lib,
++  ...
++}:
++{
++  name = "traccar";
++  meta = {
++    maintainers = with lib.maintainers; [ frederictobiasc ];
++  };
++  nodes.machine = {
++    services.traccar = {
++      enable = true;
++      settings.mail.smtp.host = "$SMTP_HOST";
++      environmentFile = pkgs.writeText "traccar.env" ''
++        SMTP_HOST=smtp.example.com
++      '';
++    };
++  };
++  testScript = ''
++    machine.wait_for_unit("traccar.service")
++
++    # Check that environment variables were substituted
++    t.assertIn("smtp.example.com", machine.succeed("cat /var/lib/traccar/config.xml"), "environment substitution failed")
++
++    machine.wait_for_open_port(8082)
++
++    # Check that we get the traccar login page
++    t.assertIn("Traccar", machine.wait_until_succeeds("curl -sf http://localhost:8082/"), "Traccar frontend seems unreachable")
++
++    # Register the first admin user
++    register_data = """
++    {
++        "email": "admin@example.com",
++        "name": "admin",
++        "password": "admin123"
++    }
++    """
++
++    t.assertIn(
++      "\"administrator\":true",
++      machine.succeed(
++        "curl -s -X POST "
++        "-H 'Content-Type: application/json' "
++        f"-d '{register_data}' "
++        "http://localhost:8082/api/users"
++      ),
++      "Unexpected registration response"
++    )
++  '';
++}
