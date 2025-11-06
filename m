@@ -1,42 +1,138 @@
-From: "Defelo" <mail@defelo.de>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bruijn: 0-unstable-2025-10-28 -> 0-unstable-2025-11-01
-Date: Thu, 06 Nov 2025 16:40:24 +0000
-Message-ID: <459202.patch.f7b7373a0db1@nixpkgs.nixlore.dev>
-In-Reply-To: <459202@nixpkgs.nixlore.dev>
-References: <459202@nixpkgs.nixlore.dev>
+Subject: Build failure: papis
+Date: Thu, 06 Nov 2025 16:40:28 +0000
+Message-ID: <459203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459202/commits/f7b7373a0db1361825251488ea0e57167e963062
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459203
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/marvinborner/bruijn/compare/9b7ff47f7c4d75093fcf6910b8d33aa44e0516ad...c37a9d27b9f654b1e0118d32269a1548800b062b
----
- pkgs/by-name/br/bruijn/generated.nix | 4 ++--
- pkgs/by-name/br/bruijn/version.txt   | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/br/bruijn/generated.nix b/pkgs/by-name/br/bruijn/generated.nix
-index 58286f57abc8..573a0f78f0b3 100644
---- a/pkgs/by-name/br/bruijn/generated.nix
-+++ b/pkgs/by-name/br/bruijn/generated.nix
-@@ -24,8 +24,8 @@ mkDerivation {
-   pname = "bruijn";
-   version = "0.1.0.0";
-   src = fetchzip {
--    url = "https://github.com/marvinborner/bruijn/archive/9b7ff47f7c4d75093fcf6910b8d33aa44e0516ad.tar.gz";
--    sha256 = "1zx2pcrd25gsq6qz0rixpsdwm0h05cjn5f1a2d2ivbmax88yvsjf";
-+    url = "https://github.com/marvinborner/bruijn/archive/c37a9d27b9f654b1e0118d32269a1548800b062b.tar.gz";
-+    sha256 = "1a667693agsc559yy4k04gxv1hlsgkn3aw64yvg876fbn5dr7sk3";
-   };
-   isLibrary = true;
-   isExecutable = true;
-diff --git a/pkgs/by-name/br/bruijn/version.txt b/pkgs/by-name/br/bruijn/version.txt
-index 796b237cd580..7b5b0a92b554 100644
---- a/pkgs/by-name/br/bruijn/version.txt
-+++ b/pkgs/by-name/br/bruijn/version.txt
-@@ -1 +1 @@
--0-unstable-2025-10-28
-+0-unstable-2025-11-01
+- Unstable (25.11)
+
+### Steps to reproduce
+
+```sh
+$ nix build .#papis
+error: Cannot build '/nix/store/l8cvyv4wqqnirkgifr3k4r3bqwr1iy9r-python3.13-papis-0.14.1.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/bn5yqs47ddmjfx2wq0vj3lsg9j3q78ff-python3.13-papis-0.14.1-dist
+         /nix/store/c5b4b9anahy0a4pp9icbdwdr2jydm1d3-python3.13-papis-0.14.1
+       Last 25 log lines:
+       > FAILED tests/commands/test_tag.py::test_tag_remove_from_missing_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_tag.py::test_tag_drop_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_tag.py::test_tag_drop_missing_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_tag.py::test_tag_rename_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_tag.py::test_tag_rename_missing_value_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_set_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_set_clean_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_set_force_str_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_to_new_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_to_int_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_str_to_empty_int_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_clean_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_del_duplicates_in_list_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_remove_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_remove_from_missing_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_remove_from_str_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_drop_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_drop_missing_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_rename_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_rename_missing_value_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_batch_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_yaml_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_bibtex_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > = 65 failed, 161 passed, 5 skipped, 1 deselected, 9 xfailed, 1 warning in 14.20s =
+       For full logs, run:
+         nix log /nix/store/l8cvyv4wqqnirkgifr3k4r3bqwr1iy9r-python3.13-papis-0.14.1.drv
+```
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/310712361
+
+### Relevant log output
+
+```console
+error: Cannot build '/nix/store/l8cvyv4wqqnirkgifr3k4r3bqwr1iy9r-python3.13-papis-0.14.1.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/bn5yqs47ddmjfx2wq0vj3lsg9j3q78ff-python3.13-papis-0.14.1-dist
+         /nix/store/c5b4b9anahy0a4pp9icbdwdr2jydm1d3-python3.13-papis-0.14.1
+       Last 25 log lines:
+       > FAILED tests/commands/test_tag.py::test_tag_remove_from_missing_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_tag.py::test_tag_drop_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_tag.py::test_tag_drop_missing_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_tag.py::test_tag_rename_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_tag.py::test_tag_rename_missing_value_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_set_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_set_clean_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_set_force_str_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_to_new_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_to_int_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_str_to_empty_int_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_clean_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_append_del_duplicates_in_list_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_remove_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_remove_from_missing_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_remove_from_str_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_drop_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_drop_missing_key_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_rename_general_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_rename_missing_value_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_batch_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_yaml_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > FAILED tests/commands/test_update.py::test_update_bibtex_cli - TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_std...
+       > = 65 failed, 161 passed, 5 skipped, 1 deselected, 9 xfailed, 1 warning in 14.20s =
+       For full logs, run:
+         nix log /nix/store/l8cvyv4wqqnirkgifr3k4r3bqwr1iy9r-python3.13-papis-0.14.1.drv
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.52, NixOS, 25.11 (Xantusia), 25.11.20251015.544961d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/rcsmdj802sk3w9l8m0b0bvdy0jiw2wgr-source`
+
+### Notify maintainers
+
+@teto @nico202 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/459203
