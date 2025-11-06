@@ -1,32 +1,38 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/40] phpPackages.phpstan: update `vendorHash`
-Date: Thu, 06 Nov 2025 20:33:58 +0000
-Message-ID: <459254.patch.1e2be08cf94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/40] phpPackages.psalm: update `vendorHash`
+Date: Thu, 06 Nov 2025 20:33:59 +0000
+Message-ID: <459254.patch.f56525a97a8a@nixpkgs.nixlore.dev>
 In-Reply-To: <459254@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/1e2be08cf94f91cf5cd4291bf6cc92048d57c923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/f56525a97a8ad93ff4d3509c0a919acc59987bc6
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/phpstan/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/php-packages/psalm/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
-index a509590a3a3e..13b745d486d6 100644
---- a/pkgs/development/php-packages/phpstan/default.nix
-+++ b/pkgs/development/php-packages/phpstan/default.nix
-@@ -16,8 +16,8 @@ php.buildComposerProject2 (finalAttrs: {
-     hash = "sha256-fP+R22TN3I/Afn+N/6sqlYuN0GxTzPt3bSZjtFrkr1A=";
-   };
- 
--  vendorHash = "sha256-OYPX3ofhe71zb02FSzbQMwCuw/iY4NKaRqYxZ65CCys=";
-   composerStrictValidation = false;
-+  vendorHash = "sha256-NW5yx9jD7aXmqq9kzSNr/U1CkW0VN8qm0yHOQlxVi0c=";
+diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
+index 7e0df378b41f..ca0e06e9cb16 100644
+--- a/pkgs/development/php-packages/psalm/default.nix
++++ b/pkgs/development/php-packages/psalm/default.nix
+@@ -31,14 +31,13 @@ php.buildComposerProject2 (finalAttrs: {
+     ${lib.getExe php} -r '$phar = new Phar("${psalm-phar}"); $phar->extractTo(".", "composer.lock");'
+     cp composer.lock $out
+   '';
+-  vendorHash = "sha256-18FAMuOO6rWAQEIJOLGxj/Avr5ZQRuI4ao2RL2nJlYc=";
++  vendorHash = "sha256-gtN3Gml/gNeg7FBNnr6I7IV0zF6iK4oWproRESPbK/4=";
  
    doInstallCheck = true;
    nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+ 
+   meta = {
+-    broken = lib.versionOlder php.version "8.2";
+     changelog = "https://github.com/vimeo/psalm/releases/tag/${finalAttrs.version}";
+     description = "Static analysis tool for finding errors in PHP applications";
+     homepage = "https://github.com/vimeo/psalm";
