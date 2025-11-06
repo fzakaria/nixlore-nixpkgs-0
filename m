@@ -1,35 +1,43 @@
 From: "Issam E. Maghni" <issam.e.maghni@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/nfs: ship nfsv3 if nfs fs is needed for boot
-Date: Thu, 06 Nov 2025 19:50:10 +0000
-Message-ID: <459242.patch.da7a7b94b8e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/nfs: ship nfsv4 if nfs4 fs is needed for boot
+Date: Thu, 06 Nov 2025 19:50:11 +0000
+Message-ID: <459242.patch.b0636309b840@nixpkgs.nixlore.dev>
 In-Reply-To: <459242@nixpkgs.nixlore.dev>
 References: <459242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459242/commits/da7a7b94b8e1429709dca1f1dd94b821037bcd25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459242/commits/b0636309b840e41b6a83adc842b4591fafc2bac0
 X-GitHub-Login: concatime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Busybox is used in initial RAM disk and its "mount -t nfs" uses NFSv3.
-
-And shipping only the nfs module is not enough when nfsv3 is built as a
-module and not as built-in.
 ---
- nixos/modules/tasks/filesystems/nfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/tasks/filesystems/nfs.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/tasks/filesystems/nfs.nix b/nixos/modules/tasks/filesystems/nfs.nix
-index 3630b20f9ff3..f67a54aa3028 100644
+index f67a54aa3028..77db2d54a4a1 100644
 --- a/nixos/modules/tasks/filesystems/nfs.nix
 +++ b/nixos/modules/tasks/filesystems/nfs.nix
-@@ -153,7 +153,7 @@ in
+@@ -6,7 +6,9 @@
+ }:
+ let
+ 
+-  inInitrd = config.boot.initrd.supportedFilesystems.nfs or false;
++  nfsInInitrd = config.boot.initrd.supportedFilesystems.nfs or false;
++
++  nfs4InInitrd = config.boot.initrd.supportedFilesystems.nfs4 or false;
+ 
+   nfsStateDir = "/var/lib/nfs";
+ 
+@@ -153,7 +155,8 @@ in
  
          system.fsPackages = [ pkgs.nfs-utils ];
  
--        boot.initrd.kernelModules = lib.mkIf inInitrd [ "nfs" ];
-+        boot.initrd.availableKernelModules = lib.optional inInitrd "nfsv3";
+-        boot.initrd.availableKernelModules = lib.optional inInitrd "nfsv3";
++        boot.initrd.availableKernelModules =
++          lib.optional nfsInInitrd "nfsv3" ++ lib.optional nfs4InInitrd "nfsv4";
  
          systemd.packages = [ pkgs.nfs-utils ];
  
