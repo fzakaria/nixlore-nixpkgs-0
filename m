@@ -1,36 +1,27 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdctl: add meta.knownVulnerabilities
-Date: Thu, 06 Nov 2025 15:27:41 +0000
-Message-ID: <459173.patch.1de06ff25269@nixpkgs.nixlore.dev>
-In-Reply-To: <459173@nixpkgs.nixlore.dev>
-References: <459173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.extendMkDerivation: add argument excludeFunctionArgNames and improve argument documentation
+Date: Thu, 06 Nov 2025 15:29:36 +0000
+Message-ID: <459124.rc2499461318@nixpkgs.nixlore.dev>
+In-Reply-To: <459124.rc2498999581@nixpkgs.nixlore.dev>
+References: <459124@nixpkgs.nixlore.dev> <459124.rc2498999581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459173/commits/1de06ff252694ffeb0836d6bee29c1d0e89cbea3
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459124#discussion_r2499461318
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nerdctl/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -763,11 +763,12 @@ rec {
+> [...]
+>  
+>      `extendMkDerivation`-specific configurations
+> -    : `constructDrv`: Base build helper, the `mkDerivation`-like build helper to extend.
+> -    : `excludeDrvArgNames`: Argument names not to pass from the input fixed-point arguments to `constructDrv`. Note: It doesn't apply to the updating arguments returned by `extendDrvArgs`.
+> -    : `extendDrvArgs` : An extension (overlay) of the argument set, like the one taken by [overrideAttrs](#sec-pkg-overrideAttrs) but applied before passing to `constructDrv`.
+> -    : `inheritFunctionArgs`: Whether to inherit `__functionArgs` from the base build helper (default to `true`).
+> -    : `transformDrv`: Function to apply to the result derivation (default to `lib.id`).
+> +    : `constructDrv` (required): Base build helper, the `mkDerivation`-like build helper to extend.
 
-diff --git a/pkgs/by-name/ne/nerdctl/package.nix b/pkgs/by-name/ne/nerdctl/package.nix
-index e5258f41b30e..2a8b395f52d8 100644
---- a/pkgs/by-name/ne/nerdctl/package.nix
-+++ b/pkgs/by-name/ne/nerdctl/package.nix
-@@ -71,5 +71,13 @@ buildGoModule rec {
-       jk
-     ];
-     platforms = lib.platforms.linux;
-+    knownVulnerabilities = [
-+      "CVEs in the dependency of this version have been fixed in nerdctl version 2.2.0."
-+      "CVE-2024-25621"
-+      "CVE-2025-64329"
-+      "CVE-2025-31133"
-+      "CVE-2025-52565"
-+      "CVE-2025-52881"
-+    ];
-   };
- }
+That's wonderful! I had been looking for nested definition list syntax since authoring this documentation, but failed to find one.
