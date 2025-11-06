@@ -1,19 +1,15 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: 3.2.20-2025-10-23 -> 3.2.21-2025-11-05
-Date: Thu, 06 Nov 2025 08:29:11 +0000
-Message-ID: <458827.r3426875144@nixpkgs.nixlore.dev>
-In-Reply-To: <458827@nixpkgs.nixlore.dev>
-References: <458827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.frigidaire: 0.18.24 -> 0.18.28
+Date: Thu, 06 Nov 2025 08:30:06 +0000
+Message-ID: <458925.merged.1762417806@nixpkgs.nixlore.dev>
+In-Reply-To: <458925@nixpkgs.nixlore.dev>
+References: <458925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458827#pullrequestreview-3426875144
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458925
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on NixOS unstable + wayland.
-
-Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
+Merged into master as 9458eb786d7ef88ef7993b10bd29c60bec6039b0.
