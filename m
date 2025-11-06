@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gvm-tools: 25.4.1 -> 25.4.2
-Date: Thu, 06 Nov 2025 17:10:16 +0000
-Message-ID: <459143.r3429449037@nixpkgs.nixlore.dev>
-In-Reply-To: <459143@nixpkgs.nixlore.dev>
-References: <459143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruijn: 0-unstable-2025-10-28 -> 0-unstable-2025-11-01
+Date: Thu, 06 Nov 2025 17:10:36 +0000
+Message-ID: <459202.merged.1762449036@nixpkgs.nixlore.dev>
+In-Reply-To: <459202@nixpkgs.nixlore.dev>
+References: <459202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459143#pullrequestreview-3429449037
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459202
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 611e402195c228399c9cff804a3a3330ce6a7f55.
