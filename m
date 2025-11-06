@@ -1,48 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix-db: init at 2.0.5
-Date: Thu, 06 Nov 2025 13:44:05 +0000
-Message-ID: <459144.c3497330113@nixpkgs.nixlore.dev>
-In-Reply-To: <459144@nixpkgs.nixlore.dev>
-References: <459144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/bot: fix collaborator warning
+Date: Thu, 06 Nov 2025 13:44:45 +0000
+Message-ID: <459091.r3428259739@nixpkgs.nixlore.dev>
+In-Reply-To: <459091@nixpkgs.nixlore.dev>
+References: <459091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459144#issuecomment-3497330113
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459091#pullrequestreview-3428259739
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459144`
-Commit: `d01b9f9fa5e1d8c533aef46b59791d346dd06477`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- helix-db
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- helix-db
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- helix-db
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- helix-db
+Whoops.
