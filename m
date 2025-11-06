@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firewalld: 2.3.1 -> 2.4.0
-Date: Thu, 06 Nov 2025 23:21:46 +0000
-Message-ID: <459303.patch.0fc4bfadf433@nixpkgs.nixlore.dev>
-In-Reply-To: <459303@nixpkgs.nixlore.dev>
-References: <459303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docuseal: 2.1.7 -> 2.2.0
+Date: Thu, 06 Nov 2025 23:23:02 +0000
+Message-ID: <459109.r3430951895@nixpkgs.nixlore.dev>
+In-Reply-To: <459109@nixpkgs.nixlore.dev>
+References: <459109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459303/commits/0fc4bfadf433f756689e80af5ab393051bd53403
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459109#pullrequestreview-3430951895
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firewalld/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
-index fbab1684c4e8..5443f135d9d2 100644
---- a/pkgs/by-name/fi/firewalld/package.nix
-+++ b/pkgs/by-name/fi/firewalld/package.nix
-@@ -44,13 +44,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "firewalld";
--  version = "2.3.1";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "firewalld";
-     repo = "firewalld";
-     rev = "v${version}";
--    sha256 = "sha256-ONpyJJjIn5kEnkudZe4Nf67wdQgWa+2qEkT1nxRBDpI=";
-+    sha256 = "sha256-P48qdgvcF3BQZ5h+HaylHb70ECa2bmEvYiAi9CeH0qs=";
-   };
- 
-   patches = [
+diff lgtm, update script passes.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
