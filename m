@@ -1,31 +1,32 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/40] deployer: update `vendorHash`
-Date: Thu, 06 Nov 2025 20:33:29 +0000
-Message-ID: <459254.patch.85ee2f4a7746@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/40] drupal: update `vendorHash`
+Date: Thu, 06 Nov 2025 20:33:30 +0000
+Message-ID: <459254.patch.b6cd2f531634@nixpkgs.nixlore.dev>
 In-Reply-To: <459254@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/85ee2f4a7746ee4599e3b0e5151a0161b15f0d06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/b6cd2f531634fbf29df863c180141fd15a81e883
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/deployer/package.nix | 2 +-
+ pkgs/by-name/dr/drupal/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/de/deployer/package.nix b/pkgs/by-name/de/deployer/package.nix
-index 9423c04e1a55..38ebd1490915 100644
---- a/pkgs/by-name/de/deployer/package.nix
-+++ b/pkgs/by-name/de/deployer/package.nix
-@@ -15,7 +15,7 @@ php.buildComposerProject2 (finalAttrs: {
-     hash = "sha256-wtkixHexsJNKsLnnlHssh0IzxwWYMPKDcaf/D0zUNKk=";
+diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
+index 031fbb6c9c15..77ec96ab2fdd 100644
+--- a/pkgs/by-name/dr/drupal/package.nix
++++ b/pkgs/by-name/dr/drupal/package.nix
+@@ -18,8 +18,8 @@ php.buildComposerProject2 (finalAttrs: {
+     hash = "sha256-dVCDIKqLbYHlVwv5wveXG0oHc2g3Zl6J6LG1/e8IIZw=";
    };
  
--  vendorHash = "sha256-/bf1rvoG1N6GNqisBwMqY05qhTsy7gMeWXarXgElU/M=";
-+  vendorHash = "sha256-sgWPZw5HiXd7c45I0f5qnw4l2HwgLaTJwzmXw8140kk=";
+-  vendorHash = "sha256-cGSOsASv3UlzSXDP2KgrlzBIMWLB25j9LFkJZsEbTTQ=";
+   composerNoPlugins = false;
++  vendorHash = "sha256-CAntERLTmR9Gf/e+qBLJqqebdXZ0E9k8ifDh75ASoRo=";
  
-   meta = {
-     changelog = "https://github.com/deployphp/deployer/releases/tag/v${finalAttrs.version}";
+   passthru = {
+     tests = {
