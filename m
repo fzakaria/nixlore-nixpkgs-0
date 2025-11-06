@@ -1,36 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flang: update support and add flang-rt
-Date: Thu, 06 Nov 2025 03:12:55 +0000
-Message-ID: <452306.rc2496995633@nixpkgs.nixlore.dev>
-In-Reply-To: <452306.patch.6014579a9532@nixpkgs.nixlore.dev>
-References: <452306@nixpkgs.nixlore.dev> <452306.patch.6014579a9532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-iodine: 1.2.0-unstable-2025-09-06 -> 1.2.0-unstable-2025-10-11
+Date: Thu, 06 Nov 2025 15:58:16 +0000
+Message-ID: <452161.r3429024548@nixpkgs.nixlore.dev>
+In-Reply-To: <452161@nixpkgs.nixlore.dev>
+References: <452161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#discussion_r2496995633
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452161#pullrequestreview-3429024548
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -751,13 +756,13 @@ stdenvNoCC.mkDerivation {
-> [...]
-> -      done
-> +    + optionalString (libcxx == null && isClang && useGccForLibs && (cc.langCC or false)) ''
-> +        for dir in ${gccForLibs}/include/c++/*; do
-> +      include -cxx-isystem "$dir" >> $out/nix-support/libcxx-cxxflags
-> +        done
-> +        for dir in ${gccForLibs}/include/c++/*/${targetPlatform.config}; do
-> +      include -cxx-isystem "$dir" >> $out/nix-support/libcxx-cxxflags
-> +        done
+Approved.
 
-Non-blocking indent suggestion.
-
-```suggestion
-      for dir in ${gccForLibs}/include/c++/*; do
-        include -cxx-isystem "$dir" >> $out/nix-support/libcxx-cxxflags
-      done
-      for dir in ${gccForLibs}/include/c++/*/${targetPlatform.config}; do
-        include -cxx-isystem "$dir" >> $out/nix-support/libcxx-cxxflags
-      done
-```
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
