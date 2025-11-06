@@ -1,15 +1,15 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rPackages: fix packages using extendr
-Date: Thu, 06 Nov 2025 23:05:09 +0000
-Message-ID: <458269.merged.1762470309@nixpkgs.nixlore.dev>
-In-Reply-To: <458269@nixpkgs.nixlore.dev>
-References: <458269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.XLConnect: fix build
+Date: Thu, 06 Nov 2025 23:07:04 +0000
+Message-ID: <458515.merged.1762470424@nixpkgs.nixlore.dev>
+In-Reply-To: <458515@nixpkgs.nixlore.dev>
+References: <458515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458515
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as d0770a20ec6c77530d30b13e24e01190b214a590.
+Merged into r-updates as 51e3050d04cee6f8e4d7fd13be4b749f1461d165.
