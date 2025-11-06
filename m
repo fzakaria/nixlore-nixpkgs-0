@@ -1,65 +1,193 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycrdt: 0.12.42 -> 0.12.43
-Date: Thu, 06 Nov 2025 06:23:13 +0000
-Message-ID: <459050.patch.909ea46d37a4@nixpkgs.nixlore.dev>
-In-Reply-To: <459050@nixpkgs.nixlore.dev>
-References: <459050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcef: drop
+Date: Thu, 06 Nov 2025 06:26:56 +0000
+Message-ID: <458774.c3495292254@nixpkgs.nixlore.dev>
+In-Reply-To: <458774@nixpkgs.nixlore.dev>
+References: <458774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459050/commits/909ea46d37a483c80632a955abc20075dc500918
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458774#issuecomment-3495292254
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycrdt/Cargo.lock  | 6 +++---
- pkgs/development/python-modules/pycrdt/default.nix | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pycrdt/Cargo.lock b/pkgs/development/python-modules/pycrdt/Cargo.lock
-index 481c87c59d33..50cef0f46620 100644
---- a/pkgs/development/python-modules/pycrdt/Cargo.lock
-+++ b/pkgs/development/python-modules/pycrdt/Cargo.lock
-@@ -241,7 +241,7 @@ dependencies = [
- 
- [[package]]
- name = "pycrdt"
--version = "0.12.42"
-+version = "0.12.43"
- dependencies = [
-  "pyo3",
-  "serde_json",
-@@ -405,9 +405,9 @@ checksum = "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03"
- 
- [[package]]
- name = "syn"
--version = "2.0.108"
-+version = "2.0.109"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "da58917d35242480a05c2897064da0a80589a2a0476c9a3f2fdc83b53502e917"
-+checksum = "2f17c7e013e88258aa9543dcbe81aca68a667a9ac37cd69c9fbc07858bfe0e2f"
- dependencies = [
-  "proc-macro2",
-  "quote",
-diff --git a/pkgs/development/python-modules/pycrdt/default.nix b/pkgs/development/python-modules/pycrdt/default.nix
-index 1a4c9dce6af4..dc805a7304f8 100644
---- a/pkgs/development/python-modules/pycrdt/default.nix
-+++ b/pkgs/development/python-modules/pycrdt/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "pycrdt";
--  version = "0.12.42";
-+  version = "0.12.43";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "y-crdt";
-     repo = "pycrdt";
-     tag = version;
--    hash = "sha256-TEuP6mkd4phic2vJv0BYD50GvlrNj4Z4/jMknLfnYI8=";
-+    hash = "sha256-yMl+bLnREvuyVhMvR0TM+IKTPpJlgBCgE4M4NJp9k/M=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458774`
+Commit: `e538beb4aca2c075da5ca5824378e037625db2b4`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- obs-studio-plugins.obs-color-monitor
+- obs-studio-plugins.obs-vertical-canvas
+
+  :white_check_mark: 77 packages built:
+
+- bolt-launcher
+- cef-binary
+- jetbrains.aqua
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.jcef
+- jetbrains.jcef.unpacked
+- jetbrains.jdk
+- jetbrains.jdk.debug
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+- jetbrains.writerside
+- linux-wallpaperengine
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.distroav
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-advanced-masks
+- obs-studio-plugins.obs-aitum-multistream
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-browser-transition
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-dir-watch-media
+- obs-studio-plugins.obs-dvd-screensaver
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-markdown
+- obs-studio-plugins.obs-media-controls
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-recursion-effect
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-rgb-levels
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-scene-as-transition
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-stroke-glow-shadow
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-vnc
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.pixel-art
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- obs-studio.debug
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- jetbrains.idea-community-src
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+- obs-studio-plugins.obs-color-monitor
+- obs-studio-plugins.obs-vertical-canvas
+
+  :white_check_mark: 72 packages built:
+
+- bolt-launcher
+- cef-binary
+- jetbrains.aqua
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-bin)
+- jetbrains.idea-ultimate
+- jetbrains.jcef
+- jetbrains.jcef.unpacked
+- jetbrains.jdk
+- jetbrains.jdk.debug
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+- jetbrains.writerside
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.distroav
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-advanced-masks
+- obs-studio-plugins.obs-aitum-multistream
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-browser-transition
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-dir-watch-media
+- obs-studio-plugins.obs-dvd-screensaver
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-markdown
+- obs-studio-plugins.obs-media-controls
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-recursion-effect
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-rgb-levels
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-scene-as-transition
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-stroke-glow-shadow
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-vnc
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.pixel-art
+- obs-studio-plugins.wlrobs
+- obs-studio.debug
