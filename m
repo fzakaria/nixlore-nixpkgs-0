@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qtile: enable gnome keyring by default
-Date: Thu, 06 Nov 2025 09:23:37 +0000
-Message-ID: <459081.r3427131766@nixpkgs.nixlore.dev>
-In-Reply-To: <459081@nixpkgs.nixlore.dev>
-References: <459081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/github-script/bot: fix scheduled bot with older artifacts
+Date: Thu, 06 Nov 2025 09:24:23 +0000
+Message-ID: <459083.merged.1762421063@nixpkgs.nixlore.dev>
+In-Reply-To: <459083@nixpkgs.nixlore.dev>
+References: <459083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459081#pullrequestreview-3427131766
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459083
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into release-25.05 as 3006680793df7fa8da0cc36d4ae70efb96c1ad68.
