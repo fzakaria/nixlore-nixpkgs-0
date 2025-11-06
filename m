@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.usort: 1.0.8 -> 1.1.0
-Date: Thu, 06 Nov 2025 17:09:41 +0000
-Message-ID: <459185.closed.1762448981@nixpkgs.nixlore.dev>
-In-Reply-To: <459185@nixpkgs.nixlore.dev>
-References: <459185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gvm-tools: 25.4.1 -> 25.4.2
+Date: Thu, 06 Nov 2025 17:10:16 +0000
+Message-ID: <459143.r3429449037@nixpkgs.nixlore.dev>
+In-Reply-To: <459143@nixpkgs.nixlore.dev>
+References: <459143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459143#pullrequestreview-3429449037
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
