@@ -1,26 +1,17 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/firefox-syncserver: Crashes with Access denied for user 'firefox-syncserver'@'localhost'
-Date: Thu, 06 Nov 2025 13:43:07 +0000
-Message-ID: <455602.c3497326152@nixpkgs.nixlore.dev>
-In-Reply-To: <455602@nixpkgs.nixlore.dev>
-References: <455602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatzone-desktop: 5.4.1 -> 5.5.0
+Date: Thu, 06 Nov 2025 15:56:50 +0000
+Message-ID: <456032.r3429015041@nixpkgs.nixlore.dev>
+In-Reply-To: <456032@nixpkgs.nixlore.dev>
+References: <456032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455602#issuecomment-3497326152
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456032#pullrequestreview-3429015041
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is definitely something wrong with the unix_socket configuration. I had to do this to fix the issue:
+Approved.
 
-```nix
-services.firefox-syncserver = {
-  settings = {
-    # Override database URLs to use Unix socket for authentication
-    # This allows the firefox-syncserver user to authenticate via unix_socket
-    syncstorage.database_url = "mysql://firefox-syncserver@localhost/firefox_syncserver?socket=%2Frun%2Fmysqld%2Fmysqld.sock";
-    tokenserver.database_url = "mysql://firefox-syncserver@localhost/firefox_syncserver?socket=%2Frun%2Fmysqld%2Fmysqld.sock";
-  };
-};
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
