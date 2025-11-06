@@ -1,51 +1,28 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-11-03 -> 0-unstable-2025-11-04
-Date: Thu, 06 Nov 2025 09:42:56 +0000
-Message-ID: <459086.c3496200450@nixpkgs.nixlore.dev>
-In-Reply-To: <459086@nixpkgs.nixlore.dev>
-References: <459086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esp-generate: 1.0.0 -> 1.0.1
+Date: Thu, 06 Nov 2025 09:43:02 +0000
+Message-ID: <459085.c3496201127@nixpkgs.nixlore.dev>
+In-Reply-To: <459085@nixpkgs.nixlore.dev>
+References: <459085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459086#issuecomment-3496200450
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459085#issuecomment-3496201127
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@hatch01 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hatch01 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 459086`
-Commit: [`3cf884d2bd454f15c7c1e6ecdff8c615a7b9631f`](https://github.com/NixOS/nixpkgs/commit/3cf884d2bd454f15c7c1e6ecdff8c615a7b9631f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3cf884d2bd454f15c7c1e6ecdff8c615a7b9631f..pull/459086/head))
-Merge: [`4de504bb573ee0b52fe893d23ca6b300a6e1911b`](https://github.com/NixOS/nixpkgs/commit/4de504bb573ee0b52fe893d23ca6b300a6e1911b)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19130546780
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- models-dev
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
