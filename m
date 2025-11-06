@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxyman: 3.2.0 -> 3.4.0
-Date: Thu, 06 Nov 2025 16:09:46 +0000
-Message-ID: <456183.merged.1762445386@nixpkgs.nixlore.dev>
-In-Reply-To: <456183@nixpkgs.nixlore.dev>
-References: <456183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcx: 2025.10.11 -> 2025.10.27
+Date: Thu, 06 Nov 2025 17:14:26 +0000
+Message-ID: <456168.r3429469498@nixpkgs.nixlore.dev>
+In-Reply-To: <456168@nixpkgs.nixlore.dev>
+References: <456168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456183
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456168#pullrequestreview-3429469498
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62b6119e6af7779d02230e566d3b62de45babc00.
+Approved.
+
+Reviewed-by: ImSapphire <ImSapphire@users.noreply.github.com>
