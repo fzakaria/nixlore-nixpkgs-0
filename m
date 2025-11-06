@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pike: 8.0.2030 -> 8.0.2038
-Date: Thu, 06 Nov 2025 06:55:20 +0000
-Message-ID: <459054.patch.ebd6ce4a6a42@nixpkgs.nixlore.dev>
-In-Reply-To: <459054@nixpkgs.nixlore.dev>
-References: <459054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipenv-poetry-migrate: fix test
+Date: Thu, 06 Nov 2025 06:59:44 +0000
+Message-ID: <458903.rc2497708781@nixpkgs.nixlore.dev>
+In-Reply-To: <458903.rc2496506913@nixpkgs.nixlore.dev>
+References: <458903@nixpkgs.nixlore.dev> <458903.rc2496506913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459054/commits/ebd6ce4a6a421b954ba2fe8fbe445c8e9bf0cd41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458903#discussion_r2497708781
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pike/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix b/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix
+> @@ -18,16 +18,18 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> -
+>    dependencies = with python3Packages; [
+>      setuptools # for pkg_resources
+>      tomlkit
+>      typer
+>    ];
+>  
+> +  # typer for Click >= 8.2 removed "mix_stderr", upstream pins to 8.1.8
 
-diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
-index f48aa2006b1f..6ca674f9a952 100644
---- a/pkgs/by-name/pi/pike/package.nix
-+++ b/pkgs/by-name/pi/pike/package.nix
-@@ -120,13 +120,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pike";
--  version = "8.0.2030";
-+  version = "8.0.2038";
- 
-   src = fetchFromGitHub {
-     owner = "pikelang";
-     repo = "Pike";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DFEmO4Au2qSw+/Jmbnl6XZtfvWwmv0uWzwgQn4dRtNw=";
-+    hash = "sha256-aaU9kSmdN/zMFTnqkp8renuMxTj1WwAQIudPy6ahm1M=";
-   };
- 
-   nativeBuildInputs = [
+> Otherwise when they finally fix it, the package will fail to build due to --replace-fail
+
+As it should, so we can fix it on update and remove the code. But I'm also just fine with disabling the test and re-enabling it after upstream updates 👍
