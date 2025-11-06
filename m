@@ -1,15 +1,33 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wechat: 4.1.4.12-31227 -> 4.1.4.15-31252 for darwin, 4.1.0.10 -> 4.1.0.13 for {aarch64,x86_64}-linux
-Date: Thu, 06 Nov 2025 02:45:33 +0000
-Message-ID: <459012.c3494609983@nixpkgs.nixlore.dev>
-In-Reply-To: <459012@nixpkgs.nixlore.dev>
-References: <459012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 10.11.5 -> 10.11.6
+Date: Thu, 06 Nov 2025 02:50:23 +0000
+Message-ID: <458759.c3494619824@nixpkgs.nixlore.dev>
+In-Reply-To: <458759@nixpkgs.nixlore.dev>
+References: <458759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459012#issuecomment-3494609983
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458759#issuecomment-3494619824
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there's also an update to the Linux version.  I'll add them.
+Mattermost tests work:
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458759`
+Commit: `5dda1f2714d506be454ff796a5a650459de72c46`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mattermost
+- mmctl
+
+/nix/store/24iv9n62bdcwz12zbhb73cx56hgzhpr2-vm-test-run-mattermost
+/nix/store/grrhh18nhx2hnw9l5v6x3bwj90r53wmh-mattermost-10.11.6
