@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.environs: 14.4.0 -> 14.5.0
-Date: Thu, 06 Nov 2025 21:34:02 +0000
-Message-ID: <458981.r3430652380@nixpkgs.nixlore.dev>
-In-Reply-To: <458981@nixpkgs.nixlore.dev>
-References: <458981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-ninja: 0.2.0.2-unstable-2025-08-07 -> 0.2.0.2-unstable-2025-11-01
+Date: Thu, 06 Nov 2025 21:34:29 +0000
+Message-ID: <459032.r3430654574@nixpkgs.nixlore.dev>
+In-Reply-To: <459032@nixpkgs.nixlore.dev>
+References: <459032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458981#pullrequestreview-3430652380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459032#pullrequestreview-3430654574
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
