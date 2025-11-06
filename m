@@ -1,80 +1,67 @@
-From: "jailedfish" <jailedfish@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnomeExtensions.gtk4-desktop-icons-ng-ding: cannot run apps without execute bit on .desktop
-Date: Thu, 06 Nov 2025 22:47:46 +0000
-Message-ID: <459293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gphotos-sync: drop
+Date: Thu, 06 Nov 2025 22:49:19 +0000
+Message-ID: <459294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459293
-X-GitHub-Login: jailedfish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459294
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+- https://github.com/NixOS/nixpkgs/issues/457852
 
-- Stable (25.05)
+> Sadly, I have taken the decision to archive the gphotos-sync project today.
+>
+> Google will be changing the authorization scopes for Google Photos on March 15th 2025 as described [here](https://developers.google.com/photos/support/updates#affected-scopes-methods). There is no way that a backup tool like gphotos-sync can operate under the new scopes.
+>
+> For a discussion on the impact see https://github.com/gilesknap/gphotos-sync/issues/511.
+>
+> You can still use the current version of the software until March but after that it will cease to operate. Over the last 9 years with the help of many contributors we have ironed out most of the bugs in this tool. Those few remaining issues outstanding, I'm afraid I don't have motivation to spend time on them when there are only a few months of operation left.
+>
+> Therefore, I'm giving notice early so that people may have a chance to make their last backup.
 
-### Describe the bug
+More information here: https://github.com/gilesknap/gphotos-sync-discussion/discussions/1
 
-I made symlink /run/current-system/sw/share/applications/somefile.desktop -> ~/Desktop/somefile.desktop
-When I double click to app it throws errors with permissions, which says make entry executable. But it cannot be made 'cause .desktop refers read-only to /nix/store.
+## Things done
 
-### Steps to reproduce
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-1. install package
-2. Enable extension
-3. ln -s /run/current-system/sw/share/applications/somefile.desktop -> ~/Desktop/somefile.desktop
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Expected behaviour
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Just work
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```sh
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.55, NixOS, 25.05 (Warbler), 25.05.811874.daf6dc47aa4b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - nixpkgs: `/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos`
-```
-
-### Notify maintainers
-
-@honnip
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/459293
+GitHub: https://github.com/NixOS/nixpkgs/pull/459294
+base-commit: 0519aea01c2b79551a1df25dcc5c28ca8ab8f20e
