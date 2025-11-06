@@ -1,89 +1,56 @@
-From: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Christ?= <dev@ntr.li>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] traccar: init integration test
-Date: Thu, 06 Nov 2025 21:35:08 +0000
-Message-ID: <459267.patch.ff0c18d4a86e@nixpkgs.nixlore.dev>
-In-Reply-To: <459267@nixpkgs.nixlore.dev>
-References: <459267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curv: fix build with cmake4
+Date: Thu, 06 Nov 2025 21:39:41 +0000
+Message-ID: <459268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459267/commits/ff0c18d4a86eb7c5ffbca5c98eba57ddc07b1d47
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459268
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/traccar.nix   | 51 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 nixos/tests/traccar.nix
+- https://github.com/NixOS/nixpkgs/issues/457852
+- https://github.com/NixOS/nixpkgs/issues/445447
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7ef0a3a4a368..de6bd2654a4c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1531,6 +1531,7 @@ in
-   tor = runTest ./tor.nix;
-   tpm-ek = handleTest ./tpm-ek { };
-   tpm2 = runTest ./tpm2.nix;
-+  traccar = runTest ./traccar.nix;
-   # tracee requires bpf
-   tracee = handleTestOn [ "x86_64-linux" ] ./tracee.nix { };
-   traefik = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./traefik.nix;
-diff --git a/nixos/tests/traccar.nix b/nixos/tests/traccar.nix
-new file mode 100644
-index 000000000000..73b0c637e620
---- /dev/null
-+++ b/nixos/tests/traccar.nix
-@@ -0,0 +1,51 @@
-+{
-+  pkgs,
-+  lib,
-+  ...
-+}:
-+{
-+  name = "traccar";
-+  meta = {
-+    maintainers = with lib.maintainers; [ frederictobiasc ];
-+  };
-+  nodes.machine = {
-+    services.traccar = {
-+      enable = true;
-+      settings.mail.smtp.host = "$SMTP_HOST";
-+      environmentFile = pkgs.writeText "traccar.env" ''
-+        SMTP_HOST=smtp.example.com
-+      '';
-+    };
-+  };
-+  testScript = ''
-+    machine.wait_for_unit("traccar.service")
-+
-+    # Check that environment variables were substituted
-+    t.assertIn("smtp.example.com", machine.succeed("cat /var/lib/traccar/config.xml"), "environment substitution failed")
-+
-+    machine.wait_for_open_port(8082)
-+
-+    # Check that we get the traccar login page
-+    t.assertIn("Traccar", machine.wait_until_succeeds("curl -sf http://localhost:8082/"), "Traccar frontend seems unreachable")
-+
-+    # Register the first admin user
-+    register_data = """
-+    {
-+        "email": "admin@example.com",
-+        "name": "admin",
-+        "password": "admin123"
-+    }
-+    """
-+
-+    t.assertIn(
-+      "\"administrator\":true",
-+      machine.succeed(
-+        "curl -s -X POST "
-+        "-H 'Content-Type: application/json' "
-+        f"-d '{register_data}' "
-+        "http://localhost:8082/api/users"
-+      ),
-+      "Unexpected registration response"
-+    )
-+  '';
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459268
+base-commit: 56438368057101741e18120e8242c0eade9c9774
