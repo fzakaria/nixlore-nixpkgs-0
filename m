@@ -1,58 +1,54 @@
 From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ayugram-desktop: 5.16.3 -> 6.2.4
-Date: Thu, 06 Nov 2025 07:39:09 +0000
-Message-ID: <459064.patch.c209b9bf5ea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] _64gram: 1.1.83 -> 1.1.84
+Date: Thu, 06 Nov 2025 07:39:10 +0000
+Message-ID: <459064.patch.31decb5c5357@nixpkgs.nixlore.dev>
 In-Reply-To: <459064@nixpkgs.nixlore.dev>
 References: <459064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459064/commits/c209b9bf5ea74f585b38515879d7f2c42aae6082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459064/commits/31decb5c53578a7227417d027b6f6851f867dfbb
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ay/ayugram-desktop/package.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ pkgs/by-name/_6/_64gram/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
-index 57fa92699d2e..1a10f8224352 100644
---- a/pkgs/by-name/ay/ayugram-desktop/package.nix
-+++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
+diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
+index 4f1b81d0463b..4788f5b14e25 100644
+--- a/pkgs/by-name/_6/_64gram/package.nix
++++ b/pkgs/by-name/_6/_64gram/package.nix
 @@ -1,6 +1,5 @@
  {
    lib,
--  fetchpatch2,
+-  stdenv,
    fetchFromGitHub,
-   nix-update-script,
    telegram-desktop,
-@@ -13,25 +12,16 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "ayugram-desktop-unwrapped";
--      version = "5.16.3";
-+      version = "6.2.4";
+   alsa-lib,
+@@ -15,13 +14,13 @@ telegram-desktop.override {
+   inherit withWebkit;
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
+     pname = "64gram-unwrapped";
+-    version = "1.1.83";
++    version = "1.1.84";
  
-       src = fetchFromGitHub {
-         owner = "AyuGram";
-         repo = "AyuGramDesktop";
--        rev = "aafdac6da465e6498e39e1b55566fc8fe2402843";
--        hash = "sha256-GNFkGw/CxtbeoEMBjExNudBcKFwlfXee5VVnXa4wGko=";
-+        tag = "v${finalAttrs.version}";
-+        hash = "sha256-bFGk8lqPlNlaxbrulYe0+8ayj33frctruce3/TZ+W2c=";
-         fetchSubmodules = true;
-       };
+     src = fetchFromGitHub {
+       owner = "TDesktop-x64";
+       repo = "tdesktop";
+       tag = "v${version}";
+-      hash = "sha256-gx+JKmf0bVgVCoIsI6dyAL9aELJm9oJD68cEBjfkI+A=";
++      hash = "sha256-CtDCrgKZpaTdR+Eh9H1uq7EmO0SFIgHKlW/zeeWBaCM=";
+       fetchSubmodules = true;
+     };
  
--      # fix build failure with Qt 6.10
--      patches = fetchpatch2 {
--        name = "fix-build-with-qt-610.patch";
--        url = "https://github.com/desktop-app/cmake_helpers/commit/682f1b57.patch";
--        hash = "sha256-DHwgxAEFc1byQkVvrPwyctQKvUsK/KQ/cnzRv6PQuTM=";
--        stripLen = 1;
--        extraPrefix = "cmake/";
--      };
--
-       passthru.updateScript = nix-update-script { };
- 
-       meta = previousAttrs.meta // {
+@@ -43,7 +42,7 @@ telegram-desktop.override {
+       homepage = "https://github.com/TDesktop-x64/tdesktop";
+       changelog = "https://github.com/TDesktop-x64/tdesktop/releases/tag/v${version}";
+       maintainers = with lib.maintainers; [ clot27 ];
+-      mainProgram = if stdenv.hostPlatform.isLinux then "telegram-desktop" else "Telegram";
++      mainProgram = "Telegram";
+     };
+   });
+ }
