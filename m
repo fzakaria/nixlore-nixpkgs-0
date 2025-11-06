@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torchio: 0.20.23 -> 0.21.0
-Date: Thu, 06 Nov 2025 03:59:31 +0000
-Message-ID: <459025.patch.002065db7965@nixpkgs.nixlore.dev>
-In-Reply-To: <459025@nixpkgs.nixlore.dev>
-References: <459025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] marshmallow: fix build on i686-linux
+Date: Thu, 06 Nov 2025 04:01:05 +0000
+Message-ID: <458939.merged.1762401665@nixpkgs.nixlore.dev>
+In-Reply-To: <458939@nixpkgs.nixlore.dev>
+References: <458939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459025/commits/002065db7965f66be1c7fa61101ac0ee3553cd9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458939
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/torchio/default.nix b/pkgs/development/python-modules/torchio/default.nix
-index fd08e25f76a1..8411f4438727 100644
---- a/pkgs/development/python-modules/torchio/default.nix
-+++ b/pkgs/development/python-modules/torchio/default.nix
-@@ -35,14 +35,14 @@
- 
- buildPythonPackage rec {
-   pname = "torchio";
--  version = "0.20.23";
-+  version = "0.21.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TorchIO-project";
-     repo = "torchio";
-     tag = "v${version}";
--    hash = "sha256-OSqXV8aINqi7MstUy4RfIWLH4NxJB+r1tdzMrSgo7pg=";
-+    hash = "sha256-y3p5LdBC/O82GVroA5B0PNC5qRwVjNbiNroJrV1iU/A=";
-   };
- 
-   build-system = [
+Merged into release-25.05 as e611f5058cc53d87280de89d4fea048918baa8e1.
