@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pystiebeleltron: 0.2.4 -> 0.2.5
-Date: Thu, 06 Nov 2025 21:03:37 +0000
-Message-ID: <458961.r3430551871@nixpkgs.nixlore.dev>
-In-Reply-To: <458961@nixpkgs.nixlore.dev>
-References: <458961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nspr: 4.37 -> 4.38
+Date: Thu, 06 Nov 2025 21:03:43 +0000
+Message-ID: <458805.r3430552500@nixpkgs.nixlore.dev>
+In-Reply-To: <458805@nixpkgs.nixlore.dev>
+References: <458805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458961#pullrequestreview-3430551871
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458805#pullrequestreview-3430552500
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
