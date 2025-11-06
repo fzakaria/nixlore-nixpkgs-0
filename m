@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: 3.2.20-2025-10-23 -> 3.2.21-2025-11-05
-Date: Thu, 06 Nov 2025 12:17:00 +0000
-Message-ID: <458827.c3496975733@nixpkgs.nixlore.dev>
-In-Reply-To: <458827@nixpkgs.nixlore.dev>
-References: <458827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.radish-bdd: 0.18.2 -> 0.18.3
+Date: Thu, 06 Nov 2025 12:25:42 +0000
+Message-ID: <459055.c3497022110@nixpkgs.nixlore.dev>
+In-Reply-To: <459055@nixpkgs.nixlore.dev>
+References: <459055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458827#issuecomment-3496975733
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459055#issuecomment-3497022110
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #459129
+You can run https://github.com/Mic92/nixpkgs-review yourself to see these build failures. You can also check whether these things already fail on master or not.
