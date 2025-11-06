@@ -1,28 +1,27 @@
-From: "aionescu" <aionescu@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libfprint-2-tod1-broadcom: 5.12.018 -> 5.15.285-5.15.010.0; libfprint-2-tod1-broadcom-cv3plus: init at 6.3.299-6.3.040.0
-Date: Thu, 06 Nov 2025 23:26:57 +0000
-Message-ID: <457679.c3499819408@nixpkgs.nixlore.dev>
-In-Reply-To: <457679@nixpkgs.nixlore.dev>
-References: <457679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.bloodyad: 2.1.21 -> 2.5.0 (includes fixes to dependencies)
+Date: Thu, 06 Nov 2025 23:31:23 +0000
+Message-ID: <457902.rc2501209557@nixpkgs.nixlore.dev>
+In-Reply-To: <457902.rc2501065087@nixpkgs.nixlore.dev>
+References: <457902@nixpkgs.nixlore.dev> <457902.rc2501065087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457679#issuecomment-3499819408
-X-GitHub-Login: aionescu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457902#discussion_r2501209557
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/badldap/default.nix b/pkgs/development/python-modules/badldap/default.nix
+> @@ -16,24 +16,24 @@
+> [...]
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "CravateRouge";
+> -    repo = "msldap-bAD";
+> -    tag = version;
+> +    repo = "badldap";
+> +    rev = version;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 457679`
-Commit: `30ee69b7354d748a4a46637b76cf0a6d820b4407`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- libfprint-2-tod1-broadcom
-- libfprint-2-tod1-broadcom-cv3plus
+Hold up, I need to check something
