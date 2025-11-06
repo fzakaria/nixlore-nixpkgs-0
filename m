@@ -1,17 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatsby-cli: migrate from nodePackages
-Date: Thu, 06 Nov 2025 01:18:03 +0000
-Message-ID: <458847.c3494371732@nixpkgs.nixlore.dev>
-In-Reply-To: <458847@nixpkgs.nixlore.dev>
-References: <458847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: add versionCheckHook
+Date: Thu, 06 Nov 2025 01:19:43 +0000
+Message-ID: <458726.merged.1762391983@nixpkgs.nixlore.dev>
+In-Reply-To: <458726@nixpkgs.nixlore.dev>
+References: <458726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458847#issuecomment-3494371732
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Merge conflict again
-
-fixed.
+Merged into master as 08a47234e66af2a6a87f8bc1e775189fb7b38ea7.
