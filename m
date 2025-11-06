@@ -1,33 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mzonski" <mzonski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.volkovlabs-form-panel: 6.2.0 -> 6.3.1
-Date: Thu, 06 Nov 2025 16:41:51 +0000
-Message-ID: <459204.patch.7e9d21f2ac18@nixpkgs.nixlore.dev>
-In-Reply-To: <459204@nixpkgs.nixlore.dev>
-References: <459204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coolercontrol: 3.0.1 -> 3.0.2
+Date: Thu, 06 Nov 2025 16:43:20 +0000
+Message-ID: <459205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459204/commits/7e9d21f2ac18d37b670468b6c94ae6fa24f7d96e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459205
+X-GitHub-Login: mzonski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/volkovlabs-form-panel/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
+This PR bumps the `coolercontrol` package from version `3.0.1` to `3.0.2`
+The changes included are significant for modern NVIDIA GPU owners.
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-form-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-form-panel/default.nix
-index 0e684bba8b5d..e514350b0431 100644
---- a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-form-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-form-panel/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "volkovlabs-form-panel";
--  version = "6.2.0";
--  zipHash = "sha256-o7P2hQBHsSd9qZh1QMlzkJtwo8ug+3E0aEofJf1wukk=";
-+  version = "6.3.1";
-+  zipHash = "sha256-HuzhTWey/6xLu6GPXGnN4/D3rs7yJ2sPGzO8PPuZmNA=";
-   meta = with lib; {
-     description = "Plugin that allows inserting and updating application data, as well as modifying configuration directly from your Grafana dashboard";
-     license = licenses.asl20;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459205
+base-commit: bb758557078af2b9c0c5b630bc3b8f3ce72e4900
