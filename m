@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crush: 0.13.5 -> 0.17.0
-Date: Thu, 06 Nov 2025 03:22:56 +0000
-Message-ID: <459017.patch.dd593173b447@nixpkgs.nixlore.dev>
-In-Reply-To: <459017@nixpkgs.nixlore.dev>
-References: <459017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.34.0 -> 0.35.0
+Date: Thu, 06 Nov 2025 03:26:02 +0000
+Message-ID: <459016.c3494715684@nixpkgs.nixlore.dev>
+In-Reply-To: <459016@nixpkgs.nixlore.dev>
+References: <459016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459017/commits/dd593173b447246583e0a04a06652b87675b8bc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459016#issuecomment-3494715684
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crush/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
-index 61bf85bc841f..47c4454a5875 100644
---- a/pkgs/by-name/cr/crush/package.nix
-+++ b/pkgs/by-name/cr/crush/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "crush";
--  version = "0.13.5";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "crush";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MKX26HptDwlwWvmP+9FDlFJzly5xKA0mNVsbeHi1zhg=";
-+    hash = "sha256-4jxsFbFsQtF/w6rrjEkkcxWOS1mSAvjD5K8AMeTEebI=";
-   };
- 
--  vendorHash = "sha256-OiNmZKg+NN7Aoeao8L72Dvgz0moeaZGQ7KVJdvuWagY=";
-+  vendorHash = "sha256-0Nd1yIzCVAIOITIVweqKrjzyjgp1WAhfVVnVV7OLTY4=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459016`
+Commit: `0cc5e16a2dda10dc4b1f6bbd516fe35765202944`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jujutsu
+- lazyjj
