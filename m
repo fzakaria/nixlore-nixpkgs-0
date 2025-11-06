@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harper: 0.70.0 -> 0.71.0
-Date: Thu, 06 Nov 2025 16:30:04 +0000
-Message-ID: <459197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harper: 0.70.0 -> 0.71.0
+Date: Thu, 06 Nov 2025 16:30:05 +0000
+Message-ID: <459197.patch.bd04ef83ceba@nixpkgs.nixlore.dev>
+In-Reply-To: <459197@nixpkgs.nixlore.dev>
+References: <459197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459197/commits/bd04ef83ceba92e1d51dc797b9bdfff035f219db
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Automattic/harper/releases/tag/v0.71.0
 Diff: https://github.com/Automattic/harper/compare/v0.70.0...v0.71.0
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../vscode/extensions/elijah-potter.harper/default.nix      | 2 +-
+ pkgs/by-name/ha/harper/package.nix                          | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459197
-base-commit: 2f405ce55ceef4df050832c4119778380f9bab1b
+diff --git a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
+index 2cc632eb5b82..171d6038515f 100644
+--- a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
+@@ -13,7 +13,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     name = "harper";
+     publisher = "elijah-potter";
+     version = harper.version;
+-    hash = "sha256-KyN3WXJIZVgMe4zoxI6ijmltDLLvHOeYbuxLAYX+x0k=";
++    hash = "sha256-ldXQKAJX8YQVjtGjKRom14fNuA6ZwDwpPusbjS+4G+I=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
+index 1df595fa96ba..3b0158abbb20 100644
+--- a/pkgs/by-name/ha/harper/package.nix
++++ b/pkgs/by-name/ha/harper/package.nix
+@@ -7,18 +7,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "harper";
+-  version = "0.70.0";
++  version = "0.71.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Automattic";
+     repo = "harper";
+     rev = "v${version}";
+-    hash = "sha256-ksSr2styk0uDEOGrxAVRqW549oaGdzahejaJ5paYNf0=";
++    hash = "sha256-Hf086Ub0nVGET4qELDMddOErGAhK8B6ohbI5JhnU6z8=";
+   };
+ 
+   buildAndTestSubdir = "harper-ls";
+ 
+-  cargoHash = "sha256-w4nwOzKV3yshvLzMeJyv32ihFv5yE+r7gNOF01zTYrU=";
++  cargoHash = "sha256-hS8fLWD3OTfEAa+4saeB9pK3zS/EQSnoQSUGIkVWocw=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
