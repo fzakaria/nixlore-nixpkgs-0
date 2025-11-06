@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isle-portable: 0-unstable-2025-10-18 -> 0-unstable-2025-11-03
-Date: Thu, 06 Nov 2025 20:48:25 +0000
-Message-ID: <458534.merged.1762462105@nixpkgs.nixlore.dev>
-In-Reply-To: <458534@nixpkgs.nixlore.dev>
-References: <458534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/top-level/impure*: use XDG_CONFIG_HOME instead of ~/.config
+Date: Thu, 06 Nov 2025 20:55:47 +0000
+Message-ID: <458378.c3499359955@nixpkgs.nixlore.dev>
+In-Reply-To: <458378@nixpkgs.nixlore.dev>
+References: <458378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458534
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458378#issuecomment-3499359955
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baa5f9ee583fd5bb669dd6f0a0059eefb640f008.
+(drafting, cuz i want to edit the docs too)
