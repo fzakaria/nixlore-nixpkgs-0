@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pylance: 0.38.3 -> 0.39.0
-Date: Thu, 06 Nov 2025 23:30:11 +0000
-Message-ID: <458393.merged.1762471811@nixpkgs.nixlore.dev>
-In-Reply-To: <458393@nixpkgs.nixlore.dev>
-References: <458393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] signal-desktop-bin: 7.71.0 -> 7.77.1
+Date: Thu, 06 Nov 2025 23:42:48 +0000
+Message-ID: <458069.c3499861341@nixpkgs.nixlore.dev>
+In-Reply-To: <458069@nixpkgs.nixlore.dev>
+References: <458069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458393
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458069#issuecomment-3499861341
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0425493fb11371c144053fda11db3d740a4775b6.
+@NixOS/nixpkgs-merge-bot merge
