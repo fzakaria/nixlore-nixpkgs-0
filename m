@@ -1,26 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] nodePackages.coc-*: migrate from nodePackages
-Date: Thu, 06 Nov 2025 19:18:04 +0000
-Message-ID: <458970.r3430101250@nixpkgs.nixlore.dev>
-In-Reply-To: <458970@nixpkgs.nixlore.dev>
-References: <458970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] actionlint: 1.7.7 -> 1.7.8
+Date: Thu, 06 Nov 2025 19:49:54 +0000
+Message-ID: <458950.c3499136461@nixpkgs.nixlore.dev>
+In-Reply-To: <458950@nixpkgs.nixlore.dev>
+References: <458950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970#pullrequestreview-3430101250
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458950#issuecomment-3499136461
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It would be nice if this gets merged, since this is required to accept the recently introduced `macos-15-intel` runner.
 
-Got a hash mismatch, otherwise, other wise the changes are good to merge.
+## `nixpkgs-review` result
 
-```
-error: build of '/nix/store/110qv4xf5ldbr6nd2wbskvfj4imhx441-coc-jest-1.1.5-unstable-2025-04-19-npm-deps.drv' on 'ssh://builder@hetzner' failed: hash mismatch in fixed-o…
-           likely URL: (unknown)
-            specified: sha256-15NbuJ5GZPhsnWz94we3O+6Bv565RAVrRdqk0edK2Aw=
-                  got: sha256-4X6lmblZnAF+4ZmrWYwfigO90Ah7I+B4tbMpFrguxMU=
-        expected path: /nix/store/z6znfb4vd0336rkj38w301x47ssq523b-coc-jest-1.1.5-unstable-2025-04-19-npm-deps
-             got path: /nix/store/80qvpvg5d5c17liaq0m8a5fh4bja5ail-coc-jest-1.1.5-unstable-2025-04-19-npm-deps
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458950`
+Commit: `58315ede7a07db9cbca28ca74134c7c9be501ed4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- actionlint
