@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] changedetection-io: 0.49.4 -> 0.50.14
-Date: Thu, 06 Nov 2025 00:41:12 +0000
-Message-ID: <445661.c3494282775@nixpkgs.nixlore.dev>
-In-Reply-To: <445661@nixpkgs.nixlore.dev>
-References: <445661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kronosnet: 1.31 -> 1.32
+Date: Thu, 06 Nov 2025 15:44:46 +0000
+Message-ID: <445974.r3428937432@nixpkgs.nixlore.dev>
+In-Reply-To: <445974@nixpkgs.nixlore.dev>
+References: <445974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445661#issuecomment-3494282775
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445974#pullrequestreview-3428937432
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6039
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
