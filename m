@@ -1,12 +1,12 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mieru: 3.20.1 -> 3.21.0
-Date: Thu, 06 Nov 2025 16:03:08 +0000
-Message-ID: <452788.r3429056684@nixpkgs.nixlore.dev>
-In-Reply-To: <452788@nixpkgs.nixlore.dev>
-References: <452788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] garnet: 1.0.84 -> 1.0.86
+Date: Thu, 06 Nov 2025 16:03:11 +0000
+Message-ID: <452825.r3429057008@nixpkgs.nixlore.dev>
+In-Reply-To: <452825@nixpkgs.nixlore.dev>
+References: <452825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452788#pullrequestreview-3429056684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452825#pullrequestreview-3429057008
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
