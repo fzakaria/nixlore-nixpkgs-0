@@ -1,43 +1,83 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gswatcher: 1.7.2 -> 1.7.3
-Date: Thu, 06 Nov 2025 23:25:17 +0000
-Message-ID: <459287.r3430959374@nixpkgs.nixlore.dev>
-In-Reply-To: <459287@nixpkgs.nixlore.dev>
-References: <459287@nixpkgs.nixlore.dev>
+Subject: nixos/gnome: Ordering Cycle
+Date: Thu, 06 Nov 2025 23:33:56 +0000
+Message-ID: <459304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459287#pullrequestreview-3430959374
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459304
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
 
-Working as expected (x86_64)
+Gnome doesn't start due to a systemd ordering cycle
 
-## `nixpkgs-review` result for [#459287](https://github.com/NixOS/nixpkgs/pull/459287)
+### Steps to reproduce
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+On current staging-next ( b24205e0ee5978b9df5bbddcc6cc9518b3cc3edb ) https://github.com/NixOS/nixpkgs/pull/457894
 
-Command: `nixpkgs-review pr 459287`
-Commit: [`e2e6826bed8705c78fe96370a0b4bb978451a10a`](https://github.com/NixOS/nixpkgs/commit/e2e6826bed8705c78fe96370a0b4bb978451a10a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e2e6826bed8705c78fe96370a0b4bb978451a10a..pull/459287/head))
-Merge: [`ce4bec5c377276855f7b4e5c19b1d6ca8e0a5963`](https://github.com/NixOS/nixpkgs/commit/ce4bec5c377276855f7b4e5c19b1d6ca8e0a5963)
+And a GNOME based NixOS system
 
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/19152883817
+### Expected behaviour
+
+Startup GDM / Graphical-Session
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+187:Nov 06 17:22:02 fabian-desktop systemd[1778]: org.gnome.SettingsDaemon.Smartcard.target: Job gnome-initial-setup-first-login.service/start deleted to break ordering cycle starting with org.gnome.SettingsDaemon.Smartcard.target/verify-active
+188:Nov 06 17:22:02 fabian-desktop systemd[1778]: org.gnome.SettingsDaemon.Smartcard.target: Found ordering cycle: gnome-session-initialized.target/start after gnome-session-manager.target/start after gnome-session-manager@gnome-login.service/start after gnome-session-pre.target/start after graphical-session-pre.target/start after gnome-initial-setup-first-login.service/start after gnome-session.target/verify-active after org.gnome.SettingsDaemon.Smartcard.target/verify-active - after gnome-session-initialized.target
+189:Nov 06 17:22:02 fabian-desktop systemd[1778]: org.gnome.SettingsDaemon.Smartcard.target: Job org.gnome.Shell@wayland.service/start deleted to break ordering cycle starting with org.gnome.SettingsDaemon.Smartcard.target/verify-active
+190:Nov 06 17:22:02 fabian-desktop systemd[1778]: org.gnome.SettingsDaemon.Smartcard.target: Found ordering cycle: gnome-session-initialized.target/start after org.gnome.Shell@wayland.service/start after gnome-session-manager.target/start after gnome-session-manager@gnome-login.service/start after gnome-session-pre.target/start after graphical-session-pre.target/start after gnome-initial-setup-first-login.service/start after gnome-session.target/verify-active after org.gnome.SettingsDaemon.Smartcard.target/verify-active - after gnome-session-initialized.target
+191:Nov 06 17:22:02 fabian-desktop systemd[1778]: gnome-session.target: Job org.gnome.SettingsDaemon.Keyboard.target/verify-active deleted to break ordering cycle starting with gnome-session.target/verify-active
+192:Nov 06 17:22:02 fabian-desktop systemd[1778]: gnome-session.target: Found ordering cycle: org.gnome.SettingsDaemon.Keyboard.target/verify-active after org.gnome.SettingsDaemon.Keyboard.service/start after gnome-session-initialized.target/start after org.gnome.Shell@wayland.service/start after gnome-session-manager.target/start after gnome-session-manager@gnome-login.service/start after gnome-session-pre.target/start after graphical-session-pre.target/start after gnome-initial-setup-first-login.service/start after gnome-session.target/verify-active - after org.gnome.SettingsDaemon.Keyboard.target
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+Caveat: not the generation I attempted to boot into
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.7, NixOS, 25.11 (Xantusia), 25.11.20251104.f646317`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/xzaymmhb7wqmyxa0b2a4ribkbgx5gimk-source`
+```
+
+### Notify maintainers
+
+@NixOS/gnome 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- gswatcher
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gswatcher
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/issues/459304
