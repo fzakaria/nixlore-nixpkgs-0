@@ -1,55 +1,71 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "Spencer Heywood" <github@heywoodlh.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pqcscan: init 0.7.0-dev
-Date: Thu, 06 Nov 2025 23:55:06 +0000
-Message-ID: <459310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pqcscan: init 0.7.0-dev
+Date: Thu, 06 Nov 2025 23:55:07 +0000
+Message-ID: <459310.patch.a34630ce7f9a@nixpkgs.nixlore.dev>
+In-Reply-To: <459310@nixpkgs.nixlore.dev>
+References: <459310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459310/commits/a34630ce7f9a7dd91514c5ef543f0ea31731a7b6
 X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds pqcscan
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pq/pqcscan/package.nix | 46 +++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/pq/pqcscan/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459310
-base-commit: 3e65de108397379b4ae570aa6c988395013570d5
+diff --git a/pkgs/by-name/pq/pqcscan/package.nix b/pkgs/by-name/pq/pqcscan/package.nix
+new file mode 100644
+index 000000000000..535bd953f574
+--- /dev/null
++++ b/pkgs/by-name/pq/pqcscan/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  makeWrapper,
++  runCommand,
++  pqcscan,
++  jq,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "pqcscan";
++  version = "0.7.0-dev";
++
++  src = fetchFromGitHub {
++    owner = "anvilsecure";
++    repo = "pqcscan";
++    rev = "7f30a649e31124f9cc2d746c25c26aec47d47b91"; # Oct 2025
++    hash = "sha256-u6zvEPW4g0Pug0McNEOjr5LHG1VeSo9VBOtkV+ZN9JA=";
++  };
++
++  cargoHash = "sha256-Itx1+ekxNBra5DB4H3qqLu4R5dgE5UsAMaWX2oTXIAM=";
++
++  passthru = {
++    tests.simple = runCommand "${finalAttrs.pname}-test" { } ''
++      mkdir -p $out
++      # does not require a server to be running to create json
++      ${pqcscan}/bin/pqcscan ssh-scan -t "169.254.0.1:22" -o $out/result.json
++      if ${jq}/bin/jq -e '.results' -r $out/result.json &> /dev/null
++      then
++        echo "Test succeeded"
++      else
++        echo "Test failed"
++        exit 1
++      fi
++    '';
++  };
++
++  meta = with lib; {
++    description = "Post-Quantum Cryptography Scanner";
++    homepage = "https://github.com/anvilsecure/pqcscan";
++    license = licenses.bsd2;
++    maintainers = [ maintainers.heywoodlh ];
++    mainProgram = "pqcscan";
++  };
++})
