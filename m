@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyroscope: 1.13.4 -> 1.17.1
-Date: Thu, 06 Nov 2025 09:36:51 +0000
-Message-ID: <459046.c3496172331@nixpkgs.nixlore.dev>
-In-Reply-To: <459046@nixpkgs.nixlore.dev>
-References: <459046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress-packages: DF 52.05 -> DF 53.02
+Date: Thu, 06 Nov 2025 09:38:04 +0000
+Message-ID: <459036.merged.1762421884@nixpkgs.nixlore.dev>
+In-Reply-To: <459036@nixpkgs.nixlore.dev>
+References: <459036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459046#issuecomment-3496172331
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459036
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@curranosaurus it looks like you are not part of the @NixOS/nixpkgs-maintainers team, you likely missed the invite when you became maintainer / the team was created. This means you can't be requested for review properly. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for how to do that.
+Merged into master as 9e61eb5cf50c3d7270790180976db42f8c9ed990.
