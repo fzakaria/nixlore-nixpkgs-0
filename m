@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1481 -> 3.0.1482
-Date: Thu, 06 Nov 2025 08:30:28 +0000
-Message-ID: <458910.merged.1762417828@nixpkgs.nixlore.dev>
-In-Reply-To: <458910@nixpkgs.nixlore.dev>
-References: <458910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.25.1 -> 0.25.2
+Date: Thu, 06 Nov 2025 08:30:47 +0000
+Message-ID: <458876.r3426882419@nixpkgs.nixlore.dev>
+In-Reply-To: <458876@nixpkgs.nixlore.dev>
+References: <458876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458910
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458876#pullrequestreview-3426882419
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae465625a5c37c1741ec8f35953a83f99bc197af.
+Approved.
+
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
