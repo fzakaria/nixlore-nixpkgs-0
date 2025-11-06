@@ -1,31 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.1.1 -> 0.1.4
-Date: Thu, 06 Nov 2025 21:03:37 +0000
-Message-ID: <459249.c3499385141@nixpkgs.nixlore.dev>
-In-Reply-To: <459249@nixpkgs.nixlore.dev>
-References: <459249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 142.0.7444.59 -> 142.0.7444.134
+Date: Thu, 06 Nov 2025 21:03:56 +0000
+Message-ID: <459181.r3430553316@nixpkgs.nixlore.dev>
+In-Reply-To: <459181@nixpkgs.nixlore.dev>
+References: <459181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459249#issuecomment-3499385141
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459181#pullrequestreview-3430553316
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taranarmo wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: taranarmo is a maintainer of all touched packages.
+~~~shellSession
+$ nix-build -A nixosTests.chromium
+/nix/store/qfism78fgni3l5p95h7hdv67dzpzr9gl-vm-test-run-chromium-stable
+~~~
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+## `nixpkgs-review` result
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459181`
+Commit: `988c42dc90bf07c3653d8db8659d6aeae3b0813d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 25 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli (nodePackages.fast-cli)
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- nodePackages_latest.fast-cli
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
