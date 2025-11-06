@@ -1,36 +1,57 @@
-From: "Cody Allen" <cody@brainf.art>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/crowdsec-firewall-bouncer: add CAP_NET_RAW if needed
-Date: Thu, 06 Nov 2025 16:15:29 +0000
-Message-ID: <459188.patch.fbf15de51b4e@nixpkgs.nixlore.dev>
-In-Reply-To: <459188@nixpkgs.nixlore.dev>
-References: <459188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.iamdata: 0.1.202511051 -> 0.1.202511061
+Date: Thu, 06 Nov 2025 16:15:54 +0000
+Message-ID: <459189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459188/commits/fbf15de51b4e030b784c456e9f4ebfadb5a25b47
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459189
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the `CAP_NET_RAW` capibility, the Crowdsec firewall bouncer
-worked for nftables but not for iptables or ipset. For iptables or ipset
-we now add the `CAP_NET_RAW` capability so it can open the socket to
-ipset.
----
- nixos/modules/services/security/crowdsec-firewall-bouncer.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202511051...v0.1.202511061
 
-diff --git a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
-index 5091ba4156a4..aae9c9683e6e 100644
---- a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
-+++ b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
-@@ -371,7 +371,8 @@ in
-               AmbientCapabilities = [
-                 # Needed to be able to manipulate the rulesets
-                 "CAP_NET_ADMIN"
--              ];
-+              ]
-+              ++ lib.optional ((cfg.settings.mode == "iptables") || (cfg.settings.mode == "ipset")) "CAP_NET_RAW";
-               CapabilityBoundingSet = AmbientCapabilities;
-               SystemCallFilter = [
-                 "@system-service"
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202511061
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459189
+base-commit: 079c98f3df3584905f858c88d63c382ffdf7995b
