@@ -1,33 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PadowYT2" <PadowYT2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_thanos:_0.39.2_=E2=86=92_0.40.1?=
-Date: Thu, 06 Nov 2025 13:04:06 +0000
-Message-ID: <456444.c3497175484@nixpkgs.nixlore.dev>
-In-Reply-To: <456444@nixpkgs.nixlore.dev>
-References: <456444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
+Date: Thu, 06 Nov 2025 13:42:27 +0000
+Message-ID: <456521.c3497323389@nixpkgs.nixlore.dev>
+In-Reply-To: <456521@nixpkgs.nixlore.dev>
+References: <456521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456444#issuecomment-3497175484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#issuecomment-3497323389
+X-GitHub-Login: PadowYT2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpds wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: jpds is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - anthonyroussel
-> - basvandijk
+Command: `nixpkgs-review pr 456521`
+Commit: `c092c6e553d611036b7d1d50794271de690d8056`
 
-:x: Pull Request could not be merged (#305350)
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- pterodactyl-panel
+- pterodactyl-wings
