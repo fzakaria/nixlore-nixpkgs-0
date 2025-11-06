@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/64] home-assistant: 2025.10.4 -> 2025.11.0
-Date: Thu, 06 Nov 2025 02:49:42 +0000
-Message-ID: <457380.c3494618171@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 03:02:55 +0000
+Message-ID: <457380.c3494645254@nixpkgs.nixlore.dev>
 In-Reply-To: <457380@nixpkgs.nixlore.dev>
 References: <457380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380#issuecomment-3494618171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380#issuecomment-3494645254
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 457380 --additional-package home-assistant.passthru.tests`
-Commit: `13fcf00cad569741297a62fea243dcd0d3d9353f`
+Commit: `aa3f444fd21ff45d2a14014e08c6fbd1bbeb70eb`
 
 ---
 ### `x86_64-linux`
@@ -32,7 +32,7 @@ Commit: `13fcf00cad569741297a62fea243dcd0d3d9353f`
 - nixos-install-tools
 - tests.nixos-functions.nixos-test
 
-  :white_check_mark: 1187 packages built:
+  :white_check_mark: 1216 packages built:
 
 - hassil (python313Packages.hassil)
 - hassil.dist (python313Packages.hassil.dist)
@@ -1050,18 +1050,31 @@ Commit: `13fcf00cad569741297a62fea243dcd0d3d9353f`
 - home-assistant-component-tests.zone (home-assistant.passthru.tests.components.zone)
 - home-assistant-component-tests.zwave_js (home-assistant.passthru.tests.components.zwave_js)
 - home-assistant-component-tests.zwave_me (home-assistant.passthru.tests.components.zwave_me)
+- home-assistant-custom-components.daikin_onecta
 - home-assistant-custom-components.dreo
 - home-assistant-custom-components.elegoo_printer
 - home-assistant-custom-components.frigate
+- home-assistant-custom-components.frigidaire
+- home-assistant-custom-components.garmin_connect
 - home-assistant-custom-components.hass_web_proxy
+- home-assistant-custom-components.home_connect_alt
 - home-assistant-custom-components.homematicip_local
 - home-assistant-custom-components.midea_ac
+- home-assistant-custom-components.midea_ac_lan
 - home-assistant-custom-components.moonraker
 - home-assistant-custom-components.octopus_energy
 - home-assistant-custom-components.oref_alert
-- home-assistant-custom-components.sleep_as_android
+- home-assistant-custom-components.sleep_as_android_mqtt
+- home-assistant-custom-components.sun2
+- home-assistant-custom-components.tuya_local
 - home-assistant-custom-components.xiaomi_gateway3
+- home-assistant-custom-components.xiaomi_miot
 - home-assistant-custom-components.yandex-station
+- home-assistant-custom-lovelace-modules.bubble-card
+- home-assistant-custom-lovelace-modules.clock-weather-card
+- home-assistant-custom-lovelace-modules.custom-sidebar
+- home-assistant-custom-lovelace-modules.swipe-navigation
+- home-assistant-custom-lovelace-modules.versatile-thermostat-ui-card
 - home-assistant.dist
 - home-assistant.passthru.tests.nixos
 - home-assistant.passthru.tests.version
@@ -1083,14 +1096,20 @@ Commit: `13fcf00cad569741297a62fea243dcd0d3d9353f`
 - python312Packages.bellows.dist
 - python312Packages.blinkpy
 - python312Packages.blinkpy.dist
+- python312Packages.garminconnect
+- python312Packages.garminconnect.dist
 - python312Packages.hassil
 - python312Packages.hassil.dist
+- python312Packages.home-connect-async
+- python312Packages.home-connect-async.dist
 - python312Packages.librehardwaremonitor-api
 - python312Packages.librehardwaremonitor-api.dist
 - python312Packages.lunatone-rest-api-client
 - python312Packages.lunatone-rest-api-client.dist
 - python312Packages.meteo-lt-pkg
 - python312Packages.meteo-lt-pkg.dist
+- python312Packages.midea-local
+- python312Packages.midea-local.dist
 - python312Packages.opower
 - python312Packages.opower.dist
 - python312Packages.py-melissa-climate
@@ -1119,6 +1138,8 @@ Commit: `13fcf00cad569741297a62fea243dcd0d3d9353f`
 - python312Packages.sentence-stream.dist
 - python312Packages.solaredge-web
 - python312Packages.solaredge-web.dist
+- python312Packages.tinytuya
+- python312Packages.tinytuya.dist
 - python312Packages.universal-silabs-flasher
 - python312Packages.universal-silabs-flasher.dist
 - python312Packages.zha
@@ -1159,8 +1180,12 @@ Commit: `13fcf00cad569741297a62fea243dcd0d3d9353f`
 - python313Packages.blinkpy.dist
 - python313Packages.deebot-client
 - python313Packages.deebot-client.dist
+- python313Packages.garminconnect
+- python313Packages.garminconnect.dist
 - python313Packages.hass-nabucasa
 - python313Packages.hass-nabucasa.dist
+- python313Packages.home-connect-async
+- python313Packages.home-connect-async.dist
 - python313Packages.homeassistant-stubs
 - python313Packages.homeassistant-stubs.dist
 - python313Packages.librehardwaremonitor-api
@@ -1169,6 +1194,8 @@ Commit: `13fcf00cad569741297a62fea243dcd0d3d9353f`
 - python313Packages.lunatone-rest-api-client.dist
 - python313Packages.meteo-lt-pkg
 - python313Packages.meteo-lt-pkg.dist
+- python313Packages.midea-local
+- python313Packages.midea-local.dist
 - python313Packages.opower
 - python313Packages.opower.dist
 - python313Packages.py-melissa-climate
@@ -1197,6 +1224,8 @@ Commit: `13fcf00cad569741297a62fea243dcd0d3d9353f`
 - python313Packages.sentence-stream.dist
 - python313Packages.solaredge-web
 - python313Packages.solaredge-web.dist
+- python313Packages.tinytuya
+- python313Packages.tinytuya.dist
 - python313Packages.universal-silabs-flasher
 - python313Packages.universal-silabs-flasher.dist
 - python313Packages.zha
