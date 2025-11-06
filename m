@@ -1,15 +1,19 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-10-29 -> 11.7-unstable-2025-11-05
-Date: Thu, 06 Nov 2025 08:10:34 +0000
-Message-ID: <459039.c3495753375@nixpkgs.nixlore.dev>
-In-Reply-To: <459039@nixpkgs.nixlore.dev>
-References: <459039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger-fmt: 0.3.5 -> 0.3.6
+Date: Thu, 06 Nov 2025 08:12:26 +0000
+Message-ID: <458976.r3426812433@nixpkgs.nixlore.dev>
+In-Reply-To: <458976@nixpkgs.nixlore.dev>
+References: <458976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459039#issuecomment-3495753375
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458976#pullrequestreview-3426812433
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 @NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: dwoffinden <dwoffinden@users.noreply.github.com>
