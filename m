@@ -1,23 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] or-tools: 9.12 -> 9.14
-Date: Thu, 06 Nov 2025 14:24:24 +0000
-Message-ID: <458786.rc2499156904@nixpkgs.nixlore.dev>
-In-Reply-To: <458786.rc2496382012@nixpkgs.nixlore.dev>
-References: <458786@nixpkgs.nixlore.dev> <458786.rc2496382012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
+Date: Thu, 06 Nov 2025 14:27:39 +0000
+Message-ID: <458604.rc2499168666@nixpkgs.nixlore.dev>
+In-Reply-To: <458604.patch.e68b0aef13a4@nixpkgs.nixlore.dev>
+References: <458604@nixpkgs.nixlore.dev> <458604.patch.e68b0aef13a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458786#discussion_r2499156904
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604#discussion_r2499168666
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12737,8 +12737,6 @@ self: super: with self; {
->  
->    pybind11-abseil = callPackage ../development/python-modules/pybind11-abseil { };
->  
-> -  pybind11-protobuf = callPackage ../development/python-modules/pybind11-protobuf { };
-> -
+> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
+> @@ -0,0 +1,128 @@
+> [...]
+> +  const reviewers = (
+> +    await Promise.all(
+> +      Array.from(new_reviewers, async (username) => {
+> +        try {
+> +          await github.rest.repos.checkCollaborator({
+> +            ...context.repo,
+> +            username,
+> +          })
 
-I added it to `pkgs/top-level/python-aliases.nix`.
+hmmm... this collaborator check burned through *a lot* of API requests in my treewide in https://github.com/NixOS/nixpkgs/actions/runs/19138420544/job/54697328168?pr=443046 - because it touched enough packages to have to ping 1000's of maintainers, in theory.
+
+Unfortunately, the check for > 15 only comes later.
+
+We also have individual requests for each user id to get a name from further up, which is equally adding up for such a PR.
+
+Need to be much smarter here about exiting early...
