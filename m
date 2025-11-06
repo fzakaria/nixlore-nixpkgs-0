@@ -1,32 +1,19 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 25.05] teleport_16: 16.5.16 -> 16.5.18; teleport_17: 17.7.5 -> 17.7.8; teleport_18: 18.2.2 -> 18.3.1
-Date: Thu, 06 Nov 2025 22:10:12 +0000
-Message-ID: <459275.c3499576141@nixpkgs.nixlore.dev>
-In-Reply-To: <459275@nixpkgs.nixlore.dev>
-References: <459275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapnik: 4.1.3 -> 4.1.4
+Date: Thu, 06 Nov 2025 22:13:10 +0000
+Message-ID: <459274.r3430758874@nixpkgs.nixlore.dev>
+In-Reply-To: <459274@nixpkgs.nixlore.dev>
+References: <459274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459275#issuecomment-3499576141
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459274#pullrequestreview-3430758874
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good!
 
-Command: `nixpkgs-review pr 459275`
-Commit: `4346d33a0fb0f895857faabf0b39fff38acd23a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- teleport (teleport_17)
-- teleport.client (teleport_17.client)
-- teleport_16
-- teleport_16.client
-- teleport_18
-- teleport_18.client
+Reviewed-by: autra <autra@users.noreply.github.com>
