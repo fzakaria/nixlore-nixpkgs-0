@@ -1,34 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-scatter: init at 2.1.2
-Date: Wed, 05 Nov 2025 18:25:13 +0000
-Message-ID: <426378.c3492716499@nixpkgs.nixlore.dev>
-In-Reply-To: <426378@nixpkgs.nixlore.dev>
-References: <426378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phira{,-unwrapped,-free}: init at 0.6.7
+Date: Thu, 06 Nov 2025 16:01:00 +0000
+Message-ID: <426525.rc2499640339@nixpkgs.nixlore.dev>
+In-Reply-To: <426525.patch.9d4bbcda3a04@nixpkgs.nixlore.dev>
+References: <426525@nixpkgs.nixlore.dev> <426525.patch.9d4bbcda3a04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426378#issuecomment-3492716499
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426525#discussion_r2499640339
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker ping :)
+> diff --git a/pkgs/by-name/ph/phira-unwrapped/ffmpeg.patch b/pkgs/by-name/ph/phira-unwrapped/ffmpeg.patch
 
-I think I've addressed all your feedback. I've also tested the package as follows (this is from their README):
-
-```
-❯ NIXPKGS_ALLOW_UNFREE=1 nix shell --impure --expr 'with import ./. {}; python3.withPackages (ps: with ps; [ (pytorch-scatter.override { torch = torchWithCuda; }) ])'
-❯ python3
-Python 3.13.7 (main, Aug 14 2025, 11:12:11) [GCC 14.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from torch_scatter import scatter_max
->>> import torch
->>> torch.cuda.is_available()
-True
->>> src = torch.tensor([[2, 0, 1, 4, 3], [0, 2, 1, 3, 4]])
->>> index = torch.tensor([[4, 5, 4, 2, 3], [0, 0, 2, 2, 1]])
->>> out, argmax = scatter_max(src, index, dim=-1)
->>> out
-tensor([[0, 0, 4, 3, 2, 0],
-        [2, 4, 3, 0, 0, 0]])
-```
+Would be nice to upstream this
