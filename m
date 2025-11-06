@@ -1,35 +1,28 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop redbaron
-Date: Thu, 06 Nov 2025 14:30:56 +0000
-Message-ID: <459160.patch.bd4649bdd3ec@nixpkgs.nixlore.dev>
-In-Reply-To: <459160@nixpkgs.nixlore.dev>
-References: <459160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsbck: 1.0.0 -> 1.0.1
+Date: Thu, 06 Nov 2025 14:35:38 +0000
+Message-ID: <459141.c3497548967@nixpkgs.nixlore.dev>
+In-Reply-To: <459141@nixpkgs.nixlore.dev>
+References: <459141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459160/commits/bd4649bdd3ec1c3721ab14636e99a5b7baa71af9
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459141#issuecomment-3497548967
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+@beeb wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dd6c6b13881e..c0aef881becd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21762,12 +21762,6 @@
-       { fingerprint = "01D7 5486 3A6D 64EA AC77 0D26 FBF1 9A98 2CCE 0048"; }
-     ];
-   };
--  redbaron = {
--    email = "ivanov.maxim@gmail.com";
--    github = "redbaron";
--    githubId = 16624;
--    name = "Maxim Ivanov";
--  };
-   redfish64 = {
-     email = "engler@gmail.com";
-     github = "redfish64";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: beeb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: beeb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
