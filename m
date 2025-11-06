@@ -1,17 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teams/forgejo: init
-Date: Thu, 06 Nov 2025 03:52:50 +0000
-Message-ID: <458892.r3425798654@nixpkgs.nixlore.dev>
-In-Reply-To: <458892@nixpkgs.nixlore.dev>
-References: <458892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ocamlPackages.mopsa: fix propagated inputs
+Date: Thu, 06 Nov 2025 03:52:53 +0000
+Message-ID: <459022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458892#pullrequestreview-3425798654
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459022
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Manual back-port of  #458538
 
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459022
+base-commit: f7f3f865ddd3f64e465872df9a798edb43c85de4
