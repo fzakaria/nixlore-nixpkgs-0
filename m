@@ -1,55 +1,87 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-language-server: cleanup
-Date: Thu, 06 Nov 2025 22:22:25 +0000
-Message-ID: <459286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-language-server: cleanup
+Date: Thu, 06 Nov 2025 22:22:26 +0000
+Message-ID: <459286.patch.65f1282e80df@nixpkgs.nixlore.dev>
+In-Reply-To: <459286@nixpkgs.nixlore.dev>
+References: <459286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459286/commits/65f1282e80df2d96932538bdcc5489ce950c40cb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @baongoc124
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../do/docker-language-server/package.nix     | 35 +++++++++++++------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459286
-base-commit: a719ebd518a4fa026799f6d81edaabcb72084072
+diff --git a/pkgs/by-name/do/docker-language-server/package.nix b/pkgs/by-name/do/docker-language-server/package.nix
+index 6c88af2649f5..c0d8db509963 100644
+--- a/pkgs/by-name/do/docker-language-server/package.nix
++++ b/pkgs/by-name/do/docker-language-server/package.nix
+@@ -4,16 +4,17 @@
+   buildGoModule,
+   docker,
+   gotestsum,
++  versionCheckHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "docker-language-server";
+   version = "0.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "docker-language-server";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-OSAySCTK2temrVxmkRnrl5YWVbmkp8DRlXFVxTzEW3Q=";
+   };
+ 
+@@ -30,23 +31,35 @@ buildGoModule rec {
+     # disable some tests because of sandbox
+     excludedPackages="e2e-tests|/buildkit$|/scout$"
+     packages=$(go list ./... | grep -vE "$excludedPackages")
+-    gotestsum -- $packages -timeout 30s -skip "TestCollectDiagnostics|TestCompletion_ImageTags|TestInlayHint"
+-    go test ./e2e-tests/... -timeout 120s -skip "TestPublishDiagnostics|TestHover"
++
++    gotestsum -- $packages \
++      -timeout 30s \
++      -skip "TestCollectDiagnostics|TestCompletion_ImageTags|TestInlayHint"
++
++    go test ./e2e-tests/... \
++      -timeout 120s \
++      -skip "TestPublishDiagnostics|TestHover"
+ 
+     runHook postCheck
+   '';
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+-    "-X 'github.com/docker/docker-language-server/internal/pkg/cli/metadata.Version=${version}'"
++    "-X 'github.com/docker/docker-language-server/internal/pkg/cli/metadata.Version=${finalAttrs.version}'"
+   ];
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/docker/docker-language-server";
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  meta = {
+     description = "Language server for providing language features for file types in the Docker ecosystem (Dockerfiles, Compose files, and Bake files)";
++    homepage = "https://github.com/docker/docker-language-server";
++    changelog = "https://github.com/docker/docker-language-server/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     mainProgram = "docker-language-server";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ baongoc124 ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ baongoc124 ];
+   };
+-}
++})
