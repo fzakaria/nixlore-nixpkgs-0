@@ -1,15 +1,17 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
-Date: Thu, 06 Nov 2025 21:00:53 +0000
-Message-ID: <456882.r3430535364@nixpkgs.nixlore.dev>
-In-Reply-To: <456882@nixpkgs.nixlore.dev>
-References: <456882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: add argument to remove /nix mount
+Date: Thu, 06 Nov 2025 23:18:02 +0000
+Message-ID: <456988.c3499794036@nixpkgs.nixlore.dev>
+In-Reply-To: <456988@nixpkgs.nixlore.dev>
+References: <456988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#pullrequestreview-3430535364
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456988#issuecomment-3499794036
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6043
