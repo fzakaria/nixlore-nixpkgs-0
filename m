@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.53 -> 0.2.54
-Date: Thu, 06 Nov 2025 07:51:03 +0000
-Message-ID: <458845.c3495628734@nixpkgs.nixlore.dev>
-In-Reply-To: <458845@nixpkgs.nixlore.dev>
-References: <458845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.59 -> 0.1.60
+Date: Thu, 06 Nov 2025 07:51:05 +0000
+Message-ID: <458990.c3495628973@nixpkgs.nixlore.dev>
+In-Reply-To: <458990@nixpkgs.nixlore.dev>
+References: <458990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458845#issuecomment-3495628734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458990#issuecomment-3495628973
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
