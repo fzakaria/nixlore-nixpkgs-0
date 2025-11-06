@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
-Date: Thu, 06 Nov 2025 08:39:35 +0000
-Message-ID: <458604.merged.1762418375@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 08:40:38 +0000
+Message-ID: <458604.c3495889197@nixpkgs.nixlore.dev>
 In-Reply-To: <458604@nixpkgs.nixlore.dev>
 References: <458604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604#issuecomment-3495889197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f095a1f2f0f6ed306a6dbd13a47edab08a386dc0.
+Successfully created backport PR for `release-25.05`:
+- #459078
