@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/bot: improve for treewides
-Date: Thu, 06 Nov 2025 15:40:02 +0000
-Message-ID: <459170.c3497890969@nixpkgs.nixlore.dev>
-In-Reply-To: <459170@nixpkgs.nixlore.dev>
-References: <459170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ebuild-mode: 1.78 -> 1.79
+Date: Thu, 06 Nov 2025 15:40:24 +0000
+Message-ID: <459132.r3428907824@nixpkgs.nixlore.dev>
+In-Reply-To: <459132@nixpkgs.nixlore.dev>
+References: <459132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459170#issuecomment-3497890969
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459132#pullrequestreview-3428907824
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll just go ahead and merge this for now, so that we're not running risk of hitting the limits right after they reset again.
+Approved.
 
-Still appreciate proper review after merge, so that we can clean this up.
+Upstream diff LGTM
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
