@@ -1,143 +1,53 @@
-From: "Henning Thielemann" <git@henning-thielemann.de>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add thielema as maintainer to configuration-hackage2nix/main.yaml
-Date: Thu, 06 Nov 2025 10:35:40 +0000
-Message-ID: <459110.patch.62630eb189e6@nixpkgs.nixlore.dev>
-In-Reply-To: <459110@nixpkgs.nixlore.dev>
-References: <459110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claude-code: 2.0.33 -> 2.0.34
+Date: Thu, 06 Nov 2025 10:38:56 +0000
+Message-ID: <459111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459110/commits/62630eb189e6fd90e86f63a5240e73c3e8a36b0d
-X-GitHub-Login: thielema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459111
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/main.yaml       | 114 ++++++++++++++++++
- 1 file changed, 114 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 8fa57f8401d9..bdb775f5ae95 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -661,6 +661,120 @@ package-maintainers:
-     - rhine-gloss
-     - simple-affine-space
-     - time-domain
-+  thielema:
-+    - accelerate-arithmetic
-+    - accelerate-fftw
-+    - accelerate-fourier
-+    - accelerate-utility
-+    - align-audio
-+    - alsa-core
-+    - alsa-pcm
-+    - alsa-seq
-+    - apportionment
-+    - audacity
-+    - battleship-combinatorics
-+    - bibtex
-+    - board-games
-+    - buffer-pipe
-+    - cabal-flatpak
-+    - calendar-recycling
-+    - checksum
-+    - check-pvp
-+    - combinatorial
-+    - comfort-graph
-+    - comfort-array
-+    - comfort-array-shape
-+    - comfort-fftw
-+    - comfort-glpk
-+    - concurrent-split
-+    - cutter
-+    - data-accessor
-+    - data-accessor-mtl
-+    - data-accessor-template
-+    - data-accessor-transformers
-+    - data-ref
-+    - doctest-exitcode-stdio
-+    - doctest-extract
-+    - doctest-lib
-+    - dsp
-+    - enumset
-+    - equal-files
-+    - event-list
-+    - explicit-exception
-+    - fixed-length
-+    - fftw-ffi
-+    - gnuplot
-+    - group-by-date
-+    - guarded-allocation
-+    - iff
-+    - interpolation
-+    - jack
-+    - latex
-+    - lazyio
-+    - markov-chain
-+    - midi
-+    - midi-alsa
-+    - midi-music-box
-+    - mbox-utility
-+    - med-module
-+    - monoid-transformer
-+    - non-empty
-+    - non-negative
-+    - numeric-prelude
-+    - numeric-quest
-+    - pathtype
-+    - pooled-io
-+    - probability
-+    - quickcheck-transformer
-+    - reactive-midyim
-+    - reactive-balsa
-+    - reactive-jack
-+    - sample-frame
-+    - sample-frame-np
-+    - set-cover
-+    - shell-utility
-+    - sound-collage
-+    - sox
-+    - soxlib
-+    - split-record
-+    - spreadsheet
-+    - stm-split
-+    - storable-record
-+    - storable-tuple
-+    - storablevector
-+    - synthesizer-core
-+    - synthesizer-dimensional
-+    - synthesizer-alsa
-+    - synthesizer-midi
-+    - tagchup
-+    - tfp
-+    - unicode
-+    - unique-logic
-+    - unique-logic-tf
-+    - unsafe
-+    - utility-ht
-+    - wuerfelschlange
-+    - xml-basic
-+    - youtube
-+    - prelude-compat
-+    - fft
-+    - carray
-+    - lapack-ffi-tools
-+    - netlib-ffi
-+    - blas-ffi
-+    - lapack-ffi
-+    - netlib-carray
-+    - blas-carray
-+    - lapack-carray
-+    - netlib-comfort-array
-+    - blas-comfort-array
-+    - lapack-comfort-array
-+    - lapack
-+    - lapack-hmatrix
-+    - hmm-lapack
-+    - magico
-+    - resistor-cube
-+    - linear-circuit
-   utdemir:
-     - nix-tree
-   wolfgangwalther:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459111
+base-commit: 4d1f872baa23167d0ca2fdd37cda62d0aa1316e3
