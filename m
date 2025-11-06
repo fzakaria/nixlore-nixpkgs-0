@@ -1,27 +1,55 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "sliedes" <sliedes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/merge: add hint about stuck GitHub
-Date: Thu, 06 Nov 2025 14:58:52 +0000
-Message-ID: <459122.r3428644571@nixpkgs.nixlore.dev>
-In-Reply-To: <459122@nixpkgs.nixlore.dev>
-References: <459122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ucx: Add `cuda_nvcc` to buildDeps if building with cuda.
+Date: Thu, 06 Nov 2025 14:58:57 +0000
+Message-ID: <459164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459122#pullrequestreview-3428644571
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459164
+X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is necessitated by the change made in #457424.
 
-> We also have cases where maintainers can merge their own PRs - when a committer has approved them. In this case - they can't leave an approval, because that's not possible as the author.
+## Things done
 
-I'm assuming many PR events will cause github to check "is this ready to merge now", not just "approval reviews".
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I think the wording is fine as-is, but if we were to investigate exactly which events are effective here we could give a few alternative examples that authors can also use.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-E.g. does a comment-only review also work?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-I don't want to block this PR on that though, since it already covers most cases and hints to users that doing _something_ may help even in the cases it doesn't cover.
+---
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459164
+base-commit: cf54e9c8ab141d1c7c7e829755ef7b471316971f
