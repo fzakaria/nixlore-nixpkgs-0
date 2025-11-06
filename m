@@ -1,57 +1,34 @@
-From: "RhydianJenkins" <RhydianJenkins@users.noreply.github.com>
+From: "Rhydian Jenkins" <rhydz@mens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tableplus: add linux support
-Date: Thu, 06 Nov 2025 19:06:40 +0000
-Message-ID: <459230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rhydianjenkins
+Date: Thu, 06 Nov 2025 19:06:41 +0000
+Message-ID: <459230.patch.e1a537aa8aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <459230@nixpkgs.nixlore.dev>
+References: <459230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459230/commits/e1a537aa8aa3ed8aaadb0cc3c7b239b371990a12
 X-GitHub-Login: RhydianJenkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change to darwin package. Added support for linux.
-
-My first contribution so pedantic criticism welcome.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459230
-base-commit: e72a42d827aadd62672dc1db2b4f5287038f4de2
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c0c8affb983b..b2454523809e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22144,6 +22144,11 @@
+     githubId = 395821;
+     name = "rht";
+   };
++  rhydianjenkins = {
++    name = "Rhydian Jenkins";
++    github = "RhydianJenkins";
++    githubId = 9198690;
++  };
+   rhysmdnz = {
+     email = "rhys@memes.nz";
+     matrix = "@rhys:memes.nz";
