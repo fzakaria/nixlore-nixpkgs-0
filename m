@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reindeer: 2025.10.27.00 -> 2025.11.03.00
-Date: Thu, 06 Nov 2025 10:08:49 +0000
-Message-ID: <459103.patch.a58b5ed89d26@nixpkgs.nixlore.dev>
-In-Reply-To: <459103@nixpkgs.nixlore.dev>
-References: <459103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] maintainers: drop various inactive maintainers
+Date: Thu, 06 Nov 2025 10:09:34 +0000
+Message-ID: <459104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459103/commits/a58b5ed89d26970cddac5a83dcbfb43d01cb6ed6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459104
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reindeer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+These maintainers have not been active / not been responding to maintainer pings for quite some time. They were all reported via warnings in the reviewer script, because they are not members of the @NixOS/nixpkgs-maintainers team, so can't be requested for review properly, among other problems.
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index 6908f925be6b..54b73c67821e 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "reindeer";
--  version = "2025.10.27.00";
-+  version = "2025.11.03.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "reindeer";
-     tag = "v${version}";
--    hash = "sha256-ykey6fdL9bjf+IfIAKzlIs5Pw/r2rAe6VB8BR1fUtz4=";
-+    hash = "sha256-Kzxw0v/COISCoaZXu1Pi8/IB51YpZ5m3dZ/XTDfRQhg=";
-   };
- 
--  cargoHash = "sha256-aFDMVxWLeE8TtQCW5U2ULh9yJBc67vkXkPjgo+QPxYM=";
-+  cargoHash = "sha256-KO8iAdE+9k5ka4Qcih6imxX/qSaY6giaF9BXtXumzV0=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Dropping them according to the contribution guidelines: https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status.
+
+@Havvy @berdario @johannesloetzsch @kampfschlaefer @leenaars @magenbluten if any of you plans to stay an active maintainer of their packages, please speak up within one week.
+
+Even if you are removed, you will of course be welcome back any time.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459104
+base-commit: 405dc55dda6c72ca91012adb8422abefa0d6201a
