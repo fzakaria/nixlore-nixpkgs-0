@@ -1,17 +1,51 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.extendMkDerivation: add argument excludeFunctionArgNames and improve argument documentation
-Date: Thu, 06 Nov 2025 14:22:15 +0000
-Message-ID: <459124.c3497490253@nixpkgs.nixlore.dev>
-In-Reply-To: <459124@nixpkgs.nixlore.dev>
-References: <459124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] username-anarchy: 0.5 -> 0.6 and additional fixes and refactoring
+Date: Thu, 06 Nov 2025 14:26:31 +0000
+Message-ID: <459153.c3497508142@nixpkgs.nixlore.dev>
+In-Reply-To: <459153@nixpkgs.nixlore.dev>
+References: <459153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459124#issuecomment-3497490253
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459153#issuecomment-3497508142
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I feel really queasy about backporting this change. Could you make a strong argument for changing/extending the function semantics two months before the branch goes quiescent?
+## `nixpkgs-review` result
 
-I only thought about build helper backporting when I added the label. I found no "strong arguments" supporting its backport. Let's drop the backporting label.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459153`
+Commit: [`ed69a6d37c275c3dfa3877a4d8d7a7f792382339`](https://github.com/NixOS/nixpkgs/commit/ed69a6d37c275c3dfa3877a4d8d7a7f792382339) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed69a6d37c275c3dfa3877a4d8d7a7f792382339..pull/459153/head))
+Merge: [`8fbc532e354f3a74c281d72eb6ef8ee2e3a4b3fd`](https://github.com/NixOS/nixpkgs/commit/8fbc532e354f3a74c281d72eb6ef8ee2e3a4b3fd)
+
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/19138563250
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- username-anarchy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- username-anarchy
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- username-anarchy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- username-anarchy
