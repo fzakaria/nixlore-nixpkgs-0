@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-udeps: 0.1.59 -> 0.1.60
-Date: Thu, 06 Nov 2025 00:44:16 +0000
-Message-ID: <458990.patch.05ae92b78c00@nixpkgs.nixlore.dev>
-In-Reply-To: <458990@nixpkgs.nixlore.dev>
-References: <458990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] necesse-server: 1.0.2-20563267 -> 1.0.2-20664049
+Date: Thu, 06 Nov 2025 00:44:38 +0000
+Message-ID: <458991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458990/commits/05ae92b78c0026831b36993e1319a5385ad6c60c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458991
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-udeps/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #458829.
 
-diff --git a/pkgs/by-name/ca/cargo-udeps/package.nix b/pkgs/by-name/ca/cargo-udeps/package.nix
-index 0e872eb99b12..1f874a778725 100644
---- a/pkgs/by-name/ca/cargo-udeps/package.nix
-+++ b/pkgs/by-name/ca/cargo-udeps/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-udeps";
--  version = "0.1.59";
-+  version = "0.1.60";
- 
-   src = fetchFromGitHub {
-     owner = "est31";
-     repo = "cargo-udeps";
-     rev = "v${version}";
--    sha256 = "sha256-oA/oWXTaQPY7bCBUP52b+PACZXV+32G3/STh+sec6AI=";
-+    sha256 = "sha256-NW9yjFUV+o7vv5bYD8nxSWHOXOBnDEk36xze90wYuNg=";
-   };
- 
--  cargoHash = "sha256-X+Y2ialZnwusy3XVnXiTcGmSYsKsFOmEOL4Gc5SgXWU=";
-+  cargoHash = "sha256-vQvtc/CwV1aHeREzmzO8k1FcebbEp3FKMAJb0v2aQig=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/458991
+base-commit: 6aeba6cc03037251b98f739793b7e8f23cceb6a8
