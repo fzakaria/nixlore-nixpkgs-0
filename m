@@ -1,35 +1,15 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-go: skip pre-releases on update script
-Date: Thu, 06 Nov 2025 00:35:51 +0000
-Message-ID: <458988.patch.310161f7c215@nixpkgs.nixlore.dev>
-In-Reply-To: <458988@nixpkgs.nixlore.dev>
-References: <458988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.2.2 -> 2.2.3
+Date: Thu, 06 Nov 2025 00:36:38 +0000
+Message-ID: <458893.merged.1762389398@nixpkgs.nixlore.dev>
+In-Reply-To: <458893@nixpkgs.nixlore.dev>
+References: <458893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458988/commits/310161f7c2159b2a6f62a1269ac0f6fd3cb8936f
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458893
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses the `--use-github-releases` which correctly filters out
-pre-releases. [1]
-
-[1]: https://github.com/Mic92/nix-update/pull/403
----
- pkgs/by-name/im/immich-go/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index fdfb91acc17c..3bf6a481767a 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -55,7 +55,7 @@ buildGoModule rec {
-   ];
- 
-   passthru = {
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-     tests.versionTest = testers.testVersion {
-       package = immich-go;
-       command = "immich-go --version";
+Merged into master as b18330cd599ab57333a44145aa58f36f295731b9.
