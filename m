@@ -1,30 +1,29 @@
-From: "npujol" <npujol@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: exclude more tests on darwin to allow building
-Date: Thu, 06 Nov 2025 07:52:44 +0000
-Message-ID: <458934.c3495637692@nixpkgs.nixlore.dev>
-In-Reply-To: <458934@nixpkgs.nixlore.dev>
-References: <458934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] nodePackages.coc-*: migrate from nodePackages
+Date: Thu, 06 Nov 2025 07:53:54 +0000
+Message-ID: <458970.rc2497875105@nixpkgs.nixlore.dev>
+In-Reply-To: <458970.patch.f95ad6a83082@nixpkgs.nixlore.dev>
+References: <458970@nixpkgs.nixlore.dev> <458970.patch.f95ad6a83082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458934#issuecomment-3495637692
-X-GitHub-Login: npujol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458970#discussion_r2497875105
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/cocPlugins.nix b/pkgs/applications/editors/vim/plugins/cocPlugins.nix
+> @@ -38,37 +72,199 @@ final: prev: {
+> [...]
+> +  coc-highlight = buildVimPlugin {
+> +    inherit (coc-highlight) pname version meta;
+> +    src = "${coc-highlight}/lib/node_modules/coc-highlight";
+> +  };
+> +
+> +  coc-html = buildVimPlugin {
+> +    inherit (coc-html) pname version meta;
+> +    src = "${coc-html}/lib/node_modules/coc-html";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I wonder if we should create a function to build coc plugins, all the definitions are almost identical 
 
-Command: `nixpkgs-review pr 458934`
-Commit: `fee9bdcd79273d322c178ccb7519cfbb8c745e83`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+(Just a question)
