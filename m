@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: clean up 'meta = with' pattern
-Date: Thu, 06 Nov 2025 16:29:35 +0000
-Message-ID: <443046.closed.1762446575@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 16:29:38 +0000
+Message-ID: <443046.reopened.1762446578@nixpkgs.nixlore.dev>
 In-Reply-To: <443046@nixpkgs.nixlore.dev>
 References: <443046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
