@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] pkgsite: 0-unstable-2025-10-24 -> 0-unstable-2025-10-29
-Date: Thu, 06 Nov 2025 08:47:08 +0000
-Message-ID: <459072.c3495920271@nixpkgs.nixlore.dev>
-In-Reply-To: <459072@nixpkgs.nixlore.dev>
-References: <459072@nixpkgs.nixlore.dev>
+Subject: Re: ente-auth: broken?
+Date: Thu, 06 Nov 2025 08:48:26 +0000
+Message-ID: <459076.c3495925562@nixpkgs.nixlore.dev>
+In-Reply-To: <459076@nixpkgs.nixlore.dev>
+References: <459076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459072#issuecomment-3495920271
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459076#issuecomment-3495925562
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+I think there is nothing to change about ente-auth for this. The [qtile module](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/x11/window-managers/qtile.nix) should enable the Gnome keyring by default, just like the Niri module already does:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
+https://github.com/NixOS/nixpkgs/blob/b3d51a0365f6695e7dd5cdf3e180604530ed33b4/nixos/modules/programs/wayland/niri.nix#L27
