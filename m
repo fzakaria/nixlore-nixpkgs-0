@@ -1,59 +1,37 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/boot.tmp: fix description rendering
-Date: Thu, 06 Nov 2025 15:39:28 +0000
-Message-ID: <459179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/boot.tmp: fix description rendering
+Date: Thu, 06 Nov 2025 15:39:29 +0000
+Message-ID: <459179.patch.d24ec930d543@nixpkgs.nixlore.dev>
+In-Reply-To: <459179@nixpkgs.nixlore.dev>
+References: <459179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459179/commits/d24ec930d54374f9b34c0de5c06e19c48c142d85
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before:
-https://github.com/user-attachments/assets/f81f51b0-02ba-4702-a5ba-a21313fb2475
-
-After:
-https://github.com/user-attachments/assets/96e10586-ec76-41d2-a56a-1730d194cc40
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/system/boot/tmp.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459179
-base-commit: 96fe9ad675b5a5193b4056c782143379730dfe41
+diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
+index f927ba1c9c90..c8286979ff41 100644
+--- a/nixos/modules/system/boot/tmp.nix
++++ b/nixos/modules/system/boot/tmp.nix
+@@ -41,10 +41,10 @@ in
+         default = "never";
+         example = "within_size";
+         description = ''
+-          never        - Do not allocate huge memory pages. This is the default.
+-          always       - Attempt to allocate huge memory page every time a new page is needed.
+-          within_size  - Only allocate huge memory pages if it will be fully within i_size. Also respect madvise(2) hints. Recommended.
+-          advise       - Only allocate huge memory pages if requested with madvise(2).
++          - `never`        - Do not allocate huge memory pages. This is the default.
++          - `always`       - Attempt to allocate huge memory page every time a new page is needed.
++          - `within_size`  - Only allocate huge memory pages if it will be fully within i_size. Also respect madvise(2) hints. Recommended.
++          - `advise`       - Only allocate huge memory pages if requested with madvise(2).
+         '';
+       };
+ 
