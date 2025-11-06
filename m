@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goodvibes: 0.8.2 -> 0.8.3
-Date: Thu, 06 Nov 2025 13:41:00 +0000
-Message-ID: <459135.c3497317938@nixpkgs.nixlore.dev>
-In-Reply-To: <459135@nixpkgs.nixlore.dev>
-References: <459135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/bot: fix scheduled bot with older artifacts
+Date: Thu, 06 Nov 2025 13:42:39 +0000
+Message-ID: <459080.r3428249517@nixpkgs.nixlore.dev>
+In-Reply-To: <459080@nixpkgs.nixlore.dev>
+References: <459080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459135#issuecomment-3497317938
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459080#pullrequestreview-3428249517
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zendo wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: zendo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: zendo is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+LGTM in after-the-fact CR.
