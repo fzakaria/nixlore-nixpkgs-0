@@ -1,53 +1,64 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "Sam Willcocks" <sam@wlcx.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] surfer: 0.3.0 -> 0.4.0
-Date: Thu, 06 Nov 2025 22:15:02 +0000
-Message-ID: <459281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] surfer: 0.3.0 -> 0.4.0
+Date: Thu, 06 Nov 2025 22:15:03 +0000
+Message-ID: <459281.patch.204d88bd0426@nixpkgs.nixlore.dev>
+In-Reply-To: <459281@nixpkgs.nixlore.dev>
+References: <459281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459281/commits/204d88bd0426ced49d567c9e7f0b04d1170343bb
 X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/su/surfer/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459281
-base-commit: d6af32033d852f2a54dbac00e17b696088cdd8e6
+diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
+index 67e0a382bd4c..dc598907aa79 100644
+--- a/pkgs/by-name/su/surfer/package.nix
++++ b/pkgs/by-name/su/surfer/package.nix
+@@ -15,15 +15,15 @@
+   makeWrapper,
+   zenity,
+ }:
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "surfer";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitLab {
+     owner = "surfer-project";
+     repo = "surfer";
+-    rev = "v${version}";
+-    hash = "sha256-mvHyljAEVi1FMkEbKsPmCNx2Cg0/Ydw3ZQCZsowEKGc=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-rNJIe6FlAQI2B3lsRYHKMIGgJ1Q5EFX7kWgml+sXxtc=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage rec {
+     libXi
+   ];
+ 
+-  cargoHash = "sha256-89pkHS0YQ77PmQfT8epdu2tPRNAenYGgtoiJVuuVYiI=";
++  cargoHash = "sha256-Q4SyuBNR7FnBe3h1rUo48Sxk2COdQbECiXXrGpwXhPk=";
+ 
+   # Avoid the network attempt from skia. See: https://github.com/cargo2nix/cargo2nix/issues/318
+   doCheck = false;
+@@ -61,10 +61,10 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Extensible and Snappy Waveform Viewer";
+     homepage = "https://surfer-project.org/";
+-    changelog = "https://gitlab.com/surfer-project/surfer/-/releases/v${version}";
++    changelog = "https://gitlab.com/surfer-project/surfer/-/releases/v${finalAttrs.version}";
+     license = lib.licenses.eupl12;
+     maintainers = with lib.maintainers; [ hakan-demirli ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "surfer";
+   };
+-}
++})
