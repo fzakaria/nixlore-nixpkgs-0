@@ -1,45 +1,43 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jigasi: 1.1-311-g3de47d0 -> 1.1-395-g3bb4143
-Date: Thu, 06 Nov 2025 23:24:57 +0000
-Message-ID: <459300.c3499813588@nixpkgs.nixlore.dev>
-In-Reply-To: <459300@nixpkgs.nixlore.dev>
-References: <459300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gswatcher: 1.7.2 -> 1.7.3
+Date: Thu, 06 Nov 2025 23:25:17 +0000
+Message-ID: <459287.r3430959374@nixpkgs.nixlore.dev>
+In-Reply-To: <459287@nixpkgs.nixlore.dev>
+References: <459287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459300#issuecomment-3499813588
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459287#pullrequestreview-3430959374
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
+
+Working as expected (x86_64)
+
+## `nixpkgs-review` result for [#459287](https://github.com/NixOS/nixpkgs/pull/459287)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 459300`
-Commit: [`c27a4a452408c6afc0b936f2a30fe60ed60b092d`](https://github.com/NixOS/nixpkgs/commit/c27a4a452408c6afc0b936f2a30fe60ed60b092d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c27a4a452408c6afc0b936f2a30fe60ed60b092d..pull/459300/head))
-Merge: [`9ac3e58602087d1d88026d58d915e7b5e353e064`](https://github.com/NixOS/nixpkgs/commit/9ac3e58602087d1d88026d58d915e7b5e353e064)
+Command: `nixpkgs-review pr 459287`
+Commit: [`e2e6826bed8705c78fe96370a0b4bb978451a10a`](https://github.com/NixOS/nixpkgs/commit/e2e6826bed8705c78fe96370a0b4bb978451a10a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e2e6826bed8705c78fe96370a0b4bb978451a10a..pull/459287/head))
+Merge: [`ce4bec5c377276855f7b4e5c19b1d6ca8e0a5963`](https://github.com/NixOS/nixpkgs/commit/ce4bec5c377276855f7b4e5c19b1d6ca8e0a5963)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19152777962
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/19152883817
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- jigasi
+- gswatcher
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- jigasi
+- gswatcher
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
