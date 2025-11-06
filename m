@@ -1,15 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libbluray: 1.3.4 -> 1.4.0
-Date: Thu, 06 Nov 2025 20:04:43 +0000
-Message-ID: <455710.c3499193436@nixpkgs.nixlore.dev>
-In-Reply-To: <455710@nixpkgs.nixlore.dev>
-References: <455710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud-desktop: fix client startup
+Date: Thu, 06 Nov 2025 20:12:28 +0000
+Message-ID: <456008.rc2500675568@nixpkgs.nixlore.dev>
+In-Reply-To: <456008.rc2500480886@nixpkgs.nixlore.dev>
+References: <456008@nixpkgs.nixlore.dev> <456008.rc2500480886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455710#issuecomment-3499193436
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456008#discussion_r2500675568
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther the number of reviews being requested for staging-bound PRs looks too high. There's a random group of 15 here, but this doesn't seem like what the review system was trying to hit.
+> diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
+> @@ -3,13 +3,31 @@
+> [...]
+>    versionCheckHook,
+>    stdenv,
+>  }:
+> +let
+> +  # See issue https://github.com/NixOS/nixpkgs/issues/455981
+> +  # It was spotted upstream that ecm 6.19.0 caused this issue
+> +  # Therefore we set ecm to 6.18.0 which makes opencloud open and work as expected
+> +  ecm618 = kdePackages.extra-cmake-modules.overrideAttrs (old: rec {
+
+> I only suggested overlay-style fixpoint extensions in case you weren't aware of them, not because I thought this would be long-lived code.
+
+In all fairness I was unaware of them, I really appreciate that suggestion :) , on a semantics level I think they would make more sense rather than using `rec`
