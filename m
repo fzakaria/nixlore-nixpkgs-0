@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 28.5.1 -> 29.1.1
-Date: Thu, 06 Nov 2025 23:10:40 +0000
-Message-ID: <458995.r3430901961@nixpkgs.nixlore.dev>
-In-Reply-To: <458995@nixpkgs.nixlore.dev>
-References: <458995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.Rsubbotools: fix build
+Date: Thu, 06 Nov 2025 23:11:15 +0000
+Message-ID: <458702.merged.1762470675@nixpkgs.nixlore.dev>
+In-Reply-To: <458702@nixpkgs.nixlore.dev>
+References: <458702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458995#pullrequestreview-3430901961
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458702
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-`mobyHash` needs updating.
+Merged into r-updates as 30461a735f62272c2866c291e90daae14f464192.
