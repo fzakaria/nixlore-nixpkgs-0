@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MaxCan-Code" <MaxCan-Code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.dslogic: init
-Date: Thu, 06 Nov 2025 09:30:21 +0000
-Message-ID: <453877.c3496149662@nixpkgs.nixlore.dev>
-In-Reply-To: <453877@nixpkgs.nixlore.dev>
-References: <453877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptouch-print: 1.5-unstable-2024-02-11 -> 1.7
+Date: Thu, 06 Nov 2025 14:20:40 +0000
+Message-ID: <453813.c3497483811@nixpkgs.nixlore.dev>
+In-Reply-To: <453813@nixpkgs.nixlore.dev>
+References: <453813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453877#issuecomment-3496149662
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453813#issuecomment-3497483811
+X-GitHub-Login: MaxCan-Code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@antono, I see you are maintaining a few packages in Nixpkgs, but are not part of the @NixOS/nixpkgs-maintainers team. You likely missed the invite when the team was created. Without membership in this team, you can't be requested for review for your packages properly. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers on how to request another invite to join the team.
+Hi @SCOTT-HAMILTON can you have a look? Thanks
