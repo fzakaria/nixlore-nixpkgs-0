@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1482 -> 3.0.1483
-Date: Thu, 06 Nov 2025 17:18:25 +0000
-Message-ID: <459193.merged.1762449505@nixpkgs.nixlore.dev>
-In-Reply-To: <459193@nixpkgs.nixlore.dev>
-References: <459193@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nexusmods-app:_0.19.4_=E2=86=92_0.20.2?=
+Date: Thu, 06 Nov 2025 17:23:06 +0000
+Message-ID: <459168.c3498474376@nixpkgs.nixlore.dev>
+In-Reply-To: <459168@nixpkgs.nixlore.dev>
+References: <459168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459193
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459168#issuecomment-3498474376
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 310704ed13d844bb49480671cd593a1d179d50ab.
+Tests failed on ofborg, but passed when I ran them locally earlier.
+
+https://logs.ofborg.org/?key=nixos/nixpkgs.459168&attempt_id=17ee9099-2183-4e4c-bbce-8c910ef40c54
