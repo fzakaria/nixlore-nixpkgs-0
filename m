@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sliedes" <sliedes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteto: 3.12.1 -> 3.13.0
-Date: Thu, 06 Nov 2025 21:12:41 +0000
-Message-ID: <458907.r3430584824@nixpkgs.nixlore.dev>
-In-Reply-To: <458907@nixpkgs.nixlore.dev>
-References: <458907@nixpkgs.nixlore.dev>
+Subject: Re: cuda_compat: failed to build after nixpkgs update
+Date: Thu, 06 Nov 2025 21:13:40 +0000
+Message-ID: <458799.c3499414376@nixpkgs.nixlore.dev>
+In-Reply-To: <458799@nixpkgs.nixlore.dev>
+References: <458799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458907#pullrequestreview-3430584824
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458799#issuecomment-3499414376
+X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Looking at my `~/.cache/nix-review`, it seems the nixpkgs commit it's building that PR on top of is c64bcccaf5608a016d993a43fcecdc2dd2e108be. `nix-review` probably showed it somewhere, but nom certainly hid that.
