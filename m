@@ -1,39 +1,38 @@
 From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] telegram-desktop: 6.2.3 -> 6.2.4
-Date: Thu, 06 Nov 2025 07:39:07 +0000
-Message-ID: <459064.patch.5eadc2199c06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] _64gram: 1.1.82 -> 1.1.83
+Date: Thu, 06 Nov 2025 07:39:08 +0000
+Message-ID: <459064.patch.da163a47547c@nixpkgs.nixlore.dev>
 In-Reply-To: <459064@nixpkgs.nixlore.dev>
 References: <459064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459064/commits/5eadc2199c0619e3ffa5402c0693d415aab80cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459064/commits/da163a47547c656e6951a11cc4fc6e015a0bd9e5
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
+ pkgs/by-name/_6/_64gram/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 4a0f71daba06..805ec4fe056b 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -42,14 +42,14 @@
+diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
+index 092a6eabd684..4f1b81d0463b 100644
+--- a/pkgs/by-name/_6/_64gram/package.nix
++++ b/pkgs/by-name/_6/_64gram/package.nix
+@@ -15,13 +15,13 @@ telegram-desktop.override {
+   inherit withWebkit;
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
+     pname = "64gram-unwrapped";
+-    version = "1.1.82";
++    version = "1.1.83";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "6.2.3";
-+  version = "6.2.4";
+     src = fetchFromGitHub {
+       owner = "TDesktop-x64";
+       repo = "tdesktop";
+       tag = "v${version}";
+-      hash = "sha256-Jul9gKhoazNMicdkZerzAPpsuO+MSvtqr6ZzaALTeJ0=";
++      hash = "sha256-gx+JKmf0bVgVCoIsI6dyAL9aELJm9oJD68cEBjfkI+A=";
+       fetchSubmodules = true;
+     };
  
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-ojhZgzxNXUkJaXoERuOti4E2vaGLsEoQp3eSuYtvhrY=";
-+    hash = "sha256-Ku2fOmAX8qtB0YO/oA9zS/c3QAPFCHVJMXHNySIkIGI=";
-   };
- 
-   nativeBuildInputs = [
