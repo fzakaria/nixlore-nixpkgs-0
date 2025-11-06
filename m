@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsbck: 1.0.0 -> 1.0.1
-Date: Thu, 06 Nov 2025 14:35:38 +0000
-Message-ID: <459141.c3497548967@nixpkgs.nixlore.dev>
-In-Reply-To: <459141@nixpkgs.nixlore.dev>
-References: <459141@nixpkgs.nixlore.dev>
+Subject: Re: firefox: needs to be build locally when config.rocmSupport is enabled
+Date: Thu, 06 Nov 2025 14:38:03 +0000
+Message-ID: <459100.c3497558743@nixpkgs.nixlore.dev>
+In-Reply-To: <459100@nixpkgs.nixlore.dev>
+References: <459100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459141#issuecomment-3497548967
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459100#issuecomment-3497558743
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@beeb wants to merge this PR.
+> I hoped it would be covered by [#446976](https://github.com/NixOS/nixpkgs/pull/446976).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: beeb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: beeb is a maintainer of all touched packages.
+ROCm is definitely in the cache, I think the reason that Firefox is not built is because the variation of Firefox with `onnxruntime.override { rocmSupport = true; }` is not evaluated.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I am not sure but it seems adding the package to `release-cuda.nix` force it being evaluated/built as like `config.nixpkgs.cudaSupport = true`, so this is why it works there?
+
+https://github.com/NixOS/nixpkgs/blob/8d5a0bb193d278c635d9031db75f38919dab0af8/pkgs/top-level/release-cuda.nix#L68-L69
