@@ -1,19 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semiphemeral: drop
-Date: Thu, 06 Nov 2025 14:46:31 +0000
-Message-ID: <459146.r3428558143@nixpkgs.nixlore.dev>
-In-Reply-To: <459146@nixpkgs.nixlore.dev>
-References: <459146@nixpkgs.nixlore.dev>
+Subject: Re: firefox: needs to be build locally when config.rocmSupport is enabled
+Date: Thu, 06 Nov 2025 14:46:55 +0000
+Message-ID: <459100.c3497601561@nixpkgs.nixlore.dev>
+In-Reply-To: <459100@nixpkgs.nixlore.dev>
+References: <459100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459146#pullrequestreview-3428558143
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459100#issuecomment-3497601561
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think we might just need to update release-attrPaths.json. Looking.
 
-LGTM
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Yes, it seems `onnxruntime` is missing from `release-attrPaths.json`, probably because support for ROCm was added later after #446976.
