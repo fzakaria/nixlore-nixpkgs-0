@@ -1,46 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.extendMkDerivation: add argument excludeFunctionArgNames and improve argument documentation
-Date: Thu, 06 Nov 2025 13:38:26 +0000
-Message-ID: <459124.rc2498999581@nixpkgs.nixlore.dev>
-In-Reply-To: <459124.patch.302670328015@nixpkgs.nixlore.dev>
-References: <459124@nixpkgs.nixlore.dev> <459124.patch.302670328015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goodvibes: 0.8.2 -> 0.8.3
+Date: Thu, 06 Nov 2025 13:41:00 +0000
+Message-ID: <459135.c3497317938@nixpkgs.nixlore.dev>
+In-Reply-To: <459135@nixpkgs.nixlore.dev>
+References: <459135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459124#discussion_r2498999581
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459135#issuecomment-3497317938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -763,11 +763,12 @@ rec {
-> [...]
->  
->      `extendMkDerivation`-specific configurations
-> -    : `constructDrv`: Base build helper, the `mkDerivation`-like build helper to extend.
-> -    : `excludeDrvArgNames`: Argument names not to pass from the input fixed-point arguments to `constructDrv`. Note: It doesn't apply to the updating arguments returned by `extendDrvArgs`.
-> -    : `extendDrvArgs` : An extension (overlay) of the argument set, like the one taken by [overrideAttrs](#sec-pkg-overrideAttrs) but applied before passing to `constructDrv`.
-> -    : `inheritFunctionArgs`: Whether to inherit `__functionArgs` from the base build helper (default to `true`).
-> -    : `transformDrv`: Function to apply to the result derivation (default to `lib.id`).
-> +    : `constructDrv` (required): Base build helper, the `mkDerivation`-like build helper to extend.
+@zendo wants to merge this PR.
 
-A prior issue unrelated to this PR, but this [definition list](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#definition-lists) syntax is incorrect.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: zendo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zendo is a maintainer of all touched packages.
 
-The `:` prefix indicates this line is the "definition" of the prior line, so it should look like:
-
-```
-`foo`
-: definition for `foo`.
-
-`bar`
-: definition for `bar`.
-
-`settings`
-: `subopt`
-  : definition for `settings.subopt`.
-
-  `subopt2`
-  : definition for `settings.subopt2`.
-```
-
-Normally I'd call this out-of-scope, but since you have a "adjust default value documentation" commit, you could also justify including a "fix definition list syntax" commit earlier in the patch series.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
