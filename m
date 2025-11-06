@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_24: 1.24.9 -> 1.24.10
-Date: Thu, 06 Nov 2025 07:19:06 +0000
-Message-ID: <459034.merged.1762413546@nixpkgs.nixlore.dev>
-In-Reply-To: <459034@nixpkgs.nixlore.dev>
-References: <459034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mocha: migrate from nodePackages
+Date: Thu, 06 Nov 2025 07:19:47 +0000
+Message-ID: <458864.c3495459556@nixpkgs.nixlore.dev>
+In-Reply-To: <458864@nixpkgs.nixlore.dev>
+References: <458864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459034
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458864#issuecomment-3495459556
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2744c817847f60323a255fe653938efbc5c87c4e.
+This one also needs a rebase, theese large shared files are realy annoying, hopfuly we have it gone soon.
