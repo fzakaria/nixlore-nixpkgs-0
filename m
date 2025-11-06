@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.actron-neo-api: 0.1.84 -> 0.1.87
-Date: Thu, 06 Nov 2025 13:04:19 +0000
-Message-ID: <459145.patch.88cad7c39156@nixpkgs.nixlore.dev>
-In-Reply-To: <459145@nixpkgs.nixlore.dev>
-References: <459145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/merge: add hint about stuck GitHub
+Date: Thu, 06 Nov 2025 13:08:40 +0000
+Message-ID: <459122.rc2498909031@nixpkgs.nixlore.dev>
+In-Reply-To: <459122.patch.d086c6c6b3f8@nixpkgs.nixlore.dev>
+References: <459122@nixpkgs.nixlore.dev> <459122.patch.d086c6c6b3f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459145/commits/88cad7c391562d1f8398d7a0156567786c0de29f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459122#discussion_r2498909031
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/actron-neo-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -287,7 +287,12 @@ async function handleMerge({
+> [...]
+>        await react('ROCKET')
+>        try {
+> -        body.push(`:heavy_check_mark: ${await merge()} (#306934)`)
+> +        body.push(
+> +          `:heavy_check_mark: ${await merge()} (#306934)`,
+> +          '',
+> +          '> [!TIP]',
+> +          '> Sometimes GitHub is stuck after enabling auto-merge. In this case, leave another approval to trigger the merge.',
 
-diff --git a/pkgs/development/python-modules/actron-neo-api/default.nix b/pkgs/development/python-modules/actron-neo-api/default.nix
-index bd64ad0e9547..5abba9e3fad4 100644
---- a/pkgs/development/python-modules/actron-neo-api/default.nix
-+++ b/pkgs/development/python-modules/actron-neo-api/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "actron-neo-api";
--  version = "0.1.84";
-+  version = "0.1.87";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kclif9";
-     repo = "actronneoapi";
-     tag = "v${version}";
--    hash = "sha256-ihIg264ZX0tCfRwVLkiq62ke2G125ObcrVabPCDrc4c=";
-+    hash = "sha256-8Y1vl+KjjAnobb9wORZCcXTLStuGOth3dlX0Goq+pxE=";
-   };
- 
-   build-system = [
+I think it'd be better not to include this tip when directly enqueueing a PR, so could we move this so it is exclusive to the auto-merge mutation?
+
+If that means it ends up in a different part of the comment body, I guess we could create a `wasAutoMerged` variable and predicate this tip on it.
