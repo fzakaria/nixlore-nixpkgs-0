@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notesnook: 3.2.4 -> 3.3.1
-Date: Thu, 06 Nov 2025 09:38:07 +0000
-Message-ID: <451375.c3496176758@nixpkgs.nixlore.dev>
-In-Reply-To: <451375@nixpkgs.nixlore.dev>
-References: <451375@nixpkgs.nixlore.dev>
+Subject: Re: buildComposerProject2: all FODs broken
+Date: Thu, 06 Nov 2025 09:41:56 +0000
+Message-ID: <451395.c3496194623@nixpkgs.nixlore.dev>
+In-Reply-To: <451395@nixpkgs.nixlore.dev>
+References: <451395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451375#issuecomment-3496176758
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451395#issuecomment-3496194623
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@j0lol it looks like you are not part of the @NixOS/nixpkgs-maintainers team, you likely missed the invite when you became maintainer / the team was created. This means you can't be requested for review properly. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for how to do that.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/reinforments-for-php-maintenance-needed/71794/1
