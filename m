@@ -1,15 +1,49 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] go_1_24: 1.24.9 -> 1.24.10
-Date: Thu, 06 Nov 2025 08:11:34 +0000
-Message-ID: <459059.merged.1762416694@nixpkgs.nixlore.dev>
-In-Reply-To: <459059@nixpkgs.nixlore.dev>
-References: <459059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pkgsite: 0-unstable-2025-10-09 -> 0-unstable-2025-10-24
+Date: Thu, 06 Nov 2025 08:12:30 +0000
+Message-ID: <459067.c3495761233@nixpkgs.nixlore.dev>
+In-Reply-To: <459067@nixpkgs.nixlore.dev>
+References: <459067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459059
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459067#issuecomment-3495761233
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as b7daf434503dfe1ad55761fe7a711efa1b8231e0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459067`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/19128902914
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
