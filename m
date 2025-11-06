@@ -1,55 +1,47 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feishin: add mpv to path
-Date: Thu, 06 Nov 2025 14:08:27 +0000
-Message-ID: <459155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feishin: add mpv to path
+Date: Thu, 06 Nov 2025 14:08:28 +0000
+Message-ID: <459155.patch.4b4d81ae8427@nixpkgs.nixlore.dev>
+In-Reply-To: <459155@nixpkgs.nixlore.dev>
+References: <459155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459155/commits/4b4d81ae84277c0959dc261874cd4176942973ac
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `mpv` to propagated build inputs, as `mpv` is used in Feishin and serves as a replacement for the web player.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add `mpv` to path, as `mpv` is used in Feishin and serves as a replacement for the web player.
 ---
+ pkgs/by-name/fe/feishin/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459155
-base-commit: 1a54f31568470434636e3dbaf2f77eda5c928ba9
+diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
+index bd387db9a229..22fdc0fc52c0 100644
+--- a/pkgs/by-name/fe/feishin/package.nix
++++ b/pkgs/by-name/fe/feishin/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   electron_38,
+   dart-sass,
++  mpv,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   pnpm,
+@@ -97,6 +98,7 @@ buildNpmPackage {
+     mkdir -p $out/{Applications,bin}
+     cp -r dist/**/Feishin.app $out/Applications/
+     makeWrapper $out/Applications/Feishin.app/Contents/MacOS/Feishin $out/bin/feishin \
++      --prefix PATH : "${lib.makeBinPath [ mpv ]}" \
+       --set DISABLE_AUTO_UPDATES 1
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
+@@ -110,6 +112,7 @@ buildNpmPackage {
+     # Set ELECTRON_FORCE_IS_PACKAGED=1.
+     # https://github.com/electron/electron/issues/35153#issuecomment-1202718531
+     makeWrapper ${lib.getExe electron} $out/bin/feishin \
++      --prefix PATH : "${lib.makeBinPath [ mpv ]}" \
+       --add-flags $out/share/feishin/resources/app.asar \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --set ELECTRON_FORCE_IS_PACKAGED 1 \
