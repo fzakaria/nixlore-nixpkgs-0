@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-10-09 -> 0-unstable-2025-10-24
-Date: Thu, 06 Nov 2025 08:04:59 +0000
-Message-ID: <456526.c3495710412@nixpkgs.nixlore.dev>
-In-Reply-To: <456526@nixpkgs.nixlore.dev>
-References: <456526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adjust webdav settings after v5 release
+Date: Thu, 06 Nov 2025 08:43:26 +0000
+Message-ID: <456544.c3495902146@nixpkgs.nixlore.dev>
+In-Reply-To: <456544@nixpkgs.nixlore.dev>
+References: <456544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456526#issuecomment-3495710412
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456544#issuecomment-3495902146
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #459067
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6041
