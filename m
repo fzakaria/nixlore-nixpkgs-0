@@ -1,56 +1,85 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <225773816+qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zx: 8.5.4 -> 8.8.5
-Date: Thu, 06 Nov 2025 06:41:42 +0000
-Message-ID: <459052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zx: 8.5.4 -> 8.8.5
+Date: Thu, 06 Nov 2025 06:41:43 +0000
+Message-ID: <459052.patch.db4d0252ead4@nixpkgs.nixlore.dev>
+In-Reply-To: <459052@nixpkgs.nixlore.dev>
+References: <459052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459052/commits/db4d0252ead49800a73f241390c2e680b828a200
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/google/zx/releases/tag/8.8.5
-https://github.com/google/zx/compare/8.5.4...8.8.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/zx/zx/package.nix | 37 ++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459052
-base-commit: 2e3c79546b0cea34b066dab1c1a6406ea349989b
+diff --git a/pkgs/by-name/zx/zx/package.nix b/pkgs/by-name/zx/zx/package.nix
+index 72907cae3321..c990625106ff 100644
+--- a/pkgs/by-name/zx/zx/package.nix
++++ b/pkgs/by-name/zx/zx/package.nix
+@@ -14,31 +14,40 @@ let
+       args:
+       buildGoModule (
+         args
+-        // rec {
+-          version = "0.25.3";
+-          src = fetchFromGitHub {
+-            owner = "evanw";
+-            repo = "esbuild";
+-            tag = "v${version}";
+-            hash = "sha256-YYwvz6TCLAtVHsmXLGC+L/CQVAy5qSFU6JS1o5O5Zkg=";
+-          };
+-          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+-        }
++        // (
++          let
++            version = "0.25.10";
++          in
++          {
++            inherit version;
++            src = fetchFromGitHub {
++              owner = "evanw";
++              repo = "esbuild";
++              tag = "v${version}";
++              hash = "sha256-EkQOIHqVrULig7s3w4nI8/yVIz2NZA5DCrMof0HHvHM=";
++            };
++            vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
++          }
++        )
+       );
+   };
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "zx";
+-  version = "8.5.4";
++  version = "8.8.5";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "zx";
+     tag = finalAttrs.version;
+-    hash = "sha256-328I8SgBIeTCNFH3Ahm9Zb1OCxwGuhWE/iWmDHElbsA=";
++    hash = "sha256-TB4TDGvrMqJgLGm2E3wGLg/uJv3YmbAuxTuZGerj7vM=";
+   };
+ 
+-  npmDepsHash = "sha256-R0pCoITmLQBj0T1iIXXN4clpEKDn9wkG5Ke0AedgnlQ=";
++  npmDepsHash = "sha256-yr4oPr4tTFfl+uUc2RJnVkmzSVHrw2adzWuZ+R2bQaU=";
++
++  makeCacheWritable = true;
++
++  npmFlags = [ "--legacy-peer-deps" ];
+ 
+   env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
+ 
+@@ -46,6 +55,8 @@ buildNpmPackage (finalAttrs: {
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
++  versionCheckProgramArg = "--version";
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
