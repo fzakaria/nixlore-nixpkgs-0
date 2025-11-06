@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Thu, 06 Nov 2025 11:49:24 +0000
-Message-ID: <459118.merged.1762429764@nixpkgs.nixlore.dev>
-In-Reply-To: <459118@nixpkgs.nixlore.dev>
-References: <459118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] maintainers/github-teams.json: Automated sync
+Date: Thu, 06 Nov 2025 11:50:30 +0000
+Message-ID: <459120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459118
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fdd3c164b848365e43640b9cc42ab3681c8cc0b.
+Bot-based backport to `release-25.05`, triggered by a label in #459118.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459120
+base-commit: 947055a537cc60a33a1c071ae244f78a7f5d8e98
