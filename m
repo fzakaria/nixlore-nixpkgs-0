@@ -1,36 +1,41 @@
-From: "Leon Klingele" <git@leonklingele.de>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_25: 1.25.3 -> 1.25.4
-Date: Thu, 06 Nov 2025 04:25:57 +0000
-Message-ID: <459033.patch.5cb4fe3fef52@nixpkgs.nixlore.dev>
-In-Reply-To: <459033@nixpkgs.nixlore.dev>
-References: <459033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {lima,colima}: use pkill from nixpkgs on non-darwin
+Date: Thu, 06 Nov 2025 04:34:32 +0000
+Message-ID: <458941.rc2497293596@nixpkgs.nixlore.dev>
+In-Reply-To: <458941.patch.a9b8ff8c8cae@nixpkgs.nixlore.dev>
+References: <458941@nixpkgs.nixlore.dev> <458941.patch.a9b8ff8c8cae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459033/commits/5cb4fe3fef528395bc769b350a21d85ffec0f4be
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458941#discussion_r2497293596
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.25.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/lima/package.nix b/pkgs/by-name/li/lima/package.nix
+> @@ -40,6 +41,13 @@ buildGoModule (finalAttrs: {
+> [...]
+>        --replace-fail 'rm -rf _output vendor' 'rm -rf _output'
+> +  ''
+> +  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+> +    substituteInPlace pkg/networks/commands.go \
+> +      --replace-fail '/usr/bin/pkill' '${lib.getExe' procps "pkill"}'
+> +
+> +    substituteInPlace pkg/networks/usernet/recoincile.go \
+> +      --replace-fail '/usr/bin/pkill' '${lib.getExe' procps "pkill"}'
 
-diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
-index 20f8bc52a533..fcf12a2d82be 100644
---- a/pkgs/development/compilers/go/1.25.nix
-+++ b/pkgs/development/compilers/go/1.25.nix
-@@ -56,11 +56,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.25.3";
-+  version = "1.25.4";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-qBpLpZPQAV4QxR4mfeP/B8eskU38oDfZUX0ClRcJd5U=";
-+    hash = "sha256-FgBDt/F7bWC1A2lDaRf9qNUDRkC6Oa4kMca5WoicyYw=";
-   };
- 
-   strictDeps = true;
+**praise**:
+
+I can reproduce this by
+
+```console
+> limactl start --network=lima:user-v2
+> limactl stop
+...
+INFO[0000] [hostagent] Shutting down QEMU with the power button
+INFO[0000] [hostagent] Sending QMP system_powerdown command
+INFO[0001] [hostagent] QEMU has exited
+INFO[0001] Waiting for the instance to shut down
+INFO[0002] The instance default has shut down
+FATA[0002] failed to stop usernet "user-v2": failed to run [/usr/bin/pkill -F /home/uname/.lima/_networks/user-v2/usernet_user-v2.pid]: stdout="", stderr="": fork/exec /usr/bin/pkill: no such file or directory
+```
