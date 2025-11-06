@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtconnectivity: fix build on darwin
-Date: Thu, 06 Nov 2025 08:34:07 +0000
-Message-ID: <459045.c3495864954@nixpkgs.nixlore.dev>
-In-Reply-To: <459045@nixpkgs.nixlore.dev>
-References: <459045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.7.52 -> 2.0.64; use .deb packages
+Date: Thu, 06 Nov 2025 08:34:46 +0000
+Message-ID: <458871.c3495867859@nixpkgs.nixlore.dev>
+In-Reply-To: <458871@nixpkgs.nixlore.dev>
+References: <458871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459045#issuecomment-3495864954
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458871#issuecomment-3495867859
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you reorder the list back to how it was, so we don't need to eat the rebuilds on Linux?
+I do personally feel that deb packages are "trickier" as we don't have any dependency resolution, but I may be wrong.
