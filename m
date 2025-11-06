@@ -1,19 +1,39 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] maintainers: drop various inactive maintainers
+Subject: [PATCH 1/1] spandsp: backport additional memory safety fix
 Date: Thu, 06 Nov 2025 11:25:31 +0000
-Message-ID: <459104.r3427684938@nixpkgs.nixlore.dev>
-In-Reply-To: <459104@nixpkgs.nixlore.dev>
-References: <459104@nixpkgs.nixlore.dev>
+Message-ID: <459116.patch.954c7a17bb43@nixpkgs.nixlore.dev>
+In-Reply-To: <459116@nixpkgs.nixlore.dev>
+References: <459116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459104#pullrequestreview-3427684938
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459116/commits/954c7a17bb43bdcfc0b64076a95d967bcc05ceba
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This one caused a test failure on x86_64-unknown-linux-musl.
 
-Diff LGTM
+Closes: https://github.com/NixOS/nixpkgs/issues/458398
+---
+ pkgs/development/libraries/spandsp/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+diff --git a/pkgs/development/libraries/spandsp/default.nix b/pkgs/development/libraries/spandsp/default.nix
+index 9720e110f7cf..0a06b112e4c2 100644
+--- a/pkgs/development/libraries/spandsp/default.nix
++++ b/pkgs/development/libraries/spandsp/default.nix
+@@ -13,8 +13,11 @@
+   patches = [
+     (fetchpatch {
+       url = "https://github.com/freeswitch/spandsp/commit/f7b96b08db148763039cf3459d0e00da9636eb92.patch";
+-      includes = [ "spandsp-sim/g1050.c" ];
+-      hash = "sha256-TwMhWJXQG/UaWddWgice0klp1uATyHMiE6DcsCebXYQ=";
++      includes = [
++        "spandsp-sim/g1050.c"
++        "spandsp-sim/test_utils.c"
++      ];
++      hash = "sha256-2MmVgyMUK0Zn+mL7IX57Y7brYpgmt4GVlis5/NstuNM=";
+     })
+     (fetchpatch {
+       url = "https://github.com/freeswitch/spandsp/commit/f47bcdc301fbddad44e918939eed1b361882f740.patch";
