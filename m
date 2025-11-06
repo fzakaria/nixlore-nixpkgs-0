@@ -1,22 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arc_unpacker: fix aarch64 build
-Date: Thu, 06 Nov 2025 01:50:33 +0000
-Message-ID: <458984.c3494439976@nixpkgs.nixlore.dev>
-In-Reply-To: <458984@nixpkgs.nixlore.dev>
-References: <458984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ispc: unbreak on darwin
+Date: Thu, 06 Nov 2025 01:52:10 +0000
+Message-ID: <458797.c3494443134@nixpkgs.nixlore.dev>
+In-Reply-To: <458797@nixpkgs.nixlore.dev>
+References: <458797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458984#issuecomment-3494439976
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458797#issuecomment-3494443134
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On `aarch64-linux`, I'm getting a failure due to:
+I would suspect that #407738, which changed the default LLVM from 19 to 21, might be the cause.
 
-```
-/nix/store/z6c8n7gxx2i57zvmri96j4zgxb8v4v1f-gcc-14.3.0/include/c++/14.3.0/bits/stl_algobase.h:2124:22: error: no match for 'operator-' (operand types are 'au::algo::Range::Iterator' and 'au::algo::Range::Iterator')
- 2124 |       switch (__last - __first)
-      |               ~~~~~~~^~~~~~~~~
-
-```
+**Update**: I can now confirm it's related — the build works fine with LLVM 19 without any patches. I suspect this is due to an LLVM version mismatch: the build uses libcxx 19 (from darwin stdenv), while LLVM 21 is provided as a runtime dependency.
