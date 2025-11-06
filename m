@@ -1,48 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/40] baikal: unbreak, fix `vendorHash`
-Date: Thu, 06 Nov 2025 20:33:25 +0000
-Message-ID: <459254.patch.8d5c6ffa960f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/40] bookstack: update `vendorHash`
+Date: Thu, 06 Nov 2025 20:33:26 +0000
+Message-ID: <459254.patch.ee566476c133@nixpkgs.nixlore.dev>
 In-Reply-To: <459254@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/8d5c6ffa960f27d131dbe1067346de45706c96b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/ee566476c133e4fd35500ce846dd80b40d1b2be4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/baikal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bo/bookstack/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ba/baikal/package.nix b/pkgs/by-name/ba/baikal/package.nix
-index 08103ccf5225..68f6a16d9474 100644
---- a/pkgs/by-name/ba/baikal/package.nix
-+++ b/pkgs/by-name/ba/baikal/package.nix
-@@ -6,22 +6,22 @@
- php.buildComposerProject2 (finalAttrs: {
-   pname = "baikal";
-   version = "0.10.1";
-+
-   src = fetchFromGitHub {
-     owner = "sabre-io";
-     repo = "Baikal";
-     tag = finalAttrs.version;
-     hash = "sha256-YQQwTdwfHQZdUhO5HbScj/Bl8ype7TtPI3lHjvz2k04=";
+diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
+index 1bfd9cf6d8b8..04c481a763cf 100644
+--- a/pkgs/by-name/bo/bookstack/package.nix
++++ b/pkgs/by-name/bo/bookstack/package.nix
+@@ -17,7 +17,7 @@ php83.buildComposerProject2 (finalAttrs: {
+     hash = "sha256-2JyWCP2ISgl82P6W5dL5Zbl+phgREQEonQ+12fu3q/E=";
    };
-+
-   # It doesn't provide a composer.lock file, we have to generate manually.
-   composerLock = ./composer.lock;
--  vendorHash = "sha256-dYg7cULL4gquR5EenA0lD9ZC9Ge4qNwFFDNhELKgSso=";
-+  vendorHash = "sha256-TM0dyr90bUDxUwywwkeHh0pAWkTB8FV3ricWCHGxA7k=";
  
-   meta = {
-     description = "Lightweight CalDAV+CardDAV server that offers an extensive web interface with easy management of users, address books and calendars";
-     homepage = "https://sabre.io/baikal/";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ wrvsrx ];
--    # vendorHash non-reproducible
--    broken = true;
-   };
- })
+-  vendorHash = "sha256-7T2pdzjqkT0bRw1d7IVVFHjJ22qKNj4czf5q8Xbs/aw=";
++  vendorHash = "sha256-tuVei2GRTrYyJQtX7Y7A4pgCjqhS+xjaH1FoCwjrHUg=";
+ 
+   passthru = {
+     phpPackage = php83;
