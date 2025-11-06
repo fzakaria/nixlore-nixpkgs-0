@@ -1,36 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ci/github-script/bot: limit concurrency in PR runs
-Date: Thu, 06 Nov 2025 15:17:51 +0000
-Message-ID: <459170.patch.cd7f83638e0e@nixpkgs.nixlore.dev>
-In-Reply-To: <459170@nixpkgs.nixlore.dev>
-References: <459170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.meta.release-packagePlatforms: regenerate
+Date: Thu, 06 Nov 2025 15:20:55 +0000
+Message-ID: <459165.merged.1762442455@nixpkgs.nixlore.dev>
+In-Reply-To: <459165@nixpkgs.nixlore.dev>
+References: <459165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459170/commits/cd7f83638e0e96f667ce904a3f0363967f654cef
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459165
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This lead to reaching secondary API limits in a treewide recently, so we
-better limit it to where we actually need it.
----
- ci/github-script/bot.js | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index c66a91583140..34abe96941fb 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -576,7 +576,10 @@ module.exports = async ({ github, context, core, dry }) => {
- 
-   // Controls level of parallelism. Applies to both the number of concurrent requests
-   // as well as the number of concurrent workers going through the list of PRs.
--  const maxConcurrent = 20
-+  // We'll only boost concurrency when we're running many PRs in parallel on a schedule,
-+  // but not for single PRs. This avoids things going wild, when we accidentally make
-+  // too many API requests on treewides.
-+  const maxConcurrent = context.eventName === 'pull_request' ? 1 : 20
- 
-   await withRateLimit({ github, core, maxConcurrent }, async (stats) => {
-     if (context.payload.pull_request) {
+Merged into master as a7592f18e4aa9a63b267abaaaa7b936d0663d552.
