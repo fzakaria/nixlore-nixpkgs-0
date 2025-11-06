@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20251028154325 -> 20251105132907
-Date: Thu, 06 Nov 2025 21:33:15 +0000
-Message-ID: <458980.r3430649000@nixpkgs.nixlore.dev>
-In-Reply-To: <458980@nixpkgs.nixlore.dev>
-References: <458980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.environs: 14.4.0 -> 14.5.0
+Date: Thu, 06 Nov 2025 21:34:02 +0000
+Message-ID: <458981.r3430652380@nixpkgs.nixlore.dev>
+In-Reply-To: <458981@nixpkgs.nixlore.dev>
+References: <458981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458980#pullrequestreview-3430649000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458981#pullrequestreview-3430652380
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
