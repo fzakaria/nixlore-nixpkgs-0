@@ -1,70 +1,65 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dask: 2025.10.0 -> 2025.11.0
-Date: Thu, 06 Nov 2025 21:13:14 +0000
-Message-ID: <459261.patch.5120256615b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.distributed: 2025.10.0 -> 2025.11.0
+Date: Thu, 06 Nov 2025 21:13:15 +0000
+Message-ID: <459261.patch.6a02c451da76@nixpkgs.nixlore.dev>
 In-Reply-To: <459261@nixpkgs.nixlore.dev>
 References: <459261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459261/commits/5120256615b09b2ef1dab1b08e33cd2a41a62bbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459261/commits/6a02c451da76ad38fd1e0fc40336884a4a8b5767
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/dask/compare/2025.10.0...2025.11.0
+Diff: https://github.com/dask/distributed/compare/2025.10.0...2025.11.0
 
-Changelog: https://docs.dask.org/en/latest/changelog.html
+Changelog: https://github.com/dask/distributed/releases/tag/2025.11.0
 ---
- .../python-modules/dask/default.nix           | 23 ++++++-------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ .../python-modules/distributed/default.nix        | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 9dee7a37aa21..af46945b5197 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -5,6 +5,7 @@
- 
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index 8beeb848a05c..cb0bc96793e1 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -6,7 +6,6 @@
    # build-system
    setuptools,
-+  setuptools-scm,
+   setuptools-scm,
+-  versioneer,
  
    # dependencies
    click,
-@@ -38,30 +39,20 @@
+@@ -28,28 +27,20 @@
  
  buildPythonPackage rec {
-   pname = "dask";
+   pname = "distributed";
 -  version = "2025.10.0";
 +  version = "2025.11.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "dask";
-     repo = "dask";
+     repo = "distributed";
      tag = version;
--    hash = "sha256-xPgMhydsFmwg0kyl3Lst1N+CsbbnsWdPOtkZ8BMPDR8=";
-+    hash = "sha256-cU4w4dqJQ3ew+fRyD7Lc4URNfW738kKqls6k6j65pIo=";
+-    hash = "sha256-qO03jwZeOjDP/BQxK8OFma5BxGF9nBoXVFWFGa+EQ00=";
++    hash = "sha256-b6kVrRPGbPyss0Wl56qQFjZOznLH9Y3HQlEHo9d6X9I=";
    };
  
 -  postPatch = ''
--    # versioneer hack to set version of GitHub package
--    echo "def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '${version}'}" > dask/_version.py
--
--    substituteInPlace setup.py \
--      --replace-fail "import versioneer" "" \
--      --replace-fail "version=versioneer.get_version()," "version='${version}'," \
--      --replace-fail "cmdclass=versioneer.get_cmdclass()," ""
--
 -    substituteInPlace pyproject.toml \
--      --replace-fail ', "versioneer[toml]==0.29"' ""
+-      --replace-fail "versioneer[toml]==" "versioneer[toml]>=" \
+-      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
 -  '';
 -
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
+   build-system = [
+     setuptools
+     setuptools-scm
+-    versioneer
+-  ]
+-  ++ versioneer.optional-dependencies.toml;
 +  ];
  
-   dependencies = [
-     click
+   pythonRelaxDeps = [ "dask" ];
+ 
