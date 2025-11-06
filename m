@@ -1,17 +1,17 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] music-assistant: 2.6.0 -> 2.6.2, librespot-ma: 0.6.0-unstable-2025-08-10 -> 0.7.1-unstable-2025-11-06
-Date: Thu, 06 Nov 2025 23:12:21 +0000
-Message-ID: <458500.r3430909824@nixpkgs.nixlore.dev>
-In-Reply-To: <458500@nixpkgs.nixlore.dev>
-References: <458500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pylance: 0.38.3 -> 0.39.0
+Date: Thu, 06 Nov 2025 23:24:25 +0000
+Message-ID: <458393.r3430956431@nixpkgs.nixlore.dev>
+In-Reply-To: <458393@nixpkgs.nixlore.dev>
+References: <458393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458500#pullrequestreview-3430909824
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458393#pullrequestreview-3430956431
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sweenu <sweenu@users.noreply.github.com>
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
