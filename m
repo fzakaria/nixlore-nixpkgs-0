@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-10-30 -> 2025-11-01
-Date: Thu, 06 Nov 2025 08:25:37 +0000
-Message-ID: <458930.c3495813003@nixpkgs.nixlore.dev>
-In-Reply-To: <458930@nixpkgs.nixlore.dev>
-References: <458930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/bot: request reviewers
+Date: Thu, 06 Nov 2025 08:26:43 +0000
+Message-ID: <458604.rc2497981772@nixpkgs.nixlore.dev>
+In-Reply-To: <458604.rc2493456583@nixpkgs.nixlore.dev>
+References: <458604@nixpkgs.nixlore.dev> <458604.rc2493456583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458930#issuecomment-3495813003
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458604#discussion_r2497981772
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
+> @@ -0,0 +1,125 @@
+> [...]
+> +  const reviewers = (
+> +    await Promise.all(
+> +      Array.from(new_reviewers, async (username) => {
+> +        try {
+> +          await github.rest.repos.checkCollaborator({
+> +            ...context.repo,
+> +            username,
+> +          })
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 458930`
-Commit: `7280078c9e9be94786356d3a80c1f96f912d768f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+I double checked. Even with my limited admin privileges I can see the permissions of the two apps - everything that the nix owners app has in permissions, the nixpkgs-ci app now has, too. So this should be a non-issue.
