@@ -1,49 +1,30 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib.extendMkDerivation: fix argument documentation layout
-Date: Thu, 06 Nov 2025 11:56:51 +0000
-Message-ID: <459124.patch.7f6ce9097f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib.extendMkDerivation: document the typical usage of inheritFunctionArgs
+Date: Thu, 06 Nov 2025 11:56:52 +0000
+Message-ID: <459124.patch.d75b20351468@nixpkgs.nixlore.dev>
 In-Reply-To: <459124@nixpkgs.nixlore.dev>
 References: <459124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459124/commits/7f6ce9097f3a37052c60493ec6746f1a8a3eebbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459124/commits/d75b2035146827347f53918004d95fcba65be7a0
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/customisation.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ lib/customisation.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 55117f8289d0..0422ea05b576 100644
+index 0422ea05b576..77875d91d38f 100644
 --- a/lib/customisation.nix
 +++ b/lib/customisation.nix
-@@ -763,11 +763,21 @@ rec {
-     # Inputs
+@@ -775,6 +775,7 @@ rec {
  
-     `extendMkDerivation`-specific configurations
--    : `constructDrv` (required): Base build helper, the `mkDerivation`-like build helper to extend.
--    : `excludeDrvArgNames` (default to `[ ]`): Argument names not to pass from the input fixed-point arguments to `constructDrv`. Note: It doesn't apply to the updating arguments returned by `extendDrvArgs`.
--    : `extendDrvArgs` (required): An extension (overlay) of the argument set, like the one taken by [overrideAttrs](#sec-pkg-overrideAttrs) but applied before passing to `constructDrv`.
--    : `inheritFunctionArgs` (default to `true`): Whether to inherit `__functionArgs` from the base build helper.
--    : `transformDrv` (default to `lib.id`): Function to apply to the result derivation.
-+    : `constructDrv` (required)
-+      : Base build helper, the `mkDerivation`-like build helper to extend.
-+
-+      `excludeDrvArgNames` (default to `[ ]`)
-+      : Argument names not to pass from the input fixed-point arguments to `constructDrv`.
-+        It doesn't apply to the updating arguments returned by `extendDrvArgs`.
-+
-+      `extendDrvArgs` (required)
-+      : An extension (overlay) of the argument set, like the one taken by [overrideAttrs](#sec-pkg-overrideAttrs) but applied before passing to `constructDrv`.
-+
-+      `inheritFunctionArgs` (default to `true`)
-+      : Whether to inherit `__functionArgs` from the base build helper.
-+
-+      `transformDrv` (default to `lib.id`)
-+      : Function to apply to the result derivation.
+       `inheritFunctionArgs` (default to `true`)
+       : Whether to inherit `__functionArgs` from the base build helper.
++        Set `inheritFunctionArgs` to `false` when `extendDrvArgs`'s `args` set pattern does not contain an ellipsis.
  
-     # Type
- 
+       `transformDrv` (default to `lib.id`)
+       : Function to apply to the result derivation.
