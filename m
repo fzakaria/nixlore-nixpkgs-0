@@ -1,15 +1,15 @@
-From: "Wlnfr" <Wlnfr@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brave: Some text is not rendering
-Date: Thu, 06 Nov 2025 15:46:27 +0000
-Message-ID: <459131.c3497935148@nixpkgs.nixlore.dev>
-In-Reply-To: <459131@nixpkgs.nixlore.dev>
-References: <459131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium,chromedriver: 142.0.7444.59 -> 142.0.7444.134
+Date: Thu, 06 Nov 2025 15:46:52 +0000
+Message-ID: <459152.merged.1762444012@nixpkgs.nixlore.dev>
+In-Reply-To: <459152@nixpkgs.nixlore.dev>
+References: <459152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459131#issuecomment-3497935148
-X-GitHub-Login: Wlnfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459152
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it affects google chrome too, maybe chromium has a new dependency? Or a new version of existing dependencies broke something. Since if it was an actual chromium bug, I would expect that brave flatpak and .deb(on Mint) would have broken rendering too
+Merged into master as 4aee85a83d14499792c561d0e19f07050d5b8405.
