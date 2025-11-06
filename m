@@ -1,19 +1,28 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Immich: Problems with machine-learning
-Date: Thu, 06 Nov 2025 19:42:21 +0000
-Message-ID: <459159.c3499103582@nixpkgs.nixlore.dev>
-In-Reply-To: <459159@nixpkgs.nixlore.dev>
-References: <459159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers: remove freezeboy
+Date: Thu, 06 Nov 2025 19:43:46 +0000
+Message-ID: <459237.rc2500574908@nixpkgs.nixlore.dev>
+In-Reply-To: <459237.patch.0f383821c5a7@nixpkgs.nixlore.dev>
+References: <459237@nixpkgs.nixlore.dev> <459237.patch.0f383821c5a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459159#issuecomment-3499103582
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459237#discussion_r2500574908
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What happens right after you change the machine learning model? Does it successfully download the model? Where is it stored in the file system?
+> diff --git a/pkgs/development/python-modules/yamlloader/default.nix b/pkgs/development/python-modules/yamlloader/default.nix
+> @@ -1,25 +1,24 @@
+> [...]
+>  
+> -  disabled = pythonOlder "3.7";
+> -
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-wQrBMhpiaxyosJ0/Ov6YVbgYORxZmSp2tl5KLZXqxBs=";
+> +  src = fetchFromGitHub {
+> +    owner = "Phynix";
 
-I don't changed it. I used my external DB which I'm already using for the docker instance. The modals are downloaded and stored under `/var/cache/immich/clip/XLM-Roberta-Large-Vit-B-16Plus` and `/var/cache/immich/facial-recognition/antelopev2`.
-
-@Titaniumtown this models are provied from immich. antelopev2 is choosen from the dropdown menu, XLM-Roberta-Large-Vit-B-16Plus can be found [here](https://huggingface.co/immich-app/XLM-Roberta-Large-Vit-B-16Plus).
+Aren't those changes from https://github.com/NixOS/nixpkgs/pull/459226?
+I guess you meant to just remove freezeboy in this one, and do the changes and add yourself as maintainer in the other PR?
