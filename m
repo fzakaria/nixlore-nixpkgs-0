@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-studio: 2.39.0 -> 2.39.1
-Date: Thu, 06 Nov 2025 09:53:04 +0000
-Message-ID: <458894.c3496255571@nixpkgs.nixlore.dev>
-In-Reply-To: <458894@nixpkgs.nixlore.dev>
-References: <458894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shipwright: 9.1.0 -> 9.1.1
+Date: Thu, 06 Nov 2025 09:54:29 +0000
+Message-ID: <458968.c3496262758@nixpkgs.nixlore.dev>
+In-Reply-To: <458968@nixpkgs.nixlore.dev>
+References: <458968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458894#issuecomment-3496255571
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458968#issuecomment-3496262758
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sascha8a wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Sascha8a is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: Sascha8a is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 458968`
+Commit: [`52e70679936f31b4db9e9f3eec531cafd36c0e48`](https://github.com/NixOS/nixpkgs/commit/52e70679936f31b4db9e9f3eec531cafd36c0e48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/52e70679936f31b4db9e9f3eec531cafd36c0e48..pull/458968/head))
+Merge: [`d7320090ac40370536340ba672f7f7df86fda6db`](https://github.com/NixOS/nixpkgs/commit/d7320090ac40370536340ba672f7f7df86fda6db)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/19119748308
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
