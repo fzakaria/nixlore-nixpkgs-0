@@ -1,17 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaylock: 1.8.3 -> 1.8.4
-Date: Thu, 06 Nov 2025 13:51:35 +0000
-Message-ID: <459142.r3428289863@nixpkgs.nixlore.dev>
-In-Reply-To: <459142@nixpkgs.nixlore.dev>
-References: <459142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.extendMkDerivation: add argument excludeFunctionArgNames and improve argument documentation
+Date: Thu, 06 Nov 2025 13:51:46 +0000
+Message-ID: <459124.r3428215513@nixpkgs.nixlore.dev>
+In-Reply-To: <459124@nixpkgs.nixlore.dev>
+References: <459124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459142#pullrequestreview-3428289863
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459124#pullrequestreview-3428215513
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have some feedback on the doc comment, but most of it predates this PR and can be addressed separately if preferred.
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+The typo should be addressed, but otherwise the actual changes LGTM.
