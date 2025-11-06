@@ -1,21 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] pkgsite: 0-unstable-2025-10-24 -> 0-unstable-2025-10-29
-Date: Thu, 06 Nov 2025 08:27:23 +0000
-Message-ID: <459072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsite: 0-unstable-2025-10-24 -> 0-unstable-2025-10-29
+Date: Thu, 06 Nov 2025 08:27:24 +0000
+Message-ID: <459072.patch.86ecec38ef83@nixpkgs.nixlore.dev>
+In-Reply-To: <459072@nixpkgs.nixlore.dev>
+References: <459072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459072/commits/86ecec38ef8313f05c864ff44ea75d7fc7fbcd9c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #457352.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 23a5149f163b623e2341077ef667dc85517af82d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/459072
-base-commit: ed0cc5d67883dab5df6758bf7f99b9d7f7acc86c
+ pkgs/by-name/pk/pkgsite/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pk/pkgsite/package.nix b/pkgs/by-name/pk/pkgsite/package.nix
+index 22657c8fc112..c185c8cf82d2 100644
+--- a/pkgs/by-name/pk/pkgsite/package.nix
++++ b/pkgs/by-name/pk/pkgsite/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule {
+   pname = "pkgsite";
+-  version = "0-unstable-2025-10-24";
++  version = "0-unstable-2025-10-29";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "pkgsite";
+-    rev = "4bd6c634f204f1469ab5130fc5b65eb843e98aac";
+-    hash = "sha256-zKgx7nQgmQyyHEobTlu92FMGPn3DABAA9KwkBaIjRsQ=";
++    rev = "950d5ec0f5e9dbe92b2d1b1301322ea7f75ca1de";
++    hash = "sha256-wclB22O0YEWwWA6zC7VByntmLeP9X5QLOb+hcFermko=";
+   };
+ 
+   vendorHash = "sha256-EbZ+38LLnp5aefiuBAOFHA3uPPUmPGLsDIEMln5Vh7c=";
