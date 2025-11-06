@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.ratarmountcore: disable test that needs sample files from the test directory
-Date: Thu, 06 Nov 2025 20:25:44 +0000
-Message-ID: <459245.c3499262090@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 20:26:42 +0000
+Message-ID: <459245.c3499265459@nixpkgs.nixlore.dev>
 In-Reply-To: <459245@nixpkgs.nixlore.dev>
 References: <459245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459245#issuecomment-3499262090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459245#issuecomment-3499265459
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 459245`
 Commit: `5a309d8b1c6d9b3a7df8375e58e3ccf704d1dc34`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :x: 4 packages failed to build:
 
@@ -38,7 +38,7 @@ Commit: `5a309d8b1c6d9b3a7df8375e58e3ccf704d1dc34`
 
 ---
 
-Error logs: `aarch64-darwin`
+Error logs: `x86_64-linux`
 
 python312Packages.ratarmount
 <pre>adding &#x27;ratarmount/version.py&#x27;
@@ -48,35 +48,13 @@ adding &#x27;ratarmount-1.1.2.dist-info/WHEEL&#x27;
 adding &#x27;ratarmount-1.1.2.dist-info/entry_points.txt&#x27;
 adding &#x27;ratarmount-1.1.2.dist-info/top_level.txt&#x27;
 adding &#x27;ratarmount-1.1.2.dist-info/RECORD&#x27;
-removing build/bdist.macosx-11.3-arm64/wheel
+removing build/bdist.linux-x86_64/wheel
 Successfully built ratarmount-1.1.2-py3-none-any.whl
 Finished creating a wheel...
-/nix/var/nix/builds/nix-build-python3.12-ratarmount-1.1.2.drv-0/b/ratarmount-1.1.2/dist /nix/var/nix/builds/nix-build-python3.12-ratarmount-1.1.2.drv-0/b/ratarmount-1.1.2
+/build/ratarmount-1.1.2/dist /build/ratarmount-1.1.2
 Unpacking to: unpacked/ratarmount-1.1.2...OK
 Repacking wheel as ./ratarmount-1.1.2-py3-none-any.whl...OK
-/nix/var/nix/builds/nix-build-python3.12-ratarmount-1.1.2.drv-0/b/ratarmount-1.1.2
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for ratarmount-1.1.2-py3-none-any.whl
-  - mfusepy not installed</pre>
-
-ratarmount
-<pre>adding &#x27;ratarmount/version.py&#x27;
-adding &#x27;ratarmount-1.1.2.dist-info/licenses/LICENSE&#x27;
-adding &#x27;ratarmount-1.1.2.dist-info/METADATA&#x27;
-adding &#x27;ratarmount-1.1.2.dist-info/WHEEL&#x27;
-adding &#x27;ratarmount-1.1.2.dist-info/entry_points.txt&#x27;
-adding &#x27;ratarmount-1.1.2.dist-info/top_level.txt&#x27;
-adding &#x27;ratarmount-1.1.2.dist-info/RECORD&#x27;
-removing build/bdist.macosx-11.3-arm64/wheel
-Successfully built ratarmount-1.1.2-py3-none-any.whl
-Finished creating a wheel...
-/nix/var/nix/builds/nix-build-python3.13-ratarmount-1.1.2.drv-0/b/ratarmount-1.1.2/dist /nix/var/nix/builds/nix-build-python3.13-ratarmount-1.1.2.drv-0/b/ratarmount-1.1.2
-Unpacking to: unpacked/ratarmount-1.1.2...OK
-Repacking wheel as ./ratarmount-1.1.2-py3-none-any.whl...OK
-/nix/var/nix/builds/nix-build-python3.13-ratarmount-1.1.2.drv-0/b/ratarmount-1.1.2
+/build/ratarmount-1.1.2
 Finished executing pypaBuildPhase
 Running phase: pythonRuntimeDepsCheckHook
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
