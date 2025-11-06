@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "szympajka" <szympajka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatzone-desktop: 5.4.1 -> 5.5.0
-Date: Thu, 06 Nov 2025 15:56:50 +0000
-Message-ID: <456032.r3429015041@nixpkgs.nixlore.dev>
-In-Reply-To: <456032@nixpkgs.nixlore.dev>
-References: <456032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smithy: init at 1.68.0
+Date: Thu, 06 Nov 2025 16:11:21 +0000
+Message-ID: <455938.c3498108821@nixpkgs.nixlore.dev>
+In-Reply-To: <455938@nixpkgs.nixlore.dev>
+References: <455938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456032#pullrequestreview-3429015041
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455938#issuecomment-3498108821
+X-GitHub-Login: szympajka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Hey @qzylinra, I removed the `src_repo` from the package definition. I tested and update script works without it. Thank you for pointing it out! Ready to re-review :)
