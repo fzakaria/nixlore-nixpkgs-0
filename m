@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] home-assistant: 2025.10.4 -> 2025.11.0
-Date: Thu, 06 Nov 2025 03:26:39 +0000
-Message-ID: <457380.merged.1762399599@nixpkgs.nixlore.dev>
-In-Reply-To: <457380@nixpkgs.nixlore.dev>
-References: <457380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxflat: fix build
+Date: Thu, 06 Nov 2025 05:30:10 +0000
+Message-ID: <457500.c3495148585@nixpkgs.nixlore.dev>
+In-Reply-To: <457500@nixpkgs.nixlore.dev>
+References: <457500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457380
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457500#issuecomment-3495148585
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 620ba366152496a524659752482d0e3b153b58ee.
+looks good again can someone run a nixpkgs-review again.
