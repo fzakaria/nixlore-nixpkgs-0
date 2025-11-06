@@ -1,39 +1,46 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wechat: 4.1.4.12-31227 -> 4.1.4.15-31252 for darwin
-Date: Thu, 06 Nov 2025 02:38:30 +0000
-Message-ID: <459012.patch.1f34c4856fb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wechat: 4.1.0.10 -> 4.1.0.13 for {aarch64,x86_64}-linux
+Date: Thu, 06 Nov 2025 02:38:31 +0000
+Message-ID: <459012.patch.865a7c548b61@nixpkgs.nixlore.dev>
 In-Reply-To: <459012@nixpkgs.nixlore.dev>
 References: <459012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459012/commits/1f34c4856fb29fa535bd35f64e0ce0f483298954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459012/commits/865a7c548b610d2f1b2cb04448c2e78f6e914b0d
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/wechat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/we/wechat/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index 106a00ad2054..5fb0e58efb5a 100644
+index 5fb0e58efb5a..5b748f1fac79 100644
 --- a/pkgs/by-name/we/wechat/package.nix
 +++ b/pkgs/by-name/we/wechat/package.nix
-@@ -30,14 +30,14 @@ let
-       # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin =
-         let
--          version = "4.1.4.12-31227";
-+          version = "4.1.4.15-31252";
-           version' = lib.replaceString "-" "_" version;
-         in
-         {
-           inherit version;
-           src = fetchurl {
-             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-xVWEABH3dzQkQpmhJ3gKXJd9lQ4fqN7ptkWLTpJ4vaY=";
-+            hash = "sha256-nG9fYaQjeCwYFV7yKdlUxbXnFALc1VomQ/hnGQtJ17o=";
-           };
+@@ -45,17 +45,17 @@ let
+       aarch64-darwin = any-darwin;
+       x86_64-darwin = any-darwin;
+       aarch64-linux = {
+-        version = "4.1.0.10";
++        version = "4.1.0.13";
+         src = fetchurl {
+-          url = "https://web.archive.org/web/20250930121708/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
+-          hash = "sha256-qkNLA8nILsIi2ciIzr9pb3PejhbEvZ5fe4GlmjyjrEI=";
++          url = "https://web.archive.org/web/20251106024910/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
++          hash = "sha256-/d5crM6IGd0k0fSlBSQx4TpIVX/8iib+an0VMkWMNdw=";
          };
-     in
+       };
+       x86_64-linux = {
+-        version = "4.1.0.10";
++        version = "4.1.0.13";
+         src = fetchurl {
+-          url = "https://web.archive.org/web/20250930121506/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
+-          hash = "sha256-d/zdb69gmIcgAFCbWLKGfmD8ZFfuDlYdOy7vUJ7SiXc=";
++          url = "https://web.archive.org/web/20251106024907/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
++          hash = "sha256-+r5Ebu40GVGG2m2lmCFQ/JkiDsN/u7XEtnLrB98602w=";
+         };
+       };
+     };
