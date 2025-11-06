@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] maintainers: drop berdario
-Date: Thu, 06 Nov 2025 10:09:36 +0000
-Message-ID: <459104.patch.faddd8caf0f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] maintainers: drop j03
+Date: Thu, 06 Nov 2025 10:09:37 +0000
+Message-ID: <459104.patch.10341c2212ae@nixpkgs.nixlore.dev>
 In-Reply-To: <459104@nixpkgs.nixlore.dev>
 References: <459104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459104/commits/faddd8caf0f8e6a870688cacd6f064a1e95f04db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459104/commits/10341c2212ae33351c9bfea054b5eb67d10a8e79
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Inactive since 2021.
 ---
- maintainers/maintainer-list.nix    | 6 ------
- pkgs/by-name/pe/pew/package.nix    | 1 -
- pkgs/by-name/pi/pipenv/package.nix | 1 -
- pkgs/by-name/re/redis/package.nix  | 1 -
+ maintainers/maintainer-list.nix            | 6 ------
+ maintainers/team-list.nix                  | 1 -
+ pkgs/applications/misc/xygrib/default.nix  | 1 -
+ pkgs/by-name/gi/github-release/package.nix | 1 -
  4 files changed, 9 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 65ee2b78f81f..1bee93dbf9d7 100644
+index 1bee93dbf9d7..1db172ed8dca 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -3218,12 +3218,6 @@
-     githubId = 10439709;
-     name = "Bert Moens";
+@@ -11390,12 +11390,6 @@
+     githubId = 8095978;
+     name = "j-mendez";
    };
--  berdario = {
--    email = "berdario@gmail.com";
--    github = "berdario";
--    githubId = 752835;
--    name = "Dario Bertini";
+-  j03 = {
+-    email = "github@johannesloetzsch.de";
+-    github = "johannesloetzsch";
+-    githubId = 175537;
+-    name = "Johannes Lötzsch";
 -  };
-   bergey = {
-     email = "bergey@teallabs.org";
-     github = "bergey";
-diff --git a/pkgs/by-name/pe/pew/package.nix b/pkgs/by-name/pe/pew/package.nix
-index a1fb12191648..4935c4d230bd 100644
---- a/pkgs/by-name/pe/pew/package.nix
-+++ b/pkgs/by-name/pe/pew/package.nix
-@@ -37,6 +37,5 @@ python3.pkgs.buildPythonApplication rec {
-     mainProgram = "pew";
-     license = licenses.mit;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ berdario ];
-   };
- }
-diff --git a/pkgs/by-name/pi/pipenv/package.nix b/pkgs/by-name/pi/pipenv/package.nix
-index d0a3d14a90bd..5f93b3d9f897 100644
---- a/pkgs/by-name/pi/pipenv/package.nix
-+++ b/pkgs/by-name/pi/pipenv/package.nix
-@@ -111,7 +111,6 @@ buildPythonApplication rec {
-     description = "Python Development Workflow for Humans";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ berdario ];
-     mainProgram = "pipenv";
-   };
- }
-diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
-index 48eccfc821eb..4d0e9013e7fe 100644
---- a/pkgs/by-name/re/redis/package.nix
-+++ b/pkgs/by-name/re/redis/package.nix
-@@ -131,7 +131,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.all;
-     changelog = "https://github.com/redis/redis/releases/tag/${finalAttrs.version}";
-     maintainers = with lib.maintainers; [
--      berdario
-       globin
+   j0hax = {
+     name = "Johannes Arnold";
+     email = "johannes.arnold@stud.uni-hannover.de";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 857e84b7d286..10015e09c797 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -620,7 +620,6 @@ with lib.maintainers;
+   mate = {
+     members = [
+       bobby285271
+-      j03
+       romildo
      ];
-     mainProgram = "redis-cli";
+     scope = "Maintain Mate desktop environment and related packages.";
+diff --git a/pkgs/applications/misc/xygrib/default.nix b/pkgs/applications/misc/xygrib/default.nix
+index fa6eabd52df1..6060d1dea465 100644
+--- a/pkgs/applications/misc/xygrib/default.nix
++++ b/pkgs/applications/misc/xygrib/default.nix
+@@ -77,6 +77,5 @@ stdenv.mkDerivation {
+     '';
+     license = licenses.gpl3;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ j03 ];
+   };
+ }
+diff --git a/pkgs/by-name/gi/github-release/package.nix b/pkgs/by-name/gi/github-release/package.nix
+index 006024294943..6d044ed98196 100644
+--- a/pkgs/by-name/gi/github-release/package.nix
++++ b/pkgs/by-name/gi/github-release/package.nix
+@@ -38,7 +38,6 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/github-release/github-release";
+     maintainers = with lib.maintainers; [
+       ardumont
+-      j03
+     ];
+   };
+ })
