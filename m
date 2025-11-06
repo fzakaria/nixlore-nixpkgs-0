@@ -1,36 +1,39 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/40] phpPackages.php-parallel-lint: update `vendorHash`
-Date: Thu, 06 Nov 2025 20:33:55 +0000
-Message-ID: <459254.patch.4904223b7124@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/40] phpPackages.phpinsights: update `vendorHash`
+Date: Thu, 06 Nov 2025 20:33:56 +0000
+Message-ID: <459254.patch.88390140409a@nixpkgs.nixlore.dev>
 In-Reply-To: <459254@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/4904223b71244fe826560845e9fa2c095c83c8c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/88390140409af9e371c528e26f334c4abb573c73
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/php-parallel-lint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/php-packages/phpinsights/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/php-parallel-lint/default.nix b/pkgs/development/php-packages/php-parallel-lint/default.nix
-index e7f93224f1ab..e6735d178b88 100644
---- a/pkgs/development/php-packages/php-parallel-lint/default.nix
-+++ b/pkgs/development/php-packages/php-parallel-lint/default.nix
-@@ -17,11 +17,11 @@ php.buildComposerProject2 (finalAttrs: {
+diff --git a/pkgs/development/php-packages/phpinsights/default.nix b/pkgs/development/php-packages/phpinsights/default.nix
+index 13d0ebf7b640..9872955ffa43 100644
+--- a/pkgs/development/php-packages/phpinsights/default.nix
++++ b/pkgs/development/php-packages/phpinsights/default.nix
+@@ -17,7 +17,7 @@ php.buildComposerProject2 (finalAttrs: {
    };
  
    composerLock = ./composer.lock;
--  vendorHash = "sha256-AQAASj5vrSE1xkJ/SZHU4GwOWNobe9ES0Yo+YrLH354=";
-+  vendorHash = "sha256-tAS4EAFb3SyL3j6oIB+YTyZPQcrRbyDFt4QzOwEB8wU=";
+-  vendorHash = "sha256-uy8/bkgjDXnt544S70IOwX9I8U0lMLAkbiBDYXyJBcY=";
++  vendorHash = "sha256-/Kvj3vd2YG7DFvodtvEkWdAsbMazBHJHmUTBexxFsII=";
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
+   nativeInstallCheckInputs = [
+     versionCheckHook
+@@ -26,7 +26,6 @@ php.buildComposerProject2 (finalAttrs: {
    doInstallCheck = true;
--  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-+  versionCheckProgramArg = "--version";
  
    meta = {
-     description = "Tool to check syntax of PHP files faster than serial check with fancier output";
+-    broken = lib.versionOlder php.version "8.2";
+     changelog = "https://github.com/nunomaduro/phpinsights/releases/tag/v${finalAttrs.version}";
+     description = "Instant PHP quality checks from your console";
+     homepage = "https://phpinsights.com/";
