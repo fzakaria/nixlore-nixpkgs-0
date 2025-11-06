@@ -1,17 +1,25 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ente-auth: broken?
-Date: Thu, 06 Nov 2025 09:31:32 +0000
-Message-ID: <459076.c3496153809@nixpkgs.nixlore.dev>
-In-Reply-To: <459076@nixpkgs.nixlore.dev>
-References: <459076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.metarocq: 9.0 -> 9.1
+Date: Thu, 06 Nov 2025 09:37:13 +0000
+Message-ID: <459058.rc2498225127@nixpkgs.nixlore.dev>
+In-Reply-To: <459058@nixpkgs.nixlore.dev>
+References: <459058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459076#issuecomment-3496153809
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459058#discussion_r2498225127
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think there is nothing to change about ente-auth for this.
+> diff --git a/pkgs/build-support/coq/meta-fetch/default.nix b/pkgs/build-support/coq/meta-fetch/default.nix
+> @@ -79,6 +79,10 @@ let
+>            cond = pr == null && (match "^github.*" domain) != null && artifact != null;
+>            out = "https://github.com/${owner}/${repo}/releases/download/${rev}/${artifact}";
+>          }
+> +        {
+> +          cond = pr == null && (match "^github.*" domain) != null && ext == "zip";
+> +          out = "https://${domain}/${owner}/${repo}/archive/refs/tags/${rev}.${ext}";
+> +        }
 
-Would a `programs.ente-auth.enable` option be overkill to add `services.gnome.gnome-keyring` for fixing this? The error message is not the clearest (although people should find a solution in a few web searches) and this option is not set in some other less mainstream DEs/WMs. However there's only a handful of programs that enable gnome-keyring: `geary`, `evolution-data-server`, `gcr-ssh-agent` and `firezone`.
+For some reason the file given by https://github.com/MetaRocq/metarocq/archive/v1.4-9.1.zip is corrupted while the one at https://github.com/MetaRocq/metarocq/archive/refs/tags/v1.4-9.1.zip isn't. Not sure the above is the best hack ever but this seems to work.
