@@ -1,81 +1,57 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "yechielw" <yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox: needs to be build locally when config.rocmSupport is enabled
-Date: Thu, 06 Nov 2025 10:05:51 +0000
-Message-ID: <459100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] burpsuite: 2025.10.1 -> 2025.10.2
+Date: Thu, 06 Nov 2025 10:07:00 +0000
+Message-ID: <459101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459100
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459101
+X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+https://portswigger.net/burp/releases/professional-community-2025-10-2
 
-- Unstable (25.11)
+Used updated script from https://github.com/NixOS/nixpkgs/pull/458771 for this
 
-### Describe the bug
+## Things done
 
-I assume that is similar issue to https://github.com/NixOS/nixpkgs/issues/440210, now that we are using the system `onnxruntime` (since https://github.com/NixOS/nixpkgs/pull/436667) and enabling this package is affected by `config.rocmSupport`:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-https://github.com/NixOS/nixpkgs/blob/38488b583f4c17c81c37bf2e22caf1193dea817b/pkgs/by-name/on/onnxruntime/package.nix#L29C24-L29C35
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Not sure what to do here. Is there something similar https://github.com/NixOS/nixpkgs/blob/8d5a0bb193d278c635d9031db75f38919dab0af8/pkgs/top-level/release-cuda.nix#L89 for ROCm?
-
-### Steps to reproduce
-
-- Set `nixpkgs.config.rocmSupport = true`
-- Set `programs.firefox.enable = true`
-- `nixos-rebuild build`
-
-### Expected behaviour
-
-Firefox should be available from the binary cache independently of the user system configuration.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.0-1018-azure, Ubuntu, 24.04.3 LTS (Noble Numbat), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.32.1`
- - nixpkgs: `/nix/store/9zf8254ag9jsh8kwx625iqy0pp5iph6g-source`
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/459100
+GitHub: https://github.com/NixOS/nixpkgs/pull/459101
+base-commit: c467fef3524c4d74b6aeb6c0ef90329561dd09c6
