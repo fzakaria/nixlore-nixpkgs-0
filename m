@@ -1,15 +1,15 @@
-From: "octvs" <octvs@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papis: fix build by upstream patch
-Date: Thu, 06 Nov 2025 17:39:29 +0000
-Message-ID: <459213.c3498559571@nixpkgs.nixlore.dev>
-In-Reply-To: <459213@nixpkgs.nixlore.dev>
-References: <459213@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nexusmods-app:_0.19.4_=E2=86=92_0.20.2?=
+Date: Thu, 06 Nov 2025 17:40:19 +0000
+Message-ID: <459168.merged.1762450819@nixpkgs.nixlore.dev>
+In-Reply-To: <459168@nixpkgs.nixlore.dev>
+References: <459168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459213#issuecomment-3498559571
-X-GitHub-Login: octvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459168
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the `nixpkgs-review`, my machine was having a hard time with it now I can finally ^C. :pray:
+Merged into master as b4b45228878e6bfe49bdc5e01dc1a22a2de3dd38.
