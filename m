@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.starlette: 0.47.2 -> 0.48.0
-Date: Thu, 06 Nov 2025 01:31:03 +0000
-Message-ID: <446799.rc2496719958@nixpkgs.nixlore.dev>
-In-Reply-To: <446799.patch.202dba105086@nixpkgs.nixlore.dev>
-References: <446799@nixpkgs.nixlore.dev> <446799.patch.202dba105086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson-tm-t88vi: init at 3.0.0.0
+Date: Thu, 06 Nov 2025 05:54:30 +0000
+Message-ID: <446904.c3495212441@nixpkgs.nixlore.dev>
+In-Reply-To: <446904@nixpkgs.nixlore.dev>
+References: <446904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446799#discussion_r2496719958
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446904#issuecomment-3495212441
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-> @@ -28,7 +28,7 @@
->  
->  buildPythonPackage rec {
->    pname = "starlette";
-> -  version = "0.47.2";
-> +  version = "0.48.0";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8";
-
-```suggestion
-```
+You can submit links in the review request section of Discourage or Matrix, sometimes committers will check them.
