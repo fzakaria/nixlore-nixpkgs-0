@@ -1,17 +1,15 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winboat: init at 0.8.7
-Date: Wed, 05 Nov 2025 13:07:30 +0000
-Message-ID: <451068.c3491112705@nixpkgs.nixlore.dev>
-In-Reply-To: <451068@nixpkgs.nixlore.dev>
-References: <451068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: 3.2.4 -> 3.3.1
+Date: Thu, 06 Nov 2025 09:38:07 +0000
+Message-ID: <451375.c3496176758@nixpkgs.nixlore.dev>
+In-Reply-To: <451375@nixpkgs.nixlore.dev>
+References: <451375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451068#issuecomment-3491112705
-X-GitHub-Login: v3rm1n0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451375#issuecomment-3496176758
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Great! After this is merged, we could optionnaly make a `programs.winboat.enable` NixOS option that enables docker and adds winboat to `environment.systemPackages`. Do you see something else that the module should do?
-
-Wouldnt `virtualisation.winbaot.enable` make more sense since it is well virtualisation?
+@j0lol it looks like you are not part of the @NixOS/nixpkgs-maintainers team, you likely missed the invite when you became maintainer / the team was created. This means you can't be requested for review properly. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for how to do that.
