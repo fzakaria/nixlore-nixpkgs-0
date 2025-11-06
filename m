@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows: remove owner app
-Date: Thu, 06 Nov 2025 11:38:21 +0000
-Message-ID: <459115.c3496762626@nixpkgs.nixlore.dev>
-In-Reply-To: <459115@nixpkgs.nixlore.dev>
-References: <459115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: 1.2.1 -> 1.2.2
+Date: Thu, 06 Nov 2025 11:38:39 +0000
+Message-ID: <459093.c3496763573@nixpkgs.nixlore.dev>
+In-Reply-To: <459093@nixpkgs.nixlore.dev>
+References: <459093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459115#issuecomment-3496762626
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459093#issuecomment-3496763573
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the team sync, which still works and resulted in https://github.com/NixOS/nixpkgs/pull/459118.
+Thanks for your review!
+
+@NixOS/nixpkgs-merge-bot merge
