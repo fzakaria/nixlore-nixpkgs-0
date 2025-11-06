@@ -1,42 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/40] firefly-iii: update `vendorHash`
-Date: Thu, 06 Nov 2025 20:33:32 +0000
-Message-ID: <459254.patch.8024f79e28ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/40] flarum: update `vendorHash`
+Date: Thu, 06 Nov 2025 20:33:33 +0000
+Message-ID: <459254.patch.256989483710@nixpkgs.nixlore.dev>
 In-Reply-To: <459254@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/8024f79e28ed7991014032236b0aba252ac1cf33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254/commits/256989483710b8ac324af86fdcf01cb36f09bc92
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firefly-iii/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/fl/flarum/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index 2045674058ef..f6eb5bab450d 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
-@@ -28,17 +28,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     nodejs
-     nodejs.python
-     buildPackages.npmHooks.npmConfigHook
-+    php84.packages.composer
-     php84.composerHooks2.composerInstallHook
-   ];
+diff --git a/pkgs/by-name/fl/flarum/package.nix b/pkgs/by-name/fl/flarum/package.nix
+index 5cf89b56063d..227eb5b395fe 100644
+--- a/pkgs/by-name/fl/flarum/package.nix
++++ b/pkgs/by-name/fl/flarum/package.nix
+@@ -17,7 +17,7 @@ php.buildComposerProject2 (finalAttrs: {
  
-   composerVendor = php84.mkComposerVendor {
-     inherit (finalAttrs) pname src version;
--    composerNoDev = true;
--    composerNoPlugins = true;
--    composerNoScripts = true;
-     composerStrictValidation = true;
-     strictDeps = true;
--    vendorHash = "sha256-pvPyWvPzMhn4drxK5H2ItZBRkcoIBuhMfFt4NvWS01I=";
-+    vendorHash = "sha256-fLL0FAhd8r2igiZZ+wb1gse+vembHS6rzUnKe9LXXmI=";
-   };
+   composerLock = ./composer.lock;
+   composerStrictValidation = false;
+-  vendorHash = "sha256-peQMR7+Jx+oXo0HdXOHzTYB9Fn0AkELm43fiV4ssLnI=";
++  vendorHash = "sha256-EHl+Mr6y5A51EpLPAWUGtiPkLOky6KvsSY4JWHeyO28=";
  
-   npmDeps = fetchNpmDeps {
+   meta = {
+     changelog = "https://github.com/flarum/framework/blob/main/CHANGELOG.md";
