@@ -1,54 +1,29 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] minimal-bootstrap.gnum4: init at 1.4.20
-Date: Thu, 06 Nov 2025 01:48:00 +0000
-Message-ID: <459002.patch.7337fbcf70b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] minimal-bootstrap.bison: init at 3.8.2
+Date: Thu, 06 Nov 2025 01:48:01 +0000
+Message-ID: <459002.patch.ab7195998215@nixpkgs.nixlore.dev>
 In-Reply-To: <459002@nixpkgs.nixlore.dev>
 References: <459002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459002/commits/7337fbcf70b920bacabf58c3c1614186b3132bd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459002/commits/ab71959982153e8e311e89409e1f365a31188126
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
+ .../linux/minimal-bootstrap/bison/default.nix | 80 +++++++++++++++++++
  .../linux/minimal-bootstrap/default.nix       |  7 ++
- .../linux/minimal-bootstrap/gnum4/default.nix | 79 +++++++++++++++++++
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnum4/default.nix
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/bison/default.nix
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 67a4c3db5acf..81ec77e88f89 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -134,6 +134,12 @@ lib.makeScope
-         tinycc = tinycc-mes;
-       };
- 
-+      gnum4 = callPackage ./gnum4 {
-+        gcc = gcc-latest;
-+        gnumake = gnumake-musl;
-+        gnutar = gnutar-latest;
-+      };
-+
-       gnumake = callPackage ./gnumake { tinycc = tinycc-bootstrappable; };
- 
-       gnumake-musl = callPackage ./gnumake/musl.nix {
-@@ -280,6 +286,7 @@ lib.makeScope
-         echo ${gcc8.tests.hello-world}
-         echo ${gcc-latest.tests.hello-world}
-         echo ${gnugrep.tests.get-version}
-+        echo ${gnum4.tests.get-version}
-         echo ${gnused.tests.get-version}
-         echo ${gnused-mes.tests.get-version}
-         echo ${gnutar.tests.get-version}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnum4/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnum4/default.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bison/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/bison/default.nix
 new file mode 100644
-index 000000000000..b999ce6369bf
+index 000000000000..c13629ad99c7
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnum4/default.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/bison/default.nix
+@@ -0,0 +1,80 @@
 +{
 +  lib,
 +  buildPlatform,
@@ -66,14 +41,15 @@ index 000000000000..b999ce6369bf
 +  findutils,
 +  gnutar,
 +  xz,
++  gnum4,
 +}:
 +let
-+  pname = "gnum4";
-+  version = "1.4.20";
++  pname = "bison";
++  version = "3.8.2";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/m4/m4-${version}.tar.xz";
-+    hash = "sha256-4jbqOhzPX2wnCxxLtgcm83H6SUWajqrryQshazKNrys=";
++    url = "mirror://gnu/bison/bison-${version}.tar.xz";
++    hash = "sha256-m7oCFMz38QecXVkhAEUie89hlRmEDr+oDNOEnP9aW/I=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}"
@@ -92,28 +68,28 @@ index 000000000000..b999ce6369bf
 +      findutils
 +      gnutar
 +      xz
++      gnum4
 +    ];
 +
 +    passthru.tests.get-version =
 +      result:
 +      bash.runCommand "${pname}-get-version-${version}" { } ''
-+        ${result}/bin/m4 --version
++        ${result}/bin/bison --version
 +        mkdir $out
 +      '';
 +
 +    meta = {
-+      description = "GNU M4, a macro processor";
-+      homepage = "https://www.gnu.org/software/m4/";
++      description = "Yacc-compatible parser generator";
++      homepage = "https://www.gnu.org/software/bison/";
 +      license = lib.licenses.gpl3Plus;
 +      platforms = lib.platforms.unix;
-+      mainProgram = "m4";
 +      teams = [ lib.teams.minimal-bootstrap ];
 +    };
 +  }
 +  ''
 +    # Unpack
 +    tar xf ${src}
-+    cd m4-${version}
++    cd bison-${version}
 +
 +    # Configure
 +    bash ./configure \
@@ -128,3 +104,28 @@ index 000000000000..b999ce6369bf
 +    # Install
 +    make -j $NIX_BUILD_CORES install
 +  ''
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index 81ec77e88f89..6994d980b51a 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -52,6 +52,12 @@ lib.makeScope
+         gnutar = gnutar-latest;
+       };
+ 
++      bison = callPackage ./bison {
++        gcc = gcc-latest;
++        gnumake = gnumake-musl;
++        gnutar = gnutar-latest;
++      };
++
+       bzip2 = callPackage ./bzip2 {
+         tinycc = tinycc-musl;
+         gnumake = gnumake-musl;
+@@ -274,6 +280,7 @@ lib.makeScope
+         echo ${bash_2_05.tests.get-version}
+         echo ${binutils.tests.get-version}
+         echo ${binutils-static.tests.get-version}
++        echo ${bison.tests.get-version}
+         echo ${bzip2.tests.get-version}
+         echo ${coreutils-musl.tests.get-version}
+         echo ${coreutils-static.tests.get-version}
