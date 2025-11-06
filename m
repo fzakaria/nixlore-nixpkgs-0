@@ -1,39 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] workflows: remove owner app
-Date: Thu, 06 Nov 2025 11:13:56 +0000
-Message-ID: <459115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] workflows/pull-request-target: remove leftover secret
+Date: Thu, 06 Nov 2025 11:13:57 +0000
+Message-ID: <459115.patch.c58139723adf@nixpkgs.nixlore.dev>
+In-Reply-To: <459115@nixpkgs.nixlore.dev>
+References: <459115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459115/commits/c58139723adf1499014faf5ceb4e65ac236ee07c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The separate owners app was obsoleted in #458604, so we can remove its traces and usage.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This was used for reviewers.yml, which has been removed.
 ---
+ .github/workflows/pull-request-target.yml | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459115
-base-commit: de2bd218354f824294170423eb7808f8a1a611d8
+diff --git a/.github/workflows/pull-request-target.yml b/.github/workflows/pull-request-target.yml
+index a3774366bc9b..f74ce93de354 100644
+--- a/.github/workflows/pull-request-target.yml
++++ b/.github/workflows/pull-request-target.yml
+@@ -12,9 +12,6 @@ on:
+         required: true
+       NIXPKGS_CI_APP_PRIVATE_KEY:
+         required: true
+-      OWNER_APP_PRIVATE_KEY:
+-        # The Test workflow should not actually request reviews from owners.
+-        required: false
+ 
+ concurrency:
+   group: pr-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
