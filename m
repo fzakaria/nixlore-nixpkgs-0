@@ -1,19 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] workflows: remove owner app
-Date: Thu, 06 Nov 2025 14:47:33 +0000
-Message-ID: <459115.r3428566048@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 14:51:05 +0000
+Message-ID: <459115.c3497622402@nixpkgs.nixlore.dev>
 In-Reply-To: <459115@nixpkgs.nixlore.dev>
 References: <459115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459115#pullrequestreview-3428566048
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459115#issuecomment-3497622402
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I liked the encapsulation of permissions we had, before the `nixpkgs-ci` app was given owner permissions (from a security perspective).
+> I liked the encapsulation of permissions we had, before the `nixpkgs-ci` app was given owner permissions (from a security perspective).
 
-However I appreciate having needing two apps was incompatible with `bot.js`. If the `nixpkgs-ci` app has owner permissions, then yes, the owner app is redundant and can be removed (this PR).
-
-The resulting single-app paradigm is undeniably simpler.
+To be clear the permissions that the owner app had in addition to nixpkgs-ci were purely read-only and only for the team members lists. Everything critical, the nixpkgs-ci app already had.
