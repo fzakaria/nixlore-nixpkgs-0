@@ -1,19 +1,28 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.52 -> 2.0.64; use .deb packages
-Date: Thu, 06 Nov 2025 08:45:29 +0000
-Message-ID: <458871.c3495912586@nixpkgs.nixlore.dev>
-In-Reply-To: <458871@nixpkgs.nixlore.dev>
-References: <458871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.27.3 -> 1.28.0
+Date: Thu, 06 Nov 2025 08:47:01 +0000
+Message-ID: <458920.c3495919341@nixpkgs.nixlore.dev>
+In-Reply-To: <458920@nixpkgs.nixlore.dev>
+References: <458920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458871#issuecomment-3495912586
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458920#issuecomment-3495919341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do personally feel that deb packages are "trickier" as we don't have any dependency resolution, but I may be wrong.
+@ryan4yin wants to merge this PR.
 
-I don't know enough about `appImageTools` to judge more deeply, but looking at the minimal number of changes needed to swap it out with `dpkg`, it seems we'd have about as much resolution as using the AppImage? (Superficially, anyway.)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ryan4yin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryan4yin is a maintainer of all touched packages.
 
-I'm happy to close this PR, it was an interesting proof of concept at least. I can resurrect it if Cursor have Cloudflare/403 issues again.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
