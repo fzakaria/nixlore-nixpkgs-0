@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teams/forgejo: init
-Date: Thu, 06 Nov 2025 17:28:20 +0000
-Message-ID: <458892.r3429537043@nixpkgs.nixlore.dev>
-In-Reply-To: <458892@nixpkgs.nixlore.dev>
-References: <458892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zbar: patch out segfault from overoptimization on darwin
+Date: Thu, 06 Nov 2025 17:32:38 +0000
+Message-ID: <459044.merged.1762450358@nixpkgs.nixlore.dev>
+In-Reply-To: <459044@nixpkgs.nixlore.dev>
+References: <459044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458892#pullrequestreview-3429537043
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459044
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we go this route, can we please also officially adopt `nixos/tests/forgejo.nix`?
-
-Also, do we want to take this opportunity to check in with some of the less active members? For example @bendlas appears to be inactive since 2024, and @urandom2, who initially added the package, since 2023.
+Merged into master as 5d760595852a8135492016e638a0575a9aec08ae.
