@@ -1,8 +1,8 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcompris: fix private Qt6 targets search for Qt 6.10
-Date: Thu, 06 Nov 2025 19:06:43 +0000
-Message-ID: <456421.closed.1762456003@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 19:06:46 +0000
+Message-ID: <456421.reopened.1762456006@nixpkgs.nixlore.dev>
 In-Reply-To: <456421@nixpkgs.nixlore.dev>
 References: <456421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
