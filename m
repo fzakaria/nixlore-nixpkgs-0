@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ci/github-script/bot: fix collaborator warning
-Date: Thu, 06 Nov 2025 09:29:12 +0000
-Message-ID: <459092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/bot: fix collaborator warning
+Date: Thu, 06 Nov 2025 09:29:13 +0000
+Message-ID: <459091.c3496145775@nixpkgs.nixlore.dev>
+In-Reply-To: <459091@nixpkgs.nixlore.dev>
+References: <459091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459091#issuecomment-3496145775
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #459091.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459092
-base-commit: 3006680793df7fa8da0cc36d4ae70efb96c1ad68
+Successfully created backport PR for `release-25.05`:
+- #459092
