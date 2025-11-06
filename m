@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frr: localstatedir=/var so frr_libstatedir is properly set
-Date: Thu, 06 Nov 2025 02:46:46 +0000
-Message-ID: <458259.r3425496853@nixpkgs.nixlore.dev>
-In-Reply-To: <458259@nixpkgs.nixlore.dev>
-References: <458259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 2.6.0 -> 2.6.1
+Date: Thu, 06 Nov 2025 02:52:39 +0000
+Message-ID: <458434.merged.1762397559@nixpkgs.nixlore.dev>
+In-Reply-To: <458434@nixpkgs.nixlore.dev>
+References: <458434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458259#pullrequestreview-3425496853
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458434
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Merged into master as caa51ad12ae420f1d9d05191bd8f0721f9d21486.
