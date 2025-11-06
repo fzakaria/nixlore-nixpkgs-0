@@ -1,47 +1,79 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] minimal-bootstrap.bzip2-static: init at 1.0.8
-Date: Thu, 06 Nov 2025 01:48:13 +0000
-Message-ID: <459002.patch.eb6206413b48@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] minimal-bootstrap.patchelf-static: init at 0.18.0
+Date: Thu, 06 Nov 2025 01:48:14 +0000
+Message-ID: <459002.patch.4049a1478fb2@nixpkgs.nixlore.dev>
 In-Reply-To: <459002@nixpkgs.nixlore.dev>
 References: <459002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459002/commits/eb6206413b48238df799bc1d0c4f8ea99f9e4323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459002/commits/4049a1478fb22e1a34e0816014fda9311c74217b
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/bzip2/static.nix  | 63 +++++++++++++++++++
- .../linux/minimal-bootstrap/default.nix       |  8 +++
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
+ .../linux/minimal-bootstrap/default.nix       |  7 ++
+ .../minimal-bootstrap/patchelf/static.nix     | 79 +++++++++++++++++++
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index d016e9ae87ad..750a841f272b 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -298,6 +298,12 @@ lib.makeScope
+         gnumake = gnumake-musl;
+       };
+ 
++      patchelf-static = callPackage ./patchelf/static.nix {
++        gcc = gcc-latest;
++        gnumake = gnumake-musl;
++        gnutar = gnutar-latest;
++      };
++
+       python = callPackage ./python {
+         gcc = gcc-latest;
+         gnumake = gnumake-musl;
+@@ -395,6 +401,7 @@ lib.makeScope
+         echo ${heirloom.tests.get-version}
+         echo ${mes.compiler.tests.get-version}
+         echo ${musl.tests.hello-world}
++        echo ${patchelf-static.tests.get-version}
+         echo ${python.tests.get-version}
+         echo ${tinycc-mes.compiler.tests.chain}
+         echo ${tinycc-musl.compiler.tests.hello-world}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix
 new file mode 100644
-index 000000000000..a597724c871a
+index 000000000000..bbc7ea0c6319
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
++  buildPlatform,
++  hostPlatform,
 +  fetchurl,
 +  bash,
 +  gcc,
 +  musl,
 +  binutils,
 +  gnumake,
++  gnused,
++  gnugrep,
++  gawk,
++  diffutils,
++  findutils,
 +  gnutar,
 +  gzip,
 +}:
 +let
-+  pname = "bzip2-static";
-+  version = "1.0.8";
++  pname = "patchelf-static";
++  version = "0.18.0";
 +
 +  src = fetchurl {
-+    url = "https://sourceware.org/pub/bzip2/bzip2-${version}.tar.gz";
-+    sha256 = "0s92986cv0p692icqlw1j42y9nld8zd83qwhzbqd61p1dqbh6nmb";
++    url = "https://github.com/NixOS/patchelf/releases/download/${version}/patchelf-${version}.tar.gz";
++    sha256 = "sha256-ZN4Q5Ma4uDedt+h/WAMPM26nR8BRXzgRMugQ2/hKhuc=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}"
@@ -53,6 +85,11 @@ index 000000000000..a597724c871a
 +      musl
 +      binutils
 +      gnumake
++      gnused
++      gnugrep
++      gawk
++      diffutils
++      findutils
 +      gnutar
 +      gzip
 +    ];
@@ -60,14 +97,14 @@ index 000000000000..a597724c871a
 +    passthru.tests.get-version =
 +      result:
 +      bash.runCommand "${pname}-get-version-${version}" { } ''
-+        ${result}/bin/bzip2 --help
++        ${result}/bin/patchelf --version
 +        mkdir $out
 +      '';
 +
 +    meta = {
-+      description = "High-quality data compression program";
-+      homepage = "https://www.sourceware.org/bzip2";
-+      license = lib.licenses.bsdOriginal;
++      description = "A small utility to modify the dynamic linker and RPATH of ELF executables";
++      homepage = "https://github.com/NixOS/patchelf";
++      license = lib.licenses.gpl3Plus;
 +      platforms = lib.platforms.unix;
 +      teams = [ lib.teams.minimal-bootstrap ];
 +    };
@@ -75,42 +112,19 @@ index 000000000000..a597724c871a
 +  ''
 +    # Unpack
 +    tar xf ${src}
-+    cd bzip2-${version}
++    cd patchelf-${version}
++
++    # Configure
++    bash ./configure \
++      --prefix=$out \
++      --build=${buildPlatform.config} \
++      --host=${hostPlatform.config} \
++      CC=musl-gcc \
++      CXXFLAGS=-static
 +
 +    # Build
-+    make \
-+      -j $NIX_BUILD_CORES \
-+      CC=musl-gcc \
-+      CFLAGS=-static \
-+      bzip2 bzip2recover
++    make -j $NIX_BUILD_CORES
 +
 +    # Install
-+    make install -j $NIX_BUILD_CORES PREFIX=$out
++    make -j $NIX_BUILD_CORES install-strip
 +  ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 4582a932aa51..d016e9ae87ad 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -70,7 +70,14 @@ lib.makeScope
-         gnutar = gnutar-musl;
-       };
- 
-+      bzip2-static = callPackage ./bzip2/static.nix {
-+        gcc = gcc-latest;
-+        gnumake = gnumake-musl;
-+        gnutar = gnutar-latest;
-+      };
-+
-       coreutils = callPackage ./coreutils { tinycc = tinycc-mes; };
-+
-       coreutils-musl = callPackage ./coreutils/musl.nix {
-         bash = bash_2_05;
-         tinycc = tinycc-musl;
-@@ -355,6 +362,7 @@ lib.makeScope
-         echo ${bison.tests.get-version}
-         echo ${busybox-static.tests.get-version}
-         echo ${bzip2.tests.get-version}
-+        echo ${bzip2-static.tests.get-version}
-         echo ${coreutils-musl.tests.get-version}
-         echo ${coreutils-static.tests.get-version}
-         echo ${diffutils.tests.get-version}
