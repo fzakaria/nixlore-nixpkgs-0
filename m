@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 16.3.33 -> 16.3.37
-Date: Thu, 06 Nov 2025 13:22:15 +0000
-Message-ID: <459149.patch.b19a675cc79d@nixpkgs.nixlore.dev>
-In-Reply-To: <459149@nixpkgs.nixlore.dev>
-References: <459149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goodvibes: 0.8.2 -> 0.8.3
+Date: Thu, 06 Nov 2025 13:23:03 +0000
+Message-ID: <459135.c3497246986@nixpkgs.nixlore.dev>
+In-Reply-To: <459135@nixpkgs.nixlore.dev>
+References: <459135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459149/commits/b19a675cc79d92e1e51a0f63906d78e77d970ebd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459135#issuecomment-3497246986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jm/jmol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@zendo wants to merge this PR.
 
-diff --git a/pkgs/by-name/jm/jmol/package.nix b/pkgs/by-name/jm/jmol/package.nix
-index c9ce7d0fad8d..5dba2189b2c8 100644
---- a/pkgs/by-name/jm/jmol/package.nix
-+++ b/pkgs/by-name/jm/jmol/package.nix
-@@ -31,7 +31,7 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "16.3.33";
-+  version = "16.3.37";
-   pname = "jmol";
- 
-   src =
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-     in
-     fetchurl {
-       url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--      hash = "sha256-U2UEK+ZjSErzgQAkcoZwoLZ9m3pI10pcdz79M7BmBB4=";
-+      hash = "sha256-T/55q7+P2rVGlH1s9sD99u/WV8TSP5K4sZYu7MOxRWQ=";
-     };
- 
-   patchPhase = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :x: zendo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zendo is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
