@@ -1,17 +1,21 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] go_1_25: 1.25.3 -> 1.25.4
-Date: Thu, 06 Nov 2025 08:04:37 +0000
-Message-ID: <459061.r3426777413@nixpkgs.nixlore.dev>
-In-Reply-To: <459061@nixpkgs.nixlore.dev>
-References: <459061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pkgsite: 0-unstable-2025-10-09 -> 0-unstable-2025-10-24
+Date: Thu, 06 Nov 2025 08:04:58 +0000
+Message-ID: <459067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459061#pullrequestreview-3426777413
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #456526.
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459067
+base-commit: e611f5058cc53d87280de89d4fea048918baa8e1
