@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] signal-desktop-bin: 7.71.0 -> 7.77.1
-Date: Thu, 06 Nov 2025 23:42:48 +0000
-Message-ID: <458069.c3499861341@nixpkgs.nixlore.dev>
-In-Reply-To: <458069@nixpkgs.nixlore.dev>
-References: <458069@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: docker-language-server
+Date: Thu, 06 Nov 2025 23:44:01 +0000
+Message-ID: <458182.c3499863431@nixpkgs.nixlore.dev>
+In-Reply-To: <458182@nixpkgs.nixlore.dev>
+References: <458182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458069#issuecomment-3499861341
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458182#issuecomment-3499863431
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Fixed by #458418
