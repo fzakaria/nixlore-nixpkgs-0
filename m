@@ -1,17 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.1.1 -> 0.1.4
-Date: Thu, 06 Nov 2025 20:53:29 +0000
-Message-ID: <459249.r3430511335@nixpkgs.nixlore.dev>
-In-Reply-To: <459249@nixpkgs.nixlore.dev>
-References: <459249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] spandsp: backport additional memory safety fix
+Date: Thu, 06 Nov 2025 20:53:54 +0000
+Message-ID: <459116.c3499353631@nixpkgs.nixlore.dev>
+In-Reply-To: <459116@nixpkgs.nixlore.dev>
+References: <459116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459249#pullrequestreview-3430511335
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459116#issuecomment-3499353631
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: taranarmo <taranarmo@users.noreply.github.com>
+Hmm, still says `2186` of recursed packages for me... Might be my tool acting up, not sure
