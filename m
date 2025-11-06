@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: inochi-creator
-Date: Thu, 06 Nov 2025 05:27:28 +0000
-Message-ID: <457967.closed.1762406848@nixpkgs.nixlore.dev>
-In-Reply-To: <457967@nixpkgs.nixlore.dev>
-References: <457967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.radish-bdd: 0.18.2 -> 0.18.3
+Date: Thu, 06 Nov 2025 07:07:28 +0000
+Message-ID: <458023.c3495415466@nixpkgs.nixlore.dev>
+In-Reply-To: <458023@nixpkgs.nixlore.dev>
+References: <458023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457967
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458023#issuecomment-3495415466
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+the bot did the same mr: https://github.com/NixOS/nixpkgs/pull/459055
