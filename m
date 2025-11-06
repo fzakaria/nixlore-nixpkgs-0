@@ -1,19 +1,28 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli-pac: 0.38.0 -> 0.39.0
-Date: Thu, 06 Nov 2025 08:41:20 +0000
-Message-ID: <454101.r3426923224@nixpkgs.nixlore.dev>
-In-Reply-To: <454101@nixpkgs.nixlore.dev>
-References: <454101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.chipwhisperer: init at 5.7.0
+Date: Thu, 06 Nov 2025 15:50:20 +0000
+Message-ID: <454070.rc2499582372@nixpkgs.nixlore.dev>
+In-Reply-To: <454070.patch.70285b8aaa8d@nixpkgs.nixlore.dev>
+References: <454070@nixpkgs.nixlore.dev> <454070.patch.70285b8aaa8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454101#pullrequestreview-3426923224
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454070#discussion_r2499582372
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/chipwhisperer/default.nix b/pkgs/development/python-modules/chipwhisperer/default.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +    owner = "newaetech";
+> +    repo = "chipwhisperer";
+> +    tag = version;
+> +    hash = "sha256-C7QP044QEP7vmz1lMseLtMTYoKn5SoFV/q9URY7yQ6I=";
+> +  };
+> +
+> +  # Build
+> +
 
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+```suggestion
+```
