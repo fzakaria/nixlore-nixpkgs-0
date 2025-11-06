@@ -1,15 +1,16 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mocha: migrate from nodePackages
-Date: Thu, 06 Nov 2025 07:19:47 +0000
-Message-ID: <458864.c3495459556@nixpkgs.nixlore.dev>
-In-Reply-To: <458864@nixpkgs.nixlore.dev>
-References: <458864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_24: 1.24.9 -> 1.24.10
+Date: Thu, 06 Nov 2025 07:20:04 +0000
+Message-ID: <459034.c3495461311@nixpkgs.nixlore.dev>
+In-Reply-To: <459034@nixpkgs.nixlore.dev>
+References: <459034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458864#issuecomment-3495459556
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459034#issuecomment-3495461311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one also needs a rebase, theese large shared files are realy annoying, hopfuly we have it gone soon.
+Successfully created backport PR for `staging-25.05`:
+- #459059
