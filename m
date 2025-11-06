@@ -1,15 +1,27 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt-dlp: will be broken soon
-Date: Thu, 06 Nov 2025 12:51:51 +0000
-Message-ID: <455290.c3497129271@nixpkgs.nixlore.dev>
-In-Reply-To: <455290@nixpkgs.nixlore.dev>
-References: <455290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corepack: init at 0.34.4
+Date: Thu, 06 Nov 2025 19:07:22 +0000
+Message-ID: <455502.rc2500452167@nixpkgs.nixlore.dev>
+In-Reply-To: <455502.patch.bd94b227ae29@nixpkgs.nixlore.dev>
+References: <455502@nixpkgs.nixlore.dev> <455502.patch.bd94b227ae29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455290#issuecomment-3497129271
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502#discussion_r2500452167
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 One’s success in downloading from YouTube (without being forced into yet-unsupported SABR formats) rather depends on how suspicious Google thinks you are and how new the videos you download are. (You’re likely to be more suspicious if you are outside North America and Western Europe, if you’re on IPv6, if you use things like NewPipe from the same network, if you have a channel-archiving cronjob of course, etc. Older videos are less likely to have been reencoded into a newer format.) Still, yt-dlp mostly works fine for the multitude of other sites it also supports, so does not qualify as broken I think.
+> diff --git a/pkgs/by-name/co/corepack/package.nix b/pkgs/by-name/co/corepack/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  nativeInstallCheckInputs = [
+> +    cacert
+> +    versionCheckHook
+> +  ];
+> +  preInstallCheck = ''
+> +    substituteInPlace tests/_runCli.ts --replace-fail 'require.resolve(`../dist/corepack.js`)' "'$out/bin/corepack'"
+> +    substituteInPlace tests/main.test.ts --replace-fail 'npath.dirname(__dirname)' "'$out'"
+> +    substituteInPlace tests/Enable.test.ts --replace-fail 'skipIf(process.platform === `win32`)' 'skip'
+
+Do this in postPatch and add a coment with the reason for the third one.
