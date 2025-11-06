@@ -1,15 +1,16 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd bootloop bug which could brick some devices
-Date: Wed, 05 Nov 2025 23:15:31 +0000
-Message-ID: <455398.c3494011481@nixpkgs.nixlore.dev>
-In-Reply-To: <455398@nixpkgs.nixlore.dev>
-References: <455398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svp: 4.6.263 -> 4.7.305
+Date: Thu, 06 Nov 2025 07:33:55 +0000
+Message-ID: <455327.c3495523049@nixpkgs.nixlore.dev>
+In-Reply-To: <455327@nixpkgs.nixlore.dev>
+References: <455327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455398#issuecomment-3494011481
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455327#issuecomment-3495523049
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also has bitten me and it took me a while to find this. Would like to see this pinned but the other issues also look important...
+Successfully created backport PR for `release-25.05`:
+- #459062
