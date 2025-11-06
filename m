@@ -1,17 +1,38 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gnome: Ordering Cycle
-Date: Thu, 06 Nov 2025 23:44:01 +0000
-Message-ID: <459304.c3499863406@nixpkgs.nixlore.dev>
-In-Reply-To: <459304@nixpkgs.nixlore.dev>
-References: <459304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surfer: 0.3.0 -> 0.4.0
+Date: Thu, 06 Nov 2025 23:44:14 +0000
+Message-ID: <459281.r3431001038@nixpkgs.nixlore.dev>
+In-Reply-To: <459281@nixpkgs.nixlore.dev>
+References: <459281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459304#issuecomment-3499863406
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459281#pullrequestreview-3431001038
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect the loop might have been introduced here: https://github.com/NixOS/nixpkgs/pull/440720/files#diff-83b758b1d8273403f59c2f2a6ae411f7f59f3add324cc88976c0722db587ef48 (On `nixos/modules/services/desktops/gnome/gnome-initial-setup.nix`)
+Approved.
 
-I don't think I will have time to tinker/check the ordering until sunday so if anyone can/wants to work on this I would appreciate it. :3
+Tested on NixOS.
+
+LGTM
+
+---------
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459281`
+Commit: `204d88bd0426ced49d567c9e7f0b04d1170343bb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- surfer
+
+Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>
