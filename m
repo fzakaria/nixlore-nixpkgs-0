@@ -1,29 +1,55 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] check-meta: init packageType
-Date: Fri, 07 Nov 2025 19:35:07 +0000
-Message-ID: <459543.rc2505173369@nixpkgs.nixlore.dev>
-In-Reply-To: <459543.patch.e0d3dd020b50@nixpkgs.nixlore.dev>
-References: <459543@nixpkgs.nixlore.dev> <459543.patch.e0d3dd020b50@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixVersions.nix_2_32: 2.32.2 -> 2.32.3
+Date: Fri, 07 Nov 2025 19:36:01 +0000
+Message-ID: <459549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2505173369
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459549
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/package-types.nix b/lib/package-types.nix
-> @@ -0,0 +1,12 @@
-> [...]
-> +  "library"
-> +  "container"
-> +  "operating-system"
-> +  "device-driver"
-> +  "firmware"
-> +  "file"
-> +  "data"
-> +] lib.id
+Diff: https://github.com/NixOS/nix/compare/2.32.2...2.32.3
 
-Is there a source of truth to this list?
+## Things done
 
-What will break when someone well-meaning adds `bytecode`, `virtual-machine` or `webapp` to this list?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459549
+base-commit: 26eb9049122f76d1632cf8aeec1fdf61554ec2d1
