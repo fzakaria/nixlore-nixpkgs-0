@@ -1,50 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.ansible: 12.1.0 -> 12.2.0
-Date: Fri, 07 Nov 2025 03:16:23 +0000
-Message-ID: <459345.patch.8a45379dc54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.ansible-core: use fetchFromGitHub
+Date: Fri, 07 Nov 2025 03:16:24 +0000
+Message-ID: <459345.patch.cf5dad027edd@nixpkgs.nixlore.dev>
 In-Reply-To: <459345@nixpkgs.nixlore.dev>
 References: <459345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459345/commits/8a45379dc54d70165f632b68d5c7a1a8ec251cde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459345/commits/cf5dad027edd78ae01f248b6ada804892fd7eeff
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ansible-community/ansible-build-data/blob/12.2.0/12/CHANGELOG-v12.rst
 ---
- pkgs/development/python-modules/ansible/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/ansible/core.nix | 11 ++++++-----
+ pkgs/top-level/all-packages.nix                  |  9 ++++++---
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-index a61d839246b5..11b07f8c2c19 100644
---- a/pkgs/development/python-modules/ansible/default.nix
-+++ b/pkgs/development/python-modules/ansible/default.nix
-@@ -1,6 +1,5 @@
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+index d295105a6ef5..0b948d7236db 100644
+--- a/pkgs/development/python-modules/ansible/core.nix
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -1,7 +1,7 @@
  {
    lib,
--  pythonOlder,
    buildPythonPackage,
-   fetchPypi,
-   setuptools,
-@@ -25,17 +24,15 @@
+-  fetchPypi,
++  fetchFromGitHub,
+   python,
+   pythonOlder,
+   installShellFiles,
+@@ -39,10 +39,11 @@ buildPythonPackage rec {
  
- let
-   pname = "ansible";
--  version = "12.1.0";
-+  version = "12.2.0";
- in
- buildPythonPackage {
-   inherit pname version;
-   pyproject = true;
+   disabled = pythonOlder "3.12";
  
--  disabled = pythonOlder "3.9";
--
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-It6hk41DP6UVswAc+tZcswjvl8mA8VIBdNBU3TjzLIM=";
-+    hash = "sha256-BWPf0z69KMr2zNx6bSKn/a+9nJxC/vyuUXlhalOjUhE=";
+-  src = fetchPypi {
+-    pname = "ansible_core";
+-    inherit version;
+-    hash = "sha256-JDppZpoAe+B5Q2C8RHf3DgEozgCR3Dr0xcuBxqRm9XM=";
++  src = fetchFromGitHub {
++    owner = "ansible";
++    repo = "ansible";
++    tag = "v${version}";
++    hash = "sha256-/Eoq0ixAWoDvrHnxXgDth5TUKZzUDxDTzTDzjSUPugk=";
    };
  
-   # we make ansible-core depend on ansible, not the other way around,
+   # ansible_connection is already wrapped, so don't pass it through
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dcd95dbaf55d..3269a38657a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6062,7 +6062,8 @@ with pkgs;
+   ansible_2_18 = python3Packages.toPythonApplication (
+     python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
+       version = "2.18.8";
+-      src = oldAttrs.src.override {
++      src = fetchPypi {
++        pname = "ansible_core";
+         inherit version;
+         hash = "sha256-sHZiFalqR845kz0n4emWyivrVM8bOQfHQtNckTsfeM0=";
+       };
+@@ -6071,7 +6072,8 @@ with pkgs;
+   ansible_2_17 = python3Packages.toPythonApplication (
+     python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
+       version = "2.17.8";
+-      src = oldAttrs.src.override {
++      src = fetchPypi {
++        pname = "ansible_core";
+         inherit version;
+         hash = "sha256-Ob6KeYaix9NgabDZciC8L2eDxl/qfG1+Di0A0ayK+Hc=";
+       };
+@@ -6080,7 +6082,8 @@ with pkgs;
+   ansible_2_16 = python3Packages.toPythonApplication (
+     python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
+       version = "2.16.14";
+-      src = oldAttrs.src.override {
++      src = fetchPypi {
++        pname = "ansible_core";
+         inherit version;
+         hash = "sha256-gCef/9mGhrrfqjLh7HhdmKbfGy/B5Al97AWXZA10ZBU=";
+       };
