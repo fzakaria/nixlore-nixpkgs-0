@@ -1,31 +1,20 @@
-From: "phaer" <phaer@phaer.org>
+From: "lethargynavigator" <lethargynavigator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] switch-to-configuration-ng: fix error message for preSwitchCheck arg
-Date: Fri, 07 Nov 2025 22:50:14 +0000
-Message-ID: <459604.patch.8497842c3f2f@nixpkgs.nixlore.dev>
-In-Reply-To: <459604@nixpkgs.nixlore.dev>
-References: <459604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] {libtorrent,rtorrent}: 0.15.5 -> 0.15.6
+Date: Fri, 07 Nov 2025 22:52:50 +0000
+Message-ID: <459605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459604/commits/8497842c3f2fa12d3482ad22723aff7eec1db003
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459605
+X-GitHub-Login: lethargynavigator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/440174, https://github.com/NixOS/nixpkgs/pull/439431 to `release-25.05`.
 
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-index a33b391a524a..2641aba9f13a 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-@@ -149,7 +149,7 @@ fn parse_os_release() -> Result<HashMap<String, String>> {
- fn do_pre_switch_check(command: &str, toplevel: &Path, action: &Action) -> Result<()> {
-     let mut cmd_split = command.split_whitespace();
-     let Some(argv0) = cmd_split.next() else {
--        bail!("missing first argument in install bootloader commands");
-+        bail!("missing first argument in pre-switch check");
-     };
- 
-     match std::process::Command::new(argv0)
+* [x]  Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+   * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459605
+base-commit: dd11e87513e1efcd62fd9ac27acaded5b49b63ab
