@@ -1,43 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] check-meta: init packageType
-Date: Fri, 07 Nov 2025 20:08:26 +0000
-Message-ID: <459543.rc2505303128@nixpkgs.nixlore.dev>
-In-Reply-To: <459543.rc2505249122@nixpkgs.nixlore.dev>
-References: <459543@nixpkgs.nixlore.dev> <459543.rc2505249122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland: 0.51.1 -> 0.52.0
+Date: Fri, 07 Nov 2025 20:09:16 +0000
+Message-ID: <459517.c3504691462@nixpkgs.nixlore.dev>
+In-Reply-To: <459517@nixpkgs.nixlore.dev>
+References: <459517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2505303128
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459517#issuecomment-3504691462
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -249,6 +249,46 @@ Code to be executed on a peripheral device or embedded controller, built by a th
->  
->  Code to run on a VM interpreter or JIT compiled into bytecode by a third party. This includes packages which download Java `.jar` files from another source.
->  
-> +## Types {#sec-meta-type}
-> +
-> +As derivations are synonymous with packages in nixpkgs, it is difficult to determine what kind of package a derivation is. To solve this, the `type` attribute exists.
-> +
-
-> Since this is following the semantics of an external spec, this should refer to the spec rather than reword in an incomplete manner parts of it.
-
-Based on, I don't want to have things for specific SBOM formats. It also helps prevent duplication of metadata.
-
-> > > `lib.packageTypes.container`
-> > > which contains a runtime environment
-> > 
-> > 
-> > Is the `jre` (_Java Runtime Environment_) derivation a `container`?
-> > > usually closures are defined as a container
-> > 
-> > 
-> > This may need a bit of expansion: what do you mean by "closures" here? After all, every derivation technically is a closure, no?
-> 
-> Note that since I'm already quite familiar with the topic, _I_ understand what was intended. This was written to illustrate how it _could_ be interpreted.
-> 
-> Instead, referring to the upstream documentation first, and documenting specific usage would help the reader.
-
-I'm not sure how that would help since the idea is document things in a nix specific way.
+@andresilva  if the commit is already merged upstream, just add a patch with [fetchpatch](https://nixos.org/manual/nixpkgs/stable/#fetchpatch)
