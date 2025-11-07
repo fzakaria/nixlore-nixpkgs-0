@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brotli: 1.1.0 -> 1.2.0
-Date: Fri, 07 Nov 2025 18:41:16 +0000
-Message-ID: <459358.rc2504970299@nixpkgs.nixlore.dev>
-In-Reply-To: <459358.rc2501622286@nixpkgs.nixlore.dev>
-References: <459358@nixpkgs.nixlore.dev> <459358.rc2501622286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unit: fix build with OpenSSL 3.6
+Date: Fri, 07 Nov 2025 18:41:28 +0000
+Message-ID: <459395.c3504207196@nixpkgs.nixlore.dev>
+In-Reply-To: <459395@nixpkgs.nixlore.dev>
+References: <459395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459358#discussion_r2504970299
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459395#issuecomment-3504207196
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/brotli/default.nix b/pkgs/development/python-modules/brotli/default.nix
-> @@ -1,38 +1,41 @@
-> [...]
->    pyproject = true;
->  
-> -  src = fetchFromGitHub {
-> -    owner = "google";
-> -    repo = "brotli";
-> -    tag = "v${version}";
-> -    hash = "sha256-U1vAupUthD5W0xvlOKdgm9MAVLqsVyZUaFdeLsDAbDM=";
-> -    # .gitattributes is not correct or GitHub does not parse it correct and the archive is missing the test data
+It seems that active Unity software developers have left F5.
 
-But then `fetchFromGitHub` wouldn't work even without `forceFetchGit = true`, would it?
+An alternative version from Angie is currently being developed. Will be included in the web server.
