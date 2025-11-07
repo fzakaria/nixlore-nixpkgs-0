@@ -1,15 +1,16 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron-source.electron_36: remove, electron_36-bin: mark as insecure
-Date: Fri, 07 Nov 2025 06:30:33 +0000
-Message-ID: <458485.c3500954851@nixpkgs.nixlore.dev>
-In-Reply-To: <458485@nixpkgs.nixlore.dev>
-References: <458485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-10-25 -> 0-unstable-2025-11-03
+Date: Fri, 07 Nov 2025 08:59:53 +0000
+Message-ID: <458425.c3501376348@nixpkgs.nixlore.dev>
+In-Reply-To: <458425@nixpkgs.nixlore.dev>
+References: <458425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458485#issuecomment-3500954851
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458425#issuecomment-3501376348
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, that will definitely help for next time. I will do that! No worries, I understand the hurry.
+Built & tested on aarch64-darwin, all good.
+@NixOS/nixpkgs-merge-bot merge
