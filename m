@@ -1,16 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ewancg" <ewancg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyan: fix `cmake-4` build failure
-Date: Fri, 07 Nov 2025 21:49:45 +0000
-Message-ID: <459582.c3505115220@nixpkgs.nixlore.dev>
-In-Reply-To: <459582@nixpkgs.nixlore.dev>
-References: <459582@nixpkgs.nixlore.dev>
+Subject: Discussion: TeamSpeak 3 maybe compatible with Wayland
+Date: Fri, 07 Nov 2025 21:53:00 +0000
+Message-ID: <459583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459582#issuecomment-3505115220
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459583
+X-GitHub-Login: ewancg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to:
-- https://github.com/NixOS/nixpkgs/issues/445447
+Continuing discussion from here:
+
+https://github.com/NixOS/nixpkgs/pull/354161#discussion_r2446622127
+
+I have no specific end-goal with this issue, I mainly want to discuss what we can do to make TeamSpeak 3 fully usable under Wayland (because compositor-specific XWayland integrations often leave a lot to be desired.) Are there any examples of other Qt5 apps in nixpkgs that don't play nice with the QtWayland client buffer integration, and have there been workarounds that don't involve keeping them X11 exclusive?
+
+cc @Atemu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/459583
