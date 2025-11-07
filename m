@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glitter: cleanup
-Date: Fri, 07 Nov 2025 16:10:28 +0000
-Message-ID: <459490.r3434927723@nixpkgs.nixlore.dev>
-In-Reply-To: <459490@nixpkgs.nixlore.dev>
-References: <459490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-11-04 -> 0-unstable-2025-11-06
+Date: Fri, 07 Nov 2025 16:10:36 +0000
+Message-ID: <459349.r3434928421@nixpkgs.nixlore.dev>
+In-Reply-To: <459349@nixpkgs.nixlore.dev>
+References: <459349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459490#pullrequestreview-3434927723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459349#pullrequestreview-3434928421
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
