@@ -1,38 +1,55 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.redshift-connector: 2.1.8 -> 2.1.9, fixes
-Date: Fri, 07 Nov 2025 03:45:43 +0000
-Message-ID: <459321.c3500554555@nixpkgs.nixlore.dev>
-In-Reply-To: <459321@nixpkgs.nixlore.dev>
-References: <459321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-11-04 -> 0-unstable-2025-11-06
+Date: Fri, 07 Nov 2025 03:48:18 +0000
+Message-ID: <459349.c3500559584@nixpkgs.nixlore.dev>
+In-Reply-To: <459349@nixpkgs.nixlore.dev>
+References: <459349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459321#issuecomment-3500554555
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459349#issuecomment-3500559584
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 459321`
-Commit: `b471dded28597db482a626e30ff8c55e0cd9900c`
+Command: `nixpkgs-review pr 459349`
+Commit: [`4bc74b146354ff989108c15de00bfcfd40321340`](https://github.com/NixOS/nixpkgs/commit/4bc74b146354ff989108c15de00bfcfd40321340) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4bc74b146354ff989108c15de00bfcfd40321340..pull/459349/head))
+Merge: [`87e3f3d00a87103737274c83c836856da16480d3`](https://github.com/NixOS/nixpkgs/commit/87e3f3d00a87103737274c83c836856da16480d3)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19157323239
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.redshift-connector
-- python312Packages.redshift-connector.dist
-- python313Packages.awswrangler
-- python313Packages.awswrangler.dist
-- python313Packages.dbt-redshift
-- python313Packages.dbt-redshift.dist
-- python313Packages.redshift-connector
-- python313Packages.redshift-connector.dist
+- models-dev
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
