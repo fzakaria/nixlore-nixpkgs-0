@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: Replace rec with finalAttrs; add djds@ to maintainers
-Date: Thu, 06 Nov 2025 15:53:25 +0000
-Message-ID: <445402.merged.1762444405@nixpkgs.nixlore.dev>
-In-Reply-To: <445402@nixpkgs.nixlore.dev>
-References: <445402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flclash: 0.8.87 -> 0.8.90
+Date: Fri, 07 Nov 2025 01:32:39 +0000
+Message-ID: <445455.c3500086558@nixpkgs.nixlore.dev>
+In-Reply-To: <445455@nixpkgs.nixlore.dev>
+References: <445455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445402
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445455#issuecomment-3500086558
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b06748d943277be8d0b2893d7a8eb8d6c8a6779b.
+ZHF: #457852
+
+This fixes `fclash` and `wox`
