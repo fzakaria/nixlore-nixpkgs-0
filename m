@@ -1,17 +1,17 @@
-From: "EclStas" <EclStas@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipsec: 1.10.6 -> 1.13.17
-Date: Fri, 07 Nov 2025 18:18:13 +0000
-Message-ID: <454660.c3504087671@nixpkgs.nixlore.dev>
-In-Reply-To: <454660@nixpkgs.nixlore.dev>
-References: <454660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coq-tools: init at 0.0.36
+Date: Fri, 07 Nov 2025 18:22:31 +0000
+Message-ID: <455032.r3435612138@nixpkgs.nixlore.dev>
+In-Reply-To: <455032@nixpkgs.nixlore.dev>
+References: <455032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454660#issuecomment-3504087671
-X-GitHub-Login: EclStas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455032#pullrequestreview-3435612138
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @erdnaxe  @JohnAZoidberg ! Could you guys please help review my PR? I'm new to nix and appreciate any feedback :) 
+Approved.
 
-Thanks in advance
+Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
