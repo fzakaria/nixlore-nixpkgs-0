@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dmsdos: fix `cmake-4` fix
-Date: Fri, 07 Nov 2025 17:31:53 +0000
-Message-ID: <458614.closed.1762536713@nixpkgs.nixlore.dev>
+Date: Fri, 07 Nov 2025 17:32:00 +0000
+Message-ID: <458614.reopened.1762536720@nixpkgs.nixlore.dev>
 In-Reply-To: <458614@nixpkgs.nixlore.dev>
 References: <458614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
