@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicale: 3.5.7 -> 3.5.8
-Date: Fri, 07 Nov 2025 08:11:54 +0000
-Message-ID: <459217.c3501212013@nixpkgs.nixlore.dev>
-In-Reply-To: <459217@nixpkgs.nixlore.dev>
-References: <459217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flet-client-flutter: fix build
+Date: Fri, 07 Nov 2025 08:12:32 +0000
+Message-ID: <459400.c3501213667@nixpkgs.nixlore.dev>
+In-Reply-To: <459400@nixpkgs.nixlore.dev>
+References: <459400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459217#issuecomment-3501212013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459400#issuecomment-3501213667
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 459217 --additional-package radicale.passthru.tests`
-Commit: `809179bd7e7d7cf07b6307f1e2cfa0e8b0a896c1`
+Command: `nixpkgs-review pr 459400`
+Commit: `216b8072dd9f9f7023ff4f8b5ef164cc05f9a616`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 15 packages built:
 
-- etesync-dav
-- etesync-dav.dist
-- python312Packages.radicale-infcloud
-- python312Packages.radicale-infcloud.dist
-- python313Packages.radicale-infcloud
-- python313Packages.radicale-infcloud.dist
-- radicale
-- radicale.dist
-- radicale.passthru.tests.radicale
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- python312Packages.flet-cli
+- python312Packages.flet-cli.dist
+- python312Packages.flet-desktop
+- python312Packages.flet-desktop.dist
+- python312Packages.flet-web
+- python312Packages.flet-web.dist
+- python313Packages.flet-cli
+- python313Packages.flet-cli.dist
+- python313Packages.flet-desktop
+- python313Packages.flet-desktop.dist
+- python313Packages.flet-web
+- python313Packages.flet-web.dist
