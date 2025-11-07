@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.46.2 -> 0.47.0
-Date: Fri, 07 Nov 2025 22:50:44 +0000
-Message-ID: <459049.merged.1762555844@nixpkgs.nixlore.dev>
-In-Reply-To: <459049@nixpkgs.nixlore.dev>
-References: <459049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] dolphin-emu: switch to mbedtls from mbedtls_2
+Date: Fri, 07 Nov 2025 22:51:25 +0000
+Message-ID: <458670.c3505286929@nixpkgs.nixlore.dev>
+In-Reply-To: <458670@nixpkgs.nixlore.dev>
+References: <458670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459049
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458670#issuecomment-3505286929
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 012b24398f02520866f846f61d61c40ca3242952.
+I would honestly be overjoyed if this could be merged. This is currently holding back my nixpkgs version
