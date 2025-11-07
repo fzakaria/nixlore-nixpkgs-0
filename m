@@ -1,94 +1,28 @@
-From: "Marcos Benevides" <marcos.schonfinkel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pds: init at 6.55
-Date: Fri, 07 Nov 2025 20:23:48 +0000
-Message-ID: <459560.patch.1974ddaa3b25@nixpkgs.nixlore.dev>
-In-Reply-To: <459560@nixpkgs.nixlore.dev>
-References: <459560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] simplex-chat-desktop: 6.4.6 -> 6.4.7
+Date: Fri, 07 Nov 2025 20:26:21 +0000
+Message-ID: <459556.c3504778099@nixpkgs.nixlore.dev>
+In-Reply-To: <459556@nixpkgs.nixlore.dev>
+References: <459556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459560/commits/1974ddaa3b251de56832923bc90dc456e4a5918e
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459556#issuecomment-3504778099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocaml-pds/package.nix | 69 +++++++++++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/oc/ocaml-pds/package.nix
+@TerryGarcia wants to merge this PR.
 
-diff --git a/pkgs/by-name/oc/ocaml-pds/package.nix b/pkgs/by-name/oc/ocaml-pds/package.nix
-new file mode 100644
-index 000000000000..94044e2d261b
---- /dev/null
-+++ b/pkgs/by-name/oc/ocaml-pds/package.nix
-@@ -0,0 +1,69 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchhg,
-+  ocaml,
-+  ocaml-crunch,
-+  ocamlPackages,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ocaml-pds";
-+  version = "6.55";
-+
-+  src = fetchhg {
-+    url = "https://hg.sr.ht/~mmatalka/pds";
-+    rev = finalAttrs.version;
-+    sha256 = "sha256-a6sMFzAwqLsLOq75JTyFxZiXuQvmOZG0bPzPehzLcws=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    ocaml
-+    ocaml-crunch
-+    ocamlPackages.findlib
-+  ];
-+
-+  buildInputs = with ocamlPackages; [
-+    cmdliner
-+    containers
-+    crunch
-+    fmt
-+    logs
-+    ppx_deriving
-+    process
-+    sedlex
-+    toml
-+    ocaml_sqlite3
-+  ];
-+
-+  buildFlags = [ "all" ];
-+
-+  preInstall = ''
-+    mkdir -p $out/bin
-+  '';
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/pds --help
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = with lib; {
-+    description = "A tool to build Makefiles for OCaml projects";
-+    longDescription = ''
-+      pds is a build system for Ocaml that is meant to make it easy to build a project that follows a particular layout by generating a makefile for the project. The input to pds is a config file, pds.conf, and a directory structure, which is always the current working directory, and the output is the build description.
-+    '';
-+    homepage = "https://hg.sr.ht/~mmatalka/pds";
-+    changelog = "https://hg.sr.ht/~mmatalka/pds#changelog";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ mtrsk ];
-+    platforms = ocaml.meta.platforms;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: TerryGarcia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TerryGarcia is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
