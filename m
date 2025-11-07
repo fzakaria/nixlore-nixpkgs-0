@@ -1,17 +1,15 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naya-flow: init at 1.15.0
-Date: Thu, 06 Nov 2025 18:28:01 +0000
-Message-ID: <448642.c3498796255@nixpkgs.nixlore.dev>
-In-Reply-To: <448642@nixpkgs.nixlore.dev>
-References: <448642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.locust-cloud: 1.27.0 -> 1.27.2
+Date: Fri, 07 Nov 2025 06:38:49 +0000
+Message-ID: <448754.c3500973222@nixpkgs.nixlore.dev>
+In-Reply-To: <448754@nixpkgs.nixlore.dev>
+References: <448754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448642#issuecomment-3498796255
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448754#issuecomment-3500973222
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao, sorry to bother you with this PR. However, I do not know who can I ask to review it (the one with commit rights). 
-
-Would be very grateful if you can leave some comments or merge this one
+Closing as #457006 was merged.
