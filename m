@@ -1,27 +1,15 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ansible: 2.19.4 -> 2.20.0
-Date: Fri, 07 Nov 2025 19:00:44 +0000
-Message-ID: <458928.rc2505035901@nixpkgs.nixlore.dev>
-In-Reply-To: <458928.rc2501520857@nixpkgs.nixlore.dev>
-References: <458928@nixpkgs.nixlore.dev> <458928.rc2501520857@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs on/for ppc64
+Date: Fri, 07 Nov 2025 19:01:55 +0000
+Message-ID: <458983.c3504330733@nixpkgs.nixlore.dev>
+In-Reply-To: <458983@nixpkgs.nixlore.dev>
+References: <458983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458928#discussion_r2505035901
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458983#issuecomment-3504330733
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6057,8 +6057,17 @@ with pkgs;
-> [...]
->    anybadge = with python3Packages; toPythonApplication anybadge;
->  
-> -  ansible = ansible_2_19;
-> -  ansible_2_19 = python3Packages.toPythonApplication python3Packages.ansible-core;
-> +  ansible = ansible_2_20;
-> +  ansible_2_20 = python3Packages.toPythonApplication python3Packages.ansible-core;
-> +  ansible_2_19 = python3Packages.toPythonApplication (
-> +    python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
-
-Thanks for letting me know, haven't stumbled across this PR and the involved discussions yet. What would your proposal be? Removal of all Ansible versions that are using the overrides?
+Maybe this should be reported nodejs/node, wdyt?
