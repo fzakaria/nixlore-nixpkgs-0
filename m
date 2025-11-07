@@ -1,90 +1,33 @@
 From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib: init package types
-Date: Fri, 07 Nov 2025 19:17:15 +0000
-Message-ID: <459543.patch.e0d3dd020b50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] check-meta: init packageType
+Date: Fri, 07 Nov 2025 19:17:16 +0000
+Message-ID: <459543.patch.28a6d6b9b9fd@nixpkgs.nixlore.dev>
 In-Reply-To: <459543@nixpkgs.nixlore.dev>
 References: <459543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543/commits/e0d3dd020b502a611c851e6e02178a87c9d85259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543/commits/28a6d6b9b9fd42ccacf25bd780fcacba56467bd0
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/default.nix       |  1 +
- lib/package-types.nix | 52 +++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 53 insertions(+)
- create mode 100644 lib/package-types.nix
+ pkgs/stdenv/generic/check-meta.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 661f76bed0ef..33bd55611635 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -75,6 +75,7 @@ let
-       # constants
-       licenses = callLibs ./licenses.nix;
-       sourceTypes = callLibs ./source-types.nix;
-+      packageTypes = callLibs ./package-types.nix;
-       systems = callLibs ./systems;
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 28de9c68110e..ca3b30c7c667 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -393,6 +393,10 @@ let
+       isIbusEngine = bool;
+       isGutenprint = bool;
  
-       # serialization
-diff --git a/lib/package-types.nix b/lib/package-types.nix
-new file mode 100644
-index 000000000000..eb41ff7fdba6
---- /dev/null
-+++ b/lib/package-types.nix
-@@ -0,0 +1,52 @@
-+{ lib }:
-+# Types of packages
-+# A series of attribute sets which map different package types between various SBOM formats.
-+# Supporting:
-+# - CycloneDX Component Type: https://cyclonedx.org/docs/1.7/json/#components_items_type
-+# - SPDX Software Purpose vocab: https://spdx.github.io/spdx-spec/v3.0.1/model/Software/Vocabularies/SoftwarePurpose/
-+lib.genAttrs
-+  [
-+    "application"
-+    "framework"
-+    "library"
-+    "container"
-+    "platform"
-+    "device"
-+    "firmware"
-+    "file"
-+    "data"
-+  ]
-+  (name: {
-+    cyclonedx = name;
-+    spdx = name;
-+  })
-+// {
-+  operating-system = {
-+    cyclonedx = "operating-system";
-+    spdx = "operatingSystem";
-+  };
-+  device-driver = {
-+    cyclonedx = "device-driver";
-+    spdx = "deviceDriver";
-+  };
-+  disk-image = {
-+    cyclonedx = "file";
-+    spdx = "diskImage";
-+  };
-+  documentation = {
-+    cyclonedx = "file";
-+    spdx = "documentation";
-+  };
-+  executable = {
-+    cyclonedx = "application";
-+    spdx = "executable";
-+  };
-+  filesystem-image = {
-+    cyclonedx = "file";
-+    spdx = "filesystemImage";
-+  };
-+  patch = {
-+    cyclonedx = "file";
-+    spdx = "patch";
-+  };
-+}
++      # Can be a list of values in `lib.packageTypes`
++      # Or can be a list of attrs, where each key is an SBOM format name
++      packageType = listOf (attrsOf str);
++
+       # Used for the original location of the maintainer and team attributes to assist with pings.
+       maintainersPosition = any;
+       teamsPosition = any;
