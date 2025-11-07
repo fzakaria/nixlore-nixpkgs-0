@@ -1,53 +1,56 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] electron_38: fix build with Rust 1.90.0
-Date: Fri, 07 Nov 2025 06:13:39 +0000
-Message-ID: <459376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron_38: fix build with Rust 1.90.0
+Date: Fri, 07 Nov 2025 06:13:40 +0000
+Message-ID: <459376.patch.1665d3827be6@nixpkgs.nixlore.dev>
+In-Reply-To: <459376@nixpkgs.nixlore.dev>
+References: <459376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459376/commits/1665d3827be62538a708b8205161980d861fdff0
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/tools/electron/common.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459376
-base-commit: 12065c804e724d22033b11a7f3789966bbb18e2d
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index dbfe917ed23d..1cc57988ff23 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -82,16 +82,14 @@ in
+ 
+   patches =
+     base.patches
+-    # Fix build with Rust 1.89.0
+     ++ lib.optionals (lib.versionOlder info.version "38") [
++      # Fix build with Rust 1.89.0
+       # https://chromium-review.googlesource.com/c/chromium/src/+/6624733
+       (fetchpatch {
+         name = "Define-rust-no-alloc-shim-is-unstable-v2.patch";
+         url = "https://github.com/chromium/chromium/commit/6aae0e2353c857d98980ff677bf304288d7c58de.patch";
+         hash = "sha256-Dd38c/0hiH+PbGPJhhEFuW6kUR45A36XZqOVExoxlhM=";
+       })
+-    ]
+-    ++ lib.optionals (lib.versionOlder info.version "38") [
+       # Fix build with LLVM 21+
+       # https://chromium-review.googlesource.com/c/chromium/src/+/6633292
+       (fetchpatch {
+@@ -99,6 +97,15 @@ in
+         url = "https://github.com/chromium/chromium/commit/b0ff8c3b258a8816c05bdebf472dbba719d3c491.patch";
+         hash = "sha256-YIWcsCj5w0jUd7D67hsuk0ljTA/IbHwA6db3eK4ggUY=";
+       })
++    ]
++    ++ lib.optionals (lib.versionOlder info.version "39") [
++      # Fix build with Rust 1.90.0
++      # https://chromium-review.googlesource.com/c/chromium/src/+/6875644
++      (fetchpatch {
++        name = "Define-rust-alloc-error-handler-should-panic-v2.patch";
++        url = "https://github.com/chromium/chromium/commit/23d818d3c7fba4658248f17fd7b8993199242aa9.patch";
++        hash = "sha256-JVv36PgU/rr34jrhgCyf4Pp8o5j2T8fD1xBVH1avT48=";
++      })
+     ];
+ 
+   npmRoot = "third_party/node";
