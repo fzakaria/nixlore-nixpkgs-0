@@ -1,46 +1,38 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prusa-slicer: 2.9.3 -> 2.9.4
-Date: Fri, 07 Nov 2025 20:06:15 +0000
-Message-ID: <459555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prusa-slicer: 2.9.3 -> 2.9.4
+Date: Fri, 07 Nov 2025 20:06:16 +0000
+Message-ID: <459555.patch.225ceabe5470@nixpkgs.nixlore.dev>
+In-Reply-To: <459555@nixpkgs.nixlore.dev>
+References: <459555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459555/commits/225ceabe5470ed9d589d28e577f4108d4f010e6e
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/misc/prusa-slicer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459555
-base-commit: c6a381248f65f3fdf45277e3976aff0a9cffbb90
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index da9d218a932b..947500522390 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -62,12 +62,12 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prusa-slicer";
+-  version = "2.9.3";
++  version = "2.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "prusa3d";
+     repo = "PrusaSlicer";
+-    hash = "sha256-B2uHrh09xKehmxnk3I4MHIjBfB/pGgFXC6R5k10JoJY=";
++    hash = "sha256-1ilgr9RaIoWvj0TDVc20XjjUUcNtnicR7KlE0ii3GQE=";
+     rev = "version_${finalAttrs.version}";
+   };
+ 
