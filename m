@@ -1,19 +1,19 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence2: completes build with definitions.json file
-Date: Wed, 29 Oct 2025 15:30:12 +0000
-Message-ID: <425925.c3462262637@nixpkgs.nixlore.dev>
-In-Reply-To: <425925@nixpkgs.nixlore.dev>
-References: <425925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pingvin-share: mark as EOL
+Date: Fri, 07 Nov 2025 15:18:46 +0000
+Message-ID: <426035.c3503147173@nixpkgs.nixlore.dev>
+In-Reply-To: <426035@nixpkgs.nixlore.dev>
+References: <426035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425925#issuecomment-3462262637
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426035#issuecomment-3503147173
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, sadly - no. It works well (as I can tell), however, there were some problems in pipelines that I did not manage to fix
+pingvin-share is now also failing to build on Hydra: https://hydra.nixos.org/build/311660333/nixlog/1
 
-And after that I had my hands full with the work
+It might make sense to drop this package (and module) completely.
 
-Maybe, I will try to fix that but with no estimates from my side
+Relevant to ZHF: #457852
