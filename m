@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: withSysupdate does not build systemd-pull, so systemd-sysupdate fails
-Date: Fri, 07 Nov 2025 21:14:08 +0000
-Message-ID: <459020.closed.1762550048@nixpkgs.nixlore.dev>
-In-Reply-To: <459020@nixpkgs.nixlore.dev>
-References: <459020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestro: 2.0.8 -> 2.0.9
+Date: Fri, 07 Nov 2025 22:23:17 +0000
+Message-ID: <458770.merged.1762554197@nixpkgs.nixlore.dev>
+In-Reply-To: <458770@nixpkgs.nixlore.dev>
+References: <458770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459020
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458770
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 74e3b20f86e0e831c6e44925d57e215fb6efd260.
