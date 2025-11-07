@@ -1,33 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oskarwires" <oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.james-yu.latex-workshop: 10.10.2 -> 10.11.2
-Date: Fri, 07 Nov 2025 22:38:14 +0000
-Message-ID: <459597.patch.0ea279e22f73@nixpkgs.nixlore.dev>
-In-Reply-To: <459597@nixpkgs.nixlore.dev>
-References: <459597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cocotbext-axi: 0.1.26
+Date: Fri, 07 Nov 2025 22:39:36 +0000
+Message-ID: <459598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459597/commits/0ea279e22f731760d158be32259f958049ff461b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459598
+X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/james-yu.latex-workshop/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-index 85f420c67d99..0e3256c382c3 100644
---- a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "latex-workshop";
-     publisher = "James-Yu";
--    version = "10.10.2";
--    hash = "sha256-Ls02bUSh5O5mDT2SEnaibvpHw535yelv5NaQ/NRM13k=";
-+    version = "10.11.2";
-+    hash = "sha256-+vlOfTCsYLqN9fxxdLyHs0Cn7Lwcj4Is2L1SwqIFcJI=";
-   };
-   meta = {
-     changelog = "https://marketplace.visualstudio.com/items/James-Yu.latex-workshop/changelog";
+This PR introduces the `cocotbext-axi` package, which provides AXI interface modules for cocotb.
+
+Homepage: https://github.com/alexforencich/cocotbext-axi
+
+This PR **depends on #458167** being merged first.
+
+The dependency is necessary because this package (`cocotbext-axi`) uses  `cocotb-bus`, in which the current nixpkg version is incompatible with the latest `cocotb`, which is what PR #458167 fixes.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459598
+base-commit: 0c77059fe0009b3504e8524718fd77c54b8863b3
