@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unit: fix build with OpenSSL 3.6
-Date: Fri, 07 Nov 2025 18:05:49 +0000
-Message-ID: <459395.c3504022361@nixpkgs.nixlore.dev>
-In-Reply-To: <459395@nixpkgs.nixlore.dev>
-References: <459395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flet-client-flutter: fix build
+Date: Fri, 07 Nov 2025 18:06:20 +0000
+Message-ID: <459400.r3435540412@nixpkgs.nixlore.dev>
+In-Reply-To: <459400@nixpkgs.nixlore.dev>
+References: <459400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459395#issuecomment-3504022361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459400#pullrequestreview-3435540412
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be cool if upstream could migrate away from that function
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
