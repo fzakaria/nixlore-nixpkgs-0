@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.2 -> 2.32.3
-Date: Fri, 07 Nov 2025 23:39:59 +0000
-Message-ID: <459549.merged.1762558799@nixpkgs.nixlore.dev>
-In-Reply-To: <459549@nixpkgs.nixlore.dev>
-References: <459549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vencord: 1.13.4 -> 1.13.5
+Date: Fri, 07 Nov 2025 23:54:22 +0000
+Message-ID: <459505.r3436895922@nixpkgs.nixlore.dev>
+In-Reply-To: <459505@nixpkgs.nixlore.dev>
+References: <459505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459549
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459505#pullrequestreview-3436895922
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5093d0210979a39e337a4bcad14cfd2fce201d7f.
+Approved.
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
