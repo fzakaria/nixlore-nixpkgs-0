@@ -1,54 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.2 -> 2.32.3
-Date: Fri, 07 Nov 2025 22:42:40 +0000
-Message-ID: <459549.c3505273692@nixpkgs.nixlore.dev>
-In-Reply-To: <459549@nixpkgs.nixlore.dev>
-References: <459549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.txtai: 9.0.1 -> 9.1.0
+Date: Fri, 07 Nov 2025 22:50:28 +0000
+Message-ID: <459362.merged.1762555828@nixpkgs.nixlore.dev>
+In-Reply-To: <459362@nixpkgs.nixlore.dev>
+References: <459362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459549#issuecomment-3505273692
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459362
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459549`
-Commit: `c11cdba7200e64f458f95b2080409cd0c15fee54`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- colmena
-- hydra
-- hydra.doc
-- nix-eval-jobs
-- nix-eval-jobs.dev
-- nix-fast-build
-- nix-fast-build.dist
-- nixVersions.latest (nixVersions.nix_2_32)
-- nixVersions.latest.dev (nixVersions.nix_2_32.dev)
-- nixVersions.latest.doc (nixVersions.nix_2_32.doc)
-- nixVersions.latest.man (nixVersions.nix_2_32.man)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- colmena
-- hydra
-- hydra.doc
-- nix-eval-jobs
-- nix-eval-jobs.dev
-- nix-fast-build
-- nix-fast-build.dist
-- nixVersions.latest (nixVersions.nix_2_32)
-- nixVersions.latest.dev (nixVersions.nix_2_32.dev)
-- nixVersions.latest.doc (nixVersions.nix_2_32.doc)
-- nixVersions.latest.man (nixVersions.nix_2_32.man)
+Merged into master as 127f8c4b45defbd558431061dfecdaa76ee87456.
