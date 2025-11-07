@@ -1,55 +1,59 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onetbb: 2022.2.0 -> 2022.3.0
-Date: Fri, 07 Nov 2025 06:52:11 +0000
-Message-ID: <459384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onetbb: 2022.2.0 -> 2022.3.0
+Date: Fri, 07 Nov 2025 06:52:12 +0000
+Message-ID: <459384.patch.046f13b4d26f@nixpkgs.nixlore.dev>
+In-Reply-To: <459384@nixpkgs.nixlore.dev>
+References: <459384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459384/commits/046f13b4d26f24af7e6712029d26f379159641ca
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #457225
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/on/onetbb/package.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459384
-base-commit: 12065c804e724d22033b11a7f3789966bbb18e2d
+diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
+index ad181f1464ca..f820dc7a80ac 100644
+--- a/pkgs/by-name/on/onetbb/package.nix
++++ b/pkgs/by-name/on/onetbb/package.nix
+@@ -12,7 +12,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "onetbb";
+-  version = "2022.2.0";
++  version = "2022.3.0";
+ 
+   outputs = [
+     "out"
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "oneapi-src";
+     repo = "oneTBB";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ASQPAGm5e4q7imvTVWlmj5ON4fGEao1L5m2C5wF7EhI=";
++    hash = "sha256-HIHF6KHlEI4rgQ9Epe0+DmNe1y95K9iYa4V/wFnJfEU=";
+   };
+ 
+   patches = [
+@@ -39,18 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+     #
+     # <https://github.com/uxlfoundation/oneTBB/pull/1849>
+     ./fix-libtbbmalloc-dlopen.patch
+-
+-    # Only enable fcf-protection on x86 based processors
+-    # <https://github.com/uxlfoundation/oneTBB/pull/1768>
+-    # <https://github.com/uxlfoundation/oneTBB/pull/1792>
+-    (fetchpatch {
+-      url = "https://github.com/uxlfoundation/oneTBB/commit/65d46656f56200a7e89168824c4dbe4943421ff9.patch?full_index=1";
+-      hash = "sha256-hhHDuvUsWSqs7AJ5smDYUP1yYZmjV2VISBeKHcFAfG4=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/uxlfoundation/oneTBB/commit/e57411968661ab1205322ba1c84fc1cd90a306c6.patch";
+-      hash = "sha256-PFixW4lYqA5oy4LSwewvxgJbjVKJceRHnp8mgW9zBF0=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
