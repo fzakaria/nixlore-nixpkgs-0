@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-buildpackage: 0.9.38 -> 0.9.39
-Date: Fri, 07 Nov 2025 10:49:46 +0000
-Message-ID: <459360.merged.1762512586@nixpkgs.nixlore.dev>
-In-Reply-To: <459360@nixpkgs.nixlore.dev>
-References: <459360@nixpkgs.nixlore.dev>
+Subject: Re: wpsoffice-cn: WPS Spreadsheet (et) / Presentation (wpp) / PDF (wpspdf) cannot launch
+Date: Fri, 07 Nov 2025 10:49:54 +0000
+Message-ID: <459415.c3501843144@nixpkgs.nixlore.dev>
+In-Reply-To: <459415@nixpkgs.nixlore.dev>
+References: <459415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459360
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459415#issuecomment-3501843144
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0ee895cba855bacf062379e8dd8c03c6dfcd572.
+After some further investigation, my initial conclusion about reproducing seems to be wrong. More importantly, can you try launching it from `bin/`?
