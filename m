@@ -1,17 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.click: fix SystemExit(1) when using click.File's stdin support
-Date: Fri, 07 Nov 2025 18:30:51 +0000
-Message-ID: <459528.c3504148877@nixpkgs.nixlore.dev>
-In-Reply-To: <459528@nixpkgs.nixlore.dev>
-References: <459528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-check: 0.16.0 -> 0.17.0
+Date: Fri, 07 Nov 2025 18:32:55 +0000
+Message-ID: <459477.c3504160780@nixpkgs.nixlore.dev>
+In-Reply-To: <459477@nixpkgs.nixlore.dev>
+References: <459477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459528#issuecomment-3504148877
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459477#issuecomment-3504160780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> who I can't request a review from (maybe they blocked me?)
+@mrcjkb wants to merge this PR.
 
-took a long time to load, but ultimately worked.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mrcjkb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mrcjkb is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
