@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix-db: 2.0.5 -> 2.1.0
-Date: Fri, 07 Nov 2025 14:42:40 +0000
-Message-ID: <459462.c3502961500@nixpkgs.nixlore.dev>
-In-Reply-To: <459462@nixpkgs.nixlore.dev>
-References: <459462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cjdns: fix build, add meta.changelog
+Date: Fri, 07 Nov 2025 14:44:16 +0000
+Message-ID: <459451.c3502970207@nixpkgs.nixlore.dev>
+In-Reply-To: <459451@nixpkgs.nixlore.dev>
+References: <459451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459462#issuecomment-3502961500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459451#issuecomment-3502970207
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nartsisss wants to merge this PR.
+## `nixpkgs-review` result for [#459451](https://github.com/NixOS/nixpkgs/pull/459451)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: nartsisss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nartsisss is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 459451`
+Commit: [`ea6198b00e03eff35c6790ecb15625719d308336`](https://github.com/NixOS/nixpkgs/commit/ea6198b00e03eff35c6790ecb15625719d308336) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea6198b00e03eff35c6790ecb15625719d308336..pull/459451/head))
+Merge: [`555b811e6d850c5ceca73c10bbdb049f9ae28c32`](https://github.com/NixOS/nixpkgs/commit/555b811e6d850c5ceca73c10bbdb049f9ae28c32)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/19169451289
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cjdns
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cjdns
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cjdns
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cjdns
