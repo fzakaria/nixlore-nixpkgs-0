@@ -1,37 +1,50 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] check-meta: init packageType
-Date: Fri, 07 Nov 2025 19:45:39 +0000
-Message-ID: <459543.rc2505221130@nixpkgs.nixlore.dev>
-In-Reply-To: <459543.rc2505173369@nixpkgs.nixlore.dev>
-References: <459543@nixpkgs.nixlore.dev> <459543.rc2505173369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] forgejo-runner: 11.3.0 -> 11.3.1
+Date: Fri, 07 Nov 2025 19:50:36 +0000
+Message-ID: <459552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2505221130
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459552
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/package-types.nix b/lib/package-types.nix
-> @@ -0,0 +1,12 @@
-> [...]
-> +  "library"
-> +  "container"
-> +  "operating-system"
-> +  "device-driver"
-> +  "firmware"
-> +  "file"
-> +  "data"
-> +] lib.id
+https://code.forgejo.org/forgejo/runner/releases/tag/v11.3.1
 
-> If it needs to match a given list, it should be documented as such.
+diff: https://code.forgejo.org/forgejo/runner/compare/v11.3.0...v11.3.1
 
-There's nixpkgs docs which were included
+## Things done
 
-> Including the meta option description and documentation. After all, this affects the very semantics of the option.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I'm about to push a commit to add comments to `lib/package-types.nix`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> It probably also should be changed to something like `cycloneDXComponentType` then.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-I don't think that's good because readability, but also I was basing it on the CycloneDX component type. I don't want to have things strictly for 1 SBOM type and I don't want attributes for specific SBOM types. I only based it on the CycloneDX component type because that's a common SBOM format, I've used it before, and the names make sense.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459552
+base-commit: c580f8142c98a72addd609207d79b778beb42573
