@@ -1,15 +1,15 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: homepage-dashboard: Dashboard styles are destroyed after a server restart
-Date: Fri, 07 Nov 2025 05:40:30 +0000
-Message-ID: <458494.c3500833111@nixpkgs.nixlore.dev>
-In-Reply-To: <458494@nixpkgs.nixlore.dev>
-References: <458494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electron-source.electron_36: remove, electron_36-bin: mark as insecure
+Date: Fri, 07 Nov 2025 05:59:18 +0000
+Message-ID: <458485.c3500885705@nixpkgs.nixlore.dev>
+In-Reply-To: <458485@nixpkgs.nixlore.dev>
+References: <458485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458494#issuecomment-3500833111
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458485#issuecomment-3500885705
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another finding: I'm running this dashboard on a lxc container in Proxmox. When I reboot the whole server, the started dashboard is fine. When I reboot only the homepage container, it is destroyed. The container I use is unpreveledged.
+I also didn't expect it was going to be merged so fast, I was able to do some testing so I just went ahead and started a PR to bump electron for heroic. Please take a look, hopefully those two will reach unstable together.
