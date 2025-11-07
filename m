@@ -1,21 +1,251 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/config/i18n: unsupported locales detected: "C"
-Date: Fri, 07 Nov 2025 21:04:13 +0000
-Message-ID: <458078.c3504952658@nixpkgs.nixlore.dev>
-In-Reply-To: <458078@nixpkgs.nixlore.dev>
-References: <458078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pylama: remove name from fetchFromGitHub
+Date: Fri, 07 Nov 2025 21:04:26 +0000
+Message-ID: <458254.c3504953822@nixpkgs.nixlore.dev>
+In-Reply-To: <458254@nixpkgs.nixlore.dev>
+References: <458254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458078#issuecomment-3504952658
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458254#issuecomment-3504953822
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Try `C.UTF-8`
-> 
-> That works. But, as written in my initial post under _Additional context_, that’s not what I want to use.
-> 
-> `C.UTF-8` is **not the same** as `C`. See, for example, here: https://unix.stackexchange.com/a/564305
+## `nixpkgs-review` result
 
-I'm saying this because I have had the exact same issue but for my locale. So I checked the whole list in the nix logs and voila my old locale setting was nowhere to be found
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458254`
+Commit: `af27d49eeaf989df9c309f210013f1338fc2201d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.spyder
+- python312Packages.spyder.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist
+- spyder
+- spyder.dist
+
+  :white_check_mark: 216 packages built:
+
+- activitywatch
+- aw-watcher-afk
+- aw-watcher-afk.dist
+- bitwarden-menu
+- bitwarden-menu.dist
+- buku
+- buku.dist
+- cmake-format
+- cmake-format.dist
+- cmake-language-server
+- cmake-language-server.dist
+- codechecker
+- codechecker.dist
+- conan
+- conan.dist
+- deja-dup
+- duplicity
+- duplicity.dist
+- duply
+- fawltydeps
+- fawltydeps.dist
+- gup
+- isort (python313Packages.isort)
+- isort.dist (python313Packages.isort.dist)
+- keepmenu
+- keepmenu.dist
+- nagstamon
+- nagstamon.dist
+- nbqa
+- nbqa.dist
+- open-adventure
+- openfreebuds
+- openfreebuds.dist
+- owocr
+- owocr.dist
+- pokete
+- pyflyby
+- pyflyby.dist
+- pylint (python313Packages.pylint)
+- pylint.dist (python313Packages.pylint.dist)
+- python312Packages.avro-python3
+- python312Packages.avro-python3.dist
+- python312Packages.betterproto
+- python312Packages.betterproto.dist
+- python312Packages.colcon-library-path
+- python312Packages.colcon-library-path.dist
+- python312Packages.compliance-trestle
+- python312Packages.compliance-trestle.dist
+- python312Packages.datamodel-code-generator
+- python312Packages.datamodel-code-generator.dist
+- python312Packages.diff-cover
+- python312Packages.diff-cover.dist
+- python312Packages.dragonfly
+- python312Packages.dragonfly.dist
+- python312Packages.flake8-import-order
+- python312Packages.flake8-import-order.dist
+- python312Packages.iplotx
+- python312Packages.iplotx.dist
+- python312Packages.isort
+- python312Packages.isort.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist
+- python312Packages.pylama
+- python312Packages.pylama.dist
+- python312Packages.pylint
+- python312Packages.pylint-celery
+- python312Packages.pylint-celery.dist
+- python312Packages.pylint-django
+- python312Packages.pylint-django.dist
+- python312Packages.pylint-flask
+- python312Packages.pylint-flask.dist
+- python312Packages.pylint-odoo
+- python312Packages.pylint-odoo.dist
+- python312Packages.pylint-plugin-utils
+- python312Packages.pylint-plugin-utils.dist
+- python312Packages.pylint.dist
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.pynput
+- python312Packages.pynput.dist
+- python312Packages.pytest-docker
+- python312Packages.pytest-docker.dist
+- python312Packages.pytest-isort
+- python312Packages.pytest-isort.dist
+- python312Packages.pytest-pycodestyle
+- python312Packages.pytest-pycodestyle.dist
+- python312Packages.pytest-pylint
+- python312Packages.pytest-pylint.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python312Packages.setuptools-lint
+- python312Packages.setuptools-lint.dist
+- python312Packages.sigstore
+- python312Packages.sigstore-protobuf-specs
+- python312Packages.sigstore-protobuf-specs.dist
+- python312Packages.sigstore.dist
+- python312Packages.sphinx-markdown-builder
+- python312Packages.sphinx-markdown-builder.dist
+- python313Packages.avro-python3
+- python313Packages.avro-python3.dist
+- python313Packages.betterproto
+- python313Packages.betterproto.dist
+- python313Packages.colcon-library-path
+- python313Packages.colcon-library-path.dist
+- python313Packages.compliance-trestle
+- python313Packages.compliance-trestle.dist
+- python313Packages.datamodel-code-generator
+- python313Packages.datamodel-code-generator.dist
+- python313Packages.diff-cover
+- python313Packages.diff-cover.dist
+- python313Packages.dragonfly
+- python313Packages.dragonfly.dist
+- python313Packages.flake8-import-order
+- python313Packages.flake8-import-order.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.pipdeptree
+- python313Packages.pipdeptree.dist
+- python313Packages.pylama
+- python313Packages.pylama.dist
+- python313Packages.pylint-celery
+- python313Packages.pylint-celery.dist
+- python313Packages.pylint-django
+- python313Packages.pylint-django.dist
+- python313Packages.pylint-flask
+- python313Packages.pylint-flask.dist
+- python313Packages.pylint-odoo
+- python313Packages.pylint-odoo.dist
+- python313Packages.pylint-plugin-utils
+- python313Packages.pylint-plugin-utils.dist
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.pynput
+- python313Packages.pynput.dist
+- python313Packages.pytest-docker
+- python313Packages.pytest-docker.dist
+- python313Packages.pytest-isort
+- python313Packages.pytest-isort.dist
+- python313Packages.pytest-pycodestyle
+- python313Packages.pytest-pycodestyle.dist
+- python313Packages.pytest-pylint
+- python313Packages.pytest-pylint.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+- python313Packages.setuptools-lint
+- python313Packages.setuptools-lint.dist
+- python313Packages.sigstore
+- python313Packages.sigstore-protobuf-specs
+- python313Packages.sigstore-protobuf-specs.dist
+- python313Packages.sigstore.dist
+- python313Packages.sphinx-markdown-builder
+- python313Packages.sphinx-markdown-builder.dist
+- ranger
+- ranger.dist
+- remarkable-mouse
+- remarkable-mouse.dist
+- sqlfluff
+- sqlfluff.dist
+- streamdeck-ui
+- streamdeck-ui.dist
+- thonny
+- thonny.dist
+- tuir
+- tuir.dist
