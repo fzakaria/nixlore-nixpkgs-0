@@ -1,28 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scooter: 0.8.2 -> 0.8.3
-Date: Fri, 07 Nov 2025 08:15:09 +0000
-Message-ID: <459234.c3501220960@nixpkgs.nixlore.dev>
-In-Reply-To: <459234@nixpkgs.nixlore.dev>
-References: <459234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan3: 3.9.0 -> 3.10.0
+Date: Fri, 07 Nov 2025 08:16:11 +0000
+Message-ID: <459323.c3501223880@nixpkgs.nixlore.dev>
+In-Reply-To: <459323@nixpkgs.nixlore.dev>
+References: <459323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459234#issuecomment-3501220960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459323#issuecomment-3501223880
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixzieger wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: felixzieger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: felixzieger is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Will open another PR with a small fix for keepassxc (https://github.com/keepassxreboot/keepassxc/pull/12634).
+rehex not building seems unrelated to botan and will not be fixed in this new PR.
