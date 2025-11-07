@@ -1,20 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "steven-michaud" <steven-michaud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/utils: Add support for LoadCredential= with genJqSecretsReplacementSnippet
-Date: Thu, 06 Nov 2025 20:02:37 +0000
-Message-ID: <453185.c3499186494@nixpkgs.nixlore.dev>
-In-Reply-To: <453185@nixpkgs.nixlore.dev>
-References: <453185@nixpkgs.nixlore.dev>
+Subject: Re: firefox: 144.0 crashes on page load in `nsPNGEncoder::ConvertHostARGBRow` when favicons are enabled when official Homebrew builds unaffected on macOS 26 aarch64-darwin
+Date: Fri, 07 Nov 2025 00:10:52 +0000
+Message-ID: <453372.c3499916258@nixpkgs.nixlore.dev>
+In-Reply-To: <453372@nixpkgs.nixlore.dev>
+References: <453372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453185#issuecomment-3499186494
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453372#issuecomment-3499916258
+X-GitHub-Login: steven-michaud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Also, do you mind implementing this for Immich or should I push a commit to your branch doing so?
-> 
-> Do we want to have that in this PR?
-
-I think it would be good to have it in the same PR so that we have a module to test the functionality with.
-Feel free to remove the old `secretSettings` option and add `mkRemovedOptionModule`.
+I've opened [an issue at the LLVM project](https://github.com/llvm/llvm-project/issues/166870) to show how LLVM 21 copy propagation causes this bug's crashes.
