@@ -1,86 +1,59 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "PlasmaPower" <PlasmaPower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: crash on startup when using gpu
-Date: Fri, 07 Nov 2025 16:12:15 +0000
-Message-ID: <459481.c3503444650@nixpkgs.nixlore.dev>
-In-Reply-To: <459481@nixpkgs.nixlore.dev>
-References: <459481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ax99100: 1.8.0 -> 2.3.0
+Date: Fri, 07 Nov 2025 16:12:27 +0000
+Message-ID: <459500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459481#issuecomment-3503444650
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459500
+X-GitHub-Login: PlasmaPower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing that recently changed is that signal uses electron 38 which respects XDG_SESSION_TYPE. If it was working for you in earlier versions then it's possible that you were running it through xwayland. Check if XDG_SESSION_TYPE=x11 signal-desktop works for you.
+The old source URL is no longer available. This also removes the need for all of the patches, which now have upstream equivalents.
 
-This doesn't work for me; however that would explain why I would always get poor text scaling in signal since my other apps like chromium now render crisp since I bumped my nixpkgs commit in my flake.
+However, this is still broken on Linux 6.10 and above, and is now marked as such. Linux 6.10 [switched serial from ring buffers to fifo](https://lore.kernel.org/all/20240405060826.2521-13-jirislaby@kernel.org/), and not only would that be a lot of work to patch in the driver, I wouldn't be at all confident that I got it right and I don't have the hardware to test it. I think for now we should leave it as broken until (a) upstream fixes it or (b) someone with the hardware makes a patch that is known to work.
 
- > The error logs you have posted don't seem to have anything signal specific. Could you check if just running plain electron manages to create a window? Ensure that you use the 38 version, e.g., nix run nixpkgs#electron_38.
+ZHF: #457852
 
-I can see the window but I do get the same GPU related errors in the logs:
+## Things done
 
-```
-$ electron 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Electron 38.4.0 - Build cross platform desktop apps with JavaScript, HTML, and CSS
-Usage: electron [options] [path]
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-A path to an Electron app may be specified. It must be one of the following:
-  - index.js file.
-  - Folder containing a package.json file.
-  - Folder containing an index.js file.
-  - .html/.htm file.
-  - http://, https://, or file:// URL.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Options:
-  -i, --interactive     Open a REPL to the main process.
-  -r, --require         Module to preload (option can be repeated).
-  -v, --version         Print the version.
-  -a, --abi             Print the Node ABI version.
-[198512:1107/110215.735483:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[198512:1107/110215.735536:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[198512:1107/110215.735566:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:931] CreateSharedImage: could not create backing.
-[198512:1107/110215.735598:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[198512:1107/110215.735625:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[198512:1107/110215.735650:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:931] CreateSharedImage: could not create backing.
-[198512:1107/110215.735678:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[198512:1107/110215.735701:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[198512:1107/110215.735723:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:931] CreateSharedImage: could not create backing.
-[198512:1107/110215.735754:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:389] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
-[198512:1107/110215.735798:ERROR:components/viz/service/gl/exit_code.cc:13] Restarting GPU process due to unrecoverable error. Context was lost.
-[198460:1107/110215.747387:ERROR:content/browser/gpu/gpu_process_host.cc:964] GPU process exited unexpectedly: exit_code=8704
-[198597:1107/110215.825450:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[198597:1107/110215.825499:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[198597:1107/110215.825524:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:931] CreateSharedImage: could not create backing.
-[198597:1107/110215.825551:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[198597:1107/110215.825573:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[198597:1107/110215.825595:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:931] CreateSharedImage: could not create backing.
-[198597:1107/110215.825617:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[198597:1107/110215.825639:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[198597:1107/110215.825678:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:931] CreateSharedImage: could not create backing.
-[198597:1107/110215.825755:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:389] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
-[198597:1107/110215.825807:ERROR:components/viz/service/gl/exit_code.cc:13] Restarting GPU process due to unrecoverable error. Context was lost.
-[198520:1107/110215.829463:ERROR:gpu/ipc/client/command_buffer_proxy_impl.cc:327] GPU state invalid after WaitForGetOffsetInRange.
-[198460:1107/110215.834998:ERROR:content/browser/gpu/gpu_process_host.cc:964] GPU process exited unexpectedly: exit_code=8704
-[198645:1107/110215.939408:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[198645:1107/110215.939469:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[198645:1107/110215.939497:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:931] CreateSharedImage: could not create backing.
-[198645:1107/110215.939528:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[198645:1107/110215.939555:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[198645:1107/110215.939579:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:931] CreateSharedImage: could not create backing.
-[198645:1107/110215.939603:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[198645:1107/110215.939629:ERROR:ui/ozone/platform/wayland/gpu/gbm_pixmap_wayland.cc:82] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[198645:1107/110215.939669:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:931] CreateSharedImage: could not create backing.
-[198645:1107/110215.939731:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:389] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
-[198645:1107/110215.939832:ERROR:components/viz/service/gl/exit_code.cc:13] Restarting GPU process due to unrecoverable error. Context was lost.
-[198460:1107/110215.949510:ERROR:content/browser/gpu/gpu_process_host.cc:964] GPU process exited unexpectedly: exit_code=8704
-```
+---
 
-> As a side note you seem to be using slightly older nixpkgs commit since at nixos-unstable the signal-desktop is at version 7.71.1, though I doubt updating will fix your issue.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Hmm, my flake pin for nixpkgs is at rev=`2fb006b87f04c4d3bdf08cfdbc7fab9c13d94a15`
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-I can see that signal-desktop is at `version = "7.76.0"` https://github.com/NixOS/nixpkgs/blob/2fb006b87f04c4d3bdf08cfdbc7fab9c13d94a15/pkgs/by-name/si/signal-desktop/package.nix
-
-I don't use the bin version of signal-desktop.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459500
+base-commit: 5a3cb4a1a5643f0e1e1d3d98e80afe010f95109e
