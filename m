@@ -1,60 +1,64 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] h2o.tests: fix the eval
-Date: Fri, 07 Nov 2025 21:58:55 +0000
-Message-ID: <459585.patch.f6871f8d7108@nixpkgs.nixlore.dev>
-In-Reply-To: <459585@nixpkgs.nixlore.dev>
-References: <459585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sapling: 0.2.20240718-145624+f4e9df48 -> 0.2.20250521-115337+25ed6ac4
+Date: Fri, 07 Nov 2025 22:09:12 +0000
+Message-ID: <459586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459585/commits/f6871f8d71088db1b9dc0a5c4c552d97e67d3664
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459586
+X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `h2o.tests` eval fails as:
+Fixes: #459551
 
-    $ nix build --no-link -f. h2o.tests
-    error:
-       … while evaluating the attribute 'h2o'
-         at pkgs/by-name/h2/h2o/package.nix:78:36:
-           77|   passthru = {
-           78|     tests = { inherit (nixosTests) h2o; };
-             |                                    ^
-           79|   };
+Signed-off-by: William Phetsinorath <william.phetsinorath@shikanime.studio>
+Change-Id: I3f79614811b654db41ac4d2db4bbf2cc6a6a6964
 
-       … in the left operand of the update (//) operator
-         at pkgs/top-level/all-packages.nix:153:5:
-          152|   nixosTests =
-          153|     import ../../nixos/tests/all-tests.nix {
-             |     ^
-          154|       inherit pkgs;
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: undefined variable 'lib'
-       at nixos/tests/all-tests.nix:676:44:
-          675|   gvisor = runTest ./gvisor.nix;
-          676|   h2o = import ./web-servers/h2o { inherit lib runTest; };
-             |                                            ^
-          677|   hadoop = import ./hadoop {
 ---
- nixos/tests/all-tests.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+[//]: # (BEGIN SAPLING FOOTER)
+Stack created with [Sapling](https://sapling-scm.com). Best reviewed with [ReviewStack](https://reviewstack.dev/NixOS/nixpkgs/pull/459586).
+* __->__ #459586
+* #472742
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 511e2101fa7b..4a2bae095ad1 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -673,7 +673,10 @@ in
-   guacamole-server = runTest ./guacamole-server.nix;
-   guix = handleTest ./guix { };
-   gvisor = runTest ./gvisor.nix;
--  h2o = import ./web-servers/h2o { inherit runTest; };
-+  h2o = import ./web-servers/h2o {
-+    inherit runTest;
-+    inherit (pkgs) lib;
-+  };
-   hadoop = import ./hadoop {
-     inherit handleTestOn;
-     package = pkgs.hadoop;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459586
+base-commit: 94dc967f47b28d9107dc2bfd34998d2d72007810
