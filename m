@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxgw-neoxihei: 1.226 -> 1.227
-Date: Fri, 07 Nov 2025 08:32:51 +0000
-Message-ID: <459396.c3501286215@nixpkgs.nixlore.dev>
-In-Reply-To: <459396@nixpkgs.nixlore.dev>
-References: <459396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymeshlab: move to python modules
+Date: Fri, 07 Nov 2025 08:34:58 +0000
+Message-ID: <459346.c3501294930@nixpkgs.nixlore.dev>
+In-Reply-To: <459346@nixpkgs.nixlore.dev>
+References: <459346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459396#issuecomment-3501286215
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459346#issuecomment-3501294930
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zendo wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: zendo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: zendo is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+And I double checked, the libsForQt5.callPackage does not seem necessary, so to fix this issue we can instead use a standard python callPackage: https://github.com/nim65s/nixpkgs/commit/629589955b7597a8648f570cfeb12a6ee95a8e7d
