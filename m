@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.func-timeout: disable timing tests that fail in Hydra due to load
-Date: Fri, 07 Nov 2025 00:02:22 +0000
-Message-ID: <459311.c3499898206@nixpkgs.nixlore.dev>
-In-Reply-To: <459311@nixpkgs.nixlore.dev>
-References: <459311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.14.3 -> 0.14.4
+Date: Fri, 07 Nov 2025 00:09:29 +0000
+Message-ID: <459312.c3499913324@nixpkgs.nixlore.dev>
+In-Reply-To: <459312@nixpkgs.nixlore.dev>
+References: <459312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459311#issuecomment-3499898206
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459312#issuecomment-3499913324
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 459311`
-Commit: `3d4fc7b337a6c71a029339f90579813d78d18387`
+Command: `nixpkgs-review pr 459312 --package ruff.tests --package ruff`
+Commit: `a490811513e962c0d235e06cabc4546461ac3d4b`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 2 packages built:
 
-- packj
-- packj.dist
-- python312Packages.func-timeout
-- python312Packages.func-timeout.dist
-- python313Packages.func-timeout
-- python313Packages.func-timeout.dist
+- ruff
+- ruff.tests.nixos-test-driver-busybox
