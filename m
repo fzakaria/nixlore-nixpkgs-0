@@ -1,51 +1,21 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notes: fix build with qt 6.10
-Date: Fri, 07 Nov 2025 19:41:37 +0000
-Message-ID: <458176.c3504561817@nixpkgs.nixlore.dev>
-In-Reply-To: <458176@nixpkgs.nixlore.dev>
-References: <458176@nixpkgs.nixlore.dev>
+Subject: Re: nixos/config/i18n: unsupported locales detected: "C"
+Date: Fri, 07 Nov 2025 21:04:13 +0000
+Message-ID: <458078.c3504952658@nixpkgs.nixlore.dev>
+In-Reply-To: <458078@nixpkgs.nixlore.dev>
+References: <458078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458176#issuecomment-3504561817
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458078#issuecomment-3504952658
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Try `C.UTF-8`
+> 
+> That works. But, as written in my initial post under _Additional context_, that’s not what I want to use.
+> 
+> `C.UTF-8` is **not the same** as `C`. See, for example, here: https://unix.stackexchange.com/a/564305
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 458176`
-Commit: [`c339ffe8e8f92905fa6de514e39a0709bb666a89`](https://github.com/NixOS/nixpkgs/commit/c339ffe8e8f92905fa6de514e39a0709bb666a89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c339ffe8e8f92905fa6de514e39a0709bb666a89..pull/458176/head))
-Merge: [`7b8df90e6ba3cd4918b1623ccb0262719d51b32c`](https://github.com/NixOS/nixpkgs/commit/7b8df90e6ba3cd4918b1623ccb0262719d51b32c)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/19174865393
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- notes
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- notes
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- notes
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- notes
+I'm saying this because I have had the exact same issue but for my locale. So I checked the whole list in the nix logs and voila my old locale setting was nowhere to be found
