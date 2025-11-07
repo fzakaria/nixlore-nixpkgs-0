@@ -1,53 +1,51 @@
-From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
+From: "Alexander Kjeldaas" <alexander.kjeldaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: 1.0.35 -> 1.0.44
-Date: Fri, 07 Nov 2025 22:25:50 +0000
-Message-ID: <459591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: 1.0.35 -> 1.0.44
+Date: Fri, 07 Nov 2025 22:25:51 +0000
+Message-ID: <459591.patch.b1ffbe6137eb@nixpkgs.nixlore.dev>
+In-Reply-To: <459591@nixpkgs.nixlore.dev>
+References: <459591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459591/commits/b1ffbe6137eb7d67c986312e7b3da64c3dd71224
 X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/opencode/hashes.json | 2 +-
+ pkgs/by-name/op/opencode/package.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459591
-base-commit: 6f6dd540ef39ed351f9042cd3bb22f9487f2ca62
+diff --git a/pkgs/by-name/op/opencode/hashes.json b/pkgs/by-name/op/opencode/hashes.json
+index ad76e9e5ed76..b3ed4554cbc7 100644
+--- a/pkgs/by-name/op/opencode/hashes.json
++++ b/pkgs/by-name/op/opencode/hashes.json
+@@ -1,7 +1,7 @@
+ {
+   "node_modules": {
+     "aarch64-linux": "sha256-nNzDvqsFLJdZYDjvuYAcohnGnqNiGiS1mI9zAeKPr/U=",
+-    "x86_64-linux": "sha256-rrW97K4eNtW3gGxu49BdzL6p8/goHBi3IT6z0IcQY0A=",
++    "x86_64-linux": "sha256-UpbObWlpF90lRmMLyoqJdLWcZL6lOHwZ+OyEzCC2Oag=",
+     "aarch64-darwin": "sha256-joKBnXYVtDiJeq7sdDZwseXdNIjXM6BO3RqLTvq8kTQ=",
+     "x86_64-darwin": "sha256-6hLqaOP6qxnkUPHsWvlD96SjXRrbqWLeExWwlRgrUdg="
+   }
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 1eb440b9b922..30f6aa863cc1 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -14,12 +14,12 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "1.0.35";
++  version = "1.0.44";
+   src = fetchFromGitHub {
+     owner = "sst";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0IFlFWMPu9ynrpu/bYJK2xOgZc+lCSQOSV2WfD0KY3w=";
++    hash = "sha256-jxE7Ho5Rg4mXRlwD+/cnI2eVge4pFYIibFmbGWDKSFA=";
+   };
+ 
+   node_modules = stdenvNoCC.mkDerivation {
