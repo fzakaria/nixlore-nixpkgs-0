@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.7.38 -> 2.0.64
-Date: Fri, 07 Nov 2025 07:16:17 +0000
-Message-ID: <456882.c3501073716@nixpkgs.nixlore.dev>
-In-Reply-To: <456882@nixpkgs.nixlore.dev>
-References: <456882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] protonvpn-gui: 4.9.7 -> 4.12.0
+Date: Fri, 07 Nov 2025 09:28:43 +0000
+Message-ID: <456599.c3501485696@nixpkgs.nixlore.dev>
+In-Reply-To: <456599@nixpkgs.nixlore.dev>
+References: <456599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456882#issuecomment-3501073716
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456599#issuecomment-3501485696
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies, was an oversight on my part. :S
+Updated the wheel creation to use postBuild and bumped the proton-vpn-local-agent to the latest stable tag.
