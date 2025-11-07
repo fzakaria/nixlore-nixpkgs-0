@@ -1,15 +1,15 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjodycode: 4.1 -> 4.1.1
-Date: Fri, 07 Nov 2025 05:30:33 +0000
-Message-ID: <456826.merged.1762493433@nixpkgs.nixlore.dev>
-In-Reply-To: <456826@nixpkgs.nixlore.dev>
-References: <456826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weaver: install shell completions
+Date: Fri, 07 Nov 2025 05:31:43 +0000
+Message-ID: <456821.merged.1762493503@nixpkgs.nixlore.dev>
+In-Reply-To: <456821@nixpkgs.nixlore.dev>
+References: <456821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456821
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 104efa8072ec703e2d78cc5a0fb0a2244aaf9c88.
+Merged into master as 36b2d61476deae316029f20163af01f52af1a296.
