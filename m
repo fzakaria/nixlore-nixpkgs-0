@@ -1,17 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.131.1 -> 2.132.0
-Date: Fri, 07 Nov 2025 12:32:53 +0000
-Message-ID: <459439.r3433635041@nixpkgs.nixlore.dev>
-In-Reply-To: <459439@nixpkgs.nixlore.dev>
-References: <459439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-10-30 -> latest-unstable-2025-11-06
+Date: Fri, 07 Nov 2025 12:34:10 +0000
+Message-ID: <459398.c3502305027@nixpkgs.nixlore.dev>
+In-Reply-To: <459398@nixpkgs.nixlore.dev>
+References: <459398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459439#pullrequestreview-3433635041
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459398#issuecomment-3502305027
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+I be joking
