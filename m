@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onetbb: 2022.2.0 -> 2022.3.0
-Date: Fri, 07 Nov 2025 18:02:04 +0000
-Message-ID: <459384.c3503998906@nixpkgs.nixlore.dev>
-In-Reply-To: <459384@nixpkgs.nixlore.dev>
-References: <459384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jigasi: 1.1-311-g3de47d0 -> 1.1-395-g3bb4143
+Date: Fri, 07 Nov 2025 18:04:22 +0000
+Message-ID: <459300.r3435531849@nixpkgs.nixlore.dev>
+In-Reply-To: <459300@nixpkgs.nixlore.dev>
+References: <459300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459384#issuecomment-3503998906
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459300#pullrequestreview-3435531849
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For https://github.com/NixOS/nixpkgs/pull/440456
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
