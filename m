@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pyhanko: 0.25.3 -> 0.31.0
-Date: Fri, 07 Nov 2025 23:25:32 +0000
-Message-ID: <459577.c3505358321@nixpkgs.nixlore.dev>
+Date: Fri, 07 Nov 2025 23:26:33 +0000
+Message-ID: <459577.c3505360621@nixpkgs.nixlore.dev>
 In-Reply-To: <459577@nixpkgs.nixlore.dev>
 References: <459577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459577#issuecomment-3505358321
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459577#issuecomment-3505360621
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,13 +17,15 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 459577`
-Commit: `3ed0c830aa35e914409d3437bb7ff4c6a66b259d`
+Commit: `3375ed5164313b3ee8a67cd09209205dcbc7d15e`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 18 packages failed to build:
+  :white_check_mark: 20 packages built:
 
+- maigret
+- maigret.dist
 - pyhanko-cli
 - pyhanko-cli.dist
 - python312Packages.certomancer
