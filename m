@@ -1,38 +1,53 @@
-From: "oskarwires" <oskarwires@users.noreply.github.com>
+From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cocotbext-axi: 0.1.26
-Date: Fri, 07 Nov 2025 22:55:29 +0000
-Message-ID: <459598.c3505292907@nixpkgs.nixlore.dev>
-In-Reply-To: <459598@nixpkgs.nixlore.dev>
-References: <459598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add zacharyarnaise
+Date: Fri, 07 Nov 2025 22:55:36 +0000
+Message-ID: <459607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459598#issuecomment-3505292907
-X-GitHub-Login: oskarwires
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459607
+X-GitHub-Login: zacharyarnaise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 459598`
-Commit: `7bba1e53378d7d3af7954688df429fc9e4ba716c`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.cocotb
-- python312Packages.cocotb-bus
-- python312Packages.cocotb-bus.dist
-- python312Packages.cocotb.dist
-- python312Packages.cocotbext-axi
-- python312Packages.cocotbext-axi.dist
-- python313Packages.cocotb
-- python313Packages.cocotb-bus
-- python313Packages.cocotb-bus.dist
-- python313Packages.cocotb.dist
-- python313Packages.cocotbext-axi
-- python313Packages.cocotbext-axi.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459607
+base-commit: b87b02f6b03e282a95b07f715a67031323a561de
