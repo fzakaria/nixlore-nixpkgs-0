@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pmdarima: disable broken tests
-Date: Fri, 07 Nov 2025 03:54:37 +0000
-Message-ID: <459326.c3500572067@nixpkgs.nixlore.dev>
-In-Reply-To: <459326@nixpkgs.nixlore.dev>
-References: <459326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.matlink-gpapi, python3Packages.gplaycli: cleanup, fix build dependency on old protoc
+Date: Fri, 07 Nov 2025 03:55:10 +0000
+Message-ID: <459332.c3500574084@nixpkgs.nixlore.dev>
+In-Reply-To: <459332@nixpkgs.nixlore.dev>
+References: <459332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459326#issuecomment-3500572067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459332#issuecomment-3500574084
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 459326`
-Commit: `2b4148e049ce80c44d5e6262cb6490106dec1f08`
+Command: `nixpkgs-review pr 459332`
+Commit: `40aedd6f688e08db6b1265b8b93a86c4fc9ce5d5`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 8 packages built:
 
-- python312Packages.pmdarima
-- python312Packages.pmdarima.dist
-- python312Packages.tbats
-- python312Packages.tbats.dist
-- python313Packages.pmdarima
-- python313Packages.pmdarima.dist
-- python313Packages.tbats
-- python313Packages.tbats.dist
+- python312Packages.gplaycli
+- python312Packages.gplaycli.dist
+- python312Packages.matlink-gpapi
+- python312Packages.matlink-gpapi.dist
+- python313Packages.gplaycli
+- python313Packages.gplaycli.dist
+- python313Packages.matlink-gpapi
+- python313Packages.matlink-gpapi.dist
