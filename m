@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] cudaPackages.removeStubsFromRunpathHook: init
-Date: Fri, 07 Nov 2025 09:39:16 +0000
-Message-ID: <459416.patch.ee1f087ca267@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] cudaPackages.buildRedist: include removeStubsFromRunpathHook
+Date: Fri, 07 Nov 2025 09:39:17 +0000
+Message-ID: <459416.patch.9d38d180dba1@nixpkgs.nixlore.dev>
 In-Reply-To: <459416@nixpkgs.nixlore.dev>
 References: <459416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416/commits/ee1f087ca267ee2f17172db15a2ba59e5b5cb9c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416/commits/9d38d180dba19909a6058a4e16ffa1803536c4d8
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,131 +14,201 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../removeStubsFromRunpathHook/package.nix    | 17 ++++
- .../removeStubsFromRunpathHook.bash           | 93 +++++++++++++++++++
- 2 files changed, 110 insertions(+)
- create mode 100644 pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/package.nix
- create mode 100644 pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash
+ .../buildRedist/buildRedistHook.bash          | 55 +++++++++++++++++++
+ .../cuda-modules/buildRedist/default.nix      | 25 ++++++++-
+ pkgs/development/cuda-modules/default.nix     |  1 +
+ .../cuda-modules/packages/cuda_cudart.nix     |  3 +
+ .../cuda-modules/packages/libnvfatbin.nix     |  3 +
+ 5 files changed, 86 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/package.nix b/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/package.nix
-new file mode 100644
-index 000000000000..f864f288280a
---- /dev/null
-+++ b/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/package.nix
-@@ -0,0 +1,17 @@
-+{
-+  addDriverRunpath,
-+  arrayUtilities,
-+  autoFixElfFiles,
-+  makeSetupHook,
-+}:
-+makeSetupHook {
-+  name = "removeStubsFromRunpathHook";
-+  propagatedBuildInputs = [
-+    arrayUtilities.getRunpathEntries
-+    autoFixElfFiles
-+  ];
+diff --git a/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash b/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
+index 22e219cf6319..d4393e0ae234 100644
+--- a/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
++++ b/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
+@@ -29,6 +29,12 @@ buildRedistHookRegistration() {
+ 
+   postFixupHooks+=(fixupCudaPropagatedBuildOutputsToOut)
+   nixLog "added fixupCudaPropagatedBuildOutputsToOut to postFixupHooks"
 +
-+  substitutions = {
-+    driverLinkLib = addDriverRunpath.driverLink + "/lib";
-+  };
-+} ./removeStubsFromRunpathHook.bash
-diff --git a/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash b/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash
-new file mode 100644
-index 000000000000..da55951fa1ca
---- /dev/null
-+++ b/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash
-@@ -0,0 +1,93 @@
-+# shellcheck shell=bash
++  # NOTE: We need to do this in postFixup since we don't write the dependency on removeStubsFromRunpathHook until
++  # postFixup -- recall recordPropagatedDependencies happens during fixupPhase.
++  # NOTE: Iff is shorthand for "if and only if" -- the logical biconditional.
++  postFixupHooks+=(checkCudaHasStubsIffIncludeRemoveStubsFromRunpathHook)
++  nixLog "added checkCudaHasStubsIffIncludeRemoveStubsFromRunpathHook to postFixupHooks"
+ }
+ 
+ buildRedistHookRegistration
+@@ -142,6 +148,55 @@ checkCudaNonEmptyOutputs() {
+   return 0
+ }
+ 
++checkCudaHasStubsIffIncludeRemoveStubsFromRunpathHook() {
++  local outputName
++  local -i hasStubs
++  local -i hasRemoveStubsFromRunpathHook
++  local -a outputNamesWronglyExcludingHook=()
++  local -a outputNamesWronglyIncludingHook=()
 +
-+# Only run the hook from nativeBuildInputs when strictDeps is set
-+if [[ -n ${removeStubsFromRunpathHookOnce-} ]]; then
-+  # shellcheck disable=SC2154
-+  nixDebugLog "skipping sourcing removeStubsFromRunpathHook.bash (hostOffset=$hostOffset) (targetOffset=$targetOffset)" \
-+    "because it has already been sourced"
-+  return 0
-+elif [[ -n ${strictDeps:-} ]] && ! ((hostOffset == -1 && targetOffset == 0)); then
-+  nixDebugLog "skipping sourcing removeStubsFromRunpathHook.bash (hostOffset=$hostOffset) (targetOffset=$targetOffset)" \
-+    "because it is not in nativeBuildInputs"
-+  return 0
-+fi
++  for outputName in $(getAllOutputNames); do
++    hasStubs=0
++    if find "${!outputName:?}" -mindepth 1 -type d -name stubs -print -quit | grep --silent .; then
++      hasStubs=1
++    fi
 +
-+declare -g removeStubsFromRunpathHookOnce=1
++    # The dependency should be recorded in both propagated-native-build-inputs and propagated-build-inputs, so the
++    # hook is propagated regardless of which dependency array includes the stubs-providing output.
++    hasRemoveStubsFromRunpathHook=0
++    if
++      grep --silent --no-messages removeStubsFromRunpathHook "${!outputName:?}/nix-support/propagated-native-build-inputs" &&
++        grep --silent --no-messages removeStubsFromRunpathHook "${!outputName:?}/nix-support/propagated-build-inputs"
++    then
++      hasRemoveStubsFromRunpathHook=1
++    fi
 +
-+nixLog "sourcing removeStubsFromRunpathHook.bash (hostOffset=$hostOffset) (targetOffset=$targetOffset)"
-+
-+# NOTE: Adding to prePhases to ensure all setup hooks are sourced prior to adding our hook.
-+appendToVar prePhases removeStubsFromRunpathHookRegistration
-+nixLog "added removeStubsFromRunpathHookRegistration to prePhases"
-+
-+# Registering during prePhases ensures that all setup hooks are sourced prior to installing ours,
-+# allowing us to always go after autoAddDriverRunpath and autoPatchelfHook.
-+removeStubsFromRunpathHookRegistration() {
-+  local postFixupHook
-+
-+  for postFixupHook in "${postFixupHooks[@]}"; do
-+    if [[ $postFixupHook == "autoFixElfFiles addDriverRunpath" ]]; then
-+      nixLog "discovered 'autoFixElfFiles addDriverRunpath' in postFixupHooks; this hook should be unnecessary when" \
-+        "linking against stub files!"
++    if ((hasStubs && !hasRemoveStubsFromRunpathHook)); then
++      outputNamesWronglyExcludingHook+=("${outputName:?}")
++    elif ((!hasStubs && hasRemoveStubsFromRunpathHook)); then
++      outputNamesWronglyIncludingHook+=("${outputName:?}")
 +    fi
 +  done
 +
-+  postFixupHooks+=("autoFixElfFiles removeStubsFromRunpath")
-+  nixLog "added removeStubsFromRunpath to postFixupHooks"
++  if ((${#outputNamesWronglyExcludingHook[@]})); then
++    nixErrorLog "we detected outputs containing a stubs directory without a dependency on" \
++      "removeStubsFromRunpathHook: ${outputNamesWronglyExcludingHook[*]}"
++    nixErrorLog "ensure redistributables providing stubs set includeRemoveStubsFromRunpathHook to true"
++  fi
++
++  if ((${#outputNamesWronglyIncludingHook[@]})); then
++    nixErrorLog "we detected outputs without a stubs directory with a dependency on" \
++      "removeStubsFromRunpathHook: ${outputNamesWronglyIncludingHook[*]}"
++    nixErrorLog "ensure redistributables without stubs do not set includeRemoveStubsFromRunpathHook to true"
++  fi
++
++  if ((${#outputNamesWronglyExcludingHook[@]} || ${#outputNamesWronglyIncludingHook[@]})); then
++    exit 1
++  fi
 +
 +  return 0
 +}
 +
-+removeStubsFromRunpath() {
-+  local libPath
-+  local runpathEntry
-+  local -a origRunpathEntries=()
-+  local -a newRunpathEntries=()
-+  local -r driverLinkLib="@driverLinkLib@"
-+  local -i driverLinkLibSightings=0
+ # TODO(@connorbaker): https://github.com/NixOS/nixpkgs/issues/323126.
+ # _multioutPropagateDev() currently expects a space-separated string rather than an array.
+ # NOTE: Because _multioutPropagateDev is a postFixup hook, we correct it in preFixup.
+diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
+index 53482ce2bec0..ce9c6a7e7a5a 100644
+--- a/pkgs/development/cuda-modules/buildRedist/default.nix
++++ b/pkgs/development/cuda-modules/buildRedist/default.nix
+@@ -13,6 +13,7 @@
+   lib,
+   manifests,
+   markForCudatoolkitRootHook,
++  removeStubsFromRunpathHook,
+   srcOnly,
+   stdenv,
+   stdenvNoCC,
+@@ -22,6 +23,7 @@ let
+   inherit (_cuda.lib) getNixSystems _mkCudaVariant mkRedistUrl;
+   inherit (lib.attrsets)
+     foldlAttrs
++    getDev
+     hasAttr
+     isAttrs
+     attrNames
+@@ -53,6 +55,7 @@ let
+     ;
+   inherit (lib.strings)
+     concatMapStringsSep
++    optionalString
+     toUpper
+     stringLength
+     substring
+@@ -136,6 +139,8 @@ extendMkDerivation {
+ 
+       # Fixups
+       appendRunpaths ? [ ],
++      includeRemoveStubsFromRunpathHook ? elem "stubs" finalAttrs.outputs,
++      postFixup ? "",
+ 
+       # Extra
+       passthru ? { },
+@@ -199,7 +204,10 @@ extendMkDerivation {
+         outputPython = [ "python" ];
+         outputSamples = [ "samples" ];
+         outputStatic = [ "static" ];
+-        outputStubs = [ "stubs" ];
++        outputStubs = [
++          "stubs"
++          "lib"
++        ];
+       },
+       ...
+     }:
+@@ -264,6 +272,9 @@ extendMkDerivation {
+         # in typically /lib/opengl-driver by adding that
+         # directory to the rpath of all ELF binaries.
+         # Check e.g. with `patchelf --print-rpath path/to/my/binary
++        # TODO(@connorbaker): Given we'll have stubs available, we can switch from autoPatchelfIgnoreMissingDeps to
++        # allowing autoPatchelf to find and link against the stub files and rely on removeStubsFromRunpathHook to
++        # automatically find and replace those references with ones to the driver link lib directory.
+         autoAddDriverRunpath
+         markForCudatoolkitRootHook
+       ]
+@@ -330,6 +341,18 @@ extendMkDerivation {
+ 
+       inherit doInstallCheck;
+       inherit allowFHSReferences;
++      inherit includeRemoveStubsFromRunpathHook;
 +
-+  if [[ $# -eq 0 ]]; then
-+    nixErrorLog "no library path provided" >&2
-+    exit 1
-+  elif [[ $# -gt 1 ]]; then
-+    nixErrorLog "too many arguments" >&2
-+    exit 1
-+  elif [[ $1 == "" ]]; then
-+    nixErrorLog "empty library path" >&2
-+    exit 1
-+  else
-+    libPath="$1"
-+  fi
++      postFixup =
++        postFixup
++        + optionalString finalAttrs.includeRemoveStubsFromRunpathHook ''
++          nixLog "installing stub removal runpath hook"
++          mkdir -p "''${!outputStubs:?}/nix-support"
++          printWords >>"''${!outputStubs:?}/nix-support/propagated-native-build-inputs" \
++            "${getDev removeStubsFromRunpathHook.__spliced.buildHost or removeStubsFromRunpathHook}"
++          printWords >>"''${!outputStubs:?}/nix-support/propagated-build-inputs" \
++            "${getDev removeStubsFromRunpathHook.__spliced.hostTarget or removeStubsFromRunpathHook}"
++        '';
+ 
+       passthru = passthru // {
+         inherit redistName release;
+diff --git a/pkgs/development/cuda-modules/default.nix b/pkgs/development/cuda-modules/default.nix
+index 2ee63486f237..734075a502f2 100644
+--- a/pkgs/development/cuda-modules/default.nix
++++ b/pkgs/development/cuda-modules/default.nix
+@@ -150,6 +150,7 @@ let
+           cudaNamePrefix
+           manifests
+           markForCudatoolkitRootHook
++          removeStubsFromRunpathHook
+           ;
+       };
+ 
+diff --git a/pkgs/development/cuda-modules/packages/cuda_cudart.nix b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
+index ff647525aad3..364140719d36 100644
+--- a/pkgs/development/cuda-modules/packages/cuda_cudart.nix
++++ b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
+@@ -22,6 +22,9 @@ buildRedist (finalAttrs: {
+     "out"
+   ];
+ 
++  # We have stubs but we don't have an explicit stubs output.
++  includeRemoveStubsFromRunpathHook = true;
 +
-+  getRunpathEntries "$libPath" origRunpathEntries
+   propagatedBuildOutputs =
+     # required by CMake
+     lib.optionals (lib.elem "static" finalAttrs.outputs) [ "static" ]
+diff --git a/pkgs/development/cuda-modules/packages/libnvfatbin.nix b/pkgs/development/cuda-modules/packages/libnvfatbin.nix
+index 965bd22d18cb..612903164650 100644
+--- a/pkgs/development/cuda-modules/packages/libnvfatbin.nix
++++ b/pkgs/development/cuda-modules/packages/libnvfatbin.nix
+@@ -5,6 +5,9 @@ buildRedist {
+ 
+   outputs = [ "out" ];
+ 
++  # Includes stubs.
++  includeRemoveStubsFromRunpathHook = true;
 +
-+  # NOTE: Always pre-increment since (( 0 )) sets an exit code of 1.
-+  for runpathEntry in "${origRunpathEntries[@]}"; do
-+    case $runpathEntry in
-+    # NOTE: This assumes all CUDA redistributables with stubs use cudaNamePrefix in name;
-+    # that should be safe given the redistributables are built with buildRedist, which does
-+    # this automatically.
-+    # Match on (sub)directories named stubs or lib inside a stubs output.
-+    *-cuda*/stubs|*-cuda*-stubs/lib*)
-+      if ((driverLinkLibSightings)); then
-+        # No need to add another copy of the driverLinkLib; just drop the stubs entry.
-+        nixDebugLog "dropping $libPath runpath entry: $runpathEntry"
-+      else
-+        # We haven't observed a driverLinkLib yet, so replace the stubs entry with one.
-+        nixDebugLog "replacing $libPath runpath entry: $runpathEntry -> $driverLinkLib"
-+        newRunpathEntries+=("$driverLinkLib")
-+        ((++driverLinkLibSightings))
-+      fi
-+      ;;
-+
-+    *)
-+      nixDebugLog "keeping $libPath runpath entry: $runpathEntry"
-+      newRunpathEntries+=("$runpathEntry")
-+      [[ $runpathEntry == "$driverLinkLib" ]] && ((++driverLinkLibSightings))
-+      ;;
-+    esac
-+  done
-+
-+  local -r newRunpath=$(concatStringsSep ":" newRunpathEntries)
-+  patchelf --set-rpath "$newRunpath" "$libPath"
-+}
+   meta = {
+     description = "APIs which can be used at runtime to combine multiple CUDA objects into one CUDA fat binary (fatbin)";
+     homepage = "https://docs.nvidia.com/cuda/nvfatbin";
