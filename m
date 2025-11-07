@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] music-assistant: 2.6.0 -> 2.6.2, librespot-ma: 0.6.0-unstable-2025-08-10 -> 0.7.1-unstable-2025-11-06
-Date: Thu, 06 Nov 2025 23:59:14 +0000
-Message-ID: <458500.merged.1762473554@nixpkgs.nixlore.dev>
-In-Reply-To: <458500@nixpkgs.nixlore.dev>
-References: <458500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electron-source.electron_36: remove, electron_36-bin: mark as insecure
+Date: Fri, 07 Nov 2025 03:17:28 +0000
+Message-ID: <458485.c3500431025@nixpkgs.nixlore.dev>
+In-Reply-To: <458485@nixpkgs.nixlore.dev>
+References: <458485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458500
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458485#issuecomment-3500431025
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e0287c34aaa93c2c61ed2f6fe9ec9d79722a4f5.
+I wish you had waited until the weekend so that I had a chance to address this.
