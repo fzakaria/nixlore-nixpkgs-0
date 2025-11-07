@@ -1,21 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucx: Add `cuda_nvcc` to buildDeps if building with cuda.
-Date: Fri, 07 Nov 2025 22:29:31 +0000
-Message-ID: <459164.c3505247100@nixpkgs.nixlore.dev>
-In-Reply-To: <459164@nixpkgs.nixlore.dev>
-References: <459164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semiphemeral: drop
+Date: Fri, 07 Nov 2025 22:30:45 +0000
+Message-ID: <459146.merged.1762554645@nixpkgs.nixlore.dev>
+In-Reply-To: <459146@nixpkgs.nixlore.dev>
+References: <459146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459164#issuecomment-3505247100
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459146
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of adding it to `buildInputs`, would you mind changing the line in `configureFlags` to
-
-```nix
-++ lib.optionals enableCuda [ "--with-cuda=${cudaPackages.cuda_nvcc}" ]
-```
-
-other than that, looks good!
+Merged into master as d943d1083be295f34799f39e130c7490c866351f.
