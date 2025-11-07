@@ -1,15 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-matter-server: Dashboard not working
-Date: Thu, 06 Nov 2025 16:50:36 +0000
-Message-ID: <446702.closed.1762447836@nixpkgs.nixlore.dev>
-In-Reply-To: <446702@nixpkgs.nixlore.dev>
-References: <446702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [WIP] Update dogtail and add gnome-ponytail-daemon
+Date: Fri, 07 Nov 2025 05:40:46 +0000
+Message-ID: <446934.rc2501756534@nixpkgs.nixlore.dev>
+In-Reply-To: <446934.patch.08224f36d3a5@nixpkgs.nixlore.dev>
+References: <446934@nixpkgs.nixlore.dev> <446934.patch.08224f36d3a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934#discussion_r2501756534
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/dogtail/default.nix b/pkgs/development/python-modules/dogtail/default.nix
+> @@ -13,27 +13,24 @@
+> [...]
+> -  # src = fetchPypi {
+> -  #   inherit pname version;
+> -  #   sha256 = "0p5wfssvzr9w0bvhllzbbd8fnp4cca2qxcpcsc33dchrmh5n552x";
+> -  # };
+> -  src = fetchurl {
+> -    url = "https://gitlab.com/dogtail/dogtail/raw/released/dogtail-0.9.10.tar.gz";
+> -    sha256 = "EGyxYopupfXPYtTL9mm9ujZorvh8AGaNXVKBPWsGy3c=";
+> +  src = fetchPypi {
+
+`fetchFromGitLab` is preferred
