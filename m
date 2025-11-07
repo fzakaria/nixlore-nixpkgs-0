@@ -1,28 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libnest2d, python3Packages.libsavitar: fix build with cmake4; python3Packages.libarcus, python3Packages.pynest2d: fix build
-Date: Fri, 07 Nov 2025 16:44:45 +0000
-Message-ID: <458513.rc2504535708@nixpkgs.nixlore.dev>
-In-Reply-To: <458513.patch.1218c9ca216a@nixpkgs.nixlore.dev>
-References: <458513@nixpkgs.nixlore.dev> <458513.patch.1218c9ca216a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensurge: fix build with cmake4, adopt
+Date: Fri, 07 Nov 2025 16:45:26 +0000
+Message-ID: <458081.merged.1762533926@nixpkgs.nixlore.dev>
+In-Reply-To: <458081@nixpkgs.nixlore.dev>
+References: <458081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458513#discussion_r2504535708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458081
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libsavitar/default.nix b/pkgs/development/python-modules/libsavitar/default.nix
-> @@ -22,11 +23,22 @@ buildPythonPackage rec {
-> [...]
-> +    sip4
-> +    distutils
-> +  ];
->  
-> -  propagatedBuildInputs = [ sip4 ];
-> +  strictDeps = true;
->  
->    disabled = pythonOlder "3.4.0";
-
-```suggestion
-```
+Merged into master as 0e6c14d97d30209ea6a86bddff8d03cd516fbfff.
