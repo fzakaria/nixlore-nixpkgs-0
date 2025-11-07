@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbstack: 2.0.3-19876 -> 2.0.4-19887
-Date: Fri, 07 Nov 2025 17:03:40 +0000
-Message-ID: <458445.c3503693196@nixpkgs.nixlore.dev>
-In-Reply-To: <458445@nixpkgs.nixlore.dev>
-References: <458445@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: electron_38 on staging-next
+Date: Fri, 07 Nov 2025 17:37:07 +0000
+Message-ID: <458474.c3503855923@nixpkgs.nixlore.dev>
+In-Reply-To: <458474@nixpkgs.nixlore.dev>
+References: <458474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458445#issuecomment-3503693196
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458474#issuecomment-3503855923
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6046
+Fixed in #459376
