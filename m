@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kythe: 0.0.30 -> 0.0.74
-Date: Fri, 07 Nov 2025 14:06:51 +0000
-Message-ID: <459466.patch.e089e568e246@nixpkgs.nixlore.dev>
-In-Reply-To: <459466@nixpkgs.nixlore.dev>
-References: <459466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planify: 4.15.1 -> 4.15.2
+Date: Fri, 07 Nov 2025 14:08:18 +0000
+Message-ID: <459459.merged.1762524498@nixpkgs.nixlore.dev>
+In-Reply-To: <459459@nixpkgs.nixlore.dev>
+References: <459459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459466/commits/e089e568e2465ed94dc477eb64132729c6483d55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459459
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ky/kythe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ky/kythe/package.nix b/pkgs/by-name/ky/kythe/package.nix
-index d668c093f085..b4920ab1a75f 100644
---- a/pkgs/by-name/ky/kythe/package.nix
-+++ b/pkgs/by-name/ky/kythe/package.nix
-@@ -7,12 +7,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.0.30";
-+  version = "0.0.74";
-   pname = "kythe";
- 
-   src = fetchurl {
-     url = "https://github.com/kythe/kythe/releases/download/v${version}/${pname}-v${version}.tar.gz";
--    sha256 = "12bwhqkxfbkh3mm4wfvqflwhmbzpmlhlfykdpy6h7p9ih9ky8w6r";
-+    sha256 = "sha256-UqnG6BESNwQ7jQthJ2N/DrjSujp3bkdJsDbpEew1Kc4=";
-   };
- 
-   buildInputs = [ binutils ];
+Merged into master as 1dbfbb2d9e03535affe90ca22016df64654d3c5c.
