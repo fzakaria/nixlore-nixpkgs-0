@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svg-term: init at 2.1.1
-Date: Fri, 07 Nov 2025 14:26:04 +0000
-Message-ID: <452079.r3434277979@nixpkgs.nixlore.dev>
-In-Reply-To: <452079@nixpkgs.nixlore.dev>
-References: <452079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] olive-editor: fix build
+Date: Fri, 07 Nov 2025 16:43:22 +0000
+Message-ID: <452190.r3435130832@nixpkgs.nixlore.dev>
+In-Reply-To: <452190@nixpkgs.nixlore.dev>
+References: <452190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452079#pullrequestreview-3434277979
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452190#pullrequestreview-3435130832
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
