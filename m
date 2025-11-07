@@ -1,42 +1,25 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cen64: 0-unstable-2023-05-29 -> 0.3-unstable-2025-10-24
-Date: Fri, 07 Nov 2025 20:15:44 +0000
-Message-ID: <459554.c3504723541@nixpkgs.nixlore.dev>
-In-Reply-To: <459554@nixpkgs.nixlore.dev>
-References: <459554@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop: crash on startup when using gpu
+Date: Fri, 07 Nov 2025 20:16:02 +0000
+Message-ID: <459481.c3504725180@nixpkgs.nixlore.dev>
+In-Reply-To: <459481@nixpkgs.nixlore.dev>
+References: <459481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459554#issuecomment-3504723541
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459481#issuecomment-3504725180
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hmm, my flake pin for nixpkgs is at rev=`2fb006b87f04c4d3bdf08cfdbc7fab9c13d94a15`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+`nixos-unstable` is currently at `ae814fd3904b621d8ab97418f1d0f2eb0d3716f4`
 
-Command: `nixpkgs-review pr 459554`
-Commit: [`e5900f4f2628809b88b2550d2d1502f082b84d16`](https://github.com/NixOS/nixpkgs/commit/e5900f4f2628809b88b2550d2d1502f082b84d16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5900f4f2628809b88b2550d2d1502f082b84d16..pull/459554/head))
-Merge: [`ad9eec710a83ce7d156e02962e053a9f0d7da4bc`](https://github.com/NixOS/nixpkgs/commit/ad9eec710a83ce7d156e02962e053a9f0d7da4bc)
+> I can see the window but I do get the same GPU related errors in the logs:
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/19179945813
+Maybe it's the same issue as in https://github.com/signalapp/Signal-Desktop/issues/6740. Try starting it minimised with `--start-in-tray` option and then once again in different terminal session to see if the window shows up.
 
-Download packages from cache:
+> This thread mentions that this issue might be fixed in v7.78.0. https://github.com/signalapp/Signal-Desktop/issues/7507
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-459554-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/fj6f21k0n5dy8a2vzm4cjyis0432ssb8-cen64-0.3-unstable-2025-10-24
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cen64
+They seem to be referring to the electron update so it's not relevant to us since we use the electron from nixpkgs anyway.
