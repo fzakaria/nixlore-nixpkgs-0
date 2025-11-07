@@ -1,15 +1,15 @@
-From: "alexprivalov" <alexprivalov@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twingate: 2025.175.154516 -> 2025.310.174713
-Date: Fri, 07 Nov 2025 11:03:19 +0000
-Message-ID: <459157.c3501898063@nixpkgs.nixlore.dev>
-In-Reply-To: <459157@nixpkgs.nixlore.dev>
-References: <459157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.35.0 -> 3.36.1
+Date: Fri, 07 Nov 2025 11:10:38 +0000
+Message-ID: <459422.merged.1762513838@nixpkgs.nixlore.dev>
+In-Reply-To: <459422@nixpkgs.nixlore.dev>
+References: <459422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459157#issuecomment-3501898063
-X-GitHub-Login: alexprivalov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459422
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 Could you please approve and merge this PR and close [this](https://github.com/NixOS/nixpkgs/pull/448834) as not actual anymore?
+Merged into master as 4afdcb1373b4cdf568ca8ccefe079228bd65744b.
