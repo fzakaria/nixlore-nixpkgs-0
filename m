@@ -1,15 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btop: colour theme resets when older btop is deleted
-Date: Thu, 05 Nov 2026 16:41:56 +0000
-Message-ID: <460344.c6663623544@nixpkgs.nixlore.dev>
-In-Reply-To: <460344@nixpkgs.nixlore.dev>
-References: <460344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] simplex-chat-desktop: 6.4.6 -> 6.4.7
+Date: Fri, 07 Nov 2025 20:07:39 +0000
+Message-ID: <459556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460344#issuecomment-6663623544
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459556
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed in #578659
+Bot-based backport to `release-25.05`, triggered by a label in #459545.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459556
+base-commit: 8660acf86a1f5a14dacf049f9a5b8aff143e9111
