@@ -1,15 +1,74 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dolphin-emu: switch to mbedtls from mbedtls_2
-Date: Fri, 07 Nov 2025 22:51:25 +0000
-Message-ID: <458670.c3505286929@nixpkgs.nixlore.dev>
-In-Reply-To: <458670@nixpkgs.nixlore.dev>
-References: <458670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] arc_unpacker: fix aarch64 build
+Date: Fri, 07 Nov 2025 23:34:38 +0000
+Message-ID: <458984.c3505379127@nixpkgs.nixlore.dev>
+In-Reply-To: <458984@nixpkgs.nixlore.dev>
+References: <458984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458670#issuecomment-3505286929
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458984#issuecomment-3505379127
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would honestly be overjoyed if this could be merged. This is currently holding back my nixpkgs version
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458984`
+Commit: `ed4af70ad410a585b313454cd6e52c43d6e30e8d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arc_unpacker
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- arc_unpacker
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arc_unpacker
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arc_unpacker
+
+---
+
+Error logs: `aarch64-linux`
+
+arc_unpacker
+<pre>  50E470E0C0E326E020E586E1CFE735E400EC66E853F022EDA6F4DEF1F8F899F64BFD55FB9D01-
+  1000EF051906500A230CB00E2C12101336187017401ED01BA01F951B561F6F19301D1416D519-
+  E311B315B20D92118209710D5105500920011204F1FC84FD24F8BDF757F3F6F18AEE2FECBDE9-
+  68E6F0E4A0E0D7E3ECDFF0E405E19FE7B4E3FAEA0FE72BEF48EB5CF380EF8DF7B8F3BEFBF0F7-
+  EFFF2EFD2004BC03B9085C09530DFD0EEC119E1486163F1A201BE01FD41B5320BB1AF31E0C18-
+  441CDB13E9184F0FA614C40A63103806200CAD01E20623FD1C0097F856F90CF490F280EFFBEC-
+  DBEB66E736E8D0E190E418E088E400E040E6B8E19BE913E597ED39E992F15FED8EF585F189F9-
+  ABF585FDD0F980015E0095067406AA0B8B0CC010A2124A14B918D517D01E5F1B88204D1B7C20-
+  9519C41E3A16691B13122217EC0DDC12C509960E9E05500A7701120550FD84FE30F97DF810F5-
+  76F2F0F06FECD0EC68E6B0E860E090E447DF44E528E0F3E74EE24EEBA9E57FEF27EAAFF3A5EE-
+  E0F723F310FCA0F73F002EFE7004D603E0087E09500D270FC011CF143016771AA01A2020FC1A-
+  5B209C19FB1E41164C1C38121B18300E3513280A500E20066A091802850411FEA1FFD8F977F9-
+  A0F54DF368F124ED30EDFAE6F8E8D0E0C0E470DF1CE5BADF42E7E0E19DEA3BE5C9EE81E9F4F2-
+  C6ED1FF70BF24AFB50F675FF8EFB9F031C023C081308D90C0A0E761101141316F819B01AF01F-
+  911BA420781A8B1FC917DC1C981381191D0F5B15A20A(...)
+
+===============================================================================
+test cases:  316 |  315 passed | 1 failed
+assertions: 8741 | 8739 passed | 2 failed
+</pre>
