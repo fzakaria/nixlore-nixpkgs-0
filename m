@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaneuraou: 8.60 -> 9.01
-Date: Fri, 07 Nov 2025 04:37:42 +0000
-Message-ID: <459361.patch.fcacfd0484bb@nixpkgs.nixlore.dev>
-In-Reply-To: <459361@nixpkgs.nixlore.dev>
-References: <459361@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.gtk4-desktop-icons-ng-ding: cannot run apps without execute bit on .desktop
+Date: Fri, 07 Nov 2025 04:40:54 +0000
+Message-ID: <459293.c3500679284@nixpkgs.nixlore.dev>
+In-Reply-To: <459293@nixpkgs.nixlore.dev>
+References: <459293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459361/commits/fcacfd0484bbc9e7363c5c4d62fe6c13f42159c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459293#issuecomment-3500679284
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaneuraou/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See https://discourse.nixos.org/t/desktop-icons-ng-permission-issue/71813/3?u=waffle8946, ~~this is likely a DING issue.~~ Actually you're breaking DING via your symlink.
 
-diff --git a/pkgs/by-name/ya/yaneuraou/package.nix b/pkgs/by-name/ya/yaneuraou/package.nix
-index f0f8280db1be..644b503fad90 100644
---- a/pkgs/by-name/ya/yaneuraou/package.nix
-+++ b/pkgs/by-name/ya/yaneuraou/package.nix
-@@ -43,13 +43,13 @@
- #   with clangStdenv.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "yaneuraou";
--  version = "8.60";
-+  version = "9.01";
- 
-   src = fetchFromGitHub {
-     owner = "yaneurao";
-     repo = "YaneuraOu";
-     tag = "v${finalAttrs.version}git";
--    hash = "sha256-1awnGCGIdeMAqAd0TWgoJr5spJo2mFBWdR3iMc2i4OM=";
-+    hash = "sha256-uhr3jS+ttN5pF1zZpHq2xWy3sdMV19eRUhuj2uPspak=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/source";
+But also,
+
+> * install package
+> * Enable extension
+
+Elaborate on these steps, what _exact_ code did you write?
+
+> 3\. ln -s /run/current-system/sw/share/applications/somefile.desktop -> ~/Desktop/somefile.desktop
+
+This doesn't make sense, don't do this. Just use the system desktop file.
+
+> 2\. 
+> 
+> In order to avoid these copies de-synchronising between updates to the package, you should add some sort of "activation" program in your NixOS config that correctly performs the above operations automatically
+
+You could do this with https://github.com/feel-co/hjem, but obviously I wouldn't recommend this for the reasons above.
