@@ -1,82 +1,41 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.redshift-connector: cleanup
-Date: Fri, 07 Nov 2025 01:17:17 +0000
-Message-ID: <459321.patch.88e4f87dbd5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.redshift-connector: disable broken tests
+Date: Fri, 07 Nov 2025 01:17:18 +0000
+Message-ID: <459321.patch.28f11e531677@nixpkgs.nixlore.dev>
 In-Reply-To: <459321@nixpkgs.nixlore.dev>
 References: <459321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459321/commits/88e4f87dbd5b0789000af0c0d310f8e8d39e4f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459321/commits/28f11e5316770efa1df306e3b5c78eadf647938d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../redshift-connector/default.nix            | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ .../python-modules/redshift-connector/default.nix    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/development/python-modules/redshift-connector/default.nix b/pkgs/development/python-modules/redshift-connector/default.nix
-index 46aa57ca12da..63621cb51e97 100644
+index 63621cb51e97..249a9807bfe5 100644
 --- a/pkgs/development/python-modules/redshift-connector/default.nix
 +++ b/pkgs/development/python-modules/redshift-connector/default.nix
-@@ -1,25 +1,30 @@
- {
--  beautifulsoup4,
--  boto3,
-+  lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  lib,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  beautifulsoup4,
-+  boto3,
-+  botocore,
-   lxml,
-   packaging,
--  pytest-mock,
--  pytestCheckHook,
--  pythonOlder,
-   pytz,
-   requests,
-   scramp,
-+
-+  # test
-+  pytest-mock,
-+  pytestCheckHook,
- }:
+@@ -60,6 +60,18 @@ buildPythonPackage rec {
+   # integration tests require a Redshift cluster
+   enabledTestPaths = [ "test/unit" ];
  
- buildPythonPackage rec {
-   pname = "redshift-connector";
-   version = "2.1.8";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.6";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-@@ -33,7 +38,9 @@ buildPythonPackage rec {
-     substituteInPlace setup.cfg --replace 'addopts =' 'no-opts ='
-   '';
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
++  disabledTests = [
++    # AttributeError: 'itertools._tee' object has no attribute 'status_code'
++    # This is due to a broken pytest_mock.
++    # TODO Remove once pytest-mock 3.15.1 lands.
++    "test_form_based_authentication_uses_user_set_login_to_rp"
++    "test_form_based_authentication_payload_is_correct"
++    "test_form_based_authentication_login_fails_should_fail"
++    "test_azure_oauth_based_authentication_payload_is_correct"
++    "test_okta_authentication_payload_is_correct"
++    "test_set_cluster_identifier_calls_describe_custom_domain_associations"
++  ];
 +
-+  dependencies = [
-     beautifulsoup4
-     boto3
-     lxml
-@@ -43,6 +50,8 @@ buildPythonPackage rec {
-     scramp
-   ];
+   __darwinAllowLocalNetworking = true; # required for tests
  
-+  pythonRelaxDeps = [ "lxml" ];
-+
-   nativeCheckInputs = [
-     pytest-mock
-     pytestCheckHook
+   meta = {
