@@ -1,15 +1,15 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.manifestoo-core: add tests (and package python3Packages.pkg-metadata)
-Date: Fri, 07 Nov 2025 08:29:48 +0000
-Message-ID: <445225.c3501271893@nixpkgs.nixlore.dev>
-In-Reply-To: <445225@nixpkgs.nixlore.dev>
-References: <445225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-auditable: 0.6.5 -> 0.7.1
+Date: Fri, 07 Nov 2025 08:46:02 +0000
+Message-ID: <445070.c3501335295@nixpkgs.nixlore.dev>
+In-Reply-To: <445070@nixpkgs.nixlore.dev>
+References: <445070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445225#issuecomment-3501271893
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445070#issuecomment-3501335295
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please could someone review this one?
+Oh whoops it touches cosmic that's why I was pinged
