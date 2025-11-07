@@ -1,17 +1,17 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.redshift-connector: 2.1.8 -> 2.1.9, fixes
-Date: Fri, 07 Nov 2025 04:08:43 +0000
-Message-ID: <459321.r3431534086@nixpkgs.nixlore.dev>
-In-Reply-To: <459321@nixpkgs.nixlore.dev>
-References: <459321@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ntp: incorrect default ntpd configuration with four pool entries
+Date: Fri, 07 Nov 2025 04:10:00 +0000
+Message-ID: <459218.c3500607631@nixpkgs.nixlore.dev>
+In-Reply-To: <459218@nixpkgs.nixlore.dev>
+References: <459218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459321#pullrequestreview-3431534086
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459218#issuecomment-3500607631
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Also you might find this discussion interesting: https://www.reddit.com/r/NTP/comments/wr9wcu/is_it_really_possible_that_almost_everyone_is/
 
-Reviewed-by: mcwitt <mcwitt@users.noreply.github.com>
+Essentially saying that `pool` is in fact more useful than `server` here.
