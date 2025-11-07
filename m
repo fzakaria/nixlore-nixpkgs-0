@@ -1,36 +1,56 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "elliotberman" <elliotberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 142.0.3595.53 -> 142.0.3595.65
-Date: Fri, 07 Nov 2025 22:32:17 +0000
-Message-ID: <459593.patch.32a1219b32dd@nixpkgs.nixlore.dev>
-In-Reply-To: <459593@nixpkgs.nixlore.dev>
-References: <459593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel: modules-closure: allowMissing can be an array of module names
+Date: Fri, 07 Nov 2025 22:33:09 +0000
+Message-ID: <459594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459593/commits/32a1219b32dd8f2aab9ae34679ca667260eaced4
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459594
+X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I am building a minified kernel for an arm64 machine without autoModules = true and which has LUKS enabled. LUKS would like to make cryptd available to loaded in the initrd and [does so by adding](https://github.com/NixOS/nixpkgs/blob/63b93d777c5c593eb25aa5331810823bd373d3d3/nixos/modules/system/boot/luksroot.nix#L1135-L1140) it to boot.initrd.availableKernelModules. The default configuration for arm64 does not enable CONFIG_CRYPTD and the module is not built. makeModuleClosure does not allow modules to be missing by default, thus the shrunk modules closure fails to build. I can set boot.initrd.allowMissingModules = true, but I'd still like to audit/understand which modules are missing and either bless them to be missing or ensure the module is built. Update "allowMissing" to be either a bool or (new) a list of modules which can be missing.
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index bd98470847ec..35b07f7afe98 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -162,11 +162,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "142.0.3595.53";
-+  version = "142.0.3595.65";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-cSSKWxIkQe8jrv7gL5lX2Cs9roU8eD2MIHuLGQMnycM=";
-+    hash = "sha256-aqQH4ttBWTjpzAEeWpheEJiu1FUMKMJu9j8Gu2pldbA=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+## Things done
+I played with nixos/tests/systemd-repart.nix to add a fake module (e.g. foobar) and tested allowMissingModules = false, = true, = [ "foobar" ], = [ "foo" ]
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459594
+base-commit: 992b9feb3f3e6a87e762ce5b75361ae6d1bfafd8
