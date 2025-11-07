@@ -1,29 +1,22 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.py-multiaddr: mark as broken
-Date: Fri, 07 Nov 2025 02:38:35 +0000
-Message-ID: <459341.patch.e2ece1663823@nixpkgs.nixlore.dev>
-In-Reply-To: <459341@nixpkgs.nixlore.dev>
-References: <459341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pmdarima: disable broken tests
+Date: Fri, 07 Nov 2025 02:57:29 +0000
+Message-ID: <459326.rc2501514611@nixpkgs.nixlore.dev>
+In-Reply-To: <459326@nixpkgs.nixlore.dev>
+References: <459326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459341/commits/e2ece166382394b566ec0571fc275c076226ead6
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459326#discussion_r2501514611
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-multiaddr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/pmdarima/default.nix b/pkgs/development/python-modules/pmdarima/default.nix
+> @@ -22,8 +22,6 @@ buildPythonPackage rec {
+>    version = "2.0.4";
+>    pyproject = true;
+>  
+> -  disabled = pythonOlder "3.7";
 
-diff --git a/pkgs/development/python-modules/py-multiaddr/default.nix b/pkgs/development/python-modules/py-multiaddr/default.nix
-index 92bc2ac0987d..2fce67ddd6c3 100644
---- a/pkgs/development/python-modules/py-multiaddr/default.nix
-+++ b/pkgs/development/python-modules/py-multiaddr/default.nix
-@@ -50,5 +50,6 @@ buildPythonPackage rec {
-       asl20
-     ];
-     maintainers = with maintainers; [ Luflosi ];
-+    broken = true; # depends on py-cid, now broken
-   };
- }
+Remove pythonOlder from arguments.
