@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] cudaPackages.removeStubsFromRunpathHook: make comment more terse
-Date: Fri, 07 Nov 2025 09:39:20 +0000
-Message-ID: <459416.patch.d2f2407e650c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] cudaPackages.buildRedist: conditionally depend on removeStubsFromRunpathHook
+Date: Fri, 07 Nov 2025 09:39:21 +0000
+Message-ID: <459416.patch.413abbfe75a7@nixpkgs.nixlore.dev>
 In-Reply-To: <459416@nixpkgs.nixlore.dev>
 References: <459416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416/commits/d2f2407e650cce7d8144324023087d2bda132588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416/commits/413abbfe75a776b3db48510dab358766486ea800
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../removeStubsFromRunpathHook.bash                           | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/cuda-modules/buildRedist/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash b/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash
-index 34a77a2ba43d..56ea1b9bd585 100644
---- a/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash
-+++ b/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash
-@@ -60,9 +60,7 @@ removeStubsFromRunpath() {
-   # NOTE: Always pre-increment since (( 0 )) sets an exit code of 1.
-   for runpathEntry in "${origRunpathEntries[@]}"; do
-     case $runpathEntry in
--    # NOTE: This assumes all CUDA redistributables with stubs use cudaNamePrefix in name;
--    # that should be safe given the redistributables are built with buildRedist, which does
--    # this automatically.
-+    # NOTE: This assumes stubs have "-cuda" (`cudaNamePrefix` in `buildRedist`) in name.
-     # Match on (sub)directories named stubs or lib inside a stubs output.
-     *-cuda*/stubs|*-cuda*-stubs/lib*)
-       if ((driverLinkLibSightings)); then
+diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
+index 831920a57e30..e04ca914ad9d 100644
+--- a/pkgs/development/cuda-modules/buildRedist/default.nix
++++ b/pkgs/development/cuda-modules/buildRedist/default.nix
+@@ -343,14 +343,14 @@ extendMkDerivation {
+       inherit allowFHSReferences;
+       inherit includeRemoveStubsFromRunpathHook;
+ 
+-      postFixup = postFixup + ''
+-        if [[ -n "''${includeRemoveStubsFromRunpathHook:-}" ]] ; then
++      postFixup =
++        postFixup
++        + optionalString finalAttrs.includeRemoveStubsFromRunpathHook ''
+           nixLog "installing stub removal runpath hook"
+           mkdir -p "''${!outputStubs:?}/nix-support"
+           printWords >>"''${!outputStubs:?}/nix-support/propagated-build-inputs" \
+             "${getDev removeStubsFromRunpathHook}"
+-        fi
+-      '';
++        '';
+ 
+       passthru = passthru // {
+         inherit redistName release;
