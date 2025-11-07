@@ -1,19 +1,28 @@
-From: "Tom Vincent" <git@tlvince.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex-acp: init at 0.3.14
-Date: Fri, 07 Nov 2025 12:38:25 +0000
-Message-ID: <459445.patch.342bcfe06818@nixpkgs.nixlore.dev>
-In-Reply-To: <459445@nixpkgs.nixlore.dev>
-References: <459445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-10-30 -> latest-unstable-2025-11-06
+Date: Fri, 07 Nov 2025 12:42:22 +0000
+Message-ID: <459398.c3502338674@nixpkgs.nixlore.dev>
+In-Reply-To: <459398@nixpkgs.nixlore.dev>
+References: <459398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459445/commits/342bcfe06818e9dd2a8a47fde0a2a06012fa65ff
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459398#issuecomment-3502338674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@MangoIV wants to merge this PR.
 
----
-[nixlore: this commit changes 49723 files, too many to show as a patch.]
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: MangoIV is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MangoIV is a maintainer of all touched packages.
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/342bcfe06818e9dd2a8a47fde0a2a06012fa65ff.patch
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
