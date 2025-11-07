@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unit: fix build with OpenSSL 3.6
-Date: Fri, 07 Nov 2025 18:44:15 +0000
-Message-ID: <459395.merged.1762541055@nixpkgs.nixlore.dev>
-In-Reply-To: <459395@nixpkgs.nixlore.dev>
-References: <459395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: allow overriding clang and clad_src via finalAttrs
+Date: Fri, 07 Nov 2025 18:44:48 +0000
+Message-ID: <459533.r3435721531@nixpkgs.nixlore.dev>
+In-Reply-To: <459533@nixpkgs.nixlore.dev>
+References: <459533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459395
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459533#pullrequestreview-3435721531
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f34b7c2569cd1c941f8fdb0750f8d4e1aa109c7.
+Approved.
+
+LGTM! I'm just curious though: you had any specific usecase for that?
+
+Reviewed-by: guitargeek <guitargeek@users.noreply.github.com>
