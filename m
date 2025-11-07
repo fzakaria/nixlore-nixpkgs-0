@@ -1,15 +1,22 @@
-From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.4.6 -> 6.4.7
-Date: Fri, 07 Nov 2025 19:36:06 +0000
-Message-ID: <459545.c3504530647@nixpkgs.nixlore.dev>
-In-Reply-To: <459545@nixpkgs.nixlore.dev>
-References: <459545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] check-meta: init packageType
+Date: Fri, 07 Nov 2025 19:36:16 +0000
+Message-ID: <459543.rc2505178986@nixpkgs.nixlore.dev>
+In-Reply-To: <459543.patch.28a6d6b9b9fd@nixpkgs.nixlore.dev>
+References: <459543@nixpkgs.nixlore.dev> <459543.patch.28a6d6b9b9fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459545#issuecomment-3504530647
-X-GitHub-Login: TerryGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2505178986
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -439,6 +441,8 @@ let
+>        isIbusEngine = bool;
+>        isGutenprint = bool;
+>  
+> +      type = listOf (enum (attrNames packageTypes));
+
+If a package includes let's say `[ firmware /* and */ device-driver]`, how does that work here?
