@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.11.18-30.BETA -> 8.11.18-34.BETA
-Date: Fri, 07 Nov 2025 23:08:33 +0000
-Message-ID: <459603.merged.1762556913@nixpkgs.nixlore.dev>
-In-Reply-To: <459603@nixpkgs.nixlore.dev>
-References: <459603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyhanko: 0.25.3 -> 0.31.0
+Date: Fri, 07 Nov 2025 23:09:59 +0000
+Message-ID: <459577.c3505319437@nixpkgs.nixlore.dev>
+In-Reply-To: <459577@nixpkgs.nixlore.dev>
+References: <459577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459603
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459577#issuecomment-3505319437
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe036935513a815ad53c5079885a1256d5a3a971.
+#457852
