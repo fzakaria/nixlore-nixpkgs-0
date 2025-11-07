@@ -1,19 +1,34 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "clonejo" <clonejo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: 2025.08 -> 2025.10
-Date: Fri, 07 Nov 2025 14:36:45 +0000
-Message-ID: <459024.r3434352113@nixpkgs.nixlore.dev>
-In-Reply-To: <459024@nixpkgs.nixlore.dev>
-References: <459024@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pyrate-limiter (dependency)
+Date: Fri, 07 Nov 2025 14:56:07 +0000
+Message-ID: <458830.c3503030196@nixpkgs.nixlore.dev>
+In-Reply-To: <458830@nixpkgs.nixlore.dev>
+References: <458830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459024#pullrequestreview-3434352113
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458830#issuecomment-3503030196
+X-GitHub-Login: clonejo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For me, this actually just hangs:
+```
+============================= test session starts ==============================
+platform linux -- Python 3.13.8, pytest-8.4.2, pluggy-1.6.0
+rootdir: /build/source
+configfile: pyproject.toml
+plugins: asyncio-1.1.0, xdist-3.8.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+32 workers [613 items]   m
+........................................................................ [ 11%]
+.........................FF............................................. [ 23%]
+......................................................F................. [ 35%]
+........................................................................ [ 46%]
+........................................................................ [ 58%]
+........................................................................ [ 70%]
+................F....................................................... [ 82%]
+........................................................................ [ 93%]
+```
 
-Diff LGTM
-
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+I don't know how to tell what test this is actually hanging on.
