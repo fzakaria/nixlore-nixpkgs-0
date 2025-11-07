@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-lancache-prefill: 3.4.0 -> 3.4.1
-Date: Fri, 07 Nov 2025 06:22:32 +0000
-Message-ID: <459379.patch.2b557810a05d@nixpkgs.nixlore.dev>
-In-Reply-To: <459379@nixpkgs.nixlore.dev>
-References: <459379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.84.132 -> 1.84.135
+Date: Fri, 07 Nov 2025 06:28:43 +0000
+Message-ID: <459371.c3500951201@nixpkgs.nixlore.dev>
+In-Reply-To: <459371@nixpkgs.nixlore.dev>
+References: <459371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459379/commits/2b557810a05d1e5e87df5a73e66b3c8bfb6565da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459371#issuecomment-3500951201
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steam-lancache-prefill/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@buckley310 wants to merge this PR.
 
-diff --git a/pkgs/by-name/st/steam-lancache-prefill/package.nix b/pkgs/by-name/st/steam-lancache-prefill/package.nix
-index 5afe8b4be93c..d7e5162c8b43 100644
---- a/pkgs/by-name/st/steam-lancache-prefill/package.nix
-+++ b/pkgs/by-name/st/steam-lancache-prefill/package.nix
-@@ -10,13 +10,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "steam-lancache-prefill";
--  version = "3.4.0";
-+  version = "3.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "tpill90";
-     repo = "steam-lancache-prefill";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8iYAg6Cpoehnnk/JXdBLkG0QSNnD9hpqizX0jCtp3PM=";
-+    hash = "sha256-6XBe64hAe5mPakjcTAPdwnMKsVlvCeorItLVS5cf+cI=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: buckley310 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: buckley310 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
