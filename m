@@ -1,89 +1,46 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] electron-source.electron_39: 39.0.0 -> 39.1.1
-Date: Fri, 07 Nov 2025 13:26:52 +0000
-Message-ID: <459455.patch.6236808dd4af@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] electron_37-bin: 37.7.1 -> 37.9.0
+Date: Fri, 07 Nov 2025 13:26:53 +0000
+Message-ID: <459455.patch.970bc06c618f@nixpkgs.nixlore.dev>
 In-Reply-To: <459455@nixpkgs.nixlore.dev>
 References: <459455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459455/commits/6236808dd4afde2b99d8ff0424e661d1ed1cfe8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459455/commits/970bc06c618fb9a38dba9648ee5724edd9104a47
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v39.1.1
-- Diff: https://github.com/electron/electron/compare/refs/tags/v39.0.0...v39.1.1
+- Changelog: https://github.com/electron/electron/releases/tag/v37.9.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v37.7.1...v37.9.0
 ---
- pkgs/development/tools/electron/info.json | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index fe6ea75c3acd..7f4ce45c6dab 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -2656,7 +2656,7 @@
-         "version": "38.6.0"
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 3a8bb1719453..d44a6769734e 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -12,14 +12,14 @@
      },
-     "39": {
--        "chrome": "142.0.7444.52",
-+        "chrome": "142.0.7444.59",
-         "chromium": {
-             "deps": {
-                 "gn": {
-@@ -2665,15 +2665,15 @@
-                     "version": "0-unstable-2025-09-18"
-                 }
-             },
--            "version": "142.0.7444.52"
-+            "version": "142.0.7444.59"
+     "37": {
+         "hashes": {
+-            "aarch64-darwin": "20cf3973cfab6cde93904209845d620d3221fd49bbf39918ed28fb140d0a8e6a",
+-            "aarch64-linux": "15e237fb17f7d6bfefabee229d1585204db0d7e230c118a3d5ce8fd49af7405d",
+-            "armv7l-linux": "14278dd5061358521133addd0e025e466f8012640e390753df2fa92f13eae451",
+-            "headers": "0p2h0517di52sziqycn0dbf9knsg243lkrbiqv2h2f5pwnskhw3w",
+-            "x86_64-darwin": "ca911295a582114438f9977e4aef18a42782da0b1fd5627cc1bf7744b2548a88",
+-            "x86_64-linux": "aebb0b0d7c1cb7673753766219cd828cbf6c2e86e8b29a9571284d0f7cbc963d"
++            "aarch64-darwin": "5d953398aeb0a578f724d18755f693c8cd32125812c3e6a6f3c9ec90bdfa414a",
++            "aarch64-linux": "35e969cc0a4e779011f314311db07244235f5b2a8db9284bf0061ece7084f6dd",
++            "armv7l-linux": "015c9caf6bb919b73b5118a56f260746ec4ca1ae8c5008e3591d562a6f4c5aee",
++            "headers": "0lwcdw882hjb2vhj9vvngkwq5l6nrh7d2hr9adpqdm1any4rssl5",
++            "x86_64-darwin": "44b845bc1cac455d800cec2df1be3e72af0a3a4c54e933c803f30ab12600ffea",
++            "x86_64-linux": "e5b45933bca6acbf24a52452c976a30f5ac2614d0f08b00b7202b90efba1bc96"
          },
-         "chromium_npm_hash": "sha256-i1eQ4YlrWSgY522OlFtGDDPmxE2zd1hDM03AzR8RafE=",
-         "deps": {
-             "src": {
-                 "args": {
--                    "hash": "sha256-/gjznJOMyWs7kaUquYf4c1peCi3P6LQXnHUGdLROtz4=",
--                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
--                    "tag": "142.0.7444.52",
-+                    "hash": "sha256-E2nxJzxjFu3pBeBptqBHNnguiBeI4tg76uLNOzitM+U=",
-+                    "postFetch": "rm -r $out/third_party/blink/web_tests; rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
-+                    "tag": "142.0.7444.59",
-                     "url": "https://chromium.googlesource.com/chromium/src.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -2712,10 +2712,10 @@
-             },
-             "src/electron": {
-                 "args": {
--                    "hash": "sha256-yAV/co8euqwTeUg43nnKwYF0/NQIm2WVh7CWOeP8vyE=",
-+                    "hash": "sha256-1unNLuIek76p05+Jz/oKmc4/rUtAU6W37I7SnTV3UnE=",
-                     "owner": "electron",
-                     "repo": "electron",
--                    "tag": "v39.0.0"
-+                    "tag": "v39.1.1"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -3049,10 +3049,10 @@
-             },
-             "src/third_party/electron_node": {
-                 "args": {
--                    "hash": "sha256-mguNvnynyvdqpk3JEgmKTI1vMRMeiD1jICsK6gqkvLQ=",
-+                    "hash": "sha256-ZfbpeoBBCULqhNQxL78ikXG1OOZI/EQDgcTqgUYY0KY=",
-                     "owner": "nodejs",
-                     "repo": "node",
--                    "tag": "v22.20.0"
-+                    "tag": "v22.21.1"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -4000,7 +4000,7 @@
-         },
-         "electron_yarn_hash": "19mpwfjb85d9kw1awiymj47h06rjk6vxqcgfajh612cgwkbz4m6f",
-         "modules": "140",
--        "node": "22.20.0",
--        "version": "39.0.0"
-+        "node": "22.21.1",
-+        "version": "39.1.1"
-     }
- }
+-        "version": "37.7.1"
++        "version": "37.9.0"
+     },
+     "38": {
+         "hashes": {
