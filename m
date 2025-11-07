@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcsfuse: 3.4.3 -> 3.4.4
-Date: Fri, 07 Nov 2025 06:02:04 +0000
-Message-ID: <459374.patch.3113ec6fa27a@nixpkgs.nixlore.dev>
-In-Reply-To: <459374@nixpkgs.nixlore.dev>
-References: <459374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic-unwrapped: bump electron version
+Date: Fri, 07 Nov 2025 06:06:58 +0000
+Message-ID: <459372.c3500901945@nixpkgs.nixlore.dev>
+In-Reply-To: <459372@nixpkgs.nixlore.dev>
+References: <459372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459374/commits/3113ec6fa27abcadae10033ecbf9f61fcf824d6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459372#issuecomment-3500901945
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcsfuse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gc/gcsfuse/package.nix b/pkgs/by-name/gc/gcsfuse/package.nix
-index 1f027aa60d47..7d0494036f68 100644
---- a/pkgs/by-name/gc/gcsfuse/package.nix
-+++ b/pkgs/by-name/gc/gcsfuse/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gcsfuse";
--  version = "3.4.3";
-+  version = "3.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
-     rev = "v${version}";
--    hash = "sha256-fjZdBf7tUMlAqumTz8b5LDqIcLstr56ugGmdsPb/FBI=";
-+    hash = "sha256-UeYKgxBdxH7GQmPeO82CKR1RWzWCYCSUUc0nQX5VLjg=";
-   };
- 
-   vendorHash = "sha256-BirzhmYwFSs2poA5tNOlK2bDO71mCkgSck7fE9la2wA=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459372`
+Commit: [`132e07e198e2aa85584896f995528b245523e62c`](https://github.com/NixOS/nixpkgs/commit/132e07e198e2aa85584896f995528b245523e62c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/132e07e198e2aa85584896f995528b245523e62c..pull/459372/head))
+Merge: [`8b64dee5bcc63a78aacbc2b311ff090588e8869c`](https://github.com/NixOS/nixpkgs/commit/8b64dee5bcc63a78aacbc2b311ff090588e8869c)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/19159679036
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- heroic
+- heroic-unwrapped
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
