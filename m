@@ -1,40 +1,44 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] autotools-language-server: 0.0.22 -> 0.0.23
-Date: Fri, 07 Nov 2025 02:35:58 +0000
-Message-ID: <459340.patch.5e99c199d0de@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3.pkgs.jedi-language-server: use writableTmpDirAsHomeHook
+Date: Fri, 07 Nov 2025 02:35:59 +0000
+Message-ID: <459340.patch.26bc2dc444fb@nixpkgs.nixlore.dev>
 In-Reply-To: <459340@nixpkgs.nixlore.dev>
 References: <459340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459340/commits/5e99c199d0de7d4f31ddc5e7ac967937b50a7b79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459340/commits/26bc2dc444fb8424e1661a017a164e631086125e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Freed-Wu/autotools-language-server/compare/0.0.22...0.0.23
 ---
- pkgs/by-name/au/autotools-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/jedi-language-server/default.nix         | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/au/autotools-language-server/package.nix b/pkgs/by-name/au/autotools-language-server/package.nix
-index 020a5d04f58d..b1fbff0a93d7 100644
---- a/pkgs/by-name/au/autotools-language-server/package.nix
-+++ b/pkgs/by-name/au/autotools-language-server/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/jedi-language-server/default.nix b/pkgs/development/python-modules/jedi-language-server/default.nix
+index 9d468fcd8cc0..bc163b53b462 100644
+--- a/pkgs/development/python-modules/jedi-language-server/default.nix
++++ b/pkgs/development/python-modules/jedi-language-server/default.nix
+@@ -19,6 +19,7 @@
+   pytestCheckHook,
+   pyhamcrest,
+   python-lsp-jsonrpc,
++  writableTmpDirAsHomeHook,
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "autotools-language-server";
--  version = "0.0.22";
-+  version = "0.0.23";
-   pyproject = true;
+ buildPythonPackage rec {
+@@ -51,12 +52,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+     pyhamcrest
+     python-lsp-jsonrpc
++    writableTmpDirAsHomeHook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "Freed-Wu";
-     repo = "autotools-language-server";
-     tag = version;
--    hash = "sha256-PvaEcdvUE8QpxKuW65RL8SgDl/RM/C3HTEK3v+YA73c=";
-+    hash = "sha256-cehiqxst3iGpR2UnkpN7wVAxd924n0ZNek3aiwEW+ZA=";
-   };
- 
-   build-system = [
+-  preCheck = ''
+-    HOME="$(mktemp -d)"
+-  '';
+-
+   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+     # https://github.com/pappasam/jedi-language-server/issues/313
+     "test_publish_diagnostics_on_change"
