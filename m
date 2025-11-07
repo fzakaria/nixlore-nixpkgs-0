@@ -1,15 +1,17 @@
-From: "DemiMarie" <DemiMarie@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: withSysupdate does not build systemd-pull, so systemd-sysupdate fails
-Date: Fri, 07 Nov 2025 20:56:49 +0000
-Message-ID: <459020.c3504919481@nixpkgs.nixlore.dev>
-In-Reply-To: <459020@nixpkgs.nixlore.dev>
-References: <459020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] dolphin-emu: switch to mbedtls from mbedtls_2
+Date: Fri, 07 Nov 2025 21:00:51 +0000
+Message-ID: <458670.r3436389183@nixpkgs.nixlore.dev>
+In-Reply-To: <458670@nixpkgs.nixlore.dev>
+References: <458670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459020#issuecomment-3504919481
-X-GitHub-Login: DemiMarie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458670#pullrequestreview-3436389183
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps?  It’s easy to work around in nixpkgs though.
+Approved.
+
+Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
