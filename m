@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] octoprint: 1.11.3 -> 1.11.4
-Date: Fri, 07 Nov 2025 01:50:29 +0000
-Message-ID: <459331.patch.4418aa67d3d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.octoprint: increase delay
+Date: Fri, 07 Nov 2025 01:50:30 +0000
+Message-ID: <459331.patch.0648fa1ce312@nixpkgs.nixlore.dev>
 In-Reply-To: <459331@nixpkgs.nixlore.dev>
 References: <459331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459331/commits/4418aa67d3d4625d72aaf5d0713dad34f77ffbd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459331/commits/0648fa1ce312537fcda4fdf0ed2dd054d20f93db
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/octoprint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+octoprint needs more time to start.
+Increasing the retry-delay ensures the tests pass.
 
-diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
-index c9a8bfb49fb5..faf15d695808 100644
---- a/pkgs/by-name/oc/octoprint/package.nix
-+++ b/pkgs/by-name/oc/octoprint/package.nix
-@@ -92,14 +92,14 @@ let
-       (self: super: {
-         octoprint = self.buildPythonPackage rec {
-           pname = "OctoPrint";
--          version = "1.11.3";
-+          version = "1.11.4";
-           format = "setuptools";
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+---
+ nixos/tests/octoprint.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/octoprint.nix b/nixos/tests/octoprint.nix
+index 805b7c764b61..45299c045b95 100644
+--- a/nixos/tests/octoprint.nix
++++ b/nixos/tests/octoprint.nix
+@@ -50,7 +50,7 @@ in
  
-           src = fetchFromGitHub {
-             owner = "OctoPrint";
-             repo = "OctoPrint";
-             rev = version;
--            hash = "sha256-AyRi9aQXLFggBzc6WH2kvRPkJu1ANX/++GdCJRNhY/A=";
-+            hash = "sha256-2C/f8SQbr1HS4XSm8iQ43xtax441/RrkEeq3youo8Q8=";
-           };
+     # octoprint takes some time to start. This makes sure we'll retry just in case it takes longer
+     # retry-all-errors in necessary, since octoprint will report a 404 error when not yet ready
+-    curl_cmd = "curl --retry-all-errors --connect-timeout 5 --max-time 10 --retry 5 --retry-delay 0 \
++    curl_cmd = "curl --retry-all-errors --connect-timeout 5 --max-time 10 --retry 5 --retry-delay 5 \
+                 --retry-max-time 40 -X GET --header 'X-API-Key: ${apikey}' "
  
-           propagatedBuildInputs =
+     # used to fail early, in case octoprint first starts and then crashes
