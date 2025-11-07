@@ -1,15 +1,19 @@
-From: "lethargynavigator" <lethargynavigator@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] {libtorrent,rtorrent}: 0.15.5 -> 0.15.6
-Date: Fri, 07 Nov 2025 23:18:49 +0000
-Message-ID: <459605.c3505344430@nixpkgs.nixlore.dev>
-In-Reply-To: <459605@nixpkgs.nixlore.dev>
-References: <459605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuda-samples: Build cuda-samples 13.0 for CUDA 13
+Date: Fri, 07 Nov 2025 23:18:52 +0000
+Message-ID: <459573.r3436828388@nixpkgs.nixlore.dev>
+In-Reply-To: <459573@nixpkgs.nixlore.dev>
+References: <459573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459605#issuecomment-3505344430
-X-GitHub-Login: lethargynavigator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459573#pullrequestreview-3436828388
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 can I get your review on this please?
+Approved.
+
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
