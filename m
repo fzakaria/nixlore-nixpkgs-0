@@ -1,29 +1,19 @@
-From: "kantord" <kantord@users.noreply.github.com>
+From: "mnixry" <mnixry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headson: init at 0.17.1
-Date: Fri, 07 Nov 2025 07:54:28 +0000
-Message-ID: <457950.rc2502022781@nixpkgs.nixlore.dev>
-In-Reply-To: <457950.patch.2ff05e71b2a3@nixpkgs.nixlore.dev>
-References: <457950@nixpkgs.nixlore.dev> <457950.patch.2ff05e71b2a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wemeet: 3.19.2.400 -> 3.26.10.400
+Date: Fri, 07 Nov 2025 08:02:25 +0000
+Message-ID: <458022.c3501184724@nixpkgs.nixlore.dev>
+In-Reply-To: <458022@nixpkgs.nixlore.dev>
+References: <458022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457950#discussion_r2502022781
-X-GitHub-Login: kantord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458022#issuecomment-3501184724
+X-GitHub-Login: mnixry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/headson/package.nix b/pkgs/by-name/he/headson/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "`head`/`tail` for structured data";
-> +    longDescription = ''
-> +      Structure‑aware `heal`/tail` for JSON and YAML.  Get a compact
+> Thanks for updating to 3.26.10.400! I tested the latest version and found that native Wayland mode still crashes with SIGSEGV.
 
-```suggestion
-      Structure‑aware `head`/tail` for JSON and YAML.  Get a compact
-```
+Thanks for the patch, @DzmingLi.
+
+I'm encountering other compatibility issues with WeMeet on native Wayland. In addition to the issue you have addressed, the application crashes with a SIGSEGV when accessing the Camera Settings interface. This appears to be related to an EGL direct rendering issue, and I'm currently unable to find a workaround. Are you experiencing similar behavior?
