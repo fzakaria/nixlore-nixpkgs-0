@@ -1,57 +1,60 @@
-From: "aware70" <aware70@users.noreply.github.com>
+From: "aware70" <7832566+aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supercell-wx: fix build for Qt 6.10
-Date: Fri, 07 Nov 2025 22:42:04 +0000
-Message-ID: <459600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supercell-wx: fix build for Qt 6.10
+Date: Fri, 07 Nov 2025 22:42:05 +0000
+Message-ID: <459600.patch.7802da5812dd@nixpkgs.nixlore.dev>
+In-Reply-To: <459600@nixpkgs.nixlore.dev>
+References: <459600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459600/commits/7802da5812ddb0d606c03f45cd4274c38dffe522
 X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build failure of `supercell-wx` discovered in: https://github.com/NixOS/nixpkgs/pull/428369
-
-It appears to have been caused by the recent Qt6 update to 6.10.0.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/su/supercell-wx/package.nix            |  3 ++-
+ .../su/supercell-wx/patches/fix-qt-6.10.patch       | 13 +++++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/su/supercell-wx/patches/fix-qt-6.10.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459600
-base-commit: d943d1083be295f34799f39e130c7490c866351f
+diff --git a/pkgs/by-name/su/supercell-wx/package.nix b/pkgs/by-name/su/supercell-wx/package.nix
+index 8bddcb3a20b1..587444f6e36b 100644
+--- a/pkgs/by-name/su/supercell-wx/package.nix
++++ b/pkgs/by-name/su/supercell-wx/package.nix
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ aware70 ];
+   };
+ 
+-  env.CXXFLAGS = "-Wno-error=restrict -Wno-error=maybe-uninitialized -Wno-error=deprecated-declarations -Wno-error=stringop-overflow";
++  env.CXXFLAGS = "-Wno-error=restrict -Wno-error=maybe-uninitialized -Wno-error=deprecated-declarations -Wno-error=stringop-overflow -DQT_NO_USE_NODISCARD_FILE_OPEN";
+   env.GTEST_FILTER = "-${lib.concatStringsSep ":" gtestSkip}";
+ 
+   doCheck = true;
+@@ -104,6 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # These may be or already are submitted upstream {{{
+     ./patches/explicit-link-aws-crt.patch # fix missing symbols from aws-crt-cpp
++    ./patches/fix-qt-6.10.patch
+     # }}}
+   ];
+ 
+diff --git a/pkgs/by-name/su/supercell-wx/patches/fix-qt-6.10.patch b/pkgs/by-name/su/supercell-wx/patches/fix-qt-6.10.patch
+new file mode 100644
+index 000000000000..d58710225f2d
+--- /dev/null
++++ b/pkgs/by-name/su/supercell-wx/patches/fix-qt-6.10.patch
+@@ -0,0 +1,13 @@
++diff --git a/external/qt6ct.cmake b/external/qt6ct.cmake
++index 665b5368..9e6ed0e9 100644
++--- a/external/qt6ct.cmake
+++++ b/external/qt6ct.cmake
++@@ -5,7 +5,7 @@ find_package(QT NAMES Qt6
++              COMPONENTS Gui Widgets
++              REQUIRED)
++ find_package(Qt${QT_VERSION_MAJOR}
++-             COMPONENTS Gui Widgets
+++             COMPONENTS Gui Widgets WidgetsPrivate
++              REQUIRED)
++ 
++ #extract version from qt6ct.h
