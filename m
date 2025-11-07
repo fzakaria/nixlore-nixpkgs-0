@@ -1,25 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: crash on startup when using gpu
-Date: Fri, 07 Nov 2025 20:16:02 +0000
-Message-ID: <459481.c3504725180@nixpkgs.nixlore.dev>
-In-Reply-To: <459481@nixpkgs.nixlore.dev>
-References: <459481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: 2.9.3 -> 2.9.4
+Date: Fri, 07 Nov 2025 20:22:35 +0000
+Message-ID: <459555.c3504759752@nixpkgs.nixlore.dev>
+In-Reply-To: <459555@nixpkgs.nixlore.dev>
+References: <459555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459481#issuecomment-3504725180
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459555#issuecomment-3504759752
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, my flake pin for nixpkgs is at rev=`2fb006b87f04c4d3bdf08cfdbc7fab9c13d94a15`
+## `nixpkgs-review` result
 
-`nixos-unstable` is currently at `ae814fd3904b621d8ab97418f1d0f2eb0d3716f4`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> I can see the window but I do get the same GPU related errors in the logs:
+Command: `nixpkgs-review pr 459555 --checkout commit`
+Commit: `225ceabe5470ed9d589d28e577f4108d4f010e6e`
 
-Maybe it's the same issue as in https://github.com/signalapp/Signal-Desktop/issues/6740. Try starting it minimised with `--start-in-tray` option and then once again in different terminal session to see if the window shows up.
+---
+### `x86_64-linux`
 
-> This thread mentions that this issue might be fixed in v7.78.0. https://github.com/signalapp/Signal-Desktop/issues/7507
+  :white_check_mark: 2 packages built:
 
-They seem to be referring to the electron update so it's not relevant to us since we use the electron from nixpkgs anyway.
+- prusa-slicer
+- prusa-slicer.debug
