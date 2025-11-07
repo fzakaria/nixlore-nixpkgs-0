@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] h2o.tests: fix the eval
-Date: Fri, 07 Nov 2025 21:58:54 +0000
-Message-ID: <459585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] h2o.tests: fix the eval
+Date: Fri, 07 Nov 2025 21:58:55 +0000
+Message-ID: <459585.patch.f6871f8d7108@nixpkgs.nixlore.dev>
+In-Reply-To: <459585@nixpkgs.nixlore.dev>
+References: <459585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459585/commits/f6871f8d71088db1b9dc0a5c4c552d97e67d3664
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -36,45 +38,23 @@ Without the change `h2o.tests` eval fails as:
           676|   h2o = import ./web-servers/h2o { inherit lib runTest; };
              |                                            ^
           677|   hadoop = import ./hadoop {
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/all-tests.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459585
-base-commit: c75b52e3ba5fb2858752d4f57f2dfda98c58bc32
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 511e2101fa7b..4a2bae095ad1 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -673,7 +673,10 @@ in
+   guacamole-server = runTest ./guacamole-server.nix;
+   guix = handleTest ./guix { };
+   gvisor = runTest ./gvisor.nix;
+-  h2o = import ./web-servers/h2o { inherit runTest; };
++  h2o = import ./web-servers/h2o {
++    inherit runTest;
++    inherit (pkgs) lib;
++  };
+   hadoop = import ./hadoop {
+     inherit handleTestOn;
+     package = pkgs.hadoop;
