@@ -1,17 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Redlonghead" <Redlonghead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.click: fix SystemExit(1) when using click.File's stdin support
-Date: Fri, 07 Nov 2025 22:58:46 +0000
-Message-ID: <459528.c3505298220@nixpkgs.nixlore.dev>
-In-Reply-To: <459528@nixpkgs.nixlore.dev>
-References: <459528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreshot: fix building with qt 6.10
+Date: Fri, 07 Nov 2025 23:02:33 +0000
+Message-ID: <459359.c3505303766@nixpkgs.nixlore.dev>
+In-Reply-To: <459359@nixpkgs.nixlore.dev>
+References: <459359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459528#issuecomment-3505298220
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459359#issuecomment-3505303766
+X-GitHub-Login: Redlonghead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I target staging-next?
+## `nixpkgs-review` result
 
-This question still hasn't been answered.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459359`
+Commit: `de8c403f28104228aa8e67d5cc7f59b9dedaa65c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- CuboCore.coreshot
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- CuboCore.coreshot
