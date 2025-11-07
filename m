@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cjdns: fix build, add meta.changelog
-Date: Fri, 07 Nov 2025 18:14:38 +0000
-Message-ID: <459451.merged.1762539278@nixpkgs.nixlore.dev>
-In-Reply-To: <459451@nixpkgs.nixlore.dev>
-References: <459451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unit: fix build with OpenSSL 3.6
+Date: Fri, 07 Nov 2025 18:20:26 +0000
+Message-ID: <459395.c3504098136@nixpkgs.nixlore.dev>
+In-Reply-To: <459395@nixpkgs.nixlore.dev>
+References: <459395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459451
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459395#issuecomment-3504098136
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c864ce6191044c2fb087805c3ee51e4fb4a25eeb.
+The upstream repo was archived: https://github.com/nginx/unit/commit/76b39e928bd29f09278b60c3878b9f3d032b45b6
