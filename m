@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.3.2 -> 1.3.3
-Date: Fri, 07 Nov 2025 10:42:53 +0000
-Message-ID: <458818.c3501811567@nixpkgs.nixlore.dev>
-In-Reply-To: <458818@nixpkgs.nixlore.dev>
-References: <458818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Update LXQt to version 2.3.0
+Date: Fri, 07 Nov 2025 11:15:40 +0000
+Message-ID: <458971.merged.1762514140@nixpkgs.nixlore.dev>
+In-Reply-To: <458971@nixpkgs.nixlore.dev>
+References: <458971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458818#issuecomment-3501811567
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458971
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-31133, CVE-2025-52565, CVE-2025-52881.
+Merged into master as 95eae2f672fb757dc9f0414bd22e4cafc9bd2316.
