@@ -1,17 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "stasadev" <stasadev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.curl-cffi: pin python-websockets at 12.0 and disable problematic tests
-Date: Fri, 07 Nov 2025 13:13:32 +0000
-Message-ID: <458241.r3433846502@nixpkgs.nixlore.dev>
-In-Reply-To: <458241@nixpkgs.nixlore.dev>
-References: <458241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddev: 1.24.8 -> 1.24.10
+Date: Fri, 07 Nov 2025 14:03:27 +0000
+Message-ID: <458450.c3502745085@nixpkgs.nixlore.dev>
+In-Reply-To: <458450@nixpkgs.nixlore.dev>
+References: <458450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458241#pullrequestreview-3433846502
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458450#issuecomment-3502745085
+X-GitHub-Login: stasadev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I wonder is there a good guide on how we (simple users, not owners of the original package, nor maintainers of nixpkgs) can help with this process.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+https://nixos.wiki/wiki/Update_a_package
+
+> Where can we learn, how to get these checkmarks for the PR to be (?auto-)merged?
+
+It all comes down to manual approval and merging at the end.
