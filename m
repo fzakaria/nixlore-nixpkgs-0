@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curv: fix build with cmake4
-Date: Fri, 07 Nov 2025 17:43:26 +0000
-Message-ID: <459268.merged.1762537406@nixpkgs.nixlore.dev>
-In-Reply-To: <459268@nixpkgs.nixlore.dev>
-References: <459268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland: 0.51.1 -> 0.52.0
+Date: Fri, 07 Nov 2025 17:43:32 +0000
+Message-ID: <459517.c3503888843@nixpkgs.nixlore.dev>
+In-Reply-To: <459517@nixpkgs.nixlore.dev>
+References: <459517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459517#issuecomment-3503888843
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2b747e0da9463bdfa9509a0834c1f5e849d749d.
+The build fails due to missing `version.h`, see the errors above in the nixpkgs-review logs.
