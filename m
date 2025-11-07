@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: curl-impersonate-ff
-Date: Fri, 07 Nov 2025 07:34:44 +0000
-Message-ID: <450649.c3501118013@nixpkgs.nixlore.dev>
-In-Reply-To: <450649@nixpkgs.nixlore.dev>
-References: <450649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: If prefix/suffix already exists, remove the original
+Date: Fri, 07 Nov 2025 11:14:01 +0000
+Message-ID: <451031.c3501940650@nixpkgs.nixlore.dev>
+In-Reply-To: <451031@nixpkgs.nixlore.dev>
+References: <451031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450649#issuecomment-3501118013
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451031#issuecomment-3501940650
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be closed by https://github.com/NixOS/nixpkgs/pull/457684
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6044
