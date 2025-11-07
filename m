@@ -1,53 +1,65 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgis: 3.44.3 -> 3.44.4
-Date: Fri, 07 Nov 2025 23:02:14 +0000
-Message-ID: <459610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis: 3.44.3 -> 3.44.4
+Date: Fri, 07 Nov 2025 23:02:15 +0000
+Message-ID: <459610.patch.dbf0923e558e@nixpkgs.nixlore.dev>
+In-Reply-To: <459610@nixpkgs.nixlore.dev>
+References: <459610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459610/commits/dbf0923e558ef2ea46744b23d52b153ff29eba94
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/gis/qgis/unwrapped.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459610
-base-commit: b87b02f6b03e282a95b07f715a67031323a561de
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index c102d9c23356..e6868cc03407 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -21,7 +21,6 @@
+   grass,
+   gsl,
+   hdf5,
+-  libspatialindex,
+   libspatialite,
+   libzip,
+   netcdf,
+@@ -82,14 +81,14 @@ let
+   ];
+ in
+ mkDerivation rec {
+-  version = "3.44.3";
++  version = "3.44.4";
+   pname = "qgis-unwrapped";
+ 
+   src = fetchFromGitHub {
+     owner = "qgis";
+     repo = "QGIS";
+     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-g7ZdNLal16b0Fbq492mPpOiNkYc3Bm4c7INWX+2e7H8=";
++    hash = "sha256-G9atxBBANlUDGl39bkwTo6L04/+0o5A5ake4KvIY70E=";
+   };
+ 
+   passthru = {
+@@ -115,7 +114,6 @@ mkDerivation rec {
+     geos
+     gsl
+     hdf5
+-    libspatialindex
+     libspatialite
+     libzip
+     netcdf
+@@ -159,6 +157,9 @@ mkDerivation rec {
+     "-DWITH_PDAL=True"
+     "-DENABLE_TESTS=False"
+     "-DQT_PLUGINS_DIR=${qtbase}/${qtbase.qtPluginPrefix}"
++
++    # See https://github.com/libspatialindex/libspatialindex/issues/276
++    "-DWITH_INTERNAL_SPATIALINDEX=True"
+   ]
+   ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
+   ++ lib.optional withServer [
