@@ -1,15 +1,15 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cloudflared: 2025.10.1 -> 2025.11.1
-Date: Fri, 07 Nov 2025 20:35:45 +0000
-Message-ID: <459523.c3504817956@nixpkgs.nixlore.dev>
-In-Reply-To: <459523@nixpkgs.nixlore.dev>
-References: <459523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-check: 0.16.0 -> 0.17.0
+Date: Fri, 07 Nov 2025 20:36:39 +0000
+Message-ID: <459477.closed.1762547799@nixpkgs.nixlore.dev>
+In-Reply-To: <459477@nixpkgs.nixlore.dev>
+References: <459477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459523#issuecomment-3504817956
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459477
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, these changes have to be in separate commits. Maybe, 3. The first one is metadata update, the second one - tests and the third one - update itself
+Closed without merging.
