@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emmylua-check: 0.16.0 -> 0.17.0
-Date: Fri, 07 Nov 2025 18:32:55 +0000
-Message-ID: <459477.c3504160780@nixpkgs.nixlore.dev>
-In-Reply-To: <459477@nixpkgs.nixlore.dev>
-References: <459477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-doc-cli: 0.16.0 -> 0.17.0
+Date: Fri, 07 Nov 2025 18:32:57 +0000
+Message-ID: <459480.c3504160953@nixpkgs.nixlore.dev>
+In-Reply-To: <459480@nixpkgs.nixlore.dev>
+References: <459480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459477#issuecomment-3504160780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459480#issuecomment-3504160953
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
