@@ -1,47 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: 0.102.0 -> 0.103.0
-Date: Fri, 07 Nov 2025 02:23:41 +0000
-Message-ID: <459339.patch.606a90ce300e@nixpkgs.nixlore.dev>
-In-Reply-To: <459339@nixpkgs.nixlore.dev>
-References: <459339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.6.7 -> 2.6.11
+Date: Fri, 07 Nov 2025 02:32:07 +0000
+Message-ID: <459296.c3500235914@nixpkgs.nixlore.dev>
+In-Reply-To: <459296@nixpkgs.nixlore.dev>
+References: <459296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459339/commits/606a90ce300ed58ea8690c994e28ca0b1d9e678b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459296#issuecomment-3500235914
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
-index 552c4ecf8c24..48dff5c9d590 100644
---- a/pkgs/by-name/gr/grype/package.nix
-+++ b/pkgs/by-name/gr/grype/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grype";
--  version = "0.102.0";
-+  version = "0.103.0";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = "grype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aYY/AYHbPWs5Rtbfsvam0lE3WzcJHt6LHQ6us2dukFI=";
-+    hash = "sha256-AXhpdEJ0T0GF9DamboT+V4ivadzR3+7HpLQs8O1QTAQ=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-N/J+Y3PohhnChOIEn4ZITaKEK62gwuApNf1XEZVL23k=";
-+  vendorHash = "sha256-aoqjzF4CSzBZxvAz0vMR4ztUvpLewYi7sSCeSlSiLd0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459296`
+Commit: `847ba5672e3930a79aa1b8c0081b2956e90d79f0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
