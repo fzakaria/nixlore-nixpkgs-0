@@ -1,15 +1,27 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpsoffice-cn: WPS Spreadsheet (et) / Presentation (wpp) / PDF (wpspdf) cannot launch
-Date: Fri, 07 Nov 2025 10:05:54 +0000
-Message-ID: <459415.c3501630314@nixpkgs.nixlore.dev>
-In-Reply-To: <459415@nixpkgs.nixlore.dev>
-References: <459415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fahclient: 8.4.9 -> 8.5.3
+Date: Fri, 07 Nov 2025 10:06:29 +0000
+Message-ID: <459418.c3501632840@nixpkgs.nixlore.dev>
+In-Reply-To: <459418@nixpkgs.nixlore.dev>
+References: <459418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459415#issuecomment-3501630314
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459418#issuecomment-3501632840
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reproduced in classic mode
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459418`
+Commit: `3eb2899a13299a4385ece24f5bfbbb0ddf1a86db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fahclient
