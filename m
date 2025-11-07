@@ -1,17 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.7 -> 0.9.8
+Subject: [PATCH 04/19] dbip-asn-lite: 2025-08 -> 2025-09
 Date: Fri, 07 Nov 2025 21:47:09 +0000
-Message-ID: <459575.r3436554153@nixpkgs.nixlore.dev>
-In-Reply-To: <459575@nixpkgs.nixlore.dev>
-References: <459575@nixpkgs.nixlore.dev>
+Message-ID: <459581.patch.aaece80eff3a@nixpkgs.nixlore.dev>
+In-Reply-To: <459581@nixpkgs.nixlore.dev>
+References: <459581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459575#pullrequestreview-3436554153
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459581/commits/aaece80eff3a608be842b10ea34b84ac22e50036
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(cherry picked from commit 1d1496d39df4255a6991947ef81e73d807ae3491)
+---
+ pkgs/by-name/db/dbip-asn-lite/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+diff --git a/pkgs/by-name/db/dbip-asn-lite/package.nix b/pkgs/by-name/db/dbip-asn-lite/package.nix
+index d1ed3d3722ca..779443e04d62 100644
+--- a/pkgs/by-name/db/dbip-asn-lite/package.nix
++++ b/pkgs/by-name/db/dbip-asn-lite/package.nix
+@@ -5,11 +5,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "dbip-asn-lite";
+-  version = "2025-08";
++  version = "2025-09";
+ 
+   src = fetchurl {
+     url = "https://download.db-ip.com/free/dbip-asn-lite-${finalAttrs.version}.mmdb.gz";
+-    hash = "sha256-YgKOUsMv1ua/z20FlsXDQoS9qoKSq3UHJG5gTJmuCoI=";
++    hash = "sha256-QQO2dIKBphkOYoFlYUBqgk9FKSkUF2PTlgwFgFqGCCI=";
+   };
+ 
+   dontUnpack = true;
