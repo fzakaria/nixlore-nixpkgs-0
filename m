@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-11-07
-Date: Fri, 07 Nov 2025 23:24:46 +0000
-Message-ID: <459602.c3505356852@nixpkgs.nixlore.dev>
-In-Reply-To: <459602@nixpkgs.nixlore.dev>
-References: <459602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyhanko: 0.25.3 -> 0.31.0
+Date: Fri, 07 Nov 2025 23:25:32 +0000
+Message-ID: <459577.c3505358321@nixpkgs.nixlore.dev>
+In-Reply-To: <459577@nixpkgs.nixlore.dev>
+References: <459577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459602#issuecomment-3505356852
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459577#issuecomment-3505358321
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,116 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 459602`
-Commit: `e4bf01c92234fb9f43ed8d575f2279043cfa1d85`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.earthfile
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.pkl
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.nvim-treesitter-parsers.zsh
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.earthfile
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.pkl
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.nvim-treesitter-parsers.zsh
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 22 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.earthfile
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.pkl
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.nvim-treesitter-parsers.zsh
-- vimPlugins.vectorcode-nvim
+Command: `nixpkgs-review pr 459577`
+Commit: `3ed0c830aa35e914409d3437bb7ff4c6a66b259d`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 22 packages built:
+  :x: 18 packages failed to build:
 
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.earthfile
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.pkl
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.nvim-treesitter-parsers.zsh
-- vimPlugins.vectorcode-nvim
+- pyhanko-cli
+- pyhanko-cli.dist
+- python312Packages.certomancer
+- python312Packages.certomancer.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko-certvalidator
+- python312Packages.pyhanko-certvalidator.dist
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python313Packages.certomancer
+- python313Packages.certomancer.dist
+- python313Packages.pyhanko
+- python313Packages.pyhanko-certvalidator
+- python313Packages.pyhanko-certvalidator.dist
+- python313Packages.pyhanko.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
