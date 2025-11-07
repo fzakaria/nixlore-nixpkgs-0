@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kubo: add Mounts.FuseAllowOther setting for better documentation of the default value
-Date: Tue, 04 Nov 2025 10:03:31 +0000
-Message-ID: <454579.c3485035415@nixpkgs.nixlore.dev>
-In-Reply-To: <454579@nixpkgs.nixlore.dev>
-References: <454579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megahit: fix build with cmake4
+Date: Fri, 07 Nov 2025 19:18:25 +0000
+Message-ID: <454580.r3435885923@nixpkgs.nixlore.dev>
+In-Reply-To: <454580@nixpkgs.nixlore.dev>
+References: <454580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454579#issuecomment-3485035415
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454580#pullrequestreview-3435885923
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6028
+Diff LGTM.
+
+But perhaps the version could be bumped to unstable as upstream has patched the CMakeLists now in [commit](https://github.com/voutcn/megahit/commit/4f7f02f5f2b0d11baea56799abfc88f10e0d481e).
+
+Reviewed-by: magicquark <magicquark@users.noreply.github.com>
