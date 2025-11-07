@@ -1,15 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron-source.electron_36: remove, electron_36-bin: mark as insecure
-Date: Fri, 07 Nov 2025 03:17:28 +0000
-Message-ID: <458485.c3500431025@nixpkgs.nixlore.dev>
-In-Reply-To: <458485@nixpkgs.nixlore.dev>
-References: <458485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk_5_2: fix build with cmake4
+Date: Fri, 07 Nov 2025 05:24:20 +0000
+Message-ID: <458279.r3431708528@nixpkgs.nixlore.dev>
+In-Reply-To: <458279@nixpkgs.nixlore.dev>
+References: <458279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458485#issuecomment-3500431025
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458279#pullrequestreview-3431708528
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wish you had waited until the weekend so that I had a chance to address this.
+Approved.
+
+Reviewed-by: booxter <booxter@users.noreply.github.com>
