@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brotli: 1.1.0 -> 1.2.0
-Date: Fri, 07 Nov 2025 18:36:47 +0000
-Message-ID: <459358.rc2504955448@nixpkgs.nixlore.dev>
-In-Reply-To: <459358.rc2501622286@nixpkgs.nixlore.dev>
-References: <459358@nixpkgs.nixlore.dev> <459358.rc2501622286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tornado: 6.5.1 -> 6.5.2
+Date: Fri, 07 Nov 2025 18:37:14 +0000
+Message-ID: <459387.r3435686011@nixpkgs.nixlore.dev>
+In-Reply-To: <459387@nixpkgs.nixlore.dev>
+References: <459387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459358#discussion_r2504955448
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459387#pullrequestreview-3435686011
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/brotli/default.nix b/pkgs/development/python-modules/brotli/default.nix
-> @@ -1,38 +1,41 @@
-> [...]
->    pyproject = true;
->  
-> -  src = fetchFromGitHub {
-> -    owner = "google";
-> -    repo = "brotli";
-> -    tag = "v${version}";
-> -    hash = "sha256-U1vAupUthD5W0xvlOKdgm9MAVLqsVyZUaFdeLsDAbDM=";
-> -    # .gitattributes is not correct or GitHub does not parse it correct and the archive is missing the test data
-
-Probably via curl
+The PR's base branch is set to `staging-next`, but 66 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-next` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-next HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 5334b7e518753f7a69476161160c29872f2978a1 17c82349ba88fadabcc8338a249ee1690c521407
+  git push --force-with-lease
+  ```
