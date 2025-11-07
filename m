@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli-pac: 0.38.0 -> 0.39.0
-Date: Thu, 06 Nov 2025 23:41:14 +0000
-Message-ID: <454101.merged.1762472474@nixpkgs.nixlore.dev>
-In-Reply-To: <454101@nixpkgs.nixlore.dev>
-References: <454101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrate-limiter: tests cleanup
+Date: Fri, 07 Nov 2025 16:34:07 +0000
+Message-ID: <454074.c3503550473@nixpkgs.nixlore.dev>
+In-Reply-To: <454074@nixpkgs.nixlore.dev>
+References: <454074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454101
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454074#issuecomment-3503550473
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b77065da577db353c3d90229707c4b518dcfb42f.
+looks like it needs a rebase since some other tests were recently disabled
