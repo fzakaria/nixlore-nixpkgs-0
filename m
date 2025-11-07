@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatop: 3.1 -> 3.2.2 and fix build
-Date: Fri, 07 Nov 2025 17:41:14 +0000
-Message-ID: <459364.rc2504761768@nixpkgs.nixlore.dev>
-In-Reply-To: <459364.patch.a10d60826423@nixpkgs.nixlore.dev>
-References: <459364@nixpkgs.nixlore.dev> <459364.patch.a10d60826423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datalad-gooey: unstable-2024-02-20 -> 0.2.0
+Date: Fri, 07 Nov 2025 17:41:34 +0000
+Message-ID: <459514.closed.1762537294@nixpkgs.nixlore.dev>
+In-Reply-To: <459514@nixpkgs.nixlore.dev>
+References: <459514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459364#discussion_r2504761768
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459514
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/netatop/default.nix b/pkgs/os-specific/linux/netatop/default.nix
-> @@ -2,22 +2,23 @@
-> [...]
-> +  version = "3.2.2";
->  in
->  
->  stdenv.mkDerivation {
->    name = "netatop-${kernel.version}-${version}";
->  
->    src = fetchurl {
->      url = "http://www.atoptool.nl/download/netatop-${version}.tar.gz";
-
-```suggestion
-    url = "https://www.atoptool.nl/download/netatop-${version}.tar.gz";
-```
+Closed without merging.
