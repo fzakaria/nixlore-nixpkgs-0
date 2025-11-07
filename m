@@ -1,64 +1,26 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] python3Packages.swh-scheduler: 3.1.0 -> 3.3.0
-Date: Fri, 07 Nov 2025 18:09:50 +0000
-Message-ID: <459528.patch.5e4c2ad71ffd@nixpkgs.nixlore.dev>
-In-Reply-To: <459528@nixpkgs.nixlore.dev>
-References: <459528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ax99100: 1.8.0 -> 2.3.0
+Date: Fri, 07 Nov 2025 18:10:57 +0000
+Message-ID: <459500.rc2504869707@nixpkgs.nixlore.dev>
+In-Reply-To: <459500.patch.2c79712b3633@nixpkgs.nixlore.dev>
+References: <459500@nixpkgs.nixlore.dev> <459500.patch.2c79712b3633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459528/commits/5e4c2ad71ffd4b580066211c964c4522fb7f03d1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459500#discussion_r2504869707
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.softwareheritage.org/swh/devel/swh-scheduler/-/compare/v3.1.0...v3.3.0
+> diff --git a/pkgs/os-specific/linux/ax99100/default.nix b/pkgs/os-specific/linux/ax99100/default.nix
+> @@ -60,6 +38,8 @@ stdenv.mkDerivation {
+>      platforms = lib.platforms.linux;
+>  
+>      # Older Linux versions need more patches to work.
+> -    broken = lib.versionOlder kernel.version "5.4.0";
+> +    # Newer Linux versions switched from a ring buffer to fifo for serial,
+> +    # which would require a lot of patching: see Linux commit 1788cf6a91d9fa9aa61fc2917afe192c23d67f6a.
 
-Changelog: https://gitlab.softwareheritage.org/swh/devel/swh-scheduler/-/tags/v3.2.0
-           https://gitlab.softwareheritage.org/swh/devel/swh-scheduler/-/tags/v3.3.0
----
- .../python-modules/swh-scheduler/default.nix           | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/swh-scheduler/default.nix b/pkgs/development/python-modules/swh-scheduler/default.nix
-index ba2f4e10d1b3..7bb37313ed3c 100644
---- a/pkgs/development/python-modules/swh-scheduler/default.nix
-+++ b/pkgs/development/python-modules/swh-scheduler/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "swh-scheduler";
--  version = "3.1.0";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "devel";
-     repo = "swh-scheduler";
-     tag = "v${version}";
--    hash = "sha256-YpMHeZVHK8IPIiuBaPNR0D/yB9lIQ3DK7NEAiBmjWpA=";
-+    hash = "sha256-Kv5QH3sj/InKOSjxGtwVxtoAluHx5eIxO5GqcbOs0NY=";
-   };
- 
-   build-system = [
-@@ -47,6 +47,11 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
-+  pythonRelaxDeps = [
-+    # we patched click 8.2.1
-+    "click"
-+  ];
-+
-   dependencies = [
-     celery
-     flask
-@@ -80,6 +85,7 @@ buildPythonPackage rec {
-   disabledTests = [ "test_setup_log_handler_with_env_configuration" ];
- 
-   meta = {
-+    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-scheduler/-/tags/${src.tag}";
-     description = "Job scheduler for the Software Heritage project";
-     homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-scheduler";
-     license = lib.licenses.gpl3Only;
+```suggestion
+    # which would require a lot of patching: see Linux commit https://github.com/torvalds/linux/commit/1788cf6a91d9fa9aa61fc2917afe192c23d67f6a
+```
