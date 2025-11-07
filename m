@@ -1,53 +1,76 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.snappy: test build on Darwin
-Date: Fri, 07 Nov 2025 16:48:50 +0000
-Message-ID: <459510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tkgl: init at 1.2.1-unstable-2025-06-01 Co-authored-by: Alex Epelde <alex@epelde.net>
+Date: Fri, 07 Nov 2025 16:48:51 +0000
+Message-ID: <459510.patch.49c0c2dbd12e@nixpkgs.nixlore.dev>
+In-Reply-To: <459510@nixpkgs.nixlore.dev>
+References: <459510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459510/commits/49c0c2dbd12e5dc99476e51114abfbd567d5d4a1
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tk/tkgl/package.nix | 51 ++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/tk/tkgl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459510
-base-commit: 589355f4feb3a0d314d1e91dc1efb7d4b0fb86e4
+diff --git a/pkgs/by-name/tk/tkgl/package.nix b/pkgs/by-name/tk/tkgl/package.nix
+new file mode 100644
+index 000000000000..ba5497bf588e
+--- /dev/null
++++ b/pkgs/by-name/tk/tkgl/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  tcl,
++  fetchFromGitHub,
++  autoreconfHook,
++  tk,
++  libGL,
++}:
++
++tcl.mkTclDerivation {
++  pname = "tkgl";
++  version = "1.2.1-unstable-2025-06-01";
++
++  src = fetchFromGitHub {
++    owner = "3-manifolds";
++    repo = "TkGL";
++    rev = "45bf16e6c28a070c70fc9a0eb8c47a0b6ff8a2e3";
++    hash = "sha256-AA5LZGhMTWmTZqI/wtycUYLsUe9BwO3voGMS7vGlCM0=";
++  };
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace configure.ac \
++      --replace-fail "-arch x86_64 -arch arm64" ""
++  '';
++
++  configureFlags = [
++    "--with-tk=${lib.getLib tk}/lib"
++    "--with-tkinclude=${lib.getDev tk}/include"
++  ];
++
++  installTargets = [
++    "install-lib-binaries"
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  buildInputs = [
++    tk
++    libGL
++  ];
++
++  meta = {
++    description = "OpenGL drawing surface for Tk 8 and 9";
++    homepage = "https://github.com/3-manifolds/TkGL";
++    license = lib.licenses.tcltk;
++    maintainers = with lib.maintainers; [ noiioiu ];
++  };
++}
