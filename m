@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-planner: 1.3.82 -> 1.3.83
-Date: Fri, 07 Nov 2025 16:49:37 +0000
-Message-ID: <445131.c3503624622@nixpkgs.nixlore.dev>
-In-Reply-To: <445131@nixpkgs.nixlore.dev>
-References: <445131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flclash: 0.8.87 -> 0.8.90
+Date: Fri, 07 Nov 2025 17:44:41 +0000
+Message-ID: <445455.merged.1762537481@nixpkgs.nixlore.dev>
+In-Reply-To: <445455@nixpkgs.nixlore.dev>
+References: <445455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445131#issuecomment-3503624622
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445455
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6045
+Merged into master as 93b26a6dd97d89b2ed477582bdd308438e482c9b.
