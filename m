@@ -1,59 +1,205 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "Dean Eckert" <dean.eckert@red-oak-consulting.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubelogin: fix build on darwin (disable broken test)
-Date: Fri, 07 Nov 2025 18:08:20 +0000
-Message-ID: <459527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubelogin: fix build on darwin (disable broken test)
+Date: Fri, 07 Nov 2025 18:08:21 +0000
+Message-ID: <459527.patch.0de74ecaa1b7@nixpkgs.nixlore.dev>
+In-Reply-To: <459527@nixpkgs.nixlore.dev>
+References: <459527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459527/commits/0de74ecaa1b720aadf8cff4991bb12100d3b86ec
 X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes [the corresponding issue](https://github.com/NixOS/nixpkgs/issues/459492), I opened.
-
-## Things done
-I implemented skipping the failing tests on darwin, because they access Keychain and that seems to be not feasible in a nix environment on darwin.
-I'm not really proficient in building Go modules with Nix or building Go modules in general. If someone has a more elegant/better/cleaner solution, I'm very happy for constructive feedback!
-
-`nixpkgs-review` is currently broken on my machine, because of some unrelated flutter-error, perhaps because of incompatibility with macOS 26.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../disable-nix-incompatible-test.patch       | 164 ++++++++++++++++++
+ pkgs/by-name/ku/kubelogin/package.nix         |   4 +
+ 2 files changed, 168 insertions(+)
+ create mode 100644 pkgs/by-name/ku/kubelogin/disable-nix-incompatible-test.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459527
-base-commit: 70998ee012b1c8d0416bea19c6b52d8bf46e0eae
+diff --git a/pkgs/by-name/ku/kubelogin/disable-nix-incompatible-test.patch b/pkgs/by-name/ku/kubelogin/disable-nix-incompatible-test.patch
+new file mode 100644
+index 000000000000..ed4bf6dbfeab
+--- /dev/null
++++ b/pkgs/by-name/ku/kubelogin/disable-nix-incompatible-test.patch
+@@ -0,0 +1,164 @@
++From 898fa9810041d5ecd7e9cd51408823742d01b51a Mon Sep 17 00:00:00 2001
++From: Dean Eckert <dean.eckert@red-oak-consulting.com>
++Date: Fri, 7 Nov 2025 18:45:12 +0100
++Subject: [PATCH] disabled
++ TestSecureKeyStorage/GetSwPoPKeyPersistent_should_use_secure_storage_and_persist_keys,
++ because it wont work in nix environments on darwin due to keychain access
++ limitations
++
++Signed-off-by: Dean Eckert <dean.eckert@red-oak-consulting.com>
++---
++ pkg/internal/pop/cache/cache_test.go | 22 ++++++++++++++++++++++
++ pkg/internal/pop/poptoken_test.go    |  5 +++++
++ 2 files changed, 27 insertions(+)
++
++diff --git a/pkg/internal/pop/cache/cache_test.go b/pkg/internal/pop/cache/cache_test.go
++index 521266a..0b00351 100644
++--- a/pkg/internal/pop/cache/cache_test.go
+++++ b/pkg/internal/pop/cache/cache_test.go
++@@ -7,6 +7,7 @@ import (
++ 	"fmt"
++ 	"os"
++ 	"path/filepath"
+++	"runtime"
++ 	"testing"
++ 	"time"
++ 
++@@ -17,6 +18,16 @@ import (
++ 
++ var ctx = context.Background()
++ 
+++func isDarwin() bool {
+++	return runtime.GOOS == "darwin"
+++}
+++
+++func skipIfDarwin(t *testing.T) {
+++	if isDarwin() {
+++		t.Skip("skipping tests that require macOS keychain in nix build environment")
+++	}
+++}
+++
++ // mockMarshaler implements cache.Marshaler for testing
++ type mockMarshaler struct {
++ 	data []byte
++@@ -39,6 +50,7 @@ func (m *mockUnmarshaler) Unmarshal(data []byte) error {
++ }
++ 
++ func TestNewCache(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tests := []struct {
++ 		name     string
++ 		cacheDir string
++@@ -72,6 +84,7 @@ func TestNewCache(t *testing.T) {
++ }
++ 
++ func TestCache_ExportReplace(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tempDir := t.TempDir()
++ 	c, err := NewCache(tempDir)
++ 	require.NoError(t, err)
++@@ -91,6 +104,7 @@ func TestCache_ExportReplace(t *testing.T) {
++ }
++ 
++ func TestCache_ExportReplaceEmpty(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tempDir := t.TempDir()
++ 	c, err := NewCache(tempDir)
++ 	require.NoError(t, err)
++@@ -103,6 +117,7 @@ func TestCache_ExportReplaceEmpty(t *testing.T) {
++ }
++ 
++ func TestCache_ExportMarshalError(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tempDir := t.TempDir()
++ 	c, err := NewCache(tempDir)
++ 	require.NoError(t, err)
++@@ -116,6 +131,7 @@ func TestCache_ExportMarshalError(t *testing.T) {
++ }
++ 
++ func TestCache_ReplaceUnmarshalError(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tempDir := t.TempDir()
++ 	c, err := NewCache(tempDir)
++ 	require.NoError(t, err)
++@@ -136,6 +152,7 @@ func TestCache_ReplaceUnmarshalError(t *testing.T) {
++ }
++ 
++ func TestCache_Clear(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tempDir := t.TempDir()
++ 	c, err := NewCache(tempDir)
++ 	require.NoError(t, err)
++@@ -158,6 +175,7 @@ func TestCache_Clear(t *testing.T) {
++ }
++ 
++ func TestCache_MultipleProcessSimulation(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tempDir := t.TempDir()
++ 
++ 	// Multiple kubelogin processes (simulated as goroutines) - each using the SAME cache directory (like real users would)
++@@ -227,6 +245,7 @@ func TestCache_MultipleProcessSimulation(t *testing.T) {
++ }
++ 
++ func TestCache_Isolation(t *testing.T) {
+++	skipIfDarwin(t)
++ 	// Test that different cache instances with different names are isolated
++ 	tempDir := t.TempDir()
++ 
++@@ -291,6 +310,7 @@ func TestGetPoPCacheFilePath(t *testing.T) {
++ }
++ 
++ func TestNewSecureAccessor(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tempDir := t.TempDir()
++ 	cachePath := filepath.Join(tempDir, "test.cache")
++ 
++@@ -318,6 +338,7 @@ func TestNewSecureAccessor(t *testing.T) {
++ }
++ 
++ func TestStorageRoundTrip(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tempDir := t.TempDir()
++ 	uniqueName := uuid.NewString()
++ 	cachePath := filepath.Join(tempDir, uniqueName)
++@@ -360,6 +381,7 @@ func TestStorageRoundTrip(t *testing.T) {
++ }
++ 
++ func TestStorageEmptyData(t *testing.T) {
+++	skipIfDarwin(t)
++ 	tempDir := t.TempDir()
++ 	uniqueName := uuid.NewString()
++ 	cachePath := filepath.Join(tempDir, uniqueName)
++diff --git a/pkg/internal/pop/poptoken_test.go b/pkg/internal/pop/poptoken_test.go
++index 9e40e5f..c444e51 100644
++--- a/pkg/internal/pop/poptoken_test.go
+++++ b/pkg/internal/pop/poptoken_test.go
++@@ -5,6 +5,7 @@ import (
++ 	"crypto/rsa"
++ 	"encoding/pem"
++ 	"os"
+++	"runtime"
++ 	"strings"
++ 	"testing"
++ )
++@@ -74,6 +75,9 @@ func TestSwPoPKey(t *testing.T) {
++ }
++ 
++ func TestSecureKeyStorage(t *testing.T) {
+++	if runtime.GOOS == "darwin" {
+++		t.Skip("skipping nix-incompatible test: GetSwPoPKeyPersistent should use secure storage and persist keys")
+++	}
++ 	// Create a temporary test directory
++ 	testDir, err := os.MkdirTemp("", "kubelogin_secure_key_test")
++ 	if err != nil {
++@@ -82,6 +86,7 @@ func TestSecureKeyStorage(t *testing.T) {
++ 	defer os.RemoveAll(testDir)
++ 
++ 	t.Run("GetSwPoPKeyPersistent should use secure storage and persist keys", func(t *testing.T) {
+++		t.Skip("skipping nix-incompatible test: GetSwPoPKeyPersistent should use secure storage and persist keys")
++ 		// Generate first key (should use secure storage)
++ 		key1, err := GetSwPoPKeyPersistent(testDir)
++ 		if err != nil {
++-- 
++2.51.0
++
+diff --git a/pkgs/by-name/ku/kubelogin/package.nix b/pkgs/by-name/ku/kubelogin/package.nix
+index 917ef3c47e1e..ef08d6d09f4c 100644
+--- a/pkgs/by-name/ku/kubelogin/package.nix
++++ b/pkgs/by-name/ku/kubelogin/package.nix
+@@ -19,6 +19,10 @@ buildGoModule rec {
+     sha256 = "sha256-n9YkfK8QhGG4aGlU/SBtv59d05in1B8/mrsK4bDbjWo=";
+   };
+ 
++  patches = [
++    ./disable-nix-incompatible-test.patch
++  ];
++
+   vendorHash = "sha256-0tZ96t2Yeghe8xvEL9vjBS/gEUUIhyy61olqOlLD6q8=";
+ 
+   ldflags = [
