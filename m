@@ -1,41 +1,69 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] electron-source.electron_37: 37.7.1 -> 37.9.0
-Date: Fri, 07 Nov 2025 13:26:50 +0000
-Message-ID: <459455.patch.a9b9343a8d9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] electron-source.electron_38: 38.4.0 -> 38.6.0
+Date: Fri, 07 Nov 2025 13:26:51 +0000
+Message-ID: <459455.patch.ba3b51358308@nixpkgs.nixlore.dev>
 In-Reply-To: <459455@nixpkgs.nixlore.dev>
 References: <459455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459455/commits/a9b9343a8d9d9266f425d65bb003c7546e7d1aec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459455/commits/ba3b5135830839808da6e4852fcab261840ab123
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v37.9.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v37.7.1...v37.9.0
+- Changelog: https://github.com/electron/electron/releases/tag/v38.6.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v38.4.0...v38.6.0
 ---
- pkgs/development/tools/electron/info.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/tools/electron/info.json | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index e14995245470..c27bdd8d5a1a 100644
+index c27bdd8d5a1a..fe6ea75c3acd 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -56,10 +56,10 @@
+@@ -1332,7 +1332,7 @@
+         "version": "37.9.0"
+     },
+     "38": {
+-        "chrome": "140.0.7339.240",
++        "chrome": "140.0.7339.249",
+         "chromium": {
+             "deps": {
+                 "gn": {
+@@ -1341,15 +1341,15 @@
+                     "version": "0-unstable-2025-07-29"
+                 }
+             },
+-            "version": "140.0.7339.240"
++            "version": "140.0.7339.249"
+         },
+         "chromium_npm_hash": "sha256-R2gOpfPOUAmnsnUTIvzDPHuHNzL/b2fwlyyfTrywEcI=",
+         "deps": {
+             "src": {
+                 "args": {
+-                    "hash": "sha256-lO84baZNQgchjmLnSUQ4y2Yi1MEH8d0omB612F4vCxM=",
++                    "hash": "sha256-ny2ZfcFpdt53+UbjZExBPpxZ/SJts/3DfxgFqbz4QfI=",
+                     "postFetch": "rm -r $out/third_party/blink/web_tests; rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
+-                    "tag": "140.0.7339.240",
++                    "tag": "140.0.7339.249",
+                     "url": "https://chromium.googlesource.com/chromium/src.git"
+                 },
+                 "fetcher": "fetchFromGitiles"
+@@ -1388,10 +1388,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-gq7gu3ZhV2W02oQUtRFSAJfcCchB8zflqexllmg9GCU=",
-+                    "hash": "sha256-k+YDahI53rwe8o4EjrFfSWTbplUMJemN52+O4ICtz8M=",
+-                    "hash": "sha256-HKUJyRtN5I/xOKyTfP3bHTwZ6AmpbWVzfT4BR3t9SOQ=",
++                    "hash": "sha256-zrShSv6a2TCaMR90dfsN//PWsthHtz8m5awwNFur6hM=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v37.7.1"
-+                    "tag": "v37.9.0"
+-                    "tag": "v38.4.0"
++                    "tag": "v38.6.0"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -393,10 +393,10 @@
+@@ -1725,10 +1725,10 @@
              },
              "src/third_party/electron_node": {
                  "args": {
@@ -48,14 +76,14 @@ index e14995245470..c27bdd8d5a1a 100644
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -1328,8 +1328,8 @@
+@@ -2652,8 +2652,8 @@
          },
-         "electron_yarn_hash": "0hm126bl9cscs2mjb3yx2yr4b22agqp9r0c5kv25r3lvc020r9pk",
-         "modules": "136",
+         "electron_yarn_hash": "1knhw3blk3bl2a8nl58ik272qj2q0cpqiih5gcsds1na3bbkbn2z",
+         "modules": "139",
 -        "node": "22.20.0",
--        "version": "37.7.1"
+-        "version": "38.4.0"
 +        "node": "22.21.1",
-+        "version": "37.9.0"
++        "version": "38.6.0"
      },
-     "38": {
-         "chrome": "140.0.7339.240",
+     "39": {
+         "chrome": "142.0.7444.52",
