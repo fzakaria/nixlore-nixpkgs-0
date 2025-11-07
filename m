@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.14.158 -> 3.14.172
-Date: Fri, 07 Nov 2025 21:02:40 +0000
-Message-ID: <459365.merged.1762549360@nixpkgs.nixlore.dev>
-In-Reply-To: <459365@nixpkgs.nixlore.dev>
-References: <459365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 2.18.2 -> 2.19.0
+Date: Fri, 07 Nov 2025 21:03:12 +0000
+Message-ID: <459277.merged.1762549392@nixpkgs.nixlore.dev>
+In-Reply-To: <459277@nixpkgs.nixlore.dev>
+References: <459277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459277
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e189b60f9c32d7292459110283ffc72f73c93e69.
+Merged into master as d61ce61a956aaed52db1a93ae5cfc83242c744ab.
