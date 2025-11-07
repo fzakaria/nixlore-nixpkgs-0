@@ -1,19 +1,15 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove "with lib" from all Prometheus exporters
-Date: Fri, 07 Nov 2025 11:17:14 +0000
-Message-ID: <453188.r3433164124@nixpkgs.nixlore.dev>
-In-Reply-To: <453188@nixpkgs.nixlore.dev>
-References: <453188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocogitto: 6.3.0 -> 6.5.0
+Date: Fri, 07 Nov 2025 11:45:05 +0000
+Message-ID: <453240.merged.1762515905@nixpkgs.nixlore.dev>
+In-Reply-To: <453240@nixpkgs.nixlore.dev>
+References: <453240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453188#pullrequestreview-3433164124
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453240
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: DESPsyched <DESPsyched@users.noreply.github.com>
+Merged into master as f85ec4301dd50346bc14f0e9224159fc54f3b51a.
