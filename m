@@ -1,21 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/get-maintainer-pings-between: drop documentation
-Date: Fri, 07 Nov 2025 15:15:28 +0000
-Message-ID: <459475.r3434596045@nixpkgs.nixlore.dev>
-In-Reply-To: <459475@nixpkgs.nixlore.dev>
-References: <459475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frida-tools: 14.4.5 -> 14.5.0
+Date: Fri, 07 Nov 2025 15:17:35 +0000
+Message-ID: <459478.c3503140437@nixpkgs.nixlore.dev>
+In-Reply-To: <459478@nixpkgs.nixlore.dev>
+References: <459478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459475#pullrequestreview-3434596045
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459478#issuecomment-3503140437
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-TIL that there even is a README in that folder :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thx!
+Command: `nixpkgs-review pr 459478`
+Commit: `187f511f51e4b65b20fffddaf6ca3343e6fc8b13`
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- frida-tools
+- frida-tools.dist
