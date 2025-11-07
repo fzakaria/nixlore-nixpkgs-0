@@ -1,33 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ocamllabs.ocaml-platform: 1.32.4 -> 2.0.1
-Date: Fri, 07 Nov 2025 02:03:06 +0000
-Message-ID: <459333.patch.afc10ba24ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <459333@nixpkgs.nixlore.dev>
-References: <459333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.matlink-gpapi, python3Packages.gplaycli: cleanup, fix build dependency on old protoc
+Date: Fri, 07 Nov 2025 02:06:14 +0000
+Message-ID: <459332.c3500159373@nixpkgs.nixlore.dev>
+In-Reply-To: <459332@nixpkgs.nixlore.dev>
+References: <459332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459333/commits/afc10ba24ff55d5ea0c51feb0e9e7a573310b1a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459332#issuecomment-3500159373
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 25f2ec914042..c0b682a45738 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3641,8 +3641,8 @@ let
-         mktplcRef = {
-           name = "ocaml-platform";
-           publisher = "ocamllabs";
--          version = "1.32.4";
--          hash = "sha256-ySJ6SLm+L2LPGbnus/skbk4WUPJ3VMXpCMEins3F8cc=";
-+          version = "2.0.1";
-+          hash = "sha256-BFRGEH5a2kTSIZG3o0GkYPeZch5b7OBUN4+pKXSQ7SY=";
-         };
-       };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459332`
+Commit: `40aedd6f688e08db6b1265b8b93a86c4fc9ce5d5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.gplaycli
+- python312Packages.gplaycli.dist
+- python312Packages.matlink-gpapi
+- python312Packages.matlink-gpapi.dist
+- python313Packages.gplaycli
+- python313Packages.gplaycli.dist
+- python313Packages.matlink-gpapi
+- python313Packages.matlink-gpapi.dist
