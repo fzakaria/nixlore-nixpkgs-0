@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux lts 6.12: charge_control_end_threshold
-Date: Fri, 07 Nov 2025 16:26:12 +0000
-Message-ID: <459006.c3503512973@nixpkgs.nixlore.dev>
-In-Reply-To: <459006@nixpkgs.nixlore.dev>
-References: <459006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.shufflecake: use wrapped gcc compiler
+Date: Fri, 07 Nov 2025 16:46:09 +0000
+Message-ID: <458585.r3435145677@nixpkgs.nixlore.dev>
+In-Reply-To: <458585@nixpkgs.nixlore.dev>
+References: <458585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459006#issuecomment-3503512973
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458585#pullrequestreview-3435145677
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It worked in 6.16 but I dont know about 6.12.
+Approved.
 
-I don't understand: is this broken in 6.12 or not?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
