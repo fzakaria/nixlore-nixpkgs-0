@@ -1,36 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "domcyrus" <domcyrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flclash: 0.8.87 -> 0.8.90
-Date: Fri, 07 Nov 2025 01:32:48 +0000
-Message-ID: <445455.c3500086906@nixpkgs.nixlore.dev>
-In-Reply-To: <445455@nixpkgs.nixlore.dev>
-References: <445455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustnet: init at 1.2.0
+Date: Fri, 07 Nov 2025 07:18:11 +0000
+Message-ID: <445289.c3501079673@nixpkgs.nixlore.dev>
+In-Reply-To: <445289@nixpkgs.nixlore.dev>
+References: <445289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445455#issuecomment-3500086906
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445289#issuecomment-3501079673
+X-GitHub-Login: domcyrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`multipass` is failing on master too.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445455`
-Commit: `4349f1b9a90c3f37f46f27494bec4f2988b24c6e`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- multipass
-
-  :white_check_mark: 4 packages built:
-
-- flclash
-- flclash.debug
-- flclash.pubcache
-- wox
+@dvaerum Is there anything needed to be done here? I think it would be cool to also add Nix to the list of supported linux distributions :)
