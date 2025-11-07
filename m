@@ -1,26 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] opensaml-cpp: 3.0.1 -> 3.3.1, shibboleth-sp: 3.0.4.1 -> 3.5.1, adopt
-Date: Fri, 07 Nov 2025 18:13:00 +0000
-Message-ID: <458110.rc2504875811@nixpkgs.nixlore.dev>
-In-Reply-To: <458110.patch.50d40f7b820f@nixpkgs.nixlore.dev>
-References: <458110@nixpkgs.nixlore.dev> <458110.patch.50d40f7b820f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pricehist: 1.4.7 -> 1.4.14, adopt
+Date: Fri, 07 Nov 2025 18:20:05 +0000
+Message-ID: <458066.rc2504898790@nixpkgs.nixlore.dev>
+In-Reply-To: <458066.patch.155902fd845c@nixpkgs.nixlore.dev>
+References: <458066@nixpkgs.nixlore.dev> <458066.patch.155902fd845c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458110#discussion_r2504875811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458066#discussion_r2504898790
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shibboleth-sp/fix-boost-detection.patch b/pkgs/by-name/sh/shibboleth-sp/fix-boost-detection.patch
-> @@ -0,0 +1,14 @@
-> +--- a/m4/boost.m4
-> ++++ b/m4/boost.m4
-> +@@ -203,6 +203,11 @@
-> +       fi
-> +     done
-> +     done
-> ++
-> ++if test "x$boost" != x && test x"$boost_cv_inc_path" = xno ; then
+> diff --git a/pkgs/by-name/pr/pricehist/package.nix b/pkgs/by-name/pr/pricehist/package.nix
+> @@ -33,10 +33,17 @@ python3Packages.buildPythonApplication rec {
+>      pytestCheckHook
+>    ];
+>  
+> +  postPatch = ''
+> +    # remove overly restrictive version constraint, all tests complete successfully with latest lxml
+> +    substituteInPlace pyproject.toml  --replace-fail \
 
-same here
+We cannot use pythonRelaxDeps ?
