@@ -1,38 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gnome: Ordering Cycle
-Date: Fri, 07 Nov 2025 09:21:45 +0000
-Message-ID: <459304.c3501456298@nixpkgs.nixlore.dev>
-In-Reply-To: <459304@nixpkgs.nixlore.dev>
-References: <459304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.38.1 -> 1.39.0
+Date: Fri, 07 Nov 2025 09:22:38 +0000
+Message-ID: <459412.r3432484660@nixpkgs.nixlore.dev>
+In-Reply-To: <459412@nixpkgs.nixlore.dev>
+References: <459412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459304#issuecomment-3501456298
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459412#pullrequestreview-3432484660
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It starts for me in a VM so I did not look into it yet. Maybe systemd
-breaks the cycle non-deterministically? Will take a look on Saturday.
+Approved.
 
-On Fri, 7 Nov 2025, 00:44 Fabián Heredia Montiel, ***@***.***>
-wrote:
+Changes look good to me. I'm currently unable to test because a dependency (Flutter) doesn't seem to build on my Mac.
 
-> *fabianhjr* left a comment (NixOS/nixpkgs#459304)
-> <https://github.com/NixOS/nixpkgs/issues/459304#issuecomment-3499863406>
->
-> I suspect the loop might have been introduced here:
-> https://github.com/NixOS/nixpkgs/pull/440720/files#diff-83b758b1d8273403f59c2f2a6ae411f7f59f3add324cc88976c0722db587ef48
->
-> I don't think I will have time to tinker/check the ordering until sunday
-> so if anyone can/wants to work on this I would appreciate it. :3
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/459304#issuecomment-3499863406>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY4A4C4KZMHYRIPOEM333PMNNAVCNFSM6AAAAACLMLPAEGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTIOJZHA3DGNBQGY>
-> .
-> You are receiving this because you are on a team that was mentioned.Message
-> ID: ***@***.***>
->
+Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>
