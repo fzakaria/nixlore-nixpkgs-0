@@ -1,55 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ctranslate2: 4.6.0 -> 4.6.1
-Date: Fri, 07 Nov 2025 19:15:04 +0000
-Message-ID: <459541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ctranslate2: 4.6.0 -> 4.6.1
+Date: Fri, 07 Nov 2025 19:15:05 +0000
+Message-ID: <459541.patch.68fcbb0fe89a@nixpkgs.nixlore.dev>
+In-Reply-To: <459541@nixpkgs.nixlore.dev>
+References: <459541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459541/commits/68fcbb0fe89a9129a2e943089c03e76acc2cc3b4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/OpenNMT/CTranslate2/blob/v4.6.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ct/ctranslate2/package.nix                 | 4 ++--
+ pkgs/development/python-modules/ctranslate2/default.nix | 5 +++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459541
-base-commit: 26eb9049122f76d1632cf8aeec1fdf61554ec2d1
+diff --git a/pkgs/by-name/ct/ctranslate2/package.nix b/pkgs/by-name/ct/ctranslate2/package.nix
+index aaa3cbb13e27..f97a6e1e4658 100644
+--- a/pkgs/by-name/ct/ctranslate2/package.nix
++++ b/pkgs/by-name/ct/ctranslate2/package.nix
+@@ -28,14 +28,14 @@ let
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "ctranslate2";
+-  version = "4.6.0";
++  version = "4.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenNMT";
+     repo = "CTranslate2";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-EM2kunqtxo0BTIzrEomfaRsdav7sx6QEOhjDtjjSoYY=";
++    hash = "sha256-nnbBK1dIHwhq8n1mJe2wOLcDkIuScFbQwZvJ8x+knCk=";
+   };
+ 
+   # Fix CMake 4 compatibility
+diff --git a/pkgs/development/python-modules/ctranslate2/default.nix b/pkgs/development/python-modules/ctranslate2/default.nix
+index 018490ff8dac..26de059fba7b 100644
+--- a/pkgs/development/python-modules/ctranslate2/default.nix
++++ b/pkgs/development/python-modules/ctranslate2/default.nix
+@@ -27,6 +27,11 @@ buildPythonPackage rec {
+   # https://github.com/OpenNMT/CTranslate2/tree/master/python
+   sourceRoot = "${src.name}/python";
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "pybind11==" "pybind11>="
++  '';
++
+   build-system = [
+     pybind11
+     setuptools
