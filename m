@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 310.251008.0 -> 314.251030.0
-Date: Fri, 07 Nov 2025 16:33:30 +0000
-Message-ID: <459506.patch.29b874931590@nixpkgs.nixlore.dev>
-In-Reply-To: <459506@nixpkgs.nixlore.dev>
-References: <459506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pmdarima: disable broken tests
+Date: Fri, 07 Nov 2025 16:36:22 +0000
+Message-ID: <459326.rc2504494232@nixpkgs.nixlore.dev>
+In-Reply-To: <459326.rc2503313849@nixpkgs.nixlore.dev>
+References: <459326@nixpkgs.nixlore.dev> <459326.rc2503313849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459506/commits/29b874931590195f0f77d77f7da9da7530f46b49
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459326#discussion_r2504494232
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4a2defed1c54656066f31d16e3bf48999d517acc)
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+> @@ -579,7 +579,7 @@ module.exports = async ({ github, context, core, dry }) => {
+>    // We'll only boost concurrency when we're running many PRs in parallel on a schedule,
+>    // but not for single PRs. This avoids things going wild, when we accidentally make
+>    // too many API requests on treewides.
+> -  const maxConcurrent = context.eventName === 'pull_request' ? 1 : 20
+> +  const maxConcurrent = context.payload.pull_request ? 1 : 20
 
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index 868761c34c7d..b82740f556e8 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -8,11 +8,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "310.251008.0";
-+  version = "314.251030.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-HMwfSMEEP3+CWSiThiEGbCkLiKndmLyt4KIZ4fPHCxM=";
-+    hash = "sha256-xGErTMDLJOQIRxFavo8lOZUjTyUvVOD10Df4EPNF+eo=";
-   };
- 
-   extraPkgs = pkgs: [ pkgs.libsecret ];
+@jopejoe1 looks like I did something stupid with a rebase. I'm going to close this PR and figure out what I broke.
