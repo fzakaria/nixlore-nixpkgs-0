@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-10-25 -> 0-unstable-2025-11-03
-Date: Fri, 07 Nov 2025 09:06:16 +0000
-Message-ID: <458425.merged.1762506376@nixpkgs.nixlore.dev>
-In-Reply-To: <458425@nixpkgs.nixlore.dev>
-References: <458425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scip: 0.5.1 -> 0.6.1
+Date: Fri, 07 Nov 2025 09:10:08 +0000
+Message-ID: <458426.c3501410552@nixpkgs.nixlore.dev>
+In-Reply-To: <458426@nixpkgs.nixlore.dev>
+References: <458426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458425
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458426#issuecomment-3501410552
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc8f3848a04fa83e8de1f26f09fd4006143c0429.
+Hi,
+
+Im close this PR because another PR have been made before my PR.
+Superseded by : https://github.com/NixOS/nixpkgs/pull/448358
+
+Best Regards
