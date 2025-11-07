@@ -1,13 +1,13 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-11-04 -> 0-unstable-2025-11-06
-Date: Fri, 07 Nov 2025 03:48:18 +0000
-Message-ID: <459349.c3500559584@nixpkgs.nixlore.dev>
-In-Reply-To: <459349@nixpkgs.nixlore.dev>
-References: <459349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geographiclib: 2.6 -> 2.7
+Date: Fri, 07 Nov 2025 03:48:29 +0000
+Message-ID: <459329.c3500559931@nixpkgs.nixlore.dev>
+In-Reply-To: <459329@nixpkgs.nixlore.dev>
+References: <459329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459349#issuecomment-3500559584
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459329#issuecomment-3500559931
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,40 +16,72 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 459349`
-Commit: [`4bc74b146354ff989108c15de00bfcfd40321340`](https://github.com/NixOS/nixpkgs/commit/4bc74b146354ff989108c15de00bfcfd40321340) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4bc74b146354ff989108c15de00bfcfd40321340..pull/459349/head))
-Merge: [`87e3f3d00a87103737274c83c836856da16480d3`](https://github.com/NixOS/nixpkgs/commit/87e3f3d00a87103737274c83c836856da16480d3)
+Command: `nixpkgs-review pr 459329`
+Commit: [`c1ef5db4a36de5268dd95d7bc7d296bed85452aa`](https://github.com/NixOS/nixpkgs/commit/c1ef5db4a36de5268dd95d7bc7d296bed85452aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1ef5db4a36de5268dd95d7bc7d296bed85452aa..pull/459329/head))
+Merge: [`618a410b5e1e62e2143c8ec991b565ca6efe7f05`](https://github.com/NixOS/nixpkgs/commit/618a410b5e1e62e2143c8ec991b565ca6efe7f05)
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19157323239
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19157390657
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :x: 1 package failed to build:
 
-- models-dev
-- opencode
+- supercell-wx
+
+  :white_check_mark: 3 packages built:
+
+- geographiclib
+- geographiclib.dev
+- geographiclib.doc
+
+---
+
+Error logs: `x86_64-linux`
+
+supercell-wx
+<pre>  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+Call Stack (most recent call first):
+  external/CMakeLists.txt:25 (include)
+
+-- Generating done (0.6s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_POLICY_DEFAULT_CMP0025
+    FETCHCONTENT_SOURCE_DIR_TRACY
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.</pre>
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- models-dev
-- opencode
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- models-dev
-- opencode
+- geographiclib
+- geographiclib.dev
+- geographiclib.doc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- models-dev
-- opencode
+- geographiclib
+- geographiclib.dev
+- geographiclib.doc
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- geographiclib
+- geographiclib.dev
+- geographiclib.doc
