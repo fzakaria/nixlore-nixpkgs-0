@@ -1,42 +1,38 @@
-From: "ToxicPine" <ToxicPine@users.noreply.github.com>
+From: "Arbion Halili" <99731180+ToxicPine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrazer: 3.10.3 -> 3.11.0
-Date: Fri, 07 Nov 2025 18:07:05 +0000
-Message-ID: <459526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrazer: 3.10.3 -> 3.11.0
+Date: Fri, 07 Nov 2025 18:07:06 +0000
+Message-ID: <459526.patch.7234331a0dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <459526@nixpkgs.nixlore.dev>
+References: <459526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459526/commits/7234331a0dfd3ee36db75cb49af65ccc3b2b226e
 X-GitHub-Login: ToxicPine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates OpenRazer to 3.11.0.
-This release adds support for several new Razer devices and includes multiple bug fixes and internal improvements.
-
-* **New Device Support:**
-  * Razer Blade 14/16/18 (2025)
-  * Razer Pro Click V2 / V2 Vertical Edition
-  * Razer Firefly V2 Pro
-  * Razer Tomahawk ATX
-  * Razer Huntsman V3 Pro TKL
-  * Razer Basilisk V3 Pro 35K Phantom Green Edition
-  * Razer DeathAdder V4 Pro (wired & wireless)
-  * Razer BlackWidow V4 Mini HyperSpeed
-* **Fixes & Improvements:**
-  * `razerkbd`: handle 48-byte raw events, fix Ornata V3 Tenkeyless keymap
-  * `razermouse`: fix compile warning with `W=2`
-  * `daemon`: introduce `DRIVER_MODE`, fix mypy issues, and clean up inheritance
-  * enable driver mode for Basilisk V3 X HyperSpeed
-  * fix media keys for DeathStalker V2 Pro
-  * remove redundant transaction ID defaults
-
-Upstream Changelog: [https://github.com/openrazer/openrazer/releases/tag/v3.11.0](https://github.com/openrazer/openrazer/releases/tag/v3.11.0)
-
-* Built on platform:
-  * [x] x86_64-linux
-* Tested, as applicable:
-  * [x] basic functionality tested (`razer-daemon`, device detection)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/459526
-base-commit: 70998ee012b1c8d0416bea19c6b52d8bf46e0eae
+ pkgs/development/python-modules/openrazer/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openrazer/common.nix b/pkgs/development/python-modules/openrazer/common.nix
+index d9dd55c2c528..c202ca374613 100644
+--- a/pkgs/development/python-modules/openrazer/common.nix
++++ b/pkgs/development/python-modules/openrazer/common.nix
+@@ -1,13 +1,13 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "3.10.3";
++  version = "3.11.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "openrazer";
+     repo = "openrazer";
+     tag = "v${version}";
+-    hash = "sha256-M5g3Rn9WuyudhWQfDooopjexEgGVB0rzfJsPg+dqwn4=";
++    hash = "sha256-pk3nghd16jhdf7zokwMzBGwGtBU7ta4nSHsOoGxjD4w=";
+   };
+ 
+   meta = {
