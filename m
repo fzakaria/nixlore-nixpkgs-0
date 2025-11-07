@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bingo: 0.9.0 -> 0.10.0
-Date: Fri, 07 Nov 2025 20:55:16 +0000
-Message-ID: <459567.patch.a92e34b12b2c@nixpkgs.nixlore.dev>
-In-Reply-To: <459567@nixpkgs.nixlore.dev>
-References: <459567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yadb: init at 0.3.4
+Date: Fri, 07 Nov 2025 21:01:51 +0000
+Message-ID: <459568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459567/commits/a92e34b12b2cb03c68f32c583501fb0a106506de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459568
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bingo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[YADB](https://github.com/izya4ka/yadb) is a directory brute-forcing tool written in Rust, inspired by gobuster. It provides both CLI and TUI interfaces for web directory discovery.
 
-diff --git a/pkgs/by-name/bi/bingo/package.nix b/pkgs/by-name/bi/bingo/package.nix
-index 91fb2c200f5f..0ddf9cae4d8e 100644
---- a/pkgs/by-name/bi/bingo/package.nix
-+++ b/pkgs/by-name/bi/bingo/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bingo";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "bwplotka";
-     repo = "bingo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bzh6P+J8EoewjOofwWXMgtSXAhESetD3y9EiqLNOT54=";
-+    hash = "sha256-8rkKYX1LlDLR2NK59YyH15KyP0HQsbwN/K1uKXg1nq8=";
-   };
- 
--  vendorHash = "sha256-cDeeRkTwuwEKNTqK/6ZEKANrjTIUTeR3o5oClkJQ4AE=";
-+  vendorHash = "sha256-7Si2TyH9RKnD5+TvcLSbgZ95ZyEvs7BfadIsnxuEY1U=";
- 
-   postPatch = ''
-     rm get_e2e_test.go get_e2e_utils_test.go
+https://github.com/user-attachments/assets/f1fd7a50-4aa0-4c4a-a438-a22dd5b5be23
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459568
+base-commit: e189b60f9c32d7292459110283ffc72f73c93e69
