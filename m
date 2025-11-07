@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/p2pool: init module
-Date: Thu, 06 Nov 2025 15:59:50 +0000
-Message-ID: <427723.rc2499633970@nixpkgs.nixlore.dev>
-In-Reply-To: <427723.patch.9a0604e2c4c2@nixpkgs.nixlore.dev>
-References: <427723@nixpkgs.nixlore.dev> <427723.patch.9a0604e2c4c2@nixpkgs.nixlore.dev>
+Date: Fri, 07 Nov 2025 08:44:29 +0000
+Message-ID: <427723.rc2502164521@nixpkgs.nixlore.dev>
+In-Reply-To: <427723.rc2499633970@nixpkgs.nixlore.dev>
+References: <427723@nixpkgs.nixlore.dev> <427723.rc2499633970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2499633970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2502164521
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      + "${lib.optionalString (cfg.walletAddress != "") " \\\n--wallet ${cfg.walletAddress}"}"
 > +      + lib.optionalString (cfg.extraArgs != [ ]) (lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
 
-Can we utilize utils.escapeSystemdExecArgs here?
+@SuperSandro2000 The escapeSystemdExecArgs function replaces `$` with `$$` which negates the utility of the `environmentFile` option. Is there a different way I should be handling the Environment Substitution?
