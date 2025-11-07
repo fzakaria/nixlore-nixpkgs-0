@@ -1,36 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxgw-neoxihei: 1.226 -> 1.227
-Date: Fri, 07 Nov 2025 07:47:14 +0000
-Message-ID: <459396.patch.a673976393f9@nixpkgs.nixlore.dev>
-In-Reply-To: <459396@nixpkgs.nixlore.dev>
-References: <459396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octoprint: 1.11.3 -> 1.11.4
+Date: Fri, 07 Nov 2025 07:49:51 +0000
+Message-ID: <459331.c3501154165@nixpkgs.nixlore.dev>
+In-Reply-To: <459331@nixpkgs.nixlore.dev>
+References: <459331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459396/commits/a673976393f99dd7d21e5ea6a5b099eaa143be0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459331#issuecomment-3501154165
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxgw-neoxihei/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lx/lxgw-neoxihei/package.nix b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-index 65a60ef0dc19..8a261b6c1ab5 100644
---- a/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-+++ b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "lxgw-neoxihei";
--  version = "1.226";
-+  version = "1.227";
- 
-   src = fetchurl {
-     url = "https://github.com/lxgw/LxgwNeoXiHei/releases/download/v${version}/LXGWNeoXiHei.ttf";
--    hash = "sha256-rKhEnNbqQRlTepZTPM9Naau74YWRU4K22jrHYTOXKOE=";
-+    hash = "sha256-7EJlMgY++YrUQ9BKZLOft1isc8EHuOLVoORMLMPngTI=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459331`
+Commit: `4418aa67d3d4625d72aaf5d0713dad34f77ffbd6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- octoprint
+- octoprint.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- octoprint
+- octoprint.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- octoprint
+- octoprint.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- octoprint
+- octoprint.dist
