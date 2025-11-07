@@ -1,17 +1,54 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.click: fix SystemExit(1) when using click.File's stdin support
-Date: Fri, 07 Nov 2025 22:42:16 +0000
-Message-ID: <459528.r3436748382@nixpkgs.nixlore.dev>
-In-Reply-To: <459528@nixpkgs.nixlore.dev>
-References: <459528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.2 -> 2.32.3
+Date: Fri, 07 Nov 2025 22:42:40 +0000
+Message-ID: <459549.c3505273692@nixpkgs.nixlore.dev>
+In-Reply-To: <459549@nixpkgs.nixlore.dev>
+References: <459549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459528#pullrequestreview-3436748382
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459549#issuecomment-3505273692
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459549`
+Commit: `c11cdba7200e64f458f95b2080409cd0c15fee54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- colmena
+- hydra
+- hydra.doc
+- nix-eval-jobs
+- nix-eval-jobs.dev
+- nix-fast-build
+- nix-fast-build.dist
+- nixVersions.latest (nixVersions.nix_2_32)
+- nixVersions.latest.dev (nixVersions.nix_2_32.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_32.doc)
+- nixVersions.latest.man (nixVersions.nix_2_32.man)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- colmena
+- hydra
+- hydra.doc
+- nix-eval-jobs
+- nix-eval-jobs.dev
+- nix-fast-build
+- nix-fast-build.dist
+- nixVersions.latest (nixVersions.nix_2_32)
+- nixVersions.latest.dev (nixVersions.nix_2_32.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_32.doc)
+- nixVersions.latest.man (nixVersions.nix_2_32.man)
