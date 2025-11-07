@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tornado: 6.5.1 -> 6.5.2
-Date: Fri, 07 Nov 2025 18:37:20 +0000
-Message-ID: <459387.closed.1762540640@nixpkgs.nixlore.dev>
+Date: Fri, 07 Nov 2025 18:37:22 +0000
+Message-ID: <459387.reopened.1762540642@nixpkgs.nixlore.dev>
 In-Reply-To: <459387@nixpkgs.nixlore.dev>
 References: <459387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
