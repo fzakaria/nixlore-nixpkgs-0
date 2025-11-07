@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprland: 0.51.1 -> 0.52.0
-Date: Fri, 07 Nov 2025 20:30:34 +0000
-Message-ID: <459517.c3504796817@nixpkgs.nixlore.dev>
-In-Reply-To: <459517@nixpkgs.nixlore.dev>
-References: <459517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: 3.1.2 -> 3.1.3
+Date: Fri, 07 Nov 2025 20:33:52 +0000
+Message-ID: <459255.r3436251329@nixpkgs.nixlore.dev>
+In-Reply-To: <459255@nixpkgs.nixlore.dev>
+References: <459255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459517#issuecomment-3504796817
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459255#pullrequestreview-3436251329
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be good to go now.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
