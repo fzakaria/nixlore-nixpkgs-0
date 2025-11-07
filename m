@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxgw-neoxihei: 1.226 -> 1.227
-Date: Fri, 07 Nov 2025 08:38:25 +0000
-Message-ID: <459396.merged.1762504705@nixpkgs.nixlore.dev>
-In-Reply-To: <459396@nixpkgs.nixlore.dev>
-References: <459396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: add meta.knownVulnerabilities
+Date: Fri, 07 Nov 2025 08:38:31 +0000
+Message-ID: <459173.closed.1762504711@nixpkgs.nixlore.dev>
+In-Reply-To: <459173@nixpkgs.nixlore.dev>
+References: <459173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459396
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459173
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23fb65779ab2fe5eb74388259e4e9b8e032b2459.
+Closed without merging.
