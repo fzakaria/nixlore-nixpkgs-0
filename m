@@ -1,21 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tornado: 6.5.1 -> 6.5.2
-Date: Fri, 07 Nov 2025 18:35:52 +0000
-Message-ID: <459387.c3504177061@nixpkgs.nixlore.dev>
-In-Reply-To: <459387@nixpkgs.nixlore.dev>
-References: <459387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brotli: 1.1.0 -> 1.2.0
+Date: Fri, 07 Nov 2025 18:36:47 +0000
+Message-ID: <459358.rc2504955448@nixpkgs.nixlore.dev>
+In-Reply-To: <459358.rc2501622286@nixpkgs.nixlore.dev>
+References: <459358@nixpkgs.nixlore.dev> <459358.rc2501622286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459387#issuecomment-3504177061
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459358#discussion_r2504955448
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Rebuild: linux 7378, darwin 5127
-> 
-> I'm again cautious about throwing away too many builds in the progressing `staging-next`. If targeting `staging`, it wouldn't matter, but that would mean this update getting to master about two weeks later than via `staging-next` currently.
-> 
-> I expect the delay would be just fine in this case, given that Hydra (and hopefully most users) don't encounter the issue?
+> diff --git a/pkgs/development/python-modules/brotli/default.nix b/pkgs/development/python-modules/brotli/default.nix
+> @@ -1,38 +1,41 @@
+> [...]
+>    pyproject = true;
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "google";
+> -    repo = "brotli";
+> -    tag = "v${version}";
+> -    hash = "sha256-U1vAupUthD5W0xvlOKdgm9MAVLqsVyZUaFdeLsDAbDM=";
+> -    # .gitattributes is not correct or GitHub does not parse it correct and the archive is missing the test data
 
-I don't mind rebasing onto `staging` instead.
+Probably via curl
