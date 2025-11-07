@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ax99100: 1.8.0 -> 2.3.0
-Date: Fri, 07 Nov 2025 18:10:57 +0000
-Message-ID: <459500.rc2504869707@nixpkgs.nixlore.dev>
-In-Reply-To: <459500.patch.2c79712b3633@nixpkgs.nixlore.dev>
-References: <459500@nixpkgs.nixlore.dev> <459500.patch.2c79712b3633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-metal: fix build with cmake4
+Date: Fri, 07 Nov 2025 18:12:03 +0000
+Message-ID: <459391.merged.1762539123@nixpkgs.nixlore.dev>
+In-Reply-To: <459391@nixpkgs.nixlore.dev>
+References: <459391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459500#discussion_r2504869707
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459391
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ax99100/default.nix b/pkgs/os-specific/linux/ax99100/default.nix
-> @@ -60,6 +38,8 @@ stdenv.mkDerivation {
->      platforms = lib.platforms.linux;
->  
->      # Older Linux versions need more patches to work.
-> -    broken = lib.versionOlder kernel.version "5.4.0";
-> +    # Newer Linux versions switched from a ring buffer to fifo for serial,
-> +    # which would require a lot of patching: see Linux commit 1788cf6a91d9fa9aa61fc2917afe192c23d67f6a.
-
-```suggestion
-    # which would require a lot of patching: see Linux commit https://github.com/torvalds/linux/commit/1788cf6a91d9fa9aa61fc2917afe192c23d67f6a
-```
+Merged into master as e00ccdb2d503e4800fbdb4f82f31f66c28523dae.
