@@ -1,22 +1,28 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] check-meta: init packageType
-Date: Fri, 07 Nov 2025 19:42:30 +0000
-Message-ID: <459543.rc2505207322@nixpkgs.nixlore.dev>
-In-Reply-To: <459543.rc2505178986@nixpkgs.nixlore.dev>
-References: <459543@nixpkgs.nixlore.dev> <459543.rc2505178986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.4.6 -> 6.4.7
+Date: Fri, 07 Nov 2025 19:45:02 +0000
+Message-ID: <459545.c3504580723@nixpkgs.nixlore.dev>
+In-Reply-To: <459545@nixpkgs.nixlore.dev>
+References: <459545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2505207322
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459545#issuecomment-3504580723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -439,6 +441,8 @@ let
->        isIbusEngine = bool;
->        isGutenprint = bool;
->  
-> +      type = listOf (enum (attrNames packageTypes));
+@TerryGarcia wants to merge this PR.
 
-Oops, I overlooked `listOf` and mistook it for just `enum`, carry on.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: TerryGarcia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TerryGarcia is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
