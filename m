@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "k4smiley" <k4smiley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkuPackages: do not define meta.{description,homepage} to empty strings
-Date: Fri, 07 Nov 2025 07:08:24 +0000
-Message-ID: <458597.merged.1762499304@nixpkgs.nixlore.dev>
-In-Reply-To: <458597@nixpkgs.nixlore.dev>
-References: <458597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] defaultbrowser: unstable-2020-07-23 -> 1.1-unstable-2024-09-04
+Date: Fri, 07 Nov 2025 07:09:52 +0000
+Message-ID: <459051.c3501047881@nixpkgs.nixlore.dev>
+In-Reply-To: <459051@nixpkgs.nixlore.dev>
+References: <459051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458597
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459051#issuecomment-3501047881
+X-GitHub-Login: k4smiley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 789031a2f23d28f695e61fd129ffd5c2d5bdf3e6.
+Done!
