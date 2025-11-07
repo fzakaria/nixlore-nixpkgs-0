@@ -1,15 +1,16 @@
-From: "jervw" <jervw@users.noreply.github.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpls: 0.15.4 -> 0.16.0
-Date: Fri, 07 Nov 2025 16:27:44 +0000
-Message-ID: <459501.c3503520872@nixpkgs.nixlore.dev>
-In-Reply-To: <459501@nixpkgs.nixlore.dev>
-References: <459501@nixpkgs.nixlore.dev>
+Subject: Re: Immich: Problems with machine-learning
+Date: Fri, 07 Nov 2025 16:28:27 +0000
+Message-ID: <459159.c3503524541@nixpkgs.nixlore.dev>
+In-Reply-To: <459159@nixpkgs.nixlore.dev>
+References: <459159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459501#issuecomment-3503520872
-X-GitHub-Login: jervw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459159#issuecomment-3503524541
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Okay, I tested it with another model (ViT-L-16-SigLIP2-384__webli) and it is working fine. Maybe the previous model was not completly downloaded or damaged. Anyway, it works now as intendent and the issue with Matplotlib is upstream (I added the env var and the warning is gone).
+Actually my server applies the smart search job. When this is done, I will try face recognisation again.
