@@ -1,69 +1,81 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.jedi-language-server: 0.45.1 -> 0.46.0
-Date: Fri, 07 Nov 2025 02:35:55 +0000
-Message-ID: <459340.patch.32836b97f594@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.ufmt: 2.8.0 -> 2.9.0
+Date: Fri, 07 Nov 2025 02:35:56 +0000
+Message-ID: <459340.patch.94f72323f416@nixpkgs.nixlore.dev>
 In-Reply-To: <459340@nixpkgs.nixlore.dev>
 References: <459340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459340/commits/32836b97f5947950f8d4db06f40150f6d18d2b16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459340/commits/94f72323f416445ca2fa47651d30d0c33a57ab3a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pappasam/jedi-language-server/compare/v0.45.1...v0.46.0
+Diff: https://github.com/omnilib/ufmt/compare/v2.8.0...v2.9.0
 
-Changelog: https://github.com/pappasam/jedi-language-server/blob/v0.46.0/CHANGELOG.md
+Changelog: https://github.com/omnilib/ufmt/blob/2.9.0/CHANGELOG.md
 ---
- .../jedi-language-server/default.nix             | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../python-modules/ufmt/default.nix           | 20 ++++---------------
+ 1 file changed, 4 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jedi-language-server/default.nix b/pkgs/development/python-modules/jedi-language-server/default.nix
-index 39156bb4aaf4..9d468fcd8cc0 100644
---- a/pkgs/development/python-modules/jedi-language-server/default.nix
-+++ b/pkgs/development/python-modules/jedi-language-server/default.nix
-@@ -11,9 +11,9 @@
-   # dependencies
-   docstring-to-markdown,
-   jedi,
--  lsprotocol,
--  pydantic,
+diff --git a/pkgs/development/python-modules/ufmt/default.nix b/pkgs/development/python-modules/ufmt/default.nix
+index 7537b44f8d60..8215f457ab54 100644
+--- a/pkgs/development/python-modules/ufmt/default.nix
++++ b/pkgs/development/python-modules/ufmt/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+ 
+   # build-system
+   flit-core,
+@@ -18,7 +17,7 @@
+   usort,
+ 
+   # optional-dependencies
 -  pygls,
-+  lsprotocol_2025,
-+  cattrs,
 +  pygls_2,
+   ruff-api,
  
    # tests
-   pytestCheckHook,
-@@ -23,7 +23,7 @@
+@@ -28,27 +27,16 @@
  
  buildPythonPackage rec {
-   pname = "jedi-language-server";
--  version = "0.45.1";
-+  version = "0.46.0";
+   pname = "ufmt";
+-  version = "2.8.0";
++  version = "2.9.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "pappasam";
-     repo = "jedi-language-server";
+   src = fetchFromGitHub {
+     owner = "omnilib";
+     repo = "ufmt";
      tag = "v${version}";
--    hash = "sha256-uO7+ui9FEeMF4sC/jI91px5wEWecvfJApogFMfwpPEs=";
-+    hash = "sha256-8B/FYktdWtZvB8Us6zQ3gvx1MxJTzP2xyj1VhnM+Viw=";
+-    hash = "sha256-oEvvXUju7qne3pCwnrckplMs0kBJavB669qieXJZPKw=";
++    hash = "sha256-/5sfawsBmsStCCdu4lIq2iL0zywrWAN+qW/t3h2UIu0=";
    };
  
-   build-system = [
-@@ -42,9 +42,9 @@ buildPythonPackage rec {
+-  patches = [
+-    # Fix click 8.2.x incompatibility
+-    # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
+-    # https://github.com/omnilib/ufmt/pull/260
+-    (fetchpatch2 {
+-      name = "fix-click-incompatibility.patch";
+-      url = "https://github.com/omnilib/ufmt/pull/260/commits/7980d7cd0a29fbd287e10d939248ef7c9d38a660.patch";
+-      hash = "sha256-97/jQVGCC+PXk8uxyF/M7XlLuVqJ5SgQZd/MXkaiO70=";
+-    })
+-  ];
+-
+   build-system = [ flit-core ];
+ 
    dependencies = [
-     docstring-to-markdown
-     jedi
--    lsprotocol
--    pydantic
--    pygls
-+    lsprotocol_2025
-+    cattrs
-+    pygls_2
+@@ -63,7 +51,7 @@ buildPythonPackage rec {
    ];
  
-   nativeCheckInputs = [
+   optional-dependencies = {
+-    lsp = [ pygls ];
++    lsp = [ pygls_2 ];
+     ruff = [ ruff-api ];
+   };
+ 
