@@ -1,65 +1,38 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "oskarwires" <oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis-ltr: 3.40.11 -> 3.40.12
-Date: Fri, 07 Nov 2025 22:55:07 +0000
-Message-ID: <459606.patch.685d1e79f7e2@nixpkgs.nixlore.dev>
-In-Reply-To: <459606@nixpkgs.nixlore.dev>
-References: <459606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cocotbext-axi: 0.1.26
+Date: Fri, 07 Nov 2025 22:55:29 +0000
+Message-ID: <459598.c3505292907@nixpkgs.nixlore.dev>
+In-Reply-To: <459598@nixpkgs.nixlore.dev>
+References: <459598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459606/commits/685d1e79f7e2c79c140a4ca6443b7c792bb65b5c
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459598#issuecomment-3505292907
+X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped-ltr.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index 0e7ebfe59e9a..5586d18fa4b7 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -22,7 +22,6 @@
-   gsl,
-   hdf5,
-   libpq,
--  libspatialindex,
-   libspatialite,
-   libzip,
-   netcdf,
-@@ -82,14 +81,14 @@ let
-   ];
- in
- mkDerivation rec {
--  version = "3.40.11";
-+  version = "3.40.12";
-   pname = "qgis-ltr-unwrapped";
- 
-   src = fetchFromGitHub {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-HjdOLG/x8qXTDlMKW6+jBuwi+36rBkBFM1OCe3BcjWY=";
-+    hash = "sha256-QsAiE3HC71lGsdUKW9QZ5gCLCRsOCCM2IR3MKJlJ0vk=";
-   };
- 
-   passthru = {
-@@ -116,7 +115,6 @@ mkDerivation rec {
-     gsl
-     hdf5
-     libpq
--    libspatialindex
-     libspatialite
-     libzip
-     netcdf
-@@ -163,6 +161,9 @@ mkDerivation rec {
-     # Remove for QGIS 3.42
-     "-DCMAKE_POLICY_DEFAULT_CMP0175=OLD"
-     "-DCMAKE_POLICY_DEFAULT_CMP0177=OLD"
-+
-+    # See https://github.com/libspatialindex/libspatialindex/issues/276
-+    "-DWITH_INTERNAL_SPATIALINDEX=True"
-   ]
-   ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
-   ++ lib.optional withServer [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459598`
+Commit: `7bba1e53378d7d3af7954688df429fc9e4ba716c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.cocotb
+- python312Packages.cocotb-bus
+- python312Packages.cocotb-bus.dist
+- python312Packages.cocotb.dist
+- python312Packages.cocotbext-axi
+- python312Packages.cocotbext-axi.dist
+- python313Packages.cocotb
+- python313Packages.cocotb-bus
+- python313Packages.cocotb-bus.dist
+- python313Packages.cocotb.dist
+- python313Packages.cocotbext-axi
+- python313Packages.cocotbext-axi.dist
