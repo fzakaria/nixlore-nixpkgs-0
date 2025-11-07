@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: 0-unstable-2025-11-04 -> 0-unstable-2025-11-07
-Date: Fri, 07 Nov 2025 15:26:57 +0000
-Message-ID: <459491.patch.bab71f1e3f34@nixpkgs.nixlore.dev>
-In-Reply-To: <459491@nixpkgs.nixlore.dev>
-References: <459491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glitter: cleanup
+Date: Fri, 07 Nov 2025 15:31:58 +0000
+Message-ID: <459490.c3503216847@nixpkgs.nixlore.dev>
+In-Reply-To: <459490@nixpkgs.nixlore.dev>
+References: <459490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459491/commits/bab71f1e3f3492ada972319a2395150a802dd84e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459490#issuecomment-3503216847
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/models-dev/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index f7baee7d47eb..14562b396bfd 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -8,12 +8,12 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "models-dev";
--  version = "0-unstable-2025-11-04";
-+  version = "0-unstable-2025-11-07";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "models.dev";
--    rev = "234ba091f2d37ea925e4e38fecd7b3ed661b52a9";
--    hash = "sha256-7djp/VoAWK29tcwD9mDPCTZiGeJKB8puOnlbEMgOqKQ=";
-+    rev = "d563290c51a98c8c5a6329e419a9181572f82894";
-+    hash = "sha256-FOz5vRasFmd6WwJvOWRL2LnUZh7j/H8HCWSqex2YRto=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459490`
+Commit: [`4a152c8c0fa477d22a911841b4ccc1b4a0d6cab8`](https://github.com/NixOS/nixpkgs/commit/4a152c8c0fa477d22a911841b4ccc1b4a0d6cab8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a152c8c0fa477d22a911841b4ccc1b4a0d6cab8..pull/459490/head))
+Merge: [`3adfde23ecf188d70a7587d6e69dd9660f0704af`](https://github.com/NixOS/nixpkgs/commit/3adfde23ecf188d70a7587d6e69dd9660f0704af)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/19172837494
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
