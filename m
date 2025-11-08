@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cue: 0.14.2 -> 0.15.0
-Date: Sat, 08 Nov 2025 00:41:06 +0000
-Message-ID: <459167.c3505490417@nixpkgs.nixlore.dev>
-In-Reply-To: <459167@nixpkgs.nixlore.dev>
-References: <459167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 144.0b9 -> 145.0b9
+Date: Sat, 08 Nov 2025 00:45:53 +0000
+Message-ID: <459417.c3505502334@nixpkgs.nixlore.dev>
+In-Reply-To: <459417@nixpkgs.nixlore.dev>
+References: <459417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459167#issuecomment-3505490417
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459417#issuecomment-3505502334
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@jopejoe1 apple SDK 26 is backported to the branch now. I think we should revert the patch-out to the original version from master.
