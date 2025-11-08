@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doctest: fix static build
-Date: Sat, 08 Nov 2025 08:11:01 +0000
-Message-ID: <455309.rc2506395231@nixpkgs.nixlore.dev>
-In-Reply-To: <455309.patch.7b4aed5b3948@nixpkgs.nixlore.dev>
-References: <455309@nixpkgs.nixlore.dev> <455309.patch.7b4aed5b3948@nixpkgs.nixlore.dev>
+Date: Sat, 08 Nov 2025 08:30:13 +0000
+Message-ID: <455309.rc2506422361@nixpkgs.nixlore.dev>
+In-Reply-To: <455309.rc2506395231@nixpkgs.nixlore.dev>
+References: <455309@nixpkgs.nixlore.dev> <455309.rc2506395231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455309#discussion_r2506395231
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455309#discussion_r2506422361
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,12 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 >    doCheck = true;
 
-```suggestion
-  cmakeFlags = [
-    (lib.cmakeBool "DOCTEST_WITH_TESTS" finalAttrs.finalPackage.doCheck)
-  ];
-
-  doCheck = !stdenv.hostPlatform.isStatic;
-```
-
-Like this?
+In staging, as doctest is a mass rebuild.
