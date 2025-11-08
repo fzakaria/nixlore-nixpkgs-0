@@ -1,35 +1,59 @@
 From: "Serhii Khoma" <sergey@nordicresults.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] agevault: add srghma as maintainer
-Date: Sat, 08 Nov 2025 13:38:31 +0000
-Message-ID: <459756.patch.975f1bcd390b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] agevault: init at 1.1.1
+Date: Sat, 08 Nov 2025 13:38:32 +0000
+Message-ID: <459756.patch.8ef90395ab64@nixpkgs.nixlore.dev>
 In-Reply-To: <459756@nixpkgs.nixlore.dev>
 References: <459756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459756/commits/975f1bcd390b4cb55c3d0615952e9cae9922f880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459756/commits/8ef90395ab6497a682b4440d4d9f28e81d678b85
 X-GitHub-Login: srghma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ag/agevault/package.nix | 34 ++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ag/agevault/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 535ef1d43934..6b7196c59871 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24676,6 +24676,12 @@
-     githubId = 20484159;
-     keys = [ { fingerprint = "F246 425A 7650 6F37 0552  BA8D DEA9 C405 09D9 65F5"; } ];
-   };
-+  srghma = {
-+    email = "srghma@gmail.com";
-+    github = "srghma";
-+    githubId = 219769217;
-+    name = "Serhii Khoma";
+diff --git a/pkgs/by-name/ag/agevault/package.nix b/pkgs/by-name/ag/agevault/package.nix
+new file mode 100644
+index 000000000000..7cb530efda85
+--- /dev/null
++++ b/pkgs/by-name/ag/agevault/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "agevault";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "ndavd";
++    repo = "agevault";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-f7t/hzBfZi3OJtYPM4n5bDhm+LcceinDUZIpVsSSl/s=";
 +  };
-   srgom = {
-     github = "SRGOM";
-     githubId = 8103619;
++
++  vendorHash = "sha256-jiSYg4+RLzezW1D1kWxmNoEn0rlbXRzU3BsK16aP0tw=";
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  meta = {
++    homepage = "https://github.com/ndavd/agevault";
++    changelog = "https://github.com/ndavd/agevault/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ srghma ];
++    mainProgram = "agevault";
++    description = "Directory encryption tool using age file encryption";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++  };
++})
