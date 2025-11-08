@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] spandsp: backport additional memory safety fix
-Date: Sat, 08 Nov 2025 08:43:40 +0000
-Message-ID: <459116.c3506178137@nixpkgs.nixlore.dev>
-In-Reply-To: <459116@nixpkgs.nixlore.dev>
-References: <459116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jen: cleanup
+Date: Sat, 08 Nov 2025 09:25:37 +0000
+Message-ID: <459489.merged.1762593937@nixpkgs.nixlore.dev>
+In-Reply-To: <459489@nixpkgs.nixlore.dev>
+References: <459489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459116#issuecomment-3506178137
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459489
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I pushed that low-rebuild variant to `staging-next` and the proper one to `staging`.  It's easier than investigating details about the rebuild amount.
+Merged into master as 8bbaa383218a62872f9ddf9945222c830e49d178.
