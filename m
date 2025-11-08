@@ -1,40 +1,45 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] znc: add missing licenses
-Date: Sat, 08 Nov 2025 19:55:47 +0000
-Message-ID: <459856.patch.a1dc80ac3bbb@nixpkgs.nixlore.dev>
-In-Reply-To: <459856@nixpkgs.nixlore.dev>
-References: <459856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meetingbar: init at 4.11.6
+Date: Sat, 08 Nov 2025 19:55:51 +0000
+Message-ID: <459854.c3506837726@nixpkgs.nixlore.dev>
+In-Reply-To: <459854@nixpkgs.nixlore.dev>
+References: <459854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459856/commits/a1dc80ac3bbb7c543d2f7ebffd55c6eec715f779
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459854#issuecomment-3506837726
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/znc/modules.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/znc/modules.nix b/pkgs/applications/networking/znc/modules.nix
-index 627b1f96ae5e..f89382bcc288 100644
---- a/pkgs/applications/networking/znc/modules.nix
-+++ b/pkgs/applications/networking/znc/modules.nix
-@@ -138,6 +138,8 @@ in
-       description = "ZNC FiSH module";
-       homepage = "https://github.com/oilslump/znc-fish";
-       maintainers = [ ];
-+      # has no license
-+      license = lib.licenses.unfree;
-     };
-   };
- 
-@@ -215,6 +217,8 @@ in
-     meta = {
-       description = "ZNC privmsg module";
-       homepage = "https://github.com/kylef/znc-contrib";
-+      # has no license
-+      license = lib.licenses.unfree;
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459854`
+Commit: [`f7786647e0eb808b3114fac7a165459876b0bc9f`](https://github.com/NixOS/nixpkgs/commit/f7786647e0eb808b3114fac7a165459876b0bc9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7786647e0eb808b3114fac7a165459876b0bc9f..pull/459854/head))
+Merge: [`c7c621d7018999ea5c0e03486fd3b560d446ab58`](https://github.com/NixOS/nixpkgs/commit/c7c621d7018999ea5c0e03486fd3b560d446ab58)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19197778979
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- meetingbar
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- meetingbar
