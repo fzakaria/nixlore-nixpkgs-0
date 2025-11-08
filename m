@@ -1,53 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] assorted UI applications: add man output
-Date: Sat, 08 Nov 2025 22:27:41 +0000
-Message-ID: <459885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gimp: add man output
+Date: Sat, 08 Nov 2025 22:27:42 +0000
+Message-ID: <459885.patch.cb435e16c0b1@nixpkgs.nixlore.dev>
+In-Reply-To: <459885@nixpkgs.nixlore.dev>
+References: <459885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459885/commits/cb435e16c0b11c084ab4c6cf25359d258a9e817d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/graphics/gimp/2.0/default.nix | 1 +
+ pkgs/applications/graphics/gimp/default.nix     | 1 +
+ pkgs/applications/graphics/gimp/wrapper.nix     | 6 ++++++
+ 3 files changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459885
-base-commit: fd671967fc6793e8f992ae14f89036a715ac0402
+diff --git a/pkgs/applications/graphics/gimp/2.0/default.nix b/pkgs/applications/graphics/gimp/2.0/default.nix
+index c68a0b03d6a3..6e2d8ced22ed 100644
+--- a/pkgs/applications/graphics/gimp/2.0/default.nix
++++ b/pkgs/applications/graphics/gimp/2.0/default.nix
+@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [
+     "out"
+     "dev"
++    "man"
+   ];
+ 
+   src = fetchurl {
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index c0f63b9f11f5..e419f1b06f9a 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+     "dev"
+     "devdoc"
++    "man"
+   ];
+ 
+   src = fetchurl {
+diff --git a/pkgs/applications/graphics/gimp/wrapper.nix b/pkgs/applications/graphics/gimp/wrapper.nix
+index efac48c2f7e2..25deade8162f 100644
+--- a/pkgs/applications/graphics/gimp/wrapper.nix
++++ b/pkgs/applications/graphics/gimp/wrapper.nix
+@@ -25,6 +25,10 @@ let
+ in
+ symlinkJoin {
+   name = "gimp-with-plugins-${gimp.version}";
++  outputs = [
++    "out"
++    "man"
++  ];
+ 
+   paths = [ gimp ] ++ selectedPlugins;
+ 
+@@ -41,6 +45,8 @@ symlinkJoin {
+     for each in gimp gimp-console; do
+       ln -sf "$each-${exeVersion}" $out/bin/$each
+     done
++
++    ln -s ${gimp.man} $man
+   '';
+ 
+   inherit (gimp) meta;
