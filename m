@@ -1,39 +1,55 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxqt.obconf-qt: 0.16.5 -> 0.16.6
-Date: Sat, 08 Nov 2025 13:18:39 +0000
-Message-ID: <459749.patch.eedef221341c@nixpkgs.nixlore.dev>
-In-Reply-To: <459749@nixpkgs.nixlore.dev>
-References: <459749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages; drop various unmaintained, broken leaf packages
+Date: Sat, 08 Nov 2025 13:21:39 +0000
+Message-ID: <459750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459749/commits/eedef221341c734136bc4bc97c4b3cdcdd859a6b
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459750
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/obconf-qt/compare/0.16.5...0.16.6
----
- pkgs/desktops/lxqt/obconf-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Broken unmaintained leaf package.
 
-diff --git a/pkgs/desktops/lxqt/obconf-qt/default.nix b/pkgs/desktops/lxqt/obconf-qt/default.nix
-index d813f05fef2b..00a3b1a10c10 100644
---- a/pkgs/desktops/lxqt/obconf-qt/default.nix
-+++ b/pkgs/desktops/lxqt/obconf-qt/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obconf-qt";
--  version = "0.16.5";
-+  version = "0.16.6";
- 
-   src = fetchFromGitHub {
-     owner = "lxqt";
-     repo = "obconf-qt";
-     rev = version;
--    hash = "sha256-C7s312DeLiustPBBY4OdjYvN7X6noktLA8LuhlOaVRo=";
-+    hash = "sha256-Qd8vIfYjY/etv2IXEqQQM1ni0eS6Vuk/MnqtuLh4Mow=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459750
+base-commit: 79e12a261b6ee112335a750b5c6765859a614fd7
