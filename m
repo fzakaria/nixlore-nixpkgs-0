@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioshelly: 13.15.0 -> 13.17.0
-Date: Sat, 08 Nov 2025 23:10:32 +0000
-Message-ID: <459896.c3507131049@nixpkgs.nixlore.dev>
-In-Reply-To: <459896@nixpkgs.nixlore.dev>
-References: <459896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.alexapy: 1.29.8 -> 1.29.9
+Date: Sat, 08 Nov 2025 23:11:55 +0000
+Message-ID: <459897.c3507132471@nixpkgs.nixlore.dev>
+In-Reply-To: <459897@nixpkgs.nixlore.dev>
+References: <459897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459896#issuecomment-3507131049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459897#issuecomment-3507132471
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,65 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 459896`
-Commit: `7f09c8195b1192893d10146fc0ba8ad3ebd0b97d`
+Command: `nixpkgs-review pr 459897`
+Commit: `0ebff31f162f5961a59df6c304b5ecd8e23a7ad8`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 54 packages built:
+  :white_check_mark: 4 packages built:
 
-- home-assistant-component-tests.acaia
-- home-assistant-component-tests.airthings_ble
-- home-assistant-component-tests.aranet
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bluetooth_adapters
-- home-assistant-component-tests.bluetooth_le_tracker
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.dormakaba_dkey
-- home-assistant-component-tests.eq3btsmart
-- home-assistant-component-tests.eufylife_ble
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.gardena_bluetooth
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.husqvarna_automower_ble
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.idasen_desk
-- home-assistant-component-tests.improv_ble
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.iron_os
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.keymitt_ble
-- home-assistant-component-tests.kulersky
-- home-assistant-component-tests.lamarzocco
-- home-assistant-component-tests.ld2410_ble
-- home-assistant-component-tests.leaone
-- home-assistant-component-tests.led_ble
-- home-assistant-component-tests.medcom_ble
-- home-assistant-component-tests.melnor
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.motionblinds_ble
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.private_ble_device
-- home-assistant-component-tests.probe_plus
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.rapt_ble
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensirion_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.shelly
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.switchbot
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- home-assistant-component-tests.yalexs_ble
-- home-assistant-component-tests.zeroconf
-- python312Packages.aioshelly
-- python312Packages.aioshelly.dist
-- python313Packages.aioshelly
-- python313Packages.aioshelly.dist
+- python312Packages.alexapy
+- python312Packages.alexapy.dist
+- python313Packages.alexapy
+- python313Packages.alexapy.dist
