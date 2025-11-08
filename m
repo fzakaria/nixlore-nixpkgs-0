@@ -1,48 +1,51 @@
-From: "nofishleft" <nofishleft@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iceshelf: update 0-unstable-2019-07-03 -> 0-unstable-2025-06-30
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mprisence: 1.2.9 -> 1.2.10
 Date: Sat, 08 Nov 2025 21:29:07 +0000
-Message-ID: <459723.rc2507193240@nixpkgs.nixlore.dev>
-In-Reply-To: <459723.rc2507121803@nixpkgs.nixlore.dev>
-References: <459723@nixpkgs.nixlore.dev> <459723.rc2507121803@nixpkgs.nixlore.dev>
+Message-ID: <459867.c3506944030@nixpkgs.nixlore.dev>
+In-Reply-To: <459867@nixpkgs.nixlore.dev>
+References: <459867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459723#discussion_r2507193240
-X-GitHub-Login: nofishleft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459867#issuecomment-3506944030
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/iceshelf/package.nix b/pkgs/by-name/ic/iceshelf/package.nix
-> @@ -3,31 +3,34 @@
-> [...]
-> +    rev = "5380c49e3f7f3df04b61a494b2d94db2f2c65e25";
-> +    sha256 = "09bbjlkb9kvsb5hrnm36gcgjw5rwchvyq4dza9jazsf6l5gmj8l6";
->    };
->  
->    propagatedBuildInputs = [
->      git
->      awscli
-> +    par2cmdline
+## `nixpkgs-review` result
 
-1.
-To clarify, you mean doing something like this?
-```nix
-postPatch = ''
-  substituteInPlace modules/providers/sftp.py \
-    --replace-fail "sshpass" "${sshpass}/bin/sshpass" \
-    --replace-fail "sftp" "${openssh}/bin/sftp"
-'';
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-2.
+Command: `nixpkgs-review pr 459867`
+Commit: [`1bc6b17436700b60e87a8f0a09aecf31ffc4a376`](https://github.com/NixOS/nixpkgs/commit/1bc6b17436700b60e87a8f0a09aecf31ffc4a376) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1bc6b17436700b60e87a8f0a09aecf31ffc4a376..pull/459867/head))
+Merge: [`a77abe04ab5c3db6230f233a54acc13aec805094`](https://github.com/NixOS/nixpkgs/commit/a77abe04ab5c3db6230f233a54acc13aec805094)
 
-Should this also be done for awscli [s3.py](https://github.com/mrworf/iceshelf/blob/5380c49e3f7f3df04b61a494b2d94db2f2c65e25/modules/providers/s3.py#L26) [aws.py](https://github.com/mrworf/iceshelf/blob/5380c49e3f7f3df04b61a494b2d94db2f2c65e25/modules/aws.py#L340)?
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/19198628090
 
-3.
+---
+### `x86_64-linux`
 
-What should I do for [Glacier](https://github.com/mrworf/iceshelf/blob/5380c49e3f7f3df04b61a494b2d94db2f2c65e25/modules/glacier.py#L40), this depends on some other cli tool that provides `glacier-cmd` that isn't available in nixpkgs (probably [this](https://github.com/uskudnik/amazon-glacier-cmd-interface) or [this](https://github.com/carsonmcdonald/glacier-cmd), but isn't documented (as far as I can tell). 
+  :white_check_mark: 1 package built:
 
-[Also:](https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html)
-> Amazon Glacier (original standalone vault-based service) will no longer accept new customers starting December 15, 2025
-> ...
-> For low-cost, long-term archival storage, AWS recommends the [Amazon S3 Glacier storage classes](https://aws.amazon.com/s3/storage-classes/glacier/),
+- mprisence
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
