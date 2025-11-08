@@ -1,58 +1,42 @@
-From: "benjamb" <benjamb@users.noreply.github.com>
+From: "Ben Brown" <ben@demerara.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bluetui: Update to 0.7.2 and install .desktop file
-Date: Sat, 08 Nov 2025 23:17:06 +0000
-Message-ID: <459901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bluetui: 0.6 -> 0.7.2
+Date: Sat, 08 Nov 2025 23:17:07 +0000
+Message-ID: <459901.patch.26d55e0b414a@nixpkgs.nixlore.dev>
+In-Reply-To: <459901@nixpkgs.nixlore.dev>
+References: <459901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459901/commits/26d55e0b414a6e902f5a6bb8428fab4ef1082427
 X-GitHub-Login: benjamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Upgrade to 0.7.2
-* Install .desktop file
-
-Changelog: https://github.com/pythops/bluetui/blob/v0.7.2/Release.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bl/bluetui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459901
-base-commit: f834fc051265e78121739adec91e168e512eefc5
+diff --git a/pkgs/by-name/bl/bluetui/package.nix b/pkgs/by-name/bl/bluetui/package.nix
+index ce79c522a2fd..8dd3f6d5b753 100644
+--- a/pkgs/by-name/bl/bluetui/package.nix
++++ b/pkgs/by-name/bl/bluetui/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bluetui";
+-  version = "0.6";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pythops";
+     repo = "bluetui";
+     rev = "v${version}";
+-    hash = "sha256-JgxzpFpz/fyFZwyxTtAkG9XB5qkxj46lUnZ3mM44dHk=";
++    hash = "sha256-qryBx0Lezg98FzfAFZR6+j7byJTW7hMbGmKIQMkciec=";
+   };
+ 
+-  cargoHash = "sha256-1+hMo5vzgqm9Dpx9ZqRpHfQTRZV2RmqslQNub1+LFnk=";
++  cargoHash = "sha256-CijMGqsfyoUV8TSy1dWUR//PCySgkxKGuhUMHp4Tn48=";
+ 
+   nativeBuildInputs = [
+     pkg-config
