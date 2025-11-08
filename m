@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] some-sass-language-server: init at 2.3.5
-Date: Sat, 08 Nov 2025 14:16:17 +0000
-Message-ID: <459753.rc2506945062@nixpkgs.nixlore.dev>
-In-Reply-To: <459753.patch.e32ee5ac16e2@nixpkgs.nixlore.dev>
-References: <459753@nixpkgs.nixlore.dev> <459753.patch.e32ee5ac16e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcord(-vencord): bump electron to v37
+Date: Sat, 08 Nov 2025 14:17:05 +0000
+Message-ID: <459739.c3506589642@nixpkgs.nixlore.dev>
+In-Reply-To: <459739@nixpkgs.nixlore.dev>
+References: <459739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459753#discussion_r2506945062
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459739#issuecomment-3506589642
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/some-sass-language-server/package.nix b/pkgs/by-name/so/some-sass-language-server/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +buildNpmPackage rec {
-> +  pname = "some-sass-language-server";
-> +  version = "2.3.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "wkillerud";
-> +    repo = "some-sass";
-> +    rev = "some-sass-language-server@${version}";
-
-```suggestion
-    tag = "some-sass-language-server@${version}";
-```
+Because it didnt work 🤷 I ran `nix-shell maintainers/scripts/update.nix` on the `webcord` package, and nothing was bumped. It is my understanding that the update scripts exist to bump their package, not their dependencies?
