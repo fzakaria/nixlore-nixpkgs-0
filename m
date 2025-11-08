@@ -1,27 +1,51 @@
-From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ansible: 2.19.4 -> 2.20.0
-Date: Sat, 08 Nov 2025 18:14:57 +0000
-Message-ID: <458928.rc2507052228@nixpkgs.nixlore.dev>
-In-Reply-To: <458928.rc2501520857@nixpkgs.nixlore.dev>
-References: <458928@nixpkgs.nixlore.dev> <458928.rc2501520857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ocamlPackages.mopsa: fix propagated inputs
+Date: Sat, 08 Nov 2025 18:24:17 +0000
+Message-ID: <459022.c3506778190@nixpkgs.nixlore.dev>
+In-Reply-To: <459022@nixpkgs.nixlore.dev>
+References: <459022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458928#discussion_r2507052228
-X-GitHub-Login: HarisDotParis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459022#issuecomment-3506778190
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6057,8 +6057,17 @@ with pkgs;
-> [...]
->    anybadge = with python3Packages; toPythonApplication anybadge;
->  
-> -  ansible = ansible_2_19;
-> -  ansible_2_19 = python3Packages.toPythonApplication python3Packages.ansible-core;
-> +  ansible = ansible_2_20;
-> +  ansible_2_20 = python3Packages.toPythonApplication python3Packages.ansible-core;
-> +  ansible_2_19 = python3Packages.toPythonApplication (
-> +    python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
+## `nixpkgs-review` result
 
-Ansible and ansible-core are currently part of `pkgs/development/python-modules`, also I myself am not sure how to do this as I want to reuse code but create a new package, right? Do you know of some good blueprint for the changes necessary?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459022`
+Commit: [`7a8399c666d1c6cd1347064a2bb69eebb629442e`](https://github.com/NixOS/nixpkgs/commit/7a8399c666d1c6cd1347064a2bb69eebb629442e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a8399c666d1c6cd1347064a2bb69eebb629442e..pull/459022/head))
+Merge: [`b7db11221f955d7fbd6d2c36b2d703152b5d9471`](https://github.com/NixOS/nixpkgs/commit/b7db11221f955d7fbd6d2c36b2d703152b5d9471)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/19196699516
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mopsa (mopsa.bin)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mopsa (mopsa.bin)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mopsa (mopsa.bin)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mopsa (mopsa.bin)
