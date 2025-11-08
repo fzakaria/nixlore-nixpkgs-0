@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bricklou" <Bricklou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] questdb: 9.1.0 -> 9.2.2
-Date: Sat, 08 Nov 2025 10:12:32 +0000
-Message-ID: <459707.patch.765c1b9ebb68@nixpkgs.nixlore.dev>
-In-Reply-To: <459707@nixpkgs.nixlore.dev>
-References: <459707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 142.0.3595.53 -> 142.0.3595.65
+Date: Sat, 08 Nov 2025 10:17:56 +0000
+Message-ID: <459593.c3506384916@nixpkgs.nixlore.dev>
+In-Reply-To: <459593@nixpkgs.nixlore.dev>
+References: <459593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459707/commits/765c1b9ebb68dbbc33fa9a52fad36641940eef6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459593#issuecomment-3506384916
+X-GitHub-Login: Bricklou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/questdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qu/questdb/package.nix b/pkgs/by-name/qu/questdb/package.nix
-index 897e32a43797..ae3f4be7b4a4 100644
---- a/pkgs/by-name/qu/questdb/package.nix
-+++ b/pkgs/by-name/qu/questdb/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "questdb";
--  version = "9.1.0";
-+  version = "9.2.2";
- 
-   src = fetchurl {
-     url = "https://github.com/questdb/questdb/releases/download/${finalAttrs.version}/questdb-${finalAttrs.version}-no-jre-bin.tar.gz";
--    hash = "sha256-bgeNZi0VonO+L9Vww5n6e0ZOLl9MTXnNe2kPLttbw1c=";
-+    hash = "sha256-J+3C4IxM+SMZoSdTvpM8y1lfTtA9IbbvUnyGBWX+GB0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459593`
+Commit: `32a1219b32dd8f2aab9ae34679ca667260eaced4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microsoft-edge
