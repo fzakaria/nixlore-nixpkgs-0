@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-lokiexplore-app: 1.0.29 -> 1.0.30
-Date: Fri, 07 Nov 2025 22:28:42 +0000
-Message-ID: <456165.merged.1762554522@nixpkgs.nixlore.dev>
-In-Reply-To: <456165@nixpkgs.nixlore.dev>
-References: <456165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] aliases: clean up
+Date: Sat, 08 Nov 2025 00:18:27 +0000
+Message-ID: <456065.c3505457931@nixpkgs.nixlore.dev>
+In-Reply-To: <456065@nixpkgs.nixlore.dev>
+References: <456065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456165
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456065#issuecomment-3505457931
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9d11f9f06233888aaff27b77adf41bd2c85be93.
+Whyyy??? Who does this help?
