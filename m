@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: 2.32pre20250919_07b96c1d -> 2.33pre20251107_479b6b73
-Date: Sat, 08 Nov 2025 03:21:57 +0000
-Message-ID: <459601.c3505713459@nixpkgs.nixlore.dev>
-In-Reply-To: <459601@nixpkgs.nixlore.dev>
-References: <459601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nakama: 3.33.0 -> 3.33.1
+Date: Sat, 08 Nov 2025 03:22:20 +0000
+Message-ID: <459617.r3437234960@nixpkgs.nixlore.dev>
+In-Reply-To: <459617@nixpkgs.nixlore.dev>
+References: <459617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459601#issuecomment-3505713459
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459617#pullrequestreview-3437234960
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good then.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: qxrein <qxrein@users.noreply.github.com>
