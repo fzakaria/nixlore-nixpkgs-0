@@ -1,29 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iceshelf: update 0-unstable-2019-07-03 -> 0-unstable-2025-06-30
-Date: Sat, 08 Nov 2025 20:26:45 +0000
-Message-ID: <459723.rc2507121803@nixpkgs.nixlore.dev>
-In-Reply-To: <459723.patch.47c92bebcdd1@nixpkgs.nixlore.dev>
-References: <459723@nixpkgs.nixlore.dev> <459723.patch.47c92bebcdd1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] or-tools: downgrade highs to 1.10.0 again
+Date: Sat, 08 Nov 2025 20:29:58 +0000
+Message-ID: <459833.rc2507124807@nixpkgs.nixlore.dev>
+In-Reply-To: <459833.rc2507099217@nixpkgs.nixlore.dev>
+References: <459833@nixpkgs.nixlore.dev> <459833.rc2507099217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459723#discussion_r2507121803
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459833#discussion_r2507124807
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/iceshelf/package.nix b/pkgs/by-name/ic/iceshelf/package.nix
-> @@ -3,31 +3,34 @@
+> diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
+> @@ -35,6 +35,25 @@ let
 > [...]
-> +    rev = "5380c49e3f7f3df04b61a494b2d94db2f2c65e25";
-> +    sha256 = "09bbjlkb9kvsb5hrnm36gcgjw5rwchvyq4dza9jazsf6l5gmj8l6";
->    };
->  
->    propagatedBuildInputs = [
->      git
->      awscli
-> +    par2cmdline
+> +    };
+> +    # CMake Error in CMakeLists.txt:
+> +    #   Imported target "highs::highs" includes non-existent path
+> +    #     "/include"
+> +    #   in its INTERFACE_INCLUDE_DIRECTORIES.
+> +    postPatch = ''
+> +      sed -i "/CMAKE_CUDA_PATH/d" src/CMakeLists.txt
+> +    '';
 
-these should be substituted instead of put into \*Inputs
-
-additionally, [Glacier](https://github.com/mrworf/iceshelf/blob/5380c49e3f7f3df04b61a494b2d94db2f2c65e25/modules/glacier.py#L40), [OpenSSH and SSHPass](https://github.com/mrworf/iceshelf/blob/5380c49e3f7f3df04b61a494b2d94db2f2c65e25/modules/providers/sftp.py#L34-L35) must be substituted too
+It would also cause an unnecessary rebuild.
