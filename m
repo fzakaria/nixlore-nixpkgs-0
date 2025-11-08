@@ -1,27 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mkdocs-glightbox 0.4.0 -> 0.5.2
-Date: Sat, 08 Nov 2025 04:29:02 +0000
-Message-ID: <457858.rc2506192335@nixpkgs.nixlore.dev>
-In-Reply-To: <457858.rc2506148250@nixpkgs.nixlore.dev>
-References: <457858@nixpkgs.nixlore.dev> <457858.rc2506148250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moor: 2.6.1 -> 2.8.1
+Date: Sat, 08 Nov 2025 05:00:55 +0000
+Message-ID: <458039.merged.1762578055@nixpkgs.nixlore.dev>
+In-Reply-To: <458039@nixpkgs.nixlore.dev>
+References: <458039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457858#discussion_r2506192335
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458039
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/selectolax/default.nix b/pkgs/development/python-modules/selectolax/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  version = "0.4.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rushter";
-> +    repo = "selectolax";
-> +    rev = "v${version}";
-> +    fetchSubmodules = true;
-
-I will take a look tomorrow.
+Merged into master as ae68088f5881eb9bfe0167a5314d709f4c5612b8.
