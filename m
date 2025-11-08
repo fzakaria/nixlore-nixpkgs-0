@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.protobuf: check version compatibility
-Date: Sat, 08 Nov 2025 09:48:21 +0000
-Message-ID: <459696.c3506323492@nixpkgs.nixlore.dev>
-In-Reply-To: <459696@nixpkgs.nixlore.dev>
-References: <459696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiobtclientapi: 1.1.3 -> 1.1.4
+Date: Sat, 08 Nov 2025 09:49:22 +0000
+Message-ID: <459694.merged.1762595362@nixpkgs.nixlore.dev>
+In-Reply-To: <459694@nixpkgs.nixlore.dev>
+References: <459694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459696#issuecomment-3506323492
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459694
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, shame that force-push-with-lease seems not easy to use.  Maybe I should migrate also my nixpkgs workflow to jj.
+Merged into master as c0b7aa912789374f6e913fe33aef4f6eea6a3b61.
