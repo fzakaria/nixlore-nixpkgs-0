@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vuks69" <Vuks69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p2pool: 4.11 -> 4.12
-Date: Sat, 08 Nov 2025 18:44:31 +0000
-Message-ID: <459837.patch.498ffd776e42@nixpkgs.nixlore.dev>
-In-Reply-To: <459837@nixpkgs.nixlore.dev>
-References: <459837@nixpkgs.nixlore.dev>
+Subject: Re: kiro: fails to launch
+Date: Sat, 08 Nov 2025 18:44:45 +0000
+Message-ID: <459817.c3506793812@nixpkgs.nixlore.dev>
+In-Reply-To: <459817@nixpkgs.nixlore.dev>
+References: <459817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459837/commits/498ffd776e42ed651d53ac48187590409a25bc58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459817#issuecomment-3506793812
+X-GitHub-Login: Vuks69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/p2/p2pool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/p2/p2pool/package.nix b/pkgs/by-name/p2/p2pool/package.nix
-index 262a38bf5c11..fe56cad06d58 100644
---- a/pkgs/by-name/p2/p2pool/package.nix
-+++ b/pkgs/by-name/p2/p2pool/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "p2pool";
--  version = "4.11";
-+  version = "4.12";
- 
-   src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-qoz7wMI6hheF+Pecfq3pPZRc2H3nkrxKRMWR2qmJdsI=";
-+    hash = "sha256-Yrc36tibHanXZcE3I+xcmkCzBALE09zi1Zg0Lz3qS2g=";
-     fetchSubmodules = true;
-   };
- 
+Unable to reproduce. My system is on 25.05, using flakes. Added kiro through the nixpkgs-unstable channel to my `environment.systemPackages`. Application runs as expected, both through the `kiro` and `.kiro-wrapped` scripts.
+- system: `"x86_64-linux"`
+- host os: `Linux 6.12.34, NixOS, 25.05 (Warbler), 25.05.20250626.a676066`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.28.3`
+- channels(root): `""`
+- nixpkgs: `/nix/store/i56fkj8igf4wdvm6dglcj3lzi2j1r7pq-source`
