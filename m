@@ -1,57 +1,38 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] julia-bin: fix julia-bin.withPackages (followup)
-Date: Sat, 08 Nov 2025 07:43:29 +0000
-Message-ID: <459691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] julia-bin: fix julia-bin.withPackages (followup)
+Date: Sat, 08 Nov 2025 07:43:30 +0000
+Message-ID: <459691.patch.6e3daa1de811@nixpkgs.nixlore.dev>
+In-Reply-To: <459691@nixpkgs.nixlore.dev>
+References: <459691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459691/commits/6e3daa1de8117060f44a1b05fbd88635b66f4365
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix #458171 on nixos-unstable #458218 was sufficient. However for nixos-25.05, its backport #458268 is NOT sufficient because `update_package_add()` is called at two places.
+To fix #458171 on nixos-unstable #458218 was sufficient. However for
+nixos-25.05, its backport #458268 is NOT sufficient because
+`update_package_add()` is called at two places.
 
 This commit updates the second invocation of `update_package_add()`.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: The code patched here is not present in master.
 ---
+ pkgs/development/julia-modules/resolve_packages.jl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459691
-base-commit: c80356bb1b1e65675470364434e58fcea8566dd7
+diff --git a/pkgs/development/julia-modules/resolve_packages.jl b/pkgs/development/julia-modules/resolve_packages.jl
+index a1ce9a517896..2e679648c905 100644
+--- a/pkgs/development/julia-modules/resolve_packages.jl
++++ b/pkgs/development/julia-modules/resolve_packages.jl
+@@ -87,7 +87,7 @@ if VERSION >= VersionNumber("1.9")
+             push!(orig_pkgs, pkg)
+             ctx.env.project.deps[name] = uuid
+             entry = Pkg.Types.manifest_info(ctx.env.manifest, uuid)
+-            if VERSION >= VersionNumber("1.11")
++            if VERSION >= VersionNumber("1.11") && VERSION < VersionNumber("1.12")
+                 orig_pkgs[length(orig_pkgs)] = update_package_add(ctx, pkg, entry, nothing, nothing, false)
+             else
+                 orig_pkgs[length(orig_pkgs)] = update_package_add(ctx, pkg, entry, false)
