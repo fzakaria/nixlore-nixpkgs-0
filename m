@@ -1,73 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] qgis: add man output
-Date: Sat, 08 Nov 2025 22:43:24 +0000
-Message-ID: <459890.patch.c78768e154c8@nixpkgs.nixlore.dev>
-In-Reply-To: <459890@nixpkgs.nixlore.dev>
-References: <459890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.meshtastic: 2.7.3 -> 2.7.4
+Date: Sat, 08 Nov 2025 22:43:25 +0000
+Message-ID: <459880.c3507104486@nixpkgs.nixlore.dev>
+In-Reply-To: <459880@nixpkgs.nixlore.dev>
+References: <459880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459890/commits/c78768e154c880add599fe81fc71598b4a40f268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459880#issuecomment-3507104486
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/default.nix   | 8 ++++----
- pkgs/applications/gis/qgis/unwrapped.nix | 6 +++++-
- 2 files changed, 9 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
-index 74d5d6f732ce..fffd5ddd398d 100644
---- a/pkgs/applications/gis/qgis/default.nix
-+++ b/pkgs/applications/gis/qgis/default.nix
-@@ -14,14 +14,12 @@
- }:
- let
-   qgis-unwrapped = libsForQt5.callPackage ./unwrapped.nix {
--    withGrass = withGrass;
--    withServer = withServer;
--    withWebKit = withWebKit;
-+    inherit withGrass withServer withWebKit;
-   };
- in
- 
- symlinkJoin {
--  inherit (qgis-unwrapped) version src;
-+  inherit (qgis-unwrapped) version outputs src;
-   pname = "qgis";
- 
-   paths = [ qgis-unwrapped ];
-@@ -42,6 +40,8 @@ symlinkJoin {
-         --prefix PATH : $program_PATH \
-         --set PYTHONPATH $program_PYTHONPATH
-     done
-+
-+    ln -s ${qgis-unwrapped.man} $man
-   '';
- 
-   passthru = {
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index c102d9c23356..972e647da523 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -84,6 +84,10 @@ in
- mkDerivation rec {
-   version = "3.44.3";
-   pname = "qgis-unwrapped";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchFromGitHub {
-     owner = "qgis";
-@@ -180,7 +184,7 @@ mkDerivation rec {
-   dontWrapGApps = true; # wrapper params passed below
- 
-   postFixup = lib.optionalString withGrass ''
--    # GRASS has to be availble on the command line even though we baked in
-+    # GRASS has to be available on the command line even though we baked in
-     # the path at build time using GRASS_PREFIX.
-     # Using wrapGAppsHook also prevents file dialogs from crashing the program
-     # on non-NixOS.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459880`
+Commit: `de3b605591b43dc5a6d01d1a7c9a3b5ecb8e58ad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- contact
+- contact.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
