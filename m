@@ -1,27 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.philipstv: 2.1.1 -> 3.0.1
-Date: Sat, 08 Nov 2025 07:40:27 +0000
-Message-ID: <459629.c3506109209@nixpkgs.nixlore.dev>
-In-Reply-To: <459629@nixpkgs.nixlore.dev>
-References: <459629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.protobuf: 6.32.1 -> 6.33.0
+Date: Sat, 08 Nov 2025 07:43:14 +0000
+Message-ID: <459656.c3506110901@nixpkgs.nixlore.dev>
+In-Reply-To: <459656@nixpkgs.nixlore.dev>
+References: <459656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459629#issuecomment-3506109209
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459656#issuecomment-3506110901
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bcyran wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: bcyran is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+I'm afraid that we have a bad `python3Packages.protobuf` in staging-next right now, so we have to rebuild it.
