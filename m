@@ -1,187 +1,71 @@
-From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] plasma: add plasma-phonebook and plasma-settings
-Date: Sat, 08 Nov 2025 15:48:57 +0000
-Message-ID: <459790.patch.b4e2cfb57cbd@nixpkgs.nixlore.dev>
-In-Reply-To: <459790@nixpkgs.nixlore.dev>
-References: <459790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ossec-agent,ossec-server: drop
+Date: Sat, 08 Nov 2025 15:49:04 +0000
+Message-ID: <459791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459790/commits/b4e2cfb57cbd3a060a1334c722d14b7517181540
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459791
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/desktop-managers/plasma6.nix     |  5 +-
- pkgs/kde/default.nix                          |  3 +
- pkgs/kde/mobile/plasma-phonebook.nix          | 51 +++++++++++++
- pkgs/kde/mobile/plasma-settings.nix           | 71 +++++++++++++++++++
- 4 files changed, 127 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/kde/mobile/plasma-phonebook.nix
- create mode 100644 pkgs/kde/mobile/plasma-settings.nix
+The package build is broken on linux since #270218 from 2023:
 
-diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-index ee2f478f40ab..404c20599228 100644
---- a/nixos/modules/services/desktop-managers/plasma6.nix
-+++ b/nixos/modules/services/desktop-managers/plasma6.nix
-@@ -526,9 +526,8 @@ in
-             ktrip
-             kweather
-             plasma-dialer
--            # TODO: should be packaged independently, see https://plasma-mobile.org/info/
--            # plasma-phonebook
--            # plasma-settings
-+            plasma-phonebook
-+            plasma-settings
-             qmlkonsole
-             spacebar
-           ]
-diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
-index cbb0d5fff6cf..fb745ec1fcfe 100644
---- a/pkgs/kde/default.nix
-+++ b/pkgs/kde/default.nix
-@@ -97,6 +97,9 @@ let
-         krohnkite = self.callPackage ./third-party/krohnkite { };
-         kzones = self.callPackage ./third-party/kzones { };
-         wallpaper-engine-plugin = self.callPackage ./third-party/wallpaper-engine-plugin { };
-+
-+        plasma-phonebook = self.callPackage ./mobile/plasma-phonebook.nix { };
-+        plasma-settings = self.callPackage ./mobile/plasma-settings.nix { };
-       }
-     );
- in
-diff --git a/pkgs/kde/mobile/plasma-phonebook.nix b/pkgs/kde/mobile/plasma-phonebook.nix
-new file mode 100644
-index 000000000000..0e20aa83a5a4
---- /dev/null
-+++ b/pkgs/kde/mobile/plasma-phonebook.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+
-+  cmake,
-+  extra-cmake-modules,
-+  wrapQtAppsHook,
-+
-+  kcontacts,
-+  kcoreaddons,
-+  kirigami,
-+  kirigami-addons,
-+  kpeople,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "plasma-phonebook";
-+  version = "24.02.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "plasma-mobile";
-+    repo = "plasma-phonebook";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1fTJrcI78P7vxCercC83iCCTzVgZUzKsopAlHH1WIts=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    kcontacts
-+    kcoreaddons
-+    kirigami
-+    kirigami-addons
-+    kpeople
-+  ];
-+
-+  meta = with lib; {
-+    description = "Phone book for Plasma Mobile";
-+    mainProgram = "plasma-phonebook";
-+    homepage = "https://invent.kde.org/plasma-mobile/plasma-phonebook";
-+    # https://invent.kde.org/plasma-mobile/plasma-phonebook/-/commit/3ac27760417e51c051c5dd44155c3f42dd000e4f
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ kurnevsky ];
-+  };
-+})
-diff --git a/pkgs/kde/mobile/plasma-settings.nix b/pkgs/kde/mobile/plasma-settings.nix
-new file mode 100644
-index 000000000000..27f883f8ec61
---- /dev/null
-+++ b/pkgs/kde/mobile/plasma-settings.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+
-+  cmake,
-+  extra-cmake-modules,
-+  wrapQtAppsHook,
-+
-+  kauth,
-+  kconfig,
-+  kcoreaddons,
-+  kdbusaddons,
-+  ki18n,
-+  kirigami-addons,
-+  kirigami,
-+  kitemmodels,
-+  libselinux,
-+  libsepol,
-+  modemmanager-qt,
-+  networkmanager-qt,
-+  pcre,
-+  kcmutils,
-+  util-linux,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "plasma-settings";
-+  version = "25.11.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "plasma-mobile";
-+    repo = "plasma-settings";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OCOZQOkg2BHq78gmQgtMWuyMwWJRRqe/NIDlDk3M5NU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    kauth
-+    kconfig
-+    kcoreaddons
-+    kdbusaddons
-+    ki18n
-+    kirigami-addons
-+    kirigami
-+    kitemmodels
-+    libselinux
-+    libsepol
-+    modemmanager-qt
-+    networkmanager-qt
-+    pcre
-+    kcmutils
-+    util-linux
-+  ];
-+
-+  meta = with lib; {
-+    description = "Settings application for Plasma Mobile";
-+    mainProgram = "plasma-settings";
-+    homepage = "https://invent.kde.org/plasma-mobile/plasma-settings";
-+    # https://invent.kde.org/plasma-mobile/plasma-settings/-/commit/a59007f383308503e59498b3036e1483bca26e35
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ kurnevsky ];
-+  };
-+})
+- [ossec-agent.x86_64-linux](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.ossec-agent.x86_64-linux)
+- [ossec-agent.aarch64-linux](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.ossec-agent.aarch64-linux)
+
+- [ossec-server.x86_64-linux](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.ossec-server.x86_64-linux)
+- [ossec-server.aarch64-linux](https://hydra.nixos.org/job/nixpkgs/nixpkgs-25.05-darwin/ossec-server.x86_64-darwin/all)
+
+Hoewer, it looks like it's building on darwin:
+- [nixpkgs-25.05-darwin/ossec-server.x86_64-darwin](https://hydra.nixos.org/job/nixpkgs/nixpkgs-25.05-darwin/ossec-server.x86_64-darwin/all)
+- [nixpkgs-25.05-darwin/ossec-server.aarch64-darwin](https://hydra.nixos.org/job/nixpkgs/nixpkgs-25.05-darwin/ossec-server.aarch64-darwin/all)
+
+Proposing to drop it anyway since noone cared to bump it to the current state which also contains security related improvements: https://github.com/ossec/ossec-hids/compare/c8a36b0af3d4ee5252855b90236407cbfb996eb2...3.8.0
+
+ZHF: #457852
+
+#459759
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459791
+base-commit: 9551d9c8ac38ff0e25bcf81fef965e8017bf4fff
