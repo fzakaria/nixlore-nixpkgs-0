@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veryl: 0.16.4 -> 0.17.1
-Date: Sat, 08 Nov 2025 07:38:59 +0000
-Message-ID: <459690.patch.40546059a2e6@nixpkgs.nixlore.dev>
-In-Reply-To: <459690@nixpkgs.nixlore.dev>
-References: <459690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.philipstv: 2.1.1 -> 3.0.1
+Date: Sat, 08 Nov 2025 07:40:27 +0000
+Message-ID: <459629.c3506109209@nixpkgs.nixlore.dev>
+In-Reply-To: <459629@nixpkgs.nixlore.dev>
+References: <459629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459690/commits/40546059a2e68fdbbed2faf834ae8019f53b8b87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459629#issuecomment-3506109209
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/veryl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@bcyran wants to merge this PR.
 
-diff --git a/pkgs/by-name/ve/veryl/package.nix b/pkgs/by-name/ve/veryl/package.nix
-index 3e8644849033..4c5c7b3f816b 100644
---- a/pkgs/by-name/ve/veryl/package.nix
-+++ b/pkgs/by-name/ve/veryl/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "veryl";
--  version = "0.16.4";
-+  version = "0.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "veryl-lang";
-     repo = "veryl";
-     rev = "v${version}";
--    hash = "sha256-VT6ZYAqUEBkl8D7PMUEtTWkVuGPwFn1SVy1G/MH+3iQ=";
-+    hash = "sha256-emMY1DfqaMHtaYcetFsTk3L8E9MwpJ46PbzK1hTqB3Y=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-7aOJGvWtk7sX1PFTM/wWr0/CnGpR1qQtfbamQUmNc/M=";
-+  cargoHash = "sha256-/G+u2/LOwiWwkRMRQolWJ45eYh2ANONaNLruAgK8jmw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: bcyran is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
