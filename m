@@ -1,17 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-25.05] SDL_image: 1.2.12-unstable-2025-04-27 -> 1.2.12-unstable-2025-11-06
-Date: Sat, 08 Nov 2025 17:48:01 +0000
-Message-ID: <459818.r3438503281@nixpkgs.nixlore.dev>
+Date: Sat, 08 Nov 2025 17:51:12 +0000
+Message-ID: <459818.merged.1762624272@nixpkgs.nixlore.dev>
 In-Reply-To: <459818@nixpkgs.nixlore.dev>
 References: <459818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459818#pullrequestreview-3438503281
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459818
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+Merged into release-25.05 as baf20a0ba2568e289fe60677986ad2dadd8bab22.
