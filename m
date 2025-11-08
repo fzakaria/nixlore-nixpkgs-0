@@ -1,25 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lmms: fix cmake 4 compatibility
-Date: Sat, 08 Nov 2025 22:17:48 +0000
-Message-ID: <459874.rc2507298990@nixpkgs.nixlore.dev>
-In-Reply-To: <459874.patch.da03bcff091f@nixpkgs.nixlore.dev>
-References: <459874@nixpkgs.nixlore.dev> <459874.patch.da03bcff091f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar: init at 6.9.5
+Date: Sat, 08 Nov 2025 22:18:46 +0000
+Message-ID: <459834.rc2507300614@nixpkgs.nixlore.dev>
+In-Reply-To: <459834.patch.5398de4ce27a@nixpkgs.nixlore.dev>
+References: <459834@nixpkgs.nixlore.dev> <459834.patch.5398de4ce27a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459874#discussion_r2507298990
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459834#discussion_r2507300614
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/lmms/default.nix b/pkgs/applications/audio/lmms/default.nix
-> @@ -70,17 +70,28 @@ mkDerivation rec {
->      })
->    ];
->  
-> -  cmakeFlags = [ "-DWANT_QT5=ON" ];
-> +  prePatch = ''
-> +    # Update CMake minimum required version and policies
-> +    substituteInPlace CMakeLists.txt --replace 'CMAKE_MINIMUM_REQUIRED(VERSION 2.8.7)' 'CMAKE_MINIMUM_REQUIRED(VERSION 3.5)'
+> diff --git a/pkgs/by-name/lu/lunar/package.nix b/pkgs/by-name/lu/lunar/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Defacto app for controlling monitors";
+> +    homepage = "https://lunar.fyi/";
+> +    changelog = "https://github.com/alin23/Lunar/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.unfree;
 
-Can we try bumping this to 3.10 to follow the tracking recommendations?
+[LICENSE in the repo](https://github.com/alin23/Lunar/blob/master/LICENSE) is MIT
