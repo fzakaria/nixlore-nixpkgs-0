@@ -1,17 +1,37 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar: init at 6.9.5
-Date: Sat, 08 Nov 2025 22:19:01 +0000
-Message-ID: <459834.rc2507301140@nixpkgs.nixlore.dev>
-In-Reply-To: <459834.patch.5398de4ce27a@nixpkgs.nixlore.dev>
-References: <459834@nixpkgs.nixlore.dev> <459834.patch.5398de4ce27a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lmms: fix cmake 4 compatibility
+Date: Sat, 08 Nov 2025 22:25:55 +0000
+Message-ID: <459874.c3507061297@nixpkgs.nixlore.dev>
+In-Reply-To: <459874@nixpkgs.nixlore.dev>
+References: <459874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459834#discussion_r2507301140
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459874#issuecomment-3507061297
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lunar/package.nix b/pkgs/by-name/lu/lunar/package.nix
+## `nixpkgs-review` result
 
-Would it be hard to build from source instead of fetching the DMG?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459874`
+Commit: [`a53b2873cddf1823cd65a779df7e81af816ca0b6`](https://github.com/NixOS/nixpkgs/commit/a53b2873cddf1823cd65a779df7e81af816ca0b6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a53b2873cddf1823cd65a779df7e81af816ca0b6..pull/459874/head))
+Merge: [`bbdca057b9c2ce45464f2f45eb29300668b52cdb`](https://github.com/NixOS/nixpkgs/commit/bbdca057b9c2ce45464f2f45eb29300668b52cdb)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/19199333037
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lmms
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lmms
