@@ -1,23 +1,29 @@
 From: "S0AndS0" <S0AndS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-freeze: Init at 0.2.2
-Date: Sat, 08 Nov 2025 23:32:09 +0000
-Message-ID: <455648.rc2507359686@nixpkgs.nixlore.dev>
-In-Reply-To: <455648.rc2470284950@nixpkgs.nixlore.dev>
-References: <455648@nixpkgs.nixlore.dev> <455648.rc2470284950@nixpkgs.nixlore.dev>
+Date: Sat, 08 Nov 2025 23:33:45 +0000
+Message-ID: <455648.rc2507360485@nixpkgs.nixlore.dev>
+In-Reply-To: <455648.rc2483450230@nixpkgs.nixlore.dev>
+References: <455648@nixpkgs.nixlore.dev> <455648.rc2483450230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455648#discussion_r2507359686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455648#discussion_r2507360485
 X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/go/go-freeze/package.nix b/pkgs/by-name/go/go-freeze/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "go-freeze";
+> +  version = "0.2.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "charmbracelet";
+> +    repo = "freeze";
+> +    rev = "80921ba68140be487382d91b40545ce9044a31b8";
 
-Not sure what hook I was using before, but for what ever reason `installHook` seems to be ignored because it's now installed as `freeze` instead of `go-freeze` on my device :-\
+Woot, GitHubs be playing nice again!
 
-Not an issue for me, but will be an issue for anyone who's already installed `pkgs.freeze`
-
-> Edit; `installPhase` gets triggered...  but that doesn't have a `$out/bin` or even `$out` path :-/
->
-> I had to go spelunking in `pkgs/build-support/go/module.nix` to find (maybe re-find as it has been a bit) that `postInstall` is where `$out/bin` exists :tada:
+... I've squashed commits and force pushed, now all's that needs be done (as far as I know) is sorting out why `installHook` ain't getting triggered
