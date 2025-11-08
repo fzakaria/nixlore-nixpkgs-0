@@ -1,51 +1,71 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "daimond113" <daimond113@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.35 -> 1.0.45
-Date: Sat, 08 Nov 2025 14:04:08 +0000
-Message-ID: <459761.c3506576556@nixpkgs.nixlore.dev>
-In-Reply-To: <459761@nixpkgs.nixlore.dev>
-References: <459761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coredns: fix compile errors with externalPlugins
+Date: Sat, 08 Nov 2025 14:10:26 +0000
+Message-ID: <459763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459761#issuecomment-3506576556
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459763
+X-GitHub-Login: daimond113
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Runs `go mod tidy` to resolve issues like
+```
+go: github.com/coredns/coredns/plugin/trace imports
+        github.com/DataDog/dd-trace-go/v2/ddtrace/tracer imports
+        golang.org/x/xerrors: missing go.sum entry for module providing package golang.org/x/xerrors (imported by github.com/DataDog/dd-trace-go/v2/ddtrace/tracer); to add:
+        go get github.com/DataDog/dd-trace-go/v2/ddtrace/tracer@v2.2.3
+go: github.com/coredns/coredns/plugin/kubernetes imports
+        k8s.io/client-go/kubernetes imports
+        k8s.io/client-go/discovery imports
+        k8s.io/client-go/openapi imports
+        k8s.io/kube-openapi/pkg/validation/spec imports
+        github.com/go-openapi/jsonreference: missing go.sum entry for module providing package github.com/go-openapi/jsonreference (imported by k8s.io/kube-openapi/pkg/validation/spec); to add:
+        go get k8s.io/kube-openapi/pkg/validation/spec@v0.0.0-20250710124328-f3f2b991d03b
+```
+when using `externalPlugins`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Resolves #307750
 
-Command: `nixpkgs-review pr 459761`
-Commit: [`2077b9295d8ee4cfc7576c50c3d992d90c56923c`](https://github.com/NixOS/nixpkgs/commit/2077b9295d8ee4cfc7576c50c3d992d90c56923c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2077b9295d8ee4cfc7576c50c3d992d90c56923c..pull/459761/head))
-Merge: [`3f144b5714e8fd57561a0522b9993a3b9438e08e`](https://github.com/NixOS/nixpkgs/commit/3f144b5714e8fd57561a0522b9993a3b9438e08e)
+## Things done
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19193943866
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- opencode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opencode
+GitHub: https://github.com/NixOS/nixpkgs/pull/459763
+base-commit: ffbd51201155a84ff79ae0f662952ffc72290a78
