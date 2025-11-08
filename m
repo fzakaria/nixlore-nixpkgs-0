@@ -1,47 +1,45 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evil-winrm-py: init at 1.5.0
-Date: Sat, 08 Nov 2025 21:51:39 +0000
-Message-ID: <459876.c3506973986@nixpkgs.nixlore.dev>
-In-Reply-To: <459876@nixpkgs.nixlore.dev>
-References: <459876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iceshelf: update 0-unstable-2019-07-03 -> 0-unstable-2025-06-30
+Date: Sat, 08 Nov 2025 21:56:20 +0000
+Message-ID: <459723.rc2507247372@nixpkgs.nixlore.dev>
+In-Reply-To: <459723.rc2507121803@nixpkgs.nixlore.dev>
+References: <459723@nixpkgs.nixlore.dev> <459723.rc2507121803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459876#issuecomment-3506973986
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459723#discussion_r2507247372
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ic/iceshelf/package.nix b/pkgs/by-name/ic/iceshelf/package.nix
+> @@ -3,31 +3,34 @@
+> [...]
+> +    rev = "5380c49e3f7f3df04b61a494b2d94db2f2c65e25";
+> +    sha256 = "09bbjlkb9kvsb5hrnm36gcgjw5rwchvyq4dza9jazsf6l5gmj8l6";
+>    };
+>  
+>    propagatedBuildInputs = [
+>      git
+>      awscli
+> +    par2cmdline
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> To clarify, you mean doing something like this?
+> 
+> ```nix
+> postPatch = ''
+>   substituteInPlace modules/providers/sftp.py \
+>     --replace-fail "sshpass" "${sshpass}/bin/sshpass" \
+>     --replace-fail "sftp" "${openssh}/bin/sftp"
+> '';
+> ```
 
-Command: `nixpkgs-review pr 459876`
-Commit: [`16866c09ae91fdcbc906d25d24aab50a3c7a1544`](https://github.com/NixOS/nixpkgs/commit/16866c09ae91fdcbc906d25d24aab50a3c7a1544) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16866c09ae91fdcbc906d25d24aab50a3c7a1544..pull/459876/head))
-Merge: [`6a991941651d3a8da03593117ce0af111ad98df8`](https://github.com/NixOS/nixpkgs/commit/6a991941651d3a8da03593117ce0af111ad98df8)
+yes, but include more context around those, such as `cmd = ['aws'` or `Popen('aws'` to be more careful
 
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/19199026596
+> Should this also be done for awscli [s3.py](https://github.com/mrworf/iceshelf/blob/5380c49e3f7f3df04b61a494b2d94db2f2c65e25/modules/providers/s3.py#L26) [aws.py](https://github.com/mrworf/iceshelf/blob/5380c49e3f7f3df04b61a494b2d94db2f2c65e25/modules/aws.py#L340)?
 
----
-### `x86_64-linux`
+obviously, my list of links was non-exhaustive
 
-  :white_check_mark: 2 packages built:
+> What should I do for [Glacier](https://github.com/mrworf/iceshelf/blob/5380c49e3f7f3df04b61a494b2d94db2f2c65e25/modules/glacier.py#L40), this depends on some other cli tool that provides `glacier-cmd` that isn't available in nixpkgs
 
-- evil-winrm-py
-- evil-winrm-py.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- evil-winrm-py
-- evil-winrm-py.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+that's unfortunate 😕 let's skip this one then
