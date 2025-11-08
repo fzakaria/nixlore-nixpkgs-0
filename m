@@ -1,38 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python313Packages.boto3-stubs: 1.40.64 -> 1.40.69
-Date: Sat, 08 Nov 2025 21:22:40 +0000
-Message-ID: <459873.patch.4c05d5ce9dcb@nixpkgs.nixlore.dev>
-In-Reply-To: <459873@nixpkgs.nixlore.dev>
-References: <459873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swww: rename to awww, 0.11.2 -> 0.12.0
+Date: Sat, 08 Nov 2025 21:24:53 +0000
+Message-ID: <459649.rc2507183824@nixpkgs.nixlore.dev>
+In-Reply-To: <459649.rc2506553209@nixpkgs.nixlore.dev>
+References: <459649@nixpkgs.nixlore.dev> <459649.rc2506553209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459873/commits/4c05d5ce9dcbbe6e8223ad5495a329951f4f0b1d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459649#discussion_r2507183824
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/aw/awww/package.nix b/pkgs/by-name/aw/awww/package.nix
+> @@ -14,12 +14,13 @@
+> [...]
+> -  src = fetchFromGitHub {
+> +  src = fetchFromGitea {
+> +    domain = "codeberg.org";
+>      owner = "LGFae";
+> -    repo = "swww";
+> +    repo = "awww";
+>      tag = "v${finalAttrs.version}";
+>      hash = "sha256-X2ptpXRo6ps5RxDe5RS7qfTaHWqBbBNw/aSdC2tzUG8=";
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index f9f690d775ab..470f3220f7de 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.40.64";
-+  version = "1.40.69";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-r0p/tnvaDBJ3r81FolBlYFVn0mCor9NLvfF5nSSSM08=";
-+    hash = "sha256-JEEhZyxhS1hCbxYw9Whagh9KjP9J3u1ZoofZ2Rx6TWQ=";
-   };
- 
-   build-system = [ setuptools ];
+Yes, it would make more sense. I'm marking this PR as draft until a new tag is pushed.
