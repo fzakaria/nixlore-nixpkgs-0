@@ -1,31 +1,56 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "MaximilianCF" <MaximilianCF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
-Date: Sat, 08 Nov 2025 21:07:48 +0000
-Message-ID: <459868.rc2507156257@nixpkgs.nixlore.dev>
-In-Reply-To: <459868.patch.f26157ad48fc@nixpkgs.nixlore.dev>
-References: <459868@nixpkgs.nixlore.dev> <459868.patch.f26157ad48fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rovium: init at 0.4.0
+Date: Sat, 08 Nov 2025 21:20:42 +0000
+Message-ID: <459872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#discussion_r2507156257
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459872
+X-GitHub-Login: MaximilianCF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/baballonia/package.nix b/pkgs/by-name/ba/baballonia/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  opencvsharp,
-> +  lib,
-> +  buildDotnetModule,
-> +  dotnetCorePackages,
-> +  fetchFromGitHub,
-> +}:
-> +let
-> +  internal = builtins.fetchurl {
+## Description
 
-You should use `pkgs.fetchurl` instead, to avoid the pure eval error we can see in the CI. Make sure to add `fetchurl` to the args list above
+Rovium is an integrated development environment for ROS and robotics development, built on Electron and Eclipse Theia.
 
-```suggestion
-  internal = fetchurl {
+This package repackages the official .deb release for use on NixOS.
+
+## Motivation
+
+Adds support for Rovium IDE, a specialized development environment for robotics projects using ROS/ROS2. This fills a gap for robotics developers using NixOS who need a modern, integrated IDE for their workflows.
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Added myself as maintainer in `maintainers/maintainer-list.nix`
+- [x] Tested basic functionality (package builds and runs)
+- [x] Fits [CONTRIBUTING guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+## Additional context
+
+- **Homepage:** https://rovium.dev
+- **Source:** Official .deb binary release (redistributable)
+- **License:** `unfreeRedistributable`
+- **Related:** https://github.com/MaximilianCF/rovium-ide-nix
+
+**Note:** This is an unfree package that requires `allowUnfree = true` to install.
+
+## Testing
+```bash
+# Build the package
+nix-build -A rovium
+
+# Run the IDE
+./result/bin/rovium
 ```
+
+Tested successfully on NixOS unstable (x86_64-linux).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459872
+base-commit: 2038db74a28591a33726fe24771f54d6f3e5335d
