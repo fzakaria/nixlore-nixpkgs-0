@@ -1,55 +1,41 @@
-From: "thattemperature" <thattemperature@users.noreply.github.com>
+From: "thattemperature" <2719023332@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pycookiecheat: add optional dependencies
-Date: Sat, 08 Nov 2025 10:38:24 +0000
-Message-ID: <459709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pycookiecheat: add optional dependencies
+Date: Sat, 08 Nov 2025 10:38:25 +0000
+Message-ID: <459709.patch.b4f5eca2dd07@nixpkgs.nixlore.dev>
+In-Reply-To: <459709@nixpkgs.nixlore.dev>
+References: <459709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459709/commits/b4f5eca2dd0734e5c719c2323d96a8e8d1bf756a
 X-GitHub-Login: thattemperature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a optional dependency `pygobject3`. It provides module `gi` that is used in https://github.com/n8henrie/pycookiecheat/blob/fe0d6896eda7a5687460843102625fe2e3b6d485/src/pycookiecheat/chrome.py#L197.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pycookiecheat/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459709
-base-commit: 6fb30c194bf3265011f53619da9115fbf0bfa29d
+diff --git a/pkgs/development/python-modules/pycookiecheat/default.nix b/pkgs/development/python-modules/pycookiecheat/default.nix
+index 4d89bd956541..39aa2021464e 100644
+--- a/pkgs/development/python-modules/pycookiecheat/default.nix
++++ b/pkgs/development/python-modules/pycookiecheat/default.nix
+@@ -5,6 +5,7 @@
+   cryptography,
+   fetchFromGitHub,
+   keyring,
++  pygobject3,
+   pytestCheckHook,
+   pythonOlder,
+   playwright,
+@@ -41,6 +42,10 @@ buildPythonPackage rec {
+     keyring
+   ];
+ 
++  optional-dependencies = {
++    pygobject3 = [ pygobject3 ];
++  };
++
+   nativeCheckInputs = [
+     playwright
+     pytestCheckHook
