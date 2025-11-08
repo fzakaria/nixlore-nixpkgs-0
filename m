@@ -1,32 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.meshtastic: 2.7.3 -> 2.7.4
+Subject: [PATCH 2/5] gnuradio: add man output
 Date: Sat, 08 Nov 2025 22:43:25 +0000
-Message-ID: <459880.c3507104486@nixpkgs.nixlore.dev>
-In-Reply-To: <459880@nixpkgs.nixlore.dev>
-References: <459880@nixpkgs.nixlore.dev>
+Message-ID: <459890.patch.e9efeac16ca1@nixpkgs.nixlore.dev>
+In-Reply-To: <459890@nixpkgs.nixlore.dev>
+References: <459890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459880#issuecomment-3507104486
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459890/commits/e9efeac16ca11eabff1f69eb196beff4f0d72dc4
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459880`
-Commit: `de3b605591b43dc5a6d01d1a7c9a3b5ecb8e58ad`
-
 ---
-### `x86_64-linux`
+ pkgs/applications/radio/gnuradio/shared.nix  |  4 ++++
+ pkgs/applications/radio/gnuradio/wrapper.nix | 16 +++++++++++-----
+ 2 files changed, 15 insertions(+), 5 deletions(-)
 
-  :white_check_mark: 6 packages built:
-
-- contact
-- contact.dist
-- python312Packages.meshtastic
-- python312Packages.meshtastic.dist
-- python313Packages.meshtastic
-- python313Packages.meshtastic.dist
+diff --git a/pkgs/applications/radio/gnuradio/shared.nix b/pkgs/applications/radio/gnuradio/shared.nix
+index 3eac7df05476..a5722c9058ee 100644
+--- a/pkgs/applications/radio/gnuradio/shared.nix
++++ b/pkgs/applications/radio/gnuradio/shared.nix
+@@ -27,6 +27,10 @@ let
+   cross = stdenv.hostPlatform != stdenv.buildPlatform;
+ in
+ {
++  outputs = [
++    "out"
++    "man"
++  ];
+   src =
+     if overrideSrc != { } then
+       overrideSrc
+diff --git a/pkgs/applications/radio/gnuradio/wrapper.nix b/pkgs/applications/radio/gnuradio/wrapper.nix
+index 59e7dd7fa5d5..f7b96b1c1b95 100644
+--- a/pkgs/applications/radio/gnuradio/wrapper.nix
++++ b/pkgs/applications/radio/gnuradio/wrapper.nix
+@@ -79,7 +79,7 @@ let
+   pythonEnv = unwrapped.python.withPackages (ps: pythonPkgs);
+ 
+   pname = unwrapped.pname + "-wrapped";
+-  inherit (unwrapped) version;
++  inherit (unwrapped) outputs version;
+   makeWrapperArgs = builtins.concatStringsSep " " (
+     [
+     ]
+@@ -214,15 +214,21 @@ let
+   self =
+     if doWrap then
+       stdenv.mkDerivation {
+-        inherit pname version passthru;
+-        nativeBuildInputs = [ makeWrapper ];
+-        buildInputs = [
++        inherit
++          pname
++          outputs
++          version
++          passthru
++          ;
++        nativeBuildInputs = [
++          makeWrapper
+           xorg.lndir
+         ];
+         buildCommand = ''
+           mkdir $out
+           cd $out
+-          lndir -silent ${unwrapped}
++          lndir -silent ${unwrapped.out}
++          lndir -silent ${unwrapped.man}
+           ${lib.optionalString (extraPackages != [ ]) (
+             builtins.concatStringsSep "\n" (
+               map (pkg: ''
