@@ -1,56 +1,60 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vimPlugins.blink-indent: init at 2025-11-07
-Date: Sat, 08 Nov 2025 02:35:12 +0000
-Message-ID: <459640.patch.0304dd8deaa6@nixpkgs.nixlore.dev>
-In-Reply-To: <459640@nixpkgs.nixlore.dev>
-References: <459640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] {autotiling, sponge, jackett, apulse, lemmy-ui}: modernize derivations
+Date: Sat, 08 Nov 2025 02:35:59 +0000
+Message-ID: <459641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459640/commits/0304dd8deaa65378b9ece8b4e0bb0c4bdf6226c6
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459641
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 2 files changed, 14 insertions(+)
+Modernizes various packages by performing the following:
+- Adding changelog where applicable
+- Removing `with meta` from meta attributes https://github.com/NixOS/nixpkgs/issues/208242
+- Removing hardcoded `pname` fields from src attributes https://github.com/NixOS/nixpkgs/issues/277994
+- Migrating to `hash` in src attributes https://github.com/NixOS/nixpkgs/issues/325892
+- Migrating to `tag` over `rev` in src attributes where applicable
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 38c5683fc549..54d95e730d12 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1752,6 +1752,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  blink-indent = buildVimPlugin {
-+    pname = "blink.indent";
-+    version = "2025-11-07";
-+    src = fetchFromGitHub {
-+      owner = "Saghen";
-+      repo = "blink.indent";
-+      rev = "a8feeeae8510d16f26afbb5c81f2ad1ccea38d62";
-+      sha256 = "1qm8h8yfkwf79hnfwn18qmk3546qzr3b9qzr6038lnbf54gzvkff";
-+    };
-+    meta.homepage = "https://github.com/Saghen/blink.indent/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   blink-nerdfont-nvim = buildVimPlugin {
-     pname = "blink-nerdfont.nvim";
-     version = "2025-02-06";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 18cacb5659d8..d3ec2a41bd9b 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -135,6 +135,7 @@ https://github.com/moyiz/blink-emoji.nvim/,HEAD,
- https://github.com/MahanRahmati/blink-nerdfont.nvim/,HEAD,
- https://github.com/mikavilpas/blink-ripgrep.nvim/,HEAD,
- https://github.com/Saghen/blink.compat/,HEAD,
-+https://github.com/Saghen/blink.indent/,HEAD,
- https://github.com/dundalek/bloat.nvim/,HEAD,
- https://github.com/HampusHauffman/block.nvim/,HEAD,
- https://github.com/uloco/bluloco.nvim/,,
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459641
+base-commit: 90c5252536decb2fb4d49586c273249c250342e4
