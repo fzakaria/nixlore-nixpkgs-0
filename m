@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ethanthoma" <ethanthoma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: downgrade highs to 1.10.0 again
-Date: Sat, 08 Nov 2025 20:20:19 +0000
-Message-ID: <459833.rc2507113702@nixpkgs.nixlore.dev>
-In-Reply-To: <459833.rc2507099217@nixpkgs.nixlore.dev>
-References: <459833@nixpkgs.nixlore.dev> <459833.rc2507099217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.streamingjson: init at 0.0.5
+Date: Sat, 08 Nov 2025 20:21:34 +0000
+Message-ID: <459699.rc2507115347@nixpkgs.nixlore.dev>
+In-Reply-To: <459699.rc2507086671@nixpkgs.nixlore.dev>
+References: <459699@nixpkgs.nixlore.dev> <459699.rc2507086671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459833#discussion_r2507113702
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459699#discussion_r2507115347
+X-GitHub-Login: ethanthoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
-> @@ -35,6 +35,25 @@ let
+> diff --git a/pkgs/development/python-modules/streamingjson/default.nix b/pkgs/development/python-modules/streamingjson/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +    };
-> +    # CMake Error in CMakeLists.txt:
-> +    #   Imported target "highs::highs" includes non-existent path
-> +    #     "/include"
-> +    #   in its INTERFACE_INCLUDE_DIRECTORIES.
-> +    postPatch = ''
-> +      sed -i "/CMAKE_CUDA_PATH/d" src/CMakeLists.txt
-> +    '';
+> +  pname = "streamingjson";
+> +  version = "0.0.5";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "karminski";
+> +    repo = "streaming-json-py";
+> +    rev = version;
 
-This is simply restoring the code from before 58daf511687f191829238fc7f571e08dc9dedf56.
+Done!
