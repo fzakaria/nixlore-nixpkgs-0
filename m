@@ -1,35 +1,22 @@
-From: "Johann Hackler" <johann.hackler@fokus.fraunhofer.de>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add hajoha
-Date: Sat, 08 Nov 2025 17:40:36 +0000
-Message-ID: <459819.patch.c5c0a00e7605@nixpkgs.nixlore.dev>
-In-Reply-To: <459819@nixpkgs.nixlore.dev>
-References: <459819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keydb: drop
+Date: Sat, 08 Nov 2025 17:40:37 +0000
+Message-ID: <459727.rc2507038163@nixpkgs.nixlore.dev>
+In-Reply-To: <459727.rc2507029328@nixpkgs.nixlore.dev>
+References: <459727@nixpkgs.nixlore.dev> <459727.rc2507029328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459819/commits/c5c0a00e760522999816ebb0bd655c861072c757
-X-GitHub-Login: hajoha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459727#discussion_r2507038163
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -751,6 +751,7 @@ mapAliases {
+>    kbibtex = throw "'kbibtex' has been removed, as it is unmaintained upstream"; # Added 2025-08-30
+>    kcli = throw "kcli has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
+>    keepkey_agent = throw "'keepkey_agent' has been renamed to/replaced by 'keepkey-agent'"; # Converted to throw 2025-10-27
+> +  keydb = throw "'keydb' has been removed as it was broken, vulnerable, and unmaintained upstream"; # Converted to throw 2025-11-08
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 535ef1d43934..d5f20fd14675 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9959,6 +9959,12 @@
-     githubId = 1162118;
-     name = "Harald Gliebe";
-   };
-+  hajoha = {
-+    email = "hajoha@bar0.foo";
-+    github = "hajoha";
-+    githubId = 9853102;
-+    name = "Johann Hackler";
-+  };
-   hakan-demirli = {
-     email = "ehdemirli@proton.me";
-     github = "hakan-demirli";
+Thanks!
