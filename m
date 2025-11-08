@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-stationeers-ic10-syntax: 0-unstable-2025-10-09 -> 0-unstable-2025-11-02
-Date: Sat, 08 Nov 2025 10:08:14 +0000
-Message-ID: <459706.patch.deb8005a3432@nixpkgs.nixlore.dev>
-In-Reply-To: <459706@nixpkgs.nixlore.dev>
-References: <459706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins.blink-{indent,cmp-env,cmp-yanky,cmp-tmux}: add plugins
+Date: Sat, 08 Nov 2025 10:11:58 +0000
+Message-ID: <459640.c3506371890@nixpkgs.nixlore.dev>
+In-Reply-To: <459640@nixpkgs.nixlore.dev>
+References: <459640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459706/commits/deb8005a343261bf351b2f423e6fef83429f1418
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459640#issuecomment-3506371890
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../non-generated/vim-stationeers-ic10-syntax/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim-stationeers-ic10-syntax/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vim-stationeers-ic10-syntax/default.nix
-index dc81b884361d..8d628bdd7767 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/vim-stationeers-ic10-syntax/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/vim-stationeers-ic10-syntax/default.nix
-@@ -6,13 +6,13 @@
- }:
- vimUtils.buildVimPlugin {
-   pname = "vim-ic10";
--  version = "0-unstable-2025-10-09";
-+  version = "0-unstable-2025-11-02";
- 
-   src = fetchFromGitLab {
-     owner = "LittleMorph";
-     repo = "vim-ic10";
--    rev = "7e9cb3bf91f692e26e899a6d513fcee7dd60bf72";
--    hash = "sha256-7mQ8PEbqQS4E8Kg6nU+uTj9Nyke80FEcLpmV46B7GFA=";
-+    rev = "74446a16078ef4f3d2088136b32af939fb6bc2a4";
-+    hash = "sha256-YCxrSB7eRQ54iZhpcsAR930Uccj+2ZyogpYGKbcSlys=";
-   };
- 
-   passthru.updateScript = nix-update-script {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459640 --package vimPlugins.blink-indent --package vimPlugins.blink-cmp-env --package vimPlugins.blink-cmp-tmux --package vimPlugins.blink-cmp-yanky`
+Commit: `0304dd8deaa65378b9ece8b4e0bb0c4bdf6226c6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- vimPlugins.blink-cmp-env
+- vimPlugins.blink-cmp-tmux
+- vimPlugins.blink-cmp-yanky
+- vimPlugins.blink-indent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- vimPlugins.blink-cmp-env
+- vimPlugins.blink-cmp-tmux
+- vimPlugins.blink-cmp-yanky
+- vimPlugins.blink-indent
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- vimPlugins.blink-cmp-env
+- vimPlugins.blink-cmp-tmux
+- vimPlugins.blink-cmp-yanky
+- vimPlugins.blink-indent
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- vimPlugins.blink-cmp-env
+- vimPlugins.blink-cmp-tmux
+- vimPlugins.blink-cmp-yanky
+- vimPlugins.blink-indent
