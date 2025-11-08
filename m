@@ -1,15 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.matlink-gpapi, python3Packages.gplaycli: cleanup, fix build dependency on old protoc
-Date: Sat, 08 Nov 2025 20:50:09 +0000
-Message-ID: <459332.closed.1762635009@nixpkgs.nixlore.dev>
-In-Reply-To: <459332@nixpkgs.nixlore.dev>
-References: <459332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plugwise: 1.8.3 -> 1.9.0
+Date: Sat, 08 Nov 2025 21:24:19 +0000
+Message-ID: <459519.r3438692635@nixpkgs.nixlore.dev>
+In-Reply-To: <459519@nixpkgs.nixlore.dev>
+References: <459519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459332
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459519#pullrequestreview-3438692635
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
