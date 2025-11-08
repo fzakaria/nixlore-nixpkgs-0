@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gimp: 3.0.4 -> 3.0.6
-Date: Sat, 08 Nov 2025 09:31:53 +0000
-Message-ID: <459702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gimp: 3.0.4 -> 3.0.6
+Date: Sat, 08 Nov 2025 09:31:54 +0000
+Message-ID: <459702.patch.0a80dadf9dc0@nixpkgs.nixlore.dev>
+In-Reply-To: <459702@nixpkgs.nixlore.dev>
+References: <459702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459702/commits/0a80dadf9dc092dde5d3077996d5f031b9ced848
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,68 +16,84 @@ Fixes CVE-2025-10934.
 https://gitlab.gnome.org/GNOME/gimp/-/issues/14814
 
 https://gitlab.gnome.org/GNOME/gimp/-/issues?release_tag=GIMP_3_0_6&scope=all&state=closed
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459702`
-Commit: `0a80dadf9dc092dde5d3077996d5f031b9ced848`
-
 ---
-### `x86_64-linux`
+ pkgs/applications/graphics/gimp/default.nix   | 22 +++++++++----------
+ .../graphics/gimp/tests-dbus-conf.patch       |  4 ++--
+ 2 files changed, 13 insertions(+), 13 deletions(-)
 
-  :white_check_mark: 10 packages built:
-
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimp-with-plugins.man
-- gimp.dev (gimpPlugins.gimp.dev)
-- gimp.devdoc (gimpPlugins.gimp.devdoc)
-- gimp.man (gimpPlugins.gimp.man)
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.resynthesizer
-- xapp-thumbnailers
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459702
-base-commit: 516b286454e3f5cda04649ad9469966538214221
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index e419f1b06f9a..05d4676090a9 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -47,7 +47,7 @@
+   vala,
+   gi-docgen,
+   perl,
+-  appstream-glib,
++  appstream,
+   desktop-file-utils,
+   xorg,
+   glib-networking,
+@@ -79,7 +79,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gimp";
+-  version = "3.0.4";
++  version = "3.0.6";
+ 
+   outputs = [
+     "out"
+@@ -90,10 +90,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://download.gimp.org/gimp/v${lib.versions.majorMinor finalAttrs.version}/gimp-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-jKouwnW/CTJldWVKwnavwIP4SR58ykXRnPKeaWrsqyU=";
++    hash = "sha256-JGwiU4PHLvnw3HcDt9cHCEu/F3vSkA6UzkZqYoYuKWs=";
+   };
+ 
+   patches = [
++    # https://gitlab.gnome.org/GNOME/gimp/-/issues/15257
++    (fetchpatch {
++      name = "fix-gegl-bevel-test.patch";
++      url = "https://gitlab.gnome.org/GNOME/gimp/-/commit/2fd12847496a9a242ca8edc448d400d3660b8009.patch";
++      hash = "sha256-pjOjyzZxxl+zRqThXBwCBfYHdGhgaMI/IMKaL3XGAMs=";
++    })
++
+     # to remove compiler from the runtime closure, reference was retained via
+     # gimp --version --verbose output
+     (replaceVars ./remove-cc-reference.patch {
+@@ -113,13 +120,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (replaceVars ./tests-dbus-conf.patch {
+       session_conf = "${dbus.out}/share/dbus-1/session.conf";
+     })
+-
+-    # Fix a crash that occurs when trying to pick a color for text outline
+-    # TODO: remove after GIMP 3.2 is released, per https://gitlab.gnome.org/GNOME/gimp/-/issues/14047#note_2491655
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gimp/-/commit/1685c86af5d6253151d0056a9677ba469ea10164.diff";
+-      hash = "sha256-Rb3ANXWki21thByEIWkBgWEml4x9Qq2HAIB9ho1bygw=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
+@@ -148,7 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    appstream-glib # for library
++    appstream # for library
+     babl
+     cfitsio
+     gegl
+diff --git a/pkgs/applications/graphics/gimp/tests-dbus-conf.patch b/pkgs/applications/graphics/gimp/tests-dbus-conf.patch
+index da9152eeef01..9ae02fdb4a56 100644
+--- a/pkgs/applications/graphics/gimp/tests-dbus-conf.patch
++++ b/pkgs/applications/graphics/gimp/tests-dbus-conf.patch
+@@ -1,5 +1,5 @@
+---- a/build/meson/run_test_env.sh
+-+++ b/build/meson/run_test_env.sh
++--- a/tools/run_test_env.sh
+++++ b/tools/run_test_env.sh
+ @@ -33,7 +33,7 @@ if [ -n "${UI_TEST}" ]; then
+      OPT="--auto-servernum"
+    fi
