@@ -1,38 +1,39 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.deprecated-crypt-alternative: init at 3.13.0
-Date: Sat, 08 Nov 2025 18:17:37 +0000
-Message-ID: <459829.patch.d3f16d51476b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.standard-crypt: init at 3.13.0
+Date: Sat, 08 Nov 2025 18:17:38 +0000
+Message-ID: <459829.patch.78dc675e0626@nixpkgs.nixlore.dev>
 In-Reply-To: <459829@nixpkgs.nixlore.dev>
 References: <459829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459829/commits/d3f16d51476b41467a405c8e73ad56551e2e4851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459829/commits/78dc675e06267c2d192807b7c1d05cdaef26f4c7
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deprecated-crypt-alternative/default.nix  | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/deprecated-crypt-alternative/default.nix
+ .../python-modules/standard-crypt/default.nix | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/standard-crypt/default.nix
 
-diff --git a/pkgs/development/python-modules/deprecated-crypt-alternative/default.nix b/pkgs/development/python-modules/deprecated-crypt-alternative/default.nix
+diff --git a/pkgs/development/python-modules/standard-crypt/default.nix b/pkgs/development/python-modules/standard-crypt/default.nix
 new file mode 100644
-index 000000000000..d1c74968cb0c
+index 000000000000..136d7a8b0167
 --- /dev/null
-+++ b/pkgs/development/python-modules/deprecated-crypt-alternative/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/standard-crypt/default.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  rustPlatform,
-+  libxcrypt-legacy,
++  setuptools,
++  deprecated-crypt-alternative,
++  unittestCheckHook,
 +}:
 +buildPythonPackage rec {
-+  pname = "deprecated-crypt-alternative";
++  pname = "standard-crypt";
 +  version = "3.13.0";
 +  pyproject = true;
 +
@@ -43,45 +44,32 @@ index 000000000000..d1c74968cb0c
 +    hash = "sha256-vhGFTd1yXL4Frqli5D1GwOatwByDjvcP8sxgkdu6Jqg=";
 +  };
 +
-+  sourceRoot = "${src.name}/_crypt";
++  sourceRoot = "${src.name}/crypt";
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit
-+      pname
-+      version
-+      src
-+      sourceRoot
-+      ;
-+    hash = "sha256-KR1fOqextBFpGLytZsEyBQALEhAnP3LT2E5VaaOqkS0=";
-+  };
++  build-system = [ setuptools ];
 +
-+  build-system = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
++  dependencies = [ deprecated-crypt-alternative ];
 +
-+  buildInputs = [ libxcrypt-legacy ];
-+
-+  nativeCheckInputs = [ rustPlatform.cargoCheckHook ];
++  nativeCheckInputs = [ unittestCheckHook ];
 +
 +  meta = {
++    description = "python crypt module - removed from standard library in 3.13";
 +    homepage = "https://github.com/youknowone/python-deadlib";
-+    license = lib.licenses.lgpl2;
++    license = lib.licenses.psfl;
 +    maintainers = [ lib.maintainers.quantenzitrone ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ecc31ff35bc8..80c5246ff599 100644
+index 80c5246ff599..0d2176a3b772 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3671,6 +3671,10 @@ self: super: with self; {
+@@ -17781,6 +17781,9 @@ self: super: with self; {
+   standard-chunk =
+     if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-chunk { } else null;
  
-   deprecated = callPackage ../development/python-modules/deprecated { };
- 
-+  deprecated-crypt-alternative =
-+    callPackage ../development/python-modules/deprecated-crypt-alternative
-+      { };
++  standard-crypt =
++    if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-crypt { } else null;
 +
-   deprecation = callPackage ../development/python-modules/deprecation { };
- 
-   deprecation-alias = callPackage ../development/python-modules/deprecation-alias { };
+   standard-imghdr =
+     if pythonAtLeast "3.13" then
+       callPackage ../development/python-modules/standard-imghdr { }
