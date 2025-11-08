@@ -1,30 +1,19 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rPackages.CBN2Path: add missing dep
-Date: Sat, 08 Nov 2025 19:15:44 +0000
-Message-ID: <459845.patch.521104085ab4@nixpkgs.nixlore.dev>
-In-Reply-To: <459845@nixpkgs.nixlore.dev>
-References: <459845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.agda.base: fix build
+Date: Sat, 08 Nov 2025 19:17:19 +0000
+Message-ID: <459767.r3438541349@nixpkgs.nixlore.dev>
+In-Reply-To: <459767@nixpkgs.nixlore.dev>
+References: <459767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459845/commits/521104085ab4ebe4aac6aa8c25c5af5de1166dd4
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459767#pullrequestreview-3438541349
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 26b4c3f1f66d..1b3d3dc5da48 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1166,6 +1166,7 @@ let
-     XML = [ pkgs.pkg-config ];
-     apsimx = [ pkgs.which ];
-     cairoDevice = [ pkgs.pkg-config ];
-+    CBN2Path = [ pkgs.gsl ];
-     chebpol = [ pkgs.pkg-config ];
-     baseline = [ pkgs.lapack ];
-     eds = [ pkgs.zlib.dev ];
+I see I merged https://github.com/NixOS/nixpkgs/pull/452961 too fast...
+
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
