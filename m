@@ -1,37 +1,28 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polari: Switch to girepository-2.0
-Date: Sat, 08 Nov 2025 16:40:48 +0000
-Message-ID: <459789.c3506705870@nixpkgs.nixlore.dev>
-In-Reply-To: <459789@nixpkgs.nixlore.dev>
-References: <459789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 5.23.1 -> 5.24.0
+Date: Sat, 08 Nov 2025 16:42:49 +0000
+Message-ID: <459655.c3506707231@nixpkgs.nixlore.dev>
+In-Reply-To: <459655@nixpkgs.nixlore.dev>
+References: <459655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459789#issuecomment-3506705870
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459655#issuecomment-3506707231
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@doronbehar wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: doronbehar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: doronbehar is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 459789`
-Commit: [`2505ca46231c79e18e6a5ec96ded819040d74718`](https://github.com/NixOS/nixpkgs/commit/2505ca46231c79e18e6a5ec96ded819040d74718) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2505ca46231c79e18e6a5ec96ded819040d74718..pull/459789/head))
-Merge: [`bfc90bfb291e056f8b223ca70776aec5cb1c5048`](https://github.com/NixOS/nixpkgs/commit/bfc90bfb291e056f8b223ca70776aec5cb1c5048)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/19195708866
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- polari
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- polari
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
