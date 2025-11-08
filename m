@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.2.9 -> 1.2.10
-Date: Sat, 08 Nov 2025 19:38:53 +0000
-Message-ID: <459852.patch.6bc521cbc067@nixpkgs.nixlore.dev>
-In-Reply-To: <459852@nixpkgs.nixlore.dev>
-References: <459852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_audiolib: fix build on darwin
+Date: Sat, 08 Nov 2025 19:49:49 +0000
+Message-ID: <459827.rc2507093181@nixpkgs.nixlore.dev>
+In-Reply-To: <459827.patch.1478dc2ae23d@nixpkgs.nixlore.dev>
+References: <459827@nixpkgs.nixlore.dev> <459827.patch.1478dc2ae23d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459852/commits/6bc521cbc067a3852e7caa4acf8b3062de7135cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459827#discussion_r2507093181
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sd/SDL_audiolib/package.nix b/pkgs/by-name/sd/SDL_audiolib/package.nix
+> @@ -29,10 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    strictDeps = true;
+>  
+> +  postPatch = ''
+> +    # Remove the bundled fmt directory
+> +    rm -rf 3rdparty/fmt
+> +
+> +    # Patch CMakeLists.txt to skip adding bundled fmt when USE_SYSTEM_FMT is true
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index bf407184a86e..e97587d61cdd 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.2.9";
-+  version = "1.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qF0jG9tc3tp2ChGCGE3YUZoTaQoTmLLd39iBWeSS7wU=";
-+    hash = "sha256-M0UfdUw65PD3HuKAh6PbbuNzyHVbYUfMuQT8em6OnaM=";
-   };
- 
--  cargoHash = "sha256-32zBqZJoo0C+4ogEbEz4rxyATG9dbibp7NxMXYYJNsE=";
-+  cargoHash = "sha256-STvMAkCFrMjekz2wk2UtEi6nsEVFnuIhFinxWWbcIto=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+```suggestion
+    # Patch CMakeLists.txt to use system fmt
+```
