@@ -1,57 +1,59 @@
-From: "federkamm" <federkamm@users.noreply.github.com>
+From: "Bastian Erdnuess" <bastian.erdnuess@iosb.fraunhofer.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unpin sbcl for stumpwm
-Date: Sat, 08 Nov 2025 16:33:33 +0000
-Message-ID: <459799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unpin sbcl for stumpwm
+Date: Sat, 08 Nov 2025 16:33:34 +0000
+Message-ID: <459799.patch.346f25967b4e@nixpkgs.nixlore.dev>
+In-Reply-To: <459799@nixpkgs.nixlore.dev>
+References: <459799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459799/commits/346f25967b4ec3c4799371466f832785b8297525
 X-GitHub-Login: federkamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Unpinned sbcl for stumpwm, as requested in [/pull/360320].
-
-Successfully ran `nix build .#stumpwm` and `nix build .#sbclPackages.stumpwm` on x86_64-linux from nixpkgs root folder.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/all-packages.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459799
-base-commit: c6fee0186b60f4a93d2008212db3330f065b4908
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5d3897c1ca4..5e075871330c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8948,14 +8948,6 @@ with pkgs;
+       "3000"
+     ];
+   };
+-  sbcl_2_4_10 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl { version = "2.4.10"; };
+-    faslExt = "fasl";
+-    flags = [
+-      "--dynamic-space-size"
+-      "3000"
+-    ];
+-  };
+   sbcl_2_5_5 = wrapLisp {
+     pkg = callPackage ../development/compilers/sbcl { version = "2.5.5"; };
+     faslExt = "fasl";
+@@ -12257,11 +12249,9 @@ with pkgs;
+ 
+   inherit (ocaml-ng.ocamlPackages) stog;
+ 
+-  # Stumpwm is broken on SBCL 2.4.11, see
+-  # https://github.com/NixOS/nixpkgs/pull/360320
+   stumpwm = callPackage ../applications/window-managers/stumpwm {
+     stdenv = stdenvNoCC;
+-    sbcl = sbcl_2_4_10.withPackages (
++    sbcl = sbcl.withPackages (
+       ps: with ps; [
+         alexandria
+         cl-ppcre
+@@ -12271,7 +12261,7 @@ with pkgs;
+     );
+   };
+ 
+-  stumpwm-unwrapped = sbcl_2_4_10.pkgs.stumpwm;
++  stumpwm-unwrapped = sbcl.pkgs.stumpwm;
+ 
+   sublime3Packages = recurseIntoAttrs (
+     callPackage ../applications/editors/sublime/3/packages.nix { }
