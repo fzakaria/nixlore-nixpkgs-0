@@ -1,57 +1,51 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_audiolib: fix build on darwin
-Date: Sat, 08 Nov 2025 20:22:00 +0000
-Message-ID: <459827.r3438582273@nixpkgs.nixlore.dev>
-In-Reply-To: <459827@nixpkgs.nixlore.dev>
-References: <459827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests: fix evaluation errors
+Date: Sat, 08 Nov 2025 20:23:27 +0000
+Message-ID: <459863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459827#pullrequestreview-3438582273
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459863
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Pass lib to NixOS test functions that need it following 03bb7d81954d (all-packages: do not export lib functions from pkgs, 2025-10-30) / #455775.
 
-## `nixpkgs-review` result
+This mirrors the fix to h2o in #459585
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I expect the kubo test at least was missed because it needs `allow-import-from-derivation`.
 
-Command: `nixpkgs-review pr 459827`
-Commit: [`1478dc2ae23d5aedcd98138b8e54b818257e715d`](https://github.com/NixOS/nixpkgs/commit/1478dc2ae23d5aedcd98138b8e54b818257e715d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1478dc2ae23d5aedcd98138b8e54b818257e715d..pull/459827/head))
-Merge: [`4a61db3f0debe1f36296d36d6cb3374dbc9d3ec9`](https://github.com/NixOS/nixpkgs/commit/4a61db3f0debe1f36296d36d6cb3374dbc9d3ec9)
+I think this counts for ZHF: #457852
 
-Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/19198031103
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 2 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- SDL_audiolib
-- devilutionx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- SDL_audiolib
-- devilutionx
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- SDL_audiolib
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- SDL_audiolib
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459863
+base-commit: bb2e2e26e932fa79405c91542bfb28c43e113200
