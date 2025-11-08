@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turso: 0.3.2 -> 0.4.0-pre.1
-Date: Sat, 08 Nov 2025 12:54:36 +0000
-Message-ID: <459743.patch.1a0c68e39c11@nixpkgs.nixlore.dev>
-In-Reply-To: <459743@nixpkgs.nixlore.dev>
-References: <459743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SDL_image: 1.2.12-unstable-2025-06-15 -> 1.2.12-unstable-2025-11-06
+Date: Sat, 08 Nov 2025 12:55:18 +0000
+Message-ID: <459728.c3506522940@nixpkgs.nixlore.dev>
+In-Reply-To: <459728@nixpkgs.nixlore.dev>
+References: <459728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459743/commits/1a0c68e39c117d35f486eb290912a8f42165d1a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459728#issuecomment-3506522940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turso/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/tu/turso/package.nix b/pkgs/by-name/tu/turso/package.nix
-index f2315e5499a8..20ad4bdb6df3 100644
---- a/pkgs/by-name/tu/turso/package.nix
-+++ b/pkgs/by-name/tu/turso/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "turso";
--  version = "0.3.2";
-+  version = "0.4.0-pre.1";
- 
-   src = fetchFromGitHub {
-     owner = "tursodatabase";
-     repo = "turso";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-biElXD4d6h28Nq7LIjuL+at/y69TxnsJzvnEX8cOM9E=";
-+    hash = "sha256-+COcrW6KD/ckekwmmDqRDgR3CD1Y+r4Yzpx/sVlIxGc=";
-   };
- 
--  cargoHash = "sha256-G2VowcxnCRulQ4pJcpfJbH73vkG+KIteeUF1Hq8TEZg=";
-+  cargoHash = "sha256-I5/3o9HQQEu17UyzNWdqnmKJ1irSHacsXkeVQoY4jw8=";
- 
-   cargoBuildFlags = [
-     "-p"
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-459728-to-release-25.05 origin/release-25.05
+cd .worktree/backport-459728-to-release-25.05
+git switch --create backport-459728-to-release-25.05
+git cherry-pick -x 16608c6329b6f52a29c801cb648adfa4ad5eff43 8dc52c844c5dcdf385a267f00ca422baeeeeacf5
+```
