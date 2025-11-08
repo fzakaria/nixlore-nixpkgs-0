@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.philipstv: 2.1.1 -> 3.0.1
-Date: Sat, 08 Nov 2025 01:31:29 +0000
-Message-ID: <459629.patch.4a8f2c2a693d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.philipstv: modernize
+Date: Sat, 08 Nov 2025 01:31:30 +0000
+Message-ID: <459629.patch.af0f9f884d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <459629@nixpkgs.nixlore.dev>
 References: <459629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459629/commits/4a8f2c2a693d004e14d720aa7a2711f6731f1375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459629/commits/af0f9f884d1b59e9b1fd0dc8834022efc3ae4d65
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/philipstv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/philipstv/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/philipstv/default.nix b/pkgs/development/python-modules/philipstv/default.nix
-index d482554a755d..5f0231d9e695 100644
+index 5f0231d9e695..82ecfccb3130 100644
 --- a/pkgs/development/python-modules/philipstv/default.nix
 +++ b/pkgs/development/python-modules/philipstv/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "philipstv";
--  version = "2.1.1";
-+  version = "3.0.1";
+@@ -2,7 +2,6 @@
+   lib,
+   fetchFromGitHub,
+   buildPythonPackage,
+-  pythonOlder,
+   poetry-core,
+   poetry-dynamic-versioning,
+   installShellFiles,
+@@ -21,8 +20,6 @@ buildPythonPackage rec {
+   version = "3.0.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "bcyran";
      repo = "philipstv";
-     tag = version;
--    hash = "sha256-BvQurZls9NjtHhTXLQ9t8fHkAF/QU/c6mmRvNmE0v90=";
-+    hash = "sha256-9OlPaGruD6HDJArvIOb/pIVw5nqTUleDfxeYp2xBbEA=";
-   };
- 
-   build-system = [
+@@ -65,7 +62,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "CLI and library to control Philips Android-powered TVs";
+     homepage = "https://github.com/bcyran/philipstv";
+-    changelog = "https://github.com/bcyran/philipstv/releases/tag/${version}";
++    changelog = "https://github.com/bcyran/philipstv/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     mainProgram = "philipstv";
+     maintainers = with lib.maintainers; [ bcyran ];
