@@ -1,39 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oneanime: 1.4.1 -> 1.4.3
-Date: Sat, 08 Nov 2025 12:34:08 +0000
-Message-ID: <450646.c3506505591@nixpkgs.nixlore.dev>
-In-Reply-To: <450646@nixpkgs.nixlore.dev>
-References: <450646@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lmms - cmake 4.0
+Date: Sat, 08 Nov 2025 22:43:02 +0000
+Message-ID: <450908.closed.1762641782@nixpkgs.nixlore.dev>
+In-Reply-To: <450908@nixpkgs.nixlore.dev>
+References: <450908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450646#issuecomment-3506505591
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450908
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 450646`
-Commit: `a62ac70bdca04c9749603a46bf78929b11a2020d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- oneanime
-- oneanime.debug
-- oneanime.pubcache
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- oneanime
-- oneanime.debug
-- oneanime.pubcache
+Closed.
