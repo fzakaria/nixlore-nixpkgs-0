@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.av: 15.1.0 -> 16.0.1
-Date: Sat, 08 Nov 2025 05:34:06 +0000
-Message-ID: <458723.c3506011446@nixpkgs.nixlore.dev>
-In-Reply-To: <458723@nixpkgs.nixlore.dev>
-References: <458723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: 2.53.7 -> 2.53.8
+Date: Sat, 08 Nov 2025 05:36:12 +0000
+Message-ID: <458700.r3437603720@nixpkgs.nixlore.dev>
+In-Reply-To: <458700@nixpkgs.nixlore.dev>
+References: <458700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458723#issuecomment-3506011446
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458700#pullrequestreview-3437603720
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't the number of rebuilds here above the threshold usually allowed for direct merges to `master` though?
+Changes requested.
 
-Those are mostly Home Assistant tests, we usually merge them into master.
+Superceded by #459671
