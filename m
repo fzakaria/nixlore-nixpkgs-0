@@ -1,59 +1,76 @@
-From: "Serhii Khoma" <sergey@nordicresults.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agevault: init at 1.1.1
-Date: Sat, 08 Nov 2025 13:38:32 +0000
-Message-ID: <459756.patch.8ef90395ab64@nixpkgs.nixlore.dev>
-In-Reply-To: <459756@nixpkgs.nixlore.dev>
-References: <459756@nixpkgs.nixlore.dev>
+Subject: clang-tools: lacks clang-format-diff script
+Date: Sat, 08 Nov 2025 13:43:02 +0000
+Message-ID: <459757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459756/commits/8ef90395ab6497a682b4440d4d9f28e81d678b85
-X-GitHub-Login: srghma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459757
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/agevault/package.nix | 34 ++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ag/agevault/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ag/agevault/package.nix b/pkgs/by-name/ag/agevault/package.nix
-new file mode 100644
-index 000000000000..7cb530efda85
---- /dev/null
-+++ b/pkgs/by-name/ag/agevault/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "agevault";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ndavd";
-+    repo = "agevault";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-f7t/hzBfZi3OJtYPM4n5bDhm+LcceinDUZIpVsSSl/s=";
-+  };
-+
-+  vendorHash = "sha256-jiSYg4+RLzezW1D1kWxmNoEn0rlbXRzU3BsK16aP0tw=";
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/ndavd/agevault";
-+    changelog = "https://github.com/ndavd/agevault/releases/tag/v${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [ srghma ];
-+    mainProgram = "agevault";
-+    description = "Directory encryption tool using age file encryption";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+  };
-+})
+- Unstable (25.11)
+
+### Describe the bug
+
+The [clang-format-diff](https://github.com/llvm/llvm-project/blob/main/clang/tools/clang-format/clang-format-diff.py) script is not included in clang-tools, or in nixpkgs at all, for that matter.
+
+### Steps to reproduce
+
+Obtain clang-tools. clang-format-diff(.py) will not be present in your PATH.
+
+### Expected behaviour
+
+clang-format-diff should be shipped with clang-tools.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.7, NixOS, 25.11 (Xantusia), 25.11pre889928.ae814fd3904b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/iqajr40sbp2iawj6g1f2z0vidj9f5sfd-nixos/nixos`
+
+### Notify maintainers
+
+@Patryk27 @RossComputerGuy @alyssais @Ericson2314 @dtzWill @emilazy @lovek323 @rrbutani @sternenseemann
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/459757
