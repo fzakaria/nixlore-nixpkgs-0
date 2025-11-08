@@ -1,25 +1,23 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc: add missing licenses
-Date: Sat, 08 Nov 2025 21:16:09 +0000
-Message-ID: <459856.rc2507169685@nixpkgs.nixlore.dev>
-In-Reply-To: <459856.patch.a1dc80ac3bbb@nixpkgs.nixlore.dev>
-References: <459856@nixpkgs.nixlore.dev> <459856.patch.a1dc80ac3bbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pycookiecheat: add optional dependencies
+Date: Sat, 08 Nov 2025 21:19:43 +0000
+Message-ID: <459709.c3506929859@nixpkgs.nixlore.dev>
+In-Reply-To: <459709@nixpkgs.nixlore.dev>
+References: <459709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459856#discussion_r2507169685
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459709#issuecomment-3506929859
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/znc/modules.nix b/pkgs/applications/networking/znc/modules.nix
-> @@ -139,6 +139,8 @@ in
->        description = "ZNC FiSH module";
->        homepage = "https://github.com/oilslump/znc-fish";
->        maintainers = [ lib.maintainers.offline ];
-> +      # has no license
-> +      licenses = lib.licenses.unfree;
+This seems reasonable, but it seems to fall in the "should not be listed at all" category, as this is not part of my package metadata and its absence is handled "gracefully"[^1]:
 
-```suggestion
-      license = lib.licenses.unfree;
-```
+<https://github.com/NixOS/nixpkgs/blob/b8ca22dc7adb767cc1b13629607a4f37d47ff903/doc/languages-frameworks/python.section.md#how-to-add-optional-dependencies-python-optional-dependencies>
+
+> The optional-dependencies attribute should only be used for dependency groups as defined in package metadata. If a package gracefully handles missing dependencies in runtime but doesn't advertise it through package metadata, then these dependencies should not be listed at all.
+
+[^1]: Or at least it is guarded by a try / except: https://github.com/n8henrie/pycookiecheat/blob/fe0d6896eda7a5687460843102625fe2e3b6d485/src/pycookiecheat/chrome.py#L197
+
+I'm not very familiar with nixpkgs exposing `optional-dependencies` in this way -- what is the benefit?
