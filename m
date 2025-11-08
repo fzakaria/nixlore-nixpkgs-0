@@ -1,30 +1,25 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: adopt
-Date: Sat, 08 Nov 2025 18:54:27 +0000
-Message-ID: <459839.patch.7446242d145f@nixpkgs.nixlore.dev>
-In-Reply-To: <459839@nixpkgs.nixlore.dev>
-References: <459839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sqlalchemy-views: disable
+Date: Sat, 08 Nov 2025 18:57:31 +0000
+Message-ID: <459796.r3438534889@nixpkgs.nixlore.dev>
+In-Reply-To: <459796@nixpkgs.nixlore.dev>
+References: <459796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459839/commits/7446242d145fdc4b18848b154df95c9fdbcaf79d
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459796#pullrequestreview-3438534889
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-binstall/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index c894974e9a07..76b2d4ed3e82 100644
---- a/pkgs/by-name/ca/cargo-binstall/package.nix
-+++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -68,6 +68,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/cargo-bins/cargo-binstall";
-     changelog = "https://github.com/cargo-bins/cargo-binstall/releases/tag/v${version}";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ mdaniels5757 ];
-   };
- }
+LGTM!
+
+Side note: Upstream looks pretty abandoned if you ask me, so we might even wanna consider dropping it completely.
+
+- The last real code change and release were in 2023, and the changes made this year didn't even pass CI upstream.
+- The package is just a leaf package in nixpkgs. There are no consumers of this library.
+- We don't officially support the Python <3.12 package sets anymore anyway.
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
