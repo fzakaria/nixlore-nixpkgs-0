@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "S0AndS0" <S0AndS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-plugins: 16.0.0 -> 16.0.1
-Date: Sat, 08 Nov 2025 22:59:46 +0000
-Message-ID: <455579.c3507120300@nixpkgs.nixlore.dev>
-In-Reply-To: <455579@nixpkgs.nixlore.dev>
-References: <455579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-freeze: Init at 0.2.2
+Date: Sat, 08 Nov 2025 23:32:09 +0000
+Message-ID: <455648.rc2507359686@nixpkgs.nixlore.dev>
+In-Reply-To: <455648.rc2470284950@nixpkgs.nixlore.dev>
+References: <455648@nixpkgs.nixlore.dev> <455648.rc2470284950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455579#issuecomment-3507120300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455648#discussion_r2507359686
+X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/go/go-freeze/package.nix b/pkgs/by-name/go/go-freeze/package.nix
 
-https://discourse.nixos.org/t/extra-builtins-linker-errors/71877/7
+Not sure what hook I was using before, but for what ever reason `installHook` seems to be ignored because it's now installed as `freeze` instead of `go-freeze` on my device :-\
+
+Not an issue for me, but will be an issue for anyone who's already installed `pkgs.freeze`
+
+> Edit; `installPhase` gets triggered...  but that doesn't have a `$out/bin` or even `$out` path :-/
+>
+> I had to go spelunking in `pkgs/build-support/go/module.nix` to find (maybe re-find as it has been a bit) that `postInstall` is where `$out/bin` exists :tada:
