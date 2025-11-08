@@ -1,12 +1,12 @@
 From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mkdocs-glightbox 0.4.0 -> 0.5.2
-Date: Sat, 08 Nov 2025 04:27:14 +0000
-Message-ID: <457858.rc2506188994@nixpkgs.nixlore.dev>
+Date: Sat, 08 Nov 2025 04:29:02 +0000
+Message-ID: <457858.rc2506192335@nixpkgs.nixlore.dev>
 In-Reply-To: <457858.rc2506148250@nixpkgs.nixlore.dev>
 References: <457858@nixpkgs.nixlore.dev> <457858.rc2506148250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457858#discussion_r2506188994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457858#discussion_r2506192335
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "v${version}";
 > +    fetchSubmodules = true;
 
-It uses an unreleased version of lexbor.
+I will take a look tomorrow.
