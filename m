@@ -1,42 +1,19 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alcove: init at 1.4.1
-Date: Sat, 08 Nov 2025 18:35:10 +0000
-Message-ID: <459821.c3506786671@nixpkgs.nixlore.dev>
-In-Reply-To: <459821@nixpkgs.nixlore.dev>
-References: <459821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melmatcheq-lv2: 0.1 -> 0.1-unstable-2025-01-30
+Date: Sat, 08 Nov 2025 18:36:42 +0000
+Message-ID: <459831.r3438521868@nixpkgs.nixlore.dev>
+In-Reply-To: <459831@nixpkgs.nixlore.dev>
+References: <459831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459821#issuecomment-3506786671
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459831#pullrequestreview-3438521868
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Please have a look at CI, formatting didn't pass.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Unfortunately I can't test the plugin because I don't use any software that supports LV2 plugins, but other than the CI failures, LGTM!
 
-Command: `nixpkgs-review pr 459821`
-Commit: [`f16252ee9bb03126bd774c97d908f5a8e90a349f`](https://github.com/NixOS/nixpkgs/commit/f16252ee9bb03126bd774c97d908f5a8e90a349f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f16252ee9bb03126bd774c97d908f5a8e90a349f..pull/459821/head))
-Merge: [`e052f166738d5708df1264c6748096f2822c52b1`](https://github.com/NixOS/nixpkgs/commit/e052f166738d5708df1264c6748096f2822c52b1)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19196919485
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- alcove
+Also, for tracking purposes: #457852, #459759
