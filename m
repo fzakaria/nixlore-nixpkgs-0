@@ -1,19 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Correct comment syntax in neovim.nix
-Date: Sat, 08 Nov 2025 17:08:37 +0000
-Message-ID: <459811.r3438483011@nixpkgs.nixlore.dev>
-In-Reply-To: <459811@nixpkgs.nixlore.dev>
-References: <459811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: backport fix high CPU usage with Wayland clipboard
+Date: Sat, 08 Nov 2025 17:10:44 +0000
+Message-ID: <459795.r3438483626@nixpkgs.nixlore.dev>
+In-Reply-To: <459795@nixpkgs.nixlore.dev>
+References: <459795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459811#pullrequestreview-3438483011
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459795#pullrequestreview-3438483626
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-
-Please target `master` instead.
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
