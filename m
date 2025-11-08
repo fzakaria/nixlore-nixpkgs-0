@@ -1,35 +1,25 @@
-From: "FKouhai" <frandres00@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hygg: skip test_stdin_processing on darwin
-Date: Sat, 08 Nov 2025 09:44:42 +0000
-Message-ID: <459705.patch.d213dae9bddf@nixpkgs.nixlore.dev>
-In-Reply-To: <459705@nixpkgs.nixlore.dev>
-References: <459705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odamex: 0.9.5 -> 11.1.1; add eljamm to maintainers
+Date: Sat, 08 Nov 2025 09:46:17 +0000
+Message-ID: <459626.c3506319908@nixpkgs.nixlore.dev>
+In-Reply-To: <459626@nixpkgs.nixlore.dev>
+References: <459626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459705/commits/d213dae9bddf494358fac0314e25be9d46da8827
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459626#issuecomment-3506319908
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hygg/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> execvp(/nix/store/112cmdzqzw5shj7rrci269nw0dxqs3ra-odamex-11.1.1/bin/odamex.app/Contents/MacOS/odamex, -waddir, ~/wad:) failed with error 2!
+> execvp(/nix/store/112cmdzqzw5shj7rrci269nw0dxqs3ra-odamex-11.1.1/bin/odamex.app/Contents/MacOS/odamex, -waddir, ~/wad:) failed with error 2!
 
-diff --git a/pkgs/by-name/hy/hygg/package.nix b/pkgs/by-name/hy/hygg/package.nix
-index ff1901af28cd..00f166181a7e 100644
---- a/pkgs/by-name/hy/hygg/package.nix
-+++ b/pkgs/by-name/hy/hygg/package.nix
-@@ -28,7 +28,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # e2e test fails since it cant find the input pdf file
-     "--skip=tests::test_end_to_end"
-     "--skip=test_epub_processing"
--  ];
-+  ]
-+  ## Skipping this test due to the high variability of its outcome
-+  ## When the package was merged the test was passing but on hydra its not
-+  ## Look at PR #448907
-+  ++ (if pkgs.stdenv.isDarwin then [ "--skip=test_stdin_processing" ] else [ ]);
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+this error have a strange path, because I have:
+/nix/store/112cmdzqzw5shj7rrci269nw0dxqs3ra-odamex-11.1.1/bin/odalaunch
+/nix/store/112cmdzqzw5shj7rrci269nw0dxqs3ra-odamex-11.1.1/Applications/odalaunch.app
+
+my odamex directory is set as /nix/store/112cmdzqzw5shj7rrci269nw0dxqs3ra-odamex-11.1.1/bin
+
+Regarding the interface issues, I found this:
+https://github.com/odamex/odamex/issues/1399 that maybe can be patched with https://github.com/odamex/odamex/pull/1402
