@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-mongodb: 0.2.0 -> 0.2.0.dev1
-Date: Sat, 08 Nov 2025 16:49:17 +0000
-Message-ID: <459805.patch.bf2f1b2f8480@nixpkgs.nixlore.dev>
-In-Reply-To: <459805@nixpkgs.nixlore.dev>
-References: <459805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpin sbcl for stumpwm
+Date: Sat, 08 Nov 2025 16:49:38 +0000
+Message-ID: <459799.merged.1762620578@nixpkgs.nixlore.dev>
+In-Reply-To: <459799@nixpkgs.nixlore.dev>
+References: <459799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459805/commits/bf2f1b2f8480fda4cb9dbc37890576ea7827d44f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459799
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
-index 293aebc76c04..2f687d856398 100644
---- a/pkgs/development/python-modules/langchain-mongodb/default.nix
-+++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-mongodb";
--  version = "0.2.0";
-+  version = "0.2.0.dev1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-mongodb==${version}";
--    hash = "sha256-Jd9toXkS9dGtSIrJQ/5W+swV1z2BJOJKBtkyGzj3oSc=";
-+    hash = "sha256-WWWOs0hg0hTWUGA7e8lkl4oUI1yVL0HJEq+wyx9YYcE=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/mongodb";
+Merged into master as 3dbf027039ab2777c173cd42f92cda4788af846c.
