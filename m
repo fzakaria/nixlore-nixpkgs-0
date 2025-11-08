@@ -1,44 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 25.05] teleport_16: 16.5.16 -> 16.5.18; teleport_17: 17.7.5 -> 17.7.8; teleport_18: 18.2.2 -> 18.3.1
-Date: Sat, 08 Nov 2025 20:46:47 +0000
-Message-ID: <459275.c3506884775@nixpkgs.nixlore.dev>
-In-Reply-To: <459275@nixpkgs.nixlore.dev>
-References: <459275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.matlink-gpapi, python3Packages.gplaycli: cleanup, fix build dependency on old protoc
+Date: Sat, 08 Nov 2025 20:50:09 +0000
+Message-ID: <459332.c3506888326@nixpkgs.nixlore.dev>
+In-Reply-To: <459332@nixpkgs.nixlore.dev>
+References: <459332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459275#issuecomment-3506884775
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459332#issuecomment-3506888326
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Can't we just drop all the gplay stuff? It is questionable whether 5 years old google play API still works, i don't see the worth in fixing this. Apparently its been broken since last year too...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@LordGrimmauld It's polite to note that you slid in with a deletion, especially on such short notice. (FYI, I'm fine with it being removed.)
 
-Command: `nixpkgs-review pr 459275 --package nixosTests.teleport`
-Commit: `4346d33a0fb0f895857faabf0b39fff38acd23a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 tests built:
-
-- nixosTests.teleport.basic_16
-- nixosTests.teleport.basic_17
-- nixosTests.teleport.basic_18
-- nixosTests.teleport.minimal_16
-- nixosTests.teleport.minimal_17
-- nixosTests.teleport.minimal_18
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 tests built:
-
-- nixosTests.teleport.basic_16
-- nixosTests.teleport.basic_17
-- nixosTests.teleport.basic_18
-- nixosTests.teleport.minimal_16
-- nixosTests.teleport.minimal_17
-- nixosTests.teleport.minimal_18
+Superceded by #459733
