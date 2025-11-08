@@ -1,58 +1,46 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "Yechiel Worenklein" <41305372+yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] burpsuite: 2025.10.1 -> 2025.10.3
-Date: Sat, 08 Nov 2025 18:15:59 +0000
-Message-ID: <459828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] burpsuite: 2025.10.1 -> 2025.10.3
+Date: Sat, 08 Nov 2025 18:16:00 +0000
+Message-ID: <459828.patch.35bbdb28111c@nixpkgs.nixlore.dev>
+In-Reply-To: <459828@nixpkgs.nixlore.dev>
+References: <459828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459828/commits/35bbdb28111c191a4166b5f0e5436a22bd4ed287
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://portswigger.net/burp/releases/professional-community-2025-10-2
-https://portswigger.net/burp/releases/professional-community-2025-10-3
-
-Used updated script from https://github.com/NixOS/nixpkgs/pull/458771 for this
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bu/burpsuite/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459828
-base-commit: c467fef3524c4d74b6aeb6c0ef90329561dd09c6
+diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
+index 8d250a144294..ecd564619781 100644
+--- a/pkgs/by-name/bu/burpsuite/package.nix
++++ b/pkgs/by-name/bu/burpsuite/package.nix
+@@ -9,20 +9,20 @@
+ }:
+ 
+ let
+-  version = "2025.10.1";
++  version = "2025.10.3";
+ 
+   product =
+     if proEdition then
+       {
+         productName = "pro";
+         productDesktop = "Burp Suite Professional Edition";
+-        hash = "sha256-aLP8jVHuKmp4yzcd1KsgidAhWUxoJo0beGwq/6I4n4A=";
++        hash = "sha256-4XGIFjklYfHBJ/HIdJ7C1eTpLAq0nC3VSP6O/R3tdJw=";
+       }
+     else
+       {
+         productName = "community";
+         productDesktop = "Burp Suite Community Edition";
+-        hash = "sha256-HiYdJrnTg0HkCt+lXKkhfGawp/NZQmhH4sGytlpiLU8=";
++        hash = "sha256-28dsTC0AEHT6IO9he1Rc3xglnf8epdXJitZ1BdCLrYE=";
+       };
+ 
+   src = fetchurl {
