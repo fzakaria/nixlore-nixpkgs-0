@@ -1,17 +1,25 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscan2pdf: 2.13.4 -> 2.13.5 (and fix build with imagemagick7)
-Date: Sat, 08 Nov 2025 16:37:45 +0000
-Message-ID: <458322.r3438473633@nixpkgs.nixlore.dev>
-In-Reply-To: <458322@nixpkgs.nixlore.dev>
-References: <458322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.fetchtorrent: verify and delete in postFetch
+Date: Sat, 08 Nov 2025 17:08:45 +0000
+Message-ID: <458193.c3506723522@nixpkgs.nixlore.dev>
+In-Reply-To: <458193@nixpkgs.nixlore.dev>
+References: <458193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458322#pullrequestreview-3438473633
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458193#issuecomment-3506723522
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hmm. I'm also seeing the error @roberth is seeing. I expect the issue is this line in the log:
 
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+    Failed opening torrent file `https://webtorrent.io/torrents/sintel.torrent'
+
+That looks to me like the webtorrent.io link is broken.  The rqbit backend provides more useful error output here:
+
+    ERROR rqbit: error adding "https://webtorrent.io/torrents/sintel.torrent": GET https://webtorrent.io/torrents/sintel.torrent returned 504 Gateway Timeout
+
+It looks like https://webtorrent.io/ is just offline at the moment.
+
+I don't think the failure is related to the PR in any way, but it does suggest that maybe the torrent file should be stored alongside the test rather than fetched from a web URI, given part of the point of Bittorent is to avoid a single site going down breaking the entire download process!
