@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfal2: 2.23.2 -> 2.23.5
-Date: Sat, 08 Nov 2025 08:19:40 +0000
-Message-ID: <459457.merged.1762589980@nixpkgs.nixlore.dev>
-In-Reply-To: <459457@nixpkgs.nixlore.dev>
-References: <459457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zatackax: enable on darwin
+Date: Sat, 08 Nov 2025 08:21:53 +0000
+Message-ID: <459206.merged.1762590113@nixpkgs.nixlore.dev>
+In-Reply-To: <459206@nixpkgs.nixlore.dev>
+References: <459206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459457
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459206
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43e2620795db8bc197888672334460b2e9ea71f2.
+Merged into master as 6c8e5b93c5b69b24f319e970725ea2e87e24cedd.
