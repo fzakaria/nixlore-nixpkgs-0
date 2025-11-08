@@ -1,23 +1,22 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `radarr`, `sonarr`, and `prowlarr` are referencing deprecated name *NzbDrone*
-Date: Sat, 08 Nov 2025 22:08:05 +0000
-Message-ID: <459421.c3507011668@nixpkgs.nixlore.dev>
-In-Reply-To: <459421@nixpkgs.nixlore.dev>
-References: <459421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-arc-theme
+Date: Sat, 08 Nov 2025 22:09:03 +0000
+Message-ID: <459388.c3507013872@nixpkgs.nixlore.dev>
+In-Reply-To: <459388@nixpkgs.nixlore.dev>
+References: <459388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459421#issuecomment-3507011668
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459388#issuecomment-3507013872
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The packages `radarr`, `sonarr`, and `prowlarr` are referencing a deprecated package/name _“NzbDrone”_, which might have been a precursor to these (or one of those) packages, if I understand correctly.
+And on the package's eligibility to be in Nixpkgs:
 
-This is correct — NzbDrone is Sonarr’s old name, and what is still used as the C# package name (which is why it’s referenced in all the *arrs).
+> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
 
----
+6 commits by a single person, zero contributions from outside. Is this really a mature piece of software?
 
-As for the data directory, sure, but by this point it’s a default that people depend on… feel free to submit a PR keying off `stateVersion`, though!
-
-cc @fadenb @purcell @tie @niklaskorz as Sonarr maintainers
+One of the Nix(pkgs) ecosystem advantages is that it's easy to package software in your own config
