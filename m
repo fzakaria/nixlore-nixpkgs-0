@@ -1,38 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weblate: 5.14 -> 5.14.3
-Date: Sat, 08 Nov 2025 13:24:18 +0000
-Message-ID: <459748.c3506541275@nixpkgs.nixlore.dev>
-In-Reply-To: <459748@nixpkgs.nixlore.dev>
-References: <459748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gimp2: apply security fixes
+Date: Sat, 08 Nov 2025 13:25:18 +0000
+Message-ID: <459751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459748#issuecomment-3506541275
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459751
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #459711.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 459748`
-Commit: `3137ea162853059f50baa75a8e1994fe6473f885`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- weblate
-- weblate.dist
-- weblate.static
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- weblate
-- weblate.dist
-- weblate.static
+GitHub: https://github.com/NixOS/nixpkgs/pull/459751
+base-commit: aaa9bfb0d24754915d4c0de6ff05038234cf6c86
