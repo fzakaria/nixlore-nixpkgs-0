@@ -1,81 +1,53 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ac-library: fix darwin build
-Date: Sat, 08 Nov 2025 22:17:02 +0000
-Message-ID: <459860.r3438892032@nixpkgs.nixlore.dev>
-In-Reply-To: <459860@nixpkgs.nixlore.dev>
-References: <459860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate: add man outputs to all packages that have man pages
+Date: Sat, 08 Nov 2025 22:19:52 +0000
+Message-ID: <459883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459860#pullrequestreview-3438892032
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459883
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#459860](https://github.com/NixOS/nixpkgs/pull/459860)
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 459860`
-Commit: [`afd4343cadc0088ef89379347634f2745de87d53`](https://github.com/NixOS/nixpkgs/commit/afd4343cadc0088ef89379347634f2745de87d53) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/afd4343cadc0088ef89379347634f2745de87d53..pull/459860/head))
-Merge: [`44ed51a7d23fc9cfb745091e5b7b134bf6dcf314`](https://github.com/NixOS/nixpkgs/commit/44ed51a7d23fc9cfb745091e5b7b134bf6dcf314)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/jopejoe1/nixpkgs-review-gha/actions/runs/19199067078
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ac-library
-- ac-library.dev
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- ac-library
-- ac-library.dev
-
----
-
-Error logs: `aarch64-linux`
-
-ac-library
-<pre>cc1plus: note: unrecognized command-line option &#x27;-Wno-character-conversion&#x27; may have been intended to silence earlier diagnostics
-[ 68%] Linking CXX executable ConvolutionTest
-[ 68%] Built target ConvolutionTest
-[ 70%] Building CXX object CMakeFiles/MaxflowTest.dir/maxflow_test.cpp.o
-[ 72%] Linking CXX executable MaxflowTest
-[ 72%] Built target MaxflowTest
-[ 75%] Building CXX object CMakeFiles/MincostflowTest.dir/mincostflow_test.cpp.o
-[ 77%] Linking CXX executable MincostflowTest
-[ 77%] Built target MincostflowTest
-[ 79%] Building CXX object CMakeFiles/BitTest.dir/bit_test.cpp.o
-[ 81%] Linking CXX executable BitTest
-[ 81%] Built target BitTest
-[ 84%] Building CXX object CMakeFiles/TypeTraitsTest.dir/type_traits_test.cpp.o
-/build/source/test/unittest/type_traits_test.cpp:47:70: error: static assertion failed
-   47 | static_assert(is_same&lt;unsigned char, internal::to_unsigned_t&lt;char&gt;&gt;::value, &quot;&quot;);
-      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
-cc1plus: note: unrecognized command-line option &#x27;-Wno-character-conversion&#x27; may have been intended to silence earlier diagnostics
-make[2]: *** [CMakeFiles/TypeTraitsTest.dir/build.make:79: CMakeFiles/TypeTraitsTest.dir/type_traits_test.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:736: CMakeFiles/TypeTraitsTest.dir/all] Error 2
-make: *** [Makefile:146: all] Error 2</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- ac-library
-- ac-library.dev
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- ac-library
-- ac-library.dev
+GitHub: https://github.com/NixOS/nixpkgs/pull/459883
+base-commit: 23088878435e3fddf85ccad855201c63dff211f8
