@@ -1,69 +1,74 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] nodePackages: remove some archived and abandoned projects
-Date: Sat, 08 Nov 2025 04:10:44 +0000
-Message-ID: <459653@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] nodePackages.npm-merge-driver: drop
+Date: Sat, 08 Nov 2025 04:10:45 +0000
+Message-ID: <459653.patch.2e6c73c34e7f@nixpkgs.nixlore.dev>
+In-Reply-To: <459653@nixpkgs.nixlore.dev>
+References: <459653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459653/commits/2e6c73c34e7f01fa05ab06ce908aed8070be0946
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kinda sick of merge conflicts so fewer but bigger PR approach here we go(more to come)
-
-Repos archived:
-* npm-merge-driver
-* mastodon-bot
-
-Abandoned/Unmaintained:
-* csslint
-* elm-oracle
-* fleek-cli(upstream repo deleted)
-* lua-fmt
-* speed-test
-* tern
-* ts-node
-* wring
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upstream repo is archived.
 ---
+ pkgs/development/node-packages/aliases.nix     |  1 +
+ .../node-packages/node-packages.json           |  1 -
+ .../node-packages/node-packages.nix            | 18 ------------------
+ 3 files changed, 1 insertion(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459653
-base-commit: 5082a6ff9afb880bec2d1e915d5614f07a2aaf0a
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 0a5ff76f605f..f5a94b70e1b1 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -219,6 +219,7 @@ mapAliases {
+     };
+   }); # added 2024-10-04
+   inherit (pkgs) npm-check-updates; # added 2023-08-22
++  npm-merge-driver = throw "'npm-merge-driver' has been removed, since the upstream repo was archived on Aug 11, 2021"; # Added 2025-11-07
+   ocaml-language-server = throw "ocaml-language-server was removed because it was abandoned upstream"; # added 2023-09-04
+   orval = throw "orval has been removed because it was broken"; # added 2025-03-23
+   parcel = throw "parcel has been removed because it was broken"; # added 2025-03-12
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index 93dc30789725..41ba101d9ee1 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -66,7 +66,6 @@
+ , "node-gyp-build"
+ , "node2nix"
+ , "np"
+-, "npm-merge-driver"
+ , "nrm"
+ , "parsoid"
+ , "peerflix"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index d8daeb941a20..522a63354ee8 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -41175,24 +41175,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  npm-merge-driver = nodeEnv.buildNodePackage {
+-    name = "npm-merge-driver";
+-    packageName = "npm-merge-driver";
+-    version = "2.3.6";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/npm-merge-driver/-/npm-merge-driver-2.3.6.tgz";
+-      sha512 = "uPjCEWZ93f379zw0AMEgFtZIlpSSnpXc8BEIcs8yYHEZs5Y3d85OZHisLjNhjbYnbdAznxTq+VbyBWAQZDEm9w==";
+-    };
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "git merge driver for automatically merging lockfiles";
+-      homepage = "https://github.com/npm/npm-merge-driver#readme";
+-      license = "ISC";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   nrm = nodeEnv.buildNodePackage {
+     name = "nrm";
+     packageName = "nrm";
