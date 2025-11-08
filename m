@@ -1,74 +1,127 @@
 From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] check-meta: init type
-Date: Sat, 08 Nov 2025 15:15:26 +0000
-Message-ID: <459780.patch.9ad80ccaa3ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] doc/stdenv/meta: add package type section
+Date: Sat, 08 Nov 2025 15:15:27 +0000
+Message-ID: <459780.patch.dfd5cb44698f@nixpkgs.nixlore.dev>
 In-Reply-To: <459780@nixpkgs.nixlore.dev>
 References: <459780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459780/commits/9ad80ccaa3ede887a2fb936bde50fe10c9dbf57d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459780/commits/dfd5cb44698fdb78d38367ee34106e85d81707b7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/check-meta.nix | 6 ++++++
- pkgs/stdenv/generic/meta-types.nix | 8 ++++++++
- 2 files changed, 14 insertions(+)
+ doc/redirects.json         | 33 +++++++++++++++++++++++++++
+ doc/stdenv/meta.chapter.md | 46 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 79 insertions(+)
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index b99f2531831c..c1611c7dc624 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -27,6 +27,7 @@ let
-     isAttrs
-     isString
-     mapAttrs
-+    packageTypes
-     ;
+diff --git a/doc/redirects.json b/doc/redirects.json
+index f04c43729845..7e8025200efa 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -155,6 +155,36 @@
+   "julec-hook-variables": [
+     "index.html#julec-hook-variables"
+   ],
++  "lib.packageTypes.application": [
++    "index.html#lib.packageTypes.application"
++  ],
++  "lib.packageTypes.container": [
++    "index.html#lib.packageTypes.container"
++  ],
++  "lib.packageTypes.data": [
++    "index.html#lib.packageTypes.data"
++  ],
++  "lib.packageTypes.device-driver": [
++    "index.html#lib.packageTypes.device-driver"
++  ],
++  "lib.packageTypes.file": [
++    "index.html#lib.packageTypes.file"
++  ],
++  "lib.packageTypes.firmware": [
++    "index.html#lib.packageTypes.firmware"
++  ],
++  "lib.packageTypes.framework": [
++    "index.html#lib.packageTypes.framework"
++  ],
++  "lib.packageTypes.library": [
++    "index.html#lib.packageTypes.library"
++  ],
++  "lib.packageTypes.operating-system": [
++    "index.html#lib.packageTypes.operating-system"
++  ],
++  "lib.packageTypes.runtime": [
++    "index.html#lib.packageTypes.runtime"
++  ],
+   "major-ghc-deprecation": [
+     "index.html#major-ghc-deprecation"
+   ],
+@@ -268,6 +298,9 @@
+   "sec-meta-identifiers-cpe": [
+     "index.html#sec-meta-identifiers-cpe"
+   ],
++  "sec-meta-type": [
++    "index.html#sec-meta-type"
++  ],
+   "sec-modify-via-packageOverrides": [
+     "index.html#sec-modify-via-packageOverrides"
+   ],
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index 947009869ff1..73919c070902 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -249,6 +249,52 @@ Code to be executed on a peripheral device or embedded controller, built by a th
  
-   inherit (lib.lists)
-@@ -363,6 +364,7 @@ let
-         any
-         listOf
-         bool
-+        enum
-         ;
-       platforms = listOf (union [
-         str
-@@ -439,6 +441,8 @@ let
-       isIbusEngine = bool;
-       isGutenprint = bool;
+ Code to run on a VM interpreter or JIT compiled into bytecode by a third party. This includes packages which download Java `.jar` files from another source.
  
-+      type = listOf (enum (attrNames packageTypes));
++## Types {#sec-meta-type}
 +
-       # Used for the original location of the maintainer and team attributes to assist with pings.
-       maintainersPosition = any;
-       teamsPosition = any;
-@@ -659,6 +663,8 @@ let
-       # or nix-env complains: https://github.com/NixOS/nix/blob/2.18.8/src/nix-env/nix-env.cc#L963
-       ${if maintainersPosition == null then null else "maintainersPosition"} = maintainersPosition;
-       ${if teamsPosition == null then null else "teamsPosition"} = teamsPosition;
++As derivations are synonymous with packages in nixpkgs, it is difficult to determine what kind of package a derivation is. To solve this, the `type` attribute exists.
++These types are based on the [component type](https://cyclonedx.org/docs/1.7/json/#components_items_type) in the [CycloneDX SBOM](https://cyclonedx.org) format.
++More types may be added in the future.
 +
-+      type = [ ];
-     }
-     // attrs.meta or { }
-     // {
-diff --git a/pkgs/stdenv/generic/meta-types.nix b/pkgs/stdenv/generic/meta-types.nix
-index a51ae2b12711..f6d991efeeda 100644
---- a/pkgs/stdenv/generic/meta-types.nix
-+++ b/pkgs/stdenv/generic/meta-types.nix
-@@ -95,4 +95,12 @@ lib.fix (self: {
-       name = "union<${concatStringsSep "," (map (t: t.name) types)}>";
-       verify = v: any (func: func v) funcs;
-     };
++### `lib.packageTypes.application` {#lib.packageTypes.application}
 +
-+  enum =
-+    values:
-+    assert isList values;
-+    {
-+      name = "enum<${concatStringsSep "," (map toString values)}>";
-+      verify = v: any (i: i == v) values;
-+    };
- })
++A generic application, commonly a GUI or CLI tool.
++
++### `lib.packageTypes.framework` {#lib.packageTypes.framework}
++
++A framework used for developing or running applications.
++
++### `lib.packageTypes.library` {#lib.packageTypes.library}
++
++A library, applications and frameworks usually depends on these.
++
++### `lib.packageTypes.container` {#lib.packageTypes.container}
++
++A derivation which contains a runtime format. An example would be a Docker or OCI container as a tarball.
++
++### `lib.packageTypes.runtime` {#lib.packageTypes.runtime}
++
++A derivation which contains a runtime environment. A wrapped environment produced by something like `buildEnv` is an example of this.
++
++### `lib.packageTypes.operating-system` {#lib.packageTypes.operating-system}
++
++A software operating system, a NixOS toplevel derivation is an example of an operating-system type.
++
++### `lib.packageTypes.firmware` {#lib.packageTypes.firmware}
++
++Firmware is a special type of software which provides low-level control of hardware.
++
++### `lib.packageTypes.device-driver` {#lib.packageTypes.device-driver}
++
++A device driver is a piece of software which is loaded in to provide software access to various hardware devices.
++
++### `lib.packageTypes.file` {#lib.packageTypes.file}
++
++A derivation which outputs a file.
++
++### `lib.packageTypes.data` {#lib.packageTypes.data}
++
++A derivation containing data.
++
+ ## Software identifiers {#sec-meta-identifiers}
+ 
+ Package's `meta.identifiers` attribute specifies information about software identifiers associated with this package. Software identifiers are used, for example:
