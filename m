@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.mypy-boto3-opensearch: 1.40.61 -> 1.40.69
-Date: Sat, 08 Nov 2025 21:22:37 +0000
-Message-ID: <459873.patch.f32f9f4986d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.mypy-boto3-vpc-lattice: 1.40.59 -> 1.40.69
+Date: Sat, 08 Nov 2025 21:22:38 +0000
+Message-ID: <459873.patch.85677d4fd822@nixpkgs.nixlore.dev>
 In-Reply-To: <459873@nixpkgs.nixlore.dev>
 References: <459873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459873/commits/f32f9f4986d16aa9453ed9935094850dbca6f6d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459873/commits/85677d4fd822d94dbd8e4a6a9059431b78c2e963
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 05b889364b5e..53f03cd81889 100644
+index 53f03cd81889..dc27ac602e39 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -969,8 +969,8 @@ in
-       "sha256-hjgvlTcA18OeMpJIgpl+ml4zSc73HXrUrM0adOzScl4=";
+@@ -1385,8 +1385,8 @@ in
+       "sha256-6usEXd0rpBSaLBKHawPIiPzqfHoNCGVO8c2p0eBqrvs=";
  
-   mypy-boto3-opensearch =
--    buildMypyBoto3Package "opensearch" "1.40.61"
--      "sha256-B5yKX/xElj3pjsLItXJNm5eV+KPmU/ivVz6MR6g88s0=";
-+    buildMypyBoto3Package "opensearch" "1.40.69"
-+      "sha256-ql9SD9ZZ2k54A2oZkSS3wWFfswetl5/oVoGyzYb29wI=";
+   mypy-boto3-vpc-lattice =
+-    buildMypyBoto3Package "vpc-lattice" "1.40.59"
+-      "sha256-39fPl4F2Xiz6+AN8HeGi33Yjj9mfxvU3ZmklLY0STMk=";
++    buildMypyBoto3Package "vpc-lattice" "1.40.69"
++      "sha256-pzWCGZbQ6idUKwNWxGyg45Z4rRzdReADX1u+934VmEs=";
  
-   mypy-boto3-opensearchserverless =
-     buildMypyBoto3Package "opensearchserverless" "1.40.58"
+   mypy-boto3-waf =
+     buildMypyBoto3Package "waf" "1.40.64"
