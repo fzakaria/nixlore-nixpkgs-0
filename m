@@ -1,12 +1,12 @@
 From: "ethanthoma" <ethanthoma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.streamingjson: init at 0.0.5
-Date: Sat, 08 Nov 2025 18:59:26 +0000
-Message-ID: <459699.rc2507074896@nixpkgs.nixlore.dev>
-In-Reply-To: <459699.rc2507031908@nixpkgs.nixlore.dev>
-References: <459699@nixpkgs.nixlore.dev> <459699.rc2507031908@nixpkgs.nixlore.dev>
+Date: Sat, 08 Nov 2025 18:59:40 +0000
+Message-ID: <459699.rc2507074966@nixpkgs.nixlore.dev>
+In-Reply-To: <459699.rc2507032134@nixpkgs.nixlore.dev>
+References: <459699@nixpkgs.nixlore.dev> <459699.rc2507032134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459699#discussion_r2507074896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459699#discussion_r2507074966
 X-GitHub-Login: ethanthoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/streamingjson/default.nix b/pkgs/development/python-modules/streamingjson/default.nix
 > @@ -0,0 +1,35 @@
 > [...]
-> +}:
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-k7AofOStQIkwj75XRbi/1js55EWm84kUdOqEkShKI+M=";
+> +  };
 > +
-> +buildPythonPackage rec {
-> +  pname = "streamingjson";
-> +  version = "0.0.5";
-> +  pyproject = true;
+> +  build-system = [ setuptools ];
 > +
-> +  disabled = pythonOlder "3.7";
+> +  dependencies = [ ];
 
-ok done!
+mb
