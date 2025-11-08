@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: mark as broken haskellPackages last successful Hydra build from 2015 to 2024
-Date: Sat, 08 Nov 2025 16:08:27 +0000
-Message-ID: <459465.rc2506996552@nixpkgs.nixlore.dev>
-In-Reply-To: <459465.patch.3316cb74c71f@nixpkgs.nixlore.dev>
-References: <459465@nixpkgs.nixlore.dev> <459465.patch.3316cb74c71f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.@webassemblyjs/*: repackage or drop
+Date: Sat, 08 Nov 2025 17:29:22 +0000
+Message-ID: <459325.c3506737733@nixpkgs.nixlore.dev>
+In-Reply-To: <459325@nixpkgs.nixlore.dev>
+References: <459325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459465#discussion_r2506996552
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459325#issuecomment-3506737733
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-> @@ -341,6 +341,33 @@ self: super:
-> [...]
-> +    # 2025-11-07: Broken since 2023 - https://github.com/NixOS/nixpkgs/pull/459465
-> +    copilot-c99 = markBroken super.copilot-c99;
-> +    error-codes = markBroken super.error-codes;
-> +    epub-metadata = markBroken super.epub-metadata;
-> +    HsHTSLib = markBroken super.HsHTSLib;
-> +    zlib-bytes = markBroken super.zlib-bytes;
-> +    # 2025-11-07: Broken since 2024 - https://github.com/NixOS/nixpkgs/pull/459465
-> +    bytestring-encoding = markBroken super.bytestring-encoding;
-
-Link https://github.com/msakai/bytestring-encoding/issues/15 here.
+Updated the aliases since they didn't include the version suffixes.
