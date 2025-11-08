@@ -1,30 +1,57 @@
-From: "koraynilay" <koray.fra@gmail.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bees: add missing verbosity level 8
-Date: Sat, 08 Nov 2025 20:21:42 +0000
-Message-ID: <459862.patch.9e2a988b667e@nixpkgs.nixlore.dev>
-In-Reply-To: <459862@nixpkgs.nixlore.dev>
-References: <459862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_audiolib: fix build on darwin
+Date: Sat, 08 Nov 2025 20:22:00 +0000
+Message-ID: <459827.r3438582273@nixpkgs.nixlore.dev>
+In-Reply-To: <459827@nixpkgs.nixlore.dev>
+References: <459827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459862/commits/9e2a988b667e038ad005284dc4c56d16c828e585
-X-GitHub-Login: koraynilay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459827#pullrequestreview-3438582273
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/bees.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/misc/bees.nix b/nixos/modules/services/misc/bees.nix
-index 1bf794988aa5..a5099db3e2ad 100644
---- a/nixos/modules/services/misc/bees.nix
-+++ b/nixos/modules/services/misc/bees.nix
-@@ -17,6 +17,7 @@ let
-     notice = 5;
-     info = 6;
-     debug = 7;
-+    trace = 8;
-   };
- 
-   fsOptions = with lib.types; {
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459827`
+Commit: [`1478dc2ae23d5aedcd98138b8e54b818257e715d`](https://github.com/NixOS/nixpkgs/commit/1478dc2ae23d5aedcd98138b8e54b818257e715d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1478dc2ae23d5aedcd98138b8e54b818257e715d..pull/459827/head))
+Merge: [`4a61db3f0debe1f36296d36d6cb3374dbc9d3ec9`](https://github.com/NixOS/nixpkgs/commit/4a61db3f0debe1f36296d36d6cb3374dbc9d3ec9)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/19198031103
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- SDL_audiolib
+- devilutionx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- SDL_audiolib
+- devilutionx
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- SDL_audiolib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- SDL_audiolib
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
