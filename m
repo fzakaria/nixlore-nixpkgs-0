@@ -1,123 +1,101 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] nodePackages.ts-node: drop
-Date: Sat, 08 Nov 2025 04:10:53 +0000
-Message-ID: <459653.patch.03a735459abb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] nodePackages.wring: drop
+Date: Sat, 08 Nov 2025 04:10:54 +0000
+Message-ID: <459653.patch.337b74b10f37@nixpkgs.nixlore.dev>
 In-Reply-To: <459653@nixpkgs.nixlore.dev>
 References: <459653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459653/commits/03a735459abb33b1d93c8757762bcd23621d196e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459653/commits/337b74b10f37f1d557f6296a7bb6d56bc59e5ce9
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained per https://github.com/TypeStrong/ts-node/issues/2140, and
-as mentioned in the issue, NodeJS now has experimental type stripping
-support, so this shouldn't be needed in the future.
+Unmaintained in the last 9 years, and also relies on PhantomJS, which
+has ceased development and is archived.
 ---
- pkgs/development/node-packages/aliases.nix    |  1 +
- .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 45 -------------------
- pkgs/development/node-packages/overrides.nix  |  8 ----
- 4 files changed, 1 insertion(+), 54 deletions(-)
+ pkgs/development/node-packages/aliases.nix     |  1 +
+ .../node-packages/node-packages.json           |  1 -
+ .../node-packages/node-packages.nix            | 18 ------------------
+ pkgs/top-level/aliases.nix                     |  1 +
+ pkgs/top-level/all-packages.nix                |  2 --
+ 5 files changed, 2 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 4679a9e3b4ac..8002736da157 100644
+index 8002736da157..ece40c1c57ba 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -329,6 +329,7 @@ mapAliases {
-   thelounge-theme-zenburn-sourcecodepro = throw "thelounge-theme-zenburn-sourcecodepro has been removed because thelounge was moved out of nodePackages"; # added 2025-03-12
-   three = throw "three was removed because it was no longer needed"; # Added 2023-09-08
-   triton = pkgs.triton; # Added 2023-05-06
-+  ts-node = throw "'ts-node' was removed because it is unmaintained, and since NodeJS 22.6.0+, experimental TypeScript support is built-in to NodeJS."; # Added 2025-11-07
-   typescript = pkgs.typescript; # Added 2023-06-21
-   inherit (pkgs) typescript-language-server; # added 2024-02-27
-   inherit (pkgs) uglify-js; # added 2024-06-15
+@@ -354,6 +354,7 @@ mapAliases {
+   webpack-dev-server = throw "webpack-dev-server has been removed. You should install it in your JS project instead."; # added 2024-12-05
+   webtorrent-cli = throw "webtorrent-cli has been removed because it was broken"; # added 2025-03-12
+   inherit (pkgs) wrangler; # added 2024-07-01
++  wring = throw "'wring' has been removed since it has been abandoned upstream"; # Added 2025-11-07
+   inherit (pkgs) write-good; # added 2023-08-20
+   inherit (pkgs) yalc; # added 2024-06-29
+   inherit (pkgs) yaml-language-server; # added 2023-09-05
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 498da824ee90..6803fe32bf9b 100644
+index 6803fe32bf9b..5ca242ab9d0b 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -81,7 +81,6 @@
- , "svelte-check"
- , "tiddlywiki"
- , "tsun"
--, "ts-node"
- , "ttf2eot"
+@@ -85,6 +85,5 @@
  , "vega-cli"
  , "vercel"
+ , "wavedrom-cli"
+-, "wring"
+ , "@yaegassy/coc-nginx"
+ ]
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index fc39b02ff2f9..27f3fb47e91c 100644
+index 27f3fb47e91c..35904c330ad4 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -41242,51 +41242,6 @@ in
+@@ -41985,24 +41985,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  ts-node = nodeEnv.buildNodePackage {
--    name = "ts-node";
--    packageName = "ts-node";
--    version = "10.9.2";
+-  wring = nodeEnv.buildNodePackage {
+-    name = "wring";
+-    packageName = "wring";
+-    version = "1.0.0";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/ts-node/-/ts-node-10.9.2.tgz";
--      sha512 = "f0FFpIdcHgn8zcPSbf1dRevwt047YMnaiJM3u2w2RewrB+fob/zePZcrOyQoLMMO7aBIddLcQIEK5dYjkLnGrQ==";
+-      url = "https://registry.npmjs.org/wring/-/wring-1.0.0.tgz";
+-      sha512 = "XoFoUf9gxnQkergF+FK+AuaI/iaSh9P0N1hqIGTTs1V3rjexH1ZZKuxuDUbdVGrwxvoTW4xpeZrNhBw6WJIIag==";
 -    };
--    dependencies = [
--      sources."@cspotcode/source-map-support-0.8.1"
--      sources."@jridgewell/resolve-uri-3.1.2"
--      sources."@jridgewell/sourcemap-codec-1.5.0"
--      sources."@jridgewell/trace-mapping-0.3.9"
--      sources."@swc/core-1.11.9"
--      sources."@swc/counter-0.1.3"
--      sources."@swc/helpers-0.5.15"
--      sources."@swc/types-0.1.19"
--      sources."@swc/wasm-1.11.9"
--      sources."@tsconfig/node10-1.0.11"
--      sources."@tsconfig/node12-1.0.11"
--      sources."@tsconfig/node14-1.0.3"
--      sources."@tsconfig/node16-1.0.4"
--      sources."@types/node-22.13.10"
--      sources."acorn-8.14.1"
--      sources."acorn-walk-8.3.4"
--      sources."arg-4.1.3"
--      sources."create-require-1.1.1"
--      sources."diff-4.0.2"
--      sources."make-error-1.3.6"
--      sources."tslib-2.8.1"
--      sources."typescript-5.8.2"
--      sources."undici-types-6.20.0"
--      sources."v8-compile-cache-lib-3.0.1"
--      sources."yn-3.1.1"
--    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "TypeScript execution environment and REPL for node.js, with source map support";
--      homepage = "https://typestrong.org/ts-node";
+-      description = "Extract content from websites using CSS Selectors and XPath";
+-      homepage = "https://github.com/osener/wring#readme";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   ttf2eot = nodeEnv.buildNodePackage {
-     name = "ttf2eot";
-     packageName = "ttf2eot";
-diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-index 501cf9c62b88..2e68dbedfa34 100644
---- a/pkgs/development/node-packages/overrides.nix
-+++ b/pkgs/development/node-packages/overrides.nix
-@@ -115,14 +115,6 @@ final: prev: {
-     name = "rush";
+   "@yaegassy/coc-nginx" = nodeEnv.buildNodePackage {
+     name = "_at_yaegassy_slash_coc-nginx";
+     packageName = "@yaegassy/coc-nginx";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 42547aae966c..7b648852e189 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1615,6 +1615,7 @@ mapAliases {
+   wpa_supplicant_ro_ssids = throw "'wpa_supplicant_ro_ssids' has been renamed to/replaced by 'wpa_supplicant'"; # Converted to throw 2025-10-27
+   wrapGAppsHook = throw "'wrapGAppsHook' has been renamed to/replaced by 'wrapGAppsHook3'"; # Converted to throw 2025-10-27
+   wrapGradle = throw "'wrapGradle' has been removed; use `gradle-packages.wrapGradle` or `(gradle-packages.mkGradle { ... }).wrapped` instead"; # Added 2025-11-02
++  wring = throw "'wring' has been removed since it has been abandoned upstream"; # Added 2025-11-07
+   write_stylus = throw "'write_stylus' has been renamed to/replaced by 'styluslabs-write-bin'"; # Converted to throw 2025-10-27
+   wxGTK33 = wxwidgets_3_3; # Added 2025-07-20
+   xbrightness = throw "'xbrightness' has been removed as it is unmaintained"; # Added 2025-08-28
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8a0e82da8a9b..15d09eb83e9d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4227,8 +4227,6 @@ with pkgs;
+     wlroots = wlroots_0_19;
    };
  
--  ts-node = prev.ts-node.override {
--    nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
--    postInstall = ''
--      wrapProgram "$out/bin/ts-node" \
--      --prefix NODE_PATH : ${pkgs.typescript}/lib/node_modules
--    '';
--  };
+-  wring = nodePackages.wring;
 -
-   tsun = prev.tsun.override {
-     nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
-     postInstall = ''
+   wyrd = callPackage ../tools/misc/wyrd {
+     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+   };
