@@ -1,22 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacer: drop
-Date: Sat, 08 Nov 2025 13:45:12 +0000
-Message-ID: <459679.rc2506926415@nixpkgs.nixlore.dev>
-In-Reply-To: <459679.rc2506922778@nixpkgs.nixlore.dev>
-References: <459679@nixpkgs.nixlore.dev> <459679.rc2506922778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weblate: 5.14 -> 5.14.3
+Date: Sat, 08 Nov 2025 13:45:28 +0000
+Message-ID: <459748.c3506553212@nixpkgs.nixlore.dev>
+In-Reply-To: <459748@nixpkgs.nixlore.dev>
+References: <459748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459679#discussion_r2506926415
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459748#issuecomment-3506553212
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -354,6 +354,8 @@ and [release notes for v18](https://goteleport.com/docs/changelog/#1800-070325).
->  
->  - `services.eris-server` was removed from Nixpkgs due to a hostile upstream.
->  
-> +- `stacer` was removed from Nixpkgs as it is abandoned upstream.
-
-Probably not since it's not a breaking change per-se
+That's a duplicate of https://github.com/NixOS/nixpkgs/pull/458810 but I'll close the other one as this adds the `mainProgram`…
