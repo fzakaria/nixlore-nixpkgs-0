@@ -1,51 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.270.0 -> 0.276.0
-Date: Sat, 08 Nov 2025 07:55:50 +0000
-Message-ID: <459689.c3506122841@nixpkgs.nixlore.dev>
-In-Reply-To: <459689@nixpkgs.nixlore.dev>
-References: <459689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odamex: 0.9.5 -> 11.1.1; add eljamm to maintainers
+Date: Sat, 08 Nov 2025 07:56:38 +0000
+Message-ID: <459626.c3506123860@nixpkgs.nixlore.dev>
+In-Reply-To: <459626@nixpkgs.nixlore.dev>
+References: <459626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459689#issuecomment-3506122841
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459626#issuecomment-3506123860
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This fails to build on Darwin because of [broken `cpptrace` tests](https://hydra.nixos.org/eval/1819956?filter=cpptrace&compare=1819941&full=), likely because the [current version of `libdwarf`](https://github.com/NixOS/nixpkgs/blob/ae814fd3904b621d8ab97418f1d0f2eb0d3716f4/pkgs/by-name/li/libdwarf/package.nix#L14) is [too new for `cpptrace`](https://github.com/jeremy-rifkin/cpptrace/blob/787d8af6f66c12b16d7db5f479467100fc2282cb/cmake/OptionVariables.cmake#L185). Tried to build the internal `cpptrace` on Darwin, but `libdwarf` headers are missing. This shouldn't be a blocker, though, since this will be fixed when cpptrace is bumped.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 459689`
-Commit: [`a21f7eee9de00a8ccd7a2b5c0e250312f77ef3ed`](https://github.com/NixOS/nixpkgs/commit/a21f7eee9de00a8ccd7a2b5c0e250312f77ef3ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a21f7eee9de00a8ccd7a2b5c0e250312f77ef3ed..pull/459689/head))
-Merge: [`1d18ec2c74c5301562b6a99755d07ba231924e7c`](https://github.com/NixOS/nixpkgs/commit/1d18ec2c74c5301562b6a99755d07ba231924e7c)
-
-Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/19189979360
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
+We could also temporarily disable `cpptrace` tests on Darwin, but we'll need someone with a machine to properly test `Odamex`.
