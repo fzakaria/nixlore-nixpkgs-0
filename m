@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.apscheduler: 3.11.0 -> 3.11.1
-Date: Sat, 08 Nov 2025 17:08:01 +0000
-Message-ID: <459810.patch.6557f662943a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.apscheduler: add meta.changelog
+Date: Sat, 08 Nov 2025 17:08:02 +0000
+Message-ID: <459810.patch.95acb919e1f4@nixpkgs.nixlore.dev>
 In-Reply-To: <459810@nixpkgs.nixlore.dev>
 References: <459810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459810/commits/6557f662943a6f0039878dd68fd9805392c9bdd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459810/commits/95acb919e1f4daf5d6e694c1719a2e80c55129da
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/apscheduler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/apscheduler/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/apscheduler/default.nix b/pkgs/development/python-modules/apscheduler/default.nix
-index 028df647f83a..f11fe2e37d8e 100644
+index f11fe2e37d8e..df2323ee730f 100644
 --- a/pkgs/development/python-modules/apscheduler/default.nix
 +++ b/pkgs/development/python-modules/apscheduler/default.nix
-@@ -19,7 +19,7 @@
+@@ -69,10 +69,11 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "apscheduler";
--  version = "3.11.0";
-+  version = "3.11.1";
-   pyproject = true;
+   pythonImportsCheck = [ "apscheduler" ];
  
-   disabled = pythonOlder "3.7";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "agronholm";
-     repo = "apscheduler";
-     tag = version;
--    hash = "sha256-tFEm9yXf8CqcipSYtM7JM6WQ5Qm0YtgWhZvZOBAzy+w=";
-+    hash = "sha256-3KSW1RdiUXlDTr30Wrc8fYb4rRnlOn6lVhBgz3r1D/4=";
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/agronholm/apscheduler/releases/tag/${src.tag}";
+     description = "Library that lets you schedule your Python code to be executed";
+     homepage = "https://github.com/agronholm/apscheduler";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = [ ];
    };
- 
-   postPatch = ''
+ }
