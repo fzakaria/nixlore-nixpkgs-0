@@ -1,37 +1,70 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiolimiter: fix build
-Date: Sat, 08 Nov 2025 04:58:21 +0000
-Message-ID: <459661.patch.1530a2b5545d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiolimiter: modernize
+Date: Sat, 08 Nov 2025 04:58:22 +0000
+Message-ID: <459661.patch.adf68b1ff791@nixpkgs.nixlore.dev>
 In-Reply-To: <459661@nixpkgs.nixlore.dev>
 References: <459661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459661/commits/1530a2b5545d7f0994919eb31a8f76b4fb4c6524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459661/commits/adf68b1ff7914f032cb89641ed420065c5642439
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiolimiter/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../python-modules/aiolimiter/default.nix        | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiolimiter/default.nix b/pkgs/development/python-modules/aiolimiter/default.nix
-index a76d3a3ec8d8..ecd905a39e6b 100644
+index ecd905a39e6b..9569cfb0d133 100644
 --- a/pkgs/development/python-modules/aiolimiter/default.nix
 +++ b/pkgs/development/python-modules/aiolimiter/default.nix
-@@ -25,6 +25,14 @@ buildPythonPackage rec {
-     hash = "sha256-wgHR0GzaPXlhL4ErklFqmWNFO49dvd5X5MgyYHVH4Eo=";
+@@ -3,20 +3,16 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   poetry-core,
+-  importlib-metadata,
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
+   toml,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiolimiter";
+   version = "1.2.1";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mjpieters";
+@@ -33,9 +29,7 @@ buildPythonPackage rec {
+       'asyncio_default_fixture_loop_scope = session'
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
+-
+-  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
++  build-system = [ poetry-core ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+@@ -46,11 +40,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "aiolimiter" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Implementation of a rate limiter for asyncio";
+     homepage = "https://github.com/mjpieters/aiolimiter";
+     changelog = "https://github.com/mjpieters/aiolimiter/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ fab ];
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ fab ];
    };
- 
-+  # ERROR: '"session"' is not a valid asyncio_default_fixture_loop_scope. Valid scopes are: function, class, module, package, session.
-+  # Post 1.2.1, the project switched from tox and is no longer affected, hence fixed in nixpkgs only.
-+  postPatch = ''
-+    substituteInPlace tox.ini --replace-fail \
-+      'asyncio_default_fixture_loop_scope = "session"' \
-+      'asyncio_default_fixture_loop_scope = session'
-+  '';
-+
-   nativeBuildInputs = [ poetry-core ];
- 
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
+ }
