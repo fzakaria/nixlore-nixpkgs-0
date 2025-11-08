@@ -1,51 +1,23 @@
-From: "flurie" <alex@flurie.net>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL_audiolib: unbundle fmt to fix build on darwin
-Date: Sat, 08 Nov 2025 18:14:47 +0000
-Message-ID: <459827.patch.1478dc2ae23d@nixpkgs.nixlore.dev>
-In-Reply-To: <459827@nixpkgs.nixlore.dev>
-References: <459827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_audiolib: fix build on darwin
+Date: Sat, 08 Nov 2025 18:23:06 +0000
+Message-ID: <459827.rc2507055345@nixpkgs.nixlore.dev>
+In-Reply-To: <459827.patch.1478dc2ae23d@nixpkgs.nixlore.dev>
+References: <459827@nixpkgs.nixlore.dev> <459827.patch.1478dc2ae23d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459827/commits/1478dc2ae23d5aedcd98138b8e54b818257e715d
-X-GitHub-Login: flurie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459827#discussion_r2507055345
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/SDL_audiolib/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> diff --git a/pkgs/by-name/sd/SDL_audiolib/package.nix b/pkgs/by-name/sd/SDL_audiolib/package.nix
+> @@ -49,6 +68,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "USE_DEC_XMP" false)
+>      (lib.cmakeBool "USE_RESAMP_SOXR" false)
+>      (lib.cmakeBool "USE_RESAMP_SRC" false)
+> +  ]
+> +  ++ lib.optionals stdenv.isDarwin [
 
-diff --git a/pkgs/by-name/sd/SDL_audiolib/package.nix b/pkgs/by-name/sd/SDL_audiolib/package.nix
-index 6ee67a1faeec..22f782e32fc9 100644
---- a/pkgs/by-name/sd/SDL_audiolib/package.nix
-+++ b/pkgs/by-name/sd/SDL_audiolib/package.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   stdenv,
-   flac,
-+  fmt,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,10 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     SDL2
-     flac
-+    fmt
-   ];
- 
-   strictDeps = true;
- 
-+  postPatch = ''
-+    # Remove the bundled fmt directory
-+    rm -rf 3rdparty/fmt
-+
-+    # Patch CMakeLists.txt to replace bundled fmt with provided library
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'add_bundled_fmtlib()' 'find_package(fmt REQUIRED)'
-+  '';
-+
-   cmakeFlags = [
-     (lib.cmakeBool "USE_DEC_ADLMIDI" false)
-     (lib.cmakeBool "USE_DEC_BASSMIDI" false)
+We should do this unconditionally, unvendoring deps is a good thing for all platforms.
