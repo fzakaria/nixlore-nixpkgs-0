@@ -1,17 +1,34 @@
-From: "aware70" <aware70@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercell-wx: 0.4.9 -> 0.5.3
-Date: Sat, 08 Nov 2025 01:46:29 +0000
-Message-ID: <454201.c3505578487@nixpkgs.nixlore.dev>
-In-Reply-To: <454201@nixpkgs.nixlore.dev>
-References: <454201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebcam: fix build with cmake4
+Date: Sat, 08 Nov 2025 02:20:47 +0000
+Message-ID: <454379.c3505619707@nixpkgs.nixlore.dev>
+In-Reply-To: <454379@nixpkgs.nixlore.dev>
+References: <454379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454201#issuecomment-3505578487
-X-GitHub-Login: aware70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454379#issuecomment-3505619707
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bet this is the conan support for `mesa-glu` and Cmake that upstream is relying on. Conan packaging can wrap the package up to support Cmake `find_package` in consuming projects, but sometimes the Cmake module names don't match the Cmake modules distributed with the package itself.
+## `nixpkgs-review` result
 
-In this case, Nixpkgs `mesa_glu.dev` only appears to provide support for `pkg-config`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454379`
+Commit: `001f5c9c5953bba44bc5d222d9da760eaff5f43d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libwebcam
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libwebcam
