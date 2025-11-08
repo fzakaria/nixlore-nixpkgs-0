@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "activexray" <activexray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eiffel-studio-bin: init into 19.05
-Date: Sat, 08 Nov 2025 05:47:33 +0000
-Message-ID: <438978.c3506020318@nixpkgs.nixlore.dev>
-In-Reply-To: <438978@nixpkgs.nixlore.dev>
-References: <438978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calceph: init at 4.0.5
+Date: Sat, 08 Nov 2025 23:41:58 +0000
+Message-ID: <438803.c3507162411@nixpkgs.nixlore.dev>
+In-Reply-To: <438803@nixpkgs.nixlore.dev>
+References: <438803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438978#issuecomment-3506020318
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438803#issuecomment-3507162411
+X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if I'm removing myself, I'm not coming back — burning out quickly
+@SuperSandro2000 Do you mind taking another look and/or merging? Thanks!
