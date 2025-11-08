@@ -1,67 +1,64 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alcove: init at 1.4.1
-Date: Sat, 08 Nov 2025 17:51:13 +0000
-Message-ID: <459821.patch.7c6896cbdd68@nixpkgs.nixlore.dev>
-In-Reply-To: <459821@nixpkgs.nixlore.dev>
-References: <459821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] melmatcheq-lv2: drop
+Date: Sat, 08 Nov 2025 17:51:29 +0000
+Message-ID: <459822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459821/commits/7c6896cbdd6891d57bdfa759a4d820e8a52c1041
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459822
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alcove/package.nix | 42 ++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/al/alcove/package.nix
+The package hasn't received any changes or bumps since it's introduction in 2020 with #102743.
+Admittedly the repo also hasn't seen much changes or a release.
 
-diff --git a/pkgs/by-name/al/alcove/package.nix b/pkgs/by-name/al/alcove/package.nix
-new file mode 100644
-index 000000000000..2d0ee0dd4561
---- /dev/null
-+++ b/pkgs/by-name/al/alcove/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  nix-update-script,
-+  unzip,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "alcove";
-+  version = "1.4.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/henrikruscon/alcove-releases/releases/download/${finalAttrs.version}/Alcove.zip";
-+    hash = "sha256-9SYqvJqLC4h4AcK/F86S7H15PiW+tcmaF83ILdc/ejE=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    cp -R ./Alcove.app $out/Applications
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Dynamic Island for your Mac";
-+    homepage = "https://tryalcove.com/";
-+    changelog = "https://github.com/henrikruscon/alcove-releases/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ delafthi ];
-+    platforms = [ "aarch64-darwin" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+Now the build is failing for quite a while so dropping it seems like the way to go.
+
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.melmatcheq-lv2.x86_64-linux/all
+
+#459759
+
+ZHF: #457852
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459822
+base-commit: 127b5b1862914dc7284822ba6c3c3f660c8f1585
