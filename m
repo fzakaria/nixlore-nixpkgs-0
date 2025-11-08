@@ -1,53 +1,87 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {deprecated-crypt-alternative,standard-crypt}: init at 3.13.0
-Date: Sat, 08 Nov 2025 18:17:36 +0000
-Message-ID: <459829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.deprecated-crypt-alternative: init at 3.13.0
+Date: Sat, 08 Nov 2025 18:17:37 +0000
+Message-ID: <459829.patch.d3f16d51476b@nixpkgs.nixlore.dev>
+In-Reply-To: <459829@nixpkgs.nixlore.dev>
+References: <459829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459829/commits/d3f16d51476b41467a405c8e73ad56551e2e4851
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../deprecated-crypt-alternative/default.nix  | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deprecated-crypt-alternative/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459829
-base-commit: 736c201104155a9e21ed885201f6d4b1c5522e69
+diff --git a/pkgs/development/python-modules/deprecated-crypt-alternative/default.nix b/pkgs/development/python-modules/deprecated-crypt-alternative/default.nix
+new file mode 100644
+index 000000000000..d1c74968cb0c
+--- /dev/null
++++ b/pkgs/development/python-modules/deprecated-crypt-alternative/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  rustPlatform,
++  libxcrypt-legacy,
++}:
++buildPythonPackage rec {
++  pname = "deprecated-crypt-alternative";
++  version = "3.13.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "youknowone";
++    repo = "python-deadlib";
++    tag = "v${version}";
++    hash = "sha256-vhGFTd1yXL4Frqli5D1GwOatwByDjvcP8sxgkdu6Jqg=";
++  };
++
++  sourceRoot = "${src.name}/_crypt";
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit
++      pname
++      version
++      src
++      sourceRoot
++      ;
++    hash = "sha256-KR1fOqextBFpGLytZsEyBQALEhAnP3LT2E5VaaOqkS0=";
++  };
++
++  build-system = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  buildInputs = [ libxcrypt-legacy ];
++
++  nativeCheckInputs = [ rustPlatform.cargoCheckHook ];
++
++  meta = {
++    homepage = "https://github.com/youknowone/python-deadlib";
++    license = lib.licenses.lgpl2;
++    maintainers = [ lib.maintainers.quantenzitrone ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ecc31ff35bc8..80c5246ff599 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3671,6 +3671,10 @@ self: super: with self; {
+ 
+   deprecated = callPackage ../development/python-modules/deprecated { };
+ 
++  deprecated-crypt-alternative =
++    callPackage ../development/python-modules/deprecated-crypt-alternative
++      { };
++
+   deprecation = callPackage ../development/python-modules/deprecation { };
+ 
+   deprecation-alias = callPackage ../development/python-modules/deprecation-alias { };
