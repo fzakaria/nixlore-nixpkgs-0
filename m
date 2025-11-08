@@ -1,15 +1,22 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quorum: drop
-Date: Sat, 08 Nov 2025 15:14:23 +0000
-Message-ID: <459502.merged.1762614863@nixpkgs.nixlore.dev>
-In-Reply-To: <459502@nixpkgs.nixlore.dev>
-References: <459502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] check-meta: init packageType
+Date: Sat, 08 Nov 2025 15:16:37 +0000
+Message-ID: <459543.c3506626813@nixpkgs.nixlore.dev>
+In-Reply-To: <459543@nixpkgs.nixlore.dev>
+References: <459543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459502
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#issuecomment-3506626813
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 194e14f1676b7b31f74a7f4a3de5e3d14c5472a0.
+This could be further improved by making the metadata output-specific.
+
+Might seem somewhat uncomfortable at first because we can't keep the didactic simplifications of something like _store path = derivation = package_, but supporting the _actual_ Nix data model is important for this feature to work well.
+
+I've played around with it a bit. Feel free to incorporate
+- https://github.com/NixOS/nixpkgs/pull/459780
+
+(probably needs work for check meta)
