@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phira{,-unwrapped,-free}: init at 0.6.7
-Date: Thu, 06 Nov 2025 16:29:44 +0000
-Message-ID: <426525.merged.1762446584@nixpkgs.nixlore.dev>
-In-Reply-To: <426525@nixpkgs.nixlore.dev>
-References: <426525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jitsi-meet: 1.0.8043 -> 1.0.8792, from GitHub
+Date: Sat, 08 Nov 2025 23:47:48 +0000
+Message-ID: <426541.r3439023347@nixpkgs.nixlore.dev>
+In-Reply-To: <426541@nixpkgs.nixlore.dev>
+References: <426541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426525
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426541#pullrequestreview-3439023347
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f405ce55ceef4df050832c4119778380f9bab1b.
+Approved.
+
+Unblocking
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
