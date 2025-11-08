@@ -1,68 +1,59 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gimp: add man output
-Date: Sat, 08 Nov 2025 22:27:42 +0000
-Message-ID: <459885.patch.cb435e16c0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] inkscape: add man output
+Date: Sat, 08 Nov 2025 22:27:43 +0000
+Message-ID: <459885.patch.3f11be809b87@nixpkgs.nixlore.dev>
 In-Reply-To: <459885@nixpkgs.nixlore.dev>
 References: <459885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459885/commits/cb435e16c0b11c084ab4c6cf25359d258a9e817d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459885/commits/3f11be809b87897b3a8f7e08df6298cebe30d16a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/gimp/2.0/default.nix | 1 +
- pkgs/applications/graphics/gimp/default.nix     | 1 +
- pkgs/applications/graphics/gimp/wrapper.nix     | 6 ++++++
- 3 files changed, 8 insertions(+)
+ pkgs/applications/graphics/inkscape/default.nix         | 4 ++++
+ pkgs/applications/graphics/inkscape/with-extensions.nix | 7 +++++++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/pkgs/applications/graphics/gimp/2.0/default.nix b/pkgs/applications/graphics/gimp/2.0/default.nix
-index c68a0b03d6a3..6e2d8ced22ed 100644
---- a/pkgs/applications/graphics/gimp/2.0/default.nix
-+++ b/pkgs/applications/graphics/gimp/2.0/default.nix
-@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-   outputs = [
-     "out"
-     "dev"
-+    "man"
-   ];
- 
-   src = fetchurl {
-diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-index c0f63b9f11f5..e419f1b06f9a 100644
---- a/pkgs/applications/graphics/gimp/default.nix
-+++ b/pkgs/applications/graphics/gimp/default.nix
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "out"
-     "dev"
-     "devdoc"
-+    "man"
-   ];
- 
-   src = fetchurl {
-diff --git a/pkgs/applications/graphics/gimp/wrapper.nix b/pkgs/applications/graphics/gimp/wrapper.nix
-index efac48c2f7e2..25deade8162f 100644
---- a/pkgs/applications/graphics/gimp/wrapper.nix
-+++ b/pkgs/applications/graphics/gimp/wrapper.nix
-@@ -25,6 +25,10 @@ let
- in
- symlinkJoin {
-   name = "gimp-with-plugins-${gimp.version}";
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index 4220b8d1de2f..329353210fe5 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -75,6 +75,10 @@ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "inkscape";
+   version = "1.4.2";
 +  outputs = [
 +    "out"
 +    "man"
 +  ];
  
-   paths = [ gimp ] ++ selectedPlugins;
+   src = fetchurl {
+     url = "https://inkscape.org/release/inkscape-${finalAttrs.version}/source/archive/xz/dl/inkscape-${finalAttrs.version}.tar.xz";
+diff --git a/pkgs/applications/graphics/inkscape/with-extensions.nix b/pkgs/applications/graphics/inkscape/with-extensions.nix
+index 7970cdfb89a4..e7ba0b10e8ac 100644
+--- a/pkgs/applications/graphics/inkscape/with-extensions.nix
++++ b/pkgs/applications/graphics/inkscape/with-extensions.nix
+@@ -17,6 +17,11 @@ in
+ symlinkJoin {
+   name = "inkscape-with-extensions-${lib.getVersion inkscape}";
  
-@@ -41,6 +45,8 @@ symlinkJoin {
-     for each in gimp gimp-console; do
-       ln -sf "$each-${exeVersion}" $out/bin/$each
-     done
++  outputs = [
++    "out"
++    "man"
++  ];
 +
-+    ln -s ${gimp.man} $man
+   paths = [ inkscape ] ++ selectedExtensions;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -24,6 +29,8 @@ symlinkJoin {
+   postBuild = ''
+     rm -f $out/bin/inkscape
+     makeWrapper "${inkscape}/bin/inkscape" "$out/bin/inkscape" --set INKSCAPE_DATADIR "$out/share"
++
++    ln -s ${inkscape.man} $man
    '';
  
-   inherit (gimp) meta;
+   inherit (inkscape) meta;
