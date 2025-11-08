@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacer: drop
-Date: Sat, 08 Nov 2025 13:54:53 +0000
-Message-ID: <459679.merged.1762610093@nixpkgs.nixlore.dev>
-In-Reply-To: <459679@nixpkgs.nixlore.dev>
-References: <459679@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: devenv
+Date: Sat, 08 Nov 2025 13:57:51 +0000
+Message-ID: <459720.c3506564993@nixpkgs.nixlore.dev>
+In-Reply-To: <459720@nixpkgs.nixlore.dev>
+References: <459720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459679
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459720#issuecomment-3506564993
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff499bde8b7932fc0165bcdea5c03c0ef7a86065.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-flake-update-to-latest-green-hydra/71889/1
