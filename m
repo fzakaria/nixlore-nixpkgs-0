@@ -1,63 +1,15 @@
-From: "mschneiderwng" <mschneiderwng@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Systemd: version 258 breaks controllers in steam
-Date: Sat, 08 Nov 2025 11:26:02 +0000
-Message-ID: <459717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencv: update contrib and test data
+Date: Sat, 08 Nov 2025 11:27:01 +0000
+Message-ID: <459592.c3506464404@nixpkgs.nixlore.dev>
+In-Reply-To: <459592@nixpkgs.nixlore.dev>
+References: <459592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459717
-X-GitHub-Login: mschneiderwng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459592#issuecomment-3506464404
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.11)
-
-### Describe the bug
-
-Systemd 258 results in controllers not recognized in games anymore / controllers having frequent connection problems in games. The steam issue can be found here: https://github.com/ValveSoftware/steam-for-linux/issues/12310
-
-Some users report this is fixed in systemd version 258-4: https://github.com/systemd/systemd/pull/39071
-
-### Steps to reproduce
-
-Connect a controller. Run a game in steam.
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.17.7, NixOS, 25.11 (Xantusia), 25.11.20251105.ae814fd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.32.2`
- - nixpkgs: `/nix/store/mdf5s0a86b7lnh38b71mkgzz5ca9f8gm-source`
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/459717
+Running opencv.tests today, since it took too long yesterday and I had to abort.
