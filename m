@@ -1,17 +1,118 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 3cpio: mark broken on darwin due to upstream bug
-Date: Sat, 08 Nov 2025 19:58:45 +0000
-Message-ID: <459851.r3438554838@nixpkgs.nixlore.dev>
-In-Reply-To: <459851@nixpkgs.nixlore.dev>
-References: <459851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipp-usb: fix man page being installed into double PREFIX, use --replace-fail everywhere
+Date: Sat, 08 Nov 2025 20:02:10 +0000
+Message-ID: <459857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459851#pullrequestreview-3438554838
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Before:
+```
+ ➜ tree result/
+ result
+├──  bin
+│   └──  ipp-usb
+├──  etc
+│   └──  ipp-usb
+│       └──  ipp-usb.conf
+├──  lib
+│   ├──  systemd
+│   │   └──  system
+│   │       └──  ipp-usb.service
+│   └──  udev
+│       └──  rules.d
+│           └──  71-ipp-usb.rules
+├──  nix
+│   └──  store
+│       └──  plvmb2gbjspdgbv5shfkwwv5f1lg7ps3-ipp-usb-0.9.30
+│           └──  share
+│               ├──  ipp-usb
+│               │   └──  quirks
+│               │       ├──  blacklist.conf
+│               │       ├──  Brother.conf
+│               │       ├──  Canon.conf
+│               │       ├──  default.conf
+│               │       ├──  HP.conf
+│               │       ├──  Pantum.conf
+│               │       └──  README
+│               └──  man
+│                   └──  man8
+│                       └──  ipp-usb.8.gz
+└──  sbin ⇒ bin
+```
+After:
+```
+ ➜ tree result/
+ result
+├──  bin
+│   └──  ipp-usb
+├──  etc
+│   └──  ipp-usb
+│       └──  ipp-usb.conf
+├──  lib
+│   ├──  systemd
+│   │   └──  system
+│   │       └──  ipp-usb.service
+│   └──  udev
+│       └──  rules.d
+│           └──  71-ipp-usb.rules
+├──  sbin ⇒ bin
+└──  share
+    ├──  ipp-usb
+    │   └──  quirks
+    │       ├──  blacklist.conf
+    │       ├──  Brother.conf
+    │       ├──  Canon.conf
+    │       ├──  default.conf
+    │       ├──  HP.conf
+    │       ├──  Pantum.conf
+    │       └──  README
+    └──  man
+        └──  man8
+            └──  ipp-usb.8.gz
+```
+## Things done
 
-Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459857
+base-commit: b6dff13a853160527ae3d111e2685df2468431f1
