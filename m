@@ -1,53 +1,35 @@
-From: "srghma" <srghma@users.noreply.github.com>
+From: "Serhii Khoma" <sergey@nordicresults.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agevault: init at 1.1.1
-Date: Sat, 08 Nov 2025 13:38:30 +0000
-Message-ID: <459756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agevault: add srghma as maintainer
+Date: Sat, 08 Nov 2025 13:38:31 +0000
+Message-ID: <459756.patch.975f1bcd390b@nixpkgs.nixlore.dev>
+In-Reply-To: <459756@nixpkgs.nixlore.dev>
+References: <459756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459756/commits/975f1bcd390b4cb55c3d0615952e9cae9922f880
 X-GitHub-Login: srghma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459756
-base-commit: 8d1511672e79accad63324d1a653a8998a8ebf20
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 535ef1d43934..6b7196c59871 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24676,6 +24676,12 @@
+     githubId = 20484159;
+     keys = [ { fingerprint = "F246 425A 7650 6F37 0552  BA8D DEA9 C405 09D9 65F5"; } ];
+   };
++  srghma = {
++    email = "srghma@gmail.com";
++    github = "srghma";
++    githubId = 219769217;
++    name = "Serhii Khoma";
++  };
+   srgom = {
+     github = "SRGOM";
+     githubId = 8103619;
