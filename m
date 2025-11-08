@@ -1,8 +1,8 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: fix inappropriate usage of rust.envVars.setEnv
-Date: Sat, 08 Nov 2025 16:25:27 +0000
-Message-ID: <430368.closed.1762619127@nixpkgs.nixlore.dev>
+Date: Sat, 08 Nov 2025 16:25:31 +0000
+Message-ID: <430368.reopened.1762619131@nixpkgs.nixlore.dev>
 In-Reply-To: <430368@nixpkgs.nixlore.dev>
 References: <430368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
