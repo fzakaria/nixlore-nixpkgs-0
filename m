@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-material: 9.6.22 -> 9.6.23
-Date: Sat, 08 Nov 2025 07:53:20 +0000
-Message-ID: <458738.closed.1762588400@nixpkgs.nixlore.dev>
-In-Reply-To: <458738@nixpkgs.nixlore.dev>
-References: <458738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oatpp: fix standard install directory
+Date: Sat, 08 Nov 2025 07:54:35 +0000
+Message-ID: <458851.rc2506368292@nixpkgs.nixlore.dev>
+In-Reply-To: <458851.patch.511bf43060fc@nixpkgs.nixlore.dev>
+References: <458851@nixpkgs.nixlore.dev> <458851.patch.511bf43060fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458738
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458851#discussion_r2506368292
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14336,6 +14325,12 @@
+>      githubId = 182024;
+>      name = "Lars Rasmusson";
+>    };
+> +  larszauberer = {
+
+Please use a different commit `maintainers: add larszauberer` before the fix
