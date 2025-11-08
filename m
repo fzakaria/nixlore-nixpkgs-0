@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: downgrade highs to 1.10.0 again
-Date: Sat, 08 Nov 2025 20:58:26 +0000
-Message-ID: <459833.c3506897006@nixpkgs.nixlore.dev>
-In-Reply-To: <459833@nixpkgs.nixlore.dev>
-References: <459833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_2_2: remove
+Date: Sat, 08 Nov 2025 20:58:30 +0000
+Message-ID: <459814.merged.1762635510@nixpkgs.nixlore.dev>
+In-Reply-To: <459814@nixpkgs.nixlore.dev>
+References: <459814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459833#issuecomment-3506897006
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459814
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459833`
-Commit: `4a0ac9806f3a25b3e656813b6b7aff74215bead6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- openroad
-- or-tools
-- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
-- python312Packages.ortools (python312Packages.ortools.python)
+Merged into master as 0aa851869e9660b63ff4275f4ed382b5f6242825.
