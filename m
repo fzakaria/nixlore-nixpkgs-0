@@ -1,13 +1,13 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctest: fix static build
-Date: Sat, 08 Nov 2025 08:32:22 +0000
-Message-ID: <455309.closed.1762590742@nixpkgs.nixlore.dev>
-In-Reply-To: <455309@nixpkgs.nixlore.dev>
-References: <455309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kf5gpgmepp: fix build with cmake 4
+Date: Sat, 08 Nov 2025 09:24:59 +0000
+Message-ID: <455245.closed.1762593899@nixpkgs.nixlore.dev>
+In-Reply-To: <455245@nixpkgs.nixlore.dev>
+References: <455245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455309
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455245
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
