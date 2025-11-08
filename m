@@ -1,76 +1,106 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stacer: drop
-Date: Sat, 08 Nov 2025 13:33:28 +0000
-Message-ID: <459755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stacer: drop
+Date: Sat, 08 Nov 2025 13:33:29 +0000
+Message-ID: <459755.patch.b4d8dd59fd52@nixpkgs.nixlore.dev>
+In-Reply-To: <459755@nixpkgs.nixlore.dev>
+References: <459755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459755/commits/b4d8dd59fd52fd1c5fbb5f8c5fa916bb6fc2e15e
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #454007
-```console
-$ nom-build -A stacer
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
-error:
-       … while evaluating a branch condition
-         at /Users/ben/coding/nixpkgs/pkgs/top-level/aliases.nix:27:5:
-           26|     alias:
-           27|     if alias.recurseForDerivations or false then
-             |     ^
-           28|       lib.removeAttrs alias [ "recurseForDerivations" ]
-
-       … while evaluating 'alias' to select 'recurseForDerivations' on it
-         at /Users/ben/coding/nixpkgs/pkgs/top-level/aliases.nix:27:8:
-           26|     alias:
-           27|     if alias.recurseForDerivations or false then
-             |        ^
-           28|       lib.removeAttrs alias [ "recurseForDerivations" ]
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: 'stacer' has been abandoned for over 2 years now
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/system/stacer/default.nix | 54 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ pkgs/top-level/all-packages.nix      |  2 --
+ 3 files changed, 1 insertion(+), 56 deletions(-)
+ delete mode 100644 pkgs/tools/system/stacer/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459755
-base-commit: 01607ed4fab10fa696fa95c2f15e0084ff266e1c
+diff --git a/pkgs/tools/system/stacer/default.nix b/pkgs/tools/system/stacer/default.nix
+deleted file mode 100644
+index 05303b472ac9..000000000000
+--- a/pkgs/tools/system/stacer/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  qtcharts,
+-  qttools,
+-  wrapQtAppsHook,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "stacer";
+-  version = "1.1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "oguzhaninan";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0qndzzkbq6abapvwq202kva8j619jdn9977sbqmmfs9zkjz4mbsd";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace stacer/Managers/app_manager.cpp \
+-      --replace 'qApp->applicationDirPath() + "/translations"' \
+-                'QStandardPaths::locate(QStandardPaths::AppDataLocation, "translations", QStandardPaths::LocateDirectory)'
+-  '';
+-
+-  buildInputs = [
+-    qtcharts
+-    qttools
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    wrapQtAppsHook
+-  ];
+-
+-  preConfigure = ''
+-    lrelease stacer/stacer.pro
+-  '';
+-
+-  postInstall = ''
+-    install -Dm644 ../translations/*.qm -t $out/share/stacer/translations
+-  '';
+-
+-  meta = with lib; {
+-    description = "Linux System Optimizer and Monitoring";
+-    homepage = "https://github.com/oguzhaninan/stacer";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ dit7ya ];
+-    platforms = platforms.linux;
+-    mainProgram = "stacer";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 7b648852e189..71db74ddfc21 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1426,6 +1426,7 @@ mapAliases {
+   springLobby = throw "springLobby has been removed, as it had been broken since 2023"; # Added 2025-09-16
+   sqlbag = throw "sqlbag has been removed because it has been marked as broken since May 2024."; # Added 2025-10-11
+   ssm-agent = throw "'ssm-agent' has been renamed to/replaced by 'amazon-ssm-agent'"; # Converted to throw 2025-10-27
++  stacer = throw "'stacer' has been abandoned for over 2 years now"; # Added 2025-11-08
+   starpls-bin = throw "'starpls-bin' has been renamed to/replaced by 'starpls'"; # Converted to throw 2025-10-27
+   station = throw "station has been removed from nixpkgs, as there were no committers among its maintainers to unblock security issues"; # added 2025-06-16
+   steam-run-native = throw "'steam-run-native' has been renamed to/replaced by 'steam-run'"; # Converted to throw 2025-10-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1ffccb2ce3ad..6dd4dc944df0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3982,8 +3982,6 @@ with pkgs;
+     openssl = openssl.override { withZlib = true; };
+   };
+ 
+-  stacer = libsForQt5.callPackage ../tools/system/stacer { };
+-
+   staticjinja = with python3.pkgs; toPythonApplication staticjinja;
+ 
+   stoken = callPackage ../tools/security/stoken (config.stoken or { });
