@@ -1,57 +1,61 @@
-From: "flurie" <flurie@users.noreply.github.com>
+From: "flurie" <alex@flurie.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aeron-cpp: fix build on darwin
-Date: Sat, 08 Nov 2025 21:19:52 +0000
-Message-ID: <459871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aeron-cpp: fix build on darwin
+Date: Sat, 08 Nov 2025 21:19:53 +0000
+Message-ID: <459871.patch.2a5661fe789b@nixpkgs.nixlore.dev>
+In-Reply-To: <459871@nixpkgs.nixlore.dev>
+References: <459871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459871/commits/2a5661fe789ba584a17a22b3fe3c85670a0b136a
 X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix aeron-cpp build on darwin by restricting linux-specific shared library fixes to their platforms and adding darwin-specific fixes.
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ae/aeron-cpp/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459871
-base-commit: b8ca22dc7adb767cc1b13629607a4f37d47ff903
+diff --git a/pkgs/by-name/ae/aeron-cpp/package.nix b/pkgs/by-name/ae/aeron-cpp/package.nix
+index 015ff45435e7..5b084c51c9a6 100644
+--- a/pkgs/by-name/ae/aeron-cpp/package.nix
++++ b/pkgs/by-name/ae/aeron-cpp/package.nix
+@@ -4,6 +4,7 @@
+   cmake,
+   fetchFromGitHub,
+   fetchMavenArtifact,
++  fixDarwinDylibNames,
+   jdk11,
+   lib,
+   libbsd,
+@@ -54,11 +55,16 @@ stdenv.mkDerivation {
+   ];
+ 
+   nativeBuildInputs = [
+-    autoPatchelfHook
+     cmake
+     jdk11
+     makeWrapper
+     patchelf
++  ]
++  ++ lib.optionals stdenv.isLinux [
++    autoPatchelfHook
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    fixDarwinDylibNames
+   ];
+ 
+   configurePhase = ''
+@@ -113,6 +119,12 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    for lib in $out/lib/*.dylib; do
++      install_name_tool -change "@rpath/$(basename $lib)" "$lib" "$out/bin/aeronmd"
++    done
++  '';
++
+   meta = with lib; {
+     description = "Aeron Messaging C++ Library";
+     homepage = "https://aeron.io/";
