@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ciscodevnet_aci: 2.17.0 -> 2.18.0
-Date: Sat, 08 Nov 2025 20:23:51 +0000
-Message-ID: <459864.patch.5708ecc352ba@nixpkgs.nixlore.dev>
-In-Reply-To: <459864@nixpkgs.nixlore.dev>
-References: <459864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_audiolib: fix build on darwin
+Date: Sat, 08 Nov 2025 20:24:35 +0000
+Message-ID: <459827.r3438587889@nixpkgs.nixlore.dev>
+In-Reply-To: <459827@nixpkgs.nixlore.dev>
+References: <459827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459864/commits/5708ecc352bad209cf2e1db7dd6aa130f1eac328
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459827#pullrequestreview-3438587889
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index cc611a0c2f23..2c8a8119e117 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -154,11 +154,11 @@
-     "vendorHash": "sha256-Puf8Rex1o3P1XAO+LIXBWx9MTUUsaD+iJQkFLjqVJA0="
-   },
-   "ciscodevnet_aci": {
--    "hash": "sha256-+aD4M07xXMTbvp69IuGlO3rSkVEi5NVe5fqEPkWNeM0=",
-+    "hash": "sha256-MxcHtbuU2tMJpF8seEDqmsnamm58Lugi3Hw+l9wAcOU=",
-     "homepage": "https://registry.terraform.io/providers/CiscoDevNet/aci",
-     "owner": "CiscoDevNet",
-     "repo": "terraform-provider-aci",
--    "rev": "v2.17.0",
-+    "rev": "v2.18.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Thank you!
+I'll wait for @marcin-serwin to approve this too before merging, they had a look too. But i don't see any more issues.
+Built on `x86_64-linux` and `aarch64-darwin`. Darwin complains about non-determinism, but i don't care enough to block on this (nor do i have an idea of what the issue might be)
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
