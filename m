@@ -1,219 +1,123 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] nodePackages.tern: drop
-Date: Sat, 08 Nov 2025 04:10:52 +0000
-Message-ID: <459653.patch.eba630a08f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] nodePackages.ts-node: drop
+Date: Sat, 08 Nov 2025 04:10:53 +0000
+Message-ID: <459653.patch.03a735459abb@nixpkgs.nixlore.dev>
 In-Reply-To: <459653@nixpkgs.nixlore.dev>
 References: <459653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459653/commits/eba630a08f3480533c4f4eba545eea017d70797a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459653/commits/03a735459abb33b1d93c8757762bcd23621d196e
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is unmaintained and it isn't clear if it will work with new
-ECMAScript versions(open issues upstream suggest it doesn't even support
-current ECMAScript), so drop it
+Unmaintained per https://github.com/TypeStrong/ts-node/issues/2140, and
+as mentioned in the issue, NodeJS now has experimental type stripping
+support, so this shouldn't be needed in the future.
 ---
- pkgs/development/node-packages/aliases.nix    |   1 +
- .../node-packages/node-packages.json          |   1 -
- .../node-packages/node-packages.nix           | 112 ------------------
- 3 files changed, 1 insertion(+), 113 deletions(-)
+ pkgs/development/node-packages/aliases.nix    |  1 +
+ .../node-packages/node-packages.json          |  1 -
+ .../node-packages/node-packages.nix           | 45 -------------------
+ pkgs/development/node-packages/overrides.nix  |  8 ----
+ 4 files changed, 1 insertion(+), 54 deletions(-)
 
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 2c2c1e2af7a7..4679a9e3b4ac 100644
+index 4679a9e3b4ac..8002736da157 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -271,6 +271,7 @@ mapAliases {
-   inherit (pkgs) tailwindcss; # added 2024-12-04
-   teck-programmer = throw "teck-programmer was removed because it was broken and unmaintained"; # added 2024-08-23
-   tedicross = throw "tedicross was removed because it was broken"; # added 2023-09-09
-+  tern = throw "'tern' was removed because it has been unmaintained upstream for several years"; # Added 2025-11-07
-   inherit (pkgs) terser; # Added 2023-08-31
-   inherit (pkgs) textlint; # Added 2024-05-13
-   textlint-plugin-latex = throw "textlint-plugin-latex was removed because it is unmaintained for years. Please use textlint-plugin-latex2e instead."; # Added 2024-05-17
+@@ -329,6 +329,7 @@ mapAliases {
+   thelounge-theme-zenburn-sourcecodepro = throw "thelounge-theme-zenburn-sourcecodepro has been removed because thelounge was moved out of nodePackages"; # added 2025-03-12
+   three = throw "three was removed because it was no longer needed"; # Added 2023-09-08
+   triton = pkgs.triton; # Added 2023-05-06
++  ts-node = throw "'ts-node' was removed because it is unmaintained, and since NodeJS 22.6.0+, experimental TypeScript support is built-in to NodeJS."; # Added 2025-11-07
+   typescript = pkgs.typescript; # Added 2023-06-21
+   inherit (pkgs) typescript-language-server; # added 2024-02-27
+   inherit (pkgs) uglify-js; # added 2024-06-15
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 0c23f5dc94de..498da824ee90 100644
+index 498da824ee90..6803fe32bf9b 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -79,7 +79,6 @@
- , "sloc"
- , "smartdc"
+@@ -81,7 +81,6 @@
  , "svelte-check"
--, "tern"
  , "tiddlywiki"
  , "tsun"
- , "ts-node"
+-, "ts-node"
+ , "ttf2eot"
+ , "vega-cli"
+ , "vercel"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 292adde37c5e..fc39b02ff2f9 100644
+index fc39b02ff2f9..27f3fb47e91c 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -4125,15 +4125,6 @@ let
-         sha512 = "PYAthTa2m2VKxuvSD3DPC/Gy+U+sOA1LAuT8mkmRuvw+NACSaeXEQ+NHcVF7rONl6qcaxV3Uuemwawk+7+SJLw==";
-       };
-     };
--    "acorn-6.4.2" = {
--      name = "acorn";
--      packageName = "acorn";
--      version = "6.4.2";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/acorn/-/acorn-6.4.2.tgz";
--        sha512 = "XtGIhXwF8YM8bJhGxG5kXgjkEuNGLTkoYqVE+KMR+aspr4KGYmKYg7yUe3KghyQ9yheNwLnjmzh/7+gfDBmHCQ==";
--      };
--    };
-     "acorn-7.4.1" = {
-       name = "acorn";
-       packageName = "acorn";
-@@ -4170,15 +4161,6 @@ let
-         sha512 = "rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==";
-       };
-     };
--    "acorn-loose-6.1.0" = {
--      name = "acorn-loose";
--      packageName = "acorn-loose";
--      version = "6.1.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/acorn-loose/-/acorn-loose-6.1.0.tgz";
--        sha512 = "FHhXoiF0Uch3IqsrnPpWwCtiv5PYvipTpT1k9lDMgQVVYc9iDuSl5zdJV358aI8twfHCYMFBRVYvAVki9wC/ng==";
--      };
--    };
-     "acorn-node-1.8.2" = {
-       name = "acorn-node";
-       packageName = "acorn-node";
-@@ -4188,15 +4170,6 @@ let
-         sha512 = "8mt+fslDufLYntIoPAaIMUe/lrbrehIiwmR3t2k9LljIzoigEPF27eLk2hy8zSGzmR/ogr7zbRKINMo1u0yh5A==";
-       };
-     };
--    "acorn-walk-6.2.0" = {
--      name = "acorn-walk";
--      packageName = "acorn-walk";
--      version = "6.2.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/acorn-walk/-/acorn-walk-6.2.0.tgz";
--        sha512 = "7evsyfH1cLOCdAzZAd43Cic04yKydNx0cF+7tiA19p1XnLLPU4dpCQOqpjqwokFe//vS0QqfqqjCS2JkiIs0cA==";
--      };
--    };
-     "acorn-walk-7.2.0" = {
-       name = "acorn-walk";
-       packageName = "acorn-walk";
-@@ -10219,15 +10192,6 @@ let
-         sha512 = "HqD3yTBfnBxIrbnM1DoD6Pcq8NECnh8d4As1Qgh0z5Gg3jRRIqijury0CL3ghu/edArpUYiYqQiDUQBIs4np3Q==";
-       };
-     };
--    "enhanced-resolve-2.3.0" = {
--      name = "enhanced-resolve";
--      packageName = "enhanced-resolve";
--      version = "2.3.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-2.3.0.tgz";
--        sha512 = "n6e4bsCpzsP0OB76X+vEWhySUQI8GHPVFVK+3QkX35tbryy2WoeGeK5kQ+oxzgDVHjIZyz5fyS60Mi3EpQLc0Q==";
--      };
--    };
-     "entities-1.1.2" = {
-       name = "entities";
-       packageName = "entities";
-@@ -18004,15 +17968,6 @@ let
-         sha512 = "F2t4YIv9XQUBHt6AOJ0y7lSmP1+cY7Fm1DRh9GClTGzKST7UWLMx6ly9WZdLH/G/ppM5RL4MlQfRT71ri9t19A==";
-       };
-     };
--    "memory-fs-0.3.0" = {
--      name = "memory-fs";
--      packageName = "memory-fs";
--      version = "0.3.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/memory-fs/-/memory-fs-0.3.0.tgz";
--        sha512 = "QTNXnl79X97kZ9jJk/meJrtDuvgvRakX5LU7HZW1L7MsXHuSTwoMIzN9tOLLH3Xfsj/gbsSqX/ovnsqz246zKQ==";
--      };
--    };
-     "meow-11.0.0" = {
-       name = "meow";
-       packageName = "meow";
-@@ -23846,15 +23801,6 @@ let
-         sha512 = "R7uiTjECzvOsWSfdM0QKFNBVFcK27aHOUwdvK53BcW8zqnGdYp0Fbj82cy54+2A4P2tFM22J5kRfe1R+lM/1yg==";
-       };
-     };
--    "resolve-from-2.0.0" = {
--      name = "resolve-from";
--      packageName = "resolve-from";
--      version = "2.0.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/resolve-from/-/resolve-from-2.0.0.tgz";
--        sha512 = "qpFcKaXsq8+oRoLilkwyc7zHGF5i9Q2/25NIgLQQ/+VVv9rU4qvr6nXVAw1DsnXJyQkZsR4Ytfbtg5ehfcUssQ==";
--      };
--    };
-     "resolve-from-4.0.0" = {
-       name = "resolve-from";
-       packageName = "resolve-from";
-@@ -26483,15 +26429,6 @@ let
-         sha512 = "92YT2dpt671tFiHH/e1ok9D987N9fHD5VWoly1CdPD/Cd1HMglvZwP3nx2yTj2lbXDAHt8QssZkxTLCCTNL+xw==";
-       };
-     };
--    "tapable-0.2.9" = {
--      name = "tapable";
--      packageName = "tapable";
--      version = "0.2.9";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/tapable/-/tapable-0.2.9.tgz";
--        sha512 = "2wsvQ+4GwBvLPLWsNfLCDYGsW6xb7aeC6utq2Qh0PFwgEy7K7dsma9Jsmb2zSQj7GvYAyUGSntLtsv++GmgL1A==";
--      };
--    };
-     "tapable-2.2.1" = {
-       name = "tapable";
-       packageName = "tapable";
-@@ -41237,55 +41174,6 @@ in
+@@ -41242,51 +41242,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  tern = nodeEnv.buildNodePackage {
--    name = "tern";
--    packageName = "tern";
--    version = "0.24.3";
+-  ts-node = nodeEnv.buildNodePackage {
+-    name = "ts-node";
+-    packageName = "ts-node";
+-    version = "10.9.2";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/tern/-/tern-0.24.3.tgz";
--      sha512 = "Z8uvtdWIlFn1GWy0HW5FhZ8VDryZwoJUdnjZU25C7/PBOltLIn1uv+WF3rVq6S1761YbsmbZYRP/l0ZJBCkvrw==";
+-      url = "https://registry.npmjs.org/ts-node/-/ts-node-10.9.2.tgz";
+-      sha512 = "f0FFpIdcHgn8zcPSbf1dRevwt047YMnaiJM3u2w2RewrB+fob/zePZcrOyQoLMMO7aBIddLcQIEK5dYjkLnGrQ==";
 -    };
 -    dependencies = [
--      sources."acorn-6.4.2"
--      sources."acorn-loose-6.1.0"
--      sources."acorn-walk-6.2.0"
--      sources."balanced-match-1.0.2"
--      sources."brace-expansion-1.1.11"
--      sources."concat-map-0.0.1"
--      sources."core-util-is-1.0.3"
--      sources."enhanced-resolve-2.3.0"
--      sources."errno-0.1.8"
--      sources."fs.realpath-1.0.0"
--      sources."glob-7.2.3"
--      sources."graceful-fs-4.2.11"
--      sources."inflight-1.0.6"
--      sources."inherits-2.0.4"
--      sources."isarray-1.0.0"
--      sources."memory-fs-0.3.0"
--      sources."minimatch-3.1.2"
--      sources."object-assign-4.1.1"
--      sources."once-1.4.0"
--      sources."path-is-absolute-1.0.1"
--      sources."process-nextick-args-2.0.1"
--      sources."prr-1.0.1"
--      sources."readable-stream-2.3.8"
--      sources."resolve-from-2.0.0"
--      sources."safe-buffer-5.1.2"
--      sources."string_decoder-1.1.1"
--      sources."tapable-0.2.9"
--      sources."util-deprecate-1.0.2"
--      sources."wrappy-1.0.2"
+-      sources."@cspotcode/source-map-support-0.8.1"
+-      sources."@jridgewell/resolve-uri-3.1.2"
+-      sources."@jridgewell/sourcemap-codec-1.5.0"
+-      sources."@jridgewell/trace-mapping-0.3.9"
+-      sources."@swc/core-1.11.9"
+-      sources."@swc/counter-0.1.3"
+-      sources."@swc/helpers-0.5.15"
+-      sources."@swc/types-0.1.19"
+-      sources."@swc/wasm-1.11.9"
+-      sources."@tsconfig/node10-1.0.11"
+-      sources."@tsconfig/node12-1.0.11"
+-      sources."@tsconfig/node14-1.0.3"
+-      sources."@tsconfig/node16-1.0.4"
+-      sources."@types/node-22.13.10"
+-      sources."acorn-8.14.1"
+-      sources."acorn-walk-8.3.4"
+-      sources."arg-4.1.3"
+-      sources."create-require-1.1.1"
+-      sources."diff-4.0.2"
+-      sources."make-error-1.3.6"
+-      sources."tslib-2.8.1"
+-      sources."typescript-5.8.2"
+-      sources."undici-types-6.20.0"
+-      sources."v8-compile-cache-lib-3.0.1"
+-      sources."yn-3.1.1"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "A JavaScript code analyzer for deep, cross-editor language support";
--      homepage = "https://github.com/ternjs/tern#readme";
+-      description = "TypeScript execution environment and REPL for node.js, with source map support";
+-      homepage = "https://typestrong.org/ts-node";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   tiddlywiki = nodeEnv.buildNodePackage {
-     name = "tiddlywiki";
-     packageName = "tiddlywiki";
+   ttf2eot = nodeEnv.buildNodePackage {
+     name = "ttf2eot";
+     packageName = "ttf2eot";
+diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+index 501cf9c62b88..2e68dbedfa34 100644
+--- a/pkgs/development/node-packages/overrides.nix
++++ b/pkgs/development/node-packages/overrides.nix
+@@ -115,14 +115,6 @@ final: prev: {
+     name = "rush";
+   };
+ 
+-  ts-node = prev.ts-node.override {
+-    nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
+-    postInstall = ''
+-      wrapProgram "$out/bin/ts-node" \
+-      --prefix NODE_PATH : ${pkgs.typescript}/lib/node_modules
+-    '';
+-  };
+-
+   tsun = prev.tsun.override {
+     nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
+     postInstall = ''
