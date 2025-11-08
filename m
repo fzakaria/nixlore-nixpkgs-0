@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: 2.1.6 -> 2.1.8
-Date: Sat, 08 Nov 2025 23:41:20 +0000
-Message-ID: <459900.c3507161716@nixpkgs.nixlore.dev>
-In-Reply-To: <459900@nixpkgs.nixlore.dev>
-References: <459900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 1.53.0 -> 1.54.0
+Date: Sat, 08 Nov 2025 23:45:48 +0000
+Message-ID: <459899.c3507166470@nixpkgs.nixlore.dev>
+In-Reply-To: <459899@nixpkgs.nixlore.dev>
+References: <459899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459900#issuecomment-3507161716
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459899#issuecomment-3507166470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: maralorn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: maralorn is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 459899`
+Commit: `445143845dc761030ca9a9c7ffedc15b0c16d823`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qovery-cli
