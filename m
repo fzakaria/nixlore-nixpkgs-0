@@ -1,57 +1,54 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "katjakwast" <katjakwast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo: 1.19.11 -> 1.19.15
-Date: Sat, 08 Nov 2025 22:58:08 +0000
-Message-ID: <459644.c3507118852@nixpkgs.nixlore.dev>
-In-Reply-To: <459644@nixpkgs.nixlore.dev>
-References: <459644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gomuks-web: 0.4.0-unstable-2025-04-22 -> 0.2025.11-unstable-2025-11-01
+Date: Sat, 08 Nov 2025 23:00:41 +0000
+Message-ID: <459895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459644#issuecomment-3507118852
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459895
+X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
+Update version from `0.4.0-unstable-2025-04-22` to `0.2025.11-unstable-2025-11-01`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 459644`
-Commit: [`006a6b82db0b5cc51508226f3cc8229c7108e97a`](https://github.com/NixOS/nixpkgs/commit/006a6b82db0b5cc51508226f3cc8229c7108e97a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/006a6b82db0b5cc51508226f3cc8229c7108e97a..pull/459644/head))
-Merge: [`161363404ce6fd640acf67b1c8ceda64e11bf570`](https://github.com/NixOS/nixpkgs/commit/161363404ce6fd640acf67b1c8ceda64e11bf570)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/19199501884
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- clash-meta
-- clash-verge-rev
-- mihomo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- clash-meta
-- clash-verge-rev
-- mihomo
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- clash-meta
-- mihomo
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- clash-meta
-- mihomo
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459895
+base-commit: 2b1c2b5fa796b297664ed8d2a4d57e39e4bb6ffc
