@@ -1,61 +1,28 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hxtools: wrap missing perl package for for man2html
-Date: Sat, 08 Nov 2025 00:31:43 +0000
-Message-ID: <459618.patch.be17ab1f6a72@nixpkgs.nixlore.dev>
-In-Reply-To: <459618@nixpkgs.nixlore.dev>
-References: <459618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles-unwrapped: 51.25 -> 52.0
+Date: Sat, 08 Nov 2025 00:35:55 +0000
+Message-ID: <459611.c3505482682@nixpkgs.nixlore.dev>
+In-Reply-To: <459611@nixpkgs.nixlore.dev>
+References: <459611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459618/commits/be17ab1f6a72834618353f6efd1b499831cd61e0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459611#issuecomment-3505482682
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hx/hxtools/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+@Gliczy wants to merge this PR.
 
-diff --git a/pkgs/by-name/hx/hxtools/package.nix b/pkgs/by-name/hx/hxtools/package.nix
-index 393ecbb93591..e5616a3db2bc 100644
---- a/pkgs/by-name/hx/hxtools/package.nix
-+++ b/pkgs/by-name/hx/hxtools/package.nix
-@@ -1,12 +1,14 @@
- {
-   lib,
--  stdenv,
-+  bash,
-   fetchurl,
--  pkg-config,
--  zstd,
-   libHX,
-+  makeWrapper,
-   perl,
--  bash,
-+  perlPackages,
-+  stdenv,
-+  pkg-config,
-+  zstd,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [
-+    makeWrapper
-     pkg-config
-     zstd
-   ];
-@@ -30,6 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
-     libHX
-   ];
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/man2html \
-+      --prefix PERL5LIB : "${with perlPackages; makePerlPath [ TextCSV_XS ]}"
-+  '';
-+
-   strictDeps = true;
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gliczy is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
