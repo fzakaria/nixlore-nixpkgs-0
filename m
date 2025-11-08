@@ -1,38 +1,74 @@
-From: "ethanthoma" <ethanthoma@users.noreply.github.com>
+From: "Ethan Thoma" <ethanthoma@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.streamingjson: init at 0.0.5
-Date: Sat, 08 Nov 2025 09:12:29 +0000
-Message-ID: <459699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.streamingjson: init at 0.0.5
+Date: Sat, 08 Nov 2025 09:12:30 +0000
+Message-ID: <459699.patch.efabfaf55b30@nixpkgs.nixlore.dev>
+In-Reply-To: <459699@nixpkgs.nixlore.dev>
+References: <459699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459699/commits/efabfaf55b309b2d4b0580550950a9534e62bbed
 X-GitHub-Login: ethanthoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-streamingjson is a JSON streaming preprocessor library
-
-## Things done:
-- Built on platform:
-    - [x] x86_64-linux
-    - [ ] aarch64-linux
-    - [ ] x86_64-darwin
-    - [ ] aarch64-darwin
-- Tested, as applicable:
-    - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
-    - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at passthru.tests.
-    - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
-- [ ] Ran nixpkgs-review on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
-- [ ] Tested basic functionality of all binary files, usually in ./result/bin/.
-- Nixpkgs Release Notes
-    - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-    - [ ] Module addition: when adding a new NixOS module.
-    - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
 ---
-Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [pull requests you find important](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc).
+ .../python-modules/streamingjson/default.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/streamingjson/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459699
-base-commit: 85cca2c5254c7af5aee88a66999f51bed1f18a26
+diff --git a/pkgs/development/python-modules/streamingjson/default.nix b/pkgs/development/python-modules/streamingjson/default.nix
+new file mode 100644
+index 000000000000..38a6a8b0a38d
+--- /dev/null
++++ b/pkgs/development/python-modules/streamingjson/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  __structuredAttrs = true;
++
++  pname = "streamingjson";
++  version = "0.0.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "karminski";
++    repo = "streaming-json-py";
++    tag = version;
++    hash = "sha256-XKqW5gbK55OKoAWftoh5CmGc0Sn5FOvGKmrAbsEvIMo=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "streamingjson" ];
++
++  meta = {
++    description = "Streamlined, user-friendly JSON streaming preprocessor";
++    homepage = "https://github.com/karminski/streaming-json-py";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ethanthoma ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3f55fca156bd..40bd6a15967c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19966,6 +19966,8 @@ self: super: with self; {
+ 
+   streaming-form-data = callPackage ../development/python-modules/streaming-form-data { };
+ 
++  streamingjson = callPackage ../development/python-modules/streamingjson { };
++
+   streamlabswater = callPackage ../development/python-modules/streamlabswater { };
+ 
+   streamlit = callPackage ../development/python-modules/streamlit { };
