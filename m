@@ -1,53 +1,74 @@
 From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] lib: init package types
-Date: Sat, 08 Nov 2025 15:15:25 +0000
-Message-ID: <459780.patch.c5d31fbf8e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] check-meta: init type
+Date: Sat, 08 Nov 2025 15:15:26 +0000
+Message-ID: <459780.patch.9ad80ccaa3ed@nixpkgs.nixlore.dev>
 In-Reply-To: <459780@nixpkgs.nixlore.dev>
 References: <459780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459780/commits/c5d31fbf8e64df315ba4c1d15b7fd277d8942df8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459780/commits/9ad80ccaa3ede887a2fb936bde50fe10c9dbf57d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/default.nix       |  1 +
- lib/package-types.nix | 15 +++++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 lib/package-types.nix
+ pkgs/stdenv/generic/check-meta.nix | 6 ++++++
+ pkgs/stdenv/generic/meta-types.nix | 8 ++++++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index e10332ca58dd..73efc9de2648 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -75,6 +75,7 @@ let
-       # constants
-       licenses = callLibs ./licenses.nix;
-       sourceTypes = callLibs ./source-types.nix;
-+      packageTypes = callLibs ./package-types.nix;
-       systems = callLibs ./systems;
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index b99f2531831c..c1611c7dc624 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -27,6 +27,7 @@ let
+     isAttrs
+     isString
+     mapAttrs
++    packageTypes
+     ;
  
-       # serialization
-diff --git a/lib/package-types.nix b/lib/package-types.nix
-new file mode 100644
-index 000000000000..d0ce562c629b
---- /dev/null
-+++ b/lib/package-types.nix
-@@ -0,0 +1,15 @@
-+{ lib }:
-+# Types of packages
-+# Based on the CycloneDX component type - https://cyclonedx.org/docs/1.7/json/#components_items_type
-+lib.genAttrs [
-+  "application"
-+  "framework"
-+  "library"
-+  "container"
-+  "runtime"
-+  "operating-system"
-+  "device-driver"
-+  "firmware"
-+  "file"
-+  "data"
-+] lib.id
+   inherit (lib.lists)
+@@ -363,6 +364,7 @@ let
+         any
+         listOf
+         bool
++        enum
+         ;
+       platforms = listOf (union [
+         str
+@@ -439,6 +441,8 @@ let
+       isIbusEngine = bool;
+       isGutenprint = bool;
+ 
++      type = listOf (enum (attrNames packageTypes));
++
+       # Used for the original location of the maintainer and team attributes to assist with pings.
+       maintainersPosition = any;
+       teamsPosition = any;
+@@ -659,6 +663,8 @@ let
+       # or nix-env complains: https://github.com/NixOS/nix/blob/2.18.8/src/nix-env/nix-env.cc#L963
+       ${if maintainersPosition == null then null else "maintainersPosition"} = maintainersPosition;
+       ${if teamsPosition == null then null else "teamsPosition"} = teamsPosition;
++
++      type = [ ];
+     }
+     // attrs.meta or { }
+     // {
+diff --git a/pkgs/stdenv/generic/meta-types.nix b/pkgs/stdenv/generic/meta-types.nix
+index a51ae2b12711..f6d991efeeda 100644
+--- a/pkgs/stdenv/generic/meta-types.nix
++++ b/pkgs/stdenv/generic/meta-types.nix
+@@ -95,4 +95,12 @@ lib.fix (self: {
+       name = "union<${concatStringsSep "," (map (t: t.name) types)}>";
+       verify = v: any (func: func v) funcs;
+     };
++
++  enum =
++    values:
++    assert isList values;
++    {
++      name = "enum<${concatStringsSep "," (map toString values)}>";
++      verify = v: any (i: i == v) values;
++    };
+ })
