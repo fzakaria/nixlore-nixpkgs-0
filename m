@@ -1,20 +1,28 @@
-From: "wq9578" <wq9578@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS installer unable to find partition to install on
-Date: Sat, 08 Nov 2025 14:40:56 +0000
-Message-ID: <459769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidcsv: 8.89 -> 8.90
+Date: Sat, 08 Nov 2025 14:41:44 +0000
+Message-ID: <459695.c3506604604@nixpkgs.nixlore.dev>
+In-Reply-To: <459695@nixpkgs.nixlore.dev>
+References: <459695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459769
-X-GitHub-Login: wq9578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459695#issuecomment-3506604604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS installer is unable to find a partition to install on and shows the error message `There are no partitions to install on.` like [here](https://github.com/NixOS/nixpkgs/issues/196335), **but without a link to obtain more details**.
+@SZanko wants to merge this PR.
 
-There is disk space left, and a free partition (/dev/sda128). The message remains, independent of whether the free partition is formatted (with btrfs) or not.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: SZanko is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SZanko is a maintainer of all touched packages.
 
-The first installation was successful onto the still existing /dev/sda2, made from the same LiveCD (current Graphical ISO image). Now I was trying to install a second NixOS in another partition as a rescue system.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/459769
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
