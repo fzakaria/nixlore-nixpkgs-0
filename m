@@ -1,39 +1,21 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.setuptools-scm: 9.0.1 -> 9.2.2
-Date: Sat, 08 Nov 2025 20:34:19 +0000
-Message-ID: <459866.patch.89dc12ad4de5@nixpkgs.nixlore.dev>
-In-Reply-To: <459866@nixpkgs.nixlore.dev>
-References: <459866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mprisence: 1.2.9 -> 1.2.10
+Date: Sat, 08 Nov 2025 20:34:56 +0000
+Message-ID: <459867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459866/commits/89dc12ad4de56b3e0746604b1d26a0a6e9310d8e
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pypa/setuptools_scm/blob/9.2.2/CHANGELOG.md
----
- pkgs/development/python-modules/setuptools-scm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #459852.
 
-diff --git a/pkgs/development/python-modules/setuptools-scm/default.nix b/pkgs/development/python-modules/setuptools-scm/default.nix
-index a576af2ce364..64817d0d7cdb 100644
---- a/pkgs/development/python-modules/setuptools-scm/default.nix
-+++ b/pkgs/development/python-modules/setuptools-scm/default.nix
-@@ -19,13 +19,13 @@
- 
- buildPythonPackage rec {
-   pname = "setuptools-scm";
--  version = "9.0.1";
-+  version = "9.2.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "setuptools_scm";
-     inherit version;
--    hash = "sha256-RuHPfooJZSthP5uk/ptV8vSW56Iz5OANJafLQflMPAs=";
-+    hash = "sha256-HGdKtGZWhqCIfX4kwDqyXyQgHCE+guponS8+Fp7371c=";
-   };
- 
-   postPatch =
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459867
+base-commit: baf20a0ba2568e289fe60677986ad2dadd8bab22
