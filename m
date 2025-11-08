@@ -1,22 +1,63 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Johann Hackler" <johann.hackler@fokus.fraunhofer.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keydb: drop
+Subject: [PATCH 2/3] opencloud-oidc-webfinger-proxy: init package
 Date: Sat, 08 Nov 2025 17:40:37 +0000
-Message-ID: <459727.rc2507038163@nixpkgs.nixlore.dev>
-In-Reply-To: <459727.rc2507029328@nixpkgs.nixlore.dev>
-References: <459727@nixpkgs.nixlore.dev> <459727.rc2507029328@nixpkgs.nixlore.dev>
+Message-ID: <459819.patch.1ac28697b8d4@nixpkgs.nixlore.dev>
+In-Reply-To: <459819@nixpkgs.nixlore.dev>
+References: <459819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459727#discussion_r2507038163
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459819/commits/1ac28697b8d48948de2e1fa9bb5a98d935056501
+X-GitHub-Login: hajoha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -751,6 +751,7 @@ mapAliases {
->    kbibtex = throw "'kbibtex' has been removed, as it is unmaintained upstream"; # Added 2025-08-30
->    kcli = throw "kcli has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
->    keepkey_agent = throw "'keepkey_agent' has been renamed to/replaced by 'keepkey-agent'"; # Converted to throw 2025-10-27
-> +  keydb = throw "'keydb' has been removed as it was broken, vulnerable, and unmaintained upstream"; # Converted to throw 2025-11-08
+---
+ .../package.nix                               | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/op/opencloud-oidc-webfinger-proxy/package.nix
 
-Thanks!
+diff --git a/pkgs/by-name/op/opencloud-oidc-webfinger-proxy/package.nix b/pkgs/by-name/op/opencloud-oidc-webfinger-proxy/package.nix
+new file mode 100644
+index 000000000000..1417914df4ae
+--- /dev/null
++++ b/pkgs/by-name/op/opencloud-oidc-webfinger-proxy/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  makeWrapper,
++}:
++
++buildGoModule rec {
++  pname = "opencloud-oidc-webfinger-proxy";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "2bros-group";
++    repo = "opencloud-oidc-webfinger-proxy";
++    rev = "v${version}";
++    hash = "sha256-dI8rm/7Xly0cDjRYxKv6l6b2003YMcwz0k77KxBu/AU=";
++  };
++
++  # Generate a minimal go.mod before building because upstream does not provide one.
++  preBuild = ''
++    if [ ! -f go.mod ]; then
++      echo "module github.com/2bros-group/opencloud-oidc-webfinger-proxy" > go.mod
++      go mod tidy
++    fi
++  '';
++
++  vendorHash = null;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  meta = {
++    description = "A lightweight Go-based reverse proxy that dynamically rewrites href fields in WebFinger responses for OpenID Connect (OIDC) clients.";
++    homepage = "https://github.com/2bros-group/opencloud-oidc-webfinger-proxy";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hajoha ];
++    platforms = lib.platforms.all;
++  };
++}
