@@ -1,53 +1,93 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] databricks-cli: 0.270.0 -> 0.276.0
-Date: Sat, 08 Nov 2025 07:31:45 +0000
-Message-ID: <459689.patch.a21f7eee9de0@nixpkgs.nixlore.dev>
-In-Reply-To: <459689@nixpkgs.nixlore.dev>
-References: <459689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regex-tui: init at 0.2.0
+Date: Sat, 08 Nov 2025 07:35:04 +0000
+Message-ID: <459688.c3506106036@nixpkgs.nixlore.dev>
+In-Reply-To: <459688@nixpkgs.nixlore.dev>
+References: <459688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459689/commits/a21f7eee9de00a8ccd7a2b5c0e250312f77ef3ed
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459688#issuecomment-3506106036
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/databricks-cli/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
-index 4cb2ec023d5c..7973ac33c3b3 100644
---- a/pkgs/by-name/da/databricks-cli/package.nix
-+++ b/pkgs/by-name/da/databricks-cli/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "databricks-cli";
--  version = "0.270.0";
-+  version = "0.276.0";
- 
-   src = fetchFromGitHub {
-     owner = "databricks";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-DCgj2IXGidWET8jCmmmuz9viOjdO89UqloZ5yvnXluk=";
-+    hash = "sha256-iD8fB/sMHBGSL6pCEN3TPxlgcBd7+ckPXd7Gq3CLPEM=";
-   };
- 
-   # Otherwise these tests fail asserting that the version is 0.0.0-dev
-@@ -25,12 +25,13 @@ buildGoModule (finalAttrs: {
-       --replace-fail "cli/0.0.0-dev" "cli/${finalAttrs.version}"
-   '';
- 
--  vendorHash = "sha256-U5H20Csk8EhIqmUBN8DVYA5jta2LoGLs/EYiZbGo6Tc=";
-+  vendorHash = "sha256-mFM5i1ec+eB4IhxoZipMgXK3IZm9KcSmifE2kJRV9BY=";
- 
-   excludedPackages = [
-     "bundle/internal"
-     "acceptance"
-     "integration"
-+    "tools/testrunner"
-   ];
- 
-   ldflags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459688`
+Commit: [`3028f38efb536d6ed0cba051db966893806e8d4f`](https://github.com/NixOS/nixpkgs/commit/3028f38efb536d6ed0cba051db966893806e8d4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3028f38efb536d6ed0cba051db966893806e8d4f..pull/459688/head))
+Merge: [`44d2565e144ade2f8bdcb659a8dc43eeade09c1e`](https://github.com/NixOS/nixpkgs/commit/44d2565e144ade2f8bdcb659a8dc43eeade09c1e)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/19189862263
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-459688-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/rx6rj621a6qaa2jl7izkqw2w977y61jx-regex-tui-0.2.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-459688-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/qirq8icv4h01z6hfr16q5f1l03kxy8r4-regex-tui-0.2.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-459688-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ryvl5fgy714ij2aacmpkzq407bnjbxcn-regex-tui-0.2.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-459688-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/2896ah7hh5l9r6365wy0np68sgqqdrj7-regex-tui-0.2.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- regex-tui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- regex-tui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- regex-tui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- regex-tui
