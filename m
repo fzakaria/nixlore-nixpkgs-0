@@ -1,63 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lilypond: add man output
-Date: Sat, 08 Nov 2025 22:43:28 +0000
-Message-ID: <459890.patch.041e76d21e8c@nixpkgs.nixlore.dev>
-In-Reply-To: <459890@nixpkgs.nixlore.dev>
-References: <459890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ciscodevnet_aci: 2.17.0 -> 2.18.0
+Date: Sat, 08 Nov 2025 22:46:34 +0000
+Message-ID: <459864.merged.1762641994@nixpkgs.nixlore.dev>
+In-Reply-To: <459864@nixpkgs.nixlore.dev>
+References: <459864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459890/commits/041e76d21e8cbb85abecfdcc625199802c10caa5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459864
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/lilypond/default.nix    |  4 ++++
- pkgs/misc/lilypond/with-fonts.nix | 11 +++++++++--
- 2 files changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index 733aa6288957..9bd6351bd2b1 100644
---- a/pkgs/misc/lilypond/default.nix
-+++ b/pkgs/misc/lilypond/default.nix
-@@ -45,6 +45,10 @@
- stdenv.mkDerivation rec {
-   pname = "lilypond";
-   version = "2.24.4";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchzip {
-     url = "http://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
-diff --git a/pkgs/misc/lilypond/with-fonts.nix b/pkgs/misc/lilypond/with-fonts.nix
-index ed2917b369a6..95bb75318e05 100644
---- a/pkgs/misc/lilypond/with-fonts.nix
-+++ b/pkgs/misc/lilypond/with-fonts.nix
-@@ -7,7 +7,12 @@
- }:
- 
- lib.appendToName "with-fonts" (symlinkJoin {
--  inherit (lilypond) meta name version;
-+  inherit (lilypond)
-+    pname
-+    outputs
-+    version
-+    meta
-+    ;
- 
-   paths = [ lilypond ] ++ openlilylib-fonts.all;
- 
-@@ -15,7 +20,9 @@ lib.appendToName "with-fonts" (symlinkJoin {
- 
-   postBuild = ''
-     for p in $out/bin/*; do
--        wrapProgram "$p" --set LILYPOND_DATADIR "$out/share/lilypond/${lilypond.version}"
-+      wrapProgram "$p" --set LILYPOND_DATADIR "$out/share/lilypond/${lilypond.version}"
-     done
-+
-+    ln -s ${lilypond.man} $man
-   '';
- })
+Merged into master as f9908540b1316ede61e4c50f9c92de33bff77837.
