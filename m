@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] limbo: rename to turso, 0.0.14 -> 0.3.2
-Date: Fri, 07 Nov 2025 10:22:56 +0000
-Message-ID: <453092.merged.1762510976@nixpkgs.nixlore.dev>
-In-Reply-To: <453092@nixpkgs.nixlore.dev>
-References: <453092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-tailscale-exporter: init at 0.2.5
+Date: Sat, 08 Nov 2025 13:07:02 +0000
+Message-ID: <453075.c3506529560@nixpkgs.nixlore.dev>
+In-Reply-To: <453075@nixpkgs.nixlore.dev>
+References: <453075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453092
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453075#issuecomment-3506529560
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49f186fe3e78d79cb415bf1101170eb1b04c5ca1.
+@dotlambda @SuperSandro2000 do you have any idea if the Darwin test is stuck? does this need any manual intervention?
