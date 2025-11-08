@@ -1,140 +1,168 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] nodePackages.ni: alias to pkgs.ni
-Date: Sat, 08 Nov 2025 22:46:29 +0000
-Message-ID: <459891.patch.e4c1bb1c2166@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] json-diff: migrate from nodePackages
+Date: Sat, 08 Nov 2025 22:46:30 +0000
+Message-ID: <459891.patch.6c3af5d19523@nixpkgs.nixlore.dev>
 In-Reply-To: <459891@nixpkgs.nixlore.dev>
 References: <459891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459891/commits/e4c1bb1c21668ee9dc597eb2ce989e58021fe9da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459891/commits/6c3af5d19523f5c0b3f5ae4686924d96b131a7fa
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same package. no need for it to be here.
 ---
+ pkgs/by-name/js/json-diff/package.nix         | 32 ++++++++++++
  pkgs/development/node-packages/aliases.nix    |  1 +
- .../node-packages/main-programs.nix           |  1 -
  .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 51 -------------------
- 4 files changed, 1 insertion(+), 53 deletions(-)
+ .../node-packages/node-packages.nix           | 52 -------------------
+ 4 files changed, 33 insertions(+), 53 deletions(-)
+ create mode 100644 pkgs/by-name/js/json-diff/package.nix
 
+diff --git a/pkgs/by-name/js/json-diff/package.nix b/pkgs/by-name/js/json-diff/package.nix
+new file mode 100644
+index 000000000000..ea94a368396f
+--- /dev/null
++++ b/pkgs/by-name/js/json-diff/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "json-diff";
++  version = "1.0.6";
++
++  src = fetchFromGitHub {
++    owner = "andreyvit";
++    repo = "json-diff";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-b8CtttEmPUIuFba6yn0DhVsSM1RA8Jsl4+zGvk3EZ2s=";
++  };
++
++  npmDepsHash = "sha256-hpnmBD9fyudjc3dzxZ5L5mhkCfRbw7BaAHKGf76qVDU=";
++
++  npmBuildScript = "test";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Structural diff for JSON files";
++    homepage = "https://github.com/andreyvit/json-diff";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pyrox0 ];
++    mainProgram = "json-diff";
++  };
++})
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 4846153350fb..48505c180f38 100644
+index 48505c180f38..5f77fefbe91b 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -33,6 +33,7 @@ let
- in
- 
- mapAliases {
-+  "@antfu/ni" = pkgs.ni; # Added 2025-11-08
-   "@antora/cli" = pkgs.antora; # Added 2023-05-06
-   "@astrojs/language-server" = pkgs.astro-language-server; # Added 2024-02-12
-   "@babel/cli" =
-diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
-index 37347bee4e52..f458fbe78de2 100644
---- a/pkgs/development/node-packages/main-programs.nix
-+++ b/pkgs/development/node-packages/main-programs.nix
-@@ -1,7 +1,6 @@
- # Use this file to add `meta.mainProgram` to packages in `nodePackages`.
- {
-   # Packages that provide multiple executables where one is clearly the `mainProgram`.
--  "@antfu/ni" = "ni";
-   "@microsoft/rush" = "rush";
- 
-   # Packages that provide a single executable.
+@@ -193,6 +193,7 @@ mapAliases {
+   inherit (pkgs) javascript-typescript-langserver; # added 2023-08-19
+   inherit (pkgs) js-beautify; # Added 2025-11-06
+   inherit (pkgs) jshint; # Added 2025-11-06
++  inherit (pkgs) json-diff; # Added 2025-11-07
+   inherit (pkgs) jsonplaceholder; # Added 2025-11-04
+   inherit (pkgs) json-server; # Added 2025-11-06
+   joplin = pkgs.joplin-cli; # Added 2025-11-02
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 6b644d17d2ac..ea9336d4cfc3 100644
+index ea9336d4cfc3..2a3e6b302f54 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -1,6 +1,5 @@
- [
-   "@angular/cli"
--, "@antfu/ni"
- , "@commitlint/cli"
- , "@microsoft/rush"
- , "@tailwindcss/aspect-ratio"
+@@ -40,7 +40,6 @@
+ , "js-yaml"
+ , "jsdoc"
+ , "json"
+-, "json-diff"
+ , "json-refs"
+ , "jsonlint"
+ , "katex"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index f1f1bbb3dfd6..d1052067781d 100644
+index d1052067781d..5b2dacd615f0 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -4224,15 +4224,6 @@ let
-         sha512 = "QXu7BPrP29VllRxH8GwB7x5iX5qWKAAMLqKQGWTeLWVlNHNOpVMJ91dsxQAIWXpjuW5wqvxu3Jd/nRjrJ+0pqg==";
+@@ -741,15 +741,6 @@ let
+         sha512 = "JubJ5B2pJ4k4yGxaNLdbjrnk9d/iDz6/q8wOilpIowd6PJPgaxCuHBnBszq7Ce2TyMrywm5r4PnKm6V3iiZF+g==";
        };
      };
--    "ansis-3.17.0" = {
--      name = "ansis";
--      packageName = "ansis";
--      version = "3.17.0";
+-    "@ewoudenberg/difflib-0.1.0" = {
+-      name = "_at_ewoudenberg_slash_difflib";
+-      packageName = "@ewoudenberg/difflib";
+-      version = "0.1.0";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/ansis/-/ansis-3.17.0.tgz";
--        sha512 = "0qWUglt9JEqLFr3w1I1pbrChn1grhaiAR2ocX1PP/flRmxgtwTzPFFFnfIlD6aMOLQZgSuCRlidD70lvx8yhzg==";
+-        url = "https://registry.npmjs.org/@ewoudenberg/difflib/-/difflib-0.1.0.tgz";
+-        sha512 = "OU5P5mJyD3OoWYMWY+yIgwvgNS9cFAU10f+DDuvtogcWQOoJIsQ4Hy2McSfUfhKjq8L0FuWVb4Rt7kgA+XK86A==";
 -      };
 -    };
-     "any-base-1.1.0" = {
-       name = "any-base";
-       packageName = "any-base";
-@@ -11721,15 +11712,6 @@ let
-         sha512 = "vAcPiyomt1ioKAsAL2uxSABHJ4Ju/e4UeDM+g1OlR0vV4YhLGMNsdLNvZTpEDY4JCSt0E4hASCNM5t2ETtsbyg==";
+     "@exodus/schemasafe-1.3.0" = {
+       name = "_at_exodus_slash_schemasafe";
+       packageName = "@exodus/schemasafe";
+@@ -9390,15 +9381,6 @@ let
+         sha512 = "yXcCvhkPKmq5M2cQXss6Qbig+LZnzRIT40XCYm/QCRnJaPG867StB1qnsBLxOGrPH1YEIRWW2gJq7LLMyw+NmA==";
        };
      };
--    "fzf-0.5.2" = {
--      name = "fzf";
--      packageName = "fzf";
--      version = "0.5.2";
+-    "dreamopt-0.8.0" = {
+-      name = "dreamopt";
+-      packageName = "dreamopt";
+-      version = "0.8.0";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/fzf/-/fzf-0.5.2.tgz";
--        sha512 = "Tt4kuxLXFKHy8KT40zwsUPUkg1CrsgY25FxA2U/j/0WgEDCk3ddc/zLTCCcbSHX9FcKtLuVaDGtGE/STWC+j3Q==";
+-        url = "https://registry.npmjs.org/dreamopt/-/dreamopt-0.8.0.tgz";
+-        sha512 = "vyJTp8+mC+G+5dfgsY+r3ckxlz+QMX40VjPQsZc5gxVAxLmi64TBoVkP54A/pRAXMXsbu2GMMBrZPxNv23waMg==";
 -      };
 -    };
-     "gauge-2.7.4" = {
-       name = "gauge";
-       packageName = "gauge";
-@@ -20280,15 +20262,6 @@ let
-         sha512 = "UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==";
+     "dtrace-provider-0.6.0" = {
+       name = "dtrace-provider";
+       packageName = "dtrace-provider";
+@@ -12837,15 +12819,6 @@ let
+         sha512 = "F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==";
        };
      };
--    "package-manager-detector-1.0.0" = {
--      name = "package-manager-detector";
--      packageName = "package-manager-detector";
--      version = "1.0.0";
+-    "heap-0.2.7" = {
+-      name = "heap";
+-      packageName = "heap";
+-      version = "0.2.7";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/package-manager-detector/-/package-manager-detector-1.0.0.tgz";
--        sha512 = "7elnH+9zMsRo7aS72w6MeRugTpdRvInmEB4Kmm9BVvPw/SLG8gXUGQ+4wF0Mys0RSWPz0B9nuBbDe8vFeA2sfg==";
+-        url = "https://registry.npmjs.org/heap/-/heap-0.2.7.tgz";
+-        sha512 = "2bsegYkkHO+h/9MGbn6KWcE45cHZgPANo5LXF7EvWdT0yT2EguSVO1nDgU5c8+ZOPwp2vMNa7YFsJhVcDR9Sdg==";
 -      };
 -    };
-     "pacote-20.0.0" = {
-       name = "pacote";
-       packageName = "pacote";
-@@ -29748,30 +29721,6 @@ in
+     "help-me-3.0.0" = {
+       name = "help-me";
+       packageName = "help-me";
+@@ -35780,31 +35753,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  "@antfu/ni" = nodeEnv.buildNodePackage {
--    name = "_at_antfu_slash_ni";
--    packageName = "@antfu/ni";
--    version = "24.2.0";
+-  json-diff = nodeEnv.buildNodePackage {
+-    name = "json-diff";
+-    packageName = "json-diff";
+-    version = "1.0.6";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/@antfu/ni/-/ni-24.2.0.tgz";
--      sha512 = "+B9wzpv+KOhqbOgHjHcBAX7IwIKdDt4SFzYlxIPr4srANFJfjAABC7nU8KNFba+DYLymRe2EPSUfE7+reJb5UA==";
+-      url = "https://registry.npmjs.org/json-diff/-/json-diff-1.0.6.tgz";
+-      sha512 = "tcFIPRdlc35YkYdGxcamJjllUhXWv4n2rK9oJ2RsAzV4FBkuV4ojKEDgcZ+kpKxDmJKv+PFK65+1tVVOnSeEqA==";
 -    };
 -    dependencies = [
--      sources."ansis-3.17.0"
--      sources."fzf-0.5.2"
--      sources."package-manager-detector-1.0.0"
--      sources."tinyexec-0.3.2"
+-      sources."@ewoudenberg/difflib-0.1.0"
+-      sources."colors-1.4.0"
+-      sources."dreamopt-0.8.0"
+-      sources."heap-0.2.7"
+-      sources."wordwrap-1.0.0"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "Use the right package manager";
--      homepage = "https://github.com/antfu-collective/ni#readme";
+-      description = "JSON diff";
+-      homepage = "https://github.com/andreyvit/json-diff";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   "@commitlint/cli" = nodeEnv.buildNodePackage {
-     name = "_at_commitlint_slash_cli";
-     packageName = "@commitlint/cli";
+   json-refs = nodeEnv.buildNodePackage {
+     name = "json-refs";
+     packageName = "json-refs";
