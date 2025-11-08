@@ -1,30 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Broken ancient packages
-Date: Sat, 08 Nov 2025 22:34:14 +0000
-Message-ID: <459759.c3507092119@nixpkgs.nixlore.dev>
-In-Reply-To: <459759@nixpkgs.nixlore.dev>
-References: <459759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-winrm-py: init at 1.5.0
+Date: Sat, 08 Nov 2025 22:34:20 +0000
+Message-ID: <459876.rc2507331058@nixpkgs.nixlore.dev>
+In-Reply-To: <459876.patch.fa819afd505d@nixpkgs.nixlore.dev>
+References: <459876@nixpkgs.nixlore.dev> <459876.patch.fa819afd505d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459759#issuecomment-3507092119
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459876#discussion_r2507331058
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- mtpaint https://github.com/NixOS/nixpkgs/pull/458153
-- hugs https://github.com/NixOS/nixpkgs/pull/443281
-- jigasi https://github.com/NixOS/nixpkgs/pull/459300
-- la-capitaine-icon-theme https://github.com/NixOS/nixpkgs/pull/459809
-- nvi https://github.com/NixOS/nixpkgs/pull/442968 and https://github.com/NixOS/nixpkgs/pull/410629
-- radiance https://github.com/NixOS/nixpkgs/pull/451240
-- sgx-psw https://github.com/NixOS/nixpkgs/pull/420079
-- shogun (darwin) https://github.com/NixOS/nixpkgs/pull/453328
-- snarkos https://github.com/NixOS/nixpkgs/pull/378092
-- sommelier https://github.com/NixOS/nixpkgs/pull/438115
-- terminal-typeracer. https://github.com/NixOS/nixpkgs/pull/434238
-- tora https://github.com/NixOS/nixpkgs/pull/455510
-- trickle https://github.com/NixOS/nixpkgs/pull/434711
-- python313Packages.libsavitar https://github.com/NixOS/nixpkgs/pull/458513
-- haskellPackages.AvlTree.x86_64-linux https://github.com/NixOS/nixpkgs/pull/459465 
-(I will include all broken haskellpackages in this PR since it now will contain broken on all systems, not only darwin)
+> diff --git a/pkgs/by-name/ev/evil-winrm-py/package.nix b/pkgs/by-name/ev/evil-winrm-py/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  # Add the C library if Kerberos is enabled
+> +  buildInputs = lib.optionals enableKerberos [ libkrb5 ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Execute commands interactively on remote Windows machines using the WinRM protocol";
+> +    homepage = "https://github.com/adityatelange/evil-winrm-py";
+
+```suggestion
+    homepage = "https://github.com/adityatelange/evil-winrm-py";
+    changelog = "https://github.com/adityatelange/evil-winrm-py/releases/tag/v{version}";
+```
