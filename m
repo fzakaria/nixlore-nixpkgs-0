@@ -1,36 +1,22 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord(-vencord): bump electron to v37
-Date: Sat, 08 Nov 2025 13:12:33 +0000
-Message-ID: <459739.c3506532752@nixpkgs.nixlore.dev>
-In-Reply-To: <459739@nixpkgs.nixlore.dev>
-References: <459739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-pds: init at 6.55
+Date: Sat, 08 Nov 2025 13:14:01 +0000
+Message-ID: <459560.rc2506911299@nixpkgs.nixlore.dev>
+In-Reply-To: <459560.rc2506282305@nixpkgs.nixlore.dev>
+References: <459560@nixpkgs.nixlore.dev> <459560.rc2506282305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459739#issuecomment-3506532752
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459560#discussion_r2506911299
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -1663,6 +1663,8 @@ let
+>  
+>          pcap-format = callPackage ../development/ocaml-modules/pcap-format { };
+>  
+> +        pds = callPackage ../development/ocaml-modules/pds { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459739`
-Commit: `7603716186557469fd7757f72e2d5209ff0d7317`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- webcord
-- webcord-vencord
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- webcord
-- webcord-vencord
+That’s unrelated. This package provides a single binary whose behavior does not depend on the version of OCaml that is used for compiling it. It does not need to be included in the fixed-point computation of ocamlPackages and therefore should be defined outside of it.
