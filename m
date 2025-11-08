@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.msticpy: 2.17.1 -> 2.17.2
-Date: Sat, 08 Nov 2025 07:03:19 +0000
-Message-ID: <459684.patch.559becaabf0a@nixpkgs.nixlore.dev>
-In-Reply-To: <459684@nixpkgs.nixlore.dev>
-References: <459684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.18.8 -> 0.20.0
+Date: Sat, 08 Nov 2025 07:06:08 +0000
+Message-ID: <459628.merged.1762585568@nixpkgs.nixlore.dev>
+In-Reply-To: <459628@nixpkgs.nixlore.dev>
+References: <459628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459684/commits/559becaabf0aa69a177b487aea5b9fe630467eec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msticpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/msticpy/default.nix b/pkgs/development/python-modules/msticpy/default.nix
-index 2284c91ac90a..2f4fee074cca 100644
---- a/pkgs/development/python-modules/msticpy/default.nix
-+++ b/pkgs/development/python-modules/msticpy/default.nix
-@@ -50,7 +50,7 @@
- 
- buildPythonPackage rec {
-   pname = "msticpy";
--  version = "2.17.1";
-+  version = "2.17.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -59,7 +59,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "msticpy";
-     tag = "v${version}";
--    hash = "sha256-2p06WKqs0lApEjWhSrq2BL95OxbyBg0Jn2ziwxsNEEE=";
-+    hash = "sha256-tzAfynPyIqvWHxzLZ67r/Q5hNBKZAJhllhEVJ69L43k=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into master as 4db8287a66216544173a3a01ddf1e578f02f420f.
