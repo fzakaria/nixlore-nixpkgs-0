@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus: 6.17.0 -> 6.18.0
-Date: Sat, 08 Nov 2025 15:54:28 +0000
-Message-ID: <457279.merged.1762617268@nixpkgs.nixlore.dev>
-In-Reply-To: <457279@nixpkgs.nixlore.dev>
-References: <457279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3: 3.2.24 -> 3.2.26; sdl2-compat: 2.32.56 -> 2.32.58
+Date: Sat, 08 Nov 2025 18:05:51 +0000
+Message-ID: <457099.c3506763919@nixpkgs.nixlore.dev>
+In-Reply-To: <457099@nixpkgs.nixlore.dev>
+References: <457099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457279
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457099#issuecomment-3506763919
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6916ec84aa21f2ed714ff262fc2b23348803585f.
+> This regressed `python3Packages.pygame` on `staging-next`, not sure how to fix yet.
+
+3 out of 4 test failures are fixed by https://github.com/pygame/pygame/pull/4651. The last one is more tricky, I've opened an issue https://github.com/pygame-community/pygame-ce/issues/3638 to get help. All of them seem to be issues with pygame and not `sdl2-compat` itself.
