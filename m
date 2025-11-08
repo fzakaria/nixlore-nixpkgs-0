@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.blink-{indent,cmp-env,cmp-yanky,cmp-tmux}: add plugins
-Date: Sat, 08 Nov 2025 10:18:07 +0000
-Message-ID: <459640.merged.1762597087@nixpkgs.nixlore.dev>
-In-Reply-To: <459640@nixpkgs.nixlore.dev>
-References: <459640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odamex: 0.9.5 -> 11.1.1; add eljamm to maintainers
+Date: Sat, 08 Nov 2025 10:19:03 +0000
+Message-ID: <459626.c3506387207@nixpkgs.nixlore.dev>
+In-Reply-To: <459626@nixpkgs.nixlore.dev>
+References: <459626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459640
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459626#issuecomment-3506387207
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6a8526db03f735b89dd5ff348f53f752e7ddc8e.
+Yeah, the mac installPhase is missing the other apps, I included odamex.app and now I see that odamex screen
