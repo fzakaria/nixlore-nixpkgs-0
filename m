@@ -1,31 +1,19 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash: fix cpe eval
-Date: Sat, 08 Nov 2025 00:11:27 +0000
-Message-ID: <459616.patch.4b0b54a90787@nixpkgs.nixlore.dev>
-In-Reply-To: <459616@nixpkgs.nixlore.dev>
-References: <459616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles-unwrapped: 51.25 -> 52.0
+Date: Sat, 08 Nov 2025 00:13:26 +0000
+Message-ID: <459611.r3436934376@nixpkgs.nixlore.dev>
+In-Reply-To: <459611@nixpkgs.nixlore.dev>
+References: <459611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459616/commits/4b0b54a907878cafd51584f305c4422736af5e05
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459611#pullrequestreview-3436934376
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/bash/5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
-index 0ca4ca768b5d..017edfe2613e 100644
---- a/pkgs/shells/bash/5.nix
-+++ b/pkgs/shells/bash/5.nix
-@@ -278,7 +278,7 @@ lib.warnIf (withDocs != null)
-       mainProgram = "bash";
-       identifiers.cpeParts =
-         let
--          versionSplit = lib.split "p" version;
-+          versionSplit = lib.split "p" fa.version;
-         in
-         {
-           vendor = "gnu";
+Tested and reviewed the diff (https://github.com/bottlesdevs/Bottles/compare/51.25...52.0), LGTM.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
