@@ -1,261 +1,89 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "DemiMarie" <DemiMarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate: add man outputs to all packages that have man pages
-Date: Sat, 08 Nov 2025 22:19:53 +0000
-Message-ID: <459883.patch.b0507f7414fc@nixpkgs.nixlore.dev>
-In-Reply-To: <459883@nixpkgs.nixlore.dev>
-References: <459883@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?NixOS:_`scudo`_malloc_provider_causes_=E2=80=9Cmemory_exhausted?= =?utf-8?q?=E2=80=9D_in_`dd`_and_`cat_-v`?=
+Date: Sat, 08 Nov 2025 22:22:48 +0000
+Message-ID: <459884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459883/commits/b0507f7414fc8a9c2f6c977cf8e8986431336e86
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459884
+X-GitHub-Login: DemiMarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/mate/caja/default.nix                     | 4 ++++
- pkgs/desktops/mate/caja/with-extensions.nix             | 6 ++++--
- pkgs/desktops/mate/mate-applets/default.nix             | 4 ++++
- pkgs/desktops/mate/mate-desktop/default.nix             | 1 +
- pkgs/desktops/mate/mate-media/default.nix               | 4 ++++
- pkgs/desktops/mate/mate-netbook/default.nix             | 4 ++++
- pkgs/desktops/mate/mate-notification-daemon/default.nix | 4 ++++
- pkgs/desktops/mate/mate-panel/default.nix               | 4 ++++
- pkgs/desktops/mate/mate-panel/with-applets.nix          | 8 ++++++--
- pkgs/desktops/mate/mate-power-manager/default.nix       | 4 ++++
- pkgs/desktops/mate/mate-settings-daemon/default.nix     | 4 ++++
- pkgs/desktops/mate/mate-settings-daemon/wrapped.nix     | 7 +++++--
- pkgs/desktops/mate/mate-utils/default.nix               | 4 ++++
- 13 files changed, 52 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/desktops/mate/caja/default.nix b/pkgs/desktops/mate/caja/default.nix
-index e624b88060c0..ebad8f5d1809 100644
---- a/pkgs/desktops/mate/caja/default.nix
-+++ b/pkgs/desktops/mate/caja/default.nix
-@@ -21,6 +21,10 @@
- stdenv.mkDerivation rec {
-   pname = "caja";
-   version = "1.28.0";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-diff --git a/pkgs/desktops/mate/caja/with-extensions.nix b/pkgs/desktops/mate/caja/with-extensions.nix
-index 6c1e7c873174..6a380e6b377b 100644
---- a/pkgs/desktops/mate/caja/with-extensions.nix
-+++ b/pkgs/desktops/mate/caja/with-extensions.nix
-@@ -15,13 +15,14 @@ let
- in
- stdenv.mkDerivation {
-   pname = "${caja.pname}-with-extensions";
--  version = caja.version;
-+  inherit (caja) version outputs;
- 
-   src = null;
- 
-   nativeBuildInputs = [
-     glib
-     wrapGAppsHook3
-+    xorg.lndir
-   ];
- 
-   buildInputs =
-@@ -41,7 +42,8 @@ stdenv.mkDerivation {
-     runHook preInstall
- 
-     mkdir -p $out
--    ${xorg.lndir}/bin/lndir -silent ${caja} $out
-+    lndir -silent ${caja.out} $out
-+    lndir -silent ${caja.man} $out
- 
-     dbus_service_path="share/dbus-1/services/org.mate.freedesktop.FileManager1.service"
-     rm -f $out/share/applications/* "$out/$dbus_service_path"
-diff --git a/pkgs/desktops/mate/mate-applets/default.nix b/pkgs/desktops/mate/mate-applets/default.nix
-index 4564b721d5a9..8fc32a979130 100644
---- a/pkgs/desktops/mate/mate-applets/default.nix
-+++ b/pkgs/desktops/mate/mate-applets/default.nix
-@@ -28,6 +28,10 @@
- stdenv.mkDerivation rec {
-   pname = "mate-applets";
-   version = "1.28.1";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-diff --git a/pkgs/desktops/mate/mate-desktop/default.nix b/pkgs/desktops/mate/mate-desktop/default.nix
-index 614bd9b13390..61b8e9d63fe3 100644
---- a/pkgs/desktops/mate/mate-desktop/default.nix
-+++ b/pkgs/desktops/mate/mate-desktop/default.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
-   outputs = [
-     "out"
-     "dev"
-+    "man"
-   ];
- 
-   src = fetchurl {
-diff --git a/pkgs/desktops/mate/mate-media/default.nix b/pkgs/desktops/mate/mate-media/default.nix
-index dfa4db8ddc89..4145d871b2cb 100644
---- a/pkgs/desktops/mate/mate-media/default.nix
-+++ b/pkgs/desktops/mate/mate-media/default.nix
-@@ -20,6 +20,10 @@
- stdenv.mkDerivation rec {
-   pname = "mate-media";
-   version = "1.28.1";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-diff --git a/pkgs/desktops/mate/mate-netbook/default.nix b/pkgs/desktops/mate/mate-netbook/default.nix
-index e3dce623800b..1a4d90eae1e1 100644
---- a/pkgs/desktops/mate/mate-netbook/default.nix
-+++ b/pkgs/desktops/mate/mate-netbook/default.nix
-@@ -16,6 +16,10 @@
- stdenv.mkDerivation rec {
-   pname = "mate-netbook";
-   version = "1.26.0";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-diff --git a/pkgs/desktops/mate/mate-notification-daemon/default.nix b/pkgs/desktops/mate/mate-notification-daemon/default.nix
-index 027faa67898f..9c1f6b253905 100644
---- a/pkgs/desktops/mate/mate-notification-daemon/default.nix
-+++ b/pkgs/desktops/mate/mate-notification-daemon/default.nix
-@@ -23,6 +23,10 @@
- stdenv.mkDerivation rec {
-   pname = "mate-notification-daemon";
-   version = "1.28.5";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchFromGitHub {
-     owner = "mate-desktop";
-diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
-index 49320fa936ca..dfd49c595617 100644
---- a/pkgs/desktops/mate/mate-panel/default.nix
-+++ b/pkgs/desktops/mate/mate-panel/default.nix
-@@ -32,6 +32,10 @@
- stdenv.mkDerivation rec {
-   pname = "mate-panel";
-   version = "1.28.7";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchFromGitHub {
-     owner = "mate-desktop";
-diff --git a/pkgs/desktops/mate/mate-panel/with-applets.nix b/pkgs/desktops/mate/mate-panel/with-applets.nix
-index 98aa4ecd39ea..9e81c5715ee6 100644
---- a/pkgs/desktops/mate/mate-panel/with-applets.nix
-+++ b/pkgs/desktops/mate/mate-panel/with-applets.nix
-@@ -16,11 +16,15 @@ let
- in
- stdenv.mkDerivation {
-   pname = "${mate-panel.pname}-with-applets";
--  version = mate-panel.version;
-+  inherit (mate-panel) version outputs;
- 
-   src = null;
- 
--  paths = [ mate-panel ] ++ selectedApplets;
-+  paths = [
-+    mate-panel.out
-+    mate-panel.man
-+  ]
-+  ++ selectedApplets;
-   passAsFile = [ "paths" ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/desktops/mate/mate-power-manager/default.nix b/pkgs/desktops/mate/mate-power-manager/default.nix
-index 86259bfbaf76..9e612bea20a9 100644
---- a/pkgs/desktops/mate/mate-power-manager/default.nix
-+++ b/pkgs/desktops/mate/mate-power-manager/default.nix
-@@ -24,6 +24,10 @@
- stdenv.mkDerivation rec {
-   pname = "mate-power-manager";
-   version = "1.28.1";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-diff --git a/pkgs/desktops/mate/mate-settings-daemon/default.nix b/pkgs/desktops/mate/mate-settings-daemon/default.nix
-index 5faecb26a132..9f87fef5ea6f 100644
---- a/pkgs/desktops/mate/mate-settings-daemon/default.nix
-+++ b/pkgs/desktops/mate/mate-settings-daemon/default.nix
-@@ -25,6 +25,10 @@
- stdenv.mkDerivation rec {
-   pname = "mate-settings-daemon";
-   version = "1.28.0";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-diff --git a/pkgs/desktops/mate/mate-settings-daemon/wrapped.nix b/pkgs/desktops/mate/mate-settings-daemon/wrapped.nix
-index b8ad5e984845..097f429460c2 100644
---- a/pkgs/desktops/mate/mate-settings-daemon/wrapped.nix
-+++ b/pkgs/desktops/mate/mate-settings-daemon/wrapped.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation {
-   pname = "${mate.mate-settings-daemon.pname}-wrapped";
--  version = mate.mate-settings-daemon.version;
-+  inherit (mate.mate-settings-daemon) version outputs;
- 
-   nativeBuildInputs = [
-     wrapGAppsHook3
-@@ -25,6 +25,9 @@ stdenv.mkDerivation {
-   installPhase = ''
-     mkdir -p $out/etc/xdg/autostart
-     cp ${mate.mate-settings-daemon}/etc/xdg/autostart/mate-settings-daemon.desktop $out/etc/xdg/autostart
-+
-+    mkdir -p $out/share/man
-+    cp -r ${mate.mate-settings-daemon.man}/share/man/* $out/share/man/
-   '';
- 
-   postFixup = ''
-@@ -32,7 +35,7 @@ stdenv.mkDerivation {
-     makeWrapper ${mate.mate-settings-daemon}/libexec/mate-settings-daemon $out/libexec/mate-settings-daemon \
-       "''${gappsWrapperArgs[@]}"
-     substituteInPlace $out/etc/xdg/autostart/mate-settings-daemon.desktop \
--      --replace "${mate.mate-settings-daemon}/libexec/mate-settings-daemon" "$out/libexec/mate-settings-daemon"
-+      --replace-fail "${mate.mate-settings-daemon}/libexec/mate-settings-daemon" "$out/libexec/mate-settings-daemon"
-   '';
- 
-   meta = mate.mate-settings-daemon.meta // {
-diff --git a/pkgs/desktops/mate/mate-utils/default.nix b/pkgs/desktops/mate/mate-utils/default.nix
-index ac75a4848548..077babd23557 100644
---- a/pkgs/desktops/mate/mate-utils/default.nix
-+++ b/pkgs/desktops/mate/mate-utils/default.nix
-@@ -24,6 +24,10 @@
- stdenv.mkDerivation rec {
-   pname = "mate-utils";
-   version = "1.28.0";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+- Unstable (25.11)
+
+### Describe the bug
+
+The `scudo` malloc provider causes `cat -v` and `dd` to fail with incorrect “memory exhausted” errors.
+
+### Steps to reproduce
+
+1. Select the `scudo` malloc provider in `/etc/nixos/configuration.nix`.
+2. Run `cat -v` or `dd`.
+
+### Expected behaviour
+
+Works
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Switching to `grapheneos-hardened` makes the problem go away.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.56, NixOS, 25.11 (Xantusia), 25.11.20251105.ae814fd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version:
+   ```
+   nix-env (Lix, like Nix) 2.93.3
+   System type: x86_64-linux
+   Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+   Features: gc, signed-caches
+   System configuration file: /etc/nix/nix.conf
+   User configuration files: /home/demi/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/demi/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/demi/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/demi/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/demi/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+   Store directory: /nix/store
+   State directory: /nix/var/nix
+   Data directory: /nix/store/jsm35mkk7kp6yd268rfwhp4f1bs0h397-lix-2.93.3/share
+   ```
+ - nixpkgs: `/nix/store/mdf5s0a86b7lnh38b71mkgzz5ca9f8gm-source`
+
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/459884
