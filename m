@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pv: 1.9.44 -> 1.10.0
-Date: Sat, 08 Nov 2025 14:03:16 +0000
-Message-ID: <459762.patch.ed09228baeed@nixpkgs.nixlore.dev>
-In-Reply-To: <459762@nixpkgs.nixlore.dev>
-References: <459762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.35 -> 1.0.45
+Date: Sat, 08 Nov 2025 14:04:08 +0000
+Message-ID: <459761.c3506576556@nixpkgs.nixlore.dev>
+In-Reply-To: <459761@nixpkgs.nixlore.dev>
+References: <459761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459762/commits/ed09228baeedcb2db0911a9557a45efeccf2e1a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459761#issuecomment-3506576556
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pv/pv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pv/pv/package.nix b/pkgs/by-name/pv/pv/package.nix
-index b612e525a7e8..35611cd72ff6 100644
---- a/pkgs/by-name/pv/pv/package.nix
-+++ b/pkgs/by-name/pv/pv/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pv";
--  version = "1.9.44";
-+  version = "1.10.0";
- 
-   src = fetchurl {
-     url = "https://www.ivarch.com/programs/sources/pv-${finalAttrs.version}.tar.gz";
--    hash = "sha256-4TDJ4Ysebp4u+VvsYRfHLLm+J6G4/+l/ynh+TI4BRWI=";
-+    hash = "sha256-mY5xdBnALuc1rqC41X+cvhES9A9LlHo5uiYRpBW2TaA=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459761`
+Commit: [`2077b9295d8ee4cfc7576c50c3d992d90c56923c`](https://github.com/NixOS/nixpkgs/commit/2077b9295d8ee4cfc7576c50c3d992d90c56923c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2077b9295d8ee4cfc7576c50c3d992d90c56923c..pull/459761/head))
+Merge: [`3f144b5714e8fd57561a0522b9993a3b9438e08e`](https://github.com/NixOS/nixpkgs/commit/3f144b5714e8fd57561a0522b9993a3b9438e08e)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19193943866
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
