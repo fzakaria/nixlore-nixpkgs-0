@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] {libtorrent,rtorrent}: 0.15.5 -> 0.15.6
-Date: Sat, 08 Nov 2025 10:29:43 +0000
-Message-ID: <459605.r3438166844@nixpkgs.nixlore.dev>
-In-Reply-To: <459605@nixpkgs.nixlore.dev>
-References: <459605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] julia-bin: fix julia-bin.withPackages (followup)
+Date: Sat, 08 Nov 2025 10:31:01 +0000
+Message-ID: <459691.merged.1762597861@nixpkgs.nixlore.dev>
+In-Reply-To: <459691@nixpkgs.nixlore.dev>
+References: <459691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459605#pullrequestreview-3438166844
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459691
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into release-25.05 as 3fa7c895d2e3f6238aefccf01629ceb9fa75db43.
