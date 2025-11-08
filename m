@@ -1,27 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: mark as broken haskellPackages last successful Hydra build from 2015 to 2024
-Date: Sat, 08 Nov 2025 15:27:51 +0000
-Message-ID: <459465.rc2506979597@nixpkgs.nixlore.dev>
-In-Reply-To: <459465.patch.3316cb74c71f@nixpkgs.nixlore.dev>
-References: <459465@nixpkgs.nixlore.dev> <459465.patch.3316cb74c71f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: 3.0.1 -> 3.0.2
+Date: Sat, 08 Nov 2025 15:30:03 +0000
+Message-ID: <459205.r3438446455@nixpkgs.nixlore.dev>
+In-Reply-To: <459205@nixpkgs.nixlore.dev>
+References: <459205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459465#discussion_r2506979597
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459205#pullrequestreview-3438446455
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-> @@ -341,6 +341,33 @@ self: super:
-> [...]
-> +    huckleberry = markBroken super.huckleberry;
-> +    log = markBroken super.log;
-> +    # 2025-11-07: Broken since 2017 - https://github.com/NixOS/nixpkgs/pull/459465
-> +    gtk-traymanager = markBroken super.gtk-traymanager;
-> +    pipes-zlib = markBroken super.pipes-zlib;
-> +    pthread = markBroken super.pthread;
-> +    # 2025-11-07: Broken since 2018 - https://github.com/NixOS/nixpkgs/pull/459465
-> +    system-linux-proc = markBroken super.system-linux-proc;
+## `nixpkgs-review` result
 
-This *can* go into `unsupported-systems` since it uses a Linux specific API.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459205`
+Commit: `689e6ac84a06e94ba3d854afd0396c05ce0d5409`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- coolercontrol.coolercontrol-gui
+- coolercontrol.coolercontrol-ui-data
+- coolercontrol.coolercontrold
+- nixpkgs-manual
+
+---
+
+Will rebuild my system with this to verify functionality.
