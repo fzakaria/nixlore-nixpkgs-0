@@ -1,28 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles-unwrapped: 51.25 -> 52.0
-Date: Sat, 08 Nov 2025 00:35:55 +0000
-Message-ID: <459611.c3505482682@nixpkgs.nixlore.dev>
-In-Reply-To: <459611@nixpkgs.nixlore.dev>
-References: <459611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpegthumbnailer: unstable-2024-01-04 -> 2.2.3
+Date: Sat, 08 Nov 2025 00:36:21 +0000
+Message-ID: <459562.c3505483221@nixpkgs.nixlore.dev>
+In-Reply-To: <459562@nixpkgs.nixlore.dev>
+References: <459562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459611#issuecomment-3505482682
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459562#issuecomment-3505483221
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy wants to merge this PR.
+`fzf-preview` failure is because `warp` haskell package fails with some permission errors on MacOS community builder:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Gliczy is a maintainer of all touched packages.
+```
+[✔]
+    discards single occurrences of ^M [✔]
+  range requests
+Network.SendFile.MacOS.sendloopHeader: permission denied (Operation not permitted)
+    ("2-3","23",Just "2-3/16") [✘]
+Network.SendFile.MacOS.sendloopHeader: permission denied (Operation not permitted)
+    ("5-","56789abcdef",Just "5-15/16") [✘]
+Network.SendFile.MacOS.sendloopHeader: permission denied (Operation not permitted)
+    ("5-8","5678",Just "5-8/16") [✘]
+Network.SendFile.MacOS.sendloopHeader: permission denied (Operation not permitted)
+    ("-3","def",Just "13-15/16") [✘]
+Network.SendFile.MacOS.sendloopHeader: permission denied (Operation not permitted)
+    ("16-","",Just "*/16") [✘]
+Network.SendFile.MacOS.sendloopHeader: permission denied (Operation not permitted)
+    ("-17","0123456789abcdef",Nothing) [✘]
+  partial files
+Network.SendFile.MacOS.sendloopHeader: permission denied (Operation not permitted)
+    (2,2,"23") [✘]
+Network.SendFile.MacOS.sendloopHeader: permission denied (Operation not permitted)
+    (0,2,"01") [✘]
+Network.SendFile.MacOS.sendloopHeader: permission denied (Operation not permitted)
+    (3,8,"3456789a") [✘]
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+But it happens only there. Local builds on my private machines pass. I will rerun `nixpkgs-review` without the community machine.
