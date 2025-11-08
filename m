@@ -1,17 +1,15 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 0.70.0 -> 0.71.0
-Date: Sat, 08 Nov 2025 12:33:54 +0000
-Message-ID: <459197.r3438314518@nixpkgs.nixlore.dev>
-In-Reply-To: <459197@nixpkgs.nixlore.dev>
-References: <459197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 144.0b9 -> 145.0b9
+Date: Sat, 08 Nov 2025 13:04:53 +0000
+Message-ID: <459417.c3506528237@nixpkgs.nixlore.dev>
+In-Reply-To: <459417@nixpkgs.nixlore.dev>
+References: <459417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459197#pullrequestreview-3438314518
-X-GitHub-Login: MasterEvarior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459417#issuecomment-3506528237
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MasterEvarior <MasterEvarior@users.noreply.github.com>
+Finished building on aarch64-darwin
