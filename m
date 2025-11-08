@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensoldat: unstable-2022-07-02 -> unstable-2024-04-21
-Date: Sat, 08 Nov 2025 09:02:05 +0000
-Message-ID: <452334.merged.1762592525@nixpkgs.nixlore.dev>
-In-Reply-To: <452334@nixpkgs.nixlore.dev>
-References: <452334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svg-term: init at 2.1.1
+Date: Sat, 08 Nov 2025 23:05:45 +0000
+Message-ID: <452079.rc2507347768@nixpkgs.nixlore.dev>
+In-Reply-To: <452079.patch.8e9939c0c779@nixpkgs.nixlore.dev>
+References: <452079@nixpkgs.nixlore.dev> <452079.patch.8e9939c0c779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452334
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452079#discussion_r2507347768
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5e128cd990e34efce2454f45dc50b8d6efd45d8.
+> diff --git a/pkgs/by-name/sv/svg-term/package.nix b/pkgs/by-name/sv/svg-term/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    owner = "marionebl";
+> +    repo = "svg-term-cli";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-sB4/SM48UmqaYKj6kzfjzITroL0l/QL4Gg5GSrQ+pdk=";
+> +  };
+> +
+> +  yarnOfflineCache = fetchYarnDeps {
+> +    yarnLock = "${finalAttrs.src}/yarn.lock";
+
+```suggestion
+    inherit (finalAttrs) src;
+```
+
+Works the same and is a bit cleaner imo, feel free to ignore
