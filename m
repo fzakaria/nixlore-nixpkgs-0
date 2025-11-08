@@ -1,27 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swww: rename to awww, 0.11.2 -> 0.12.0
-Date: Sat, 08 Nov 2025 21:24:53 +0000
-Message-ID: <459649.rc2507183824@nixpkgs.nixlore.dev>
-In-Reply-To: <459649.rc2506553209@nixpkgs.nixlore.dev>
-References: <459649@nixpkgs.nixlore.dev> <459649.rc2506553209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.0.1483 -> 3.0.1484
+Date: Sat, 08 Nov 2025 21:25:13 +0000
+Message-ID: <459835.merged.1762637113@nixpkgs.nixlore.dev>
+In-Reply-To: <459835@nixpkgs.nixlore.dev>
+References: <459835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459649#discussion_r2507183824
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459835
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aw/awww/package.nix b/pkgs/by-name/aw/awww/package.nix
-> @@ -14,12 +14,13 @@
-> [...]
-> -  src = fetchFromGitHub {
-> +  src = fetchFromGitea {
-> +    domain = "codeberg.org";
->      owner = "LGFae";
-> -    repo = "swww";
-> +    repo = "awww";
->      tag = "v${finalAttrs.version}";
->      hash = "sha256-X2ptpXRo6ps5RxDe5RS7qfTaHWqBbBNw/aSdC2tzUG8=";
-
-Yes, it would make more sense. I'm marking this PR as draft until a new tag is pushed.
+Merged into master as 3f91547e4628b53665bdc97db236b7caf75027e6.
