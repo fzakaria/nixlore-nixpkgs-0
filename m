@@ -1,15 +1,17 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "Aceroph" <Aceroph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calceph: init at 4.0.5
-Date: Sat, 08 Nov 2025 23:41:58 +0000
-Message-ID: <438803.c3507162411@nixpkgs.nixlore.dev>
-In-Reply-To: <438803@nixpkgs.nixlore.dev>
-References: <438803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eiffel-studio-bin: init into 19.05
+Date: Sun, 09 Nov 2025 00:46:50 +0000
+Message-ID: <438978.c3507249191@nixpkgs.nixlore.dev>
+In-Reply-To: <438978@nixpkgs.nixlore.dev>
+References: <438978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438803#issuecomment-3507162411
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438978#issuecomment-3507249191
+X-GitHub-Login: Aceroph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Do you mind taking another look and/or merging? Thanks!
+> if I'm removing myself, I'm not coming back — burning out quickly
+
+Alright, take care, I requested review because it appears you have left a review with read-only permissions, but I cannot see its contents
