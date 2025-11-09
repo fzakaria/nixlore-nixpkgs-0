@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-credential-email: init at 5.5.2
-Date: Sun, 09 Nov 2025 10:40:32 +0000
-Message-ID: <457641.c3507936289@nixpkgs.nixlore.dev>
-In-Reply-To: <457641@nixpkgs.nixlore.dev>
-References: <457641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openapi-generator-cli: 7.16.0 -> 7.17.0; add passthru.updateScript
+Date: Sun, 09 Nov 2025 12:22:48 +0000
+Message-ID: <457682.r3439906357@nixpkgs.nixlore.dev>
+In-Reply-To: <457682@nixpkgs.nixlore.dev>
+References: <457682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457641#issuecomment-3507936289
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457682#pullrequestreview-3439906357
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6050
+Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
