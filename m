@@ -1,19 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] free42: 3.3.8 -> 3.3.10, plus42: init at 1.3.12
-Date: Sat, 08 Nov 2025 16:55:08 +0000
-Message-ID: <449165.r3438478985@nixpkgs.nixlore.dev>
-In-Reply-To: <449165@nixpkgs.nixlore.dev>
-References: <449165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel: fix clang builds
+Date: Sun, 09 Nov 2025 12:47:51 +0000
+Message-ID: <449516.c3508259514@nixpkgs.nixlore.dev>
+In-Reply-To: <449516@nixpkgs.nixlore.dev>
+References: <449516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449165#pullrequestreview-3438478985
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449516#issuecomment-3508259514
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fair, I'd be fine with waiting for a native LLVM set. Do you know if somebody started doing that?
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+wdyt @kloenk?
