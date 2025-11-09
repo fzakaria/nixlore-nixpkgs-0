@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.newrelic_newrelic: 3.74.0 -> 3.75.2
-Date: Sun, 09 Nov 2025 07:17:56 +0000
-Message-ID: <459988.patch.aab9d7538949@nixpkgs.nixlore.dev>
-In-Reply-To: <459988@nixpkgs.nixlore.dev>
-References: <459988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu-wpctl: init at 0.1.0
+Date: Sun, 09 Nov 2025 07:18:08 +0000
+Message-ID: <459986.c3507598000@nixpkgs.nixlore.dev>
+In-Reply-To: <459986@nixpkgs.nixlore.dev>
+References: <459986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459988/commits/aab9d753894933c292188ee5cbf583a1c9a9f8d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459986#issuecomment-3507598000
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 306afcfc4a30..63bbde99dad4 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -949,13 +949,13 @@
-     "vendorHash": "sha256-OAd8SeTqTrH0kMoM2LsK3vM2PI23b3gl57FaJYM9hM0="
-   },
-   "newrelic_newrelic": {
--    "hash": "sha256-1OpvSayWq194591u/z9oHz80ZmPA9fSZpKSBwDHL/tk=",
-+    "hash": "sha256-OdvDvo40fjuKoRjI1r1re/h2i5JopssRF5dQye4AsSM=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.74.0",
-+    "rev": "v3.75.2",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-7zUUV3cqVesItNnE/EcO5/l+nafV04JdoNkmTxnulio="
-+    "vendorHash": "sha256-LBOxoSGvJ5AWS71UINBbVgDxLZqDpNgq7lY8LaPZsvs="
-   },
-   "ns1-terraform_ns1": {
-     "hash": "sha256-S0ji/gZsbMTgug7DwPODAcPx3IfRaw1JHYPJ6V+tqeM=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459986`
+Commit: [`61c2e4a4558427e9ff5a8c02075f127bd039723c`](https://github.com/NixOS/nixpkgs/commit/61c2e4a4558427e9ff5a8c02075f127bd039723c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61c2e4a4558427e9ff5a8c02075f127bd039723c..pull/459986/head))
+Merge: [`e2e4685f47abd24ae98136f632af768d35c9d3cd`](https://github.com/NixOS/nixpkgs/commit/e2e4685f47abd24ae98136f632af768d35c9d3cd)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/19205043045
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dmenu-wpctl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dmenu-wpctl
