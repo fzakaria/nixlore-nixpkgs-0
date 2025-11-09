@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] amazon-q-cli 1.13.1 -> 1.18.1
-Date: Sun, 09 Nov 2025 05:34:00 +0000
-Message-ID: <459952.merged.1762666440@nixpkgs.nixlore.dev>
-In-Reply-To: <459952@nixpkgs.nixlore.dev>
-References: <459952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargazer: 1.3.3 -> 1.3.4
+Date: Sun, 09 Nov 2025 05:35:40 +0000
+Message-ID: <459670.merged.1762666540@nixpkgs.nixlore.dev>
+In-Reply-To: <459670@nixpkgs.nixlore.dev>
+References: <459670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459952
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459670
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b98eba5393b2cff588879d21197c37da140a3e6c.
+Merged into master as 6933c62ef2bdf024bfb3f9156034a8f5ebcc8242.
