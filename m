@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gonic: 0.18.0 -> 0.19.0
-Date: Sun, 09 Nov 2025 16:36:34 +0000
-Message-ID: <451920.c3508505840@nixpkgs.nixlore.dev>
-In-Reply-To: <451920@nixpkgs.nixlore.dev>
-References: <451920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.thermobeacon-ble: 0.10.0 -> 1.0.0
+Date: Sun, 09 Nov 2025 19:39:48 +0000
+Message-ID: <451816.merged.1762717188@nixpkgs.nixlore.dev>
+In-Reply-To: <451816@nixpkgs.nixlore.dev>
+References: <451816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451920#issuecomment-3508505840
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451816
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2636
+Merged into master as 0d3d25779faa14bb1266e1090191914e20dd1234.
