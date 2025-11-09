@@ -1,23 +1,23 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: readest: edge tts not working
-Date: Sun, 09 Nov 2025 21:06:44 +0000
-Message-ID: <460101.c3508837176@nixpkgs.nixlore.dev>
-In-Reply-To: <460101@nixpkgs.nixlore.dev>
-References: <460101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: unpin bun
+Date: Sun, 09 Nov 2025 21:08:10 +0000
+Message-ID: <460138.rc2508326343@nixpkgs.nixlore.dev>
+In-Reply-To: <460138.rc2508320728@nixpkgs.nixlore.dev>
+References: <460138@nixpkgs.nixlore.dev> <460138.rc2508320728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460101#issuecomment-3508837176
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460138#discussion_r2508326343
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. Do older versions work?
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -87,6 +87,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      ./skip-npm-pack.patch
+>    ];
+>  
+> +  postPatch = ''
+> +    # don't require a specifc bun version
 
-```shellSession
-# 0.9.90
-nix run github:nixos/nixpkgs/aed67158fcece24f16a20dc101ef70631d9ea44b#readest 
-
-# 0.9.88
-nix run github:nixos/nixpkgs/37f92ce51ef5c383fd839fac8a34f0bb8d6ce11a#readest 
-```
+I disagree. If there are multiple substitutes in postPatch, each requiring a different comment, that makes it hard to read.
