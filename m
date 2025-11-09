@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_blockbench_4.12.6_=E2=86=92_5.0.3?=
-Date: Sun, 09 Nov 2025 20:36:10 +0000
-Message-ID: <457330.closed.1762720570@nixpkgs.nixlore.dev>
-In-Reply-To: <457330@nixpkgs.nixlore.dev>
-References: <457330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itsycal: 0.15.7 -> 0.15.8
+Date: Sun, 09 Nov 2025 20:48:45 +0000
+Message-ID: <457210.c3508822164@nixpkgs.nixlore.dev>
+In-Reply-To: <457210@nixpkgs.nixlore.dev>
+References: <457210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457330
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457210#issuecomment-3508822164
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please stop requesting darwin-maintainers for review on every PR you make. >90% of notifications I get for this team come from your PRs now, and it makes me consider leaving it.
