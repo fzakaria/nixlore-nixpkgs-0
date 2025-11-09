@@ -1,40 +1,56 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.librehardwaremonitor-api: 1.5.0 -> 1.6.0
-Date: Sun, 09 Nov 2025 23:59:28 +0000
-Message-ID: <460197.patch.22ba77b74030@nixpkgs.nixlore.dev>
-In-Reply-To: <460197@nixpkgs.nixlore.dev>
-References: <460197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [25.05] vesktop: 1.5.8 -> 1.6.1
+Date: Sun, 09 Nov 2025 23:59:31 +0000
+Message-ID: <460198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460197/commits/22ba77b74030d243fbbaa1018bd8e4cdf29e23e3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460198
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Sab44/librehardwaremonitor-api/compare/v1.5.0...v1.6.0
----
- .../python-modules/librehardwaremonitor-api/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Manual backport of #456343 and #457209
+Closes #460160
 
-diff --git a/pkgs/development/python-modules/librehardwaremonitor-api/default.nix b/pkgs/development/python-modules/librehardwaremonitor-api/default.nix
-index fb3e23ac8e7d..f387f4358048 100644
---- a/pkgs/development/python-modules/librehardwaremonitor-api/default.nix
-+++ b/pkgs/development/python-modules/librehardwaremonitor-api/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "librehardwaremonitor-api";
--  version = "1.5.0";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Sab44";
-     repo = "librehardwaremonitor-api";
-     tag = "v${version}";
--    hash = "sha256-LWh0kZp+8OUfBohQMLFXI/kkHsVuJt99YqwSGeq4EvA=";
-+    hash = "sha256-dyhS7vb+qcumtWZsj3G3x66KhHUVDQxMG8+2GngkK70=";
-   };
- 
-   build-system = [ setuptools ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460198
+base-commit: 9a8141aef0580f0654151c59f226e67da3bdeb64
