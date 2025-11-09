@@ -1,15 +1,19 @@
-From: "mathaimp" <mathaimp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.rapidocr: not supported on aarch64-linux
-Date: Sun, 09 Nov 2025 16:49:02 +0000
-Message-ID: <460094.c3508513915@nixpkgs.nixlore.dev>
-In-Reply-To: <460094@nixpkgs.nixlore.dev>
-References: <460094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prefetch-npm-deps: add support for `npm-shrinkwrap.json`
+Date: Sun, 09 Nov 2025 16:53:49 +0000
+Message-ID: <460084.r3440135868@nixpkgs.nixlore.dev>
+In-Reply-To: <460084@nixpkgs.nixlore.dev>
+References: <460084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460094#issuecomment-3508513915
-X-GitHub-Login: mathaimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460084#pullrequestreview-3440135868
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, ok. Thanks for the clarification.
+Approved.
+
+LGTM, and I tested it fixes the example failure of `sitespeed-io`.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
