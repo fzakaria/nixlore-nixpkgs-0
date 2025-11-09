@@ -1,39 +1,55 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "Aether Chen" <15167799+chenjunyu19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.taxi: disable failing tests
-Date: Sun, 09 Nov 2025 07:54:16 +0000
-Message-ID: <459995.patch.5ff1655c9ed8@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] mihomo: 1.19.11 -> 1.19.15
+Date: Sun, 09 Nov 2025 07:54:17 +0000
+Message-ID: <459995.patch.006a6b82db0b@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/5ff1655c9ed8fc42c42737a78b25fb9f11d7939a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/006a6b82db0b5cc51508226f3cc8229c7108e97a
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- The `nixpkgs` update of `python3Packages.click` from 8.1.8 to 8.2.1 in
-  PR 448189 has made these tests fail. The failures are occurring because
-  of interactive inputs in the testing.
 ---
- pkgs/development/python-modules/taxi/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/mi/mihomo/package.nix | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/taxi/default.nix b/pkgs/development/python-modules/taxi/default.nix
-index 6fd45eef85eb..2bc58cc9599e 100644
---- a/pkgs/development/python-modules/taxi/default.nix
-+++ b/pkgs/development/python-modules/taxi/default.nix
-@@ -35,6 +35,13 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/mi/mihomo/package.nix b/pkgs/by-name/mi/mihomo/package.nix
+index 7ac8cdbdb218..917d06708271 100644
+--- a/pkgs/by-name/mi/mihomo/package.nix
++++ b/pkgs/by-name/mi/mihomo/package.nix
+@@ -8,29 +8,16 @@
  
-   pythonImportsCheck = [ "taxi" ];
+ buildGoModule rec {
+   pname = "mihomo";
+-  version = "1.19.11";
++  version = "1.19.15";
  
-+  # Broken by the update of `click` from version 8.1.8 -> 8.2.1 in
-+  # https://github.com/NixOS/nixpkgs/pull/448189.
-+  disabledTests = [
-+    "test_ignore_date_error_week_day"
-+    "test_ignore_date_error_previous_day"
-+  ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/sephii/taxi/";
-     description = "Timesheeting made easy";
+   src = fetchFromGitHub {
+     owner = "MetaCubeX";
+     repo = "mihomo";
+     rev = "v${version}";
+-    hash = "sha256-nt2bnfKzGU+6gUaSqHfnbCnWLMDoAcISmlNYFeM4Xu8=";
++    hash = "sha256-WygZtgXikBq7jhXeppDD74WcV9STxUviQqx8Cz1R0X4=";
+   };
+ 
+-  patches = [
+-    # https://github.com/MetaCubeX/mihomo/pull/2178
+-    (fetchpatch {
+-      url = "https://github.com/MetaCubeX/mihomo/commit/63ad95e10f40ffc90ec93497aac562765af7a471.patch";
+-      hash = "sha256-ZE2dlr0t//Q1CVy2ql/TWuLEALdF1ZCYTOVK87bKWQg=";
+-    })
+-    # https://github.com/MetaCubeX/mihomo/pull/2177
+-    (fetchpatch {
+-      url = "https://github.com/MetaCubeX/mihomo/commit/b06ec5bef810ec8d009f52428188440df0484ce4.patch";
+-      hash = "sha256-XQhlST4pa//+Bg5hWc2zADulz8FeEiHwB99Rw9o24b0=";
+-    })
+-  ];
+-
+-  vendorHash = "sha256-k/Zjnq07+Sg+dwwcAf+ziInaDvlXn3bEG+QuxZ5lcM8=";
++  vendorHash = "sha256-t+v+szM5uXRy173tAtRf+IqiGNHaL6nNRgf6OZmeJyQ=";
+ 
+   excludedPackages = [ "./test" ];
+ 
