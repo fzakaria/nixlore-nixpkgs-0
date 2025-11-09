@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yoto-api: 1.26.5 -> 2.1.2
-Date: Tue, 04 Nov 2025 02:07:27 +0000
-Message-ID: <441330.closed.1762222047@nixpkgs.nixlore.dev>
-In-Reply-To: <441330@nixpkgs.nixlore.dev>
-References: <441330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: replace `systemd` with `systemdLibs`
+Date: Sun, 09 Nov 2025 11:28:23 +0000
+Message-ID: <441286.c3508037197@nixpkgs.nixlore.dev>
+In-Reply-To: <441286@nixpkgs.nixlore.dev>
+References: <441286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441330
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441286#issuecomment-3508037197
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hello again Chromium maintainers,
+
+What do you think of this PR? Let me know if there's something else to do, I'd like to push this through.
+
+Thanks in advance.
