@@ -1,15 +1,17 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlequalizer: init at 1.0.0
-Date: Sun, 09 Nov 2025 22:36:33 +0000
-Message-ID: <459902.c3508900919@nixpkgs.nixlore.dev>
-In-Reply-To: <459902@nixpkgs.nixlore.dev>
-References: <459902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sqlalchemy-views: disable
+Date: Sun, 09 Nov 2025 22:40:07 +0000
+Message-ID: <459796.c3508903261@nixpkgs.nixlore.dev>
+In-Reply-To: <459796@nixpkgs.nixlore.dev>
+References: <459796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459902#issuecomment-3508900919
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459796#issuecomment-3508903261
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you also need to put all the xorg libraries above in the buildinputs
+Alright, good to know, thanks :)
+
+Closing in favor of #460154
