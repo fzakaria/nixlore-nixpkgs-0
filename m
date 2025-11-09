@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zensical: init at 0.0.15
-Date: Sun, 09 Nov 2025 19:28:30 +0000
-Message-ID: <460052.reopened.1762716510@nixpkgs.nixlore.dev>
-In-Reply-To: <460052@nixpkgs.nixlore.dev>
-References: <460052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zha: 0.0.77 -> 0.0.78
+Date: Sun, 09 Nov 2025 19:34:21 +0000
+Message-ID: <460046.merged.1762716861@nixpkgs.nixlore.dev>
+In-Reply-To: <460046@nixpkgs.nixlore.dev>
+References: <460046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460052
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460046
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as aa063c82fe8e718c3ebd2778458f7efa10c58f9d.
