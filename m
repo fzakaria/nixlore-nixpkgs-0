@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd-jgrpp: 0.67.1 -> 0.69.2
-Date: Sun, 09 Nov 2025 12:45:38 +0000
-Message-ID: <460042.patch.c9ef0494144d@nixpkgs.nixlore.dev>
-In-Reply-To: <460042@nixpkgs.nixlore.dev>
-References: <460042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pycookiecheat: add optional dependencies
+Date: Sun, 09 Nov 2025 12:52:06 +0000
+Message-ID: <459709.c3508264144@nixpkgs.nixlore.dev>
+In-Reply-To: <459709@nixpkgs.nixlore.dev>
+References: <459709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460042/commits/c9ef0494144d879c8fd3ebab08734c9c353da097
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459709#issuecomment-3508264144
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openttd-jgrpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah, that's a fair point. Should be relatively easy to do the same for kwallet for KDE users.
 
-diff --git a/pkgs/by-name/op/openttd-jgrpp/package.nix b/pkgs/by-name/op/openttd-jgrpp/package.nix
-index edb4f837ce72..4d0794d4d7d9 100644
---- a/pkgs/by-name/op/openttd-jgrpp/package.nix
-+++ b/pkgs/by-name/op/openttd-jgrpp/package.nix
-@@ -6,13 +6,13 @@
- 
- openttd.overrideAttrs (oldAttrs: rec {
-   pname = "openttd-jgrpp";
--  version = "0.67.1";
-+  version = "0.69.2";
- 
-   src = fetchFromGitHub {
-     owner = "JGRennison";
-     repo = "OpenTTD-patches";
-     rev = "jgrpp-${version}";
--    hash = "sha256-GMkcf3XBotPXjZC4TdtOXzutyyIiW4haE+jNIfgozbg=";
-+    hash = "sha256-D9Oh05Isf7Atsih6tZBA8xS04aCuE8VS5Ghf0FvrU5A=";
-   };
-   patches = [ ];
- 
+Started a tracking issue, I should be able to make these changes soon: <https://github.com/n8henrie/pycookiecheat/issues/81>
+
+In my notes, I had [mentioned also needing [libsecret-1-dev](https://github.com/n8henrie/pycookiecheat/blob/fe0d6896eda7a5687460843102625fe2e3b6d485/README.md?plain=1#L29) -- but it sounds like for you it works without? Are you on nixos?
+
+I should also try to make these work for other distros. Looks like pygobject needs `--system-site-packages` to work from a venv on other distros? Will have to look into this a little more.
