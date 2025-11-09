@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] victorialogs: 1.36.1 -> 1.38.0
+Subject: Re: [PATCH 0/1] portfolio: 0.80.3 -> 0.80.4
 Date: Sun, 09 Nov 2025 21:13:28 +0000
-Message-ID: <457078.c3508842621@nixpkgs.nixlore.dev>
-In-Reply-To: <457078@nixpkgs.nixlore.dev>
-References: <457078@nixpkgs.nixlore.dev>
+Message-ID: <457531.c3508842615@nixpkgs.nixlore.dev>
+In-Reply-To: <457531@nixpkgs.nixlore.dev>
+References: <457531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457078#issuecomment-3508842621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457531#issuecomment-3508842615
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
