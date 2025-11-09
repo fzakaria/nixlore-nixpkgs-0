@@ -1,27 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asgineer: 0.9.3 -> 0.9.5
-Date: Sun, 09 Nov 2025 14:50:33 +0000
-Message-ID: <460049.c3508424936@nixpkgs.nixlore.dev>
-In-Reply-To: <460049@nixpkgs.nixlore.dev>
-References: <460049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.{floaterm,volt}: init
+Date: Sun, 09 Nov 2025 15:00:22 +0000
+Message-ID: <459904.rc2508108236@nixpkgs.nixlore.dev>
+In-Reply-To: <459904.patch.0771b8c0eab6@nixpkgs.nixlore.dev>
+References: <459904@nixpkgs.nixlore.dev> <459904.patch.0771b8c0eab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460049#issuecomment-3508424936
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459904#discussion_r2508108236
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -22234,6 +22247,19 @@ final: prev: {
+> [...]
+> +      repo = "volt";
+> +      rev = "620de1321f275ec9d80028c68d1b88b409c0c8b1";
+> +      sha256 = "16fwa08k396qq8xw4vy3a8xlyhkjm4sypjr5q3mfnr0pwkbshxp5";
+> +    };
+> +    meta.homepage = "https://github.com/nvzone/volt/";
+> +    meta.hydraPlatforms = [ ];
+> +  };
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+we have this as `nvzone-volt` atm
