@@ -1,34 +1,26 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krane: remove kira-bruneau as maintainer
-Date: Sun, 09 Nov 2025 20:08:57 +0000
-Message-ID: <460139.patch.9d221d1fb4d7@nixpkgs.nixlore.dev>
-In-Reply-To: <460139@nixpkgs.nixlore.dev>
-References: <460139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: init at 0.19.5
+Date: Sun, 09 Nov 2025 20:10:22 +0000
+Message-ID: <460095.rc2508299733@nixpkgs.nixlore.dev>
+In-Reply-To: <460095.rc2508291225@nixpkgs.nixlore.dev>
+References: <460095@nixpkgs.nixlore.dev> <460095.rc2508291225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460139/commits/9d221d1fb4d783ba3151b886580fd01c8d1850a1
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460095#discussion_r2508299733
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't actively use this package anymore.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
+> @@ -0,0 +1,46 @@
+> +{
+> +  buildPgrxExtension,
+> +  cargo-pgrx_0_15_0,
+> +  fetchFromGitHub,
+> +  lib,
+> +  nix-update-script,
+> +  postgresql,
+> +  stdenv,
 
-I originally packaged it for use at a company that I haven't been
-working at for over 2 years now.
----
- pkgs/by-name/kr/krane/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/kr/krane/package.nix b/pkgs/by-name/kr/krane/package.nix
-index 7b08e8a59083..5a5ddc115557 100644
---- a/pkgs/by-name/kr/krane/package.nix
-+++ b/pkgs/by-name/kr/krane/package.nix
-@@ -16,6 +16,6 @@ bundlerApp {
-     homepage = "https://github.com/Shopify/krane";
-     changelog = "https://github.com/Shopify/krane/blob/main/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ kira-bruneau ];
-+    maintainers = [ ];
-   };
- }
+Ah yes, left over from something I was trying. Fixed.
