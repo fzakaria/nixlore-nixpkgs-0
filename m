@@ -1,13 +1,13 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildNpmPackage: add support for `npm-shrinkwrap.json`
-Date: Sun, 09 Nov 2025 17:15:14 +0000
-Message-ID: <443832.rc2508191153@nixpkgs.nixlore.dev>
+Date: Sun, 09 Nov 2025 17:18:27 +0000
+Message-ID: <443832.rc2508192433@nixpkgs.nixlore.dev>
 In-Reply-To: <443832.rc2508181467@nixpkgs.nixlore.dev>
 References: <443832@nixpkgs.nixlore.dev> <443832.rc2508181467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443832#discussion_r2508191153
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443832#discussion_r2508192433
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  postPatch = ''
 > -    ln -s npm-shrinkwrap.json package-lock.json
 
-`nix-build -A balena-cli.npmDeps --check` fails for me.
+Oh I see. We see this failure only now when this PR has reached `master`.
