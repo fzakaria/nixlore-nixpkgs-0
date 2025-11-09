@@ -1,54 +1,81 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] melonDS: drop qt 6.10 patch
-Date: Sun, 09 Nov 2025 07:53:44 +0000
-Message-ID: <459995.patch.e0472106fdd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] zandronum: add desktop file
+Date: Sun, 09 Nov 2025 07:53:45 +0000
+Message-ID: <459995.patch.e86da036262b@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/e0472106fdd973dacd3850f31b5702fe1b9a7695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/e86da036262bf3656409f1ca8b036e8a77f7e9fb
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch | 15 ---------------
- pkgs/by-name/me/melonDS/package.nix             |  2 --
- 2 files changed, 17 deletions(-)
- delete mode 100644 pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch
+ pkgs/by-name/za/zandronum/package.nix | 29 +++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch b/pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch
-deleted file mode 100644
-index a7138372240e..000000000000
---- a/pkgs/by-name/me/melonDS/fix-build-qt-6.10.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/src/frontend/qt_sdl/CMakeLists.txt b/src/frontend/qt_sdl/CMakeLists.txt
--index 1afa856f..dcd36f84 100644
----- a/src/frontend/qt_sdl/CMakeLists.txt
--+++ b/src/frontend/qt_sdl/CMakeLists.txt
--@@ -65,6 +65,10 @@ option(USE_QT6 "Use Qt 6 instead of Qt 5" ON)
-- if (USE_QT6)
--     find_package(Qt6 COMPONENTS Core Gui Widgets Network Multimedia OpenGL OpenGLWidgets Svg REQUIRED)
--     set(QT_LINK_LIBS Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Multimedia Qt6::OpenGL Qt6::OpenGLWidgets)
--+    if(Qt6Gui_VERSION VERSION_GREATER_EQUAL "6.10")
--+        find_package(Qt6 COMPONENTS GuiPrivate REQUIRED)
--+        list(APPEND QT_LINK_LIBS Qt6::GuiPrivate)
--+    endif()
-- else()
--     find_package(Qt5 COMPONENTS Core Gui Widgets Network Multimedia Svg REQUIRED)
--     set(QT_LINK_LIBS Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Network Qt5::Multimedia)
-diff --git a/pkgs/by-name/me/melonDS/package.nix b/pkgs/by-name/me/melonDS/package.nix
-index bde7555c6e54..831f12648b4e 100644
---- a/pkgs/by-name/me/melonDS/package.nix
-+++ b/pkgs/by-name/me/melonDS/package.nix
-@@ -38,8 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-04Wr7xUwz6Q9JDiEfTQh6Vx5q71dFVI9rScIpt6ywGY=";
-   };
+diff --git a/pkgs/by-name/za/zandronum/package.nix b/pkgs/by-name/za/zandronum/package.nix
+index eaeddab5c79a..7cf331bc8468 100644
+--- a/pkgs/by-name/za/zandronum/package.nix
++++ b/pkgs/by-name/za/zandronum/package.nix
+@@ -20,6 +20,9 @@
+   gtk2,
+   python3,
+   game-music-emu,
++  copyDesktopItems,
++  makeDesktopItem,
++  imagemagick,
+   serverOnly ? false,
+ }:
  
--  patches = [ ./fix-build-qt-6.10.patch ];
--
-   nativeBuildInputs = [
-     cmake
-     extra-cmake-modules
+@@ -72,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     makeWrapper
+     python3
++    copyDesktopItems
++    imagemagick
+   ];
+ 
+   preConfigure = ''
+@@ -93,8 +98,22 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   hardeningDisable = [ "format" ];
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "zandronum";
++      desktopName = "Zandronum";
++      exec = "zandronum";
++      icon = "zandronum";
++      mimeTypes = [ "application/x-doom-wad" ];
++      categories = [ "Game" ];
++      comment = finalAttrs.meta.description;
++    })
++  ];
++
+   # Won't work well without C or en_US. Setting LANG might not be enough if the user is making use of LC_* so wrap with LC_ALL instead
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     mkdir -p $out/lib/zandronum
+     cp zandronum${suffix} \
+@@ -104,6 +123,16 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper $out/lib/zandronum/zandronum${suffix} $out/bin/zandronum${suffix}
+     wrapProgram $out/bin/zandronum${suffix} \
+       --set LC_ALL="C"
++
++    # Upstream only provides an icon file for Windows.
++    # This converts the .ico file to PNGs, which are used by the desktop file.
++    for size in 16 24 32 48 64 128 256; do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      magick $src/src/win32/zandronum.ico -background none -resize "$size"x"$size" -flatten \
++        $out/share/icons/hicolor/"$size"x"$size"/apps/zandronum.png
++    done;
++
++    runHook postInstall
+   '';
+ 
+   postFixup = lib.optionalString (!serverOnly) ''
