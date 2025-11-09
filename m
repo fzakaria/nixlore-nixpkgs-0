@@ -1,37 +1,61 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "nmouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ifstate: wait for udev to settle
+Subject: [PATCH 0/2] yt-dlp: fix impersonation with curl-cffi
 Date: Sun, 09 Nov 2025 15:17:32 +0000
-Message-ID: <460075.patch.3e3c37a7dcfc@nixpkgs.nixlore.dev>
-In-Reply-To: <460075@nixpkgs.nixlore.dev>
-References: <460075@nixpkgs.nixlore.dev>
+Message-ID: <460076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460075/commits/3e3c37a7dcfc0ee5f1ea89d1ead1fedc9f230c01
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460076
+X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because ifstate is not a daemon it can not cope with devices becoming available late
+Impersonation with yt-dlp is broken again. The reason is that Nixpkgs uses a beta version of curl-cffi (https://github.com/NixOS/nixpkgs/pull/454616) that is not supported by yt-dlp (https://github.com/yt-dlp/yt-dlp/pull/14955).
 
-https://github.com/systemd/systemd/blob/d8e38d4aaac23cb27cc7e0f410449c3a6034db4f/units/systemd-udev-settle.service#L10-L12
-> This service can dynamically be pulled-in by legacy services which
-> cannot reliably cope with dynamic device configurations, and wrongfully
-> expect a populated /dev during bootup.
+The easiest fix seems to be to patch yt-dlp to allow the beta release, similar to this patch: https://github.com/NixOS/nixpkgs/pull/370324
+
+This is a Nixpkgs-specific issue, a normal build would respect the `pyproject.toml` file of yt-dlp (which points to a non-beta release of curl-cffi).
+
+As this issue is popping up regularly in Nixpkgs, I'm also proposing to add a test that checks if yt-dlp is built with an unsupported library.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/networking/ifstate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/ifstate.nix b/nixos/modules/services/networking/ifstate.nix
-index 41997a039ec0..0528000d26ac 100644
---- a/nixos/modules/services/networking/ifstate.nix
-+++ b/nixos/modules/services/networking/ifstate.nix
-@@ -69,7 +69,7 @@ let
-   # https://github.com/systemd/systemd/blob/main/units/systemd-networkd.service.in
-   commonServiceConfig = {
-     after = [
--      "systemd-udevd.service"
-+      "systemd-udev-settle.service"
-       "network-pre.target"
-       "systemd-sysusers.service"
-       "systemd-sysctl.service"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460076
+base-commit: 646010d9cbd58497d95b59d3ecc76c271b316948
