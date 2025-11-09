@@ -1,41 +1,51 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add better `lib.dirOf`
-Date: Sun, 09 Nov 2025 15:40:48 +0000
-Message-ID: <460086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaup: fix broken darwin build
+Date: Sun, 09 Nov 2025 15:43:24 +0000
+Message-ID: <460081.c3508464325@nixpkgs.nixlore.dev>
+In-Reply-To: <460081@nixpkgs.nixlore.dev>
+References: <460081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460086
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460081#issuecomment-3508464325
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The built-in `dirOf` _on strings_ does not normalize, and we can't change builtins.
-We *can* improve things in `lib`; add a better implementation in `lib`.
+## `nixpkgs-review` result
 
-Built-in:
-```
-nix-repl> dirOf "foo//bar/baz/"     
-"foo//bar/baz"
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Proposed:
-```
-nix-repl> dirOf "foo//bar//baz/"     
-"foo/bar"
-```
+Command: `nixpkgs-review pr 460081`
+Commit: [`3868dfa35e83f2ee508fcdac3fb939e3cb58f576`](https://github.com/NixOS/nixpkgs/commit/3868dfa35e83f2ee508fcdac3fb939e3cb58f576) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3868dfa35e83f2ee508fcdac3fb939e3cb58f576..pull/460081/head))
+Merge: [`8ae24d67a9a6ed1cbd3fc4c61aac9d9817ba3f25`](https://github.com/NixOS/nixpkgs/commit/8ae24d67a9a6ed1cbd3fc4c61aac9d9817ba3f25)
 
-i.e. perform some limited normalization, leaving `..` as is, and performing no symlink resolution (which is too often ambiguous)
-
-Unfortunately, the ideal kind of normalization isn't specified anywhere, but it is sufficiently constrained by our requirements
-- Preserve `.`? No, because `.` does not add anything semantically, so removing it from the end does not produce the parent directory.
-- Preserve `..`? Yes, because the meaning of `..` depends on the presence of certain symlinks. String-typed paths are not tied to any specific file system and may well refer to a remote NixOS host, for instance. So we can't do any I/O.
-- Preserve `//`? No. Completely redundant, except in other path-like DSLs like URIs or tooling specific location strings which we can't reasonably support.
-- Preserve trailing slashes? No, because Nix generally doesn't do that, and `dirOf "a/" == "a"` would be unexpected. This makes direct calls to `dirOf` unsuitable for base directory resolution, but that was already the case.
-
-
-Related
-- https://github.com/NixOS/nix/issues/14513
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19210643474
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/460086
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaup
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- yaup
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- yaup
