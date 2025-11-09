@@ -1,78 +1,28 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssh-vault: init at 1.1.4
-Date: Sun, 09 Nov 2025 21:52:39 +0000
-Message-ID: <460169.patch.9e687756127c@nixpkgs.nixlore.dev>
-In-Reply-To: <460169@nixpkgs.nixlore.dev>
-References: <460169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tslib: 1.23 -> 1.24
+Date: Sun, 09 Nov 2025 21:54:27 +0000
+Message-ID: <460163.c3508871026@nixpkgs.nixlore.dev>
+In-Reply-To: <460163@nixpkgs.nixlore.dev>
+References: <460163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460169/commits/9e687756127c607992461d76afbcc295685263b2
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460163#issuecomment-3508871026
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/ssh-vault/package.nix | 53 +++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/ss/ssh-vault/package.nix
+@eljamm wants to merge this PR.
 
-diff --git a/pkgs/by-name/ss/ssh-vault/package.nix b/pkgs/by-name/ss/ssh-vault/package.nix
-new file mode 100644
-index 000000000000..c64780fb1cdf
---- /dev/null
-+++ b/pkgs/by-name/ss/ssh-vault/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ssh-vault";
-+  version = "1.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ssh-vault";
-+    repo = "ssh-vault";
-+    tag = finalAttrs.version;
-+    hash = "sha256-qAALDpspHR2pHo8T1QgHrazO128u9CqoibwIzmgAj1s=";
-+  };
-+
-+  cargoHash = "sha256-uEucFplvFZNTJU/PmyLsehYmlxTvBW4lUNG6pKu6EhM=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ];
-+
-+  # `test_setup_io` requires to be executed in an interactive shell
-+  checkFlags = [
-+    "--skip"
-+    "vault::dio::tests::test_setup_io"
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+    mkdir --parents $HOME/.ssh/vault
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Encrypt/decrypt using SSH keys";
-+    homepage = "https://github.com/ssh-vault/ssh-vault";
-+    changelog = "https://github.com/ssh-vault/ssh-vault/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "ssh-vault";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
