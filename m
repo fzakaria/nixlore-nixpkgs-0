@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygerber: skip failing test on darwin
-Date: Sun, 09 Nov 2025 14:09:41 +0000
-Message-ID: <460043.merged.1762697381@nixpkgs.nixlore.dev>
-In-Reply-To: <460043@nixpkgs.nixlore.dev>
-References: <460043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilex: 2.620 -> 2.621
+Date: Sun, 09 Nov 2025 14:16:07 +0000
+Message-ID: <459961.r3440060820@nixpkgs.nixlore.dev>
+In-Reply-To: <459961@nixpkgs.nixlore.dev>
+References: <459961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460043
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459961#pullrequestreview-3440060820
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 978ca87424f5e186123ddd2d7f665238c255c590.
+Approved.
+
+Reviewed-by: redyf <redyf@users.noreply.github.com>
