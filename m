@@ -1,17 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openapi-generator-cli: 7.16.0 -> 7.17.0; add passthru.updateScript
-Date: Sun, 09 Nov 2025 12:22:48 +0000
-Message-ID: <457682.r3439906357@nixpkgs.nixlore.dev>
-In-Reply-To: <457682@nixpkgs.nixlore.dev>
-References: <457682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/printing: fix printing from cups-browsed (eg, from ipp-usb)
+Date: Sun, 09 Nov 2025 12:31:58 +0000
+Message-ID: <457756.merged.1762691518@nixpkgs.nixlore.dev>
+In-Reply-To: <457756@nixpkgs.nixlore.dev>
+References: <457756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457682#pullrequestreview-3439906357
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457756
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
+Merged into release-25.05 as a3c7fd940ab7dc9eac2f1f1322d0952a4a6aff66.
