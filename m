@@ -1,155 +1,178 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plemoljp, plemoljp-{nf,hs}: refine updateScript
-Date: Sun, 09 Nov 2025 04:52:33 +0000
-Message-ID: <459967.patch.b66c90b658ad@nixpkgs.nixlore.dev>
-In-Reply-To: <459967@nixpkgs.nixlore.dev>
-References: <459967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sse-starlette: 3.0.2 -> 3.0.3
+Date: Sun, 09 Nov 2025 04:56:26 +0000
+Message-ID: <459958.c3507528687@nixpkgs.nixlore.dev>
+In-Reply-To: <459958@nixpkgs.nixlore.dev>
+References: <459958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459967/commits/b66c90b658ad6276bea3e5f54b65fa5e590d7c93
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459958#issuecomment-3507528687
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Share `version` and `meta` in font variants
-  While fonts have fewer restrictions than executables,
-  the motivation is essentially the same as 900ebdb9e482bdfc63f8231d93a058d4836e7ae9.
-  There is no reason to update these packages individually.
+## `nixpkgs-review` result
 
-* Add `updateScript`
-  Upstream used `-beta*` tags for the 2.0.0 release.
-  The script now only targets tags for stable versions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-* Prefer `finalAttrs` over `rec`'
-  I included this modernization in the same commit
-  because it relates to the version reference.
+Command: `nixpkgs-review pr 459958`
+Commit: `c55fb54628a8a300b99af2e6a7ba79aee3c89c85`
+
 ---
- pkgs/by-name/pl/plemoljp-hs/package.nix | 19 +++++++++----------
- pkgs/by-name/pl/plemoljp-nf/package.nix | 19 +++++++++----------
- pkgs/by-name/pl/plemoljp/package.nix    | 13 ++++++++++---
- 3 files changed, 28 insertions(+), 23 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pl/plemoljp-hs/package.nix b/pkgs/by-name/pl/plemoljp-hs/package.nix
-index edd261d80865..d7be0af69b5b 100644
---- a/pkgs/by-name/pl/plemoljp-hs/package.nix
-+++ b/pkgs/by-name/pl/plemoljp-hs/package.nix
-@@ -1,15 +1,18 @@
- {
--  lib,
-   stdenvNoCC,
-   fetchzip,
-+  plemoljp,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plemoljp-hs";
--  version = "3.0.0";
-+
-+  # plemoljp's updateScript also updates this version.
-+  # nixpkgs-update: no auto update
-+  inherit (plemoljp) version;
- 
-   src = fetchzip {
--    url = "https://github.com/yuru7/PlemolJP/releases/download/v${version}/PlemolJP_HS_v${version}.zip";
-+    url = "https://github.com/yuru7/PlemolJP/releases/download/v${finalAttrs.version}/PlemolJP_HS_v${finalAttrs.version}.zip";
-     hash = "sha256-V21T8ktNZE4nq3SH6aN9iIJHmGTkZuMsvT84yHbwSqI=";
-   };
- 
-@@ -24,11 +27,7 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = {
-+  meta = plemoljp.meta // {
-     description = "Composite font of IBM Plex Mono, IBM Plex Sans JP and hidden full-width space";
--    homepage = "https://github.com/yuru7/PlemolJP";
--    license = lib.licenses.ofl;
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ kachick ];
-   };
--}
-+})
-diff --git a/pkgs/by-name/pl/plemoljp-nf/package.nix b/pkgs/by-name/pl/plemoljp-nf/package.nix
-index b54b18dada26..c37d584f9292 100644
---- a/pkgs/by-name/pl/plemoljp-nf/package.nix
-+++ b/pkgs/by-name/pl/plemoljp-nf/package.nix
-@@ -1,15 +1,18 @@
- {
--  lib,
-   stdenvNoCC,
-   fetchzip,
-+  plemoljp,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plemoljp-nf";
--  version = "3.0.0";
-+
-+  # plemoljp's updateScript also updates this version.
-+  # nixpkgs-update: no auto update
-+  inherit (plemoljp) version;
- 
-   src = fetchzip {
--    url = "https://github.com/yuru7/PlemolJP/releases/download/v${version}/PlemolJP_NF_v${version}.zip";
-+    url = "https://github.com/yuru7/PlemolJP/releases/download/v${finalAttrs.version}/PlemolJP_NF_v${finalAttrs.version}.zip";
-     hash = "sha256-m8zR9ySl88DnVzG4fKJtc9WjSLDMLU4YDX+KXhcP2WU=";
-   };
- 
-@@ -22,11 +25,7 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = {
-+  meta = plemoljp.meta // {
-     description = "Composite font of IBM Plex Mono, IBM Plex Sans JP and nerd-fonts";
--    homepage = "https://github.com/yuru7/PlemolJP";
--    license = lib.licenses.ofl;
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ kachick ];
-   };
--}
-+})
-diff --git a/pkgs/by-name/pl/plemoljp/package.nix b/pkgs/by-name/pl/plemoljp/package.nix
-index 4aee3298f8b8..3899f7448193 100644
---- a/pkgs/by-name/pl/plemoljp/package.nix
-+++ b/pkgs/by-name/pl/plemoljp/package.nix
-@@ -2,14 +2,15 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
-+  nix-update-script,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plemoljp";
-   version = "3.0.0";
- 
-   src = fetchzip {
--    url = "https://github.com/yuru7/PlemolJP/releases/download/v${version}/PlemolJP_v${version}.zip";
-+    url = "https://github.com/yuru7/PlemolJP/releases/download/v${finalAttrs.version}/PlemolJP_v${finalAttrs.version}.zip";
-     hash = "sha256-R4zC1pnM72FVqBQ5d03z8vyVccsM163BE15m2hdEnSA=";
-   };
- 
-@@ -24,6 +25,12 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [ "--version-regex=^v([0-9.]+)$" ];
-+    };
-+  };
-+
-   meta = {
-     description = "Composite font of IBM Plex Mono and IBM Plex Sans JP";
-     homepage = "https://github.com/yuru7/PlemolJP";
-@@ -31,4 +38,4 @@ stdenvNoCC.mkDerivation rec {
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ kachick ];
-   };
--}
-+})
+  :white_check_mark: 152 packages built:
+
+- atopile (python313Packages.atopile)
+- atopile.dist (python313Packages.atopile.dist)
+- gpt-cli
+- gpt-cli.dist
+- home-assistant-component-tests.home_connect
+- home-assistant-component-tests.mcp
+- home-assistant-component-tests.mcp_server
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- litellm
+- litellm.dist
+- litestar (python313Packages.litestar)
+- litestar.dist (python313Packages.litestar.dist)
+- mcp-nixos
+- mcp-nixos.dist
+- mcp-proxy
+- mcp-proxy.dist
+- open-webui
+- open-webui.dist
+- oterm
+- oterm.dist
+- powerview
+- powerview.dist
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.django-mcp-server
+- python312Packages.django-mcp-server.dist
+- python312Packages.fastapi-mcp
+- python312Packages.fastapi-mcp.dist
+- python312Packages.fastmcp
+- python312Packages.fastmcp.dist
+- python312Packages.fireworks-ai
+- python312Packages.fireworks-ai.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.httpx-sse
+- python312Packages.httpx-sse.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-experimental
+- python312Packages.langchain-experimental.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python312Packages.langchain-mistralai
+- python312Packages.langchain-mistralai.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-cli
+- python312Packages.langgraph-cli.dist
+- python312Packages.langgraph-runtime-inmem
+- python312Packages.langgraph-runtime-inmem.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.litestar
+- python312Packages.litestar.dist
+- python312Packages.llm-command-r
+- python312Packages.llm-command-r.dist
+- python312Packages.llm-grok
+- python312Packages.llm-grok.dist
+- python312Packages.llm-mistral
+- python312Packages.llm-mistral.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.mcp
+- python312Packages.mcp.dist
+- python312Packages.mcpadapt
+- python312Packages.mcpadapt.dist
+- python312Packages.openai-agents
+- python312Packages.openai-agents.dist
+- python312Packages.semgrep
+- python312Packages.semgrep.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.sse-starlette
+- python312Packages.sse-starlette.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.weaviate-client
+- python312Packages.weaviate-client.dist
+- python312Packages.whispers
+- python312Packages.whispers.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
+- python313Packages.cohere
+- python313Packages.cohere.dist
+- python313Packages.django-mcp-server
+- python313Packages.django-mcp-server.dist
+- python313Packages.fastapi-mcp
+- python313Packages.fastapi-mcp.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.httpx-sse
+- python313Packages.httpx-sse.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mistralai.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.langgraph.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.llm-command-r
+- python313Packages.llm-command-r.dist
+- python313Packages.llm-grok
+- python313Packages.llm-grok.dist
+- python313Packages.llm-mistral
+- python313Packages.llm-mistral.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.mcpadapt
+- python313Packages.mcpadapt.dist
+- python313Packages.openai-agents
+- python313Packages.openai-agents.dist
+- semgrep (python313Packages.semgrep)
+- semgrep.dist (python313Packages.semgrep.dist)
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.sse-starlette
+- python313Packages.sse-starlette.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.weaviate-client
+- python313Packages.weaviate-client.dist
+- whispers (python313Packages.whispers)
+- whispers.dist (python313Packages.whispers.dist)
+- rembg
+- rembg.dist
+- route-detect
+- route-detect.dist
+- swaggerhole
+- swaggerhole.dist
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
