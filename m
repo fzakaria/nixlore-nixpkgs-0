@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fanbox-dl: 0.28.0 -> 0.28.1
-Date: Sun, 09 Nov 2025 14:09:58 +0000
-Message-ID: <460063.patch.cd0212752249@nixpkgs.nixlore.dev>
-In-Reply-To: <460063@nixpkgs.nixlore.dev>
-References: <460063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: update electron 36 -> 37
+Date: Sun, 09 Nov 2025 14:14:32 +0000
+Message-ID: <460058.c3508396498@nixpkgs.nixlore.dev>
+In-Reply-To: <460058@nixpkgs.nixlore.dev>
+References: <460058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460063/commits/cd0212752249bd1721061f27104de9d7340107c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460058#issuecomment-3508396498
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fanbox-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like release-25.05 and master diverged in the commit f2263fb5bc57cc6495253c9207d0c67e8921e1a5 ("joplin-desktop: build from source"), where on master it used `yarn-berry_4` but in the cherry-pick it was changed to `yarn-berry_3`. That's the conflicting line now.
 
-diff --git a/pkgs/by-name/fa/fanbox-dl/package.nix b/pkgs/by-name/fa/fanbox-dl/package.nix
-index 47276257c1fd..7b2c20df9a15 100644
---- a/pkgs/by-name/fa/fanbox-dl/package.nix
-+++ b/pkgs/by-name/fa/fanbox-dl/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "fanbox-dl";
--  version = "0.28.0";
-+  version = "0.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "hareku";
-     repo = "fanbox-dl";
-     rev = "v${version}";
--    hash = "sha256-yrSA9CavQgu89hl+x578geC35KvamfAPOSg33woVI8w=";
-+    hash = "sha256-vXKiShP8RdIT8pRhDkO5K3fBVHQZ9nXv5GAhZaEXj8E=";
-   };
- 
-   vendorHash = "sha256-uhNitrJeFuFG2XyQrc1JBbExoU6Ln6AFRO2Bgb1+N5M=";
+But it doesn't need to be fixed just yet, because electron_36 isn't marked as EOL in release-25.05 :-)
