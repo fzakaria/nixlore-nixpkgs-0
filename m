@@ -1,23 +1,30 @@
-From: "electricbrass" <electricbrass@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odamex: 0.9.5 -> 11.1.1; add eljamm to maintainers
-Date: Sun, 09 Nov 2025 18:57:34 +0000
-Message-ID: <459626.c3508682344@nixpkgs.nixlore.dev>
-In-Reply-To: <459626@nixpkgs.nixlore.dev>
-References: <459626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zensical: init at 0.0.15
+Date: Sun, 09 Nov 2025 18:59:07 +0000
+Message-ID: <460052.rc2508260266@nixpkgs.nixlore.dev>
+In-Reply-To: <460052.patch.c254e73904c0@nixpkgs.nixlore.dev>
+References: <460052@nixpkgs.nixlore.dev> <460052.patch.c254e73904c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459626#issuecomment-3508682344
-X-GitHub-Login: electricbrass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460052#discussion_r2508260266
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I did some testing and I was unable to change the iwad directory through the interface, many buttons didn't do anything and return error 2 in terminal. I set up the iwad directory using the env variable but still got error 2. Looks like it is broken on darwin unfortunately.
+> diff --git a/pkgs/by-name/ze/zensical/package.nix b/pkgs/by-name/ze/zensical/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    rustPlatform.maturinBuildHook
+> +    rustPlatform.cargoSetupHook
+> +  ];
+> +
+> +  propagatedBuildInputs = with python3Packages; [
 
-The issue with some of the buttons in that gui being non-functional was an upstream bug that has since been fixed, the should be in the next release.
-
-
-
-> I do get this crash on `odalaunch`, but it's probably something I'm doing in my config.
-
-I don't know for sure on this crash, but Odalaunch can be unstable with newer versions of wxWidgets. The Flatpak includes an older wxWidgets 3.0.5 for this reason. Odalaunch is essentially unmaintained at this point unfortunately.
+forgot one: for Python packages we put pythonic deps in `build-system` (Setuptools, Hatchling) and `dependencies` (libraries) (yes, the same names as in pyproject.toml), separate from `nativeBuildInputs` and `propagatedBuildInputs` respectively. since this list has only Python packages, just rename the attr name
+```suggestion
+  dependencies = with python3Packages; [
+```
