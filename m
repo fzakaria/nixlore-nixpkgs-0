@@ -1,15 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptomator: fix build, 1.16.2 -> 1.17.1
-Date: Sun, 09 Nov 2025 22:14:12 +0000
-Message-ID: <460066.merged.1762726452@nixpkgs.nixlore.dev>
-In-Reply-To: <460066@nixpkgs.nixlore.dev>
-References: <460066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygpoabuse: init at 0-unstable-2025-11-09
+Date: Sun, 09 Nov 2025 22:14:57 +0000
+Message-ID: <460088.rc2508358097@nixpkgs.nixlore.dev>
+In-Reply-To: <460088.patch.179c5fff05ae@nixpkgs.nixlore.dev>
+References: <460088@nixpkgs.nixlore.dev> <460088.patch.179c5fff05ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460066
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460088#discussion_r2508358097
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfe0410390e30d369942509015b298b7260fdf47.
+> diff --git a/pkgs/by-name/py/pygpoabuse/package.nix b/pkgs/by-name/py/pygpoabuse/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  python3Packages,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +}:
+> +
+> +python3Packages.buildPythonApplication {
+> +  pname = "pygpoabuse";
+> +  version = "unstable-2025-11-09";
+
+```suggestion
+  version = "0-unstable-2025-11-09";
+```
+
+see https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
