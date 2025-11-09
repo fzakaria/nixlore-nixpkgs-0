@@ -1,86 +1,48 @@
-From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] ares: 145 -> 146
-Date: Sun, 09 Nov 2025 07:53:36 +0000
-Message-ID: <459995.patch.2b4c4d16a04c@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] apostrophe: 3.2 -> 3.4
+Date: Sun, 09 Nov 2025 07:53:37 +0000
+Message-ID: <459995.patch.c5f9fa052a50@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/2b4c4d16a04ca2163a20af434746ad10ea9753f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/c5f9fa052a5091283335c22d20b8c3602f0741b6
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://gitlab.gnome.org/World/apostrophe/-/compare/v3.2...v3.4
 ---
- pkgs/by-name/ar/ares/darwin-build-fixes.patch | 14 +++++++-------
- pkgs/by-name/ar/ares/package.nix              | 14 +++++++-------
- 2 files changed, 14 insertions(+), 14 deletions(-)
+ pkgs/by-name/ap/apostrophe/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ar/ares/darwin-build-fixes.patch b/pkgs/by-name/ar/ares/darwin-build-fixes.patch
-index 96b07f2ee141..4457b36c5e8d 100644
---- a/pkgs/by-name/ar/ares/darwin-build-fixes.patch
-+++ b/pkgs/by-name/ar/ares/darwin-build-fixes.patch
-@@ -24,15 +24,15 @@ index 3777ac98a..07ff17009 100644
-      install(TARGETS ${target} BUNDLE DESTINATION "." COMPONENT Application)
-    endif()
- diff --git a/ruby/cmake/os-macos.cmake b/ruby/cmake/os-macos.cmake
--index 39c339428..dafb58c66 100644
-+index 7b594bb4a..18e886fe7 100644
- --- a/ruby/cmake/os-macos.cmake
- +++ b/ruby/cmake/os-macos.cmake
--@@ -43,7 +43,7 @@ target_link_libraries(
-+@@ -41,7 +41,7 @@ target_link_libraries(
-+ )
-+ 
-  if(SDL_FOUND)
--   target_link_libraries(
--     ruby
---    PRIVATE "$<LINK_LIBRARY:WEAK_FRAMEWORK,SDL::SDL>"
--+    PRIVATE "$<LINK_LIBRARY:WEAK_LIBRARY,SDL::SDL>"
--   )
-+-  target_link_libraries(ruby PRIVATE "$<LINK_LIBRARY:WEAK_FRAMEWORK,SDL::SDL>")
-++  target_link_libraries(ruby PRIVATE "$<LINK_LIBRARY:WEAK_LIBRARY,SDL::SDL>")
-  endif()
-  
-+ if(librashader_FOUND)
-diff --git a/pkgs/by-name/ar/ares/package.nix b/pkgs/by-name/ar/ares/package.nix
-index 39d4bb316fba..31dbaa0fb4ed 100644
---- a/pkgs/by-name/ar/ares/package.nix
-+++ b/pkgs/by-name/ar/ares/package.nix
-@@ -3,7 +3,7 @@
-   alsa-lib,
-   apple-sdk_14,
-   cmake,
--  fetchFromGitHub,
-+  fetchzip,
-   gtk3,
-   gtksourceview3,
-   libGL,
-@@ -29,13 +29,12 @@
+diff --git a/pkgs/by-name/ap/apostrophe/package.nix b/pkgs/by-name/ap/apostrophe/package.nix
+index 1d63ca61b2ce..63105c63311a 100644
+--- a/pkgs/by-name/ap/apostrophe/package.nix
++++ b/pkgs/by-name/ap/apostrophe/package.nix
+@@ -20,14 +20,14 @@
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ares";
--  version = "145";
-+  version = "146";
+ let
+-  version = "3.2";
++  version = "3.4";
  
--  src = fetchFromGitHub {
--    owner = "ares-emulator";
--    repo = "ares";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-es+K5+qlK7FcJCFEIMcOsXCZSnoXEEmtS0yhpCvaILM";
-+  src = fetchzip {
-+    url = "https://github.com/ares-emulator/ares/releases/download/v${finalAttrs.version}/ares-source.tar.gz";
-+    hash = "sha256-D4N0u9NNlhs4nMoUrAY+sg6Ybt1xQPMiH1u0cV0Qixs=";
-+    stripRoot = false;
+   src = fetchFromGitLab {
+     owner = "World";
+     repo = "apostrophe";
+     domain = "gitlab.gnome.org";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-NPpBu6Wmd8z99vzVQ394CyHRV2RQBtkbuqcaFqKqlkQ=";
++    hash = "sha256-Sj5Y4QPMYavdXbU+iVv76qOFNhgBjAeX9+/TvQHZzeI=";
    };
  
-   nativeBuildInputs = [
-@@ -80,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "ARES_BUILD_LOCAL" false)
-     (lib.cmakeBool "ARES_SKIP_DEPS" true)
-+    (lib.cmakeBool "ARES_BUILD_OFFICIAL" true)
+   reveal-js = fetchFromGitHub {
+@@ -87,6 +87,7 @@ python312Packages.buildPythonApplication {
+     pypandoc
+     chardet
+     levenshtein
++    regex
    ];
  
-   postInstall =
+   dontWrapGApps = true;
