@@ -1,17 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefer-remote-fetch: use override instead of knowledge of build helper internals
-Date: Sun, 09 Nov 2025 21:05:26 +0000
-Message-ID: <457313.c3508835677@nixpkgs.nixlore.dev>
-In-Reply-To: <457313@nixpkgs.nixlore.dev>
-References: <457313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itsycal: 0.15.7 -> 0.15.8
+Date: Sun, 09 Nov 2025 21:06:51 +0000
+Message-ID: <457210.c3508837306@nixpkgs.nixlore.dev>
+In-Reply-To: <457210@nixpkgs.nixlore.dev>
+References: <457210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457313#issuecomment-3508835677
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457210#issuecomment-3508837306
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah using `pkgs.config` probably makes sense. My only hangup is naming: if it becomes a `pkgs.config` option, it should be clear this is specifically about “fetchers” rather than a global “preferLocalBuild” knob like `--option substitute false`. Something like `pkgs.config.directlyFetchSources` could work.
+@niklaskorz I'm sorry for spamming, but I did not request review for all my PRs. I'm just more active than most maintainers these days, and I do notice I get few pings from that team, most are directly to me from users that have seen me around in other PRs.
+I did check my recent darwin-only PRs and didn't find other which I asked for darwin maintainers review.
 
-I’d also be fine leaving this PR as a cleanup and deferring a config-based refactor for a follow-up. Up to @philiptaron whether to expand scope here or keep this PR minimal and let a separate PR explore the config direction.
+I only feel like keeping darwin packages updated is very challenging due to the low amount of committers willing to merge them and lack of documentation to set up the bot to create PRs for darwin packages so I had the false impression that it was okay.
+
+You can note this one is more than a week old. 
+
+I apologize for the spam, I will just remove myself as maintainer from all my darwin-only packages and remove myself from the darwin-maintainers team.
