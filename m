@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Commentator2.0" <46420447+CommentatorForAll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.tencentcloud-sdk-python: 3.0.1483 -> 3.0.1484
-Date: Sun, 09 Nov 2025 07:54:43 +0000
-Message-ID: <459995.patch.368a919d928e@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] frigate: fix broken string escape
+Date: Sun, 09 Nov 2025 07:54:44 +0000
+Message-ID: <459995.patch.ee911c1f6ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/368a919d928ef9b89293b4af9aa7a24c4b20b9a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/ee911c1f6ae59ce519046a07d5696da9217331c5
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/video/frigate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index e639430287ce..cb0a9cd40ebc 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1483";
-+  version = "3.0.1484";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-yidKh50qnikyhBeuMKxiVD4xdqRO2ReJp1SuD266lHM=";
-+    hash = "sha256-nAfQTg4sufpyKAH37/TaUzklvIY5UPTLKf0t3chUAcI=";
-   };
- 
-   build-system = [ setuptools ];
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index efe9abd37a01..d937eb60bdea 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -578,7 +578,7 @@ in
+               add_header Cache-Control "public";
+             '';
+           };
+-          "~ ^/.*-([A-Za-z0-9]+)\.webmanifest$" = {
++          "~ ^/.*-([A-Za-z0-9]+)\\.webmanifest$" = {
+             root = cfg.package.web;
+             extraConfig = ''
+               access_log off;
