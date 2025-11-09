@@ -1,128 +1,55 @@
-From: "Dennis Wuitz" <dennish@wuitz.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vmas: init at 1.5.2
-Date: Sun, 09 Nov 2025 15:28:36 +0000
-Message-ID: <460080.patch.58cf99cf02fe@nixpkgs.nixlore.dev>
-In-Reply-To: <460080@nixpkgs.nixlore.dev>
-References: <460080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaup: fix broken darwin build
+Date: Sun, 09 Nov 2025 15:32:11 +0000
+Message-ID: <460081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460080/commits/58cf99cf02fe1669be0eb6769ae8032f6b502a1e
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460081
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vmas/default.nix           | 89 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/python-modules/vmas/default.nix
+ - fix # ld: unknown option: --export-dynamic error
 
-diff --git a/pkgs/development/python-modules/vmas/default.nix b/pkgs/development/python-modules/vmas/default.nix
-new file mode 100644
-index 000000000000..90812f51e90d
---- /dev/null
-+++ b/pkgs/development/python-modules/vmas/default.nix
-@@ -0,0 +1,89 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  gym,
-+  gym-notices,
-+  gymnasium,
-+  matplotlib,
-+  moviepy,
-+  numpy,
-+  opencv4,
-+  pyglet,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pyyaml,
-+  setuptools,
-+  shimmy,
-+  six,
-+  torch,
-+  tqdm,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "vmas";
-+  version = "1.5.2";
-+  pyproject = true;
-+
-+  # dependency "gym" broken
-+  disabled = pythonOlder "3.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "proroklab";
-+    repo = "VectorizedMultiAgentSimulator";
-+    tag = version;
-+    hash = "sha256-i1dr65IPIOGAH/1jXS7+PnxJzl986+fGB7M4ydisIrs=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    gym
-+    gym-notices
-+    numpy
-+    pyglet
-+    six
-+    torch
-+  ];
-+
-+  optional-dependencies = {
-+    gymnasium = [
-+      gymnasium
-+      shimmy
-+    ];
-+
-+    render = [
-+      matplotlib
-+      moviepy
-+      opencv4
-+    ];
-+  };
-+
-+  pythonRelaxDeps = [
-+    "gym-notices"
-+    "pyglet"
-+  ];
-+
-+  disabledTests = [
-+    # pyglet.display.xlib.NoSuchDisplayException: Cannot connect to "None"
-+    "test_use_vmas_env"
-+    # Missing python3Packages.cvxpylayers
-+    "test_heuristic"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pyyaml
-+    tqdm
-+  ]
-+  ++ optional-dependencies.gymnasium;
-+
-+  pythonImportsCheck = [ "vmas" ];
-+
-+  meta = {
-+    description = "A vectorized differentiable simulator designed for efficient Multi-Agent Reinforcement Learning benchmarking";
-+    homepage = "https://github.com/proroklab/VectorizedMultiAgentSimulator";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ derdennisop ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99e66e842b76..cf8e9e1bc6a8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19988,6 +19988,8 @@ self: super: with self; {
- 
-   vllm = callPackage ../development/python-modules/vllm { };
- 
-+  vmas = callPackage ../development/python-modules/vmas { };
-+
-   vmprof = callPackage ../development/python-modules/vmprof { };
- 
-   vncdo = callPackage ../development/python-modules/vncdo { };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460081
+base-commit: e29dd23c722a7dcf2b46c0f3cedc2910145b69cb
