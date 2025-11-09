@@ -1,15 +1,28 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlsplitter: init at 0.2.0
-Date: Sun, 09 Nov 2025 10:24:28 +0000
-Message-ID: <459971.c3507908123@nixpkgs.nixlore.dev>
-In-Reply-To: <459971@nixpkgs.nixlore.dev>
-References: <459971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: 4.11 -> 4.12
+Date: Sun, 09 Nov 2025 10:28:49 +0000
+Message-ID: <459837.c3507912790@nixpkgs.nixlore.dev>
+In-Reply-To: <459837@nixpkgs.nixlore.dev>
+References: <459837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#issuecomment-3507908123
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459837#issuecomment-3507912790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is how it's supposed to be done in nixpkgs, but since the derivations are nearly identical to your other ZL PRs (#459969, #459902) and my review comments apply to those as well, would it make sense to make this a namespace instead of repeating so much code?
+@JacoMalan1 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: JacoMalan1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JacoMalan1 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
