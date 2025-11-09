@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprlandPlugins.hyprsplit: 0.51.1 -> 0.52.0
-Date: Sun, 09 Nov 2025 01:26:50 +0000
-Message-ID: <459930.patch.7663f1c46cbe@nixpkgs.nixlore.dev>
-In-Reply-To: <459930@nixpkgs.nixlore.dev>
-References: <459930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] umami: 2.19.0 -> 3.0.0
+Date: Sun, 09 Nov 2025 01:26:59 +0000
+Message-ID: <459931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459930/commits/7663f1c46cbef7ea42cf58af6699486c7790052c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459931
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/hyprwm/hyprland-plugins/hyprsplit.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/umami-software/umami/releases/tag/v3.0.0
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprsplit.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprsplit.nix
-index 7e1ed6968617..5849a4f07741 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprsplit.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprsplit.nix
-@@ -8,13 +8,13 @@
- }:
- mkHyprlandPlugin (finalAttrs: {
-   pluginName = "hyprsplit";
--  version = "0.51.1";
-+  version = "0.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "shezdy";
-     repo = "hyprsplit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7cnfq7fXgJHkmHyvRwx8UsUdUwUEN4A1vUGgsSb4SmI=";
-+    hash = "sha256-XlOZr7BKii0ch24ZtOqjeVl1+uGewW5XQTSteKxXg9c=";
-   };
- 
-   nativeBuildInputs = [
+Breaking changes:
+- MySQL is no longer supported
+
+Not adding anything to the 25.11 release notes because umami has never been available in 25.05.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459931
+base-commit: dbc2252f27e4125f5ceb8bdaa0091d3e4d78edd0
