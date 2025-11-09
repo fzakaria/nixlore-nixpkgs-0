@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nb: 7.23.0 -> 7.23.2
-Date: Sun, 09 Nov 2025 21:15:16 +0000
-Message-ID: <460159.patch.2a84831fea0c@nixpkgs.nixlore.dev>
-In-Reply-To: <460159@nixpkgs.nixlore.dev>
-References: <460159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_vesktop_1.5.8_=E2=86=92_1.6.1?=
+Date: Sun, 09 Nov 2025 21:15:36 +0000
+Message-ID: <460160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460159/commits/2a84831fea0ca6f0f14451dda7a7e7b61ecfb34a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460160
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Package name
 
-diff --git a/pkgs/by-name/nb/nb/package.nix b/pkgs/by-name/nb/nb/package.nix
-index cf69d9776b35..525454f0c8e5 100644
---- a/pkgs/by-name/nb/nb/package.nix
-+++ b/pkgs/by-name/nb/nb/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nb";
--  version = "7.23.0";
-+  version = "7.23.2";
- 
-   src = fetchFromGitHub {
-     owner = "xwmx";
-     repo = "nb";
-     rev = version;
--    hash = "sha256-n94ZEQtkTXItZ3T6T3W181IH3wU8xWznGqsizTdu4a8=";
-+    hash = "sha256-JwbIETH2D/qYZTNUemsYSmcCjV/7kXKUK9JKnuBBe/0=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+vesktop
+
+### Version in unstable
+
+1.6.1
+
+### Version in stable
+
+1.5.8
+
+### Reasoning for backport
+
+_No response_
+
+### Notify maintainers
+
+@getchoo @Scrumplex @vgskye @pluiedev
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460160
