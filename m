@@ -1,43 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] minio: 2025-06-13T11-33-47Z -> 2025-07-18T21-56-31Z
-Date: Sun, 09 Nov 2025 16:03:29 +0000
-Message-ID: <460090.patch.b75ed85e0e11@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] minio: 2025-07-18T21-56-31Z -> 2025-07-23T15-54-02Z
+Date: Sun, 09 Nov 2025 16:03:30 +0000
+Message-ID: <460090.patch.f250657e7d35@nixpkgs.nixlore.dev>
 In-Reply-To: <460090@nixpkgs.nixlore.dev>
 References: <460090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460090/commits/b75ed85e0e11b9fea53688ae7b1ae1ef6d9100c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460090/commits/f250657e7d3588eca384393fdd19ebe1fe7c1f1c
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09be7dca3a0d827c8021854853d11a1db727e75f)
+(cherry picked from commit 1fd7e687bc8a67d6f24e4a9fca668f3d01079a6c)
 ---
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/minio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 5bed1a79d65a..0296130ba6a3 100644
+index 0296130ba6a3..430f5a6574fa 100644
 --- a/pkgs/servers/minio/default.nix
 +++ b/pkgs/servers/minio/default.nix
-@@ -30,16 +30,16 @@ let
+@@ -30,13 +30,13 @@ let
  in
  buildGoModule rec {
    pname = "minio";
--  version = "2025-06-13T11-33-47Z";
-+  version = "2025-07-18T21-56-31Z";
+-  version = "2025-07-18T21-56-31Z";
++  version = "2025-07-23T15-54-02Z";
  
    src = fetchFromGitHub {
      owner = "minio";
      repo = "minio";
      rev = "RELEASE.${version}";
--    hash = "sha256-pck/K/BJZC0OdjgeCr+3ErkOyqmVTCdZv61jG24tp2E=";
-+    hash = "sha256-kQxCrL1hzyEttpqCtJiK6so8L1bKvKaVU5wGWfb24fM=";
+-    hash = "sha256-kQxCrL1hzyEttpqCtJiK6so8L1bKvKaVU5wGWfb24fM=";
++    hash = "sha256-hBkWekmzTuvA8aiUrZjQXFEDB2+vT42bBy9fl9iXBlo=";
    };
  
--  vendorHash = "sha256-0UoEIlxbAveYlCbGZ2z1q+RAksJrVjdE+ymc6ozDGcE=";
-+  vendorHash = "sha256-XxvSTdHC8l3EwRP8odtcyGv9dlCTCl9dho8BOg6J8zY=";
- 
-   doCheck = false;
- 
+   vendorHash = "sha256-XxvSTdHC8l3EwRP8odtcyGv9dlCTCl9dho8BOg6J8zY=";
