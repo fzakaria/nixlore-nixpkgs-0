@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sitespeed-io: 38.3.0 -> 38.4.1
-Date: Thu, 06 Nov 2025 16:31:12 +0000
-Message-ID: <452565.merged.1762446672@nixpkgs.nixlore.dev>
-In-Reply-To: <452565@nixpkgs.nixlore.dev>
-References: <452565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zigpy: 0.83.0 -> 0.85.0
+Date: Sun, 09 Nov 2025 04:08:54 +0000
+Message-ID: <452679.closed.1762661334@nixpkgs.nixlore.dev>
+In-Reply-To: <452679@nixpkgs.nixlore.dev>
+References: <452679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452565
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452679
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d47bd77d96185ff1cf9447c919e3d0416f0662c0.
+Closed without merging.
