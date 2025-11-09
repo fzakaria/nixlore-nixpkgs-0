@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-biome: 0.11.1 -> 0.11.3
-Date: Sun, 09 Nov 2025 07:22:15 +0000
-Message-ID: <459989.patch.7fa73c524b6e@nixpkgs.nixlore.dev>
-In-Reply-To: <459989@nixpkgs.nixlore.dev>
-References: <459989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdtoolkit_3: 3.5.0 -> 3.6.0
+Date: Sun, 09 Nov 2025 07:28:42 +0000
+Message-ID: <459983.c3507607962@nixpkgs.nixlore.dev>
+In-Reply-To: <459983@nixpkgs.nixlore.dev>
+References: <459983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459989/commits/7fa73c524b6ed52df0d3cf8aa8dd86f5996e49d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459983#issuecomment-3507607962
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-index f7d97d9acbfa..4688cbc353ea 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "Biome (JS/TS) wrapper plugin";
--  hash = "sha256-kelyuSZpbah1l+qVZMIK9VhWLr7DWjZIm9HwD64bCTw=";
-+  hash = "sha256-WEabcffl/sARrVc00Qr6QdEjFG4BZgHRrk3eeEfFV4g=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "biome";
-@@ -16,6 +16,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-biome";
-   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
--  url = "https://plugins.dprint.dev/biome-0.11.1.wasm";
--  version = "0.11.1";
-+  url = "https://plugins.dprint.dev/biome-0.11.3.wasm";
-+  version = "0.11.3";
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459983`
+Commit: [`83623df8feb197988e02f995932cec63b49a78dd`](https://github.com/NixOS/nixpkgs/commit/83623df8feb197988e02f995932cec63b49a78dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83623df8feb197988e02f995932cec63b49a78dd..pull/459983/head))
+Merge: [`f3381885d9ffe624b897d4f7d43712040eb41f14`](https://github.com/NixOS/nixpkgs/commit/f3381885d9ffe624b897d4f7d43712040eb41f14)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/19204954664
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gdtoolkit_3
+- gdtoolkit_3.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gdtoolkit_3
+- gdtoolkit_3.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gdtoolkit_3
+- gdtoolkit_3.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gdtoolkit_3
+- gdtoolkit_3.dist
