@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirp: 0.4.0-unstable-2025-10-30 -> 0.4.0-unstable-2025-11-05
-Date: Sun, 09 Nov 2025 23:57:04 +0000
-Message-ID: <460196.patch.fa853ef3cf76@nixpkgs.nixlore.dev>
-In-Reply-To: <460196@nixpkgs.nixlore.dev>
-References: <460196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.librehardwaremonitor-api: 1.5.0 -> 1.6.0
+Date: Sun, 09 Nov 2025 23:59:27 +0000
+Message-ID: <460197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460196/commits/fa853ef3cf76fc0b9d9fe86299e55057b455cc50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460197
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/Sab44/librehardwaremonitor-api/compare/v1.5.0...v1.6.0
 
-diff --git a/pkgs/by-name/ch/chirp/package.nix b/pkgs/by-name/ch/chirp/package.nix
-index 2b8bcba2d8f1..135f5710e008 100644
---- a/pkgs/by-name/ch/chirp/package.nix
-+++ b/pkgs/by-name/ch/chirp/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "chirp";
--  version = "0.4.0-unstable-2025-10-30";
-+  version = "0.4.0-unstable-2025-11-05";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kk7ds";
-     repo = "chirp";
--    rev = "a3b973cceb46e431423b3599fb365668958963d5";
--    hash = "sha256-z68yLImyB7MvCd/+ZNiqZjFtXk6+fZ2uJPj5GUJZg8M=";
-+    rev = "0d2703ecad8b055a33220de592dc11bcbc153a20";
-+    hash = "sha256-5O0bmxVpmAkonRInl3L2MplYnZSkkFVLRd4bz59HFv4=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460197
+base-commit: 4c12d2f46b8abc26e5ec0d9e73bdfcd0ebb4fcc6
