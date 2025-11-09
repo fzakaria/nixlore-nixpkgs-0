@@ -1,70 +1,40 @@
-From: "Break Yang" <breakds@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] temporal-ui-server: init at 2.43.2
-Date: Sun, 09 Nov 2025 07:54:19 +0000
-Message-ID: <459995.patch.5fc1ba194381@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.asteval: 1.0.6 -> 1.0.7
+Date: Sun, 09 Nov 2025 07:54:20 +0000
+Message-ID: <459995.patch.0334adbf01a5@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/5fc1ba1943818c41d20e03c53b9d342ab0308569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/0334adbf01a54ec908e4365114061ef3d666ec0e
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/te/temporal-ui-server/package.nix | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/te/temporal-ui-server/package.nix
+ pkgs/development/python-modules/asteval/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/te/temporal-ui-server/package.nix b/pkgs/by-name/te/temporal-ui-server/package.nix
-new file mode 100644
-index 000000000000..7546e44b7da0
---- /dev/null
-+++ b/pkgs/by-name/te/temporal-ui-server/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "temporal-ui-server";
-+  version = "2.43.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "temporalio";
-+    repo = "ui-server";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Z7a/21whiCjiQiqKE8aDcptSFw+op82xnqXfzVjGw6o=";
-+  };
-+
-+  vendorHash = "sha256-HmysULH81cYOuMyW9qZRsQhv7chDobD7PnWmu3uCvJw=";
-+
-+  postInstall = ''
-+    mv $out/bin/server $out/bin/temporal-ui-server
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/temporalio/ui-server/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://github.com/temporalio/ui-server";
-+    description = "Golang Server for Temporal Web UI";
-+    longDescription = ''
-+      The Temporal Web UI provides users with Workflow Execution state and metadata
-+      for debugging purposes. This golang server provides a binary that you can run
-+      to serve the compiled temporal ui (https://github.com/temporalio/ui).
-+    '';
-+    mainProgram = "temporal-ui-server";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ breakds ];
-+  };
-+})
+diff --git a/pkgs/development/python-modules/asteval/default.nix b/pkgs/development/python-modules/asteval/default.nix
+index bed12430810d..68aec3379bf4 100644
+--- a/pkgs/development/python-modules/asteval/default.nix
++++ b/pkgs/development/python-modules/asteval/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "asteval";
+-  version = "1.0.6";
++  version = "1.0.7";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "lmfit";
+     repo = "asteval";
+     tag = version;
+-    hash = "sha256-DzLVe8TlWAPQXzai9CJlDAow6UTSmkA/DW3fT30YfZY=";
++    hash = "sha256-c+gVT947IpJC2gn1SWVth0ScOBh34m89dpgR5AikOHk=";
+   };
+ 
+   build-system = [ setuptools-scm ];
