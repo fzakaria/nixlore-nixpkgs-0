@@ -1,81 +1,82 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.django-amenities: init at 0-unstable-2025-09-17
-Date: Sun, 09 Nov 2025 08:53:34 +0000
-Message-ID: <460003.patch.e877cc6ac89c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/tests/froide-food: init
+Date: Sun, 09 Nov 2025 08:53:35 +0000
+Message-ID: <460003.patch.074859c70b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <460003@nixpkgs.nixlore.dev>
 References: <460003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460003/commits/e877cc6ac89c318eee012ae80ccbfaaafb58d712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460003/commits/074859c70b0ff44b379b2f696932dafba30eab9c
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-amenities/default.nix              | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-amenities/default.nix
+ nixos/tests/all-tests.nix            |  1 +
+ nixos/tests/web-apps/froide-food.nix | 44 ++++++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 nixos/tests/web-apps/froide-food.nix
 
-diff --git a/pkgs/development/python-modules/django-amenities/default.nix b/pkgs/development/python-modules/django-amenities/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d130f9df564d..e4b8889dbf54 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -657,6 +657,7 @@ in
+   freetube = discoverTests (import ./freetube.nix);
+   freshrss = import ./freshrss { inherit runTest; };
+   frigate = runTest ./frigate.nix;
++  froide-food = runTest ./web-apps/froide-food.nix;
+   froide-govplan = runTest ./web-apps/froide-govplan.nix;
+   frp = runTest ./frp.nix;
+   frr = runTest ./frr.nix;
+diff --git a/nixos/tests/web-apps/froide-food.nix b/nixos/tests/web-apps/froide-food.nix
 new file mode 100644
-index 000000000000..a20bc2e24fbc
+index 000000000000..55aa544e9599
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-amenities/default.nix
-@@ -0,0 +1,42 @@
++++ b/nixos/tests/web-apps/froide-food.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  django,
-+  pythonOlder,
-+  setuptools,
-+  fetchFromGitHub,
-+  lxml,
++  pkgs,
++  ...
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "django-amenities";
-+  version = "0-unstable-2025-09-17";
-+  pyproject = true;
++{
++  name = "froide-food";
++  meta.maintainers = with lib.maintainers; [ onny ];
 +
-+  disabled = pythonOlder "3.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "okfde";
-+    repo = "django-amenities";
-+    # No tagged release yet
-+    rev = "0b2a1298f3f6d121d2c9d628587a74d9d9f9d57f";
-+    hash = "sha256-GsHfFAbfJ84JG6ROGx9QOccAjBrEFpebPKFNcfR4D9w=";
++  nodes = {
++    machine = {
++      virtualisation.memorySize = 2048;
++      services.froide-food.enable = true;
++    };
 +  };
 +
-+  build-system = [ setuptools ];
++  testScript =
++    let
++      changePassword = pkgs.writeText "change-password.py" ''
++        from django.contrib.auth.models import User
++        u = User.objects.get(username='food')
++        u.set_password('food')
++        u.save()
++      '';
++    in
++    ''
++      start_all()
++      machine.wait_for_unit("froide-food.service")
++      machine.wait_for_file("/run/froide-food/froide-food.socket")
 +
-+  dependencies = [ lxml ];
++      with subtest("Home screen loads"):
++          machine.succeed(
++              "curl -sSfL http://[::1]:80 | grep '<title>django CMS</title>'"
++          )
 +
-+  nativeCheckInputs = [ django ];
-+
-+  pythonImportsCheck = [ "django_amenities" ];
-+
-+  meta = {
-+    description = "Django App to import and store OpenStreetMap nodes";
-+    homepage = "https://github.com/okfde/django-amenities";
-+    changelog = "https://github.com/okfde/django-amenities/blob/${src.rev}/CHANGELOG";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ onny ];
-+  };
++      with subtest("Superuser can be created"):
++          machine.succeed(
++              "froide-food createsuperuser --noinput --username food --email food@example.com"
++          )
++          # Django doesn't have a "clean" way of inputting the password from the command line
++          machine.succeed("cat '${changePassword}' | froide-food shell")
++    '';
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index efb4b2362f3d..7d7a1fad4ce9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4527,6 +4527,8 @@ self: super: with self; {
- 
-   django-anymail = callPackage ../development/python-modules/django-anymail { };
- 
-+  django-amenities = callPackage ../development/python-modules/django-amenities { };
-+
-   django-app-helper = callPackage ../development/python-modules/django-app-helper { };
- 
-   django-appconf = callPackage ../development/python-modules/django-appconf { };
