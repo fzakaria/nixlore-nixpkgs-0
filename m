@@ -1,59 +1,56 @@
-From: "three" <three@users.noreply.github.com>
+From: "Eric Roberts" <eric@ericroberts.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karakeep: 0.27.0 -> 0.28.0
-Date: Sun, 09 Nov 2025 23:54:52 +0000
-Message-ID: <460194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karakeep: 0.27.0 -> 0.28.0
+Date: Sun, 09 Nov 2025 23:54:53 +0000
+Message-ID: <460194.patch.69c3964b78f2@nixpkgs.nixlore.dev>
+In-Reply-To: <460194@nixpkgs.nixlore.dev>
+References: <460194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460194/commits/69c3964b78f278fb40dd1bee87d9b5dcd4d821fc
 X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade Karakeep to v0.28.0
-
-Changelog: https://github.com/karakeep-app/karakeep/releases/tag/v0.28.0
-
-I've tested this on my local homelab and have confirmed basic features work.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ka/karakeep/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460194
-base-commit: 7a01a4b406de6db2c2c721e019d84b4157354b82
+diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
+index eb3596cb836f..fbe87623f874 100644
+--- a/pkgs/by-name/ka/karakeep/package.nix
++++ b/pkgs/by-name/ka/karakeep/package.nix
+@@ -17,13 +17,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "karakeep";
+-  version = "0.27.0";
++  version = "0.28.0";
+ 
+   src = fetchFromGitHub {
+     owner = "karakeep-app";
+     repo = "karakeep";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KkRCMS/g+xCQyVh1qB/kf5Seqrn2McYBaUHqKOeigCA=";
++    hash = "sha256-1zAiYLHOgA8IXchySYI0c/AumqaPGNcytVtoFcvzMjo=";
+   };
+ 
+   patches = [
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+ 
+     fetcherVersion = 1;
+-    hash = "sha256-74jLff9v2+qc09b8ArooUX6qpFt2tDNW3ZayHPcDVj0=";
++    hash = "sha256-Cv+USiZRPZgJ9xeQkJi53XCjrXKB+SoznJ0hysDfJtE=";
+   };
+   buildPhase = ''
+     runHook preBuild
+@@ -137,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
+         package = finalAttrs.finalPackage;
+         # remove hardcoded version if upstream syncs general version with cli
+         # version
+-        version = "0.25.0";
++        version = "0.27.1";
+       };
+     };
+     updateScript = nix-update-script { };
