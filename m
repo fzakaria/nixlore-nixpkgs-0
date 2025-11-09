@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anttiharju" <anttiharju@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansel: 0-unstable-2025-10-25 -> 0-unstable-2025-11-02
-Date: Sun, 09 Nov 2025 13:02:31 +0000
-Message-ID: <460045.patch.dc7758c89269@nixpkgs.nixlore.dev>
-In-Reply-To: <460045@nixpkgs.nixlore.dev>
-References: <460045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] relcheck: init at 1.8.12
+Date: Sun, 09 Nov 2025 13:15:40 +0000
+Message-ID: <460047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460045/commits/dc7758c892698470dbf8f4d8753245a8faa2b794
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460047
+X-GitHub-Login: anttiharju
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/an/ansel/package.nix b/pkgs/by-name/an/ansel/package.nix
-index ebd133b45456..3de8a11b806e 100644
---- a/pkgs/by-name/an/ansel/package.nix
-+++ b/pkgs/by-name/an/ansel/package.nix
-@@ -82,13 +82,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "ansel";
--  version = "0-unstable-2025-10-25";
-+  version = "0-unstable-2025-11-02";
- 
-   src = fetchFromGitHub {
-     owner = "aurelienpierreeng";
-     repo = "ansel";
--    rev = "0b268719d9a83c2296b5ce9fcc02bec9ad0f83f9";
--    hash = "sha256-LEVXZ9VUMAqDG39Kaew+JYedEqdlfxb5RdyG1X8PVpI=";
-+    rev = "3b86745c11db83d58b949e7ae4b899826631ee1a";
-+    hash = "sha256-aSQE9vT4ZN0VCEbwXK0/W8xwXpIgbiA5dU4FG5eajv8=";
-     fetchSubmodules = true;
-   };
- 
+- Built on platform:
+  - [x] x86_64-linux (via [anttiharju/nur-packages](https://github.com/anttiharju/nur-packages) CI)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin (personal laptop)
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (via `nix-build -A relcheck`)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460047
+base-commit: d5cd9af5d3af8a057ab9a776bb4885743bbb138a
