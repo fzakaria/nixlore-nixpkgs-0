@@ -1,61 +1,65 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wivrn: 25.9 -> 25.11.1
-Date: Sun, 09 Nov 2025 01:16:25 +0000
-Message-ID: <459927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wivrn: 25.9 -> 25.11.1
+Date: Sun, 09 Nov 2025 01:16:26 +0000
+Message-ID: <459927.patch.f38b8b8ee1d3@nixpkgs.nixlore.dev>
+In-Reply-To: <459927@nixpkgs.nixlore.dev>
+References: <459927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459927/commits/f38b8b8ee1d373cbb4bd36657e9767b541b7c8df
 X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WiVRn/WiVRn/releases/tag/v25.11
-https://github.com/WiVRn/WiVRn/releases/tag/v25.11.1
-
-@PassiveLemon
-
-Closes #461053
-Closes #461681
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wi/wivrn/package.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459927
-base-commit: 186b25ab3dc103c7a4f6b24ca5c0aab846e3a5e0
+diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+index de7275675457..67d860ad43f5 100644
+--- a/pkgs/by-name/wi/wivrn/package.nix
++++ b/pkgs/by-name/wi/wivrn/package.nix
+@@ -53,13 +53,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wivrn";
+-  version = "25.9";
++  version = "25.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wivrn";
+     repo = "wivrn";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-XP0bpXgtira2QIlS0fNEteNP48WnEjBYFM1Xmt2sm5I=";
++    hash = "sha256-pEKMeRdI9UhdZ+NksRBcF7yPC7Ys2haE+B4PPGQ4beE=";
+   };
+ 
+   monado = applyPatches {
+@@ -67,8 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+       domain = "gitlab.freedesktop.org";
+       owner = "monado";
+       repo = "monado";
+-      rev = "7a4018e2d89151e60e562fac79eba90ca7a328d8";
+-      hash = "sha256-DPIvJb23bK7SDjZr9mK0Wt6Zbo3Ari3Ar8TtPe5QgKY=";
++      rev = "06e62fc7d9c5cbcbc43405bb86dfde3bf01ce043";
++      hash = "sha256-0ALB9eLY4NAUqNOYZMwpvYnLxVpHsQDJc1er8Txdezs=";
+     };
+ 
+     postPatch = ''
+@@ -90,15 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
+     fi
+   '';
+ 
+-  patches = [
+-    # See https://github.com/WiVRn/WiVRn/pull/557
+-    (fetchpatch {
+-      name = "wivrn-fix-qt6.10-build.patch";
+-      url = "https://github.com/WiVRn/WiVRn/commit/2204fdd39682cfc052556d58fdb9404dd8ecf63f.patch?full_index=1";
+-      hash = "sha256-05MLfJNCznBt6eaggUfSk1jaNDB2/eou6CfexUkIHZE=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     git
