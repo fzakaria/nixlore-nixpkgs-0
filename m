@@ -1,81 +1,42 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] zandronum: add desktop file
-Date: Sun, 09 Nov 2025 07:53:45 +0000
-Message-ID: <459995.patch.e86da036262b@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] gotests: 1.6.0 -> 1.9.0
+Date: Sun, 09 Nov 2025 07:53:46 +0000
+Message-ID: <459995.patch.eae6d485746a@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/e86da036262bf3656409f1ca8b036e8a77f7e9fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/eae6d485746acef58e8e19cf96af9e292e2df77e
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/za/zandronum/package.nix | 29 +++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ pkgs/by-name/go/gotests/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/za/zandronum/package.nix b/pkgs/by-name/za/zandronum/package.nix
-index eaeddab5c79a..7cf331bc8468 100644
---- a/pkgs/by-name/za/zandronum/package.nix
-+++ b/pkgs/by-name/za/zandronum/package.nix
-@@ -20,6 +20,9 @@
-   gtk2,
-   python3,
-   game-music-emu,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  imagemagick,
-   serverOnly ? false,
- }:
+diff --git a/pkgs/by-name/go/gotests/package.nix b/pkgs/by-name/go/gotests/package.nix
+index d0ad80fbb9da..3e46ef0c4cd9 100644
+--- a/pkgs/by-name/go/gotests/package.nix
++++ b/pkgs/by-name/go/gotests/package.nix
+@@ -6,16 +6,16 @@
  
-@@ -72,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     makeWrapper
-     python3
-+    copyDesktopItems
-+    imagemagick
-   ];
+ buildGoModule rec {
+   pname = "gotests";
+-  version = "1.6.0";
++  version = "1.9.0";
  
-   preConfigure = ''
-@@ -93,8 +98,22 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "cweill";
+     repo = "gotests";
+     rev = "v${version}";
+-    sha256 = "sha256-6IzUpAsFUgF2FwiC17OfDn1M+8WYFQPpRyXbkpHIztw=";
++    sha256 = "sha256-lx8gbVm4s4kmm252khoSukrlj5USQS+StGuJ+419QZw=";
+   };
  
-   hardeningDisable = [ "format" ];
+-  vendorHash = "sha256-WMeHZN3s+8pIYEVaSLjI3Bz+rPTWHr1AkZ8lydjBwCw=";
++  vendorHash = "sha256-/dP8uA1yWBrtmFNHUvcicPhA2qr5R2v1uSwYi+ciypg=";
  
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "zandronum";
-+      desktopName = "Zandronum";
-+      exec = "zandronum";
-+      icon = "zandronum";
-+      mimeTypes = [ "application/x-doom-wad" ];
-+      categories = [ "Game" ];
-+      comment = finalAttrs.meta.description;
-+    })
-+  ];
-+
-   # Won't work well without C or en_US. Setting LANG might not be enough if the user is making use of LC_* so wrap with LC_ALL instead
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin
-     mkdir -p $out/lib/zandronum
-     cp zandronum${suffix} \
-@@ -104,6 +123,16 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper $out/lib/zandronum/zandronum${suffix} $out/bin/zandronum${suffix}
-     wrapProgram $out/bin/zandronum${suffix} \
-       --set LC_ALL="C"
-+
-+    # Upstream only provides an icon file for Windows.
-+    # This converts the .ico file to PNGs, which are used by the desktop file.
-+    for size in 16 24 32 48 64 128 256; do
-+      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+      magick $src/src/win32/zandronum.ico -background none -resize "$size"x"$size" -flatten \
-+        $out/share/icons/hicolor/"$size"x"$size"/apps/zandronum.png
-+    done;
-+
-+    runHook postInstall
-   '';
- 
-   postFixup = lib.optionalString (!serverOnly) ''
+   # tests are broken in nix environment
+   doCheck = false;
