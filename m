@@ -1,42 +1,64 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8814au: mark broken on kernel versions < 5.2 and > 6.14
-Date: Sun, 09 Nov 2025 04:48:51 +0000
-Message-ID: <459966.patch.82aa30fde2fd@nixpkgs.nixlore.dev>
-In-Reply-To: <459966@nixpkgs.nixlore.dev>
-References: <459966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plemoljp, plemoljp-{nf,hs}: refine updateScript
+Date: Sun, 09 Nov 2025 04:52:32 +0000
+Message-ID: <459967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459966/commits/82aa30fde2fd5984a2e5b0a16413c46a71a91438
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459967
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- On Hydra, builds for kernel version  5_10, 5_15, 6_1, 6_6 and 6_12
-  succeed, but the build for the latest latest kernel version 6_17 is
-  failing.
+* Share `version` and `meta` in font variants
+  While fonts have fewer restrictions than executables, the motivation is essentially the same as https://github.com/NixOS/nixpkgs/pull/437460.
+  There is no reason to update these packages individually.
 
-- The upstream provider of the driver only supports kernel versions
-  between version 5.2 and 6.14, inclusive. This is partly because a
-  driver has been up-streamed into the kernel, so the package is not
-  needed for recent drivers.
+* Add `updateScript`
+  Upstream used `-beta*` tags for the 2.0.0 release.
+  The script now only targets tags for stable versions.
 
-  [Reference](https://github.com/morrownr/8814au.)
+* Prefer `finalAttrs` over `rec`'
+  I included this modernization in the same commit because it relates to the version reference.
 
-- Because of this, mark the driver as broken on the relevant kernel
-  versions.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/os-specific/linux/rtl8814au/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
-index dd8968e0f541..cc1e5f91b398 100644
---- a/pkgs/os-specific/linux/rtl8814au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8814au/default.nix
-@@ -42,5 +42,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/morrownr/8814au";
-     license = licenses.gpl2Only;
-     maintainers = [ maintainers.lassulus ];
-+    broken = kernel.kernelOlder "5.2" || kernel.kernelAtLeast "6.15";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459967
+base-commit: f77d533ed83d0643046112bf9b60537350f5f200
