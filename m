@@ -1,32 +1,42 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] erlang_27: 27.3.4.4 -> 27.3.4.5
-Date: Sun, 09 Nov 2025 07:54:34 +0000
-Message-ID: <459995.patch.841fb3a98c55@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] iosevka: 33.3.3 -> 33.3.4
+Date: Sun, 09 Nov 2025 07:54:35 +0000
+Message-ID: <459995.patch.6e20cb326ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/841fb3a98c55ce90cab95852daa2d03816ee256b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/6e20cb326ce21b0631d9c90ea78d907ef056c1d4
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-27.3.4.5
 ---
- pkgs/development/interpreters/erlang/27.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/io/iosevka/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
-index fd4acce3596b..7d220ff7aa65 100644
---- a/pkgs/development/interpreters/erlang/27.nix
-+++ b/pkgs/development/interpreters/erlang/27.nix
-@@ -1,6 +1,6 @@
- genericBuilder:
+diff --git a/pkgs/by-name/io/iosevka/package.nix b/pkgs/by-name/io/iosevka/package.nix
+index 23ae4b93842b..0f79808b6021 100644
+--- a/pkgs/by-name/io/iosevka/package.nix
++++ b/pkgs/by-name/io/iosevka/package.nix
+@@ -58,16 +58,16 @@ assert (extraParameters != null) -> set != null;
  
- genericBuilder {
--  version = "27.3.4.4";
--  hash = "sha256-iHpEYXzaso1ZK9XLrT04t+BoX2Y6nSbT9rNjY1JoHPM=";
-+  version = "27.3.4.5";
-+  hash = "sha256-6kFixIy74ACvNBhPWoUQDCH6N2KJ++5xAEqPQ9jvJ8o=";
- }
+ buildNpmPackage rec {
+   pname = "Iosevka${toString set}";
+-  version = "33.3.3";
++  version = "33.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "be5invis";
+     repo = "iosevka";
+     rev = "v${version}";
+-    hash = "sha256-/e65hFA8GabDrHjQ+9MthSTxUku9af0LT4W1ENI+LYc=";
++    hash = "sha256-CH9OGj9dfxY3vfLX4ipbML4rIOlXBKIOgwz3K54o1No=";
+   };
+ 
+-  npmDepsHash = "sha256-QJ3h8NdhCG+lkZ5392akKk+pVHiqmnt+DsC3imixNnw=";
++  npmDepsHash = "sha256-xNd/DGIYbjR0v+iUgj12T1jsUpIuOG0avNGnEYVdK3Q=";
+ 
+   nativeBuildInputs = [
+     remarshal
