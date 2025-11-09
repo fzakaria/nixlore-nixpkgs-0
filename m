@@ -1,21 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acsccid: fails to recognize smart card reader as library not found: wrong directory path /var/lib/pcsc/drivers
-Date: Sun, 09 Nov 2025 18:27:15 +0000
-Message-ID: <460107.c3508660376@nixpkgs.nixlore.dev>
-In-Reply-To: <460107@nixpkgs.nixlore.dev>
-References: <460107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ath9k-htc-blobless-firmware: remove commented-out code for badPlatforms in ath9k firmware
+Date: Sun, 09 Nov 2025 18:27:57 +0000
+Message-ID: <460108.r3440234136@nixpkgs.nixlore.dev>
+In-Reply-To: <460108@nixpkgs.nixlore.dev>
+References: <460108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460107#issuecomment-3508660376
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460108#pullrequestreview-3440234136
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Last package edit by [@wolfgangwalther](https://github.com/wolfgangwalther).)
+## Pull Request Overview
 
-Eh, no. That was a pure refactor / treewide, that didn't change anything about the package:
+This PR re-enables platform restrictions for the ath9k firmware package by uncommenting the `badPlatforms` attribute that was previously disabled pending resolution of issue #195294.
 
-https://github.com/NixOS/nixpkgs/commits/master/pkgs/by-name/ac/acsccid/package.nix
+- Removed block comment markers that were disabling the `badPlatforms` attribute
+- Removed the explanatory comment referencing issue #195294
 
-That whole page only lists a single commit that might be relevant - the update, maybe?
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
