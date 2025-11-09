@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioconsole: 0.8.1 -> 0.8.2
-Date: Sun, 09 Nov 2025 03:54:15 +0000
-Message-ID: <453255.merged.1762660455@nixpkgs.nixlore.dev>
-In-Reply-To: <453255@nixpkgs.nixlore.dev>
-References: <453255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: add enableFIPS feature
+Date: Sun, 09 Nov 2025 08:56:32 +0000
+Message-ID: <453273.c3507736564@nixpkgs.nixlore.dev>
+In-Reply-To: <453273@nixpkgs.nixlore.dev>
+References: <453273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453255
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273#issuecomment-3507736564
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69b45022d9c24cf663394b34173828515e60009c.
+As already stated above, not every version of OpenSSL is also FIPS validated. Please at least state this in comments, that users should double check on the OpenSSL and NIST website, when doing more than testing or non-approved usage with the FIPS provider.
