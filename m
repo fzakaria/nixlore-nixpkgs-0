@@ -1,55 +1,31 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdtoolkit_3: 3.5.0 -> 3.6.0
-Date: Sun, 09 Nov 2025 07:28:42 +0000
-Message-ID: <459983.c3507607962@nixpkgs.nixlore.dev>
-In-Reply-To: <459983@nixpkgs.nixlore.dev>
-References: <459983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.11.1 -> 0.11.3
+Date: Sun, 09 Nov 2025 07:32:41 +0000
+Message-ID: <459989.r3439461930@nixpkgs.nixlore.dev>
+In-Reply-To: <459989@nixpkgs.nixlore.dev>
+References: <459989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459983#issuecomment-3507607962
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459989#pullrequestreview-3439461930
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 459983`
-Commit: [`83623df8feb197988e02f995932cec63b49a78dd`](https://github.com/NixOS/nixpkgs/commit/83623df8feb197988e02f995932cec63b49a78dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83623df8feb197988e02f995932cec63b49a78dd..pull/459983/head))
-Merge: [`f3381885d9ffe624b897d4f7d43712040eb41f14`](https://github.com/NixOS/nixpkgs/commit/f3381885d9ffe624b897d4f7d43712040eb41f14)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/19204954664
+Command: `nixpkgs-review pr 459989`
+Commit: `7fa73c524b6ed52df0d3cf8aa8dd86f5996e49d2`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- gdtoolkit_3
-- gdtoolkit_3.dist
+- dprint-plugins.dprint-plugin-biome
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gdtoolkit_3
-- gdtoolkit_3.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- gdtoolkit_3
-- gdtoolkit_3.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- gdtoolkit_3
-- gdtoolkit_3.dist
+Reviewed-by: kachick <kachick@users.noreply.github.com>
