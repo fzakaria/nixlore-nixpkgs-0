@@ -1,35 +1,21 @@
-From: "leiserfg" <leiserfg@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprland: fix regression for layer-shell-qt
-Date: Sun, 09 Nov 2025 16:54:40 +0000
-Message-ID: <460100.patch.59ea18364b67@nixpkgs.nixlore.dev>
-In-Reply-To: <460100@nixpkgs.nixlore.dev>
-References: <460100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: 1.2.2 -> 2.0.1
+Date: Sun, 09 Nov 2025 16:57:01 +0000
+Message-ID: <460087.c3508521405@nixpkgs.nixlore.dev>
+In-Reply-To: <460087@nixpkgs.nixlore.dev>
+References: <460087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460100/commits/59ea18364b672e45f12ec6a6a91b9d8f7fd5d50c
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460087#issuecomment-3508521405
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprland/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Mentioning the relevant maintainers and contributors:
 
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index f9193601996b..902d2877d877 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -108,6 +108,12 @@ customStdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/hyprwm/Hyprland/commit/522edc87126a48f3ce4891747b6a92a22385b1e7.patch";
-       hash = "sha256-0BAlAVW5isa8gd833PjZdqO/uEpDqdTlu0iZbLP4U9s=";
-     })
-+
-+    # NOTE: fixes regression for layer-shell-qt. should be removed with the next release.
-+    (fetchpatch {
-+      url = "https://github.com/hyprwm/Hyprland/commit/0bd11d5eb941b8038f0723135768d84aa5512b4a.patch";
-+      hash = "sha256-yY5OsihAzm5cVLg8smGc4i/RIimUDwuZ1RUGqOlfV+Q=";
-+    })
-   ];
- 
-   postPatch = ''
+@aaschmid, @tricktron
+I performed a quick colima test as described above. Please advise if further work is required on my side.
+
+@devusb This version includes [patch](https://github.com/lima-vm/lima/commit/75079f679b196d06904de2a63c5add3948706e2f) for https://github.com/NixOS/nixpkgs/pull/458941/files#diff-840a70981501512f34a09ede7c13ba52b5fffe457d03e82d47a52f37b34ba2d2R45-R48.
+Our two PRs will logically conflict. I don't mind which PR lands first. If yours lands first, I will manually recreate this PR.
