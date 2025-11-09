@@ -1,57 +1,94 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] radian: 0.6.13 -> 0.6.15
-Date: Sun, 09 Nov 2025 01:55:35 +0000
-Message-ID: <459936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radian: 0.6.13 -> 0.6.15
+Date: Sun, 09 Nov 2025 01:55:36 +0000
+Message-ID: <459936.patch.67d29bde9136@nixpkgs.nixlore.dev>
+In-Reply-To: <459936@nixpkgs.nixlore.dev>
+References: <459936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459936/commits/67d29bde9136a28d52eefb195a9622e60e47f286
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #453126.
-
 Changelog: https://github.com/randy3k/radian/blob/v0.6.15/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 4beb01a9cb7f3f5c65d0afa950d7a19d31b47118)
 ---
+ .../python-modules/radian/default.nix         | 22 ++++++++-----------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459936
-base-commit: c80553beb9b731d242fa370a18733b4a3fd18a25
+diff --git a/pkgs/development/python-modules/radian/default.nix b/pkgs/development/python-modules/radian/default.nix
+index 9c3fdb6b52a0..c58a8c3935ba 100644
+--- a/pkgs/development/python-modules/radian/default.nix
++++ b/pkgs/development/python-modules/radian/default.nix
+@@ -8,20 +8,21 @@
+   ptyprocess,
+   pythonOlder,
+   jedi,
+-  git,
++  gitMinimal,
+   lineedit,
+   prompt-toolkit,
+   pygments,
+   rchitect,
+   R,
+   rPackages,
++  writableTmpDirAsHomeHook,
+   setuptools,
+   setuptools-scm,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "radian";
+-  version = "0.6.13";
++  version = "0.6.15";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -30,14 +31,9 @@ buildPythonPackage rec {
+     owner = "randy3k";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-gz2VczAgVbvISzvY/v0GvZ/Erv6ipZwPU61r6OJ+3Fo=";
++    hash = "sha256-9dpLQ3QRppvwOw4THASfF8kCkIVZmWLALLRwy1LRPiE=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace '"pytest-runner"' ""
+-  '';
+-
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -64,24 +60,24 @@ buildPythonPackage rec {
+     pexpect
+     ptyprocess
+     jedi
+-    git
++    gitMinimal
++    writableTmpDirAsHomeHook
+   ];
+ 
+   makeWrapperArgs = [ "--set R_HOME ${R}/lib/R" ];
+ 
+   preCheck = ''
+-    export HOME=$TMPDIR
+     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${R}/lib/R/lib
+   '';
+ 
+   pythonImportsCheck = [ "radian" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "21 century R console";
+     mainProgram = "radian";
+     homepage = "https://github.com/randy3k/radian";
+     changelog = "https://github.com/randy3k/radian/blob/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ savyajha ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ savyajha ];
+   };
+ }
