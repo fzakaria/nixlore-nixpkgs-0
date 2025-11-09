@@ -1,42 +1,38 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] qwen-code: 0.1.4 -> 0.2.0
-Date: Sun, 09 Nov 2025 07:54:25 +0000
-Message-ID: <459995.patch.55fd45273a60@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] bashunit: 0.25.0 -> 0.26.0
+Date: Sun, 09 Nov 2025 07:54:26 +0000
+Message-ID: <459995.patch.7e0359f671ea@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/55fd45273a60fa488c934092d8f7bb13e503a1e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/7e0359f671eadec6fdd61613807a57f934653754
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qw/qwen-code/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ba/bashunit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
-index 9b8245cbf7c2..e2424f9b31d7 100644
---- a/pkgs/by-name/qw/qwen-code/package.nix
-+++ b/pkgs/by-name/qw/qwen-code/package.nix
-@@ -13,16 +13,16 @@
+diff --git a/pkgs/by-name/ba/bashunit/package.nix b/pkgs/by-name/ba/bashunit/package.nix
+index 2a02ddd9d390..bce78ee9efeb 100644
+--- a/pkgs/by-name/ba/bashunit/package.nix
++++ b/pkgs/by-name/ba/bashunit/package.nix
+@@ -12,13 +12,13 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "qwen-code";
--  version = "0.1.4";
-+  version = "0.2.0";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "bashunit";
+-  version = "0.25.0";
++  version = "0.26.0";
  
    src = fetchFromGitHub {
-     owner = "QwenLM";
-     repo = "qwen-code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-go5fjs5aSG6wqxw3y2/OrhPSWGawUjpq+ZxAnVW7Xe8=";
-+    hash = "sha256-nav99mAXwgJfyHr8dLGjUMAJMmyWhjt4TN9IVGHSyJs=";
+     owner = "TypedDevs";
+     repo = "bashunit";
+     tag = finalAttrs.version;
+-    hash = "sha256-GYHI1vrZ+WlHCWR9O1LrVSFr3+HKO8aBLSs79RJyl2Y=";
++    hash = "sha256-cZ2fcm4OxA3Ly8QRkOQSjaSZW80/Pu2z10+iN4pDFOs=";
+     forceFetchGit = true; # needed to include the tests directory for the check phase
    };
  
--  npmDepsHash = "sha256-UP1pV1CAwGspzUzhHw8yWxIBb7D5jHFdCn7DH4KjdO4=";
-+  npmDepsHash = "sha256-gWGPrbHzWfH6bwHXySbDN6EzxULQZ3eWPaFBKsa5JUk=";
- 
-   nativeBuildInputs = [
-     jq
