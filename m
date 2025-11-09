@@ -1,55 +1,38 @@
-From: "Aether Chen" <15167799+chenjunyu19@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] mihomo: 1.19.11 -> 1.19.15
-Date: Sun, 09 Nov 2025 07:54:17 +0000
-Message-ID: <459995.patch.006a6b82db0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.types-pytz: 2025.2.0.20250809 -> 2025.2.0.20251108
+Date: Sun, 09 Nov 2025 07:54:18 +0000
+Message-ID: <459995.patch.aaaa9a468d06@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/006a6b82db0b5cc51508226f3cc8229c7108e97a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/aaaa9a468d06ebd1191734544f41fe789d05db21
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mihomo/package.nix | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+ pkgs/development/python-modules/types-pytz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mihomo/package.nix b/pkgs/by-name/mi/mihomo/package.nix
-index 7ac8cdbdb218..917d06708271 100644
---- a/pkgs/by-name/mi/mihomo/package.nix
-+++ b/pkgs/by-name/mi/mihomo/package.nix
-@@ -8,29 +8,16 @@
+diff --git a/pkgs/development/python-modules/types-pytz/default.nix b/pkgs/development/python-modules/types-pytz/default.nix
+index 0c5d3899ac7d..d55626637223 100644
+--- a/pkgs/development/python-modules/types-pytz/default.nix
++++ b/pkgs/development/python-modules/types-pytz/default.nix
+@@ -7,13 +7,13 @@
  
- buildGoModule rec {
-   pname = "mihomo";
--  version = "1.19.11";
-+  version = "1.19.15";
+ buildPythonPackage rec {
+   pname = "types-pytz";
+-  version = "2025.2.0.20250809";
++  version = "2025.2.0.20251108";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "MetaCubeX";
-     repo = "mihomo";
-     rev = "v${version}";
--    hash = "sha256-nt2bnfKzGU+6gUaSqHfnbCnWLMDoAcISmlNYFeM4Xu8=";
-+    hash = "sha256-WygZtgXikBq7jhXeppDD74WcV9STxUviQqx8Cz1R0X4=";
+   src = fetchPypi {
+     pname = "types_pytz";
+     inherit version;
+-    hash = "sha256-Ii4y5qKbsohx+INOh4XjgB8txEQccVzSCCsnHuy+IeU=";
++    hash = "sha256-/Kh5F4Nq6EPwcSlWe3TBkp8YcGEGgbTJLLhqPfWBe9s=";
    };
  
--  patches = [
--    # https://github.com/MetaCubeX/mihomo/pull/2178
--    (fetchpatch {
--      url = "https://github.com/MetaCubeX/mihomo/commit/63ad95e10f40ffc90ec93497aac562765af7a471.patch";
--      hash = "sha256-ZE2dlr0t//Q1CVy2ql/TWuLEALdF1ZCYTOVK87bKWQg=";
--    })
--    # https://github.com/MetaCubeX/mihomo/pull/2177
--    (fetchpatch {
--      url = "https://github.com/MetaCubeX/mihomo/commit/b06ec5bef810ec8d009f52428188440df0484ce4.patch";
--      hash = "sha256-XQhlST4pa//+Bg5hWc2zADulz8FeEiHwB99Rw9o24b0=";
--    })
--  ];
--
--  vendorHash = "sha256-k/Zjnq07+Sg+dwwcAf+ziInaDvlXn3bEG+QuxZ5lcM8=";
-+  vendorHash = "sha256-t+v+szM5uXRy173tAtRf+IqiGNHaL6nNRgf6OZmeJyQ=";
- 
-   excludedPackages = [ "./test" ];
- 
+   build-system = [ setuptools ];
