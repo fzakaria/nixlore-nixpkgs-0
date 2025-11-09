@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wxGTK3{1,2,3}: fix darwin build failure; audacity: fix darwin build failure
-Date: Sun, 09 Nov 2025 21:00:00 +0000
-Message-ID: <459646.merged.1762722000@nixpkgs.nixlore.dev>
-In-Reply-To: <459646@nixpkgs.nixlore.dev>
-References: <459646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sqlalchemy-views: disable
+Date: Sun, 09 Nov 2025 21:06:49 +0000
+Message-ID: <459796.c3508837261@nixpkgs.nixlore.dev>
+In-Reply-To: <459796@nixpkgs.nixlore.dev>
+References: <459796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459646
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459796#issuecomment-3508837261
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0d7a62e369ba2103de0451574ed73f6cff0127cb.
+#460154 for dropping the package :)
