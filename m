@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotests: 1.6.0 -> 1.9.0
-Date: Sat, 08 Nov 2025 22:39:38 +0000
-Message-ID: <454115.merged.1762641578@nixpkgs.nixlore.dev>
-In-Reply-To: <454115@nixpkgs.nixlore.dev>
-References: <454115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sv-lang: 7.0 -> 9.1
+Date: Sun, 09 Nov 2025 16:43:30 +0000
+Message-ID: <454109.closed.1762706610@nixpkgs.nixlore.dev>
+In-Reply-To: <454109@nixpkgs.nixlore.dev>
+References: <454109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454115
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454109
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac6627f9d56939ee383d6617c075516640d3468f.
+Closed without merging.
