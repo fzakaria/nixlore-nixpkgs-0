@@ -1,48 +1,58 @@
 From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] apostrophe: 3.2 -> 3.4
-Date: Sun, 09 Nov 2025 07:53:37 +0000
-Message-ID: <459995.patch.c5f9fa052a50@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] biblioteca: 1.6 -> 1.7
+Date: Sun, 09 Nov 2025 07:53:38 +0000
+Message-ID: <459995.patch.15986ca7ea82@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/c5f9fa052a5091283335c22d20b8c3602f0741b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/15986ca7ea82551043917b6339afd6c82092f3b7
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/World/apostrophe/-/compare/v3.2...v3.4
+Diff: https://github.com/workbenchdev/Biblioteca/compare/v1.6...v1.7
 ---
- pkgs/by-name/ap/apostrophe/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/bi/biblioteca/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apostrophe/package.nix b/pkgs/by-name/ap/apostrophe/package.nix
-index 1d63ca61b2ce..63105c63311a 100644
---- a/pkgs/by-name/ap/apostrophe/package.nix
-+++ b/pkgs/by-name/ap/apostrophe/package.nix
-@@ -20,14 +20,14 @@
- }:
+diff --git a/pkgs/by-name/bi/biblioteca/package.nix b/pkgs/by-name/bi/biblioteca/package.nix
+index df7d93fd492f..d35040b3ad11 100644
+--- a/pkgs/by-name/bi/biblioteca/package.nix
++++ b/pkgs/by-name/bi/biblioteca/package.nix
+@@ -24,14 +24,14 @@
  
- let
--  version = "3.2";
-+  version = "3.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "biblioteca";
+-  version = "1.6";
++  version = "1.7";
  
-   src = fetchFromGitLab {
-     owner = "World";
-     repo = "apostrophe";
-     domain = "gitlab.gnome.org";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NPpBu6Wmd8z99vzVQ394CyHRV2RQBtkbuqcaFqKqlkQ=";
-+    hash = "sha256-Sj5Y4QPMYavdXbU+iVv76qOFNhgBjAeX9+/TvQHZzeI=";
+   src = fetchFromGitHub {
+     owner = "workbenchdev";
+     repo = "Biblioteca";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-9AL8obvXB/bgqhTw8VE30OytNFQmxvJ6TYGN8ir+NfI=";
++    hash = "sha256-PRm/4t0f8AExOFXCcV7S+JIKkJgYP1gego2xTUbj7FY=";
    };
  
-   reveal-js = fetchFromGitHub {
-@@ -87,6 +87,7 @@ python312Packages.buildPythonApplication {
-     pypandoc
-     chardet
-     levenshtein
-+    regex
-   ];
+   patches = [
+@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     meson
+     ninja
++    blueprint-compiler
+     desktop-file-utils
+     makeShellWrapper
+     gjs
+@@ -70,9 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
+   };
  
-   dontWrapGApps = true;
+   postPatch = ''
+-    substituteInPlace src/meson.build \
+-      --replace-fail "/app/bin/blueprint-compiler" "${lib.getExe blueprint-compiler}" \
+-
+     patchShebangs .
+ 
+     substituteInPlace build-aux/build-index.js \
