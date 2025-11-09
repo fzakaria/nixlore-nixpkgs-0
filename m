@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logrotate: Enable tests
-Date: Sun, 09 Nov 2025 12:55:09 +0000
-Message-ID: <458969.c3508269184@nixpkgs.nixlore.dev>
-In-Reply-To: <458969@nixpkgs.nixlore.dev>
-References: <458969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ocamlPackages.mopsa: fix propagated inputs
+Date: Sun, 09 Nov 2025 14:21:30 +0000
+Message-ID: <459022.merged.1762698090@nixpkgs.nixlore.dev>
+In-Reply-To: <459022@nixpkgs.nixlore.dev>
+References: <459022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458969#issuecomment-3508269184
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459022
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tobim Thanks for testing! The darwin.linux-builder failure should be unrelated, because this PR doesn't change the output of the build.
-
-If this PR looks good to you, you can merge it yourself as the maintainer of it using the merge bot instructions here: https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#using-the-merge-bot :)
+Merged into release-25.05 as d86e0e58222f966a5e5972674ce50b987cd63371.
