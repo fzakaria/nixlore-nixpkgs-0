@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.27.10 -> 1.27.11
-Date: Sun, 09 Nov 2025 16:58:16 +0000
-Message-ID: <459994.merged.1762707496@nixpkgs.nixlore.dev>
-In-Reply-To: <459994@nixpkgs.nixlore.dev>
-References: <459994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swiftPackages.swift: fix unguarded-availability issues
+Date: Sun, 09 Nov 2025 17:01:17 +0000
+Message-ID: <459987.r3440153315@nixpkgs.nixlore.dev>
+In-Reply-To: <459987@nixpkgs.nixlore.dev>
+References: <459987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459994
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459987#pullrequestreview-3440153315
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4eb3bed9232c2a30d26ab5a764fd84e4070357d.
+Approved.
+
+Makes sense, and I understand this doesn't meaningfully change the Linux side of things.
+
+Reviewed-by: stephank <stephank@users.noreply.github.com>
