@@ -1,55 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tslib: 1.23 -> 1.24
-Date: Sun, 09 Nov 2025 21:28:58 +0000
-Message-ID: <460163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tslib: 1.23 -> 1.24
+Date: Sun, 09 Nov 2025 21:28:59 +0000
+Message-ID: <460163.patch.fd8857715ae8@nixpkgs.nixlore.dev>
+In-Reply-To: <460163@nixpkgs.nixlore.dev>
+References: <460163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460163/commits/fd8857715ae8d0fa963b62deeb91a9bd3d1e9afb
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libts/tslib/compare/1.23...1.24
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ts/tslib/package.nix             |  9 ++-------
+ pkgs/by-name/ts/tslib/tslib-1.23-cmake4.patch | 11 -----------
+ 2 files changed, 2 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/by-name/ts/tslib/tslib-1.23-cmake4.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460163
-base-commit: 83efcb999b7347fc90cd4d5bc92c1fea3619dc37
+diff --git a/pkgs/by-name/ts/tslib/package.nix b/pkgs/by-name/ts/tslib/package.nix
+index ec21279b1272..58a3c1ff0112 100644
+--- a/pkgs/by-name/ts/tslib/package.nix
++++ b/pkgs/by-name/ts/tslib/package.nix
+@@ -8,20 +8,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tslib";
+-  version = "1.23";
++  version = "1.24";
+ 
+   src = fetchFromGitHub {
+     owner = "libts";
+     repo = "tslib";
+     tag = finalAttrs.version;
+-    hash = "sha256-2YJDADh/WCksAEIjngAdji98YGmwjpvxSBZkxAwFc7k=";
++    hash = "sha256-WrzOTZlceYnFXi5AI5vb+ZDSRoqUDk/yyCdBUWKn0sM=";
+   };
+ 
+-  patches = [
+-    # CMake 4 dropped support of versions lower than 3.5
+-    ./tslib-1.23-cmake4.patch
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
+ 
+   passthru.updateScript = nix-update-script { };
+diff --git a/pkgs/by-name/ts/tslib/tslib-1.23-cmake4.patch b/pkgs/by-name/ts/tslib/tslib-1.23-cmake4.patch
+deleted file mode 100644
+index d9f6b3ce0c5d..000000000000
+--- a/pkgs/by-name/ts/tslib/tslib-1.23-cmake4.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -8,7 +8,7 @@
+- #
+- #
+- 
+--cmake_minimum_required(VERSION 3.3)
+-+cmake_minimum_required(VERSION 3.10)
+- 
+- project(tslib LANGUAGES C)
+- 
+\ No newline at end of file
