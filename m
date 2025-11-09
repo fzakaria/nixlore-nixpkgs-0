@@ -1,47 +1,31 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evil-winrm-py: init at 1.5.0
-Date: Sun, 09 Nov 2025 09:47:36 +0000
-Message-ID: <459876.c3507851519@nixpkgs.nixlore.dev>
-In-Reply-To: <459876@nixpkgs.nixlore.dev>
-References: <459876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qusb2snes: init at 0.7.35
+Date: Sun, 09 Nov 2025 09:47:51 +0000
+Message-ID: <459992.rc2507789683@nixpkgs.nixlore.dev>
+In-Reply-To: <459992.patch.f640ab99a9d1@nixpkgs.nixlore.dev>
+References: <459992@nixpkgs.nixlore.dev> <459992.patch.f640ab99a9d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459876#issuecomment-3507851519
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459992#discussion_r2507789683
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/qu/qusb2snes/package.nix b/pkgs/by-name/qu/qusb2snes/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    "QUsb2snes.pro"
+> +    "CONFIG+=release"
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp QUsb2Snes $out/bin/
+> +  '';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+there's so much more they provide:
+- desktop entry + icon: https://github.com/Skarsnik/QUsb2snes/blob/a7434fd0d945227928225e86663011c26403e713/sqpackager_unix_installer.sh#L115-L117
+- manpage: https://github.com/Skarsnik/QUsb2snes/blob/a7434fd0d945227928225e86663011c26403e713/sqpackager_unix_installer.sh#L124-L125 (don't `gzip` it, do `installManPage --name QUsb2Snes.1 QUsb2Snes.manpage.1`[^1], `fixupPhase` takes care of compressing manpages)
 
-Command: `nixpkgs-review pr 459876`
-Commit: [`abc22aef5e6016717a69a0c016065c6f877f303e`](https://github.com/NixOS/nixpkgs/commit/abc22aef5e6016717a69a0c016065c6f877f303e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abc22aef5e6016717a69a0c016065c6f877f303e..pull/459876/head))
-Merge: [`f742cfc4b1ce370f87e7d45aa3117142e673ea61`](https://github.com/NixOS/nixpkgs/commit/f742cfc4b1ce370f87e7d45aa3117142e673ea61)
-
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/19206648335
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- evil-winrm-py
-- evil-winrm-py.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- evil-winrm-py
-- evil-winrm-py.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+[^1]: https://nixos.org/manual/nixpkgs/unstable/#installshellfiles-installmanpage
