@@ -1,38 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "coolGi69" <coolGi69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.httpx-sse: tests depend on starlette
-Date: Sun, 09 Nov 2025 03:56:35 +0000
-Message-ID: <459958.patch.c55fb54628a8@nixpkgs.nixlore.dev>
-In-Reply-To: <459958@nixpkgs.nixlore.dev>
-References: <459958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
+Date: Sun, 09 Nov 2025 04:06:24 +0000
+Message-ID: <459868.rc2507592339@nixpkgs.nixlore.dev>
+In-Reply-To: <459868.patch.f26157ad48fc@nixpkgs.nixlore.dev>
+References: <459868@nixpkgs.nixlore.dev> <459868.patch.f26157ad48fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459958/commits/c55fb54628a8a300b99af2e6a7ba79aee3c89c85
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#discussion_r2507592339
+X-GitHub-Login: coolGi69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/httpx-sse/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/ba/baballonia/package.nix b/pkgs/by-name/ba/baballonia/package.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +  };
+> +
+> +  dotnetSdk = dotnet.sdk;
+> +  nugetDeps = ./deps.json;
+> +  dotnetRuntime = dotnet.runtime;
+> +  projectFile = "src/Baballonia.Desktop/Baballonia.Desktop.csproj";
+> +
+> +  runtimeDeps = baballoniaPrograms;
 
-diff --git a/pkgs/development/python-modules/httpx-sse/default.nix b/pkgs/development/python-modules/httpx-sse/default.nix
-index af17e3a88124..1e12ec115c3e 100644
---- a/pkgs/development/python-modules/httpx-sse/default.nix
-+++ b/pkgs/development/python-modules/httpx-sse/default.nix
-@@ -9,6 +9,7 @@
-   setuptools-scm,
-   setuptools,
-   sse-starlette,
-+  starlette,
- }:
- 
- buildPythonPackage rec {
-@@ -37,6 +38,7 @@ buildPythonPackage rec {
-     pytest-cov-stub
-     pytestCheckHook
-     sse-starlette
-+    starlette
-   ];
- 
-   meta = with lib; {
+Currently testing locally, and this doesn't seem to be necessary. (Though, someone else should probably test this as well incase I made a mistake)\
+So the `baballoniaPrograms` var could just be put into the build inputs.
