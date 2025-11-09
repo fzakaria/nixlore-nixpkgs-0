@@ -1,27 +1,17 @@
 From: "coolGi69" <coolGi69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
-Date: Sun, 09 Nov 2025 04:25:24 +0000
-Message-ID: <459868.rc2507597231@nixpkgs.nixlore.dev>
-In-Reply-To: <459868.patch.f26157ad48fc@nixpkgs.nixlore.dev>
-References: <459868@nixpkgs.nixlore.dev> <459868.patch.f26157ad48fc@nixpkgs.nixlore.dev>
+Date: Sun, 09 Nov 2025 04:28:36 +0000
+Message-ID: <459868.r3439386735@nixpkgs.nixlore.dev>
+In-Reply-To: <459868@nixpkgs.nixlore.dev>
+References: <459868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#discussion_r2507597231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#pullrequestreview-3439386735
 X-GitHub-Login: coolGi69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/baballonia/package.nix b/pkgs/by-name/ba/baballonia/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +
-> +  makeWrapperArgs = [
-> +    "--chdir"
-> +    "${placeholder "out"}/lib/baballonia"
-> +  ];
-> +
-> +  postUnpack = ''
-> +    cp ${internal} $sourceRoot/src/Baballonia.Desktop/_internal.zip
+Changes requested.
 
-Could be changed to `ln -s`.
+Did a bit more of an in-depth review on this to remove some unneeded stuff from the package. Sry for missing these on the `nixpkgs-xr` review 😅
