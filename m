@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: fix compile errors with externalPlugins
-Date: Sun, 09 Nov 2025 02:09:42 +0000
-Message-ID: <459763.merged.1762654182@nixpkgs.nixlore.dev>
-In-Reply-To: <459763@nixpkgs.nixlore.dev>
-References: <459763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] biblioteca: 1.6 -> 1.7
+Date: Sun, 09 Nov 2025 02:13:36 +0000
+Message-ID: <459942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459763
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459942
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ad09e40430c77c4764f67b83f014064b7a0ee68.
+Bot-based backport to `release-25.05`, triggered by a label in #456102.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459942
+base-commit: c80553beb9b731d242fa370a18733b4a3fd18a25
