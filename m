@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zensical: init at 0.0.15
-Date: Sun, 09 Nov 2025 19:00:59 +0000
-Message-ID: <460052.r3440253724@nixpkgs.nixlore.dev>
-In-Reply-To: <460052@nixpkgs.nixlore.dev>
-References: <460052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odamex: 0.9.5 -> 11.1.1; add eljamm to maintainers
+Date: Sun, 09 Nov 2025 19:04:42 +0000
+Message-ID: <459626.c3508687167@nixpkgs.nixlore.dev>
+In-Reply-To: <459626@nixpkgs.nixlore.dev>
+References: <459626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460052#pullrequestreview-3440253724
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459626#issuecomment-3508687167
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and i'm finally done
+> The issue with some of the buttons in that gui being non-functional was an upstream bug that has since been fixed, the should be in the next release.
+
+Yes, the patch includes those changes and it works correctly with the patch applied.
