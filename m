@@ -1,61 +1,48 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "Nicky Mouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yt-dlp: fix impersonation with curl-cffi
-Date: Sun, 09 Nov 2025 15:17:32 +0000
-Message-ID: <460076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yt-dlp: fix impersonation with curl-cffi
+Date: Sun, 09 Nov 2025 15:17:33 +0000
+Message-ID: <460076.patch.70e05cb799e9@nixpkgs.nixlore.dev>
+In-Reply-To: <460076@nixpkgs.nixlore.dev>
+References: <460076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460076/commits/70e05cb799e96e86c741e7496ec17b6b9c6b066e
 X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Impersonation with yt-dlp is broken again. The reason is that Nixpkgs uses a beta version of curl-cffi (https://github.com/NixOS/nixpkgs/pull/454616) that is not supported by yt-dlp (https://github.com/yt-dlp/yt-dlp/pull/14955).
-
-The easiest fix seems to be to patch yt-dlp to allow the beta release, similar to this patch: https://github.com/NixOS/nixpkgs/pull/370324
-
-This is a Nixpkgs-specific issue, a normal build would respect the `pyproject.toml` file of yt-dlp (which points to a non-beta release of curl-cffi).
-
-As this issue is popping up regularly in Nixpkgs, I'm also proposing to add a test that checks if yt-dlp is built with an unsupported library.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/yt/yt-dlp/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460076
-base-commit: 646010d9cbd58497d95b59d3ecc76c271b316948
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index a54f623a3b51..d2a373f2ac08 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -32,6 +32,10 @@ python3Packages.buildPythonApplication rec {
+   postPatch = ''
+     substituteInPlace yt_dlp/version.py \
+       --replace-fail "UPDATE_HINT = None" 'UPDATE_HINT = "Nixpkgs/NixOS likely already contain an updated version.\n       To get it run nix-channel --update or nix flake update in your config directory."'
++    # Until yt-dlp supports curl-cffi 0.14.x, this patch is needed:
++    substituteInPlace yt_dlp/networking/_curlcffi.py \
++      --replace-fail "if curl_cffi_version != (0, 5, 10) and not (0, 10) <= curl_cffi_version < (0, 14)" \
++      "if curl_cffi_version != (0, 5, 10) and not (0, 10) <= curl_cffi_version"
+   '';
+ 
+   build-system = with python3Packages; [ hatchling ];
+@@ -98,6 +102,14 @@ python3Packages.buildPythonApplication rec {
+   doCheck = false;
+ 
+   postInstall = ''
++    # Check for "unsupported" string in yt-dlp -v output.
++    output=$($out/bin/yt-dlp -v 2>&1 || true)
++    if echo $output | grep -q "unsupported"; then
++      echo "ERROR: Found \"unsupported\" string in yt-dlp -v output."
++      exit 1
++    fi
++  ''
++  + ''
+     installManPage yt-dlp.1
+ 
+     installShellCompletion \
