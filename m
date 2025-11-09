@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flurie" <alex@flurie.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] solvespace: 3.1 -> 3.2
-Date: Sun, 09 Nov 2025 07:54:51 +0000
-Message-ID: <459995.patch.f3443782eae9@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] SDL_audiolib: unbundle fmt to fix build on darwin
+Date: Sun, 09 Nov 2025 07:54:52 +0000
+Message-ID: <459995.patch.1478dc2ae23d@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/f3443782eae965d291c5a330ac9c859776d75d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/1478dc2ae23d5aedcd98138b8e54b818257e715d
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/solvespace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sd/SDL_audiolib/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/so/solvespace/package.nix b/pkgs/by-name/so/solvespace/package.nix
-index 92b397f8d071..589da2f5d793 100644
---- a/pkgs/by-name/so/solvespace/package.nix
-+++ b/pkgs/by-name/so/solvespace/package.nix
-@@ -32,13 +32,13 @@
+diff --git a/pkgs/by-name/sd/SDL_audiolib/package.nix b/pkgs/by-name/sd/SDL_audiolib/package.nix
+index 6ee67a1faeec..22f782e32fc9 100644
+--- a/pkgs/by-name/sd/SDL_audiolib/package.nix
++++ b/pkgs/by-name/sd/SDL_audiolib/package.nix
+@@ -6,6 +6,7 @@
+   pkg-config,
+   stdenv,
+   flac,
++  fmt,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "solvespace";
--  version = "3.1";
-+  version = "3.2";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,10 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     SDL2
+     flac
++    fmt
+   ];
  
-   src = fetchFromGitHub {
-     owner = "solvespace";
-     repo = "solvespace";
-     rev = "v${version}";
--    hash = "sha256-sSDht8pBrOG1YpsWfC/CLTTWh2cI5pn2PXGH900Z0yA=";
-+    hash = "sha256-+ZSAC7wDOaN51RjbSAqaQOp10JzxSME3g0ln4VdkwcA=";
-     fetchSubmodules = true;
-   };
+   strictDeps = true;
  
++  postPatch = ''
++    # Remove the bundled fmt directory
++    rm -rf 3rdparty/fmt
++
++    # Patch CMakeLists.txt to replace bundled fmt with provided library
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'add_bundled_fmtlib()' 'find_package(fmt REQUIRED)'
++  '';
++
+   cmakeFlags = [
+     (lib.cmakeBool "USE_DEC_ADLMIDI" false)
+     (lib.cmakeBool "USE_DEC_BASSMIDI" false)
