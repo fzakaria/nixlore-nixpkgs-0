@@ -1,52 +1,45 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] weblate: 5.14 -> 5.14.3
-Date: Sun, 09 Nov 2025 07:54:32 +0000
-Message-ID: <459995.patch.3137ea162853@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] erlang_26: 26.2.5.15 -> 26.2.5.16
+Date: Sun, 09 Nov 2025 07:54:33 +0000
+Message-ID: <459995.patch.218616362989@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/3137ea162853059f50baa75a8e1994fe6473f885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/21861636298936d3c72b913c7a2cbc12910a5f37
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/WeblateOrg/weblate/compare/weblate-5.14...weblate-5.14.3
-
-Changelog:
-https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.14.3
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-26.2.5.16
 ---
- pkgs/by-name/we/weblate/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/erlang/26.nix              | 4 ++--
+ pkgs/development/interpreters/erlang/generic-builder.nix | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-index 8a34ea867162..10f23f721c9b 100644
---- a/pkgs/by-name/we/weblate/package.nix
-+++ b/pkgs/by-name/we/weblate/package.nix
-@@ -22,7 +22,7 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "weblate";
--  version = "5.14";
-+  version = "5.14.3";
+diff --git a/pkgs/development/interpreters/erlang/26.nix b/pkgs/development/interpreters/erlang/26.nix
+index c5b66de84d69..dca49d4fba01 100644
+--- a/pkgs/development/interpreters/erlang/26.nix
++++ b/pkgs/development/interpreters/erlang/26.nix
+@@ -1,6 +1,6 @@
+ genericBuilder:
  
-   pyproject = true;
- 
-@@ -35,7 +35,7 @@ python.pkgs.buildPythonApplication rec {
-     owner = "WeblateOrg";
-     repo = "weblate";
-     tag = "weblate-${version}";
--    hash = "sha256-XIaVM9bsgv6qJ1Q/6wzfO7D04WsUEkxNnJlyLd5+bY4=";
-+    hash = "sha256-DwoJ24yGLJt+bItN/9SW0ruf+Lz3A9JxvD4QjlKaqzw=";
-   };
- 
-   build-system = with python.pkgs; [ setuptools ];
-@@ -176,5 +176,6 @@ python.pkgs.buildPythonApplication rec {
-     ];
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ erictapen ];
-+    mainProgram = "weblate";
-   };
+ genericBuilder {
+-  version = "26.2.5.15";
+-  hash = "sha256-D2JfB7D9mhbmYvJfjSMbcdNrlYNWa/BfqAeqsbjTZlE=";
++  version = "26.2.5.16";
++  hash = "sha256-3WxURI1o/CqN0KK+voUMk6al2mtsrqoniBJpDxKpxPo=";
  }
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index 4b38d0d1ed20..1ab41c655cad 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -164,6 +164,7 @@ stdenv.mkDerivation {
+     homepage = "https://www.erlang.org/";
+     downloadPage = "https://www.erlang.org/download.html";
+     description = "Programming language used for massively scalable soft real-time systems";
++    changelog = "https://github.com/erlang/otp/releases/tag/OTP-${version}";
+ 
+     longDescription = ''
+       Erlang is a programming language used to build massively scalable
