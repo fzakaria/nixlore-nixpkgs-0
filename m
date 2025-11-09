@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.9.44 -> 1.10.0
-Date: Sun, 09 Nov 2025 09:11:08 +0000
-Message-ID: <459762.c3507791327@nixpkgs.nixlore.dev>
-In-Reply-To: <459762@nixpkgs.nixlore.dev>
-References: <459762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qusb2snes: init at 0.7.35
+Date: Sun, 09 Nov 2025 09:12:50 +0000
+Message-ID: <459992.rc2507755665@nixpkgs.nixlore.dev>
+In-Reply-To: <459992.patch.ff10f40d935f@nixpkgs.nixlore.dev>
+References: <459992@nixpkgs.nixlore.dev> <459992.patch.ff10f40d935f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459762#issuecomment-3507791327
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459992#discussion_r2507755665
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1191,6 +1191,12 @@
+> [...]
+>      name = "Alexandre Esteves";
+>    };
+> +  alexland7219 = {
+> +    email = "alexland7219@gmail.com";
+> +    github = "alexland7219";
+> +    githubId = 58669111;
+> +    name = "Alexandre Ros";
+> +  };
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2634
+the maintainer commit must precede the new content
