@@ -1,24 +1,58 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaup: fix broken darwin build
-Date: Sun, 09 Nov 2025 15:33:46 +0000
-Message-ID: <460081.r3440094341@nixpkgs.nixlore.dev>
-In-Reply-To: <460081@nixpkgs.nixlore.dev>
-References: <460081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prefetch-npm-deps: add support for `npm-shrinkwrap.json`
+Date: Sun, 09 Nov 2025 15:34:18 +0000
+Message-ID: <460084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460081#pullrequestreview-3440094341
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460084
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull Request Overview
+## Things done
 
-This PR fixes the build failure of the `yaup` package on macOS by addressing linker flag incompatibility. The GNU linker flag `--export-dynamic` is replaced with the macOS equivalent `-export_dynamic` during the patch phase, allowing the package to build successfully on Darwin platforms.
+Fixes: https://github.com/NixOS/nixpkgs/pull/443832#issuecomment-3508429256
 
-- Adds a `postPatch` phase to substitute the GNU linker flag with the macOS-compatible equivalent
-- Removes the `broken = stdenv.hostPlatform.isDarwin` flag since the package now builds on macOS
+Tested that I was able to reproduce the issue by setting `npmDepsHash` to an empty string in `pkgs/by-name/ar/ares-cli/package.nix` on `staging-next`; with this change I can confirm it's able to generate the correct hash.
+Not sure if `staging-next` is the correct branch, it looks like it does not generate much rebuilds.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460084
+base-commit: c754645394cbe8ffbe93b5761e05a0b6edbb155f
