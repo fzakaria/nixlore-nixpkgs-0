@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dl-librescore: 0.35.32 -> 0.35.34
-Date: Sun, 09 Nov 2025 09:06:58 +0000
-Message-ID: <460005.patch.655f2de67392@nixpkgs.nixlore.dev>
-In-Reply-To: <460005@nixpkgs.nixlore.dev>
-References: <460005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv: 1.9.44 -> 1.10.0
+Date: Sun, 09 Nov 2025 09:07:53 +0000
+Message-ID: <459762.r3439580080@nixpkgs.nixlore.dev>
+In-Reply-To: <459762@nixpkgs.nixlore.dev>
+References: <459762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460005/commits/655f2de67392f0e38bcbd2c5b47db6bf0f882ed6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459762#pullrequestreview-3439580080
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dl/dl-librescore/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dl/dl-librescore/package.nix b/pkgs/by-name/dl/dl-librescore/package.nix
-index 1e8eec2e44a2..a4c46207bc54 100644
---- a/pkgs/by-name/dl/dl-librescore/package.nix
-+++ b/pkgs/by-name/dl/dl-librescore/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "dl-librescore";
--  version = "0.35.32";
-+  version = "0.35.34";
- 
-   src = fetchFromGitHub {
-     owner = "LibreScore";
-     repo = "dl-librescore";
-     rev = "v${version}";
--    hash = "sha256-qFAJlcyvH0lShaZKIAJkXqrY0DRaUvr8V9Ipch1A3kw=";
-+    hash = "sha256-IuHX4wFhilSK09WWNopHtkAfd9Mm2oo5M2m4KcRkCBE=";
-   };
- 
--  npmDepsHash = "sha256-JLB/+arhAzRj49m4kDCasDXEhVIBygSZ9kHI2npJf3s=";
-+  npmDepsHash = "sha256-DCjN9x6sjw66UIATxhRclJpz6v/1ZVUiGqlbZUDMpBY=";
- 
-   patches = [
-     # https://github.com/LibreScore/dl-librescore/pull/144
+#### Review per https://github.com/NixOS/nixpkgs/tree/ae814fd3904b621d8ab97418f1d0f2eb0d3716f4/pkgs#package-updates
+
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `x86_64-linux`
+- [x] executables tested on `x86_64-linux`
+- [x] any change of upstream are verified (*none*)
+- [x] the motives for any special packaging choices are documented (*none*)
+- [ ] all depending packages build (*already done by @r-ryantm, see above*)
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed (*none*)
+- [x] patches that are remotely available are fetched rather than vendored (*none*)
+
+More, built/tested after cherry-picking the commit onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/ae814fd3904b621d8ab97418f1d0f2eb0d3716f4):
+
+- [x] license still matches upstream
+- [x] `head -c 9999999999 /dev/urandom | pv > /dev/zero` works, looks nice as expected
+- [x] `head -c 9999999999 /dev/urandom | pv -cN 1 | tr -d a-z | tr -d A-Z | pv -cN 2 > /dev/zero` works, looks nice as expected
+
+##### Comments
+
+I inspected the packages that @r-ryantm reported as build failures:
+
+*   `heptabase` also fails on [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/ae814fd3904b621d8ab97418f1d0f2eb0d3716f4).
+*   All those `*swh*` packages also fail on [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/ae814fd3904b621d8ab97418f1d0f2eb0d3716f4), due to failing `python3.1{2,3}-swh-core-4.5.2`.
+*   `krunker` builds on [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/ae814fd3904b621d8ab97418f1d0f2eb0d3716f4), but it builds also after cherry-picking this pull request's commit, so that reported failure shouldn't be a problem.
+
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
