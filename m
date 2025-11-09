@@ -1,82 +1,40 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.redshift-connector: cleanup
-Date: Sun, 09 Nov 2025 07:54:13 +0000
-Message-ID: <459995.patch.88e4f87dbd5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.plugwise: 1.8.3 -> 1.9.0
+Date: Sun, 09 Nov 2025 07:54:14 +0000
+Message-ID: <459995.patch.ffe7af76eb61@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/88e4f87dbd5b0789000af0c0d310f8e8d39e4f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/ffe7af76eb61e0fc187b00f323bfa5f3cecec7ee
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../redshift-connector/default.nix            | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/plugwise/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/redshift-connector/default.nix b/pkgs/development/python-modules/redshift-connector/default.nix
-index 46aa57ca12da..63621cb51e97 100644
---- a/pkgs/development/python-modules/redshift-connector/default.nix
-+++ b/pkgs/development/python-modules/redshift-connector/default.nix
-@@ -1,25 +1,30 @@
- {
--  beautifulsoup4,
--  boto3,
-+  lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  lib,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  beautifulsoup4,
-+  boto3,
-+  botocore,
-   lxml,
-   packaging,
--  pytest-mock,
--  pytestCheckHook,
--  pythonOlder,
-   pytz,
-   requests,
-   scramp,
-+
-+  # test
-+  pytest-mock,
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index f12df2f1e998..39a7af210c85 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "redshift-connector";
-   version = "2.1.8";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.6";
-+  pyproject = true;
+   pname = "plugwise";
+-  version = "1.8.3";
++  version = "1.9.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "aws";
-@@ -33,7 +38,9 @@ buildPythonPackage rec {
-     substituteInPlace setup.cfg --replace 'addopts =' 'no-opts ='
-   '';
+   disabled = pythonOlder "3.12";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "plugwise";
+     repo = "python-plugwise";
+     tag = "v${version}";
+-    hash = "sha256-E5SJhhvT6KdkMvGo1mxrsSVRixdMjCl0ED/A6ozqn9o=";
++    hash = "sha256-OKbzN4IWrXCrn0qUd7hL6Oh2dvO9udxymo7pZXPmqA4=";
+   };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     beautifulsoup4
-     boto3
-     lxml
-@@ -43,6 +50,8 @@ buildPythonPackage rec {
-     scramp
-   ];
- 
-+  pythonRelaxDeps = [ "lxml" ];
-+
-   nativeCheckInputs = [
-     pytest-mock
-     pytestCheckHook
+   postPatch = ''
