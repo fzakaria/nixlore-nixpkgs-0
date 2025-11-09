@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] restic: 0.18.0 -> 0.18.1
-Date: Sun, 09 Nov 2025 18:27:07 +0000
-Message-ID: <454463.c3508660305@nixpkgs.nixlore.dev>
-In-Reply-To: <454463@nixpkgs.nixlore.dev>
-References: <454463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restinio: 0.7.7 -> 0.7.8
+Date: Sun, 09 Nov 2025 19:13:07 +0000
+Message-ID: <454203.c3508701905@nixpkgs.nixlore.dev>
+In-Reply-To: <454203@nixpkgs.nixlore.dev>
+References: <454203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454463#issuecomment-3508660305
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454203#issuecomment-3508701905
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda could merge this backport, as you also merged the master PR?
+jami was fixed in https://github.com/NixOS/nixpkgs/pull/455178.
