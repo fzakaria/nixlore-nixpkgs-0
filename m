@@ -1,31 +1,41 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vmas: init at 1.5.2
-Date: Sun, 09 Nov 2025 15:39:39 +0000
-Message-ID: <460080.rc2508126875@nixpkgs.nixlore.dev>
-In-Reply-To: <460080.patch.58cf99cf02fe@nixpkgs.nixlore.dev>
-References: <460080@nixpkgs.nixlore.dev> <460080.patch.58cf99cf02fe@nixpkgs.nixlore.dev>
+Subject: Add better `lib.dirOf`
+Date: Sun, 09 Nov 2025 15:40:48 +0000
+Message-ID: <460086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460080#discussion_r2508126875
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460086
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vmas/default.nix b/pkgs/development/python-modules/vmas/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  ++ optional-dependencies.gymnasium;
-> +
-> +  pythonImportsCheck = [ "vmas" ];
-> +
-> +  meta = {
-> +    description = "A vectorized differentiable simulator designed for efficient Multi-Agent Reinforcement Learning benchmarking";
-> +    homepage = "https://github.com/proroklab/VectorizedMultiAgentSimulator";
-> +    license = lib.licenses.mit;
+The built-in `dirOf` _on strings_ does not normalize, and we can't change builtins.
+We *can* improve things in `lib`; add a better implementation in `lib`.
 
-wrong, they don't use MIT, it's..
+Built-in:
+```
+nix-repl> dirOf "foo//bar/baz/"     
+"foo//bar/baz"
+```
 
-:flushed::dark_sunglasses::pinching_hand:
+Proposed:
+```
+nix-repl> dirOf "foo//bar//baz/"     
+"foo/bar"
+```
 
-they somehow combined "all rights reserved" and GPL :moyai:
+i.e. perform some limited normalization, leaving `..` as is, and performing no symlink resolution (which is too often ambiguous)
+
+Unfortunately, the ideal kind of normalization isn't specified anywhere, but it is sufficiently constrained by our requirements
+- Preserve `.`? No, because `.` does not add anything semantically, so removing it from the end does not produce the parent directory.
+- Preserve `..`? Yes, because the meaning of `..` depends on the presence of certain symlinks. String-typed paths are not tied to any specific file system and may well refer to a remote NixOS host, for instance. So we can't do any I/O.
+- Preserve `//`? No. Completely redundant, except in other path-like DSLs like URIs or tooling specific location strings which we can't reasonably support.
+- Preserve trailing slashes? No, because Nix generally doesn't do that, and `dirOf "a/" == "a"` would be unexpected. This makes direct calls to `dirOf` unsuitable for base directory resolution, but that was already the case.
+
+
+Related
+- https://github.com/NixOS/nix/issues/14513
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460086
