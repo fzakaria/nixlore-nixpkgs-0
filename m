@@ -1,61 +1,45 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] robodoc: add maintainer iedame
-Date: Sun, 09 Nov 2025 07:53:48 +0000
-Message-ID: <459995.patch.d7c400085f36@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] rumdl: 0.0.166 -> 0.0.169
+Date: Sun, 09 Nov 2025 07:53:49 +0000
+Message-ID: <459995.patch.a783a81473a7@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/d7c400085f3656d078c4e16a15322904b030daa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/a783a81473a7657c76410ad9f99f3ea2b4ed2fce
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/robodoc/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Diff: https://github.com/rvben/rumdl/compare/v0.0.166...v0.0.169
 
-diff --git a/pkgs/by-name/ro/robodoc/package.nix b/pkgs/by-name/ro/robodoc/package.nix
-index bfb50edaaf68..69e6ddcc7deb 100644
---- a/pkgs/by-name/ro/robodoc/package.nix
-+++ b/pkgs/by-name/ro/robodoc/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
+Changelog: https://github.com/rvben/rumdl/blob/v0.0.169/CHANGELOG.md
+---
+ pkgs/by-name/ru/rumdl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index b920521248a0..b056bef021d4 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rumdl";
+-  version = "0.0.166";
++  version = "0.0.169";
+ 
    src = fetchFromGitHub {
-     owner = "gumpu";
-     repo = "ROBODoc";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-l3prSdaGhOvXmZfCPbsZJNocO7y20zJjLQpajRTJOqE=";
+     owner = "rvben";
+     repo = "rumdl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-I63/GJa0bqJY2BHDmjcNDKSiglCygvpN4XBp/kQ6mEg=";
++    hash = "sha256-1ly0bAA8NGGqdF6U/BYGvr+aR6OU0ArbK7A0vAMdtlQ=";
    };
  
-@@ -27,14 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
+-  cargoHash = "sha256-Uh28HFWQhbJtYpKjUI0TuM0NRLpWnu+zQvt3gkGqKyU=";
++  cargoHash = "sha256-qnNm69SM3pt0LAIOvu0xhnTFft+SCD2LmY3hNoturmo=";
  
-   postConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace Docs/makefile.am \
--      --replace 'man1_MANS = robodoc.1 robohdrs.1' 'man1_MANS ='
-+      --replace-fail 'man1_MANS = robodoc.1 robohdrs.1' 'man1_MANS ='
-   '';
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   hardeningDisable = [ "format" ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/gumpu/ROBODoc";
-     description = "Documentation Extraction Tool";
-     longDescription = ''
-@@ -56,8 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
-       Shell Scripts, Assembler, COBOL, Occam, Postscript, Forth, Tcl/Tk, C++,
-       Java -- basically any program in which you can use remarks/comments.
-     '';
--    license = with licenses; gpl3Plus;
--    maintainers = [ ];
--    platforms = platforms.all;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ iedame ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "robodoc";
-   };
- })
+   cargoBuildFlags = [
+     "--bin=rumdl"
