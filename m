@@ -1,31 +1,32 @@
-From: "Emil Fresk" <emil.fresk@gmail.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kicad: add korken89 as maintainer
-Date: Sun, 09 Nov 2025 08:54:25 +0000
-Message-ID: <460004.patch.f778de526e17@nixpkgs.nixlore.dev>
-In-Reply-To: <460004@nixpkgs.nixlore.dev>
-References: <460004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 13.6.0 -> 14.0.0
+Date: Sun, 09 Nov 2025 08:58:38 +0000
+Message-ID: <459924.r3439556878@nixpkgs.nixlore.dev>
+In-Reply-To: <459924@nixpkgs.nixlore.dev>
+References: <459924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460004/commits/f778de526e170a861d68d89745c3b53dc6a7c12d
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459924#pullrequestreview-3439556878
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/kicad/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-index 1c267d792f2c..534bbbacae86 100644
---- a/pkgs/applications/science/electronics/kicad/default.nix
-+++ b/pkgs/applications/science/electronics/kicad/default.nix
-@@ -326,7 +326,7 @@ stdenv.mkDerivation rec {
-       The Programs handle Schematic Capture, and PCB Layout with Gerber output.
-     '';
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ korken89 ];
-     platforms = lib.platforms.all;
-     broken = stdenv.hostPlatform.isDarwin;
-     mainProgram = "kicad";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459924`
+Commit: `9127923bde3691c7515cdc456ec1266f5d988f9c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- technitium-dns-server
+- technitium-dns-server-library
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
