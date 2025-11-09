@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aljazerzen" <aljazerzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] blender: 4.5.3 -> 4.5.4, use release config
-Date: Sun, 09 Nov 2025 16:20:59 +0000
-Message-ID: <459773.c3508495787@nixpkgs.nixlore.dev>
-In-Reply-To: <459773@nixpkgs.nixlore.dev>
-References: <459773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zensical: init at 0.0.15
+Date: Sun, 09 Nov 2025 16:22:51 +0000
+Message-ID: <460052.c3508497010@nixpkgs.nixlore.dev>
+In-Reply-To: <460052@nixpkgs.nixlore.dev>
+References: <460052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459773#issuecomment-3508495787
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460052#issuecomment-3508497010
+X-GitHub-Login: aljazerzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amarshall wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: amarshall is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: amarshall is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Done and done
