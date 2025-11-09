@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iplookup-gtk: 0.4.1 -> 0.4.2
-Date: Sun, 09 Nov 2025 10:16:13 +0000
-Message-ID: <460014.patch.36c628e005bd@nixpkgs.nixlore.dev>
-In-Reply-To: <460014@nixpkgs.nixlore.dev>
-References: <460014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlsplitter: init at 0.2.0
+Date: Sun, 09 Nov 2025 10:18:44 +0000
+Message-ID: <459971.rc2507829721@nixpkgs.nixlore.dev>
+In-Reply-To: <459971.patch.845bb0154c4a@nixpkgs.nixlore.dev>
+References: <459971@nixpkgs.nixlore.dev> <459971.patch.845bb0154c4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460014/commits/36c628e005bd911d8eaffb24228201348957a62d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#discussion_r2507829721
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/iplookup-gtk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/zl/zlsplitter/package.nix b/pkgs/by-name/zl/zlsplitter/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  # LTO needs special setup on Linux
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
+> +  '';
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeFeature "KFR_ARCHS" (if clangStdenv.isAarch64 then "neon64" else "sse2;avx;avx2"))
 
-diff --git a/pkgs/by-name/ip/iplookup-gtk/package.nix b/pkgs/by-name/ip/iplookup-gtk/package.nix
-index 7721f83bcab7..e9f24c7b3e4d 100644
---- a/pkgs/by-name/ip/iplookup-gtk/package.nix
-+++ b/pkgs/by-name/ip/iplookup-gtk/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "iplookup-gtk";
--  version = "0.4.1";
-+  version = "0.4.2";
-   pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "Bytezz";
-     repo = "IPLookup-gtk";
-     tag = "v${version}";
--    hash = "sha256-WXLT7ThuD4/alb44mkGNLJjZPiWgNmSUqsRiO+cjdPk=";
-+    hash = "sha256-9v4v8LWTGHtQKtiJPZSDJyHMujnwRv7cyRtmdMDnyFo=";
-   };
- 
-   nativeBuildInputs = [
+Use `stdenv.targetPlatform.avxSupport` and co. to check for enabled CPU features instead of hardcoding the defaults
