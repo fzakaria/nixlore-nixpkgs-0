@@ -1,17 +1,19 @@
-From: "anttiharju" <anttiharju@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] relcheck: init at 1.8.12
-Date: Sun, 09 Nov 2025 13:49:43 +0000
-Message-ID: <460047.c3508341824@nixpkgs.nixlore.dev>
-In-Reply-To: <460047@nixpkgs.nixlore.dev>
-References: <460047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygerber: skip failing test on darwin
+Date: Sun, 09 Nov 2025 13:59:39 +0000
+Message-ID: <460043.r3440047636@nixpkgs.nixlore.dev>
+In-Reply-To: <460043@nixpkgs.nixlore.dev>
+References: <460043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460047#issuecomment-3508341824
-X-GitHub-Login: anttiharju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460043#pullrequestreview-3440047636
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean I think there's potential for this tool to be useful for a lot of people, but current user base is indeed 5 or so people
+Approved.
 
-hard to assess whether this fits the definition. Will err on the side of caution
+I don't like coupling the `pythonOlder` change, but it LGTM.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
