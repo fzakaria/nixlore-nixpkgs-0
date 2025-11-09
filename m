@@ -1,39 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.pylacus: remove disabled
-Date: Sun, 09 Nov 2025 03:29:54 +0000
-Message-ID: <459953.patch.1a4852787b7a@nixpkgs.nixlore.dev>
-In-Reply-To: <459953@nixpkgs.nixlore.dev>
-References: <459953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] radian: 0.6.13 -> 0.6.15
+Date: Sun, 09 Nov 2025 03:30:22 +0000
+Message-ID: <459936.c3507481269@nixpkgs.nixlore.dev>
+In-Reply-To: <459936@nixpkgs.nixlore.dev>
+References: <459936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459953/commits/1a4852787b7ab2c5abd61bebf2e5017b01725762
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459936#issuecomment-3507481269
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylacus/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pylacus/default.nix b/pkgs/development/python-modules/pylacus/default.nix
-index 51384b2aa280..5d1d564584d7 100644
---- a/pkgs/development/python-modules/pylacus/default.nix
-+++ b/pkgs/development/python-modules/pylacus/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   poetry-core,
--  pythonOlder,
-   requests,
- }:
- 
-@@ -12,8 +11,6 @@ buildPythonPackage rec {
-   version = "1.19.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "ail-project";
-     repo = "PyLacus";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459936`
+Commit: `67d29bde9136a28d52eefb195a9622e60e47f286`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.radian
+- python312Packages.radian.dist
+- python313Packages.radian
+- python313Packages.radian.dist
+- vscode-extensions.reditorsupport.r
