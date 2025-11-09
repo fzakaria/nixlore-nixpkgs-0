@@ -1,27 +1,15 @@
-From: "anttiharju" <anttiharju@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] relcheck: init at 1.8.12
-Date: Sun, 09 Nov 2025 13:33:17 +0000
-Message-ID: <460047.c3508323921@nixpkgs.nixlore.dev>
-In-Reply-To: <460047@nixpkgs.nixlore.dev>
-References: <460047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pueblo: 0.0.11 -> 0.0.12
+Date: Sun, 09 Nov 2025 13:38:45 +0000
+Message-ID: <460050.merged.1762695525@nixpkgs.nixlore.dev>
+In-Reply-To: <460050@nixpkgs.nixlore.dev>
+References: <460050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460047#issuecomment-3508323921
-X-GitHub-Login: anttiharju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460050
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 460047`
-Commit: `2f28d834e97441b2b9de17271a7f68ee6c90d935`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- relcheck
+Merged into master as 2ae4ee655c7a870a24ee16d8e82a6e495c5a818b.
