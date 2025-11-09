@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mori Zen" <92977828+71zenith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] git-town: 22.1.0 -> 22.2.0
-Date: Sun, 09 Nov 2025 07:53:50 +0000
-Message-ID: <459995.patch.5c56e48ae020@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] spotify-player: 0.21.0 -> 0.21.1
+Date: Sun, 09 Nov 2025 07:53:51 +0000
+Message-ID: <459995.patch.1245c5754e1a@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/5c56e48ae020c108c3248ac6eb47d5ac1cac0531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/1245c5754e1a689fbf0c0372b6ff803990c1df30
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/git-town/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sp/spotify-player/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-town/package.nix b/pkgs/by-name/gi/git-town/package.nix
-index 5270a47e3e06..8386749c2f30 100644
---- a/pkgs/by-name/gi/git-town/package.nix
-+++ b/pkgs/by-name/gi/git-town/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/sp/spotify-player/package.nix b/pkgs/by-name/sp/spotify-player/package.nix
+index 62cbb42c21d0..e2c14b916ae9 100644
+--- a/pkgs/by-name/sp/spotify-player/package.nix
++++ b/pkgs/by-name/sp/spotify-player/package.nix
+@@ -50,24 +50,16 @@ assert lib.assertOneOf "withAudioBackend" withAudioBackend [
  
- buildGoModule rec {
-   pname = "git-town";
--  version = "22.1.0";
-+  version = "22.2.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "spotify-player";
+-  version = "0.21.0";
++  version = "0.21.1";
  
    src = fetchFromGitHub {
-     owner = "git-town";
-     repo = "git-town";
+     owner = "aome510";
+     repo = "spotify-player";
      tag = "v${version}";
--    hash = "sha256-hM6aEH4xiMgRWvIzja9QQUZvwdufG1FYooeUO1qJpbU=";
-+    hash = "sha256-JY0zWWMln4r2ga1jwxK+RTp8izATyovRHBf4A29pXW4=";
+-    hash = "sha256-nOswrYt9NrzJV6CFBWZCpj/wIJnIgmr3i2TreAKGGPI=";
++    hash = "sha256-yjm5NFW+6vEyv45AVfwx+6w2dJ3lKj/UM2NQhGW5SSs=";
    };
  
-   vendorHash = null;
+-  cargoHash = "sha256-YarKRApcQHom3AQIirqGdmUOuy5B+BRehLijvF/GRPc=";
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-build-failure.patch";
+-      url = "https://github.com/aome510/spotify-player/commit/77af13b48b2a03e61fef1cffea899929057551dc.patch";
+-      hash = "sha256-5q8W0X49iZLYdwrBiZJTESb628VPamrm0zEYwDm8CVk=";
+-    })
+-  ];
++  cargoHash = "sha256-rqDLkzCl7gn3s/37MPytYaGb0tdtemYi8bgEkrkllDU=";
+ 
+   nativeBuildInputs = [
+     pkg-config
