@@ -1,24 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Update/code cursor
-Date: Sun, 09 Nov 2025 07:53:49 +0000
-Message-ID: <459995.r3439472207@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] git-town: 22.1.0 -> 22.2.0
+Date: Sun, 09 Nov 2025 07:53:50 +0000
+Message-ID: <459995.patch.5c56e48ae020@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995#pullrequestreview-3439472207
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/5c56e48ae020c108c3248ac6eb47d5ac1cac0531
+X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+---
+ pkgs/by-name/gi/git-town/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The PR's base branch is set to `staging`, but 250 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto bb2e2e26e932fa79405c91542bfb28c43e113200 657ea48755fcd43f58bb22e7cee78c514d5d96b5
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/by-name/gi/git-town/package.nix b/pkgs/by-name/gi/git-town/package.nix
+index 5270a47e3e06..8386749c2f30 100644
+--- a/pkgs/by-name/gi/git-town/package.nix
++++ b/pkgs/by-name/gi/git-town/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGoModule rec {
+   pname = "git-town";
+-  version = "22.1.0";
++  version = "22.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "git-town";
+     repo = "git-town";
+     tag = "v${version}";
+-    hash = "sha256-hM6aEH4xiMgRWvIzja9QQUZvwdufG1FYooeUO1qJpbU=";
++    hash = "sha256-JY0zWWMln4r2ga1jwxK+RTp8izATyovRHBf4A29pXW4=";
+   };
+ 
+   vendorHash = null;
