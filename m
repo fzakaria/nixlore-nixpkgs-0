@@ -1,28 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.52.1 -> 1.53.1
-Date: Sun, 09 Nov 2025 22:20:16 +0000
-Message-ID: <460073.c3508890293@nixpkgs.nixlore.dev>
-In-Reply-To: <460073@nixpkgs.nixlore.dev>
-References: <460073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygpoabuse: init at 0-unstable-2025-11-09
+Date: Sun, 09 Nov 2025 22:21:10 +0000
+Message-ID: <460088.rc2508361085@nixpkgs.nixlore.dev>
+In-Reply-To: <460088.patch.179c5fff05ae@nixpkgs.nixlore.dev>
+References: <460088@nixpkgs.nixlore.dev> <460088.patch.179c5fff05ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460073#issuecomment-3508890293
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460088#discussion_r2508361085
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liyangau wants to merge this PR.
+> diff --git a/pkgs/by-name/py/pygpoabuse/package.nix b/pkgs/by-name/py/pygpoabuse/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    msldap
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/pygpoabuse{.py,}
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: liyangau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: liyangau is a maintainer of all touched packages.
+```suggestion
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=master" ]; };
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+you can test your `updateScript` by running `nix-shell maintainers/scripts/update.nix --argstr package pygpoabuse`
