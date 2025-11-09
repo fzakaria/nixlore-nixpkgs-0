@@ -1,28 +1,93 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptomator: fix build, 1.16.2 -> 1.17.1
-Date: Sun, 09 Nov 2025 22:06:02 +0000
-Message-ID: <460066.c3508879429@nixpkgs.nixlore.dev>
-In-Reply-To: <460066@nixpkgs.nixlore.dev>
-References: <460066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-vault: init at 1.1.4
+Date: Sun, 09 Nov 2025 22:07:20 +0000
+Message-ID: <460169.c3508880529@nixpkgs.nixlore.dev>
+In-Reply-To: <460169@nixpkgs.nixlore.dev>
+References: <460169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460066#issuecomment-3508879429
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460169#issuecomment-3508880529
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: gepbird is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: gepbird is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 460169`
+Commit: [`df3e8c075f271d61f7bb5758529647977fd2b469`](https://github.com/NixOS/nixpkgs/commit/df3e8c075f271d61f7bb5758529647977fd2b469) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df3e8c075f271d61f7bb5758529647977fd2b469..pull/460169/head))
+Merge: [`74f4db6dbf425981e61cbdc1721d8987a4d0d292`](https://github.com/NixOS/nixpkgs/commit/74f4db6dbf425981e61cbdc1721d8987a4d0d292)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/19214981400
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-460169-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/jw70brw7qz4fz97b4akhcdbcz03nzsdk-ssh-vault-1.1.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-460169-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/vw95fr0ynabjzxb0c2dl2wj43q7wgczm-ssh-vault-1.1.4
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-460169-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/pgan144wc5cfj3iffybbvfh5ylkarlng-ssh-vault-1.1.4
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-460169-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/1vc4y4nvyqpka1ddfgkl9nm2iqk8ds95-ssh-vault-1.1.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ssh-vault
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ssh-vault
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ssh-vault
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ssh-vault
