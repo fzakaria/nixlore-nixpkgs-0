@@ -1,51 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anvil-editor: 0.6 -> 0.6.3
-Date: Sun, 09 Nov 2025 20:48:53 +0000
-Message-ID: <459984.c3508822254@nixpkgs.nixlore.dev>
-In-Reply-To: <459984@nixpkgs.nixlore.dev>
-References: <459984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-symbols: 4.0.0-unstable-2025-04-11 -> 4.0.0-unstable-2025-09-18
+Date: Sun, 09 Nov 2025 20:54:09 +0000
+Message-ID: <459975.c3508826141@nixpkgs.nixlore.dev>
+In-Reply-To: <459975@nixpkgs.nixlore.dev>
+References: <459975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459984#issuecomment-3508822254
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459975#issuecomment-3508826141
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I am sorry for submitting my pull requests in the wrong order. I have made a pull request adding myself as a maintainer here: [#459978](https://github.com/NixOS/nixpkgs/pull/459978).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 459984`
-Commit: [`b33b32ebe90428a6ccd730825d7a0a45225c1f25`](https://github.com/NixOS/nixpkgs/commit/b33b32ebe90428a6ccd730825d7a0a45225c1f25) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b33b32ebe90428a6ccd730825d7a0a45225c1f25..pull/459984/head))
-Merge: [`7ad5000768aeb68969a34a44176f80ac9ade150f`](https://github.com/NixOS/nixpkgs/commit/7ad5000768aeb68969a34a44176f80ac9ade150f)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/19213992562
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anvil-editor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anvil-editor
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- anvil-editor
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- anvil-editor
+IIRC, you don't need a separate PR to add yourself as a maintainer.  Just make sure it's in a separate commit and it should be fine.  Thank you for the contribution!
