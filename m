@@ -1,27 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ansible: 2.19.4 -> 2.20.0
-Date: Sun, 09 Nov 2025 19:07:56 +0000
-Message-ID: <458928.rc2508265954@nixpkgs.nixlore.dev>
-In-Reply-To: <458928.rc2501520857@nixpkgs.nixlore.dev>
-References: <458928@nixpkgs.nixlore.dev> <458928.rc2501520857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rapidocr-onnxruntime: fix aarch64-linux build
+Date: Sun, 09 Nov 2025 19:17:51 +0000
+Message-ID: <458575.c3508710442@nixpkgs.nixlore.dev>
+In-Reply-To: <458575@nixpkgs.nixlore.dev>
+References: <458575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458928#discussion_r2508265954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458575#issuecomment-3508710442
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6057,8 +6057,17 @@ with pkgs;
-> [...]
->    anybadge = with python3Packages; toPythonApplication anybadge;
->  
-> -  ansible = ansible_2_19;
-> -  ansible_2_19 = python3Packages.toPythonApplication python3Packages.ansible-core;
-> +  ansible = ansible_2_20;
-> +  ansible_2_20 = python3Packages.toPythonApplication python3Packages.ansible-core;
-> +  ansible_2_19 = python3Packages.toPythonApplication (
-> +    python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
+> Unsure why [hydra immich aarch64-linux builds](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.immich.aarch64-linux) are passing though.
 
-I would do one commit per package that you remove. Also make sure to add an entry to `pkgs/top-level/aliases.nix`.
+Because that's different from [immich-machine-learning](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.immich-machine-learning.aarch64-linux).
