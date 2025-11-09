@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] terraform-providers.checkly_checkly: 1.15.0 -> 1.16.0
-Date: Sun, 09 Nov 2025 07:54:28 +0000
-Message-ID: <459995.patch.27d375fe0c57@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] cwltool: 3.1.20250925164626 -> 3.1.20251031082601
+Date: Sun, 09 Nov 2025 07:54:29 +0000
+Message-ID: <459995.patch.1690f91c4c4d@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/27d375fe0c579f7106e8d81e7905d88676a54a9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/1690f91c4c4d3d5490bc64b3239650d69d4b4ea2
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cw/cwltool/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index cc611a0c2f23..91d65c3c54dd 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -145,13 +145,13 @@
-     "vendorHash": "sha256-iEQdSvQOCwvxhqh+veQ59uDVoXjCxsysxzkF4DHAf1E="
-   },
-   "checkly_checkly": {
--    "hash": "sha256-UfaiZe5qSbnoyoYx1E1yXG8cQyBbG+wbJiBXR7jm0bE=",
-+    "hash": "sha256-V5k+UdniG7v8obDXAtvRxTHgJa4I9rbjDsG/QrCxYTo=",
-     "homepage": "https://registry.terraform.io/providers/checkly/checkly",
-     "owner": "checkly",
-     "repo": "terraform-provider-checkly",
--    "rev": "v1.15.0",
-+    "rev": "v1.16.0",
-     "spdx": null,
--    "vendorHash": "sha256-Puf8Rex1o3P1XAO+LIXBWx9MTUUsaD+iJQkFLjqVJA0="
-+    "vendorHash": "sha256-E0XnwBMCfyP6sbBFkh+ulNa3fSaAGa5lSUD/PIfKvhE="
-   },
-   "ciscodevnet_aci": {
-     "hash": "sha256-+aD4M07xXMTbvp69IuGlO3rSkVEi5NVe5fqEPkWNeM0=",
+diff --git a/pkgs/by-name/cw/cwltool/package.nix b/pkgs/by-name/cw/cwltool/package.nix
+index 847d3484f7cf..d70d708e2fc6 100644
+--- a/pkgs/by-name/cw/cwltool/package.nix
++++ b/pkgs/by-name/cw/cwltool/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "cwltool";
+-  version = "3.1.20250925164626";
++  version = "3.1.20251031082601";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "common-workflow-language";
+     repo = "cwltool";
+     tag = version;
+-    hash = "sha256-esY/p7wm0HvLiX+jZENBye4NblYveYAXevYRQxk+u44=";
++    hash = "sha256-avRNOdL4Ig2cYQWh8SqX/KWfgXyVg0TVfVFrlqzUCLA=";
+   };
+ 
+   postPatch = ''
