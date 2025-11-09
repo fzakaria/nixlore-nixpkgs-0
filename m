@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlsplitter: init at 0.2.0
-Date: Sun, 09 Nov 2025 17:39:51 +0000
-Message-ID: <459971.rc2508213342@nixpkgs.nixlore.dev>
+Date: Sun, 09 Nov 2025 17:50:29 +0000
+Message-ID: <459971.rc2508219149@nixpkgs.nixlore.dev>
 In-Reply-To: <459971.rc2507829721@nixpkgs.nixlore.dev>
 References: <459971@nixpkgs.nixlore.dev> <459971.rc2507829721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#discussion_r2508213342
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#discussion_r2508219149
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cmakeFlags = [
 > +    (lib.cmakeFeature "KFR_ARCHS" (if clangStdenv.isAarch64 then "neon64" else "sse2;avx;avx2"))
 
-It seems to me that this way, the capabilities of the building machine will possibly limit what code runs on the users machine, no?
-
-Disclosure:  I understand too little about this stuff, so I asked an LLM.
+Yes, it would be dependent on the nixpkgs config. However, since AVX and AVX2 are disabled in the default stdenv and the plugin apparently selects the code at runtime, simply setting `sse2;avx;avx2` by default sounds just fine.
