@@ -1,35 +1,29 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlsplitter: init at 0.2.0
-Date: Sun, 09 Nov 2025 15:09:32 +0000
-Message-ID: <459971.rc2508112476@nixpkgs.nixlore.dev>
-In-Reply-To: <459971.rc2507829721@nixpkgs.nixlore.dev>
-References: <459971@nixpkgs.nixlore.dev> <459971.rc2507829721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zensical: init at 0.0.15
+Date: Sun, 09 Nov 2025 15:09:45 +0000
+Message-ID: <460052.rc2508112556@nixpkgs.nixlore.dev>
+In-Reply-To: <460052.patch.c254e73904c0@nixpkgs.nixlore.dev>
+References: <460052@nixpkgs.nixlore.dev> <460052.patch.c254e73904c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#discussion_r2508112476
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460052#discussion_r2508112556
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zlsplitter/package.nix b/pkgs/by-name/zl/zlsplitter/package.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/pkgs/by-name/ze/zensical/package.nix b/pkgs/by-name/ze/zensical/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +  # LTO needs special setup on Linux
-> +  postPatch = ''
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
-> +  '';
+> +    hash = "sha256-ljNoAaqXAVbnF/9RbXdWvJAac8sh0W3v53YtgiNQEng=";
+> +  };
 > +
-> +  cmakeFlags = [
-> +    (lib.cmakeFeature "KFR_ARCHS" (if clangStdenv.isAarch64 then "neon64" else "sse2;avx;avx2"))
+> +  nativeBuildInputs = [
+> +    rustPlatform.maturinBuildHook
+> +    rustPlatform.cargoSetupHook
+> +    cargo
+> +    rustc
 
-> I think we should still make avx and avx2 depend on these attributes to allow more build customizability for users with old CPUs.
-
-Can older CPU's not build the binaries for the newer architectures?
-
-https://github.com/NixOS/nixpkgs/pull/459971#issuecomment-3508328163 mentions:
-> Setting it to sse2;avx;avx2 is the safest option as it covers sse2 for older computers and uses avx or avx2 for faster speed when supported.
-
-I'm not sure what to do now.
-@bandithedoge Could you give me an example or a hint of what you think the nix code should look like?
+```suggestion
+```
+Maturin hook already propagates them: https://github.com/NixOS/nixpkgs/blob/646010d9cbd58497d95b59d3ecc76c271b316948/pkgs/build-support/rust/hooks/default.nix#L118-L122
