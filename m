@@ -1,28 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.21.24 -> 1.22.0
-Date: Sun, 09 Nov 2025 12:06:08 +0000
-Message-ID: <459933.c3508091156@nixpkgs.nixlore.dev>
-In-Reply-To: <459933@nixpkgs.nixlore.dev>
-References: <459933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mktxp: 1.2.14 -> 1.2.16
+Date: Sun, 09 Nov 2025 12:11:21 +0000
+Message-ID: <459703.c3508122959@nixpkgs.nixlore.dev>
+In-Reply-To: <459703@nixpkgs.nixlore.dev>
+References: <459703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459933#issuecomment-3508091156
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459703#issuecomment-3508122959
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chewblacka wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chewblacka is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Seems like the build is broken.
+```
+$ /nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/bin/mktxp
+Traceback (most recent call last):
+  File "/nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/bin/.mktxp-wrapped", line 6, in <module>
+    from mktxp.cli.dispatch import main
+  File "/nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/lib/python3.13/site-packages/mktxp/cli/dispatch.py", line 19, in <module>
+    from mktxp.flow.processor.base_proc import ExportProcessor, OutputProcessor
+  File "/nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/lib/python3.13/site-packages/mktxp/flow/processor/base_proc.py", line 21, in <module>
+    from mktxp.flow.collector_registry import CollectorRegistry
+  File "/nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/lib/python3.13/site-packages/mktxp/flow/collector_registry.py", line 19, in <module>
+    from mktxp.collector.connection_collector import IPConnectionCollector
+  File "/nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/lib/python3.13/site-packages/mktxp/collector/connection_collector.py", line 16, in <module>
+    from mktxp.flow.processor.output import BaseOutputProcessor
+  File "/nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/lib/python3.13/site-packages/mktxp/flow/processor/output.py", line 21, in <module>
+    from mktxp.datasource.wireless_ds import WirelessMetricsDataSource
+  File "/nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/lib/python3.13/site-packages/mktxp/datasource/wireless_ds.py", line 16, in <module>
+    from mktxp.flow.router_entry import RouterEntryWirelessType
+  File "/nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/lib/python3.13/site-packages/mktxp/flow/router_entry.py", line 18, in <module>
+    from mktxp.flow.router_connection import RouterAPIConnection
+  File "/nix/store/n3wanxlr2mnvwvbfhzrdxh3a07s99vzw-mktxp-1.2.15/lib/python3.13/site-packages/mktxp/flow/router_connection.py", line 21, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+```
