@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.msticpy: 2.17.1 -> 2.17.2
-Date: Sun, 09 Nov 2025 07:54:24 +0000
-Message-ID: <459995.patch.559becaabf0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] qwen-code: 0.1.4 -> 0.2.0
+Date: Sun, 09 Nov 2025 07:54:25 +0000
+Message-ID: <459995.patch.55fd45273a60@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/559becaabf0aa69a177b487aea5b9fe630467eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/55fd45273a60fa488c934092d8f7bb13e503a1e7
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msticpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/qw/qwen-code/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msticpy/default.nix b/pkgs/development/python-modules/msticpy/default.nix
-index 2284c91ac90a..2f4fee074cca 100644
---- a/pkgs/development/python-modules/msticpy/default.nix
-+++ b/pkgs/development/python-modules/msticpy/default.nix
-@@ -50,7 +50,7 @@
+diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
+index 9b8245cbf7c2..e2424f9b31d7 100644
+--- a/pkgs/by-name/qw/qwen-code/package.nix
++++ b/pkgs/by-name/qw/qwen-code/package.nix
+@@ -13,16 +13,16 @@
  
- buildPythonPackage rec {
-   pname = "msticpy";
--  version = "2.17.1";
-+  version = "2.17.2";
-   pyproject = true;
+ buildNpmPackage (finalAttrs: {
+   pname = "qwen-code";
+-  version = "0.1.4";
++  version = "0.2.0";
  
-   disabled = pythonOlder "3.8";
-@@ -59,7 +59,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "msticpy";
-     tag = "v${version}";
--    hash = "sha256-2p06WKqs0lApEjWhSrq2BL95OxbyBg0Jn2ziwxsNEEE=";
-+    hash = "sha256-tzAfynPyIqvWHxzLZ67r/Q5hNBKZAJhllhEVJ69L43k=";
+   src = fetchFromGitHub {
+     owner = "QwenLM";
+     repo = "qwen-code";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-go5fjs5aSG6wqxw3y2/OrhPSWGawUjpq+ZxAnVW7Xe8=";
++    hash = "sha256-nav99mAXwgJfyHr8dLGjUMAJMmyWhjt4TN9IVGHSyJs=";
    };
  
-   pythonRelaxDeps = [
+-  npmDepsHash = "sha256-UP1pV1CAwGspzUzhHw8yWxIBb7D5jHFdCn7DH4KjdO4=";
++  npmDepsHash = "sha256-gWGPrbHzWfH6bwHXySbDN6EzxULQZ3eWPaFBKsa5JUk=";
+ 
+   nativeBuildInputs = [
+     jq
