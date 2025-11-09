@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PlasmaPower" <PlasmaPower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commafeed: 4.6.0 -> 5.11.1
-Date: Fri, 07 Nov 2025 17:54:26 +0000
-Message-ID: <448087.r3435488488@nixpkgs.nixlore.dev>
-In-Reply-To: <448087@nixpkgs.nixlore.dev>
-References: <448087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vagrant-virtualbox-image: Fixed quoting issue
+Date: Sun, 09 Nov 2025 15:50:26 +0000
+Message-ID: <448062.r3440101127@nixpkgs.nixlore.dev>
+In-Reply-To: <448062@nixpkgs.nixlore.dev>
+References: <448062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448087#pullrequestreview-3435488488
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448062#pullrequestreview-3440101127
+X-GitHub-Login: PlasmaPower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please remove the merge commit by rebasing and force-pushing.
+Approved.
+
+Reviewed-by: PlasmaPower <PlasmaPower@users.noreply.github.com>
