@@ -1,19 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artichoke: drop
-Date: Sun, 09 Nov 2025 15:48:49 +0000
-Message-ID: <458151.r3440100498@nixpkgs.nixlore.dev>
-In-Reply-To: <458151@nixpkgs.nixlore.dev>
-References: <458151@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/52]_GNOME:_49.0_=E2=86=92_49.1?=
+Date: Sun, 09 Nov 2025 15:50:00 +0000
+Message-ID: <458325.c3508468813@nixpkgs.nixlore.dev>
+In-Reply-To: <458325@nixpkgs.nixlore.dev>
+References: <458325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458151#pullrequestreview-3440100498
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458325#issuecomment-3508468813
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-yep it's gone
-
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+I split the mass rebuild commits into a separate PR: https://github.com/NixOS/nixpkgs/pull/460079
