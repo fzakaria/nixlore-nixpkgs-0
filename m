@@ -1,28 +1,84 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: 0.3.16 -> 0.3.17
-Date: Sun, 09 Nov 2025 01:13:40 +0000
-Message-ID: <459918.c3507262804@nixpkgs.nixlore.dev>
-In-Reply-To: <459918@nixpkgs.nixlore.dev>
-References: <459918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.{Wx,WxGLCanvas}: fix build failure
+Date: Sun, 09 Nov 2025 01:14:46 +0000
+Message-ID: <459913.c3507263309@nixpkgs.nixlore.dev>
+In-Reply-To: <459913@nixpkgs.nixlore.dev>
+References: <459913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459918#issuecomment-3507262804
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459913#issuecomment-3507263309
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpds wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jpds is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 459913`
+Commit: `3c28d6c138b5290bd3dc57686c6e29f35da7712b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- perl538Packages.AppMusicChordPro
+- perl538Packages.AppMusicChordPro.devdoc
+- perl538Packages.Wx
+- perl538Packages.Wx.devdoc
+- perl538Packages.WxGLCanvas
+- perl538Packages.WxGLCanvas.devdoc
+- perlPackages.AppMusicChordPro (perl540Packages.AppMusicChordPro)
+- perlPackages.AppMusicChordPro.devdoc (perl540Packages.AppMusicChordPro.devdoc)
+- perlPackages.Wx (perl540Packages.Wx)
+- perlPackages.Wx.devdoc (perl540Packages.Wx.devdoc)
+- perlPackages.WxGLCanvas (perl540Packages.WxGLCanvas)
+- perlPackages.WxGLCanvas.devdoc (perl540Packages.WxGLCanvas.devdoc)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- perl538Packages.AppMusicChordPro
+- perl538Packages.AppMusicChordPro.devdoc
+- perl538Packages.Wx
+- perl538Packages.Wx.devdoc
+- perl538Packages.WxGLCanvas
+- perl538Packages.WxGLCanvas.devdoc
+- perlPackages.AppMusicChordPro (perl540Packages.AppMusicChordPro)
+- perlPackages.AppMusicChordPro.devdoc (perl540Packages.AppMusicChordPro.devdoc)
+- perlPackages.Wx (perl540Packages.Wx)
+- perlPackages.Wx.devdoc (perl540Packages.Wx.devdoc)
+- perlPackages.WxGLCanvas (perl540Packages.WxGLCanvas)
+- perlPackages.WxGLCanvas.devdoc (perl540Packages.WxGLCanvas.devdoc)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- perl538Packages.Wx
+- perl538Packages.Wx.devdoc
+- perl538Packages.WxGLCanvas
+- perl538Packages.WxGLCanvas.devdoc
+- perlPackages.Wx (perl540Packages.Wx)
+- perlPackages.Wx.devdoc (perl540Packages.Wx.devdoc)
+- perlPackages.WxGLCanvas (perl540Packages.WxGLCanvas)
+- perlPackages.WxGLCanvas.devdoc (perl540Packages.WxGLCanvas.devdoc)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- perl538Packages.Wx
+- perl538Packages.Wx.devdoc
+- perl538Packages.WxGLCanvas
+- perl538Packages.WxGLCanvas.devdoc
+- perlPackages.Wx (perl540Packages.Wx)
+- perlPackages.Wx.devdoc (perl540Packages.Wx.devdoc)
+- perlPackages.WxGLCanvas (perl540Packages.WxGLCanvas)
+- perlPackages.WxGLCanvas.devdoc (perl540Packages.WxGLCanvas.devdoc)
