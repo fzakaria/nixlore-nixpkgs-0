@@ -1,17 +1,15 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "wanderer" <wanderer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rapidocr-onnxruntime: fix aarch64-linux build
-Date: Sun, 09 Nov 2025 21:41:18 +0000
-Message-ID: <458575.c3508862293@nixpkgs.nixlore.dev>
-In-Reply-To: <458575@nixpkgs.nixlore.dev>
-References: <458575@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.speechbrain
+Date: Sun, 09 Nov 2025 22:06:24 +0000
+Message-ID: <458801.closed.1762725984@nixpkgs.nixlore.dev>
+In-Reply-To: <458801@nixpkgs.nixlore.dev>
+References: <458801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458575#issuecomment-3508862293
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458801
+X-GitHub-Login: wanderer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be worth unconditionally applying the change so we can't forget to drop the patch?
-
-Done and added a TODO.
+Closed.
