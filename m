@@ -1,43 +1,33 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python313Packages.elementpath: 5.0.3 -> 5.0.4
-Date: Sun, 09 Nov 2025 07:53:29 +0000
-Message-ID: <459995.patch.351312ca3a89@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python313Packages.pyinstaller-versionfile: fix build
+Date: Sun, 09 Nov 2025 07:53:30 +0000
+Message-ID: <459995.patch.c98e04fffc47@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/351312ca3a89a5afc7fb2da178cc841f2989e0d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/c98e04fffc4702cfaf90415b8592fcdaa10e7692
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sissaschool/elementpath/compare/v5.0.3...v5.0.4
-
-Changelog: https://github.com/sissaschool/elementpath/blob/v5.0.4/CHANGELOG.rst
 ---
- pkgs/development/python-modules/elementpath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyinstaller-versionfile/default.nix        | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
-index de31d75927d9..12a672b332b5 100644
---- a/pkgs/development/python-modules/elementpath/default.nix
-+++ b/pkgs/development/python-modules/elementpath/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "elementpath";
--  version = "5.0.3";
-+  version = "5.0.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "elementpath";
-     tag = "v${version}";
--    hash = "sha256-gjJsgc3JrFHgdhDDzLHQspoj99jHmIbkCULEq20yAss=";
-+    hash = "sha256-puScPtX46KQ5tSpsZMtuyiCz1cRY43STeJD4P3rkoFY=";
+diff --git a/pkgs/development/python-modules/pyinstaller-versionfile/default.nix b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
+index 2962ea7b3004..295894446e06 100644
+--- a/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
++++ b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
+@@ -20,6 +20,10 @@ buildPythonPackage rec {
+     hash = "sha256-UNrXP5strO6LIkIM3etBo1+Vm+1lR5wF0VfKtZYRoYc=";
    };
  
-   build-system = [ setuptools ];
++  preBuild = ''
++    touch requirements.txt
++  '';
++
+   propagatedBuildInputs = [
+     packaging
+     jinja2
