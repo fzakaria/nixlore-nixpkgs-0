@@ -1,15 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vmas: init at 1.5.2
-Date: Sun, 09 Nov 2025 15:53:18 +0000
-Message-ID: <460080.c3508471165@nixpkgs.nixlore.dev>
-In-Reply-To: <460080@nixpkgs.nixlore.dev>
-References: <460080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: use python 3.13
+Date: Sun, 09 Nov 2025 15:54:45 +0000
+Message-ID: <460062.r3440103148@nixpkgs.nixlore.dev>
+In-Reply-To: <460062@nixpkgs.nixlore.dev>
+References: <460062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460080#issuecomment-3508471165
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460062#pullrequestreview-3440103148
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do not merge within a PR branch, it must remain linear. if you need fresher master, `git rebase master feature` instead
+Approved.
+
+builds for me
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
