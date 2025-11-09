@@ -1,30 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] umami: 2.19.0 -> 3.0.0
-Date: Sun, 09 Nov 2025 22:14:32 +0000
-Message-ID: <459931.rc2508357927@nixpkgs.nixlore.dev>
-In-Reply-To: <459931.patch.729edfdd414d@nixpkgs.nixlore.dev>
-References: <459931@nixpkgs.nixlore.dev> <459931.patch.729edfdd414d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-isearch: 2.20220925.4.0a-unstable-2025-11-02 -> 2.20220925.4.0a-unstable-2025-11-05
+Date: Sun, 09 Nov 2025 22:20:14 +0000
+Message-ID: <460026.c3508890276@nixpkgs.nixlore.dev>
+In-Reply-To: <460026@nixpkgs.nixlore.dev>
+References: <460026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459931#discussion_r2508357927
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460026#issuecomment-3508890276
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/umami.nix b/nixos/modules/services/web-apps/umami.nix
-> @@ -239,6 +214,10 @@ in
->            -> cfg.settings.DATABASE_URL == "postgresql://umami@localhost/umami?host=/run/postgresql";
->          message = "The option config.services.umami.createPostgresqlDatabase is enabled, but config.services.umami.settings.DATABASE_URL has been modified.";
->        }
-> +      {
-> +        assertion = cfg.settings.DATABASE_TYPE or null != "mysql";
+@eljamm wants to merge this PR.
 
-Should this be more explicit, e.g.:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
 
-```suggestion
-        assertion = lib.elem (cfg.settings.DATABASE_TYPE or null) [
-          null
-          "postgresql"
-        ];
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
