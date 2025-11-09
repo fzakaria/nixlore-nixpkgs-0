@@ -1,19 +1,27 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "ZenIsBestWolf" <ZenIsBestWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swiftPackages.swift: fix unguarded-availability issues
-Date: Sun, 09 Nov 2025 17:01:17 +0000
-Message-ID: <459987.r3440153315@nixpkgs.nixlore.dev>
-In-Reply-To: <459987@nixpkgs.nixlore.dev>
-References: <459987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
+Date: Sun, 09 Nov 2025 17:55:41 +0000
+Message-ID: <459868.rc2508221535@nixpkgs.nixlore.dev>
+In-Reply-To: <459868.rc2507597113@nixpkgs.nixlore.dev>
+References: <459868@nixpkgs.nixlore.dev> <459868.rc2507597113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459987#pullrequestreview-3440153315
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#discussion_r2508221535
+X-GitHub-Login: ZenIsBestWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ba/baballonia/package.nix b/pkgs/by-name/ba/baballonia/package.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +    "--chdir"
+> +    "${placeholder "out"}/lib/baballonia"
+> +  ];
+> +
+> +  postUnpack = ''
+> +    cp ${internal} $sourceRoot/src/Baballonia.Desktop/_internal.zip
+> +
+> +    # For some reason submodule perms get messed up
 
-Makes sense, and I understand this doesn't meaningfully change the Linux side of things.
-
-Reviewed-by: stephank <stephank@users.noreply.github.com>
+@ShyAssassin Please advise
