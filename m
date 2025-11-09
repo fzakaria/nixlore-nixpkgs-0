@@ -1,39 +1,45 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_h2o:_2.3.0-rolling-2025-10-17_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2025-11-08?=
-Date: Sun, 09 Nov 2025 05:24:05 +0000
-Message-ID: <459970.patch.ff5c8584d0fa@nixpkgs.nixlore.dev>
-In-Reply-To: <459970@nixpkgs.nixlore.dev>
-References: <459970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlcompressor: init at 0.2.1
+Date: Sun, 09 Nov 2025 05:37:39 +0000
+Message-ID: <459969.c3507547787@nixpkgs.nixlore.dev>
+In-Reply-To: <459969@nixpkgs.nixlore.dev>
+References: <459969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459970/commits/ff5c8584d0faedb0614451b553ab22ffe92d0c32
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459969#issuecomment-3507547787
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/h2/h2o/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-index a73f5a770eef..e168cd2e9e43 100644
---- a/pkgs/by-name/h2/h2o/package.nix
-+++ b/pkgs/by-name/h2/h2o/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "h2o";
--  version = "2.3.0-rolling-2025-10-17";
-+  version = "2.3.0-rolling-2025-11-08";
- 
-   src = fetchFromGitHub {
-     owner = "h2o";
-     repo = "h2o";
--    rev = "562d7bd089173da03e71bc4c0824468751c5b411";
--    hash = "sha256-/P4S8ng1kQPPHNSNuqgLasu2c2Y9BD2Y9v0hlMiPCIM=";
-+    rev = "607b732b668a06826709c0f72bd4fd680f2372bc";
-+    hash = "sha256-JdtBedmz84LnlePKif3vnq5YbTAIumvzPcjlJ/Br5hQ=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459969`
+Commit: [`4a592ddf43f815c41f66fdd192f36b46b5478f8f`](https://github.com/NixOS/nixpkgs/commit/4a592ddf43f815c41f66fdd192f36b46b5478f8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a592ddf43f815c41f66fdd192f36b46b5478f8f..pull/459969/head))
+Merge: [`deb07ad56be5ba5d3514ef3b40307c4594dd3ad2`](https://github.com/NixOS/nixpkgs/commit/deb07ad56be5ba5d3514ef3b40307c4594dd3ad2)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/19203913038
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zlcompressor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zlcompressor
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
