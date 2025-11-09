@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daimond113" <contact@daimond113.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] cwltool: 3.1.20250925164626 -> 3.1.20251031082601
-Date: Sun, 09 Nov 2025 07:54:29 +0000
-Message-ID: <459995.patch.1690f91c4c4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] coredns: fix compile errors with externalPlugins
+Date: Sun, 09 Nov 2025 07:54:30 +0000
+Message-ID: <459995.patch.dc84194c7f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/1690f91c4c4d3d5490bc64b3239650d69d4b4ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/dc84194c7f1dd21c102c7639bf26ef6cf6442491
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cw/cwltool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/coredns/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/cw/cwltool/package.nix b/pkgs/by-name/cw/cwltool/package.nix
-index 847d3484f7cf..d70d708e2fc6 100644
---- a/pkgs/by-name/cw/cwltool/package.nix
-+++ b/pkgs/by-name/cw/cwltool/package.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
+index dc2618a6bc7f..fe8733125926 100644
+--- a/pkgs/by-name/co/coredns/package.nix
++++ b/pkgs/by-name/co/coredns/package.nix
+@@ -77,6 +77,7 @@ buildGoModule (finalAttrs: {
+     diff -u plugin.cfg.orig plugin.cfg || true
+     for src in ${toString (attrsToSources externalPlugins)}; do go get $src; done
+     GOOS= GOARCH= go generate
++    go mod tidy
+     go mod vendor
+   '';
  
- python3Packages.buildPythonApplication rec {
-   pname = "cwltool";
--  version = "3.1.20250925164626";
-+  version = "3.1.20251031082601";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "common-workflow-language";
-     repo = "cwltool";
-     tag = version;
--    hash = "sha256-esY/p7wm0HvLiX+jZENBye4NblYveYAXevYRQxk+u44=";
-+    hash = "sha256-avRNOdL4Ig2cYQWh8SqX/KWfgXyVg0TVfVFrlqzUCLA=";
-   };
- 
-   postPatch = ''
