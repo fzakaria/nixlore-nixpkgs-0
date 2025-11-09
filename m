@@ -1,15 +1,31 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: fix infinite recursion
-Date: Sun, 09 Nov 2025 17:34:19 +0000
-Message-ID: <460035.merged.1762709659@nixpkgs.nixlore.dev>
-In-Reply-To: <460035@nixpkgs.nixlore.dev>
-References: <460035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.packages.ghc902Binary: fix the eval
+Date: Sun, 09 Nov 2025 17:39:20 +0000
+Message-ID: <460053.rc2508212950@nixpkgs.nixlore.dev>
+In-Reply-To: <460053.patch.eba8164d0c53@nixpkgs.nixlore.dev>
+References: <460053@nixpkgs.nixlore.dev> <460053.patch.eba8164d0c53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460035
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460053#discussion_r2508212950
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffd468f28a017658c0bee3284b18180da2677b66.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+> @@ -1,12 +1,13 @@
+> [...]
+>  self: super: {
+>    # Disable GHC 9.0.x core libraries.
+>    array = null;
+>    base = null;
+>    binary = null;
+>    bytestring = null;
+>    Cabal = null;
+> +  Cabal-syntax = null;
+
+You'll need to reintroduce the polyfill package for this via `configuration-hackage2nix/main.yaml`.
+
+```suggestion
+  Cabal-syntax = self.Cabal-syntax_3_6_0_0;
+```
