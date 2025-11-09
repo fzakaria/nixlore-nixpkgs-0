@@ -1,57 +1,65 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stalwart-mail: remove upstream systemd service
-Date: Sun, 09 Nov 2025 22:51:09 +0000
-Message-ID: <460177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart-mail: remove upstream systemd service
+Date: Sun, 09 Nov 2025 22:51:10 +0000
+Message-ID: <460177.patch.b5178ff13933@nixpkgs.nixlore.dev>
+In-Reply-To: <460177@nixpkgs.nixlore.dev>
+References: <460177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460177/commits/b5178ff139339638e98a1e5833add22b047f96d0
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #405233
-
-I also ran into this issue, this fix has been sitting on my branch for a while since I never got around to submitting it. Better late than never I suppose. Literally just removes the upstream service file and copies its attributes to nixpkgs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/mail/stalwart-mail.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460177
-base-commit: 64b84bf07dda5b88c18530ce14c5edee7a0905d7
+diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
+index 34004da62ef7..059addd617ba 100644
+--- a/nixos/modules/services/mail/stalwart-mail.nix
++++ b/nixos/modules/services/mail/stalwart-mail.nix
+@@ -154,8 +154,8 @@ in
+     ];
+ 
+     systemd = {
+-      packages = [ cfg.package ];
+       services.stalwart-mail = {
++        description = "Stalwart Mail Server";
+         wantedBy = [ "multi-user.target" ];
+         after = [
+           "local-fs.target"
+@@ -173,15 +173,21 @@ in
+             '';
+ 
+         serviceConfig = {
++          # Upstream service config
++          Type = "simple";
++          LimitNOFILE = 65536;
++          KillMode = "process";
++          KillSignal = "SIGINT";
++          Restart = "on-failure";
++          RestartSec = 5;
++          SyslogIdentifier = "stalwart-mail";
++
+           ExecStart = [
+             ""
+             "${lib.getExe cfg.package} --config=${configFile}"
+           ];
+           LoadCredential = lib.mapAttrsToList (key: value: "${key}:${value}") cfg.credentials;
+ 
+-          StandardOutput = "journal";
+-          StandardError = "journal";
+-
+           ReadWritePaths = [
+             cfg.dataDir
+           ];
+@@ -228,7 +234,6 @@ in
+           UMask = "0077";
+         };
+         unitConfig.ConditionPathExists = [
+-          ""
+           "${configFile}"
+         ];
+       };
