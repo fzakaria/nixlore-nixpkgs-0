@@ -1,35 +1,74 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "Alex Tunstall" <alex@tunstall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] element-web-unwrapped: unbreak
-Date: Sun, 09 Nov 2025 07:53:27 +0000
-Message-ID: <459995.patch.f05f1abb5e0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] hugs: Fix build failure
+Date: Sun, 09 Nov 2025 07:53:28 +0000
+Message-ID: <459995.patch.4e3eb5a44fcc@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/f05f1abb5e0c2d3216011992a2ec0c72eefc95f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/4e3eb5a44fcc7a87ae9b2e5f95fe64023c5467cb
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This indirectly marks element-desktop as insecure. This might not be
-desirable. I don't see a comment in jitsi-meet as to why it is
-vulnerable in the same way libolm is, so I don't have a way to verify
-if jitsi-meet actually is vulerable or not...
+We change to Lennart Augustsson's branch in preparation for booting
+MicroHs via Hugs.
 ---
- pkgs/by-name/el/element-web-unwrapped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/hu/hugs/package.nix | 26 ++++++++++++--------------
+ 1 file changed, 12 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
-index 1c842d2fe8ec..b8d6f9a5e80e 100644
---- a/pkgs/by-name/el/element-web-unwrapped/package.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation (
-       runHook preInstall
+diff --git a/pkgs/by-name/hu/hugs/package.nix b/pkgs/by-name/hu/hugs/package.nix
+index 4bc39894a6fb..d256e99d76a1 100644
+--- a/pkgs/by-name/hu/hugs/package.nix
++++ b/pkgs/by-name/hu/hugs/package.nix
+@@ -1,29 +1,28 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   bison,
+ }:
  
-       cp -R webapp $out
--      tar --extract --to-stdout --file ${jitsi-meet.src} jitsi-meet/libs/external_api.min.js > $out/jitsi_external_api.min.js
-+      cp ${jitsi-meet}/libs/external_api.min.js $out/jitsi_external_api.min.js
-       echo "${finalAttrs.version}" > "$out/version"
-       jq -s '.[0] * $conf' "config.sample.json" --argjson "conf" '${builtins.toJSON noPhoningHome}' > "$out/config.json"
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "hugs98";
+   version = "2006-09";
  
+-  src = fetchurl {
+-    url = "https://www.haskell.org/hugs/downloads/${version}/hugs98-Sep2006.tar.gz";
+-    sha256 = "1dj65c39zpy6qqvvrwns2hzj6ipnd4ih655xj7kgyk2nfdvd5x1w";
++  src = fetchFromGitHub {
++    owner = "augustss";
++    repo = "hugs98-plus-Sep2006";
++    rev = "1f7b60e05b12df00d715d535bb01c189bc1b9b3c";
++    hash = "sha256-g6/4kmdWKGDIu5PXVfP8O6Fl3v4bstXWAVkoxZiS6qo=";
+   };
+ 
+-  patches = [
+-    (fetchurl {
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/hsbase_inline.patch?h=hugs";
+-      name = "hsbase_inline.patch";
+-      sha256 = "1h0sp16d17hlm6gj7zdbgwrjwi2l4q02m8p0wd60dp4gn9i9js0v";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ bison ];
+ 
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error=implicit-int"
++    "-Wno-error=implicit-function-declaration"
++  ];
++
+   postUnpack = "find -type f -exec sed -i 's@/bin/cp@cp@' {} +";
+ 
+   preConfigure = "unset STRIP";
+@@ -45,7 +44,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    broken = stdenv.hostPlatform.isDarwin;
+     mainProgram = "hugs";
+     homepage = "https://www.haskell.org/hugs";
+     description = "Haskell interpreter";
