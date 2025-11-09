@@ -1,37 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hey2022" <hey2022@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxp: 1.55.0 -> 1.56.0
-Date: Sun, 09 Nov 2025 01:58:41 +0000
-Message-ID: <459938.patch.8d2e2814cf20@nixpkgs.nixlore.dev>
-In-Reply-To: <459938@nixpkgs.nixlore.dev>
-References: <459938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ankiAddons.ajt-card-management: init at 25.10.14.0
+Date: Sun, 09 Nov 2025 01:58:57 +0000
+Message-ID: <459939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459938/commits/8d2e2814cf205cea94c043a220c905bc336d026e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459939
+X-GitHub-Login: hey2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmuxp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add the anki addon AJT Card Management
+https://github.com/Ajatt-Tools/learn-now-button
+https://ankiweb.net/shared/info/1021636467
 
-diff --git a/pkgs/by-name/tm/tmuxp/package.nix b/pkgs/by-name/tm/tmuxp/package.nix
-index 399cd8560c4b..590072e7f7f4 100644
---- a/pkgs/by-name/tm/tmuxp/package.nix
-+++ b/pkgs/by-name/tm/tmuxp/package.nix
-@@ -7,12 +7,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tmuxp";
--  version = "1.55.0";
-+  version = "1.56.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-reC609nY1kdmQInAphAfmSTZQQqitTD88EBv/4mU3h0=";
-+    hash = "sha256-6Nc6JHNZM6OUgoOfpD4wCDUlLAb2kLBplm1IjuVG/q8=";
-   };
- 
-   build-system = with python3Packages; [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459939
+base-commit: 5b0be8c3aacbebdb303311b52fe2718e4e5aeb7a
