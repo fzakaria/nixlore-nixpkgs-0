@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zha: 0.0.77 -> 0.0.78
-Date: Sun, 09 Nov 2025 19:34:21 +0000
-Message-ID: <460046.merged.1762716861@nixpkgs.nixlore.dev>
-In-Reply-To: <460046@nixpkgs.nixlore.dev>
-References: <460046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: fix build failure
+Date: Sun, 09 Nov 2025 19:34:29 +0000
+Message-ID: <459912.c3508736530@nixpkgs.nixlore.dev>
+In-Reply-To: <459912@nixpkgs.nixlore.dev>
+References: <459912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460046
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459912#issuecomment-3508736530
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa063c82fe8e718c3ebd2778458f7efa10c58f9d.
+Direct link to the upstream fix: https://github.com/OpenCPN/OpenCPN/pull/4888
