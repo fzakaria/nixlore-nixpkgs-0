@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool-tui: 0.5.1 -> 0.5.6
-Date: Sun, 09 Nov 2025 18:16:07 +0000
-Message-ID: <459285.merged.1762712167@nixpkgs.nixlore.dev>
-In-Reply-To: <459285@nixpkgs.nixlore.dev>
-References: <459285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container: 0.5.0 -> 0.6.0
+Date: Sun, 09 Nov 2025 18:25:55 +0000
+Message-ID: <459440.r3440233551@nixpkgs.nixlore.dev>
+In-Reply-To: <459440@nixpkgs.nixlore.dev>
+References: <459440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459285
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459440#pullrequestreview-3440233551
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c60d521359a27a4279326ac5daca8044f8ae292b.
+Approved.
+
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
