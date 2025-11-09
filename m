@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sse-starlette: 3.0.2 -> 3.0.3
-Date: Sun, 09 Nov 2025 06:57:16 +0000
-Message-ID: <458320.closed.1762671436@nixpkgs.nixlore.dev>
-In-Reply-To: <458320@nixpkgs.nixlore.dev>
-References: <458320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 9.0.5 -> 9.0.6
+Date: Sun, 09 Nov 2025 08:32:31 +0000
+Message-ID: <458106.r3439510599@nixpkgs.nixlore.dev>
+In-Reply-To: <458106@nixpkgs.nixlore.dev>
+References: <458106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458320
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458106#pullrequestreview-3439510599
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Tested working on aarch64 and x86_64.
+
+Reviewed-by: korken89 <korken89@users.noreply.github.com>
