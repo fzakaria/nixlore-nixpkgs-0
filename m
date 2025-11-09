@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.lsp-tree-sitter: 0.0.18 -> 0.1.1
-Date: Sun, 09 Nov 2025 13:32:23 +0000
-Message-ID: <459340.c3508323231@nixpkgs.nixlore.dev>
-In-Reply-To: <459340@nixpkgs.nixlore.dev>
-References: <459340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keychain: 2.9.7 -> 2.9.8
+Date: Sun, 09 Nov 2025 13:37:09 +0000
+Message-ID: <459497.r3439991066@nixpkgs.nixlore.dev>
+In-Reply-To: <459497@nixpkgs.nixlore.dev>
+References: <459497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459340#issuecomment-3508323231
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459497#pullrequestreview-3439991066
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pygerber on Darwin already fails like this on Hydra - cc @clemjvdm .
+Approved.
+
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
