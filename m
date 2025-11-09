@@ -1,15 +1,19 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.0.35 -> 2.0.36
-Date: Sun, 09 Nov 2025 08:36:19 +0000
-Message-ID: <459824.c3507694592@nixpkgs.nixlore.dev>
-In-Reply-To: <459824@nixpkgs.nixlore.dev>
-References: <459824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-aliases: correct error message for gpapi
+Date: Sun, 09 Nov 2025 08:41:08 +0000
+Message-ID: <459882.r3439524321@nixpkgs.nixlore.dev>
+In-Reply-To: <459882@nixpkgs.nixlore.dev>
+References: <459882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459824#issuecomment-3507694592
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459882#pullrequestreview-3439524321
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+I mean, it was broken and didn't receive more maintenance *because* it was superseded. I don't think my initial message was necessarily wrong, but this is more precise and informative. Thank you!
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
