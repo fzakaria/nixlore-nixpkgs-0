@@ -1,15 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl: 8.16.0 -> 8.17.0
-Date: Sun, 09 Nov 2025 17:26:22 +0000
-Message-ID: <458808.c3508548036@nixpkgs.nixlore.dev>
-In-Reply-To: <458808@nixpkgs.nixlore.dev>
-References: <458808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tail-tray: 0.2.23 -> 0.2.27
+Date: Sun, 09 Nov 2025 17:49:47 +0000
+Message-ID: <458744.rc2508218826@nixpkgs.nixlore.dev>
+In-Reply-To: <458744.patch.cfbc41e7cbe4@nixpkgs.nixlore.dev>
+References: <458744@nixpkgs.nixlore.dev> <458744.patch.cfbc41e7cbe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458808#issuecomment-3508548036
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458744#discussion_r2508218826
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream dropped some feature and build flags, but it seems like our derivation doesn't need any changes, as we didn't support those.
+> diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
+> @@ -12,24 +12,15 @@
+> [...]
+>      tag = "v${version}";
+> -    hash = "sha256-fnr7EheVG3G4oLAe9liAy5qCDED/7eL0mUiE0qXsco4=";
+> +    hash = "sha256-/T7t8I1cfhNmTW277X8lz68qsp2KIDJPxAgUibh6O+w=";
+>    };
+>  
+> -  patches = [
+> -    # https://github.com/SneWs/tail-tray/pull/82
+> -    (fetchpatch {
+
+Remove fetchpatch from arguments.
