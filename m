@@ -1,8 +1,8 @@
 From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlequalizer: init at 1.0.0
-Date: Sun, 09 Nov 2025 23:10:07 +0000
-Message-ID: <459902.closed.1762729807@nixpkgs.nixlore.dev>
+Date: Sun, 09 Nov 2025 23:10:14 +0000
+Message-ID: <459902.reopened.1762729814@nixpkgs.nixlore.dev>
 In-Reply-To: <459902@nixpkgs.nixlore.dev>
 References: <459902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
