@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "adeci" <adeci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librenms: 25.9.1 -> 25.10.0
-Date: Sun, 09 Nov 2025 03:17:57 +0000
-Message-ID: <456011.c3507474630@nixpkgs.nixlore.dev>
-In-Reply-To: <456011@nixpkgs.nixlore.dev>
-References: <456011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit, fetchFromGitHub: preserve attributes through overrideAttrs
+Date: Sun, 09 Nov 2025 03:30:38 +0000
+Message-ID: <455637.c3507481434@nixpkgs.nixlore.dev>
+In-Reply-To: <455637@nixpkgs.nixlore.dev>
+References: <455637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456011#issuecomment-3507474630
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455637#issuecomment-3507481434
+X-GitHub-Login: adeci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport in #456536
+Closing, succeeded by #456751
