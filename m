@@ -1,27 +1,17 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: fix build on darwin
-Date: Sun, 09 Nov 2025 12:39:15 +0000
-Message-ID: <458593.rc2507998503@nixpkgs.nixlore.dev>
-In-Reply-To: <458593.rc2507784211@nixpkgs.nixlore.dev>
-References: <458593@nixpkgs.nixlore.dev> <458593.rc2507784211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logrotate: Enable tests
+Date: Sun, 09 Nov 2025 12:55:09 +0000
+Message-ID: <458969.c3508269184@nixpkgs.nixlore.dev>
+In-Reply-To: <458969@nixpkgs.nixlore.dev>
+References: <458969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458593#discussion_r2507998503
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458969#issuecomment-3508269184
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zeal/package.nix b/pkgs/by-name/ze/zeal/package.nix
-> @@ -47,6 +47,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
-> +  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/{Applications,bin}
-> +    cp -r Zeal.app $out/Applications
-> +    ln -s $out/Applications/Zeal.app/Contents/MacOS/Zeal $out/bin
+@tobim Thanks for testing! The darwin.linux-builder failure should be unrelated, because this PR doesn't change the output of the build.
 
-Thanks for catching that.
+If this PR looks good to you, you can merge it yourself as the maintainer of it using the merge bot instructions here: https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#using-the-merge-bot :)
