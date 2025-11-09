@@ -1,27 +1,17 @@
-From: "coolGi69" <coolGi69@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
-Date: Sun, 09 Nov 2025 22:06:08 +0000
-Message-ID: <459868.rc2508353250@nixpkgs.nixlore.dev>
-In-Reply-To: <459868.rc2507597231@nixpkgs.nixlore.dev>
-References: <459868@nixpkgs.nixlore.dev> <459868.rc2507597231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-isearch: 2.20220925.4.0a-unstable-2025-11-02 -> 2.20220925.4.0a-unstable-2025-11-05
+Date: Sun, 09 Nov 2025 22:06:19 +0000
+Message-ID: <460026.r3440389414@nixpkgs.nixlore.dev>
+In-Reply-To: <460026@nixpkgs.nixlore.dev>
+References: <460026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#discussion_r2508353250
-X-GitHub-Login: coolGi69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460026#pullrequestreview-3440389414
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/baballonia/package.nix b/pkgs/by-name/ba/baballonia/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +
-> +  makeWrapperArgs = [
-> +    "--chdir"
-> +    "${placeholder "out"}/lib/baballonia"
-> +  ];
-> +
-> +  postUnpack = ''
-> +    cp ${internal} $sourceRoot/src/Baballonia.Desktop/_internal.zip
+Approved.
 
-I was thinking it'd probs be better to avoid a copy, isn't needed.
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
