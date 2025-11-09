@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.{floaterm,volt}: init
-Date: Sun, 09 Nov 2025 19:52:58 +0000
-Message-ID: <459904.rc2508291545@nixpkgs.nixlore.dev>
-In-Reply-To: <459904.rc2508108236@nixpkgs.nixlore.dev>
-References: <459904@nixpkgs.nixlore.dev> <459904.rc2508108236@nixpkgs.nixlore.dev>
+Date: Sun, 09 Nov 2025 19:54:20 +0000
+Message-ID: <459904.r3440331820@nixpkgs.nixlore.dev>
+In-Reply-To: <459904@nixpkgs.nixlore.dev>
+References: <459904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459904#discussion_r2508291545
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459904#pullrequestreview-3440331820
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -22234,6 +22247,19 @@ final: prev: {
-> [...]
-> +      repo = "volt";
-> +      rev = "620de1321f275ec9d80028c68d1b88b409c0c8b1";
-> +      sha256 = "16fwa08k396qq8xw4vy3a8xlyhkjm4sypjr5q3mfnr0pwkbshxp5";
-> +    };
-> +    meta.homepage = "https://github.com/nvzone/volt/";
-> +    meta.hydraPlatforms = [ ];
-> +  };
-> +
+Approved.
 
-Thanks
+Does make me wonder if all of them need that prefix, don't remember why they have it.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
