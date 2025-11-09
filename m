@@ -1,28 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlsplitter: init at 0.2.0
-Date: Sun, 09 Nov 2025 18:10:45 +0000
-Message-ID: <459971.rc2508231396@nixpkgs.nixlore.dev>
-In-Reply-To: <459971.rc2507829721@nixpkgs.nixlore.dev>
-References: <459971@nixpkgs.nixlore.dev> <459971.rc2507829721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zensical: init at 0.0.15
+Date: Sun, 09 Nov 2025 18:18:00 +0000
+Message-ID: <460052.c3508654599@nixpkgs.nixlore.dev>
+In-Reply-To: <460052@nixpkgs.nixlore.dev>
+References: <460052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#discussion_r2508231396
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460052#issuecomment-3508654599
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zlsplitter/package.nix b/pkgs/by-name/zl/zlsplitter/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +  # LTO needs special setup on Linux
-> +  postPatch = ''
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
-> +  '';
-> +
-> +  cmakeFlags = [
-> +    (lib.cmakeFeature "KFR_ARCHS" (if clangStdenv.isAarch64 then "neon64" else "sse2;avx;avx2"))
+> Basically, I need to include [github:zensical/zensical `dist/`](https://github.com/zensical/ui/tree/master/dist) as `python/zensical/templates/`.
 
-OK, so then the 3 PRs are OK like they are, right?
-Could you approve them?
+or use `fetchPypi`, cuz the Pypi archive already includes the template
