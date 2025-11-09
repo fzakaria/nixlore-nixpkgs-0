@@ -1,46 +1,49 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/i18n: handle C locale better
-Date: Sun, 09 Nov 2025 09:44:25 +0000
-Message-ID: <460010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/i18n: handle C locale better
+Date: Sun, 09 Nov 2025 09:44:26 +0000
+Message-ID: <460010.patch.a097c89d375f@nixpkgs.nixlore.dev>
+In-Reply-To: <460010@nixpkgs.nixlore.dev>
+References: <460010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460010/commits/a097c89d375ff25ff6af8fe307841171c1bde90c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/i18n.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460010
-base-commit: c1e348c9bacd5a78708aba5357f3da41c15903f2
+diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+index e9955859bffd..fa2dc691d793 100644
+--- a/nixos/modules/config/i18n.nix
++++ b/nixos/modules/config/i18n.nix
+@@ -7,13 +7,15 @@
+ let
+   sanitizeUTF8Capitalization =
+     lang: (lib.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] lang);
+-  aggregatedLocales = [
++  aggregatedLocales = lib.optionals (config.i18n.defaultLocale != "C") [
+     "${config.i18n.defaultLocale}/${config.i18n.defaultCharset}"
+   ]
+   ++ lib.pipe config.i18n.extraLocaleSettings [
+     # See description of extraLocaleSettings for why is this ignored here.
+     (x: lib.removeAttrs x [ "LANGUAGE" ])
+     (lib.mapAttrs (n: v: (sanitizeUTF8Capitalization v)))
++    # C locales are always installed
++    (lib.filterAttrs (n: v: v != "C"))
+     (lib.mapAttrsToList (LCRole: lang: lang + "/" + (config.i18n.localeCharsets.${LCRole} or "UTF-8")))
+   ]
+   ++ (map sanitizeUTF8Capitalization (
+@@ -111,6 +113,9 @@ in
+         description = ''
+           Per each {option}`i18n.extraLocaleSettings`, choose the character set
+           to use for it. Essentially defaults to UTF-8 for all of them.
++
++          Note that for a locale category that uses the `C` locale, setting a
++          character set to it via this setting is ignored.
+         '';
+       };
+ 
