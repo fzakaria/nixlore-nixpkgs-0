@@ -1,38 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Break Yang" <breakds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.types-pytz: 2025.2.0.20250809 -> 2025.2.0.20251108
-Date: Sun, 09 Nov 2025 07:54:18 +0000
-Message-ID: <459995.patch.aaaa9a468d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] temporal-ui-server: init at 2.43.2
+Date: Sun, 09 Nov 2025 07:54:19 +0000
+Message-ID: <459995.patch.5fc1ba194381@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/aaaa9a468d06ebd1191734544f41fe789d05db21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/5fc1ba1943818c41d20e03c53b9d342ab0308569
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-pytz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../by-name/te/temporal-ui-server/package.nix | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/te/temporal-ui-server/package.nix
 
-diff --git a/pkgs/development/python-modules/types-pytz/default.nix b/pkgs/development/python-modules/types-pytz/default.nix
-index 0c5d3899ac7d..d55626637223 100644
---- a/pkgs/development/python-modules/types-pytz/default.nix
-+++ b/pkgs/development/python-modules/types-pytz/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-pytz";
--  version = "2025.2.0.20250809";
-+  version = "2025.2.0.20251108";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_pytz";
-     inherit version;
--    hash = "sha256-Ii4y5qKbsohx+INOh4XjgB8txEQccVzSCCsnHuy+IeU=";
-+    hash = "sha256-/Kh5F4Nq6EPwcSlWe3TBkp8YcGEGgbTJLLhqPfWBe9s=";
-   };
- 
-   build-system = [ setuptools ];
+diff --git a/pkgs/by-name/te/temporal-ui-server/package.nix b/pkgs/by-name/te/temporal-ui-server/package.nix
+new file mode 100644
+index 000000000000..7546e44b7da0
+--- /dev/null
++++ b/pkgs/by-name/te/temporal-ui-server/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "temporal-ui-server";
++  version = "2.43.2";
++
++  src = fetchFromGitHub {
++    owner = "temporalio";
++    repo = "ui-server";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Z7a/21whiCjiQiqKE8aDcptSFw+op82xnqXfzVjGw6o=";
++  };
++
++  vendorHash = "sha256-HmysULH81cYOuMyW9qZRsQhv7chDobD7PnWmu3uCvJw=";
++
++  postInstall = ''
++    mv $out/bin/server $out/bin/temporal-ui-server
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/temporalio/ui-server/releases/tag/${finalAttrs.src.tag}";
++    homepage = "https://github.com/temporalio/ui-server";
++    description = "Golang Server for Temporal Web UI";
++    longDescription = ''
++      The Temporal Web UI provides users with Workflow Execution state and metadata
++      for debugging purposes. This golang server provides a binary that you can run
++      to serve the compiled temporal ui (https://github.com/temporalio/ui).
++    '';
++    mainProgram = "temporal-ui-server";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ breakds ];
++  };
++})
