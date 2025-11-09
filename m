@@ -1,44 +1,15 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci: fix "needs: reviewer" label being removed after self review
-Date: Sun, 09 Nov 2025 13:16:21 +0000
-Message-ID: <460048.patch.eb8cfea79d7c@nixpkgs.nixlore.dev>
-In-Reply-To: <460048@nixpkgs.nixlore.dev>
-References: <460048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orjail: remove
+Date: Sun, 09 Nov 2025 13:20:03 +0000
+Message-ID: <459974.c3508308971@nixpkgs.nixlore.dev>
+In-Reply-To: <459974@nixpkgs.nixlore.dev>
+References: <459974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460048/commits/eb8cfea79d7cee6287e4752452824c00963a5f87
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459974#issuecomment-3508308971
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/github-script/bot.js | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index 2b52955307ae..65db03ffaee5 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -210,7 +210,7 @@ module.exports = async ({ github, context, core, dry }) => {
-       }
-     }
- 
--    // Check for any human reviews other than GitHub actions and other GitHub apps.
-+    // Check for any human reviews other than the PR author, GitHub actions and other GitHub apps.
-     // Accounts could be deleted as well, so don't count them.
-     const reviews = (
-       await github.paginate(github.rest.pulls.listReviews, {
-@@ -218,7 +218,11 @@ module.exports = async ({ github, context, core, dry }) => {
-         pull_number,
-       })
-     ).filter(
--      (r) => r.user && !r.user.login.endsWith('[bot]') && r.user.type !== 'Bot',
-+      (r) =>
-+        r.user &&
-+        !r.user.login.endsWith('[bot]') &&
-+        r.user.type !== 'Bot' &&
-+        r.user.id !== pull_request.user?.id,
-     )
- 
-     const approvals = new Set(
+Thank you for the cleanup!
