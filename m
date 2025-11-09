@@ -1,21 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ansible-lint: 25.8.1 -> 25.8.2
-Date: Sun, 09 Nov 2025 19:44:51 +0000
-Message-ID: <460133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansible-lint: 25.8.1 -> 25.8.2
+Date: Sun, 09 Nov 2025 19:44:52 +0000
+Message-ID: <460133.patch.2e66f4f53354@nixpkgs.nixlore.dev>
+In-Reply-To: <460133@nixpkgs.nixlore.dev>
+References: <460133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460133/commits/2e66f4f53354cdcbaa881e283b7ee67ebb7cbce3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #437116.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7741401e734a88a45cd0dd1c574069c1188e8d24)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/460133
-base-commit: 0155eaa5cdd08bbbe6d5b3c46decb7d83c821dfd
+ pkgs/by-name/an/ansible-lint/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/an/ansible-lint/package.nix b/pkgs/by-name/an/ansible-lint/package.nix
+index 2512ae5bb914..9fe6b8583977 100644
+--- a/pkgs/by-name/an/ansible-lint/package.nix
++++ b/pkgs/by-name/an/ansible-lint/package.nix
+@@ -8,13 +8,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "ansible-lint";
+-  version = "25.8.1";
++  version = "25.8.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "ansible_lint";
+-    hash = "sha256-BAWePPW2ROeW4h1EUARiHR4kVOOuto0e6gpJ9lDvMhk=";
++    hash = "sha256-Nd093RLYBjh2kVvy8GuaG4D9J6fLHKTOUcjOu4RpCSI=";
+   };
+ 
+   postPatch = ''
