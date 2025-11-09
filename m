@@ -1,67 +1,60 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AWildLeon" <AWildLeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.caldav: 2.0.1 -> 2.1.0
-Date: Sun, 09 Nov 2025 01:01:03 +0000
-Message-ID: <459917.c3507256290@nixpkgs.nixlore.dev>
-In-Reply-To: <459917@nixpkgs.nixlore.dev>
-References: <459917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] technitium-dns-server: 13.6.0 -> 14.0.0
+Date: Sun, 09 Nov 2025 01:02:37 +0000
+Message-ID: <459924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459917#issuecomment-3507256290
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459924
+X-GitHub-Login: AWildLeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Resolves #459765
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Reopened after I fixed the commit name in #459783
+Sorry about that.
 
-Command: `nixpkgs-review pr 459917 --additional-package calendar-cli.passthru.tests`
-Commit: `f3ef9cafafe6722445daa3b14da592462a8432b6`
+## Things done
+
+Update Technitium DNS Server and its library to 14.0.0.
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- gtg
-
-  :white_check_mark: 11 packages built:
-
-- calendar-cli
-- calendar-cli.dist
-- calendar-cli.passthru.tests.radicale
-- errands
-- home-assistant-component-tests.caldav
-- open-web-calendar
-- open-web-calendar.dist
-- python312Packages.caldav
-- python312Packages.caldav.dist
-- python313Packages.caldav
-- python313Packages.caldav.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-gtg
-<pre>/nix/store/cfapjd2rvqrpry4grb0kljnp8bvnvfxz-python3-3.13.8/lib/python3.13/importlib/__init__.py:88: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-../tests/backend/backend_caldav_test.py:5: in &lt;module&gt;
-    import vobject
-E   ModuleNotFoundError: No module named &#x27;vobject&#x27;
-=============================== warnings summary ===============================
-../GTG/gtk/editor/taskview.py:27
-  /build/source/GTG/gtk/editor/taskview.py:27: PyGIWarning: Gtk was imported without specifying a version first. Use gi.require_version(&#x27;Gtk&#x27;, &#x27;3.0&#x27;) before import to ensure that the right version gets loaded.
-    from gi.repository import Gtk, GLib, Gdk, GObject, GtkSource
-
-../GTG/gtk/editor/taskview.py:27
-  /build/source/GTG/gtk/editor/taskview.py:27: PyGIWarning: GtkSource was imported without specifying a version first. Use gi.require_version(&#x27;GtkSource&#x27;, &#x27;4&#x27;) before import to ensure that the right version gets loaded.
-    from gi.repository import Gtk, GLib, Gdk, GObject, GtkSource
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR ../tests/backend/backend_caldav_test.py
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-========================= 2 warnings, 1 error in 2.71s =========================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/459924
+base-commit: a967f003bd8b82d0eeb68fec857715a6e8e7a080
