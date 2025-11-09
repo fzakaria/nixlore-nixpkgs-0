@@ -1,21 +1,29 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlsplitter: init at 0.2.0
-Date: Sun, 09 Nov 2025 11:45:16 +0000
-Message-ID: <459971.c3508051595@nixpkgs.nixlore.dev>
-In-Reply-To: <459971@nixpkgs.nixlore.dev>
-References: <459971@nixpkgs.nixlore.dev>
+Date: Sun, 09 Nov 2025 11:46:09 +0000
+Message-ID: <459971.rc2507929540@nixpkgs.nixlore.dev>
+In-Reply-To: <459971.rc2507829721@nixpkgs.nixlore.dev>
+References: <459971@nixpkgs.nixlore.dev> <459971.rc2507829721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#issuecomment-3508051595
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#discussion_r2507929540
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bandithedoge Thanks for the review.
-As for the repeated code: I too noticed this, but only after packaging all three.
-I'm not sure yet how to best go about de-duplicating the code.
-One snag is that the plugin type is sometimes capitalized, sometimes not and sometimes it has a " 2" suffix.
+> diff --git a/pkgs/by-name/zl/zlsplitter/package.nix b/pkgs/by-name/zl/zlsplitter/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  # LTO needs special setup on Linux
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
+> +  '';
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeFeature "KFR_ARCHS" (if clangStdenv.isAarch64 then "neon64" else "sse2;avx;avx2"))
 
-Ideally upstream would make a single repo that has all the others as submodules, like https://github.com/x42/x42-plugins
-Would that ben an option, @zsliu98?
+`hostPlatform`refers to the platform on which the package will be run: https://nixos.org/manual/nixpkgs/unstable/#ssec-cross-platform-parameters
+
+I think we should still make `avx` and `avx2` depend on these attributes to allow more build customizability for users with old CPUs.
