@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doublecmd: 1.1.29 -> 1.1.30
-Date: Sun, 09 Nov 2025 21:32:49 +0000
-Message-ID: <460164.patch.8cb3f2194a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <460164@nixpkgs.nixlore.dev>
-References: <460164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrsc-launcher: init at 5.29.0
+Date: Sun, 09 Nov 2025 21:33:20 +0000
+Message-ID: <460098.c3508856933@nixpkgs.nixlore.dev>
+In-Reply-To: <460098@nixpkgs.nixlore.dev>
+References: <460098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460164/commits/8cb3f2194a8d35caf5d5ce7734e1b48b8f2c9d9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460098#issuecomment-3508856933
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doublecmd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> java.io.IOException: Cannot run program "java" (in directory "/home/keenan/.cache/nixpkgs-review/pr-460098-1/.local/share/openrsc/extras/rsctimes"): error=2, No such file or directory
+>         at java.lang.ProcessBuilder.start(ProcessBuilder.java:1048)
+>         at java.lang.Runtime.exec(Runtime.java:593)
+>         at launcher.Utils.CmdRunner.run(CmdRunner.java:27)
+>         at java.lang.Thread.run(Thread.java:750)
+> Caused by: java.io.IOException: error=2, No such file or directory
+>         at java.lang.UNIXProcess.forkAndExec(Native Method)
+>         at java.lang.UNIXProcess.<init>(UNIXProcess.java:247)
+>         at java.lang.ProcessImpl.start(ProcessImpl.java:134)
+>         at java.lang.ProcessBuilder.start(ProcessBuilder.java:1029)
+>         ... 3 more
 
-diff --git a/pkgs/by-name/do/doublecmd/package.nix b/pkgs/by-name/do/doublecmd/package.nix
-index 7cf0bb6e70ed..c3e24ede3e80 100644
---- a/pkgs/by-name/do/doublecmd/package.nix
-+++ b/pkgs/by-name/do/doublecmd/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "doublecmd";
--  version = "1.1.29";
-+  version = "1.1.30";
- 
-   src = fetchFromGitHub {
-     owner = "doublecmd";
-     repo = "doublecmd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WEBCP5l9XZhule26thiti/NQpT0FPSu7b6ZffouHipQ=";
-+    hash = "sha256-QEjwZ4jYkmgym4ap7GGD02O2yvEHFOw0jp6f65dfO+w=";
-   };
- 
-   nativeBuildInputs = [
+I see there are many small issues with this package, regarding this error it can be solved by adding this to the MakeWrapper:
+`--prefix PATH : ${jdk8}/bin`
