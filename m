@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-config-doctor: init at 0.3.8
-Date: Sun, 09 Nov 2025 15:57:42 +0000
-Message-ID: <454638.r3440104392@nixpkgs.nixlore.dev>
-In-Reply-To: <454638@nixpkgs.nixlore.dev>
-References: <454638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vital: cleanup, add desktop item, add maintainer l1npengtul
+Date: Sun, 09 Nov 2025 20:42:48 +0000
+Message-ID: <454877.merged.1762720968@nixpkgs.nixlore.dev>
+In-Reply-To: <454877@nixpkgs.nixlore.dev>
+References: <454877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454638#pullrequestreview-3440104392
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454877
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 40ffa1531e37a95dbbfafa34f35cf22e161b300b.
