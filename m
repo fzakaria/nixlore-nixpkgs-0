@@ -1,55 +1,59 @@
-From: "unlsycn" <unlsycn@users.noreply.github.com>
+From: "unlsycn" <unlsycn@unlsycn.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-boot: add support for extra UEFI drivers
-Date: Sun, 09 Nov 2025 06:24:17 +0000
-Message-ID: <459977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-boot: add support for extra UEFI drivers
+Date: Sun, 09 Nov 2025 06:24:18 +0000
+Message-ID: <459977.patch.b5697df710db@nixpkgs.nixlore.dev>
+In-Reply-To: <459977@nixpkgs.nixlore.dev>
+References: <459977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459977/commits/b5697df710db14fb2e655bfbf0e4b657d58612e0
 X-GitHub-Login: unlsycn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd-boot automatically loads any UEFI drivers placed in `$ESP/EFI/systemd/drivers/` to provide additional filesystems support.
+systemd-boot automatically loads any UEFI drivers placed in
+`$ESP/EFI/systemd/drivers/` to provide additional filesystems support.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: unlsycn <unlsycn@unlsycn.com>
 ---
+ .../boot/loader/systemd-boot/systemd-boot.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/459977
-base-commit: 5919c518fcfae4ca538dff2eacdeaba97ef6d63f
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+index 487c9995e0c8..72f1d04fdac0 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+@@ -96,6 +96,12 @@ let
+             ${pkgs.coreutils}/bin/install -D /dev/null "${bootMountPoint}/${nixosDir}/.extra-files/loader/entries/"${escapeShellArg n}
+           '') cfg.extraEntries
+         )}
++
++        ${concatStrings (
++          mapAttrsToList (n: v: ''
++            ${pkgs.coreutils}/bin/install -Dp "${v}" "${efiSysMountPoint}/"${escapeShellArg n}
++          '') cfg.extraEfiDrivers
++        )}
+       '';
+     };
+   };
+@@ -401,6 +407,19 @@ in
+       '';
+     };
+ 
++    extraEfiDrivers = mkOption {
++      type = types.attrsOf types.path;
++      default = { };
++      example = literalExpression ''
++        { "ext4_x64.efi" = "''${pkgs.refind}/share/refind/drivers_x64/ext4_x64.efi"; }
++      '';
++      description = ''
++        A set of EFI drivers to be copied to {file}`$ESP/EFI/systemd/drivers`.
++        Each attribute name denotes the destination file name, while the
++        corresponding attribute value specifies the source file.
++      '';
++    };
++
+     graceful = mkOption {
+       default = false;
+ 
