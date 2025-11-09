@@ -1,109 +1,71 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "PlasmaPower" <PlasmaPower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: init at 0.7.0
-Date: Sun, 09 Nov 2025 18:17:03 +0000
-Message-ID: <460074.c3508653848@nixpkgs.nixlore.dev>
-In-Reply-To: <460074@nixpkgs.nixlore.dev>
-References: <460074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cemu-ti: disable deploy script generation
+Date: Sun, 09 Nov 2025 18:20:33 +0000
+Message-ID: <460106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460074#issuecomment-3508653848
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460106
+X-GitHub-Login: PlasmaPower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes the build. The deploy script generation is broken with Qt 6.10 and not used by this package. The initial error was that `FILENAME_VARIABLE` has been removed in favor of the rename `OUTPUT_SCRIPT` in Qt 6.10, but even after fixing that there's another more complicated error about dependency paths, and we don't use the deploy script anyways.
+
+ZHF: #457852
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 460074`
-Commit: [`3908ef397430617ec44865e0c337e1bfcfd98891`](https://github.com/NixOS/nixpkgs/commit/3908ef397430617ec44865e0c337e1bfcfd98891) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3908ef397430617ec44865e0c337e1bfcfd98891..pull/460074/head))
-Merge: [`eb231c06e30aa4a9d36dd32a417521312b5dd7da`](https://github.com/NixOS/nixpkgs/commit/eb231c06e30aa4a9d36dd32a417521312b5dd7da)
+Command: `nixpkgs-review`
+Commit: `528ae39cd99815631ffe21776675e3ac30b2b5b1`
 
-Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/19212332729
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-460074-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/xjasblg63f46ynll609jpyk89nx8j04m-resterm-0.7.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-460074-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/34d78qlqw4ddqy6v15y03msj8inb5mas-resterm-0.7.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-460074-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/3qswfykv5n3b5jfrx56sswpydasjqka5-resterm-0.7.0
-```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- resterm
+- cemu-ti
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- resterm
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- resterm
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-darwin`
-
-resterm
-<pre>Building subPackage ./internal/theme
-Building subPackage ./internal/traceutil
-Building subPackage ./internal/ui
-Building subPackage ./internal/ui/textarea
-Building subPackage ./internal/update
-Building subPackage ./internal/vars
-buildPhase completed in 2 minutes 45 seconds
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-ok  	github.com/unkn0wn-root/resterm/cmd/resterm	1.315s
-ok  	github.com/unkn0wn-root/resterm/internal/analysis	0.310s
-ok  	github.com/unkn0wn-root/resterm/internal/config	0.366s
-ok  	github.com/unkn0wn-root/resterm/internal/filesvc	0.318s
-ok  	github.com/unkn0wn-root/resterm/internal/grpcclient	0.622s
-ok  	github.com/unkn0wn-root/resterm/internal/history	0.366s
---- FAIL: TestExecuteCapturesTraceTimeline (0.01s)
-    executor_test.go:274: expected response duration and timeline duration to match within 1ms, got diff 1.53025ms
-FAIL
-FAIL	github.com/unkn0wn-root/resterm/internal/httpclient	2.854s
-FAIL</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- resterm
+GitHub: https://github.com/NixOS/nixpkgs/pull/460106
+base-commit: 83d73e9cbb8db8b655d2cd10fc1535ab93200e32
