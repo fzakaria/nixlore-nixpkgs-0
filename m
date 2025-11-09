@@ -1,55 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vgmtools: 0.1-unstable-2025-10-22 -> 0.1-unstable-2025-11-04
-Date: Sun, 09 Nov 2025 10:22:11 +0000
-Message-ID: <460015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vgmtools: 0.1-unstable-2025-10-22 -> 0.1-unstable-2025-11-04
+Date: Sun, 09 Nov 2025 10:22:12 +0000
+Message-ID: <460015.patch.f57ac16cfff7@nixpkgs.nixlore.dev>
+In-Reply-To: <460015@nixpkgs.nixlore.dev>
+References: <460015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460015/commits/f57ac16cfff7812a3627483e218eed1ad53cb125
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And drop `meta`-wide `with lib`, while we're here.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vg/vgmtools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460015
-base-commit: 0915630f2a10a9578ca9f1b70348f1ba3b414f12
+diff --git a/pkgs/by-name/vg/vgmtools/package.nix b/pkgs/by-name/vg/vgmtools/package.nix
+index ce0e16aadba4..7ecc6f8d8ec5 100644
+--- a/pkgs/by-name/vg/vgmtools/package.nix
++++ b/pkgs/by-name/vg/vgmtools/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "vgmtools";
+-  version = "0.1-unstable-2025-10-22";
++  version = "0.1-unstable-2025-11-04";
+ 
+   src = fetchFromGitHub {
+     owner = "vgmrips";
+     repo = "vgmtools";
+-    rev = "606db7fa229389b80bccb4c6e28b3d71dfddc984";
+-    hash = "sha256-kOkBIN1/FG6snpriLiu8ZMqGa2MXOC79zUZwGrMyk/A=";
++    rev = "d5d1ba5bbe9f5bc78ea0202490a3432465d5f154";
++    hash = "sha256-91smzkVY+SC5zBp0v7VkIkMCZX0vs6ivPnKTyw3ZkW4=";
+   };
+ 
+   nativeBuildInputs = [
