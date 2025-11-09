@@ -1,18 +1,17 @@
-From: "Katzenbiber" <Katzenbiber@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: launches bun instead of opencode
-Date: Sun, 09 Nov 2025 20:34:10 +0000
-Message-ID: <460123.c3508812057@nixpkgs.nixlore.dev>
-In-Reply-To: <460123@nixpkgs.nixlore.dev>
-References: <460123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krane: remove kira-bruneau as maintainer
+Date: Sun, 09 Nov 2025 20:34:23 +0000
+Message-ID: <460139.r3440354310@nixpkgs.nixlore.dev>
+In-Reply-To: <460139@nixpkgs.nixlore.dev>
+References: <460139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460123#issuecomment-3508812057
-X-GitHub-Login: Katzenbiber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460139#pullrequestreview-3440354310
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, apparently I got you perfectly in between introducing the bug and fixing it ;)
-I'll pull in this directly in the meantime
+Approved.
 
-Sorry for the noise
+Reviewed-by: thunze <thunze@users.noreply.github.com>
