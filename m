@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] courier-unicode: 2.3.2 -> 2.4.0, maildrop: 3.1.8 -> 3.2.1
-Date: Sun, 09 Nov 2025 14:51:18 +0000
-Message-ID: <455953.merged.1762699878@nixpkgs.nixlore.dev>
-In-Reply-To: <455953@nixpkgs.nixlore.dev>
-References: <455953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lz4: apply fix for CVE-2025-62813
+Date: Sun, 09 Nov 2025 15:43:17 +0000
+Message-ID: <455945.c3508464252@nixpkgs.nixlore.dev>
+In-Reply-To: <455945@nixpkgs.nixlore.dev>
+References: <455945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455953
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455945#issuecomment-3508464252
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 012524ff316b254943a62413f49df0569b79e4bf.
+@NixOS/nixpkgs-merge-bot merge
