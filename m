@@ -1,19 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencv: update contrib and test data
-Date: Sun, 09 Nov 2025 12:27:28 +0000
-Message-ID: <459592.c3508210911@nixpkgs.nixlore.dev>
-In-Reply-To: <459592@nixpkgs.nixlore.dev>
-References: <459592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2025-10-28 -> 0-unstable-2025-11-06
+Date: Sun, 09 Nov 2025 12:28:31 +0000
+Message-ID: <459849.c3508212950@nixpkgs.nixlore.dev>
+In-Reply-To: <459849@nixpkgs.nixlore.dev>
+References: <459849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459592#issuecomment-3508210911
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459849#issuecomment-3508212950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: build of '/nix/store/wdx8r4x6bhxqip7x668cfg0788b51wq2-opencv4-tests.drv' on 'ssh://hexa@build2' failed: building of '/nix/store/wdx8r4x6bhxqip7x668cfg0788b51wq2-opencv4-tests.drv^out' from in-memory derivation timed out after 7200 seconds of silence
-```
+@sudosubin wants to merge this PR.
 
-Retrying.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sudosubin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sudosubin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
