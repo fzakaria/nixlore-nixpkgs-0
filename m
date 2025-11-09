@@ -1,27 +1,27 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "zierf" <zierf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chataigne: init at 1.9.24
-Date: Sun, 09 Nov 2025 09:50:15 +0000
-Message-ID: <429215.rc2507790972@nixpkgs.nixlore.dev>
-In-Reply-To: <429215.rc2255114820@nixpkgs.nixlore.dev>
-References: <429215@nixpkgs.nixlore.dev> <429215.rc2255114820@nixpkgs.nixlore.dev>
+Subject: Re: obs-studio: Browser source codecs missing
+Date: Sun, 09 Nov 2025 13:11:53 +0000
+Message-ID: <429162.c3508297720@nixpkgs.nixlore.dev>
+In-Reply-To: <429162@nixpkgs.nixlore.dev>
+References: <429162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429215#discussion_r2507790972
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429162#issuecomment-3508297720
+X-GitHub-Login: zierf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chataigne/update.sh b/pkgs/by-name/ch/chataigne/update.sh
-> @@ -0,0 +1,42 @@
-> [...]
-> +if [[ "$currentVersion" = "$version" ]]; then
-> +    echo >&2 '=== No version change. Skipping!'
-> +    exit 0
-> +fi
-> +
-> +echo >&2 '=== Updating package.nix ...'
-> +
-> +# TODO: recommend this to zoom-us maintainer instead of prefetch and --system
+I have since found out that CEF apparently has to be compiled with proprietary codecs intentionally.
+- [Build CEF with proprietary codecs support in OSX Sierra](https://stackoverflow.com/a/48651753)
+- [Can Chromium Embedded Framework's MediaRecorder support h.264 MIME types?](https://stackoverflow.com/a/65894008)
 
-Thanks, that was the missing clue! I turned your suggestion [into a pull request](https://github.com/NixOS/nixpkgs/pull/460011).
+Something along those lines, activating GN flags and then using them to enable the compilation of the codecs.
+```SH
+export CEF_USE_GN=1
+export GN_DEFINES="is_official_build=true proprietary_codecs=1 ffmpeg_branding=Chrome"
+```
+
+I'm not sure exactly how to check the build flags of the `cef-binary` package that was used, or what the best way to replace it would be. Perhaps it could be provided as optional input while `allowUnfree` is enabled.
+
+It would be really great to be able to use one of the most widely used codecs, especially since `ffmpeg` could provide it and current graphics cards also have the appropriate hardware support.
