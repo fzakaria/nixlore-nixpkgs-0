@@ -1,17 +1,15 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: Pass migrated_fynedo tag to go build
-Date: Sun, 09 Nov 2025 16:27:18 +0000
-Message-ID: <459911.r3440122515@nixpkgs.nixlore.dev>
-In-Reply-To: <459911@nixpkgs.nixlore.dev>
-References: <459911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zensical: init at 0.0.15
+Date: Sun, 09 Nov 2025 16:27:42 +0000
+Message-ID: <460052.c3508500084@nixpkgs.nixlore.dev>
+In-Reply-To: <460052@nixpkgs.nixlore.dev>
+References: <460052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459911#pullrequestreview-3440122515
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460052#issuecomment-3508500084
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
+I meant "remove python3 line", not "revert all suggestions"
