@@ -1,33 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] vscode-extensions.james-yu.latex-workshop: 10.10.2 -> 10.11.2
-Date: Sun, 09 Nov 2025 07:54:15 +0000
-Message-ID: <459995.patch.0ea279e22f73@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.taxi: disable failing tests
+Date: Sun, 09 Nov 2025 07:54:16 +0000
+Message-ID: <459995.patch.5ff1655c9ed8@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/0ea279e22f731760d158be32259f958049ff461b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/5ff1655c9ed8fc42c42737a78b25fb9f11d7939a
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- The `nixpkgs` update of `python3Packages.click` from 8.1.8 to 8.2.1 in
+  PR 448189 has made these tests fail. The failures are occurring because
+  of interactive inputs in the testing.
 ---
- .../vscode/extensions/james-yu.latex-workshop/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/taxi/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-index 85f420c67d99..0e3256c382c3 100644
---- a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "latex-workshop";
-     publisher = "James-Yu";
--    version = "10.10.2";
--    hash = "sha256-Ls02bUSh5O5mDT2SEnaibvpHw535yelv5NaQ/NRM13k=";
-+    version = "10.11.2";
-+    hash = "sha256-+vlOfTCsYLqN9fxxdLyHs0Cn7Lwcj4Is2L1SwqIFcJI=";
-   };
-   meta = {
-     changelog = "https://marketplace.visualstudio.com/items/James-Yu.latex-workshop/changelog";
+diff --git a/pkgs/development/python-modules/taxi/default.nix b/pkgs/development/python-modules/taxi/default.nix
+index 6fd45eef85eb..2bc58cc9599e 100644
+--- a/pkgs/development/python-modules/taxi/default.nix
++++ b/pkgs/development/python-modules/taxi/default.nix
+@@ -35,6 +35,13 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "taxi" ];
+ 
++  # Broken by the update of `click` from version 8.1.8 -> 8.2.1 in
++  # https://github.com/NixOS/nixpkgs/pull/448189.
++  disabledTests = [
++    "test_ignore_date_error_week_day"
++    "test_ignore_date_error_previous_day"
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/sephii/taxi/";
+     description = "Timesheeting made easy";
