@@ -1,74 +1,43 @@
-From: "Alex Tunstall" <alex@tunstall.xyz>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] hugs: Fix build failure
-Date: Sun, 09 Nov 2025 07:53:28 +0000
-Message-ID: <459995.patch.4e3eb5a44fcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python313Packages.elementpath: 5.0.3 -> 5.0.4
+Date: Sun, 09 Nov 2025 07:53:29 +0000
+Message-ID: <459995.patch.351312ca3a89@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/4e3eb5a44fcc7a87ae9b2e5f95fe64023c5467cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/351312ca3a89a5afc7fb2da178cc841f2989e0d7
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We change to Lennart Augustsson's branch in preparation for booting
-MicroHs via Hugs.
----
- pkgs/by-name/hu/hugs/package.nix | 26 ++++++++++++--------------
- 1 file changed, 12 insertions(+), 14 deletions(-)
+Diff: https://github.com/sissaschool/elementpath/compare/v5.0.3...v5.0.4
 
-diff --git a/pkgs/by-name/hu/hugs/package.nix b/pkgs/by-name/hu/hugs/package.nix
-index 4bc39894a6fb..d256e99d76a1 100644
---- a/pkgs/by-name/hu/hugs/package.nix
-+++ b/pkgs/by-name/hu/hugs/package.nix
-@@ -1,29 +1,28 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   bison,
- }:
+Changelog: https://github.com/sissaschool/elementpath/blob/v5.0.4/CHANGELOG.rst
+---
+ pkgs/development/python-modules/elementpath/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
+index de31d75927d9..12a672b332b5 100644
+--- a/pkgs/development/python-modules/elementpath/default.nix
++++ b/pkgs/development/python-modules/elementpath/default.nix
+@@ -8,7 +8,7 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "hugs98";
-   version = "2006-09";
+ buildPythonPackage rec {
+   pname = "elementpath";
+-  version = "5.0.3";
++  version = "5.0.4";
+   pyproject = true;
  
--  src = fetchurl {
--    url = "https://www.haskell.org/hugs/downloads/${version}/hugs98-Sep2006.tar.gz";
--    sha256 = "1dj65c39zpy6qqvvrwns2hzj6ipnd4ih655xj7kgyk2nfdvd5x1w";
-+  src = fetchFromGitHub {
-+    owner = "augustss";
-+    repo = "hugs98-plus-Sep2006";
-+    rev = "1f7b60e05b12df00d715d535bb01c189bc1b9b3c";
-+    hash = "sha256-g6/4kmdWKGDIu5PXVfP8O6Fl3v4bstXWAVkoxZiS6qo=";
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "sissaschool";
+     repo = "elementpath";
+     tag = "v${version}";
+-    hash = "sha256-gjJsgc3JrFHgdhDDzLHQspoj99jHmIbkCULEq20yAss=";
++    hash = "sha256-puScPtX46KQ5tSpsZMtuyiCz1cRY43STeJD4P3rkoFY=";
    };
  
--  patches = [
--    (fetchurl {
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/hsbase_inline.patch?h=hugs";
--      name = "hsbase_inline.patch";
--      sha256 = "1h0sp16d17hlm6gj7zdbgwrjwi2l4q02m8p0wd60dp4gn9i9js0v";
--    })
--  ];
--
-   nativeBuildInputs = [ bison ];
- 
-+  NIX_CFLAGS_COMPILE = [
-+    "-Wno-error=implicit-int"
-+    "-Wno-error=implicit-function-declaration"
-+  ];
-+
-   postUnpack = "find -type f -exec sed -i 's@/bin/cp@cp@' {} +";
- 
-   preConfigure = "unset STRIP";
-@@ -45,7 +44,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    broken = stdenv.hostPlatform.isDarwin;
-     mainProgram = "hugs";
-     homepage = "https://www.haskell.org/hugs";
-     description = "Haskell interpreter";
+   build-system = [ setuptools ];
