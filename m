@@ -1,19 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_21: 21.1.2 -> 21.1.7
-Date: Sun, 09 Nov 2025 06:46:04 +0000
-Message-ID: <459683.r3439429119@nixpkgs.nixlore.dev>
-In-Reply-To: <459683@nixpkgs.nixlore.dev>
-References: <459683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odamex: 0.9.5 -> 11.1.1; add eljamm to maintainers
+Date: Sun, 09 Nov 2025 06:47:54 +0000
+Message-ID: <459626.c3507581852@nixpkgs.nixlore.dev>
+In-Reply-To: <459626@nixpkgs.nixlore.dev>
+References: <459626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459683#pullrequestreview-3439429119
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459626#issuecomment-3507581852
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I do get this crash on `odalaunch`, but it's probably something I'm doing in my config.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+@keenanweaver could you try again?
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+> `odasrv` can't find IWADs, but the Flatpak version does the same thing.
+
+Yes, but you can pass them [as an argument or with an env var](https://odamex.net/wiki/Command_line_parameters).
