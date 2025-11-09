@@ -1,231 +1,110 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "mathaimp" <mathaimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ggshield: move to `pkgs/by-name`
-Date: Sun, 09 Nov 2025 16:16:53 +0000
-Message-ID: <460093.patch.7660b3d5b6d8@nixpkgs.nixlore.dev>
-In-Reply-To: <460093@nixpkgs.nixlore.dev>
-References: <460093@nixpkgs.nixlore.dev>
+Subject: python313Packages.rapidocr: not supported on aarch64-linux
+Date: Sun, 09 Nov 2025 16:17:21 +0000
+Message-ID: <460094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460093/commits/7660b3d5b6d8a801adfb2623ee42e37ae9a256ca
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460094
+X-GitHub-Login: mathaimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gg/ggshield/package.nix     | 92 ++++++++++++++++++++++++
- pkgs/tools/security/ggshield/default.nix | 92 ------------------------
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 92 insertions(+), 94 deletions(-)
- create mode 100644 pkgs/by-name/gg/ggshield/package.nix
- delete mode 100644 pkgs/tools/security/ggshield/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gg/ggshield/package.nix b/pkgs/by-name/gg/ggshield/package.nix
-new file mode 100644
-index 000000000000..1fb187fe69bb
---- /dev/null
-+++ b/pkgs/by-name/gg/ggshield/package.nix
-@@ -0,0 +1,92 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  git,
-+  python3,
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "ggshield";
-+  version = "1.44.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "GitGuardian";
-+    repo = "ggshield";
-+    tag = "v${version}";
-+    hash = "sha256-PHCrUzZmpjZMAfKinBYahhwQFjByaIQ/2udSqoGMmdU=";
-+  };
-+
-+  pythonRelaxDeps = true;
-+
-+  build-system = with python3.pkgs; [ pdm-backend ];
-+
-+  dependencies = with python3.pkgs; [
-+    charset-normalizer
-+    click
-+    cryptography
-+    marshmallow
-+    marshmallow-dataclass
-+    oauthlib
-+    platformdirs
-+    pygitguardian
-+    pyjwt
-+    python-dotenv
-+    pyyaml
-+    requests
-+    rich
-+    truststore
-+    typing-extensions
-+    urllib3
-+  ];
-+
-+  nativeCheckInputs = [
-+    git
-+  ]
-+  ++ (with python3.pkgs; [
-+    jsonschema
-+    pyfakefs
-+    pytest-factoryboy
-+    pytest-mock
-+    pytest-voluptuous
-+    pytestCheckHook
-+    syrupy
-+    vcrpy
-+  ]);
-+
-+  pythonImportsCheck = [ "ggshield" ];
-+
-+  disabledTestPaths = [
-+    # Don't run functional tests
-+    "tests/functional/"
-+    "tests/unit/cmd/honeytoken"
-+    "tests/unit/cmd/scan/"
-+    "tests/test_factories.py"
-+  ];
-+
-+  disabledTests = [
-+    # No TLS certificate, no .git folder, etc.
-+    "test_cache_catches"
-+    "test_is_git_dir"
-+    "test_is_valid_git_commit_ref"
-+    "test_check_git_dir"
-+    "test_does_not_fail_if_cache"
-+    # Encoding issues
-+    "test_create_files_from_paths"
-+    "test_file_decode_content"
-+    "test_file_is_longer_than_does_not_read_utf8_file"
-+    "test_file_is_longer_using_8bit_codec"
-+    "test_generate_files_from_paths"
-+    # Nixpkgs issue
-+    "test_get_file_sha_in_ref"
-+  ];
-+
-+  meta = {
-+    description = "Tool to find and fix various types of hardcoded secrets and infrastructure-as-code misconfigurations";
-+    homepage = "https://github.com/GitGuardian/ggshield";
-+    changelog = "https://github.com/GitGuardian/ggshield/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "ggshield";
-+  };
-+}
-diff --git a/pkgs/tools/security/ggshield/default.nix b/pkgs/tools/security/ggshield/default.nix
-deleted file mode 100644
-index 1fb187fe69bb..000000000000
---- a/pkgs/tools/security/ggshield/default.nix
-+++ /dev/null
-@@ -1,92 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  git,
--  python3,
--}:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "ggshield";
--  version = "1.44.1";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "GitGuardian";
--    repo = "ggshield";
--    tag = "v${version}";
--    hash = "sha256-PHCrUzZmpjZMAfKinBYahhwQFjByaIQ/2udSqoGMmdU=";
--  };
--
--  pythonRelaxDeps = true;
--
--  build-system = with python3.pkgs; [ pdm-backend ];
--
--  dependencies = with python3.pkgs; [
--    charset-normalizer
--    click
--    cryptography
--    marshmallow
--    marshmallow-dataclass
--    oauthlib
--    platformdirs
--    pygitguardian
--    pyjwt
--    python-dotenv
--    pyyaml
--    requests
--    rich
--    truststore
--    typing-extensions
--    urllib3
--  ];
--
--  nativeCheckInputs = [
--    git
--  ]
--  ++ (with python3.pkgs; [
--    jsonschema
--    pyfakefs
--    pytest-factoryboy
--    pytest-mock
--    pytest-voluptuous
--    pytestCheckHook
--    syrupy
--    vcrpy
--  ]);
--
--  pythonImportsCheck = [ "ggshield" ];
--
--  disabledTestPaths = [
--    # Don't run functional tests
--    "tests/functional/"
--    "tests/unit/cmd/honeytoken"
--    "tests/unit/cmd/scan/"
--    "tests/test_factories.py"
--  ];
--
--  disabledTests = [
--    # No TLS certificate, no .git folder, etc.
--    "test_cache_catches"
--    "test_is_git_dir"
--    "test_is_valid_git_commit_ref"
--    "test_check_git_dir"
--    "test_does_not_fail_if_cache"
--    # Encoding issues
--    "test_create_files_from_paths"
--    "test_file_decode_content"
--    "test_file_is_longer_than_does_not_read_utf8_file"
--    "test_file_is_longer_using_8bit_codec"
--    "test_generate_files_from_paths"
--    # Nixpkgs issue
--    "test_get_file_sha_in_ref"
--  ];
--
--  meta = {
--    description = "Tool to find and fix various types of hardcoded secrets and infrastructure-as-code misconfigurations";
--    homepage = "https://github.com/GitGuardian/ggshield";
--    changelog = "https://github.com/GitGuardian/ggshield/blob/${src.tag}/CHANGELOG.md";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
--    mainProgram = "ggshield";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da478d44ac62..2754ead6e806 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2779,8 +2779,6 @@ with pkgs;
- 
-   gawkInteractive = gawk.override { interactive = true; };
- 
--  ggshield = callPackage ../tools/security/ggshield { };
--
-   gibberish-detector = with python3Packages; toPythonApplication gibberish-detector;
- 
-   gitlab-ee = callPackage ../by-name/gi/gitlab/package.nix {
+- Unstable (25.11)
+
+### Describe the bug
+
+The `python313Packages.rapidocr` package has a contradictory platform configuration where `aarch64-linux` appears in both `meta.platforms` and `meta.badPlatforms`.
+
+### Steps to reproduce
+
+1. Try to build or use `python313Packages.rapidocr` on an `aarch64-linux` system
+2. Get error: "Package 'python3.13-rapidocr-3.4.1' is not available on the requested hostPlatform"
+
+### Expected behaviour
+
+The package should be available on `aarch64-linux` since it's listed in `meta.platforms`.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+error: Package ‘python3.13-rapidocr-3.4.1’ in /nix/store/js3h59i67va69xbf90pdvcabd0ddqkcg-source/pkgs/development/python-modules/rapidocr/default.nix:117 is not available on the requested hostPlatform:
+         hostPlatform.system = "aarch64-linux"
+         package.meta.platforms = [
+           "aarch64-linux"
+           "armv5tel-linux"
+           "armv6l-linux"
+           "armv7a-linux"
+           "armv7l-linux"
+           "i686-linux"
+           "loongarch64-linux"
+           "m68k-linux"
+           "microblaze-linux"
+           "microblazeel-linux"
+           "mips-linux"
+           "mips64-linux"
+           "mips64el-linux"
+           "mipsel-linux"
+           "powerpc-linux"
+           "powerpc64-linux"
+           "powerpc64le-linux"
+           "riscv32-linux"
+           "riscv64-linux"
+           "s390-linux"
+           "s390x-linux"
+           "x86_64-linux"
+           "x86_64-darwin"
+           "aarch64-darwin"
+           "aarch64-windows"
+           "x86_64-windows"
+           "i686-windows"
+           "i686-freebsd"
+           "x86_64-freebsd"
+           "aarch64-freebsd"
+         ]
+         package.meta.badPlatforms = [
+           "aarch64-linux"
+         ]
+       , refusing to evaluate.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"aarch64-linux"`
+ - host os: `Linux 6.12.47, NixOS, 25.11 (Xantusia), 25.11.20251015.544961d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.32.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/rcsmdj802sk3w9l8m0b0bvdy0jiw2wgr-source`
+
+### Notify maintainers
+
+@pluiedev 
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460094
