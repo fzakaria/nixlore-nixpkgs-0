@@ -1,33 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "val-mzn" <val-mzn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.27.10 -> 1.27.11
-Date: Sun, 09 Nov 2025 07:48:04 +0000
-Message-ID: <459994.patch.08a540984c7a@nixpkgs.nixlore.dev>
-In-Reply-To: <459994@nixpkgs.nixlore.dev>
-References: <459994@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Update/code cursor
+Date: Sun, 09 Nov 2025 07:53:19 +0000
+Message-ID: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459994/commits/08a540984c7a1def6bfeb4c1c7f0526edfa2b1d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995
+X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This PR updates the code-cursor package from version 2.0.64 to 2.0.69.
 
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index b144b483e571..9de7cff7fa03 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.27.10";
--  hash = "sha256-O/gU5EKeEoyQDsO1aJh3twbZzSnKb1pLt9t4GfYlHEE=";
--  npmDepsHash = "sha256-r4hategU6aE05fvpXkgMNtFyWTv6eumLzlevjOT0/dM=";
--  vendorHash = "sha256-TM8b16Y+629gBz5XlXXimDWBAfOq9w8es4v984zVUbk=";
-+  version = "1.27.11";
-+  hash = "sha256-0moTf5DEI+tw6Kx6/6cWzGdgem7rAfsj4iJg9I7Pjbk=";
-+  npmDepsHash = "sha256-P9uTFeJ8ikK3Hp9bFt33mIzqp9duvMs1fYw1ErwXg1A=";
-+  vendorHash = "sha256-MgxpoNj8Rv98AnqvWWewoFgvHWSD16MXLlkkVoQRGTE=";
- }
+Changes:
+*Cursor version*: 2.0.64 → 2.0.69
+*VSCode base version*: 1.99.3 → 1.105.0
+*Updated download URLs and hashes for all platforms*:
+- x86_64-linux: Updated URL commit hash and SHA256 hash
+- aarch64-linux: Updated URL commit hash and SHA256 hash
+- x86_64-darwin: Updated URL commit hash and SHA256 hash
+- aarch64-darwin: Updated URL commit hash (different from other platforms) and SHA256 hash
+
+Testing:
+- ✅ x86_64-linux: Successfully built and tested locally
+- Build completed without errors
+- Binary launches correctly
+- Version verification passed
+⚠️ Other platforms (aarch64-linux, x86_64-darwin, aarch64-darwin): not tested locally, but:
+- URLs are accessible
+- SHA256 hashes are valid and verified
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459995
+base-commit: 89b27391644e815af3b391cf05457d7de34ab441
