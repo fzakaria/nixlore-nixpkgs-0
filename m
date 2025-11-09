@@ -1,82 +1,273 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/tests/froide-food: init
-Date: Sun, 09 Nov 2025 08:53:35 +0000
-Message-ID: <460003.patch.074859c70b0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/froide-food: init
+Date: Sun, 09 Nov 2025 08:53:36 +0000
+Message-ID: <460003.patch.8cdc49166d77@nixpkgs.nixlore.dev>
 In-Reply-To: <460003@nixpkgs.nixlore.dev>
 References: <460003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460003/commits/074859c70b0ff44b379b2f696932dafba30eab9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460003/commits/8cdc49166d77344855092df6a05fd46f6b2c20a2
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix            |  1 +
- nixos/tests/web-apps/froide-food.nix | 44 ++++++++++++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 nixos/tests/web-apps/froide-food.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/web-apps/froide-food.nix | 235 ++++++++++++++++++
+ 2 files changed, 236 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/froide-food.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d130f9df564d..e4b8889dbf54 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -657,6 +657,7 @@ in
-   freetube = discoverTests (import ./freetube.nix);
-   freshrss = import ./freshrss { inherit runTest; };
-   frigate = runTest ./frigate.nix;
-+  froide-food = runTest ./web-apps/froide-food.nix;
-   froide-govplan = runTest ./web-apps/froide-govplan.nix;
-   frp = runTest ./frp.nix;
-   frr = runTest ./frr.nix;
-diff --git a/nixos/tests/web-apps/froide-food.nix b/nixos/tests/web-apps/froide-food.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 112eeb651005..fb7d420a76d9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1699,6 +1699,7 @@
+   ./services/web-apps/fluidd.nix
+   ./services/web-apps/freescout.nix
+   ./services/web-apps/freshrss.nix
++  ./services/web-apps/froide-food.nix
+   ./services/web-apps/froide-govplan.nix
+   ./services/web-apps/galene.nix
+   ./services/web-apps/gancio.nix
+diff --git a/nixos/modules/services/web-apps/froide-food.nix b/nixos/modules/services/web-apps/froide-food.nix
 new file mode 100644
-index 000000000000..55aa544e9599
+index 000000000000..cc5c47b70f7b
 --- /dev/null
-+++ b/nixos/tests/web-apps/froide-food.nix
-@@ -0,0 +1,44 @@
++++ b/nixos/modules/services/web-apps/froide-food.nix
+@@ -0,0 +1,235 @@
 +{
++  config,
 +  lib,
 +  pkgs,
 +  ...
 +}:
++let
 +
-+{
-+  name = "froide-food";
-+  meta.maintainers = with lib.maintainers; [ onny ];
++  cfg = config.services.froide-food;
++  pythonFmt = pkgs.formats.pythonVars { };
++  settingsFile = pythonFmt.generate "extra_settings.py" cfg.settings;
 +
-+  nodes = {
-+    machine = {
-+      virtualisation.memorySize = 2048;
-+      services.froide-food.enable = true;
-+    };
++  pkg = cfg.package.overridePythonAttrs (old: {
++    postInstall = old.postInstall + ''
++      ln -s ${settingsFile} $out/${pkg.python.sitePackages}/froide_food/project/extra_settings.py
++    '';
++  });
++
++  froide-food = pkgs.writeShellApplication {
++    name = "froide-food";
++    runtimeInputs = [ pkgs.coreutils ];
++    text = ''
++      SUDO="exec"
++      if [[ "$USER" != food ]]; then
++        SUDO="exec /run/wrappers/bin/sudo -u food"
++      fi
++      $SUDO env ${lib.getExe pkg} "$@"
++    '';
 +  };
 +
-+  testScript =
-+    let
-+      changePassword = pkgs.writeText "change-password.py" ''
-+        from django.contrib.auth.models import User
-+        u = User.objects.get(username='food')
-+        u.set_password('food')
-+        u.save()
++  # Service hardening
++  defaultServiceConfig = {
++    # Secure the services
++    ReadWritePaths = [ cfg.dataDir ];
++    CacheDirectory = "froide-food";
++    CapabilityBoundingSet = "";
++    # ProtectClock adds DeviceAllow=char-rtc r
++    DeviceAllow = "";
++    LockPersonality = true;
++    MemoryDenyWriteExecute = true;
++    NoNewPrivileges = true;
++    PrivateDevices = true;
++    PrivateMounts = true;
++    PrivateTmp = true;
++    PrivateUsers = true;
++    ProtectClock = true;
++    ProtectHome = true;
++    ProtectHostname = true;
++    ProtectSystem = "strict";
++    ProtectControlGroups = true;
++    ProtectKernelLogs = true;
++    ProtectKernelModules = true;
++    ProtectKernelTunables = true;
++    ProtectProc = "invisible";
++    ProcSubset = "pid";
++    RestrictAddressFamilies = [
++      "AF_UNIX"
++      "AF_INET"
++      "AF_INET6"
++    ];
++    RestrictNamespaces = true;
++    RestrictRealtime = true;
++    RestrictSUIDSGID = true;
++    SystemCallArchitectures = "native";
++    SystemCallFilter = [
++      "@system-service"
++      "~@privileged @setuid @keyring"
++    ];
++    UMask = "0066";
++  };
++
++in
++{
++  options.services.froide-food = {
++
++    enable = lib.mkEnableOption "Gouvernment planer web app Govplan";
++
++    package = lib.mkPackageOption pkgs "froide-food" { };
++
++    hostName = lib.mkOption {
++      type = lib.types.str;
++      default = "localhost";
++      description = "FQDN for the froide-food instance.";
++    };
++
++    dataDir = lib.mkOption {
++      type = lib.types.str;
++      default = "/var/lib/froide-food";
++      description = "Directory to store the Froide-Govplan server data.";
++    };
++
++    secretKeyFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      description = ''
++        Path to a file containing the secret key.
 +      '';
-+    in
-+    ''
-+      start_all()
-+      machine.wait_for_unit("froide-food.service")
-+      machine.wait_for_file("/run/froide-food/froide-food.socket")
++    };
 +
-+      with subtest("Home screen loads"):
-+          machine.succeed(
-+              "curl -sSfL http://[::1]:80 | grep '<title>django CMS</title>'"
-+          )
++    settings = lib.mkOption {
++      description = ''
++        Configuration options to set in `extra_settings.py`.
++      '';
 +
-+      with subtest("Superuser can be created"):
-+          machine.succeed(
-+              "froide-food createsuperuser --noinput --username food --email food@example.com"
-+          )
-+          # Django doesn't have a "clean" way of inputting the password from the command line
-+          machine.succeed("cat '${changePassword}' | froide-food shell")
-+    '';
++      default = { };
++
++      type = lib.types.submodule {
++        freeformType = pythonFmt.type;
++
++        options = {
++          ALLOWED_HOSTS = lib.mkOption {
++            type = with lib.types; listOf str;
++            default = [ "*" ];
++            description = ''
++              A list of valid fully-qualified domain names (FQDNs) and/or IP
++              addresses that can be used to reach the Froide-Govplan service.
++            '';
++          };
++        };
++      };
++    };
++
++  };
++
++  config = lib.mkIf cfg.enable {
++
++    services.froide-food = {
++      settings = {
++        STATIC_ROOT = "${cfg.dataDir}/static";
++        DEBUG = false;
++        DATABASES.default = {
++          ENGINE = "django.contrib.gis.db.backends.postgis";
++          NAME = "food";
++          USER = "food";
++          HOST = "/run/postgresql";
++        };
++      };
++    };
++
++    services.postgresql = {
++      enable = true;
++      ensureDatabases = [ "food" ];
++      ensureUsers = [
++        {
++          name = "food";
++          ensureDBOwnership = true;
++        }
++      ];
++      extensions = ps: with ps; [ postgis ];
++    };
++
++    services.nginx = {
++      enable = lib.mkDefault true;
++      virtualHosts."${cfg.hostName}".locations = {
++        "/".extraConfig = "proxy_pass http://unix:/run/froide-food/froide-food.socket;";
++        "/static/".alias = "${cfg.dataDir}/static/";
++      };
++      proxyTimeout = lib.mkDefault "120s";
++    };
++
++    systemd = {
++      services = {
++
++        postgresql-setup.serviceConfig.ExecStartPost =
++          let
++            sqlFile = pkgs.writeText "froide-food-postgis-setup.sql" ''
++              CREATE EXTENSION IF NOT EXISTS postgis;
++            '';
++          in
++          [
++            ''
++              ${lib.getExe' config.services.postgresql.package "psql"} -d food -f "${sqlFile}"
++            ''
++          ];
++
++        froide-food = {
++          description = "Gouvernment planer Govplan";
++          serviceConfig = defaultServiceConfig // {
++            WorkingDirectory = cfg.dataDir;
++            StateDirectory = lib.mkIf (cfg.dataDir == "/var/lib/froide-food") "froide-food";
++            User = "food";
++            Group = "food";
++            TimeoutStartSec = "5m";
++          };
++          after = [
++            "postgresql.target"
++            "network.target"
++            "systemd-tmpfiles-setup.service"
++          ];
++          wantedBy = [ "multi-user.target" ];
++          environment = {
++            PYTHONPATH = "${pkg.pythonPath}:${pkg}/${pkg.python.sitePackages}";
++            GDAL_LIBRARY_PATH = "${pkgs.gdal}/lib/libgdal.so";
++            GEOS_LIBRARY_PATH = "${pkgs.geos}/lib/libgeos_c.so";
++          }
++          // lib.optionalAttrs (cfg.secretKeyFile != null) {
++            SECRET_KEY_FILE = cfg.secretKeyFile;
++          };
++          preStart = ''
++            # Auto-migrate on first run or if the package has changed
++            versionFile="${cfg.dataDir}/src-version"
++            version=$(cat "$versionFile" 2>/dev/null || echo 0)
++
++            if [[ $version != ${pkg.version} ]]; then
++              ${lib.getExe pkg} migrate --no-input
++              ${lib.getExe pkg} collectstatic --no-input --clear
++              echo ${pkg.version} > "$versionFile"
++            fi
++          '';
++          script = ''
++            ${pkg.python.pkgs.uvicorn}/bin/uvicorn --uds /run/froide-food/froide-food.socket \
++              --app-dir ${pkg}/${pkg.python.sitePackages}/froide_food \
++              project.asgi:application
++          '';
++        };
++      };
++
++    };
++
++    systemd.tmpfiles.rules = [ "d /run/froide-food - food food - -" ];
++
++    environment.systemPackages = [ froide-food ];
++
++    users.users.food = {
++      home = "${cfg.dataDir}";
++      isSystemUser = true;
++      group = "food";
++    };
++    users.groups.food = { };
++
++  };
++
++  meta.maintainers = with lib.maintainers; [ onny ];
++
 +}
