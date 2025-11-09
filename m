@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unordered_dense: 4.8.0 -> 4.8.1
-Date: Sun, 09 Nov 2025 19:29:46 +0000
-Message-ID: <460104.c3508728706@nixpkgs.nixlore.dev>
-In-Reply-To: <460104@nixpkgs.nixlore.dev>
-References: <460104@nixpkgs.nixlore.dev>
+Subject: Re: readest: edge tts not working
+Date: Sun, 09 Nov 2025 19:30:07 +0000
+Message-ID: <460101.c3508729084@nixpkgs.nixlore.dev>
+In-Reply-To: <460101@nixpkgs.nixlore.dev>
+References: <460101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460104#issuecomment-3508728706
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460101#issuecomment-3508729084
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin wants to merge this PR.
+> Is it working for you?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
+Yes, I can change TTS voices and the audio plays back successfully.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+> (I am currently downloading the appimage but apparently github is so slow that it'll take ~20m to download)
+
+I's been reported [upstream](https://github.com/readest/readest/issues?q=is%3Aissue%20state%3Aclosed%20edge%20tts) that network issues can cause edge TTS to stop working, so you could try with a VPN as well.
