@@ -1,17 +1,18 @@
-From: "Aceroph" <Aceroph@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eiffel-studio-bin: init into 19.05
-Date: Sun, 09 Nov 2025 00:46:50 +0000
-Message-ID: <438978.c3507249191@nixpkgs.nixlore.dev>
-In-Reply-To: <438978@nixpkgs.nixlore.dev>
-References: <438978@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wayfire_0.9.0_=E2=86=92_0.10.0?=
+Date: Sun, 09 Nov 2025 13:54:50 +0000
+Message-ID: <439031.c3508360064@nixpkgs.nixlore.dev>
+In-Reply-To: <439031@nixpkgs.nixlore.dev>
+References: <439031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438978#issuecomment-3507249191
-X-GitHub-Login: Aceroph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439031#issuecomment-3508360064
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if I'm removing myself, I'm not coming back — burning out quickly
+Created a PR that updates everything in #460056.
+Since I'm actively using Wayfire (and have already been using the newest version since it came out) I've also added myself as a maintainer.
 
-Alright, take care, I requested review because it appears you have left a review with read-only permissions, but I cannot see its contents
+This is probably too late for NixOS 25.11, but hopefully we can speed this up for the next Wayfire update.
