@@ -1,57 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yechiel Worenklein" <41305372+yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] kiro: 0.4.0 -> 0.5.9
-Date: Sun, 09 Nov 2025 07:53:57 +0000
-Message-ID: <459995.patch.0416c521c9e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] burpsuite: fix update script to avoid downgrades
+Date: Sun, 09 Nov 2025 07:53:58 +0000
+Message-ID: <459995.patch.eaf47e2fec99@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/0416c521c9e3201792b5a0916375cdfc3055a6e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/eaf47e2fec99204d522f9a2e51d65ab94625d8f4
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kiro/package.nix  |  2 +-
- pkgs/by-name/ki/kiro/sources.json | 12 ++++++------
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/bu/burpsuite/update.sh | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
-index d186b24ecdd4..98f94898129e 100644
---- a/pkgs/by-name/ki/kiro/package.nix
-+++ b/pkgs/by-name/ki/kiro/package.nix
-@@ -15,7 +15,7 @@ in
-   inherit useVSCodeRipgrep;
-   commandLineArgs = extraCommandLineArgs;
+diff --git a/pkgs/by-name/bu/burpsuite/update.sh b/pkgs/by-name/bu/burpsuite/update.sh
+index 7d0214045c50..4824a5499471 100755
+--- a/pkgs/by-name/bu/burpsuite/update.sh
++++ b/pkgs/by-name/bu/burpsuite/update.sh
+@@ -4,17 +4,16 @@ set -eu -o pipefail
  
--  version = "0.4.0";
-+  version = "0.5.9";
-   pname = "kiro";
+ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
  
-   # You can find the current VSCode version in the About dialog:
-diff --git a/pkgs/by-name/ki/kiro/sources.json b/pkgs/by-name/ki/kiro/sources.json
-index b58ceb2c1e24..9bd3bc43de19 100644
---- a/pkgs/by-name/ki/kiro/sources.json
-+++ b/pkgs/by-name/ki/kiro/sources.json
-@@ -1,14 +1,14 @@
- {
-   "x86_64-linux": {
--    "url": "https://prod.download.desktop.kiro.dev/releases/202510142329--distro-linux-x64-tar-gz/202510142329-distro-linux-x64.tar.gz",
--    "hash": "sha256-Pi96jAd2qZNCk/LSv9f5n08VzOS3WwaW+eI+8PIwM9I="
-+    "url": "https://prod.download.desktop.kiro.dev/releases/202511032205--distro-linux-x64-tar-gz/202511032205-distro-linux-x64.tar.gz",
-+    "hash": "sha256-Xm7uRogux3bQMsWjdaamrHELnxNltRmjPLM8Mgt5+5Y="
-   },
-   "x86_64-darwin": {
--    "url": "https://prod.download.desktop.kiro.dev/releases/202510142329-Kiro-dmg-darwin-x64.dmg",
--    "hash": "sha256-wjUyT9KF3Tg5M6Ad01sxhZlin1WySF0Tci1dAPlvh04="
-+    "url": "https://prod.download.desktop.kiro.dev/releases/202511032205-Kiro-dmg-darwin-x64.dmg",
-+    "hash": "sha256-oJ5Xr/wJQIX3R5cLnBCv1kpULLy3ljW53LGqw4zYY5c="
-   },
-   "aarch64-darwin": {
--    "url": "https://prod.download.desktop.kiro.dev/releases/202510142329-Kiro-dmg-darwin-arm64.dmg",
--    "hash": "sha256-Bsul3QLJ9qbDPBnhUu7Stk4wz1yJkYk9eMrtUyQ4rbU="
-+    "url": "https://prod.download.desktop.kiro.dev/releases/202511032205-Kiro-dmg-darwin-arm64.dmg",
-+    "hash": "sha256-dtc/Wfs8GzVPHny58MDRFSr9gG0hwdZC5qz5uIJh6N4="
-   }
- }
+-curl -s 'https://portswigger.net/burp/releases/data' |
+-  jq -r '
+-      [[
+-        .ResultSet.Results[]
+-        | select(
+-            (.categories | sort) == (["Professional","Community"] | sort)
+-            and .releaseChannels == ["Early Adopter"]
+-          )
+-      ][0].builds[]
+-      | select(.ProductPlatform == "Jar")
+-    ]' >latest.json
++curl -s 'https://portswigger.net/burp/releases/data' | jq -r '
++      def verarr: (.Version // "") | split(".") | map(tonumber? // 0);
++      [ .ResultSet.Results[]
++        | select((.categories|sort) == (["Professional","Community"]|sort))
++        | .builds[]
++        | select(.ProductPlatform == "Jar")
++      ] as $all
++      | ($all | max_by( (.Version // "") | split(".") | map(tonumber? // 0) ) | .Version) as $v
++      | $all | map(select(.Version == $v))
++      ' > latest.json
+ 
+ version=$(jq -r '.[0].Version' latest.json)
+ 
