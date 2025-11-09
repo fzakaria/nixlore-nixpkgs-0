@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gswatcher: 1.7.2 -> 1.7.3
-Date: Sun, 09 Nov 2025 07:01:00 +0000
-Message-ID: <459287.merged.1762671660@nixpkgs.nixlore.dev>
-In-Reply-To: <459287@nixpkgs.nixlore.dev>
-References: <459287@nixpkgs.nixlore.dev>
+Subject: Re: Immich: Problems with machine-learning
+Date: Sun, 09 Nov 2025 07:12:18 +0000
+Message-ID: <459159.c3507594870@nixpkgs.nixlore.dev>
+In-Reply-To: <459159@nixpkgs.nixlore.dev>
+References: <459159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459287
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459159#issuecomment-3507594870
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 657ea48755fcd43f58bb22e7cee78c514d5d96b5.
+I'm looking through issues upstream. It's interesting that the docker works fine. I'm wondering if, (this may be complicated), you can set up immich on nixos through a VM to see if you can reproduce from scratch? I'm feeling like this could be immich config specific somehow. If I can't reproduce, it must be a config/system issue.
+
+Just my thoughts :p
