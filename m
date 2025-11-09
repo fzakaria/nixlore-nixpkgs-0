@@ -1,52 +1,40 @@
-From: "r4v3n6101" <raven6107@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] tarts: 0.1.16-unstable -> 0.1.24
-Date: Sun, 09 Nov 2025 07:53:42 +0000
-Message-ID: <459995.patch.59e76717eaa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.azure-storage-queue: 12.14.0 -> 12.14.1
+Date: Sun, 09 Nov 2025 07:53:43 +0000
+Message-ID: <459995.patch.96b912fcc057@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/59e76717eaa398d4c1dc44def16cdde2fd91049a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/96b912fcc057b73a278134c110f4d317fbd43d4d
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tarts/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/azure-storage-queue/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tarts/package.nix b/pkgs/by-name/ta/tarts/package.nix
-index e6c8cbb5051b..9f75ec1f69ec 100644
---- a/pkgs/by-name/ta/tarts/package.nix
-+++ b/pkgs/by-name/ta/tarts/package.nix
-@@ -3,18 +3,18 @@
-   rustPlatform,
-   fetchFromGitHub,
- }:
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tarts";
--  version = "0.1.16-unstable-2025-05-04";
-+  version = "0.1.24";
+diff --git a/pkgs/development/python-modules/azure-storage-queue/default.nix b/pkgs/development/python-modules/azure-storage-queue/default.nix
+index 11aa7ee0506d..325cd4fb6c46 100644
+--- a/pkgs/development/python-modules/azure-storage-queue/default.nix
++++ b/pkgs/development/python-modules/azure-storage-queue/default.nix
+@@ -12,7 +12,7 @@
  
-   src = fetchFromGitHub {
-     owner = "oiwn";
-     repo = "tarts";
--    rev = "8560a63dda8e5ffd5fdd96a1f7687f8f12d36022";
--    hash = "sha256-d06FL0khcI2LUMbrUo3tmQn97pNFIVefPWlxWFSUJ+E=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-whkDHgxrHkmYX6hji+z8mc964lQxllaidV8clJhvDqw=";
+ buildPythonPackage rec {
+   pname = "azure-storage-queue";
+-  version = "12.14.0";
++  version = "12.14.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "azure_storage_queue";
+     inherit version;
+-    hash = "sha256-WIhM62wQqF3NIuOJreMr46bzbsWHxC5O/AZO/D7yV0M=";
++    hash = "sha256-j3r7MR7xuZBzFuWbs+BkU5fI12BzrbG1lfAnsXwLevE=";
    };
  
--  cargoHash = "sha256-DLIBVl7CzhEYjAnkJmLHSlUoXCNos8YPHfSz9rs99/8=";
-+  cargoHash = "sha256-IZyjwbx7V0kPkmD9r8qrqp4nrJg8g6tepw5bvWlLZBE=";
- 
-   meta = {
-     description = "Screen saves and visual effects for your terminal";
-@@ -23,4 +23,4 @@ rustPlatform.buildRustPackage {
-     maintainers = [ lib.maintainers.awwpotato ];
-     mainProgram = "tarts";
-   };
--}
-+})
+   build-system = [ setuptools ];
