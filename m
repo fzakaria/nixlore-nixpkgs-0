@@ -1,35 +1,53 @@
-From: "val-mzn" <val-mzn@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Update/code cursor
-Date: Sun, 09 Nov 2025 07:53:19 +0000
-Message-ID: <459995@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] ted: modernize
+Date: Sun, 09 Nov 2025 07:53:20 +0000
+Message-ID: <459995.patch.3265b9542440@nixpkgs.nixlore.dev>
+In-Reply-To: <459995@nixpkgs.nixlore.dev>
+References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/3265b95424400747466ffb79cce164ee4e5698e4
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates the code-cursor package from version 2.0.64 to 2.0.69.
-
-Changes:
-*Cursor version*: 2.0.64 → 2.0.69
-*VSCode base version*: 1.99.3 → 1.105.0
-*Updated download URLs and hashes for all platforms*:
-- x86_64-linux: Updated URL commit hash and SHA256 hash
-- aarch64-linux: Updated URL commit hash and SHA256 hash
-- x86_64-darwin: Updated URL commit hash and SHA256 hash
-- aarch64-darwin: Updated URL commit hash (different from other platforms) and SHA256 hash
-
-Testing:
-- ✅ x86_64-linux: Successfully built and tested locally
-- Build completed without errors
-- Binary launches correctly
-- Version verification passed
-⚠️ Other platforms (aarch64-linux, x86_64-darwin, aarch64-darwin): not tested locally, but:
-- URLs are accessible
-- SHA256 hashes are valid and verified
-
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/459995
-base-commit: 89b27391644e815af3b391cf05457d7de34ab441
+ pkgs/by-name/te/ted/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/te/ted/package.nix b/pkgs/by-name/te/ted/package.nix
+index cf78bc44881a..a626f8812265 100644
+--- a/pkgs/by-name/te/ted/package.nix
++++ b/pkgs/by-name/te/ted/package.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://ftp.nluug.nl/pub/editors/${pname}/${pname}-${version}.src.tar.gz";
+-    sha256 = "0v1ipynyjklb3chd1vq26a21sjjg66sir57gi2kkrbwnpk195a9z";
++    hash = "sha256-P6mSwryWrzyniO+UHLUxT0odhDIC79AgG4tO6a2/MWw=";
+   };
+ 
+   preConfigure = ''
+@@ -99,7 +99,7 @@ stdenv.mkDerivation rec {
+     libXft
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Easy rich text processor";
+     longDescription = ''
+       Ted is a text processor running under X Windows on Unix/Linux systems.
+@@ -114,8 +114,8 @@ stdenv.mkDerivation rec {
+       Acrobat PDF converter.
+     '';
+     homepage = "https://nllgg.nl/Ted/";
+-    license = licenses.gpl2Only;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ obadz ];
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ obadz ];
+   };
+ }
