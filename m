@@ -1,47 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: 16.2.1 -> 16.3.0
-Date: Sun, 09 Nov 2025 10:29:39 +0000
-Message-ID: <460016.patch.57e2a9410bcc@nixpkgs.nixlore.dev>
-In-Reply-To: <460016@nixpkgs.nixlore.dev>
-References: <460016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lerobot: relax av dependency
+Date: Sun, 09 Nov 2025 10:32:13 +0000
+Message-ID: <459894.c3507917106@nixpkgs.nixlore.dev>
+In-Reply-To: <459894@nixpkgs.nixlore.dev>
+References: <459894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460016/commits/57e2a9410bcc6aa38bf4997bd78d4ab6934467f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459894#issuecomment-3507917106
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/super-productivity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 0c9a7cf2a8c1..3bd462d69b7b 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -14,13 +14,13 @@
- 
- buildNpmPackage rec {
-   pname = "super-productivity";
--  version = "16.2.1";
-+  version = "16.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "johannesjo";
-     repo = "super-productivity";
-     tag = "v${version}";
--    hash = "sha256-R+GZE7hxPUOF5eny0vxH7H1Ja82AbXx4xcL4tszaDQc=";
-+    hash = "sha256-Im5f3FjXa8i9nbWrhbYXGNAflitjfRGs8lGEQi42+CU=";
- 
-     postFetch = ''
-       find $out -name package-lock.json -exec ${lib.getExe npm-lockfile-fix} -r {} \;
-@@ -63,7 +63,7 @@ buildNpmPackage rec {
-       dontInstall = true;
- 
-       outputHashMode = "recursive";
--      hash = "sha256-MPTLx/5+0qP7PcxcsIyJEZVUPsoA5J+NG+g92n6vNEk=";
-+      hash = "sha256-uaJ/k4xdxDdakfRfAdM//sFaGYZx4pWiMwZGmrw7X3Y=";
-     }
-   );
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459894`
+Commit: `70bf527a7bb32cec8a7809d633865bda091b067c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
