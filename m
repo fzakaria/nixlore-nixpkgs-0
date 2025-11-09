@@ -1,35 +1,21 @@
-From: =?utf-8?q?Michael_Hlav=C3=A1=C4=8Dek?= <michael.hlavacek@windy.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add mimahlavacek
-Date: Sun, 09 Nov 2025 20:17:55 +0000
-Message-ID: <460141.patch.97bf07a6325d@nixpkgs.nixlore.dev>
-In-Reply-To: <460141@nixpkgs.nixlore.dev>
-References: <460141@nixpkgs.nixlore.dev>
+Subject: Re: opencode: launches bun instead of opencode
+Date: Sun, 09 Nov 2025 20:18:40 +0000
+Message-ID: <460123.c3508801316@nixpkgs.nixlore.dev>
+In-Reply-To: <460123@nixpkgs.nixlore.dev>
+References: <460123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460141/commits/97bf07a6325d97230e186b96913d19acede1673e
-X-GitHub-Login: mima-hlavacek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460123#issuecomment-3508801316
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Until we figured out how to build the new version from source (see #457816) we switched to using binary installations. In the derivation, I forgot to add `dontStrip = true`, which allowed Nix to strip the binary. Stripping the binary somehow removes everything except bun itself. I didn't catch this because I'm on `aarch64-darwin`, and the issue only affects Linux systems.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9576f2c6adf0..4577261672fc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17401,6 +17401,12 @@
-     githubId = 33701036;
-     name = "Milo Mc";
-   };
-+  mimahlavacek = {
-+    email = "mima.hlavacek@gmail.com";
-+    github = "mima-hlavacek";
-+    githubId = 55756477;
-+    name = "Míma Hlaváček";
-+  };
-   mimame = {
-     email = "miguel.madrid.mencia@gmail.com";
-     github = "mimame";
+I've submitted a fix in #458411, but it hasn't been merged to `nixos-unstable`​ yet. You have a few options:
+
+1.  Wait a few days until `master`​ gets merged into `nixos-unstable`​
+2.  Apply an overlay to the package and add `dontStrip = true` yourself
+3.  Use [numtide/nix-ai-tools](https://github.com/numtide/nix-ai-tools) instead - this has the advantage of daily `opencode`​ updates, compared to the 3-5 day cycle on `nixpkgs`​plus the time until `master` gets merged into `nixos-unstable`.
