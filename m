@@ -1,26 +1,27 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "er0k" <er0k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: init at 0.19.5
-Date: Sun, 09 Nov 2025 20:10:22 +0000
-Message-ID: <460095.rc2508299733@nixpkgs.nixlore.dev>
-In-Reply-To: <460095.rc2508291225@nixpkgs.nixlore.dev>
-References: <460095@nixpkgs.nixlore.dev> <460095.rc2508291225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-vault: 7.7.5 -> 7.7.9
+Date: Sun, 09 Nov 2025 20:12:16 +0000
+Message-ID: <460137.c3508796654@nixpkgs.nixlore.dev>
+In-Reply-To: <460137@nixpkgs.nixlore.dev>
+References: <460137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460095#discussion_r2508299733
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460137#issuecomment-3508796654
+X-GitHub-Login: er0k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
-> @@ -0,0 +1,46 @@
-> +{
-> +  buildPgrxExtension,
-> +  cargo-pgrx_0_15_0,
-> +  fetchFromGitHub,
-> +  lib,
-> +  nix-update-script,
-> +  postgresql,
-> +  stdenv,
+## `nixpkgs-review` result
 
-Ah yes, left over from something I was trying. Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460137`
+Commit: `6ea3707c7cea6e434594786a10e070f0705cbd09`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aws-vault
