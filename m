@@ -1,20 +1,20 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] haskell.packages.ghc902Binary.MicroHs: fix the eval
-Date: Sun, 09 Nov 2025 13:31:35 +0000
-Message-ID: <460053.patch.21e131448720@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] haskell.packages.ghc902Binary.build-env: fix the eval
+Date: Sun, 09 Nov 2025 13:31:36 +0000
+Message-ID: <460053.patch.6f7953b6a096@nixpkgs.nixlore.dev>
 In-Reply-To: <460053@nixpkgs.nixlore.dev>
 References: <460053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460053/commits/21e131448720602a71c34885366e2497878c3fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460053/commits/6f7953b6a096a1fdf094b4574247dc49e9c0e0c2
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails on `staging-next` as:
+Without the change the eval on `staging-next` fails as:
 
-    $ nix build --no-link -f. haskell.packages.ghc902Binary.MicroHs
+    $ nix build --no-link -f. haskell.packages.ghc902Binary.build-env
     error:
        … while calling a functor (an attribute set with a '__functor' attribute)
          at pkgs/development/haskell-modules/make-package-set.nix:140:5:
@@ -32,25 +32,45 @@ Without the change the eval fails on `staging-next` as:
 
        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
 
-       error: function 'anonymous lambda' called without required argument 'ghc-internal'
-       at pkgs/development/haskell-modules/hackage-packages.nix:29981:5:
-        29980|   MicroHs = callPackage (
-        29981|     {
+       error: function 'anonymous lambda' called without required argument 'semaphore-compat'
+       at pkgs/development/haskell-modules/hackage-packages.nix:118945:5:
+        118944|   build-env = callPackage (
+        118945|     {
              |     ^
-        29982|       mkDerivation,
+        118946|       mkDerivation,
+
+       error: function 'anonymous lambda' called without required argument 'os-string'
+       at pkgs/development/haskell-modules/hackage-packages.nix:299797:5:
+        299796|   hashable = callPackage (
+        299797|     {
+             |     ^
+        299798|       mkDerivation,
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../haskell-modules/configuration-ghc-9.0.x.nix        | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index f3785d3e358c..b16a1543c944 100644
+index b16a1543c944..fc0cd5a9404b 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -39,4 +39,7 @@ self: super: {
-   unix = null;
+@@ -1,5 +1,5 @@
+-{ }:
+-
++{ haskellLib }:
++with haskellLib;
+ self: super: {
+   # Disable GHC 9.0.x core libraries.
+   array = null;
+@@ -40,6 +40,12 @@ self: super: {
    xhtml = null;
    Win32 = null;
+ 
++  # Becomes a core package in GHC >= 9.8
++  semaphore-compat = doDistribute self.semaphore-compat_1_0_0;
 +
-+  # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
-+  ghc-internal = null;
++  # Becomes a core package in GHC >= 9.10
++  os-string = doDistribute self.os-string_2_0_8;
++
+   # Becomes a core package in GHC >= 9.10, no release compatible with GHC < 9.10 is available
+   ghc-internal = null;
  }
