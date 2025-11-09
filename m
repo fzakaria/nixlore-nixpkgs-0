@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] gotests: 1.6.0 -> 1.9.0
-Date: Sun, 09 Nov 2025 07:53:46 +0000
-Message-ID: <459995.patch.eae6d485746a@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] robodoc: fix build on darwin
+Date: Sun, 09 Nov 2025 07:53:47 +0000
+Message-ID: <459995.patch.e4d31bd6c5fb@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/eae6d485746acef58e8e19cf96af9e292e2df77e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/e4d31bd6c5fb691f7cbac93ea6179668349288a6
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gotests/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ro/robodoc/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/go/gotests/package.nix b/pkgs/by-name/go/gotests/package.nix
-index d0ad80fbb9da..3e46ef0c4cd9 100644
---- a/pkgs/by-name/go/gotests/package.nix
-+++ b/pkgs/by-name/go/gotests/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/ro/robodoc/package.nix b/pkgs/by-name/ro/robodoc/package.nix
+index 4a8bb485a6f6..bfb50edaaf68 100644
+--- a/pkgs/by-name/ro/robodoc/package.nix
++++ b/pkgs/by-name/ro/robodoc/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   autoreconfHook,
+ }:
  
- buildGoModule rec {
-   pname = "gotests";
--  version = "1.6.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "cweill";
-     repo = "gotests";
-     rev = "v${version}";
--    sha256 = "sha256-6IzUpAsFUgF2FwiC17OfDn1M+8WYFQPpRyXbkpHIztw=";
-+    sha256 = "sha256-lx8gbVm4s4kmm252khoSukrlj5USQS+StGuJ+419QZw=";
+@@ -16,6 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-l3prSdaGhOvXmZfCPbsZJNocO7y20zJjLQpajRTJOqE=";
    };
  
--  vendorHash = "sha256-WMeHZN3s+8pIYEVaSLjI3Bz+rPTWHr1AkZ8lydjBwCw=";
-+  vendorHash = "sha256-/dP8uA1yWBrtmFNHUvcicPhA2qr5R2v1uSwYi+ciypg=";
- 
-   # tests are broken in nix environment
-   doCheck = false;
++  patches = [
++    (fetchpatch {
++      name = "troff_generator-fix";
++      url = "https://github.com/gumpu/ROBODoc/commit/0f8b35c42523810415bec70bb2200d2ecb41c82f.patch?index=full";
++      hash = "sha256-Pbuc1gHrOeHbR4QT/dZ8wP+vqYQlilayjCGKOJP5wvk=";
++    })
++  ];
++
+   postConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace Docs/makefile.am \
+       --replace 'man1_MANS = robodoc.1 robohdrs.1' 'man1_MANS ='
