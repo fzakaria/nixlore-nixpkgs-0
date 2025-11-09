@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] terraform-providers.ciscodevnet_aci: 2.17.0 -> 2.18.0
-Date: Sun, 09 Nov 2025 07:54:53 +0000
-Message-ID: <459995.patch.5708ecc352ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.redshift-connector: disable broken tests
+Date: Sun, 09 Nov 2025 07:54:54 +0000
+Message-ID: <459995.patch.28f11e531677@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/5708ecc352bad209cf2e1db7dd6aa130f1eac328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/28f11e5316770efa1df306e3b5c78eadf647938d
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/redshift-connector/default.nix    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index cc611a0c2f23..2c8a8119e117 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -154,11 +154,11 @@
-     "vendorHash": "sha256-Puf8Rex1o3P1XAO+LIXBWx9MTUUsaD+iJQkFLjqVJA0="
-   },
-   "ciscodevnet_aci": {
--    "hash": "sha256-+aD4M07xXMTbvp69IuGlO3rSkVEi5NVe5fqEPkWNeM0=",
-+    "hash": "sha256-MxcHtbuU2tMJpF8seEDqmsnamm58Lugi3Hw+l9wAcOU=",
-     "homepage": "https://registry.terraform.io/providers/CiscoDevNet/aci",
-     "owner": "CiscoDevNet",
-     "repo": "terraform-provider-aci",
--    "rev": "v2.17.0",
-+    "rev": "v2.18.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+diff --git a/pkgs/development/python-modules/redshift-connector/default.nix b/pkgs/development/python-modules/redshift-connector/default.nix
+index 63621cb51e97..249a9807bfe5 100644
+--- a/pkgs/development/python-modules/redshift-connector/default.nix
++++ b/pkgs/development/python-modules/redshift-connector/default.nix
+@@ -60,6 +60,18 @@ buildPythonPackage rec {
+   # integration tests require a Redshift cluster
+   enabledTestPaths = [ "test/unit" ];
+ 
++  disabledTests = [
++    # AttributeError: 'itertools._tee' object has no attribute 'status_code'
++    # This is due to a broken pytest_mock.
++    # TODO Remove once pytest-mock 3.15.1 lands.
++    "test_form_based_authentication_uses_user_set_login_to_rp"
++    "test_form_based_authentication_payload_is_correct"
++    "test_form_based_authentication_login_fails_should_fail"
++    "test_azure_oauth_based_authentication_payload_is_correct"
++    "test_okta_authentication_payload_is_correct"
++    "test_set_cluster_identifier_calls_describe_custom_domain_associations"
++  ];
++
+   __darwinAllowLocalNetworking = true; # required for tests
+ 
+   meta = {
