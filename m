@@ -1,15 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.6.34 -> 0.6.36
-Date: Sun, 09 Nov 2025 22:09:40 +0000
-Message-ID: <460024.merged.1762726180@nixpkgs.nixlore.dev>
-In-Reply-To: <460024@nixpkgs.nixlore.dev>
-References: <460024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] umami: 2.19.0 -> 3.0.0
+Date: Sun, 09 Nov 2025 22:14:32 +0000
+Message-ID: <459931.rc2508357927@nixpkgs.nixlore.dev>
+In-Reply-To: <459931.patch.729edfdd414d@nixpkgs.nixlore.dev>
+References: <459931@nixpkgs.nixlore.dev> <459931.patch.729edfdd414d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460024
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459931#discussion_r2508357927
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2936bda6fc4c3377ec85157d9379ebf8bff008d.
+> diff --git a/nixos/modules/services/web-apps/umami.nix b/nixos/modules/services/web-apps/umami.nix
+> @@ -239,6 +214,10 @@ in
+>            -> cfg.settings.DATABASE_URL == "postgresql://umami@localhost/umami?host=/run/postgresql";
+>          message = "The option config.services.umami.createPostgresqlDatabase is enabled, but config.services.umami.settings.DATABASE_URL has been modified.";
+>        }
+> +      {
+> +        assertion = cfg.settings.DATABASE_TYPE or null != "mysql";
+
+Should this be more explicit, e.g.:
+
+```suggestion
+        assertion = lib.elem (cfg.settings.DATABASE_TYPE or null) [
+          null
+          "postgresql"
+        ];
+```
