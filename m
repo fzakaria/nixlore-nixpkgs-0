@@ -1,19 +1,15 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 9.0.5 -> 9.0.6
-Date: Sun, 09 Nov 2025 08:32:31 +0000
-Message-ID: <458106.r3439510599@nixpkgs.nixlore.dev>
-In-Reply-To: <458106@nixpkgs.nixlore.dev>
-References: <458106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gravit: Fix build with SDL_compat 1.2.70
+Date: Sun, 09 Nov 2025 08:33:36 +0000
+Message-ID: <458212.merged.1762677216@nixpkgs.nixlore.dev>
+In-Reply-To: <458212@nixpkgs.nixlore.dev>
+References: <458212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458106#pullrequestreview-3439510599
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458212
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested working on aarch64 and x86_64.
-
-Reviewed-by: korken89 <korken89@users.noreply.github.com>
+Merged into master as 5f221dca4f193ee7acf11459379853126ee40b14.
