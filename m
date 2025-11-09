@@ -1,51 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] ipp-usb: fix man page being installed into double PREFIX, use --replace-fail everywhere
-Date: Sun, 09 Nov 2025 07:54:50 +0000
-Message-ID: <459995.patch.f9d65f372b63@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] solvespace: 3.1 -> 3.2
+Date: Sun, 09 Nov 2025 07:54:51 +0000
+Message-ID: <459995.patch.f3443782eae9@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/f9d65f372b638162f2e8174ef135bb0878c43994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/f3443782eae965d291c5a330ac9c859776d75d94
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ed34a26057d00ebcdb0b482f7ca3971f8a519ba)
 ---
- pkgs/by-name/ip/ipp-usb/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/by-name/so/solvespace/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ip/ipp-usb/package.nix b/pkgs/by-name/ip/ipp-usb/package.nix
-index c2350842ee2f..1adee0a56ffd 100644
---- a/pkgs/by-name/ip/ipp-usb/package.nix
-+++ b/pkgs/by-name/ip/ipp-usb/package.nix
-@@ -21,11 +21,13 @@ buildGoModule rec {
-   postPatch = ''
-     # rebuild with patched paths
-     rm ipp-usb.8
--    substituteInPlace Makefile --replace "install: all" "install: man"
--    substituteInPlace systemd-udev/ipp-usb.service --replace "/sbin" "$out/bin"
--    for i in Makefile paths.go ipp-usb.8.md; do
--      substituteInPlace $i --replace "/usr" "$out"
--      substituteInPlace $i --replace "/var/ipp-usb" "/var/lib/ipp-usb"
-+    substituteInPlace Makefile \
-+      --replace-fail "install: all" "install: man" \
-+      --replace-fail "/usr/" "/"
-+    substituteInPlace systemd-udev/ipp-usb.service --replace-fail "/sbin" "$out/bin"
-+    for i in paths.go ipp-usb.8.md; do
-+      substituteInPlace $i --replace-fail "/usr" "$out"
-+      substituteInPlace $i --replace-fail "/var/ipp-usb" "/var/lib/ipp-usb"
-     done
-   '';
+diff --git a/pkgs/by-name/so/solvespace/package.nix b/pkgs/by-name/so/solvespace/package.nix
+index 92b397f8d071..589da2f5d793 100644
+--- a/pkgs/by-name/so/solvespace/package.nix
++++ b/pkgs/by-name/so/solvespace/package.nix
+@@ -32,13 +32,13 @@
  
-@@ -43,7 +45,7 @@ buildGoModule rec {
-   doInstallCheck = true;
+ stdenv.mkDerivation rec {
+   pname = "solvespace";
+-  version = "3.1";
++  version = "3.2";
  
-   postInstall = ''
--    # to accomodate the makefile
-+    # to accommodate the makefile
-     cp $out/bin/ipp-usb .
-     make install DESTDIR=$out
-   '';
+   src = fetchFromGitHub {
+     owner = "solvespace";
+     repo = "solvespace";
+     rev = "v${version}";
+-    hash = "sha256-sSDht8pBrOG1YpsWfC/CLTTWh2cI5pn2PXGH900Z0yA=";
++    hash = "sha256-+ZSAC7wDOaN51RjbSAqaQOp10JzxSME3g0ln4VdkwcA=";
+     fetchSubmodules = true;
+   };
+ 
