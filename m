@@ -1,58 +1,67 @@
 From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] biblioteca: 1.6 -> 1.7
-Date: Sun, 09 Nov 2025 07:53:38 +0000
-Message-ID: <459995.patch.15986ca7ea82@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] eartag: 0.6.5 -> 1.0.2
+Date: Sun, 09 Nov 2025 07:53:39 +0000
+Message-ID: <459995.patch.fc390ff82d1c@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/15986ca7ea82551043917b6339afd6c82092f3b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/fc390ff82d1c0d7a945f1648005ea568db45e60d
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/workbenchdev/Biblioteca/compare/v1.6...v1.7
+Changelog: https://gitlab.gnome.org/World/eartag/-/releases/1.0.2
+Diff: https://gitlab.gnome.org/World/eartag/-/compare/0.6.5..1.0.2
 ---
- pkgs/by-name/bi/biblioteca/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/ea/eartag/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bi/biblioteca/package.nix b/pkgs/by-name/bi/biblioteca/package.nix
-index df7d93fd492f..d35040b3ad11 100644
---- a/pkgs/by-name/bi/biblioteca/package.nix
-+++ b/pkgs/by-name/bi/biblioteca/package.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/by-name/ea/eartag/package.nix b/pkgs/by-name/ea/eartag/package.nix
+index 46ec9fd4ea5a..4431f6407942 100644
+--- a/pkgs/by-name/ea/eartag/package.nix
++++ b/pkgs/by-name/ea/eartag/package.nix
+@@ -22,7 +22,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "biblioteca";
--  version = "1.6";
-+  version = "1.7";
+ python3Packages.buildPythonApplication rec {
+   pname = "eartag";
+-  version = "0.6.5";
++  version = "1.0.2";
+   format = "other";
  
-   src = fetchFromGitHub {
-     owner = "workbenchdev";
-     repo = "Biblioteca";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-9AL8obvXB/bgqhTw8VE30OytNFQmxvJ6TYGN8ir+NfI=";
-+    hash = "sha256-PRm/4t0f8AExOFXCcV7S+JIKkJgYP1gego2xTUbj7FY=";
-   };
- 
-   patches = [
-@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     meson
-     ninja
-+    blueprint-compiler
-     desktop-file-utils
-     makeShellWrapper
-     gjs
-@@ -70,9 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitLab {
+@@ -30,7 +30,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "World";
+     repo = "eartag";
+     rev = version;
+-    hash = "sha256-sxVivQppX8KdkvHaW6xQ64Wi8Nfv5Rmwf4NADBDpOOo=";
++    hash = "sha256-Iwfk0SqxYF2bzkKZNqGonJh8MQ2c+K1wN0o4GECR/Rw=";
    };
  
    postPatch = ''
--    substituteInPlace src/meson.build \
--      --replace-fail "/app/bin/blueprint-compiler" "${lib.getExe blueprint-compiler}" \
--
-     patchShebangs .
+@@ -61,6 +61,8 @@ python3Packages.buildPythonApplication rec {
+   ];
  
-     substituteInPlace build-aux/build-index.js \
+   propagatedBuildInputs = with python3Packages; [
++    aiofiles
++    aiohttp
+     pygobject3
+     eyed3
+     pillow
+@@ -68,6 +70,7 @@ python3Packages.buildPythonApplication rec {
+     pytaglib
+     python-magic
+     pyacoustid
++    xxhash
+   ];
+ 
+   dontWrapGApps = true;
+@@ -82,6 +85,7 @@ python3Packages.buildPythonApplication rec {
+   meta = with lib; {
+     homepage = "https://gitlab.gnome.org/World/eartag";
+     description = "Simple music tag editor";
++    changelog = "https://gitlab.gnome.org/World/eartag/-/releases/${version}";
+     # This seems to be using ICU license but we're flagging it to MIT license
+     # since ICU license is a modified version of MIT and to prevent it from
+     # being incorrectly identified as unfree software.
