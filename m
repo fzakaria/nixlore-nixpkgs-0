@@ -1,31 +1,31 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commit-lsp: init at 0.2.1
-Date: Sun, 09 Nov 2025 14:14:14 +0000
-Message-ID: <457061.rc2508082528@nixpkgs.nixlore.dev>
-In-Reply-To: <457061.patch.0fd14cf34cde@nixpkgs.nixlore.dev>
-References: <457061@nixpkgs.nixlore.dev> <457061.patch.0fd14cf34cde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prefer-remote-fetch: use override instead of knowledge of build helper internals
+Date: Sun, 09 Nov 2025 15:25:05 +0000
+Message-ID: <457313.rc2508119674@nixpkgs.nixlore.dev>
+In-Reply-To: <457313.patch.331a06ce33ea@nixpkgs.nixlore.dev>
+References: <457313@nixpkgs.nixlore.dev> <457313.patch.331a06ce33ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457061#discussion_r2508082528
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457313#discussion_r2508119674
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/commit-lsp/package.nix b/pkgs/by-name/co/commit-lsp/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -8,9 +8,13 @@
 > [...]
-> +  meta = {
-> +    description = "LSP Server for providing linting and autocompletion inside of git commit messages";
-> +    homepage = "https://github.com/texel-sensei/commit-lsp";
-> +    changelog = "https://github.com/texel-sensei/commit-lsp/blob/v${finalAttrs.version}/CHANGELOG.md";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ kpbaks ];
-> +    mainProgram = "commit-lsp";
-> +    platforms = with lib.platforms; unix;
+>    hashedMirrors,
+> +
+> +  # Used in `pkgs/build-support/prefer-remote-fetch/default.nix`
+> +  preferLocalBuild ? true,
+>  }:
+>  
+>  let
+> +  cpPreferLocalBuild = preferLocalBuild;
+
+This should be consistent with the rest of the PR:
 
 ```suggestion
-    platforms = lib.platforms.unix;
+  preferLocalBuildDefault = preferLocalBuild;
 ```
-
-Now, we can omit `with` here.
