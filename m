@@ -1,61 +1,62 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: simplify updater script
-Date: Sun, 09 Nov 2025 09:47:33 +0000
-Message-ID: <460011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: simplify updater script
+Date: Sun, 09 Nov 2025 09:47:34 +0000
+Message-ID: <460011.patch.9a17278a5ceb@nixpkgs.nixlore.dev>
+In-Reply-To: <460011@nixpkgs.nixlore.dev>
+References: <460011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460011/commits/9a17278a5cebec1d39d68055fbca320ac805a498
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simplify `zoom-us.updateScript` per the suggestions by @axelkar and @magistau, see also [here](https://github.com/NixOS/nixpkgs/pull/429215#discussion_r2255114820), [here](https://github.com/NixOS/nixpkgs/pull/429215#discussion_r2256725348) and [here](https://github.com/NixOS/nixpkgs/pull/429215#discussion_r2506957507) (Thank you for that idea!).
+This uses pkgsCross to help the general
+update script find and update the various
+zoom versions for the various architectures.
+That way, we no longer need to calculate
+the source hashes in the update script.
 
-Notifying co-maintainers: @philiptaron @ryan4yin
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-More:
-
-- [x] `nix-shell maintainers/scripts/update.nix --argstr package zoom-us --argstr skip-prompt true` updates `zoom-us` version and hash strings to newest version (tested by artificially causing an update by changing the version numbers and hashes to an older version)
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Credits:
+The commit at hand is inspired by
+https://github.com/NixOS/nixpkgs/blob/c656e00a21df6c42d6b57e9f8abf6cdf20e7b1ce/pkgs/by-name/ch/chataigne/update.sh#L24
+(note: not merged into nixpkgs yet, so that link might disappear),
+after a friendly note by axelkar
+https://github.com/NixOS/nixpkgs/pull/429215#discussion_r2255114820
+and a helpful hint by magistau
+https://github.com/NixOS/nixpkgs/pull/429215#discussion_r2506957507
+Thanks to both of you!
 ---
+ pkgs/by-name/zo/zoom-us/update.sh | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460011
-base-commit: 7c70669f576f16d0ac17be756b5721a6964c368f
+diff --git a/pkgs/by-name/zo/zoom-us/update.sh b/pkgs/by-name/zo/zoom-us/update.sh
+index d307058ceb5d..25e8d58eb9a2 100755
+--- a/pkgs/by-name/zo/zoom-us/update.sh
++++ b/pkgs/by-name/zo/zoom-us/update.sh
+@@ -14,21 +14,10 @@ version_aarch64_darwin=$(jq -r .zoomArm64.version <<<"$mac_data")
+ version_x86_64_darwin=$(jq -r .zoom.version <<<"$mac_data")
+ version_x86_64_linux=$(jq -r .zoom.version <<<"$linux_data")
+ 
+-echo >&2 "=== Downloading packages and computing hashes..."
+-# We precalculate the hashes before calling update-source-version
+-# because it attempts to calculate each architecture's package's hash
+-# by running `nix-build --system <architecture> -A zoom-us.src` which
+-# causes cross compiling headaches; using nix-prefetch-url with
+-# hard-coded URLs is simpler.  Keep these URLs in sync with the ones
+-# in package.nix where `srcs` is defined.
+-hash_aarch64_darwin=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $(nix-prefetch-url --type sha256 "https://zoom.us/client/${version_aarch64_darwin}/zoomusInstallerFull.pkg?archType=arm64"))
+-hash_x86_64_darwin=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $(nix-prefetch-url --type sha256 "https://zoom.us/client/${version_x86_64_darwin}/zoomusInstallerFull.pkg"))
+-hash_x86_64_linux=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $(nix-prefetch-url --type sha256 "https://zoom.us/client/${version_x86_64_linux}/zoom_x86_64.pkg.tar.xz"))
+-
+ echo >&2 "=== Updating package.nix ..."
+ # update-source-version expects to be at the root of nixpkgs
+-(cd "$nixpkgs" && update-source-version zoom-us "$version_aarch64_darwin" $hash_aarch64_darwin --system=aarch64-darwin --version-key=versions.aarch64-darwin)
+-(cd "$nixpkgs" && update-source-version zoom-us "$version_x86_64_darwin" $hash_x86_64_darwin --system=x86_64-darwin --version-key=versions.x86_64-darwin)
+-(cd "$nixpkgs" && update-source-version zoom-us "$version_x86_64_linux" $hash_x86_64_linux --system=x86_64-linux --version-key=versions.x86_64-linux --source-key=unpacked.src)
++(cd "$nixpkgs" && update-source-version --ignore-same-version --print-changes --version-key=versions.aarch64-darwin pkgsCross.aarch64-darwin.zoom-us "$version_aarch64_darwin")
++(cd "$nixpkgs" && update-source-version --ignore-same-version --print-changes --version-key=versions.x86_64-darwin pkgsCross.x86_64-darwin.zoom-us "$version_x86_64_darwin")
++(cd "$nixpkgs" && update-source-version --ignore-same-version --print-changes --version-key=versions.x86_64-linux pkgsCross.gnu64.zoom-us "$version_x86_64_linux" --source-key=unpacked.src)
+ 
+ echo >&2 "=== Done!"
