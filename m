@@ -1,15 +1,37 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mods: remove maintainer delafthi
-Date: Sun, 09 Nov 2025 15:49:22 +0000
-Message-ID: <459848.merged.1762703362@nixpkgs.nixlore.dev>
-In-Reply-To: <459848@nixpkgs.nixlore.dev>
-References: <459848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rovium: init at 0.4.0
+Date: Sun, 09 Nov 2025 15:50:30 +0000
+Message-ID: <459872.r3440101148@nixpkgs.nixlore.dev>
+In-Reply-To: <459872@nixpkgs.nixlore.dev>
+References: <459872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459848
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459872#pullrequestreview-3440101148
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf97d092c14eeb5d5efd4f84239a23acad59ba27.
+aarch64-linux error log:
+```
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/eclipse-cdt.cdt-gdb-vscode/extension/node_modules/@serialport/bindings-cpp/prebuilds/linux-arm/@serialport+bindings-cpp.armv6.glibc.node because its architecture (ARM) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/eclipse-cdt.cdt-gdb-vscode/extension/node_modules/@serialport/bindings-cpp/prebuilds/linux-arm/@serialport+bindings-cpp.armv7.glibc.node because its architecture (ARM) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/eclipse-cdt.cdt-gdb-vscode/extension/node_modules/@serialport/bindings-cpp/prebuilds/android-arm/@serialport+bindings-cpp.armv7.node because its architecture (ARM) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/eclipse-cdt.cdt-gdb-vscode/extension/node_modules/cdt-gdb-adapter/build/Release/pty.node because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/eclipse-cdt.cdt-gdb-vscode/extension/node_modules/cdt-gdb-adapter/build/Release/obj.target/pty.node because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/eclipse-cdt.cdt-gdb-vscode/extension/node_modules/cdt-gdb-adapter/build/Release/obj.target/node-addon-api/nothing.o because it contains no segment
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/eclipse-cdt.cdt-gdb-vscode/extension/node_modules/cdt-gdb-adapter/build/Release/obj.target/pty/src/native/pty.o because it contains no segment
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/KylinIdeTeam.kylin-python/extension/pythonFiles/lib/python/debugpy/_vendored/pydevd/_pydevd_bundle/pydevd_cython.cpython-310-x86_64-linux-gnu.so because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/KylinIdeTeam.kylin-python/extension/pythonFiles/lib/python/debugpy/_vendored/pydevd/pydevd_attach_to_process/attach_linux_amd64.so because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/lib/backend/native/pty.node because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/lib/backend/native/rg because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/lib/backend/native/keytar.node because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/lib/backend/native/keymapping.node because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/lib/backend/native/watcher.node because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/lib/backend/native/drivelist.node because its architecture (x64) differs from target (AArch64)
+auto-patchelf: 2 dependencies could not be satisfied
+error: auto-patchelf could not satisfy dependency liblog.so wanted by /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/eclipse-cdt.cdt-gdb-vscode/extension/node_modules/@serialport/bindings-cpp/prebuilds/android-arm64/@serialport+bindings-cpp.armv8.node
+error: auto-patchelf could not satisfy dependency libc++_shared.so wanted by /nix/store/9j4dbw3c31xdhwk5v8b5djn97x62alcd-rovium-0.4.0-beta/opt/Rovium/resources/app/plugins/eclipse-cdt.cdt-gdb-vscode/extension/node_modules/@serialport/bindings-cpp/prebuilds/android-arm64/@serialport+bindings-cpp.armv8.node
+auto-patchelf failed to find all the required dependencies.
+Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.
+```
