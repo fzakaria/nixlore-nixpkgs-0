@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] appdaemon: 4.5.11 -> 4.5.12
-Date: Sun, 09 Nov 2025 07:53:32 +0000
-Message-ID: <459995.patch.e4ff028cb80d@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.aioconsole: 0.8.1 -> 0.8.2
+Date: Sun, 09 Nov 2025 07:53:33 +0000
+Message-ID: <459995.patch.b349beae2a59@nixpkgs.nixlore.dev>
 In-Reply-To: <459995@nixpkgs.nixlore.dev>
 References: <459995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/e4ff028cb80d883515340ecb6bdaa86a16281451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459995/commits/b349beae2a59ef716aed745ddb900a4209632894
 X-GitHub-Login: val-mzn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/appdaemon.nix | 4 ++--
+ pkgs/development/python-modules/aioconsole/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
-index 40e2c2b4ba63..18ca5ac5d03e 100644
---- a/pkgs/servers/home-assistant/appdaemon.nix
-+++ b/pkgs/servers/home-assistant/appdaemon.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "appdaemon";
--  version = "4.5.11";
-+  version = "4.5.12";
+diff --git a/pkgs/development/python-modules/aioconsole/default.nix b/pkgs/development/python-modules/aioconsole/default.nix
+index d4a473ebeefe..94360f89d706 100644
+--- a/pkgs/development/python-modules/aioconsole/default.nix
++++ b/pkgs/development/python-modules/aioconsole/default.nix
+@@ -19,7 +19,7 @@
+ # wrapped to be able to find aioconsole and any other packages.
+ buildPythonPackage rec {
+   pname = "aioconsole";
+-  version = "0.8.1";
++  version = "0.8.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "AppDaemon";
-     repo = "appdaemon";
-     rev = "refs/tags/${version}";
--    hash = "sha256-1wnAniw7fdyfH6QeFjdIAxX5mU92ZZxLLJ/QkKge1eY=";
-+    hash = "sha256-lcGQQz+kPefHSyc2RNQ4gHgraRJPvn/FcgMJGvCtC48=";
+   disabled = pythonOlder "3.8";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "vxgmichel";
+     repo = "aioconsole";
+     tag = "v${version}";
+-    hash = "sha256-gFkRhewuRScEhXy0lv2R0kHfaHT1gSp3TVrqL36cRVs=";
++    hash = "sha256-j4nzt8mvn+AYObh1lvgxS8wWK662KN+OxjJ2b5ZNAcQ=";
    };
  
-   pythonRelaxDeps = true;
+   postPatch = ''
