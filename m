@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercell-wx: 0.4.9 -> 0.5.3
-Date: Sat, 08 Nov 2025 22:25:41 +0000
-Message-ID: <454201.merged.1762640741@nixpkgs.nixlore.dev>
-In-Reply-To: <454201@nixpkgs.nixlore.dev>
-References: <454201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libportal: remove darwin from platforms
+Date: Sun, 09 Nov 2025 09:20:37 +0000
+Message-ID: <454277.merged.1762680037@nixpkgs.nixlore.dev>
+In-Reply-To: <454277@nixpkgs.nixlore.dev>
+References: <454277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454201
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454277
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c2f7257daedbab954de29e9adebe4017a1393a.
+Merged into master as e7c37bde5be1ddddd1d183addb18138ace745d0c.
