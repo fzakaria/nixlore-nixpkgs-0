@@ -1,28 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vmas: init at 1.5.2
-Date: Sun, 09 Nov 2025 15:46:54 +0000
-Message-ID: <460080.rc2508130552@nixpkgs.nixlore.dev>
-In-Reply-To: <460080.rc2508126875@nixpkgs.nixlore.dev>
-References: <460080@nixpkgs.nixlore.dev> <460080.rc2508126875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: use python 3.13
+Date: Sun, 09 Nov 2025 15:49:27 +0000
+Message-ID: <460062.c3508468531@nixpkgs.nixlore.dev>
+In-Reply-To: <460062@nixpkgs.nixlore.dev>
+References: <460062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460080#discussion_r2508130552
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460062#issuecomment-3508468531
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vmas/default.nix b/pkgs/development/python-modules/vmas/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  ++ optional-dependencies.gymnasium;
-> +
-> +  pythonImportsCheck = [ "vmas" ];
-> +
-> +  meta = {
-> +    description = "A vectorized differentiable simulator designed for efficient Multi-Agent Reinforcement Learning benchmarking";
-> +    homepage = "https://github.com/proroklab/VectorizedMultiAgentSimulator";
-> +    license = lib.licenses.mit;
+## `nixpkgs-review` result
 
-don't hurry to edit, let's wait for proroklab/VectorizedMultiAgentSimulator#169 resolution, copyleft and copyright are completely incompatible
-(and "Unresolve" this convo)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460062`
+Commit: `29cc731fac78f8de726f9bba867f6f96f8274a74`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- frigate
