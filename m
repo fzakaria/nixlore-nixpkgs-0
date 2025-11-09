@@ -1,47 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 2.214.0 -> 2.215.0
-Date: Sun, 09 Nov 2025 11:18:19 +0000
-Message-ID: <460027.patch.1e532f3dcf17@nixpkgs.nixlore.dev>
-In-Reply-To: <460027@nixpkgs.nixlore.dev>
-References: <460027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] p2pool: 4.11 -> 4.12
+Date: Sun, 09 Nov 2025 11:20:48 +0000
+Message-ID: <460018.c3508025918@nixpkgs.nixlore.dev>
+In-Reply-To: <460018@nixpkgs.nixlore.dev>
+References: <460018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460027/commits/1e532f3dcf17b110687e52eeef1959548ba3afc6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460018#issuecomment-3508025918
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 29918109ef51..617b155a0f38 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -11,13 +11,13 @@
- 
- buildNpmPackage rec {
-   pname = "ghostfolio";
--  version = "2.214.0";
-+  version = "2.215.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = version;
--    hash = "sha256-x8GUlC1/TxA40rDQu3Ae2P5v5LFtberOQWtx5GJ7rMw=";
-+    hash = "sha256-j7UmjyayVbun4PrNSPwOi2+EGUhyTFuLQLSIZp8l95g=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-     '';
-   };
- 
--  npmDepsHash = "sha256-hHfT4gsf0D5XPY4RuQCKWNWp+iav9B75YMs70xayqtc=";
-+  npmDepsHash = "sha256-58e/LBgB4MQIp3xUdQXVvmq7krQ8+i0ku9xineC1HRU=";
- 
-   nativeBuildInputs = [
-     prisma
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460018`
+Commit: [`a6546fee0da725afa1a620717afb01ab7d9ad346`](https://github.com/NixOS/nixpkgs/commit/a6546fee0da725afa1a620717afb01ab7d9ad346) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6546fee0da725afa1a620717afb01ab7d9ad346..pull/460018/head))
+Merge: [`a5cae956ac8243e5117ab041a0ef99f554b4312b`](https://github.com/NixOS/nixpkgs/commit/a5cae956ac8243e5117ab041a0ef99f554b4312b)
+
+Logs: https://github.com/JacoMalan1/nixpkgs-review-gha/actions/runs/19207338478
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- p2pool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- p2pool
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
