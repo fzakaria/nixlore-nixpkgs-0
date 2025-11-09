@@ -1,15 +1,28 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: Pass migrated_fynedo tag to go build
-Date: Sun, 09 Nov 2025 16:19:46 +0000
-Message-ID: <459911.c3508494909@nixpkgs.nixlore.dev>
-In-Reply-To: <459911@nixpkgs.nixlore.dev>
-References: <459911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blender: 4.5.3 -> 4.5.4, use release config
+Date: Sun, 09 Nov 2025 16:20:59 +0000
+Message-ID: <459773.c3508495787@nixpkgs.nixlore.dev>
+In-Reply-To: <459773@nixpkgs.nixlore.dev>
+References: <459773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459911#issuecomment-3508494909
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459773#issuecomment-3508495787
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build supersonic
+@amarshall wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: amarshall is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amarshall is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
