@@ -1,145 +1,45 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlsplitter: init at 0.2.0
-Date: Sun, 09 Nov 2025 05:46:20 +0000
-Message-ID: <459971.patch.845bb0154c4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlsplitter: init at 0.2.0
+Date: Sun, 09 Nov 2025 05:58:42 +0000
+Message-ID: <459971.c3507557196@nixpkgs.nixlore.dev>
 In-Reply-To: <459971@nixpkgs.nixlore.dev>
 References: <459971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971/commits/845bb0154c4a8f7847f5502297c8ed249714c18e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#issuecomment-3507557196
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zl/zlsplitter/package.nix | 120 +++++++++++++++++++++++++
- 1 file changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/zl/zlsplitter/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zl/zlsplitter/package.nix b/pkgs/by-name/zl/zlsplitter/package.nix
-new file mode 100644
-index 000000000000..6a9f36a5d63d
---- /dev/null
-+++ b/pkgs/by-name/zl/zlsplitter/package.nix
-@@ -0,0 +1,120 @@
-+{
-+  lib,
-+  clangStdenv,
-+  fetchFromGitHub,
-+
-+  # nativeBuildInputs
-+  cmake,
-+  darwin,
-+  ninja,
-+  pkg-config,
-+  writableTmpDirAsHomeHook,
-+
-+  # buildInputs
-+  alsa-lib,
-+  curl,
-+  expat,
-+  fontconfig,
-+  freetype,
-+  libGL,
-+  libXcursor,
-+  libXext,
-+  libXinerama,
-+  libXrandr,
-+  libepoxy,
-+  libjack2,
-+  libxkbcommon,
-+  lv2,
-+}:
-+
-+clangStdenv.mkDerivation (finalAttrs: {
-+  pname = "zlsplitter";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ZL-Audio";
-+    repo = "ZLSplitter";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-8a/t1yJG5CUr4udnKIy80exQejDy0HzOi7uMjelPldg=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    writableTmpDirAsHomeHook
-+  ]
-+  ++ lib.optionals clangStdenv.hostPlatform.isDarwin [ darwin.sigtool ];
-+
-+  buildInputs = [
-+    curl
-+    expat
-+    fontconfig
-+    freetype
-+    lv2
-+  ]
-+  ++ lib.optionals clangStdenv.hostPlatform.isLinux [
-+    alsa-lib
-+    libGL
-+    libXcursor
-+    libXext
-+    libXinerama
-+    libXrandr
-+    libepoxy
-+    libjack2
-+    libxkbcommon
-+  ];
-+
-+  # JUCE dlopen's these at runtime, crashes without them
-+  NIX_LDFLAGS = lib.optionalString clangStdenv.hostPlatform.isLinux (toString [
-+    "-lX11"
-+    "-lXext"
-+    "-lXcursor"
-+    "-lXinerama"
-+    "-lXrandr"
-+  ]);
-+
-+  # LTO needs special setup on Linux
-+  postPatch = lib.optionalString clangStdenv.hostPlatform.isLinux ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
-+  '';
-+
-+  cmakeFlags = [
-+    # see: https://github.com/ZL-Audio/ZlEqualizer#clone-and-build
-+    (lib.cmakeFeature "KFR_ARCHS" (
-+      if clangStdenv.hostPlatform.isAarch64 then "neon64" else "sse2;avx;avx2"
-+    ))
-+    (lib.cmakeBool "ZL_JUCE_COPY_PLUGIN" false)
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + lib.optionalString clangStdenv.hostPlatform.isLinux ''
-+    mkdir -p $out/lib/{lv2,vst3}
-+    mkdir -p $out/bin/
-+    cp -r "ZLSplitter_artefacts/Release/LV2/ZL Splitter.lv2" $out/lib/lv2/
-+    cp -r "ZLSplitter_artefacts/Release/VST3/ZL Splitter.vst3" $out/lib/vst3/
-+    install -Dm755 "ZLSplitter_artefacts/Release/Standalone/ZL Splitter" $out/bin/
-+  ''
-+  + lib.optionalString clangStdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications
-+    cp -r ZLSplitter_artefacts/Release/{AU,VST3} $out/
-+    cp -r ZLSplitter_artefacts/Release/Standalone/* $out/Applications/
-+  ''
-+  + ''
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://zl-audio.github.io/plugins/zlsplitter/";
-+    description = "Versatile splitter plugin for VST3, LV2 and standalone";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      magnetophon
-+    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459971`
+Commit: [`583649d0298316a48e7aa79782f3d22b13172cc2`](https://github.com/NixOS/nixpkgs/commit/583649d0298316a48e7aa79782f3d22b13172cc2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/583649d0298316a48e7aa79782f3d22b13172cc2..pull/459971/head))
+Merge: [`9c2c0733fdd64e616108eda6a356b4b4433e283c`](https://github.com/NixOS/nixpkgs/commit/9c2c0733fdd64e616108eda6a356b4b4433e283c)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/19204158342
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zlsplitter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zlsplitter
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
