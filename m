@@ -1,15 +1,17 @@
-From: "dmcardle" <dmcardle@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zwave-js: Add more detail to the description of `settings`
-Date: Sun, 09 Nov 2025 21:04:49 +0000
-Message-ID: <456647.c3508834932@nixpkgs.nixlore.dev>
-In-Reply-To: <456647@nixpkgs.nixlore.dev>
-References: <456647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tiny-cuda-nn: 1.6 -> 2.0
+Date: Sun, 09 Nov 2025 22:16:51 +0000
+Message-ID: <456594.r3440394247@nixpkgs.nixlore.dev>
+In-Reply-To: <456594@nixpkgs.nixlore.dev>
+References: <456594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456647#issuecomment-3508834932
-X-GitHub-Login: dmcardle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456594#pullrequestreview-3440394247
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @graham33 :)
+doesn't build for me
+
+[build.log](https://github.com/user-attachments/files/23442723/build.log)
