@@ -1,15 +1,15 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlequalizer: init at 1.0.0
-Date: Sun, 09 Nov 2025 22:11:04 +0000
-Message-ID: <459902.c3508883792@nixpkgs.nixlore.dev>
-In-Reply-To: <459902@nixpkgs.nixlore.dev>
-References: <459902@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS:_`scudo`_malloc_provider_causes_=E2=80=9Cmemory_exhau?= =?utf-8?q?sted=E2=80=9D_in_`dd`_and_`cat_-v`?=
+Date: Sun, 09 Nov 2025 22:20:38 +0000
+Message-ID: <459884.c3508890538@nixpkgs.nixlore.dev>
+In-Reply-To: <459884@nixpkgs.nixlore.dev>
+References: <459884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459902#issuecomment-3508883792
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459884#issuecomment-3508890538
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GUIs not opening might be because of JUCE standalones loading X11 libraries at runtime. Try `makeWrapper` or  `patchelf` to add them to the exe's rpath. The following usually works for most plugins that I've packaged in my NUR: https://github.com/bandithedoge/nur-packages/blob/master/utils/juce.nix#L10-L17
+Realistically is there anything we can do about this though? Unless you have reason to believe this is a NixOS exclusive problem, your only real option would be to take it up to the devs of either programs to figure something out.
