@@ -1,89 +1,194 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] easyeffects: 7.2.5 -> 8.0.3
-Date: Sun, 09 Nov 2025 23:10:46 +0000
-Message-ID: <460185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] easyeffects: 7.2.5 -> 8.0.3
+Date: Sun, 09 Nov 2025 23:10:47 +0000
+Message-ID: <460185.patch.5d66caa32321@nixpkgs.nixlore.dev>
+In-Reply-To: <460185@nixpkgs.nixlore.dev>
+References: <460185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460185/commits/5d66caa32321dce4a36f4e5a2c957f636bbf0dce
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wwmm/easyeffects/blob/v8.0.0/CHANGELOG.md#800
-Diff: https://github.com/wwmm/easyeffects/compare/v7.2.5...v8.0.0
-
-Upstream has dropped `gtk4` in favor of `qt6`, so this needed a few changes.
-
-Everything I tested *seem* to work fine,  but additional testing would be nice welcomed.
-One feature I didn't tested, is the newly added experiential global shortcut support.
-
-A few things to note:
-- Replaced `itstool` in favor of `intltool` as per upstream change
-- Removed `speexdsp'` to instead use the regular package without any overrides. I wasn't able to repro the crash, so it seems fine to remove? I would like to know what you think and if I should revert this change, @getchoo, as you are the one who added this fix
-- Added `webrtc-audio-processing` for the new `Echo Canceller` effect
-- Added myself as a maintainer
-- The patch is necessary to build, otherwise it when fail with:
-```
-       > -- The following REQUIRED packages have not been found:
-       >
-       >  * org.kde.kirigami-QMLModule, QML module 'org.kde.kirigami' is a runtime dependency.
-       >
-       > CMake Error at /nix/store/5bn5f4ivqf4xn19khh4kcg4ngnjs6spg-cmake-4.1.2/share/cmake-4.1/Modules/FeatureSummary.cmake:499 (message):
-       >   feature_summary() Error: REQUIRED package(s) are missing, aborting CMake
-       >   run.
-       > Call Stack (most recent call first):
-       >   CMakeLists.txt:105 (feature_summary)
-       >
-       > 
-       > -- Configuring incomplete, errors occurred!
-```
-It will still complain with the patch, but it does build and `easyeffects` doesn't seem to have any regression because of this. I'm not very familiar with KDE's `kirigami`, so more input on this would be welcomed.
-
-The relevant logs after applying the patch:
-```
-easyeffects> -- The following RUNTIME packages have not been found:
-easyeffects> 
-easyeffects>  * org.kde.kirigami-QMLModule, QML module 'org.kde.kirigami' is a runtime dependency.
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ea/easyeffects/package.nix       | 70 ++++++++++++-------
+ .../ea/easyeffects/qmlmodule-fix.patch        | 12 ++++
+ 2 files changed, 58 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/by-name/ea/easyeffects/qmlmodule-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460185
-base-commit: 0aeecc2e0dfd1f3b81170757dfc7d302862b853f
+diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
+index 9b1bf57d2051..d4a91065260b 100644
+--- a/pkgs/by-name/ea/easyeffects/package.nix
++++ b/pkgs/by-name/ea/easyeffects/package.nix
+@@ -1,23 +1,20 @@
+ {
+   lib,
+   stdenv,
+-  appstream-glib,
+   calf,
++  cmake,
+   deepfilternet,
+-  desktop-file-utils,
+   fetchFromGitHub,
+   fftw,
+   fftwFloat,
+-  fmt_9,
+   glib,
+   gsl,
+-  gtk4,
+-  itstool,
++  intltool,
++  kdePackages,
+   ladspaH,
+-  libadwaita,
+   libbs2b,
+   libebur128,
+-  libportal-gtk4,
++  libportal-qt6,
+   libsamplerate,
+   libsigcxx30,
+   libsndfile,
+@@ -25,61 +22,82 @@
+   lsp-plugins,
+   lv2,
+   mda_lv2,
+-  meson,
+   ninja,
+   nix-update-script,
+   nlohmann_json,
+   pipewire,
+   pkg-config,
++  qt6,
+   rnnoise,
+   rubberband,
+   soundtouch,
+   speexdsp,
+   onetbb,
+-  wrapGAppsHook4,
++  webrtc-audio-processing,
+   zam-plugins,
+   zita-convolver,
+ }:
+ 
+ let
+-  # Fix crashes with speexdsp effects
+-  speexdsp' = speexdsp.override { withFftw3 = false; };
++  inherit (qt6)
++    qtbase
++    qtgraphs
++    qtwebengine
++    wrapQtAppsHook
++    ;
++  inherit (kdePackages)
++    appstream-qt
++    breeze-icons
++    extra-cmake-modules
++    kcolorscheme
++    kconfigwidgets
++    kiconthemes
++    kirigami
++    kirigami-addons
++    qqc2-desktop-style
++    ;
+ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "easyeffects";
+-  version = "7.2.5";
++  version = "8.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "wwmm";
+     repo = "easyeffects";
+     tag = "v${version}";
+-    hash = "sha256-w3Mb13LOSF8vgcdJrqbesLqyyilI5AoA19jFquE5lEw=";
++    hash = "sha256-N1VxA68IzNPZcDodoFTdQ0zpS5hCrHyLjP8Y/bqO/JA=";
+   };
+ 
++  patches = [ ./qmlmodule-fix.patch ];
++
+   nativeBuildInputs = [
+-    desktop-file-utils
+-    itstool
+-    meson
++    cmake
++    extra-cmake-modules
++    intltool
+     ninja
+     pkg-config
+-    wrapGAppsHook4
++    wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+-    appstream-glib
++    appstream-qt
++    breeze-icons
+     deepfilternet
+     fftw
+     fftwFloat
+-    fmt_9
+     glib
+     gsl
+-    gtk4
++    kcolorscheme
++    kconfigwidgets
++    kiconthemes
++    kirigami
++    kirigami-addons
+     ladspaH
+-    libadwaita
++    qqc2-desktop-style
+     libbs2b
+     libebur128
+-    libportal-gtk4
++    libportal-qt6
+     libsamplerate
+     libsigcxx30
+     libsndfile
+@@ -87,11 +105,15 @@ stdenv.mkDerivation rec {
+     lv2
+     nlohmann_json
+     pipewire
++    qtbase
++    qtgraphs
++    qtwebengine
+     rnnoise
+     rubberband
+     soundtouch
+-    speexdsp'
++    speexdsp
+     onetbb
++    webrtc-audio-processing
+     zita-convolver
+   ];
+ 
+@@ -110,7 +132,7 @@ stdenv.mkDerivation rec {
+       ];
+     in
+     ''
+-      gappsWrapperArgs+=(
++      qtWrapperArgs+=(
+         --set LV2_PATH "${lib.makeSearchPath "lib/lv2" lv2Plugins}"
+         --set LADSPA_PATH "${lib.makeSearchPath "lib/ladspa" ladspaPlugins}"
+       )
+diff --git a/pkgs/by-name/ea/easyeffects/qmlmodule-fix.patch b/pkgs/by-name/ea/easyeffects/qmlmodule-fix.patch
+new file mode 100644
+index 000000000000..5ef0be2365fa
+--- /dev/null
++++ b/pkgs/by-name/ea/easyeffects/qmlmodule-fix.patch
+@@ -0,0 +1,12 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 2736ac18b..85be09a90 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -65,7 +65,7 @@ find_package(KF${QT_MAJOR_VERSION} REQUIRED COMPONENTS
++     QQC2DesktopStyle
++ )
++ 
++-ecm_find_qmlmodule(org.kde.kirigami REQUIRED)
+++ecm_find_qmlmodule(org.kde.kirigami)
++ 
++ qt_policy(SET QTP0001 NEW)
