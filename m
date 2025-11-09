@@ -1,27 +1,29 @@
-From: "alexandre-ros" <alexandre-ros@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qusb2snes: init at 0.7.35
-Date: Sun, 09 Nov 2025 15:31:45 +0000
-Message-ID: <459992.rc2508123041@nixpkgs.nixlore.dev>
-In-Reply-To: <459992.rc2507946822@nixpkgs.nixlore.dev>
-References: <459992@nixpkgs.nixlore.dev> <459992.rc2507946822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blender: 4.5.3 -> 4.5.4, use release config
+Date: Sun, 09 Nov 2025 15:41:38 +0000
+Message-ID: <459773.rc2508127835@nixpkgs.nixlore.dev>
+In-Reply-To: <459773.patch.e353d376026c@nixpkgs.nixlore.dev>
+References: <459773@nixpkgs.nixlore.dev> <459773.patch.e353d376026c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459992#discussion_r2508123041
-X-GitHub-Login: alexandre-ros
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459773#discussion_r2508127835
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/qusb2snes/package.nix b/pkgs/by-name/qu/qusb2snes/package.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+> @@ -146,68 +146,61 @@ stdenv'.mkDerivation (finalAttrs: {
 > [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Websocket server that provides a unified protocol for accessing SNES (or SNES emulators) software";
-> +    license = lib.licenses.gpl3Plus;
-> +    homepage = "https://skarsnik.github.io/QUsb2snes/";
-> +    maintainers = with lib.maintainers; [ alexland7219 ];
+> -    "-DWITH_GHOST_WAYLAND_LIBDECOR=ON"
+> +    (lib.cmakeBool "WITH_GHOST_WAYLAND" true)
+> +    (lib.cmakeBool "WITH_GHOST_WAYLAND_DBUS" true)
+> +    (lib.cmakeBool "WITH_GHOST_WAYLAND_DYNLOAD" false)
+> +    (lib.cmakeBool "WITH_GHOST_WAYLAND_LIBDECOR" true)
+>    ]
+> -  ++ lib.optional stdenv.cc.isClang "-DPYTHON_LINKFLAGS=" # Clang doesn't support "-export-dynamic"
+> +  ++ lib.optional stdenv.cc.isClang (lib.cmakeFeature "PYTHON_LINKFLAGS" "") # Clang doesn't support "-export-dynamic"
 
-Thanks for all the help. Since the package is not buildable on darwin (MacOS), the platform darwin should be included in the badPlatforms list, right?
+```suggestion
+  ++ lib.optionals stdenv.cc.isClang [ (lib.cmakeFeature "PYTHON_LINKFLAGS" "") ]# Clang doesn't support "-export-dynamic"
+```
