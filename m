@@ -1,17 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qusb2snes: init at 0.7.35
-Date: Sun, 09 Nov 2025 16:04:14 +0000
-Message-ID: <459992.r3440110573@nixpkgs.nixlore.dev>
-In-Reply-To: <459992@nixpkgs.nixlore.dev>
-References: <459992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blender: 4.5.3 -> 4.5.4, use release config
+Date: Sun, 09 Nov 2025 16:15:35 +0000
+Message-ID: <459773.rc2508149271@nixpkgs.nixlore.dev>
+In-Reply-To: <459773.rc2508127835@nixpkgs.nixlore.dev>
+References: <459773@nixpkgs.nixlore.dev> <459773.rc2508127835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459992#pullrequestreview-3440110573
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459773#discussion_r2508149271
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+> @@ -146,68 +146,61 @@ stdenv'.mkDerivation (finalAttrs: {
+> [...]
+> -    "-DWITH_GHOST_WAYLAND_LIBDECOR=ON"
+> +    (lib.cmakeBool "WITH_GHOST_WAYLAND" true)
+> +    (lib.cmakeBool "WITH_GHOST_WAYLAND_DBUS" true)
+> +    (lib.cmakeBool "WITH_GHOST_WAYLAND_DYNLOAD" false)
+> +    (lib.cmakeBool "WITH_GHOST_WAYLAND_LIBDECOR" true)
+>    ]
+> -  ++ lib.optional stdenv.cc.isClang "-DPYTHON_LINKFLAGS=" # Clang doesn't support "-export-dynamic"
+> +  ++ lib.optional stdenv.cc.isClang (lib.cmakeFeature "PYTHON_LINKFLAGS" "") # Clang doesn't support "-export-dynamic"
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Done.
