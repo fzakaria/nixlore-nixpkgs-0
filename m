@@ -1,25 +1,57 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefer-remote-fetch: use override instead of knowledge of build helper internals
-Date: Sun, 09 Nov 2025 15:37:09 +0000
-Message-ID: <457313.r3440090989@nixpkgs.nixlore.dev>
-In-Reply-To: <457313@nixpkgs.nixlore.dev>
-References: <457313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.swoole: 6.0.2 -> 6.1.6
+Date: Sun, 09 Nov 2025 18:49:10 +0000
+Message-ID: <457205.c3508676190@nixpkgs.nixlore.dev>
+In-Reply-To: <457205@nixpkgs.nixlore.dev>
+References: <457205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457313#pullrequestreview-3440090989
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457205#issuecomment-3508676190
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I prefer making all configurations go through the `overrideAttrs`-related interface and reserving the `override`-related interface for `callPackage` purposes.
+## `nixpkgs-review` result for [#457205](https://github.com/NixOS/nixpkgs/pull/457205)
 
-Rightly or wrongly, callPackage args are commonly used to configure high-level aspects of packages, like `{ withFoo ? true, withBar ? false, enableXyz ? true, }:`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I don't want to block a PR for continuing to use a pattern that is prevalent throughout nixpkgs. AFAIK there's been no discussion, guidance, or documentation around discouraging this pattern either?
+Command: `nixpkgs-review pr 457205`
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/19212635742
 
 ---
+### `x86_64-linux`
 
-In https://github.com/NixOS/nixpkgs/pull/457086#pullrequestreview-3403700471, @philiptaron complained this has no tests. So I'm slightly confused to see no tests added here 😉
+  :white_check_mark: 3 packages built:
 
-Not blocking though, as this is a clear simplification even without test coverage.
+- php82Extensions.swoole
+- php83Extensions.swoole
+- phpExtensions.swoole (php84Extensions.swoole)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.swoole
+- php83Extensions.swoole
+- phpExtensions.swoole (php84Extensions.swoole)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.swoole
+- php83Extensions.swoole
+- phpExtensions.swoole (php84Extensions.swoole)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.swoole
+- php83Extensions.swoole
+- phpExtensions.swoole (php84Extensions.swoole)
