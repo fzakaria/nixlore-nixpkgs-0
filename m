@@ -1,17 +1,29 @@
-From: "zierf" <zierf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-studio: Browser source codecs missing
-Date: Sun, 09 Nov 2025 20:52:29 +0000
-Message-ID: <429162.c3508824807@nixpkgs.nixlore.dev>
-In-Reply-To: <429162@nixpkgs.nixlore.dev>
-References: <429162@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xandikos:_optionally_depend_on_python-systemd_t?= =?utf-8?q?o_support_socket_activ=E2=80=A6?=
+Date: Sun, 09 Nov 2025 20:56:24 +0000
+Message-ID: <429187.rc2508320836@nixpkgs.nixlore.dev>
+In-Reply-To: <429187.patch.76a8aa72fc0b@nixpkgs.nixlore.dev>
+References: <429187@nixpkgs.nixlore.dev> <429187.patch.76a8aa72fc0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429162#issuecomment-3508824807
-X-GitHub-Login: zierf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429187#discussion_r2508320836
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The missing NVENC option is apparently no longer a problem, and PR #458774 should also fix this issue.
+> diff --git a/pkgs/by-name/xa/xandikos/package.nix b/pkgs/by-name/xa/xandikos/package.nix
+> @@ -23,17 +24,22 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +      aiohttp
+> +      aiohttp-openmetrics
+> +      dulwich
+> +      defusedxml
+> +      icalendar
+> +      jinja2
+> +      multidict
+> +      pytz
 
-I was also able to play videos on Twitch with it, like OP mentioned.
+```suggestion
+```
+not in https://github.com/jelmer/xandikos/blob/v0.2.12/pyproject.toml#L24-L32
