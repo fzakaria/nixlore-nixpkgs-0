@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptomator: fix build, 1.16.2 -> 1.17.1
-Date: Sun, 09 Nov 2025 21:59:00 +0000
-Message-ID: <460066.c3508874025@nixpkgs.nixlore.dev>
-In-Reply-To: <460066@nixpkgs.nixlore.dev>
-References: <460066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tslib: 1.23 -> 1.24
+Date: Sun, 09 Nov 2025 22:00:02 +0000
+Message-ID: <460163.merged.1762725602@nixpkgs.nixlore.dev>
+In-Reply-To: <460163@nixpkgs.nixlore.dev>
+References: <460163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460066#issuecomment-3508874025
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460163
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as aa05ff745ec5182c8bed5dbbb1ae39b1cc26b8e8.
