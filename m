@@ -1,31 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stargazer: 1.3.3 -> 1.3.4
-Date: Sun, 09 Nov 2025 05:29:47 +0000
-Message-ID: <459670.c3507544065@nixpkgs.nixlore.dev>
-In-Reply-To: <459670@nixpkgs.nixlore.dev>
-References: <459670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_21: 21.1.2 -> 21.1.7
+Date: Sun, 09 Nov 2025 05:30:37 +0000
+Message-ID: <459683.c3507544479@nixpkgs.nixlore.dev>
+In-Reply-To: <459683@nixpkgs.nixlore.dev>
+References: <459683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459670#issuecomment-3507544065
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459683#issuecomment-3507544479
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaykitty wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: gaykitty is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: gaykitty is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 459683 --package llvmPackages_21.stdenv --package llvmPackages_21.mlir --package llvmPackages_21.clang --package llvmPackages_21.llvm`
+Commit: `0a45a59115c5a5d78b7108585ee35ba3d9de3366`
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+### `aarch64-linux`
+
+  :x: 8 packages failed to build:
+
+- llvmPackages_21.clang
+- llvmPackages_21.llvm
+- llvmPackages_21.llvm.dev (llvmPackages_21.llvm.dev.dev, llvmPackages_21.llvm.dev.lib, llvmPackages_21.llvm.dev.python)
+- llvmPackages_21.llvm.lib (llvmPackages_21.llvm.lib.dev, llvmPackages_21.llvm.lib.lib, llvmPackages_21.llvm.lib.python)
+- llvmPackages_21.llvm.python (llvmPackages_21.llvm.python.dev, llvmPackages_21.llvm.python.lib, llvmPackages_21.llvm.python.python)
+- llvmPackages_21.mlir
+- llvmPackages_21.mlir.dev (llvmPackages_21.mlir.dev.dev)
+- llvmPackages_21.stdenv
