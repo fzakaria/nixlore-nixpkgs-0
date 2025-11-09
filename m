@@ -1,45 +1,32 @@
-From: "Nikita Krasnov" <nikita.nikita.krasnov@gmail.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.XMLSAX: fix cross-compilation
-Date: Sun, 09 Nov 2025 01:23:41 +0000
-Message-ID: <459929.patch.b7d99ae3e3b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.XMLSAX: fix building on non-default perl
+Date: Sun, 09 Nov 2025 01:23:42 +0000
+Message-ID: <459929.patch.c742febb235c@nixpkgs.nixlore.dev>
 In-Reply-To: <459929@nixpkgs.nixlore.dev>
 References: <459929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459929/commits/b7d99ae3e3b305888b5dbad498f09fe56a4ceed7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459929/commits/c742febb235c1ca023490cb0700fc034b010a8a5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-perl -MXML::SAX -e "XML::SAX->add_parser(q(XML::SAX::PurePerl))->save_parsers()"
-```
-
-This line is already being executed in Makefile.PL, but it directly
-calls Perl binary [1] and thus has to be substituted with a cross
-version. Moreover, we now have to use the emulator.
-
-[1] https://metacpan.org/release/GRANTM/XML-SAX-1.02/source/Makefile.PL#L56
-
-(cherry picked from commit e850369989fb0748b686e49b84e97f9b43dec9d1)
+(cherry picked from commit 81cced04726132189d7b5d2ba549aad978cdcf83)
 ---
- pkgs/top-level/perl-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index cfc52eeb00f3..2b68326c769c 100644
+index 2b68326c769c..ea8d8b0dfd47 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -38718,8 +38718,9 @@ with self;
-       XMLNamespaceSupport
-       XMLSAXBase
+@@ -38720,7 +38720,7 @@ with self;
      ];
--    postInstall = ''
--      perl -MXML::SAX -e "XML::SAX->add_parser(q(XML::SAX::PurePerl))->save_parsers()"
-+    postPatch = ''
-+      substituteInPlace Makefile.PL \
-+        --replace-fail "\$(PERL)" "${lib.getExe buildPackages.perl}"
+     postPatch = ''
+       substituteInPlace Makefile.PL \
+-        --replace-fail "\$(PERL)" "${lib.getExe buildPackages.perl}"
++        --replace-fail "\$(PERL)" "${lib.getExe perl.perlOnBuild}"
      '';
      meta = {
        description = "Simple API for XML";
