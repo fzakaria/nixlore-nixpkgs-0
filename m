@@ -1,145 +1,57 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlcompressor: init at 0.2.1
-Date: Sun, 09 Nov 2025 05:23:54 +0000
-Message-ID: <459969.patch.97abff668dcc@nixpkgs.nixlore.dev>
-In-Reply-To: <459969@nixpkgs.nixlore.dev>
-References: <459969@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_h2o:_2.3.0-rolling-2025-10-17_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2025-11-08?=
+Date: Sun, 09 Nov 2025 05:24:04 +0000
+Message-ID: <459970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459969/commits/97abff668dccb48de27d82961947062e257b3820
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459970
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zl/zlcompressor/package.nix | 120 +++++++++++++++++++++++
- 1 file changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/zl/zlcompressor/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/zl/zlcompressor/package.nix b/pkgs/by-name/zl/zlcompressor/package.nix
-new file mode 100644
-index 000000000000..a6bda5c5f0fe
---- /dev/null
-+++ b/pkgs/by-name/zl/zlcompressor/package.nix
-@@ -0,0 +1,120 @@
-+{
-+  lib,
-+  clangStdenv,
-+  fetchFromGitHub,
-+
-+  # nativeBuildInputs
-+  cmake,
-+  darwin,
-+  ninja,
-+  pkg-config,
-+  writableTmpDirAsHomeHook,
-+
-+  # buildInputs
-+  alsa-lib,
-+  curl,
-+  expat,
-+  fontconfig,
-+  freetype,
-+  libGL,
-+  libXcursor,
-+  libXext,
-+  libXinerama,
-+  libXrandr,
-+  libepoxy,
-+  libjack2,
-+  libxkbcommon,
-+  lv2,
-+}:
-+
-+clangStdenv.mkDerivation (finalAttrs: {
-+  pname = "zlcompressor";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ZL-Audio";
-+    repo = "ZLCompressor";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-0Z29+jLtAtThFaVVqvuqUJkj1VRI69WOvIbEfE45db4=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    writableTmpDirAsHomeHook
-+  ]
-+  ++ lib.optionals clangStdenv.hostPlatform.isDarwin [ darwin.sigtool ];
-+
-+  buildInputs = [
-+    curl
-+    expat
-+    fontconfig
-+    freetype
-+    lv2
-+  ]
-+  ++ lib.optionals clangStdenv.hostPlatform.isLinux [
-+    alsa-lib
-+    libGL
-+    libXcursor
-+    libXext
-+    libXinerama
-+    libXrandr
-+    libepoxy
-+    libjack2
-+    libxkbcommon
-+  ];
-+
-+  # JUCE dlopen's these at runtime, crashes without them
-+  NIX_LDFLAGS = lib.optionalString clangStdenv.hostPlatform.isLinux (toString [
-+    "-lX11"
-+    "-lXext"
-+    "-lXcursor"
-+    "-lXinerama"
-+    "-lXrandr"
-+  ]);
-+
-+  # LTO needs special setup on Linux
-+  postPatch = lib.optionalString clangStdenv.hostPlatform.isLinux ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
-+  '';
-+
-+  cmakeFlags = [
-+    # see: https://github.com/ZL-Audio/ZlEqualizer#clone-and-build
-+    (lib.cmakeFeature "KFR_ARCHS" (
-+      if clangStdenv.hostPlatform.isAarch64 then "neon64" else "sse2;avx;avx2"
-+    ))
-+    (lib.cmakeBool "ZL_JUCE_COPY_PLUGIN" false)
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + lib.optionalString clangStdenv.hostPlatform.isLinux ''
-+    mkdir -p $out/lib/{lv2,vst3}
-+    mkdir -p $out/bin/
-+    cp -r "ZLCompressor_artefacts/Release/LV2/ZL Compressor.lv2" $out/lib/lv2/
-+    cp -r "ZLCompressor_artefacts/Release/VST3/ZL Compressor.vst3" $out/lib/vst3/
-+    install -Dm755 "ZLCompressor_artefacts/Release/Standalone/ZL Compressor" $out/bin/
-+  ''
-+  + lib.optionalString clangStdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications
-+    cp -r ZLCompressor_artefacts/Release/{AU,VST3} $out/
-+    cp -r ZLCompressor_artefacts/Release/Standalone/* $out/Applications/
-+  ''
-+  + ''
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://zl-audio.github.io/plugins/zlcompressor/";
-+    description = "Versatile compressor plugin for VST3, LV2 and standalone";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      magnetophon
-+    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459970
+base-commit: 5fdec421df401bba7120430824b9198db662616b
