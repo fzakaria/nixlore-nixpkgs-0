@@ -1,25 +1,74 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wq9578" <wq9578@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logrotate: skip breaking tests
-Date: Sun, 09 Nov 2025 18:21:59 +0000
-Message-ID: <460105.rc2508236548@nixpkgs.nixlore.dev>
-In-Reply-To: <460105.patch.a351f03c8603@nixpkgs.nixlore.dev>
-References: <460105@nixpkgs.nixlore.dev> <460105.patch.a351f03c8603@nixpkgs.nixlore.dev>
+Subject: acsccid: fails to recognize smart card reader as library not found: wrong directory path /var/lib/pcsc/drivers
+Date: Sun, 09 Nov 2025 18:23:43 +0000
+Message-ID: <460107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460105#discussion_r2508236548
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460107
+X-GitHub-Login: wq9578
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/logrotate/package.nix b/pkgs/by-name/lo/logrotate/package.nix
-> @@ -33,8 +33,11 @@ stdenv.mkDerivation rec {
->  
->    preCheck = ''
->      sed -i 's#/bin/date#${lib.getExe' coreutils "date"}#' test/*.sh
-> -    # Skip this test because it depends on a working root user, which we don't have in the sandbox
-> -    # Exiting with 77 signals that the test is skipped, and we only place it on line 2 because the shebang is on line 1
-> +    # Exiting with 77 signals that a test is skipped, and we only place it on line 2 because the shebang is on line 1
-> +    # Does not work on certain filesystems due to incorrect sparse file detection.
+### Nixpkgs version
 
-Link to the upstream issue might be nice?
+- Stable (25.05)
+
+### Describe the bug
+
+The package tries to access a non-existent directory `/var/lib/pcsc/drivers`.
+
+The log trace contains: `Cannot open PC/SC drivers directory: /var/lib/pcsc/drivers `
+There is no directory `/var/lib/pcsc/drivers`.
+
+### Steps to reproduce
+
+Details [here](https://github.com/acshk/acsccid/issues/40).
+
+### Expected behaviour
+
+Smart card reader detection message: `Using reader with a card: ACS APG8201-B2`
+
+### Relevant log output
+
+```console
+00000030 [139910795724928] ../src/hotplug_libudev.c:122:HPReadBundleValues() Cannot open PC/SC drivers directory: /var/lib/pcsc/drivers
+00000002 [139910795724928] ../src/hotplug_libudev.c:123:HPReadBundleValues() Disabling USB support for pcscd.
+```
+
+### System metadata
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.57, NixOS, 25.05 (Warbler), 25.05.812378.ca534a76c4af`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/8i75in6azd7njlw191gnc5zyg9ds0jh1-nixos-25.05.812378.ca534a76c4af/nixos`
+```
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460107
