@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] opensmtpd: 7.6.0p1 -> 7.8.0p0
-Date: Sun, 09 Nov 2025 14:05:32 +0000
-Message-ID: <457614.c3508388158@nixpkgs.nixlore.dev>
-In-Reply-To: <457614@nixpkgs.nixlore.dev>
-References: <457614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libfprint-2-tod1-broadcom: 5.12.018 -> 5.15.285-5.15.010.0; libfprint-2-tod1-broadcom-cv3plus: init at 6.3.299-6.3.040.0
+Date: Sun, 09 Nov 2025 14:16:37 +0000
+Message-ID: <457679.c3508398090@nixpkgs.nixlore.dev>
+In-Reply-To: <457679@nixpkgs.nixlore.dev>
+References: <457679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457614#issuecomment-3508388158
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457679#issuecomment-3508398090
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep good catch, looking at the OpenSUSE post I think we are good and this is backportable. They also backported the changes on their side and I do not think the change could affect real usage. Backporting the whole upgrades seem OK.
+Just tested the update of the old driver, works perfectly; from my view this is ready to merge.
