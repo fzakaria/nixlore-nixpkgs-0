@@ -1,17 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdtoolkit_3: 3.5.0 -> 3.6.0
-Date: Sun, 09 Nov 2025 19:00:15 +0000
-Message-ID: <459983.c3508684039@nixpkgs.nixlore.dev>
-In-Reply-To: <459983@nixpkgs.nixlore.dev>
-References: <459983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-lock-converter: clean up build
+Date: Sun, 09 Nov 2025 19:02:22 +0000
+Message-ID: <459905.merged.1762714942@nixpkgs.nixlore.dev>
+In-Reply-To: <459905@nixpkgs.nixlore.dev>
+References: <459905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459983#issuecomment-3508684039
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459905
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We have separate `gdtoolkit_3` and `gdtoolkit_4` packages, so it doesn't make sense to update `gdtoolkit_3` to v4.5.0.
-
-Ah, I didn't notice that they share the same source. My bad.
+Merged into master as 1e37ea26e4b8fc82b024bd628878bee7b8e30132.
