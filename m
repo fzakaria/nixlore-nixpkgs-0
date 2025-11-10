@@ -1,46 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ts_query_ls: 3.11.1 -> 3.12.0
-Date: Mon, 10 Nov 2025 18:54:39 +0000
-Message-ID: <460425.patch.67ee2fd83226@nixpkgs.nixlore.dev>
-In-Reply-To: <460425@nixpkgs.nixlore.dev>
-References: <460425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] vrcx: 2025.10.11 -> 2025.10.27
+Date: Mon, 10 Nov 2025 18:54:54 +0000
+Message-ID: <460426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460425/commits/67ee2fd83226d577a3bdc58677afa08aacd39855
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460426
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ts/ts_query_ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #456168.
 
-diff --git a/pkgs/by-name/ts/ts_query_ls/package.nix b/pkgs/by-name/ts/ts_query_ls/package.nix
-index 557ef8368678..e525a62894c8 100644
---- a/pkgs/by-name/ts/ts_query_ls/package.nix
-+++ b/pkgs/by-name/ts/ts_query_ls/package.nix
-@@ -6,7 +6,7 @@
- }:
- let
-   pname = "ts_query_ls";
--  version = "3.11.1";
-+  version = "3.12.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -15,12 +15,12 @@ rustPlatform.buildRustPackage {
-     owner = "ribru17";
-     repo = "ts_query_ls";
-     rev = "v${version}";
--    hash = "sha256-SQyy/7M9karkLI2smx6KnJWWuP3qWA4gKh1F/gIGRjQ=";
-+    hash = "sha256-eb/3lY9qd+xWn1QEmDCxRY95ZWHSYxmOHq/mTFqiNiA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
--  cargoHash = "sha256-9I/SiZTG/QAy1iBjWvleTqkile2K0h9TtW90+lILWQ0=";
-+  cargoHash = "sha256-Y7OvSrFfQ71xufqNlJ5YNTKs00zzKCgCX+OOffTAkJw=";
- 
-   meta = {
-     description = "LSP implementation for Tree-sitter's query files";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460426
+base-commit: 0c0b8dfcbd57b70328c051c6a4dc3142e803c973
