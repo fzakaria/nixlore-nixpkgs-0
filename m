@@ -1,21 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: old notification config files aren't removed
-Date: Mon, 10 Nov 2025 10:51:42 +0000
-Message-ID: <458206.c3510827153@nixpkgs.nixlore.dev>
-In-Reply-To: <458206@nixpkgs.nixlore.dev>
-References: <458206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.strings: init escapePythonBytes
+Date: Mon, 10 Nov 2025 13:22:06 +0000
+Message-ID: <458502.c3511622265@nixpkgs.nixlore.dev>
+In-Reply-To: <458502@nixpkgs.nixlore.dev>
+References: <458502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458206#issuecomment-3510827153
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458502#issuecomment-3511622265
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@TornaxO7](https://github.com/TornaxO7) Is there any reason why the module uses tmpfiles for these files rather than `environment.etc`?
-
-I didn't knew about `environment.etc` https://tornaxo7.de/emojis/hideThePain.png
-
-> The latter seems like the intended way to do config files like these
-
-Hm... ok. I'll look into other packages if they used it but it sounds reasonable.
+I just pushed a new version of this pull request that incorporates the suggestion from @Mic92 to remove the 255 single byte files from the `lib/byte-to-hex-table` directory.
