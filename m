@@ -1,53 +1,53 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] peakrdl: init at 1.5.0
-Date: Mon, 10 Nov 2025 20:01:07 +0000
-Message-ID: <460459.patch.3820520ea9b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] peakrdl-regblock: init at 1.2.0
+Date: Mon, 10 Nov 2025 20:01:08 +0000
+Message-ID: <460459.patch.090324e8867b@nixpkgs.nixlore.dev>
 In-Reply-To: <460459@nixpkgs.nixlore.dev>
 References: <460459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460459/commits/3820520ea9b69fffe90c5676886d763e33df6c5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460459/commits/090324e8867b078a2b169b88b9443f40e7f92479
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/peakrdl/default.nix        | 45 +++++++++++++++++++
+ .../peakrdl-regblock/default.nix              | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/peakrdl/default.nix
+ create mode 100644 pkgs/development/python-modules/peakrdl-regblock/default.nix
 
-diff --git a/pkgs/development/python-modules/peakrdl/default.nix b/pkgs/development/python-modules/peakrdl/default.nix
+diff --git a/pkgs/development/python-modules/peakrdl-regblock/default.nix b/pkgs/development/python-modules/peakrdl-regblock/default.nix
 new file mode 100644
-index 000000000000..afa16f433a2b
+index 000000000000..118a967811c1
 --- /dev/null
-+++ b/pkgs/development/python-modules/peakrdl/default.nix
++++ b/pkgs/development/python-modules/peakrdl-regblock/default.nix
 @@ -0,0 +1,45 @@
 +{
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  gitUpdater,
++  jinja2,
 +  lib,
++  peakrdl,
 +  setuptools,
 +  setuptools-scm,
 +  systemrdl-compiler,
-+  typing-extensions,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "peakrdl";
-+  version = "1.5.0";
++  pname = "peakrdl-regblock";
++  version = "1.2.0";
 +
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "SystemRDL";
-+    repo = "PeakRDL";
++    repo = "PeakRDL-regblock";
 +    tag = "v${version}";
-+    hash = "sha256-SqLhOzx0gUVG8k4ikNbx8p1vO/ZqTQ/KAtidRWM2SZI=";
++    hash = "sha256-hVHqdmXsxOoqpo84KPaK+74VPVsl61QyB5b7lFlmA0o=";
 +  };
-+  sourceRoot = "${src.name}/peakrdl-cli";
 +
 +  build-system = [
 +    setuptools
@@ -55,29 +55,29 @@ index 000000000000..afa16f433a2b
 +  ];
 +
 +  dependencies = [
++    jinja2
++    peakrdl
 +    systemrdl-compiler
-+    typing-extensions
 +  ];
 +
 +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 +
 +  meta = {
-+    description = "Control and status register code generator toolchain";
-+    homepage = "https://peakrdl.readthedocs.io/";
++    description = "Generate SystemVerilog RTL that implements a register block from compiled SystemRDL input";
++    homepage = "http://peakrdl-regblock.readthedocs.io/";
 +    license = lib.licenses.lgpl3;
 +    maintainers = [ lib.maintainers.jmbaur ];
-+    mainProgram = "peakrdl";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2432cdf4084a..59ff4ad063f7 100644
+index 59ff4ad063f7..609f1fe07eeb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11870,6 +11870,8 @@ self: super: with self; {
+@@ -11872,6 +11872,8 @@ self: super: with self; {
  
-   peacasso = callPackage ../development/python-modules/peacasso { };
+   peakrdl = callPackage ../development/python-modules/peakrdl { };
  
-+  peakrdl = callPackage ../development/python-modules/peakrdl { };
++  peakrdl-regblock = callPackage ../development/python-modules/peakrdl-regblock { };
 +
    peakutils = callPackage ../development/python-modules/peakutils { };
  
