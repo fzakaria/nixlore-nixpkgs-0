@@ -1,15 +1,31 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.77.1 -> 7.78.0
-Date: Mon, 10 Nov 2025 09:14:29 +0000
-Message-ID: <460284.merged.1762766069@nixpkgs.nixlore.dev>
-In-Reply-To: <460284@nixpkgs.nixlore.dev>
-References: <460284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdfried: 0.13.0 -> 0.14.4
+Date: Mon, 10 Nov 2025 09:14:33 +0000
+Message-ID: <460259.c3510357141@nixpkgs.nixlore.dev>
+In-Reply-To: <460259@nixpkgs.nixlore.dev>
+References: <460259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460284
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460259#issuecomment-3510357141
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 37a52ecc83b26df6447531b1629d2f49b6107834.
+@benjajaja wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: benjajaja is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: benjajaja is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
