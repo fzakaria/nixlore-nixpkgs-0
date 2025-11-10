@@ -1,15 +1,17 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: frequent stutters/short freezes
-Date: Mon, 10 Nov 2025 23:46:59 +0000
-Message-ID: <460464.c3514375330@nixpkgs.nixlore.dev>
-In-Reply-To: <460464@nixpkgs.nixlore.dev>
-References: <460464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] vrcx: 2025.10.11 -> 2025.10.27
+Date: Mon, 10 Nov 2025 23:47:01 +0000
+Message-ID: <460426.r3445633683@nixpkgs.nixlore.dev>
+In-Reply-To: <460426@nixpkgs.nixlore.dev>
+References: <460426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460464#issuecomment-3514375330
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460426#pullrequestreview-3445633683
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, even in another profile, it’s there _a little bit_. I can’t quite tell if I’m just oversensitive about this now, but it feels like it’s there
+Approved.
+
+Reviewed-by: ImSapphire <ImSapphire@users.noreply.github.com>
