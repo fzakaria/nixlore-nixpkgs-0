@@ -1,59 +1,25 @@
-From: "lethargynavigator" <lethargynavigator@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {libtorrent, rtorrent}: 0.15.6 -> 0.15.7
-Date: Mon, 10 Nov 2025 22:12:43 +0000
-Message-ID: <460482.c3514103577@nixpkgs.nixlore.dev>
-In-Reply-To: <460482@nixpkgs.nixlore.dev>
-References: <460482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamback: move to pkgs/by-name and modernize packaging
+Date: Mon, 10 Nov 2025 22:14:16 +0000
+Message-ID: <460487.r3445380591@nixpkgs.nixlore.dev>
+In-Reply-To: <460487@nixpkgs.nixlore.dev>
+References: <460487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460482#issuecomment-3514103577
-X-GitHub-Login: lethargynavigator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460487#pullrequestreview-3445380591
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#460482](https://github.com/NixOS/nixpkgs/pull/460482)
+## Pull Request Overview
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no new comments.
 
-Command: `nixpkgs-review pr 460482`
-Commit: [`220d9e3f6ee408727d679a1f39caf990bab2c59b`](https://github.com/NixOS/nixpkgs/commit/220d9e3f6ee408727d679a1f39caf990bab2c59b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/220d9e3f6ee408727d679a1f39caf990bab2c59b..pull/460482/head))
-Merge: [`c1c5a8f52ee362331e0d720812d4f4ab56d0d7f2`](https://github.com/NixOS/nixpkgs/commit/c1c5a8f52ee362331e0d720812d4f4ab56d0d7f2)
-
-Logs: https://github.com/lethargynavigator/nixpkgs-review-gha/actions/runs/19246873481
+Comments suppressed due to low confidence (1)
+**pkgs/by-name/st/steamback/package.nix:10**
+* The `format = "pyproject"` attribute should be replaced with `pyproject = true` to follow the modern convention used across nixpkgs. All similar packages in `pkgs/by-name/st/` use `pyproject = true` instead of the deprecated `format` attribute.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
-
-- libtorrent
-- rtorrent
-- rtorrent.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libtorrent
-- rtorrent
-- rtorrent.man
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- libtorrent
-- rtorrent
-- rtorrent.man
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- libtorrent
-- rtorrent
-- rtorrent.man
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
