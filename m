@@ -1,29 +1,29 @@
 From: "Boosted-Bonobo" <boostedbonobo1@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] boost183: move to by-name
-Date: Mon, 10 Nov 2025 10:24:15 +0000
-Message-ID: <460301.patch.a979b3f527d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] boost182: move to by-name
+Date: Mon, 10 Nov 2025 10:24:16 +0000
+Message-ID: <460301.patch.9ad2a16ee7ed@nixpkgs.nixlore.dev>
 In-Reply-To: <460301@nixpkgs.nixlore.dev>
 References: <460301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460301/commits/a979b3f527d405074fd1ba69a1071ce64a154539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460301/commits/9ad2a16ee7edf3e295c598393def302a7f37212e
 X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/boost183/package.nix      | 34 +++++++++++++++++++++++
- pkgs/development/libraries/boost/1.83.nix | 19 -------------
+ pkgs/by-name/bo/boost182/package.nix      | 34 +++++++++++++++++++++++
+ pkgs/development/libraries/boost/1.82.nix | 19 -------------
  2 files changed, 34 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/by-name/bo/boost183/package.nix
- delete mode 100644 pkgs/development/libraries/boost/1.83.nix
+ create mode 100644 pkgs/by-name/bo/boost182/package.nix
+ delete mode 100644 pkgs/development/libraries/boost/1.82.nix
 
-diff --git a/pkgs/by-name/bo/boost183/package.nix b/pkgs/by-name/bo/boost183/package.nix
+diff --git a/pkgs/by-name/bo/boost182/package.nix b/pkgs/by-name/bo/boost182/package.nix
 new file mode 100644
-index 000000000000..e71f2c63507b
+index 000000000000..17bf5a3edb0a
 --- /dev/null
-+++ b/pkgs/by-name/bo/boost183/package.nix
++++ b/pkgs/by-name/bo/boost182/package.nix
 @@ -0,0 +1,34 @@
 +{
 +  lib,
@@ -41,7 +41,7 @@ index 000000000000..e71f2c63507b
 +  callPackage boost (
 +    args
 +    // {
-+      version = "1.83.0";
++      version = "1.82.0";
 +      src = fetchurl {
 +        urls = [
 +          "mirror://sourceforge/boost/boost_${builtins.replaceStrings [ "." ] [ "_" ] self.version}.tar.bz2"
@@ -49,7 +49,7 @@ index 000000000000..e71f2c63507b
 +            builtins.replaceStrings [ "." ] [ "_" ] self.version
 +          }.tar.bz2"
 +        ];
-+        hash = "sha256-ZHjt/i8zBRJ8/+jK9z6gF2xTdp9L8Vhb4jfrMHmMO44=";
++        hash = "sha256-puGrmwhg5qKIHdeyH+n3N6CV5fM6OodK/Go0UihZfuY=";
 +      };
 +      boost-build = boost-build.override {
 +        # useBoost allows us passing in src and version from
@@ -59,10 +59,10 @@ index 000000000000..e71f2c63507b
 +    }
 +  )
 +)
-diff --git a/pkgs/development/libraries/boost/1.83.nix b/pkgs/development/libraries/boost/1.83.nix
+diff --git a/pkgs/development/libraries/boost/1.82.nix b/pkgs/development/libraries/boost/1.82.nix
 deleted file mode 100644
-index 3be405276644..000000000000
---- a/pkgs/development/libraries/boost/1.83.nix
+index 6da7d3729b48..000000000000
+--- a/pkgs/development/libraries/boost/1.82.nix
 +++ /dev/null
 @@ -1,19 +0,0 @@
 -{ callPackage, fetchurl, ... }@args:
@@ -70,7 +70,7 @@ index 3be405276644..000000000000
 -callPackage ./generic.nix (
 -  args
 -  // rec {
--    version = "1.83.0";
+-    version = "1.82.0";
 -
 -    src = fetchurl {
 -      urls = [
@@ -79,8 +79,8 @@ index 3be405276644..000000000000
 -          builtins.replaceStrings [ "." ] [ "_" ] version
 -        }.tar.bz2"
 -      ];
--      # SHA256 from http://www.boost.org/users/history/version_1_83_0.html
--      sha256 = "6478edfe2f3305127cffe8caf73ea0176c53769f4bf1585be237eb30798c3b8e";
+-      # SHA256 from http://www.boost.org/users/history/version_1_82_0.html
+-      sha256 = "a6e1ab9b0860e6a2881dd7b21fe9f737a095e5f33a3a874afc6a345228597ee6";
 -    };
 -  }
 -)
