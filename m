@@ -1,103 +1,74 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.mathics3-scanner: init at 10.0.1
-Date: Mon, 10 Nov 2025 20:51:16 +0000
-Message-ID: <460470.patch.3132b0b6f9d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.timed-threads: init at 2.0.0
+Date: Mon, 10 Nov 2025 20:51:17 +0000
+Message-ID: <460470.patch.ed62a3546d44@nixpkgs.nixlore.dev>
 In-Reply-To: <460470@nixpkgs.nixlore.dev>
 References: <460470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460470/commits/3132b0b6f9d35c872a1b91228736e4979f0f180c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460470/commits/ed62a3546d44d1112aacdfae58883c550ee6fcb9
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mathics3-scanner/default.nix              | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/mathics3-scanner/default.nix
+ .../python-modules/timed-threads/default.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/timed-threads/default.nix
 
-diff --git a/pkgs/development/python-modules/mathics3-scanner/default.nix b/pkgs/development/python-modules/mathics3-scanner/default.nix
+diff --git a/pkgs/development/python-modules/timed-threads/default.nix b/pkgs/development/python-modules/timed-threads/default.nix
 new file mode 100644
-index 000000000000..be3b2b2922d6
+index 000000000000..c3dd58b3528f
 --- /dev/null
-+++ b/pkgs/development/python-modules/mathics3-scanner/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/timed-threads/default.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
-+  click,
-+  pyyaml,
++  fetchFromGitHub,
 +  setuptools,
-+  chardet,
-+  ujson,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mathics3-scanner";
-+  version = "10.0.1";
++  pname = "timed-threads";
++  version = "2.0.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "Mathics3";
-+    repo = "mathics-scanner";
++    repo = "python-timed-threads";
 +    tag = finalAttrs.version;
-+    hash = "sha256-bZcmpxds8DK/IxnzlqKq0uhtodUyrPQQY0LZpGhbSdU=";
++    hash = "sha256-1xWGN0p3g1ozWktSo995x7lcKHYIh4PWiXeE1wCtVBg=";
 +  };
 +
-+  # Tagged sources carry a development version
-+  postPatch = ''
-+    substituteInPlace mathics_scanner/version.py \
-+      --replace-fail '"${finalAttrs.version}.dev0"' '"${finalAttrs.version}"'
-+  '';
-+
-+  build-system = [
-+    click
-+    pyyaml
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    chardet
-+    click
-+    pyyaml
-+  ];
-+
-+  optional-dependencies = {
-+    full = [ ujson ];
-+  };
++  build-system = [ setuptools ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  disabledTestPaths = [
-+    # Requires mathics3, which depends on this package
-+    "test/test_mathics_precedence.py"
-+  ];
-+
-+  pythonImportsCheck = [ "mathics_scanner" ];
++  pythonImportsCheck = [ "timed_threads" ];
 +
 +  meta = {
-+    description = "Character Tables and Tokenizer for Mathics3 and the Wolfram Language";
-+    homepage = "https://github.com/Mathics3/mathics-scanner";
-+    changelog = "https://github.com/Mathics3/mathics-scanner/blob/${finalAttrs.src.tag}/CHANGES.rst";
-+    license = lib.licenses.gpl3Plus;
++    description = "Timeout control for Python threads and code blocks";
++    homepage = "https://github.com/Mathics3/python-timed-threads";
++    changelog = "https://github.com/Mathics3/python-timed-threads/blob/${finalAttrs.src.tag}/CHANGES.rst";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ yiyu ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96c82a2753e8..a4f3916addb0 100644
+index a4f3916addb0..14e9a1f9cc9a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10600,6 +10600,8 @@ self: super: with self; {
+@@ -20795,6 +20795,8 @@ self: super: with self; {
  
-   materialyoucolor = callPackage ../development/python-modules/materialyoucolor { };
+   timecop = callPackage ../development/python-modules/timecop { };
  
-+  mathics3-scanner = callPackage ../development/python-modules/mathics3-scanner { };
++  timed-threads = callPackage ../development/python-modules/timed-threads { };
 +
-   mathutils = callPackage ../development/python-modules/mathutils { };
+   timelength = callPackage ../development/python-modules/timelength { };
  
-   matplotlib = callPackage ../development/python-modules/matplotlib {
+   timelib = callPackage ../development/python-modules/timelib { };
