@@ -1,21 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: 66 -> 67
-Date: Mon, 10 Nov 2025 14:25:42 +0000
-Message-ID: <460346.r3443529573@nixpkgs.nixlore.dev>
-In-Reply-To: <460346@nixpkgs.nixlore.dev>
-References: <460346@nixpkgs.nixlore.dev>
+Subject: Re: btop: colour theme resets when older btop is deleted
+Date: Mon, 10 Nov 2025 14:27:18 +0000
+Message-ID: <460344.c3512012616@nixpkgs.nixlore.dev>
+In-Reply-To: <460344@nixpkgs.nixlore.dev>
+References: <460344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460346#pullrequestreview-3443529573
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460344#issuecomment-3512012616
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the PR!
-
-The `updateScript` is trivial, and `nix-update` is already capable of automatically updating it without this help. One thing that maybe could have been nice (if possible), is to make the GNOME updates search for updates to this package, or maybe all `gnomeExtensions`, as almost always extensions needs updates after a GNOME update.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Sorry, I misread your post originally. I thought you manually set your configuration to the path you found at the binary location. Just set your configuration to the name of the theme you want. Remove the store path for now, as a workaround for the application thinking it needs to set the full path in configuration. My configuration doesn't contain a full path and have never run into that issue, but I manage the file itself instead of letting btop.
