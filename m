@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: logrotate
-Date: Mon, 10 Nov 2025 22:14:30 +0000
-Message-ID: <460096.c3514109292@nixpkgs.nixlore.dev>
-In-Reply-To: <460096@nixpkgs.nixlore.dev>
-References: <460096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 1.3.0 -> 1.4.0
+Date: Mon, 10 Nov 2025 22:16:38 +0000
+Message-ID: <460335.c3514117031@nixpkgs.nixlore.dev>
+In-Reply-To: <460335@nixpkgs.nixlore.dev>
+References: <460335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460096#issuecomment-3514109292
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460335#issuecomment-3514117031
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@NixOS/nixpkgs-merge-bot merge
