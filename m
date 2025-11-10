@@ -1,19 +1,27 @@
-From: "thattemperature" <thattemperature@users.noreply.github.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pycookiecheat: add optional dependencies
-Date: Mon, 10 Nov 2025 15:08:18 +0000
-Message-ID: <459709.c3512267702@nixpkgs.nixlore.dev>
-In-Reply-To: <459709@nixpkgs.nixlore.dev>
-References: <459709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regex-tui: init at 0.2.0
+Date: Mon, 10 Nov 2025 15:22:04 +0000
+Message-ID: <459688.c3512346091@nixpkgs.nixlore.dev>
+In-Reply-To: <459688@nixpkgs.nixlore.dev>
+References: <459688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459709#issuecomment-3512267702
-X-GitHub-Login: thattemperature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459688#issuecomment-3512346091
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@n8henrie Thanks for your support! 
+## `nixpkgs-review` result
 
-Yes, I am using NixOS and I solved utf-8 decode error by only adding pygobject3 package. And I think that, as a python project, we should only include python dependencies in `pyproject.toml` (with its PyPI name, for example, `pygobject`), while the `libsecret-1-dev` is not a python package. I do not use Debian series distribution, maybe you can ignore it or keep it in the `README`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-By the way, giving this optional dependency a more descriptive name like “alternative-keyrings” may be better.
+Command: `nixpkgs-review pr 459688`
+Commit: `3028f38efb536d6ed0cba051db966893806e8d4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- regex-tui
