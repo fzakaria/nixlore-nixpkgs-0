@@ -1,17 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nebula: enable reloadable configuration
-Date: Mon, 10 Nov 2025 16:20:18 +0000
-Message-ID: <444668.c3512660609@nixpkgs.nixlore.dev>
-In-Reply-To: <444668@nixpkgs.nixlore.dev>
-References: <444668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] stuntrally: 2.7 -> 3.3, modernize, and move to by name; ogre-next: init at 3.0.0
+Date: Mon, 10 Nov 2025 23:07:42 +0000
+Message-ID: <445054.rc2512277216@nixpkgs.nixlore.dev>
+In-Reply-To: <445054.patch.d0ca39ce8b91@nixpkgs.nixlore.dev>
+References: <445054@nixpkgs.nixlore.dev> <445054.patch.d0ca39ce8b91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444668#issuecomment-3512660609
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445054#discussion_r2512277216
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review. Practical testing also passed, the code from this PR has been working fine on my homelab for a few weeks now. However, due to work, I likely won't be able to spend time on this PR for the coming weeks too.
+> diff --git a/pkgs/by-name/st/stuntrally/package.nix b/pkgs/by-name/st/stuntrally/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +
+> +  passthru = { inherit mygui; };
+> +
+> +  meta = with lib; {
+> +    description = "Stunt Rally game with Track Editor, based on VDrift and OGRE";
+> +    homepage = "http://stuntrally.tuxfamily.org/";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ pSub ];
 
-If someone wants the changes from this PR and can add testing (Maybe @Jaculabilis is interested, your tests already look good) then please feel free to open a new PR with my code.
+```suggestion
+    maintainers = with maintainers; [ pSub ];
+    mainProgram = "stuntrally3";
+```
