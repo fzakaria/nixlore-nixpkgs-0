@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyreadstat: 1.3.1 -> 1.3.2
-Date: Mon, 10 Nov 2025 15:30:51 +0000
-Message-ID: <460381.patch.dd3051906097@nixpkgs.nixlore.dev>
-In-Reply-To: <460381@nixpkgs.nixlore.dev>
-References: <460381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teleport_16: remove
+Date: Mon, 10 Nov 2025 15:34:37 +0000
+Message-ID: <460382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460381/commits/dd3051906097e037437003bee4f402dcaab64699
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460382
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyreadstat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Teleport 16 is EOL (see https://goteleport.com/docs/upcoming-releases/).
 
-diff --git a/pkgs/development/python-modules/pyreadstat/default.nix b/pkgs/development/python-modules/pyreadstat/default.nix
-index 926581a1bd48..a2c0f059e43c 100644
---- a/pkgs/development/python-modules/pyreadstat/default.nix
-+++ b/pkgs/development/python-modules/pyreadstat/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyreadstat";
--  version = "1.3.1";
-+  version = "1.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Roche";
-     repo = "pyreadstat";
-     tag = "v${version}";
--    hash = "sha256-EiQKsz4+PdUNXAniw8ftZbF5B+BegUx40zumE3Z7Xmo=";
-+    hash = "sha256-JDs5SxiqSZHVOJTPezq5oIT+Xgp6tz2BytoQ6jb/ZwU=";
-   };
- 
-   build-system = [
+Teleport 16 did not receive a dependency update which fixes https://github.com/advisories/GHSA-pwhc-rpq9-4c8w.
+
+Teleport 17 will be supported until August 2026, Teleport 18 until August 2027.
+I suggest to drop Teleport 17 and all subsequent major versions before every xx.05 release, when upstream maintains the release cadence.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460382
+base-commit: aacc13494a26e64c354c67f727dda4dddf1c5024
