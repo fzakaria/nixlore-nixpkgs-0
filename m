@@ -1,24 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecracker: fix firecracker static build.
-Date: Mon, 10 Nov 2025 16:21:04 +0000
-Message-ID: <460374.c3512664465@nixpkgs.nixlore.dev>
-In-Reply-To: <460374@nixpkgs.nixlore.dev>
-References: <460374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.plasma-keyboard: init at 0.1.0
+Date: Mon, 10 Nov 2025 16:21:19 +0000
+Message-ID: <460373.merged.1762791679@nixpkgs.nixlore.dev>
+In-Reply-To: <460373@nixpkgs.nixlore.dev>
+References: <460373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460374#issuecomment-3512664465
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460373
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still not good:
-```
-error: linking with `/nix/store/x8mydcgbry214s802nzvy7fdljx404ym-gcc-wrapper-14.3.0/bin/cc` failed: exit status: 1
-  |
-  = note:  "/nix/store/x8mydcgbry214s802nzvy7fdljx404ym-gcc-wrapper-14.3.0/bin/cc" "-m64" "/build/rustccRGJo9/symbols.o" "<2 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "/build/source/build/cargo_target/release/deps/{libseccompiler-6ca8122dd71a075a.rlib,libserde_json-331043b4b29d5e6c.rlib,libmemchr-8c9a59cfccde92dd.rlib,libitoa-44b7febb1e81ee28.rlib,libryu-6778f38040dcf63d.rlib,liblibc-58e9e589f94beaf5.rlib,libthiserror-433e70172cb2f429.rlib,libzerocopy-48c7905de9c22a2e.rlib,libbincode-91548565abeb418f.rlib,libunty-9668809b61911008.rlib,libserde-7a0bebb4955c1347.rlib}.rlib" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,libcfg_if-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lseccomp" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/build/rustccRGJo9/raw-dylibs" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "/usr/local/lib" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/build/source/build/cargo_target/release/build/firecracker-8aa2fd95e66aa16c/build_script_build-8aa2fd95e66aa16c" "-Wl,--gc-sections" "-pie" "-Wl,-z,relro,-z,now" "-nodefaultlibs" "/build/source/build/cargo_target/release/build/firecracker-8aa2fd95e66aa16c/build_script_build_audit_data.o" "-Wl,--undefined=AUDITABLE_VERSION_INFO"
-  = note: some arguments are omitted. use `--verbose` to show all linker arguments
-  = note: /nix/store/416ykpc2bksb90sd1ia8cybxb3p83mrd-binutils-2.44/bin/ld: cannot find -lseccomp: No such file or directory
-          collect2: error: ld returned 1 exit status
-```
-also squash minor edits, they aren't worth their own commits
+Merged into master as 1897e7d30a8add6f865908838df64841229bd83c.
