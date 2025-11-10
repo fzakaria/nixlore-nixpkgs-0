@@ -1,37 +1,29 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] defold: init at 1.14.2
-Date: Mon, 10 Nov 2025 04:24:48 +0000
-Message-ID: <459070.rc2508670998@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 04:25:30 +0000
+Message-ID: <459070.rc2508671865@nixpkgs.nixlore.dev>
 In-Reply-To: <459070.patch.4ae464ceb96e@nixpkgs.nixlore.dev>
 References: <459070@nixpkgs.nixlore.dev> <459070.patch.4ae464ceb96e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459070#discussion_r2508670998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459070#discussion_r2508671865
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251110042448.iqhoFrmhisPSd4DGd7HFNT9djIKF7jOkxLUkmzwZcbw@z>
+Message-ID: <20251110042530._xDRffogtEqIwh5R0kxBnqJXzHo5MpAtd_ZzYB1i-Zg@z>
 
 > diff --git a/pkgs/by-name/de/defold/package.nix b/pkgs/by-name/de/defold/package.nix
 > @@ -0,0 +1,162 @@
 > [...]
+> +      nix-update defold --version "$version"
+> +    '';
+> +  };
 > +
 > +  meta = {
 > +    description = "Game engine for high-performance cross-platform games";
 > +    homepage = "https://www.defold.com";
 > +    license = lib.licenses.free;
-> +    longDescription = ''
-> +      Defold is a completely free to use game engine for development of desktop, mobile, console and web games.
-> +    '';
 
-```suggestion
-    longDescription = ''
-      Defold is a completely free to use game engine for development
-      of desktop, mobile, console and web games.
-    '';
-    homepage = "https://www.defold.com";
-    license = lib.licenses.free;
-```
-
-cleanup
+We should probably add the Defold license first.
+https://github.com/defold/defold/blob/dev/LICENSE.txt
