@@ -1,70 +1,50 @@
 From: "gesperon" <gesperon@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.aioice: init at 0.10.1
-Date: Mon, 10 Nov 2025 16:14:46 +0000
-Message-ID: <460388.patch.02004290c969@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pylibsrtp: init at 1.0.0
+Date: Mon, 10 Nov 2025 16:14:47 +0000
+Message-ID: <460388.patch.287616bab72a@nixpkgs.nixlore.dev>
 In-Reply-To: <460388@nixpkgs.nixlore.dev>
 References: <460388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460388/commits/02004290c969f4e74bdde56e973f214653dec785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460388/commits/287616bab72a72ab7d36eaab72be7583466a8891
 X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  9 ++++
- .../python-modules/aioice/default.nix         | 51 +++++++++++++++++++
+ .../python-modules/pylibsrtp/default.nix      | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioice/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylibsrtp/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8c588954a6a1..a602732ce4eb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9418,6 +9418,15 @@
-     githubId = 10353047;
-     name = "Tobias Happ";
-   };
-+  gesperon = {
-+    email = "gesperon@mac.com";
-+    github = "gesperon";
-+    githubId = 117491118;
-+    name = "Gabor Esperon";
-+    keys = [
-+      { fingerprint = "8102 3AF7 84FC 4DA7 B9D7  ECFF A0AF 4AD2 D44C C6FE"; }
-+    ];
-+  };
-   getchoo = {
-     name = "Seth Flynn";
-     email = "getchoo@tuta.io";
-diff --git a/pkgs/development/python-modules/aioice/default.nix b/pkgs/development/python-modules/aioice/default.nix
+diff --git a/pkgs/development/python-modules/pylibsrtp/default.nix b/pkgs/development/python-modules/pylibsrtp/default.nix
 new file mode 100644
-index 000000000000..da27c4b35d3d
+index 000000000000..ae22699c2b1e
 --- /dev/null
-+++ b/pkgs/development/python-modules/aioice/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pylibsrtp/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  setuptools,
-+  dnspython,
-+  ifaddr,
 +  fetchFromGitHub,
++  setuptools,
++  cffi,
++  srtp,
++  openssl,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aioice";
-+  version = "0.10.1";
++  pname = "pylibsrtp";
++  version = "1.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "aiortc";
-+    repo = "aioice";
++    repo = "pylibsrtp";
 +    tag = version;
-+    hash = "sha256-KFYPzGPm+d1QrFAW9OhTDxroV/MnFusmfy5qcYCfDiM=";
++    hash = "sha256-Q8EyGAJKkq14sqSEMWLB8arKvj/wuALK/XwOZ27F1nQ=";
 +  };
 +
 +  build-system = [
@@ -72,40 +52,34 @@ index 000000000000..da27c4b35d3d
 +  ];
 +
 +  dependencies = [
-+    dnspython
-+    ifaddr
++    cffi
++    srtp
++    openssl
 +  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
-+  disabledTestPaths = [
-+    # Network tests failing
-+    "tests/test_ice.py"
-+    "tests/test_mdns.py"
-+    "tests/test_turn.py"
-+    "tests/test_ice_trickle.py"
-+  ];
 +  doCheck = true;
 +  pythonImportsCheck = [
-+    "aioice"
++    "pylibsrtp"
 +  ];
 +
 +  meta = {
-+    description = "Asyncio-based Interactive Connectivity Establishment (RFC 5245)";
-+    homepage = "https://github.com/aiortc/aioice";
++    description = "Python bindings for libsrtp";
++    homepage = "https://github.com/aiortc/pylibsrtp";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ gesperon ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f601251a2e3a..c43e108a436b 100644
+index c43e108a436b..07390993e14a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -348,6 +348,8 @@ self: super: with self; {
+@@ -13594,6 +13594,8 @@ self: super: with self; {
  
-   aiohwenergy = callPackage ../development/python-modules/aiohwenergy { };
+   pylibrespot-java = callPackage ../development/python-modules/pylibrespot-java { };
  
-+  aioice = callPackage ../development/python-modules/aioice { };
++  pylibsrtp = callPackage ../development/python-modules/pylibsrtp { };
 +
-   aioimaplib = callPackage ../development/python-modules/aioimaplib { };
+   pylink-square = callPackage ../development/python-modules/pylink-square { };
  
-   aioimmich = callPackage ../development/python-modules/aioimmich { };
+   pylint = callPackage ../development/python-modules/pylint { };
