@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oci-cli: 3.69.0 -> 3.70.0
-Date: Mon, 10 Nov 2025 03:39:52 +0000
-Message-ID: <460242.patch.f186ff8e50af@nixpkgs.nixlore.dev>
-In-Reply-To: <460242@nixpkgs.nixlore.dev>
-References: <460242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procfd: 1.2.0 -> 1.3.0
+Date: Mon, 10 Nov 2025 03:44:39 +0000
+Message-ID: <460225.c3509280058@nixpkgs.nixlore.dev>
+In-Reply-To: <460225@nixpkgs.nixlore.dev>
+References: <460225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460242/commits/f186ff8e50afab79930db090b40c78fa4f9a8f0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460225#issuecomment-3509280058
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/oci-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@DESPsyched wants to merge this PR.
 
-diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
-index ce3535b5a0ed..4472a612da3d 100644
---- a/pkgs/by-name/oc/oci-cli/package.nix
-+++ b/pkgs/by-name/oc/oci-cli/package.nix
-@@ -25,14 +25,14 @@ in
- 
- py.pkgs.buildPythonApplication rec {
-   pname = "oci-cli";
--  version = "3.69.0";
-+  version = "3.70.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "oracle";
-     repo = "oci-cli";
-     tag = "v${version}";
--    hash = "sha256-mGwe3I8LobdoIQQrWLUDz0ARD8/WVIoNt80TatdtDKo=";
-+    hash = "sha256-RB6NTxLFHnDunDEPTVg9fWoIKiWCAzUgzhlydFshmaI=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: DESPsyched is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DESPsyched is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
