@@ -1,22 +1,30 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-pds: init at 6.55
-Date: Mon, 10 Nov 2025 10:41:12 +0000
-Message-ID: <459560.rc2509875827@nixpkgs.nixlore.dev>
-In-Reply-To: <459560.rc2506282305@nixpkgs.nixlore.dev>
-References: <459560@nixpkgs.nixlore.dev> <459560.rc2506282305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.model-checker: 1.2.11 -> 1.2.12
+Date: Mon, 10 Nov 2025 10:42:13 +0000
+Message-ID: <460034.c3510782963@nixpkgs.nixlore.dev>
+In-Reply-To: <460034@nixpkgs.nixlore.dev>
+References: <460034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459560#discussion_r2509875827
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460034#issuecomment-3510782963
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -1663,6 +1663,8 @@ let
->  
->          pcap-format = callPackage ../development/ocaml-modules/pcap-format { };
->  
-> +        pds = callPackage ../development/ocaml-modules/pds { };
+## `nixpkgs-review` result
 
-@balsoft @vbgl I see, let me rework this PR then and move to `pkgs/by-name/`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460034`
+Commit: `bf3503cef77b0246085a0c9919a8e7b0c3f647be`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.model-checker
+- python312Packages.model-checker.dist
+- python313Packages.model-checker
+- python313Packages.model-checker.dist
