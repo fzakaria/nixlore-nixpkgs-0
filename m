@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p7zip: migrate to by-name
-Date: Mon, 10 Nov 2025 20:06:59 +0000
-Message-ID: <460404.r3444959987@nixpkgs.nixlore.dev>
-In-Reply-To: <460404@nixpkgs.nixlore.dev>
-References: <460404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] base16-schemes: 0-unstable-2025-06-04 -> 0-unstable-2025-11-08
+Date: Mon, 10 Nov 2025 20:08:45 +0000
+Message-ID: <460157.merged.1762805325@nixpkgs.nixlore.dev>
+In-Reply-To: <460157@nixpkgs.nixlore.dev>
+References: <460157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460404#pullrequestreview-3444959987
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460157
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into master as 020427a3e16e56524bd5db8d8ce581f61126e8dc.
