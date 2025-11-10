@@ -1,130 +1,55 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mathics3: init at 10.0.1
-Date: Mon, 10 Nov 2025 20:51:18 +0000
-Message-ID: <460470.patch.4a2e3e39b0a4@nixpkgs.nixlore.dev>
-In-Reply-To: <460470@nixpkgs.nixlore.dev>
-References: <460470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anytype: explicitly use electron_37
+Date: Mon, 10 Nov 2025 20:51:35 +0000
+Message-ID: <460471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460470/commits/4a2e3e39b0a4faa3bc49a1acb69af51998e6acbb
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460471
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mathics3/package.nix | 105 +++++++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
- create mode 100644 pkgs/by-name/ma/mathics3/package.nix
+Resolves #460280 by pinning electron to 37.
 
-diff --git a/pkgs/by-name/ma/mathics3/package.nix b/pkgs/by-name/ma/mathics3/package.nix
-new file mode 100644
-index 000000000000..7250dca1bfe5
---- /dev/null
-+++ b/pkgs/by-name/ma/mathics3/package.nix
-@@ -0,0 +1,105 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "mathics3";
-+  version = "10.0.1";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Mathics3";
-+    repo = "mathics-core";
-+    tag = finalAttrs.version;
-+    hash = "sha256-SRX4aDCGmFHi5wmzuQGWQtSzlcc0f1SVFg8UEIOp9PE=";
-+  };
-+
-+  # Tagged sources carry a development version
-+  postPatch = ''
-+    substituteInPlace mathics/version.py \
-+      --replace-fail '"${finalAttrs.version}dev0"' '"${finalAttrs.version}"'
-+  '';
-+
-+  # Tagged sources lack the generated tables
-+  preBuild = ''
-+    bash admin-tools/make-JSON-tables.sh
-+  '';
-+
-+  build-system = with python3Packages; [
-+    cython
-+    mathics3-scanner
-+    packaging
-+    setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    mathics3-scanner
-+    mpmath
-+    numpy
-+    packaging
-+    palettable
-+    pillow
-+    pint
-+    pympler
-+    python-dateutil
-+    requests
-+    scipy
-+    setuptools
-+    sympy
-+    timed-threads
-+  ];
-+
-+  optional-dependencies = with python3Packages; {
-+    cython = [ cython ];
-+
-+    full = [
-+      ipywidgets
-+      llvmlite
-+      lxml
-+      psutil
-+      pyocr
-+      scikit-image
-+      unidecode
-+      wordcloud
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "mathics" ];
-+
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+  ]
-+  ++ (with python3Packages; [
-+    pexpect
-+    pytestCheckHook
-+  ]);
-+
-+  preCheck = ''
-+    # Upstream runs its test suite with ASCII output
-+    export MATHICS_CHARACTER_ENCODING=ASCII
-+    export PATH=$out/bin:$PATH
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  # Mathics creates its config directory under HOME on startup
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+
-+  meta = {
-+    description = "General-purpose computer algebra system (CAS)";
-+    longDescription = ''
-+      Mathics3 is a free general-purpose computer algebra system
-+      featuring Mathematica®-compatible syntax and functions.
-+    '';
-+    homepage = "https://mathics.org";
-+    changelog = "https://github.com/Mathics3/mathics-core/blob/${finalAttrs.src.tag}/CHANGES.rst";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "mathics";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460471
+base-commit: ec4b2f26647a6cb8f50ee6c2cad26ea081c45507
