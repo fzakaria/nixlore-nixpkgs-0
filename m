@@ -1,55 +1,47 @@
-From: "lukebfox" <lukebfox@users.noreply.github.com>
+From: "Luke Bentley-Fox" <luke.bentley-fox@generative.vision>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renovate: 41.166.0 -> 41.169.3
-Date: Mon, 10 Nov 2025 17:52:39 +0000
-Message-ID: <460409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renovate: 41.166.0 -> 41.169.3
+Date: Mon, 10 Nov 2025 17:52:40 +0000
+Message-ID: <460409.patch.58ca1cf00d8b@nixpkgs.nixlore.dev>
+In-Reply-To: <460409@nixpkgs.nixlore.dev>
+References: <460409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460409/commits/58ca1cf00d8b705d7a512af622789748629a8098
 X-GitHub-Login: lukebfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This upgrades renovate to [41.169.3](https://github.com/renovatebot/renovate/releases/tag/41.169.3), which includes the fix for nix flake locks. Let's try to get this change in before 25.11?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/re/renovate/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460409
-base-commit: 4675070cfffdb2730d0a8b1e9e3c27df810d40b2
+diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
+index c9d79e5e2280..87a6b384c428 100644
+--- a/pkgs/by-name/re/renovate/package.nix
++++ b/pkgs/by-name/re/renovate/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "renovate";
+-  version = "41.166.0";
++  version = "41.169.3";
+ 
+   src = fetchFromGitHub {
+     owner = "renovatebot";
+     repo = "renovate";
+     tag = finalAttrs.version;
+-    hash = "sha256-nwGV9Ut0WhrBw/n+BaKFrYMNCCu+HuWJ5Fj3W28/yf4=";
++    hash = "sha256-4SwxuBR33jI8ye7aLZ40uHswx4kzB5YjxXZS6FWca/8=";
+   };
+ 
+   postPatch = ''
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 2;
+-    hash = "sha256-nsr3TEbOdCrI1czWYQhjLSl/S+9ZgcezNKWppjleRBk=";
++    hash = "sha256-c/yZSrX4oOAqmCInUIEz/FeduV31clWGPJvXM3VmAFE=";
+   };
+ 
+   env.COREPACK_ENABLE_STRICT = 0;
