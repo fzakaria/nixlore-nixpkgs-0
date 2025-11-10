@@ -1,48 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.1-alpha.25 -> 0.0.1-alpha.26
-Date: Mon, 10 Nov 2025 20:52:31 +0000
-Message-ID: <460472.patch.3a661a262fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <460472@nixpkgs.nixlore.dev>
-References: <460472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport_18: 18.3.1 -> 18.3.2; teleport_17: 17.7.8 -> 17.7.9
+Date: Mon, 10 Nov 2025 20:54:01 +0000
+Message-ID: <460377.c3513855410@nixpkgs.nixlore.dev>
+In-Reply-To: <460377@nixpkgs.nixlore.dev>
+References: <460377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460472/commits/3a661a262fe0081031fbb7b4fef2d726dcb39cc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460377#issuecomment-3513855410
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 3846715e48f9..69b9978c59d5 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -14,14 +14,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.1-alpha.25";
-+  version = "0.0.1-alpha.26";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-roN8sU0WjGXd1jfQiTXSJ0OQRW8MbNYUfCdz744lnRM=";
-+    hash = "sha256-ykkOCFNtEqtEqzjiC/MnxM6X02VtToz5bSqtxCKa418=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-A2lPCweusmDPwh6IXAj4D6+GRK6CaZSP5gFDhrsBI5Q=";
-+  cargoHash = "sha256-7bGmTQ5+tqju6aA5t81zbW5mhrBzMtdp+02y2I1eMBI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460377`
+Commit: [`c62e99a402fcb83e76bea0e3446c966f8b21a869`](https://github.com/NixOS/nixpkgs/commit/c62e99a402fcb83e76bea0e3446c966f8b21a869) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c62e99a402fcb83e76bea0e3446c966f8b21a869..pull/460377/head))
+Merge: [`fc6482e4e1d245be60c723edbd5a5d2650add426`](https://github.com/NixOS/nixpkgs/commit/fc6482e4e1d245be60c723edbd5a5d2650add426)
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/19243253927
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_17
+- teleport_17.client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_17
+- teleport_17.client
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_17
+- teleport_17.client
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+- teleport_17
+- teleport_17.client
