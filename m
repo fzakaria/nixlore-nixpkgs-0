@@ -1,15 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.52.0 -> 0.52.1
-Date: Mon, 10 Nov 2025 08:05:50 +0000
-Message-ID: <460279.c3510024178@nixpkgs.nixlore.dev>
-In-Reply-To: <460279@nixpkgs.nixlore.dev>
-References: <460279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.karousel: 0.14 -> 0.15
+Date: Mon, 10 Nov 2025 08:06:56 +0000
+Message-ID: <460151.merged.1762762016@nixpkgs.nixlore.dev>
+In-Reply-To: <460151@nixpkgs.nixlore.dev>
+References: <460151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460279#issuecomment-3510024178
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460151
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script should be run, in order to also populate info.json.
+Merged into master as 2810a74b74c980b221ec666aedb56e9cafec3830.
