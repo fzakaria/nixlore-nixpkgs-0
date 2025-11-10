@@ -1,15 +1,48 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlementine: 1.3.0 -> 1.4.0
-Date: Mon, 10 Nov 2025 16:37:50 +0000
-Message-ID: <460272.c3512736620@nixpkgs.nixlore.dev>
-In-Reply-To: <460272@nixpkgs.nixlore.dev>
-References: <460272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-10-31 -> 0.0.27-unstable-2025-11-09
+Date: Mon, 10 Nov 2025 16:38:09 +0000
+Message-ID: <460385.c3512737839@nixpkgs.nixlore.dev>
+In-Reply-To: <460385@nixpkgs.nixlore.dev>
+References: <460385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460272#issuecomment-3512736620
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460385#issuecomment-3512737839
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460385`
+Commit: `ffeec20a1b8ab12c9bbf5cff9765a8912ecb07c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
