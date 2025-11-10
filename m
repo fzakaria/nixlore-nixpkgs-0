@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.52.0 -> 0.52.1
-Date: Mon, 10 Nov 2025 08:38:55 +0000
-Message-ID: <460279.c3510183212@nixpkgs.nixlore.dev>
-In-Reply-To: <460279@nixpkgs.nixlore.dev>
-References: <460279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.110 -> 0.9.111
+Date: Mon, 10 Nov 2025 08:39:20 +0000
+Message-ID: <460218.merged.1762763960@nixpkgs.nixlore.dev>
+In-Reply-To: <460218@nixpkgs.nixlore.dev>
+References: <460218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460279#issuecomment-3510183212
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460218
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have any pointer to how it should be used etc?, 'cause maybe I need to add it to the packages I maintain and no one told me.
+Merged into master as 421f2ffb43bb9eca49743f8b837f7ba8bf7194d3.
