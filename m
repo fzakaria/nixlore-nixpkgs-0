@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gfriloux" <gfriloux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-pinyin-moegirl: 20251009 -> 20251109
-Date: Mon, 10 Nov 2025 13:40:59 +0000
-Message-ID: <460331.c3511726107@nixpkgs.nixlore.dev>
-In-Reply-To: <460331@nixpkgs.nixlore.dev>
-References: <460331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-{single,multi}-disk-zfs-image: fix references to kernel modules
+Date: Mon, 10 Nov 2025 13:41:10 +0000
+Message-ID: <460070.c3511727083@nixpkgs.nixlore.dev>
+In-Reply-To: <460070@nixpkgs.nixlore.dev>
+References: <460070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460331#issuecomment-3511726107
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460070#issuecomment-3511727083
+X-GitHub-Login: gfriloux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Guanran928 wants to merge this PR.
+@Ma27 : I decided to start a build on the side while doing other work, it just ended!
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Guanran928 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Guanran928 is a maintainer of all touched packages.
+Result: It failed, but with another issue:
+```
+copying path '/nix/store/4hp6954zin39b0i8c2wfq1106s30xlp7-initrd-linux-6.12.57' to 'local'...
+error: writing to file: No space left on device
+copying path '/nix/store/b7ppymn1z8a2j7ajgdx70kxk9yk7gf3p-zstd-1.5.7-man' to 'local'...
+error: build of '/nix/store/ldxcm37q7byxxr438vqdiw7mwd9wpp4w-nixos-system-nixos-25.11.20251109.20501b5' failed
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+So i guess that you really fixed the original issue and i am at a step that is probably bad configuration on my side on the "demo" `nix-vm` repo i published.
+
+So thanks a lot for your work!
