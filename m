@@ -1,27 +1,51 @@
-From: "mima-hlavacek" <mima-hlavacek@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-dcpt720dw: init at 3.5.0-1
-Date: Mon, 10 Nov 2025 10:18:06 +0000
-Message-ID: <460141.rc2509751723@nixpkgs.nixlore.dev>
-In-Reply-To: <460141.rc2508311470@nixpkgs.nixlore.dev>
-References: <460141@nixpkgs.nixlore.dev> <460141.rc2508311470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cryptpad: 2025.6.0 -> 2025.9.0
+Date: Mon, 10 Nov 2025 10:18:53 +0000
+Message-ID: <460298.c3510668393@nixpkgs.nixlore.dev>
+In-Reply-To: <460298@nixpkgs.nixlore.dev>
+References: <460298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460141#discussion_r2509751723
-X-GitHub-Login: mima-hlavacek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298#issuecomment-3510668393
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cups-brother-dcpt720dw/package.nix b/pkgs/by-name/cu/cups-brother-dcpt720dw/package.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "i686-linux"
-> +    ];
-> +    downloadPage = "https://support.brother.com/g/b/downloadtop.aspx?c=cn_ot&lang=en&prod=dcpt720dw_cn";
-> +    homepage = "http://www.brother.com/";
-> +  };
-> +}
+## `nixpkgs-review` result
 
-Thanks for the extremely quick review! Applied your suggestions and added myself as a maintainer.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460298`
+Commit: [`e14a6ed59e3f21b1aba1665df5b295b9b6b0bf64`](https://github.com/NixOS/nixpkgs/commit/e14a6ed59e3f21b1aba1665df5b295b9b6b0bf64) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e14a6ed59e3f21b1aba1665df5b295b9b6b0bf64..pull/460298/head))
+Merge: [`8344a0917156ae2cf27f74fb2bddb5cc355a4518`](https://github.com/NixOS/nixpkgs/commit/8344a0917156ae2cf27f74fb2bddb5cc355a4518)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/19228081289
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cryptpad
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cryptpad
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- cryptpad
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- cryptpad
