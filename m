@@ -1,58 +1,57 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "Klaus Frank" <git@frank.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: add PortForwarding settings
-Date: Mon, 10 Nov 2025 01:41:22 +0000
-Message-ID: <460220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: add PortForwarding settings
+Date: Mon, 10 Nov 2025 01:41:23 +0000
+Message-ID: <460220.patch.bd706924cb52@nixpkgs.nixlore.dev>
+In-Reply-To: <460220@nixpkgs.nixlore.dev>
+References: <460220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460220/commits/bd706924cb52641fdad5ecea8ae0d54e1b6857bd
 X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add two torrc settings for UPnP and NAT-PMP forwarding.
-```
-PortForwarding 0|1
-PortForwardingHelper filename|pathname
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/security/tor.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460220
-base-commit: eb909917b9d65c1e7ad6987301e5404afe7ebd4b
+diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+index f1e27cbaa256..1343d36572a8 100644
+--- a/nixos/modules/services/security/tor.nix
++++ b/nixos/modules/services/security/tor.nix
+@@ -205,6 +205,16 @@ let
+     type = with lib.types; listOf str;
+     default = [ ];
+   };
++  optionPortForwarding = lib.mkOption {
++    type = lib.types.bool;
++    default = false;
++    description = "Attempt UPnP and NAT-PMP forwarding for the DirPort and ORPort.";
++  };
++  optionPortForwardingHelper = lib.mkOption {
++    type = lib.types.str;
++    default = "tor-fw-helper";
++    description = "If PortForwarding is set, allows to overwrite the used helper.";
++  };
+   optionORPort =
+     optionName:
+     lib.mkOption {
+@@ -1063,6 +1073,8 @@ in
+           options.PerConnBWBurst = optionBandwidth "PerConnBWBurst";
+           options.PerConnBWRate = optionBandwidth "PerConnBWRate";
+           options.PidFile = optionPath "PidFile";
++          options.PortForwarding = optionBool "PortForwarding";
++          options.PortForwardingHelper = optionString "PortForwardingHelper";
+           options.ProtocolWarnings = optionBool "ProtocolWarnings";
+           options.PublishHidServDescriptors = optionBool "PublishHidServDescriptors";
+           options.PublishServerDescriptor = lib.mkOption {
+@@ -1264,6 +1276,8 @@ in
+         # by some hosting providers...
+         DirPort = lib.mkForce [ ];
+         ORPort = lib.mkForce [ ];
++        PortForwarding = lib.mkForce false;
++        PortForwardingHelper = lib.mkForce "tor-fw-helper";
+         PublishServerDescriptor = lib.mkForce false;
+       })
+       (lib.mkIf (!cfg.client.enable) {
