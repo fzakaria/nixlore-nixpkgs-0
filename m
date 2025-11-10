@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] last: 1648 -> 1651
-Date: Mon, 10 Nov 2025 14:05:10 +0000
-Message-ID: <460353.patch.763baff5acc8@nixpkgs.nixlore.dev>
-In-Reply-To: <460353@nixpkgs.nixlore.dev>
-References: <460353@nixpkgs.nixlore.dev>
+Subject: Re: btop: colour theme resets when older btop is deleted
+Date: Mon, 10 Nov 2025 14:08:55 +0000
+Message-ID: <460344.c3511896474@nixpkgs.nixlore.dev>
+In-Reply-To: <460344@nixpkgs.nixlore.dev>
+References: <460344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460353/commits/763baff5acc8f4074b84351c5dfabf894c6000a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460344#issuecomment-3511896474
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/last/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Then, when this store path gets removed and a btop with a different store path is installed, the colour theme will be reset back to the default, due to the configured path no longer existing.
 
-diff --git a/pkgs/by-name/la/last/package.nix b/pkgs/by-name/la/last/package.nix
-index a582d8fd6c1d..e3c044822221 100644
---- a/pkgs/by-name/la/last/package.nix
-+++ b/pkgs/by-name/la/last/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "last";
--  version = "1648";
-+  version = "1651";
- 
-   src = fetchFromGitLab {
-     owner = "mcfrith";
-     repo = "last";
-     tag = version;
--    hash = "sha256-U1FGP6jzB36HLwTFKm/VMZWPPjo6mVuV/ePhGIkQgpg=";
-+    hash = "sha256-TAc9prYydX5XO31f6p5DD7XMxVbNOW9ROtB7Agd7t8c=";
-   };
- 
-   nativeBuildInputs = [
+Entirely expected behavior? If you hard code a store path that will get garbage collected, it won't be available and the application will need to fall back to defaults.
