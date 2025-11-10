@@ -1,55 +1,69 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.nonstd: remove at 0.0.3
-Date: Mon, 10 Nov 2025 04:48:32 +0000
-Message-ID: <460251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.nonstd: remove at 0.0.3
+Date: Mon, 10 Nov 2025 04:48:33 +0000
+Message-ID: <460251.patch.cedb6d8cac37@nixpkgs.nixlore.dev>
+In-Reply-To: <460251@nixpkgs.nixlore.dev>
+References: <460251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460251/commits/cedb6d8cac37d7a99ae006e8e7f42c3d4c524959
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is broken (unavailable for OCaml ≥ 5.0), unused in `nixpkgs`, and depends on `dune_1`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ocaml-modules/nonstd/default.nix          | 30 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/nonstd/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460251
-base-commit: 90aa221b6fad01665adfe51c2e499e9e7fb8be40
+diff --git a/pkgs/development/ocaml-modules/nonstd/default.nix b/pkgs/development/ocaml-modules/nonstd/default.nix
+deleted file mode 100644
+index 32baf666f8b1..000000000000
+--- a/pkgs/development/ocaml-modules/nonstd/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{
+-  lib,
+-  fetchzip,
+-  buildDunePackage,
+-  ocaml,
+-}:
+-
+-buildDunePackage rec {
+-  pname = "nonstd";
+-  version = "0.0.3";
+-
+-  minimalOCamlVersion = "4.02";
+-
+-  src = fetchzip {
+-    url = "https://bitbucket.org/smondet/${pname}/get/${pname}.${version}.tar.gz";
+-    sha256 = "0ccjwcriwm8fv29ij1cnbc9win054kb6pfga3ygzdbjpjb778j46";
+-  };
+-
+-  duneVersion = if lib.versionAtLeast ocaml.version "4.12" then "2" else "1";
+-  postPatch = lib.optionalString (duneVersion != "1") "dune upgrade";
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    homepage = "https://bitbucket.org/smondet/nonstd";
+-    description = "Non-standard mini-library";
+-    license = licenses.isc;
+-    maintainers = [ maintainers.alexfmpe ];
+-    broken = lib.versionAtLeast ocaml.version "5.0";
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 0eca813cb084..12fff6c42b44 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1356,8 +1356,6 @@ let
+ 
+         ninja_utils = callPackage ../development/ocaml-modules/ninja_utils { };
+ 
+-        nonstd = callPackage ../development/ocaml-modules/nonstd { };
+-
+         note = callPackage ../development/ocaml-modules/note { };
+ 
+         nottui = callPackage ../development/ocaml-modules/lwd/nottui.nix { };
