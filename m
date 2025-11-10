@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.77.1 -> 7.78.0
-Date: Mon, 10 Nov 2025 08:21:48 +0000
-Message-ID: <460002.c3510100837@nixpkgs.nixlore.dev>
-In-Reply-To: <460002@nixpkgs.nixlore.dev>
-References: <460002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.alexapy: 1.29.8 -> 1.29.9
+Date: Mon, 10 Nov 2025 08:41:57 +0000
+Message-ID: <459897.merged.1762764117@nixpkgs.nixlore.dev>
+In-Reply-To: <459897@nixpkgs.nixlore.dev>
+References: <459897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460002#issuecomment-3510100837
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459897
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #460284
+Merged into master as fb0c3d2d123a983f0c0997aa38e2f48bdd094c13.
