@@ -1,41 +1,21 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_aws: 6.19.0 -> 6.20.0
-Date: Mon, 10 Nov 2025 18:16:41 +0000
-Message-ID: <460408.c3513265329@nixpkgs.nixlore.dev>
-In-Reply-To: <460408@nixpkgs.nixlore.dev>
-References: <460408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nss_latest: 3.116 -> 3.117
+Date: Mon, 10 Nov 2025 18:16:59 +0000
+Message-ID: <460415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460408#issuecomment-3513265329
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460415
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #450130.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 460408`
-Commit: `ce16c0709ee00138b886006f95761df0dd6cc5ee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.hashicorp_aws
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.hashicorp_aws
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.hashicorp_aws
+GitHub: https://github.com/NixOS/nixpkgs/pull/460415
+base-commit: 0c0b8dfcbd57b70328c051c6a4dc3142e803c973
