@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.110 -> 0.9.111
-Date: Mon, 10 Nov 2025 08:33:43 +0000
-Message-ID: <460218.c3510156000@nixpkgs.nixlore.dev>
-In-Reply-To: <460218@nixpkgs.nixlore.dev>
-References: <460218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils-noprefix: 0.3.0 -> 0.4.0
+Date: Mon, 10 Nov 2025 08:33:46 +0000
+Message-ID: <460231.c3510156201@nixpkgs.nixlore.dev>
+In-Reply-To: <460231@nixpkgs.nixlore.dev>
+References: <460231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460218#issuecomment-3510156000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460231#issuecomment-3510156201
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
