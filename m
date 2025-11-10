@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] lunatask: 2.1.13 -> 2.1.15
-Date: Mon, 10 Nov 2025 23:22:21 +0000
-Message-ID: <460460.merged.1762816941@nixpkgs.nixlore.dev>
-In-Reply-To: <460460@nixpkgs.nixlore.dev>
-References: <460460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.490 -> 3.2.492
+Date: Mon, 10 Nov 2025 23:23:17 +0000
+Message-ID: <460444.merged.1762816997@nixpkgs.nixlore.dev>
+In-Reply-To: <460444@nixpkgs.nixlore.dev>
+References: <460444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460460
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460444
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 252052964fdccbbe490055664644827821414955.
+Merged into master as 1c2d88dec52afb2ccecc7cc2b60ce46982996dcd.
