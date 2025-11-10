@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btop: colour theme resets when older btop is deleted
-Date: Mon, 10 Nov 2025 14:27:18 +0000
-Message-ID: <460344.c3512012616@nixpkgs.nixlore.dev>
-In-Reply-To: <460344@nixpkgs.nixlore.dev>
-References: <460344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: 66 -> 67
+Date: Mon, 10 Nov 2025 14:28:11 +0000
+Message-ID: <460346.c3512021872@nixpkgs.nixlore.dev>
+In-Reply-To: <460346@nixpkgs.nixlore.dev>
+References: <460346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460344#issuecomment-3512012616
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460346#issuecomment-3512021872
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I misread your post originally. I thought you manually set your configuration to the path you found at the binary location. Just set your configuration to the name of the theme you want. Remove the store path for now, as a workaround for the application thinking it needs to set the full path in configuration. My configuration doesn't contain a full path and have never run into that issue, but I manage the file itself instead of letting btop.
+> `nix-update` is already capable of automatically updating it without this help
+
+The main point of adding it is that @r-ryantm will pick it up. Version 67 came out two months ago, so if it had the updateScript before, this would have received an automated update PR.
+
+I can't say anything about the general gnome extensions update workflow, but I don't see anything special about gsconnect that would make it unsuitable for the normal r-ryantm process (in particular because gsconnect supports multiple Gnome versions at the same time).
