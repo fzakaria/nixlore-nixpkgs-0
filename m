@@ -1,15 +1,15 @@
-From: "nwjsmith" <nwjsmith@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.62 -> 0.16.63
-Date: Mon, 10 Nov 2025 20:56:55 +0000
-Message-ID: <460241.c3513864229@nixpkgs.nixlore.dev>
-In-Reply-To: <460241@nixpkgs.nixlore.dev>
-References: <460241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use externalPath
+Date: Mon, 10 Nov 2025 20:58:19 +0000
+Message-ID: <460102.merged.1762808299@nixpkgs.nixlore.dev>
+In-Reply-To: <460102@nixpkgs.nixlore.dev>
+References: <460102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460241#issuecomment-3513864229
-X-GitHub-Login: nwjsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460102
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 73822fdf03fa8f51776edbaef6b5325114bafd5c.
