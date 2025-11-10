@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kikoplay: 1.0.3 -> 2.0.0
-Date: Sun, 09 Nov 2025 16:37:54 +0000
-Message-ID: <452830.c3508506704@nixpkgs.nixlore.dev>
-In-Reply-To: <452830@nixpkgs.nixlore.dev>
-References: <452830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rare: 1.10.11 -> 1.11.3
+Date: Mon, 10 Nov 2025 13:45:33 +0000
+Message-ID: <452754.c3511748437@nixpkgs.nixlore.dev>
+In-Reply-To: <452754@nixpkgs.nixlore.dev>
+References: <452754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452830#issuecomment-3508506704
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452754#issuecomment-3511748437
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant to ZHF: https://github.com/NixOS/nixpkgs/issues/457852 (it currently [fails to build on Hydra](https://hydra.nixos.org/build/311060443/nixlog/2))
+closing due to https://github.com/NixOS/nixpkgs/pull/460343
