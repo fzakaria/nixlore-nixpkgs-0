@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wayfire_0.9.0_=E2=86=92_0.10.0?=
-Date: Mon, 10 Nov 2025 05:30:25 +0000
-Message-ID: <439031.closed.1762752625@nixpkgs.nixlore.dev>
-In-Reply-To: <439031@nixpkgs.nixlore.dev>
-References: <439031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Partially fix cross compilation for Zig
+Date: Mon, 10 Nov 2025 05:48:52 +0000
+Message-ID: <438621.rc2508835235@nixpkgs.nixlore.dev>
+In-Reply-To: <438621.patch.e7817d7ccf5c@nixpkgs.nixlore.dev>
+References: <438621@nixpkgs.nixlore.dev> <438621.patch.e7817d7ccf5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439031
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438621#discussion_r2508835235
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -370,6 +370,22 @@ let
+> [...]
+> +                final.parsed.kernel.name;
+> +            abi =
+> +              {
+> +                "unknown" = "none"; # e.g. x86_64-macos-none
+> +              }
+> +              .${final.parsed.abi.name} or final.parsed.abi.name;
+> +          in
+> +          args.zigTarget or "${cpu}-${os}-${abi}";
+
+for macOS we should put here: `.${stdenv.targetPlatform.darwinSdkVersion}`?
