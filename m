@@ -1,53 +1,77 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "mrtnvgr" <martynovegorOF@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] filtr: add build options, add mrtnvgr to maintainers
-Date: Mon, 10 Nov 2025 07:30:41 +0000
-Message-ID: <460273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filtr: add build options, add mrtnvgr to maintainers
+Date: Mon, 10 Nov 2025 07:30:42 +0000
+Message-ID: <460273.patch.9fd3ad76884e@nixpkgs.nixlore.dev>
+In-Reply-To: <460273@nixpkgs.nixlore.dev>
+References: <460273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460273/commits/9fd3ad76884eef1fe508e0edaf822a4373228b26
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fi/filtr/package.nix | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460273
-base-commit: 4b61cbd24f5f6235aa2a1e00fb759c9340e24f45
+diff --git a/pkgs/by-name/fi/filtr/package.nix b/pkgs/by-name/fi/filtr/package.nix
+index 07d318c5ae7f..09738ab1d6cd 100644
+--- a/pkgs/by-name/fi/filtr/package.nix
++++ b/pkgs/by-name/fi/filtr/package.nix
+@@ -16,6 +16,9 @@
+   libXrandr,
+   libXtst,
+   writableTmpDirAsHomeHook,
++
++  buildVST3 ? true,
++  buildLV2 ? true,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -56,7 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "COPY_PLUGIN_AFTER_BUILD" false)
+-    (lib.cmakeFeature "BUILD_STANDALONE" "OFF")
++
++    (lib.cmakeBool "BUILD_STANDALONE" false)
++    (lib.cmakeBool "BUILD_VST3" buildVST3)
++    (lib.cmakeBool "BUILD_LV2" buildLV2)
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
+@@ -76,10 +82,17 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/lib/vst3 $out/lib/lv2
++    pushd FILTR_artefacts/Release
++      ${lib.optionalString buildVST3 ''
++        mkdir -p $out/lib/vst3
++        cp -r VST3/FILT-R.vst3 $out/lib/vst3
++      ''}
+ 
+-    cp -r "FILTR_artefacts/Release/LV2/FILT-R.lv2" $out/lib/lv2
+-    cp -r "FILTR_artefacts/Release/VST3/FILT-R.vst3" $out/lib/vst3
++      ${lib.optionalString buildLV2 ''
++        mkdir -p $out/lib/lv2
++        cp -r LV2/FILT-R.lv2 $out/lib/lv2
++      ''}
++    popd
+ 
+     runHook postInstall
+   '';
+@@ -89,7 +102,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/tiagolr/filtr";
+     changelog = "https://github.com/tiagolr/filtr/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ magnetophon ];
++    maintainers = with lib.maintainers; [
++      magnetophon
++      mrtnvgr
++    ];
+     platforms = lib.platforms.all;
+   };
+ })
