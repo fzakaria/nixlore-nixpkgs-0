@@ -1,56 +1,76 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opensupaplex: modernize, darwin support
-Date: Mon, 10 Nov 2025 23:48:32 +0000
-Message-ID: <460505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opensupaplex: modernize
+Date: Mon, 10 Nov 2025 23:48:33 +0000
+Message-ID: <460505.patch.25481c5e851d@nixpkgs.nixlore.dev>
+In-Reply-To: <460505@nixpkgs.nixlore.dev>
+References: <460505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460505/commits/25481c5e851d8a509f5013914f8e2ce2b2c51a28
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-https://github.com/user-attachments/assets/6f4f4309-3faa-4633-b29a-46e2c08aa7f5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/opensupaplex/package.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460505
-base-commit: 279ea2c7997bdadc46a76814aa46aa7236398d8e
+diff --git a/pkgs/by-name/op/opensupaplex/package.nix b/pkgs/by-name/op/opensupaplex/package.nix
+index b1cbe51469f0..9181bd82045f 100644
+--- a/pkgs/by-name/op/opensupaplex/package.nix
++++ b/pkgs/by-name/op/opensupaplex/package.nix
+@@ -18,15 +18,15 @@ let
+     sha256 = "sha256-nKeSBUGjSulbEP7xxc6smsfCRjyc/xsLykH0o3Rq5wo=";
+   };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "opensupaplex";
+   version = "7.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sergiou87";
+     repo = "open-supaplex";
+-    rev = "v${version}";
+-    sha256 = "sha256-hP8dJlLXE5J/oxPhRkrrBl1Y5e9MYbJKi8OApFM3+GU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-hP8dJlLXE5J/oxPhRkrrBl1Y5e9MYbJKi8OApFM3+GU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -66,18 +66,17 @@ stdenv.mkDerivation rec {
+   passthru.tests.version = testers.testVersion {
+     package = opensupaplex;
+     command = "opensupaplex --help";
+-    version = "v${version}";
++    version = "v${finalAttrs.version}";
+   };
+ 
+   desktopItems = [
+     (makeDesktopItem {
+       name = "opensupaplex";
+-      exec = meta.mainProgram;
++      exec = finalAttrs.meta.mainProgram;
+       icon = "open-supaplex";
+       desktopName = "OpenSupaplex";
+-      comment = meta.description;
++      comment = finalAttrs.meta.description;
+       categories = [
+-        "Application"
+         "Game"
+       ];
+     })
+@@ -86,10 +85,10 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Decompilation of Supaplex in C and SDL";
+     homepage = "https://github.com/sergiou87/open-supaplex";
+-    changelog = "https://github.com/sergiou87/open-supaplex/blob/master/changelog/v${version}.txt";
++    changelog = "https://github.com/sergiou87/open-supaplex/blob/master/changelog/v${finalAttrs.version}.txt";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ matteopacini ];
+     platforms = lib.platforms.linux; # Many more are supported upstream, but only linux is tested.
+     mainProgram = "opensupaplex";
+   };
+-}
++})
