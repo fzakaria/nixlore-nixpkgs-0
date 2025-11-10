@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mctc-lib: 0.5.0 -> 0.5.1
-Date: Mon, 10 Nov 2025 22:43:37 +0000
-Message-ID: <460365.merged.1762814617@nixpkgs.nixlore.dev>
-In-Reply-To: <460365@nixpkgs.nixlore.dev>
-References: <460365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: 0.35.0 -> 0.36.0
+Date: Mon, 10 Nov 2025 22:43:39 +0000
+Message-ID: <460337.r3445486699@nixpkgs.nixlore.dev>
+In-Reply-To: <460337@nixpkgs.nixlore.dev>
+References: <460337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460337#pullrequestreview-3445486699
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b35da8411303f647a7e5bada5d8e882c3a17e21.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
