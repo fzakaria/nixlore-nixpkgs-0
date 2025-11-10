@@ -1,96 +1,86 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] home-assistant-custom-lovelace-modules.multiple-entity-row: modernize
-Date: Mon, 10 Nov 2025 23:28:08 +0000
-Message-ID: <460501.patch.68005ab69dc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: modernize
+Date: Mon, 10 Nov 2025 23:28:09 +0000
+Message-ID: <460501.patch.4f4005dd713a@nixpkgs.nixlore.dev>
 In-Reply-To: <460501@nixpkgs.nixlore.dev>
 References: <460501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460501/commits/68005ab69dc94f56111186bbc3b5199efc676ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460501/commits/4f4005dd713aa37f6b0b0d19b7d75e9d6bb67753
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gets rid of mkYarnPackage and its need for a package.json
+Gets rid of mkYarnPackage and its need for a package.json, as well as
+the custom updateScript which was needed because of the package.json
 ---
- .../multiple-entity-row/package.json          | 39 -------------------
- .../multiple-entity-row/package.nix           | 39 +++++++++----------
- 2 files changed, 18 insertions(+), 60 deletions(-)
- delete mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.json
+ .../zigbee2mqtt-networkmap/package.json       | 25 ----------
+ .../zigbee2mqtt-networkmap/package.nix        | 49 +++++++------------
+ .../zigbee2mqtt-networkmap/update.sh          | 13 -----
+ 3 files changed, 19 insertions(+), 68 deletions(-)
+ delete mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/package.json
+ delete mode 100755 pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/update.sh
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.json b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.json
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/package.json b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/package.json
 deleted file mode 100644
-index 28a6d7b3bb86..000000000000
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.json
+index e1096d103f1f..000000000000
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/package.json
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,25 +0,0 @@
 -{
--  "name": "multiple-entity-row",
--  "version": "4.5.1",
--  "description": "Show multiple entity states, attributes and icons on entity rows in Home Assistant's Lovelace UI",
--  "keywords": [
--    "home-assistant",
--    "homeassistant",
--    "lovelace",
--    "custom-cards",
--    "multiple",
--    "entity",
--    "row"
--  ],
--  "module": "multiple-entity-row.js",
--  "repository": "https://github.com/benct/lovelace-multiple-entity-row.git",
--  "author": "benct <ben@tomlin.no>",
--  "license": "MIT",
+-  "name": "zigbee2mqtt-networkmap",
+-  "version": "0.1.0",
+-  "private": true,
+-  "scripts": {
+-    "serve": "vue-cli-service serve",
+-    "build": "vue-cli-service build",
+-    "lint": "vue-cli-service lint"
+-  },
 -  "dependencies": {
--    "custom-card-helpers": "1.8.0",
--    "lit": "^2.7.4",
--    "memoize-one": "^6.0.0"
+-    "vue": "^2.7.15"
 -  },
 -  "devDependencies": {
--    "@babel/core": "^7.22.1",
--    "@babel/preset-env": "^7.22.4",
--    "babel-loader": "^9.1.2",
--    "eslint": "^8.41.0",
--    "eslint-config-prettier": "^8.8.0",
--    "eslint-plugin-prettier": "^4.2.1",
--    "prettier": "^2.8.8",
--    "webpack": "^5.84.1",
--    "webpack-cli": "^5.1.1"
--  },
--  "scripts": {
--    "lint": "eslint src/**/*.js",
--    "dev": "webpack -c webpack.config.js",
--    "build": "yarn lint && webpack -c webpack.config.js"
+-    "@babel/core": "^7.26.0",
+-    "@babel/eslint-parser": "^7.25.9",
+-    "@material/mwc-button": "^0.27.0",
+-    "@vue/cli-plugin-eslint": "^5.0.8",
+-    "@vue/cli-service": "^5.0.8",
+-    "@vue/eslint-config-standard": "^8.0.1",
+-    "eslint": "^8.57.1",
+-    "eslint-plugin-vue": "^9.32.0",
+-    "lodash.isequal": "^4.5.0",
+-    "vue-d3-network": "^0.1.28"
 -  }
 -}
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
-index 2ece70bd477d..3ff0c62aa1e1 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
-@@ -1,52 +1,49 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/package.nix
+index 2a16391ef221..36e0f5e8fbf1 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/package.nix
+@@ -1,44 +1,35 @@
  {
    lib,
--  mkYarnPackage,
 +  stdenv,
    fetchFromGitHub,
    fetchYarnDeps,
+-  mkYarnPackage,
 +  yarnConfigHook,
 +  yarnBuildHook,
 +  nodejs,
++  nix-update-script,
  }:
  
 -mkYarnPackage rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "multiple-entity-row";
-   version = "4.5.1";
+   pname = "zigbee2mqtt-networkmap";
+   version = "0.10.0";
  
    src = fetchFromGitHub {
-     owner = "benct";
-     repo = "lovelace-multiple-entity-row";
+     owner = "azuwis";
+     repo = "zigbee2mqtt-networkmap";
 -    rev = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-CXRgXyH1NUg7ssQhenqP0tXr1m2qOkHna3Rf30K3SjI=";
+     hash = "sha256-S4iUTjI+pFfa8hg1/lJSI1tl2nEIh+LO2WTYhWWLh/s=";
    };
  
 -  packageJSON = ./package.json;
@@ -98,9 +88,18 @@ index 2ece70bd477d..3ff0c62aa1e1 100644
    offlineCache = fetchYarnDeps {
 -    yarnLock = "${src}/yarn.lock";
 +    inherit (finalAttrs) src;
-     hash = "sha256-8YIcQhbYf0e2xO620zVHEk/0sssBmzF/jCq+2za+D6E=";
+     hash = "sha256-yo+K3vUJH6WwyNj/UuvbhhmhdqzJ3XUzX+cKUueutjE=";
    };
  
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    cp -r $node_modules node_modules
+-    chmod +w node_modules
+-
+-    runHook postConfigure
+-  '';
+-
 -  buildPhase = ''
 -    runHook preBuild
 -
@@ -109,33 +108,52 @@ index 2ece70bd477d..3ff0c62aa1e1 100644
 -    runHook postBuild
 -  '';
 +  nativeBuildInputs = [
-+    yarnBuildHook
 +    yarnConfigHook
++    yarnBuildHook
 +    nodejs
 +  ];
  
    installPhase = ''
      runHook preInstall
+@@ -51,16 +42,14 @@ mkYarnPackage rec {
  
-     mkdir $out
--    install -m0644 ./deps/multiple-entity-row/multiple-entity-row.js $out
-+    install -m0644 ./multiple-entity-row.js $out
- 
-     runHook postInstall
-   '';
+   dontFixup = true;
  
 -  doDist = false;
 -
+   passthru.entrypoint = "zigbee2mqtt-networkmap.js";
+-  passthru.updateScript = ./update.sh;
++  passthru.updateScript = nix-update-script { };
+ 
 -  meta = with lib; {
+-    changelog = "https://github.com/azuwis/zigbee2mqtt-networkmap/releases/tag/v${version}";
 +  meta = {
-     description = "Show multiple entity states and attributes on entity rows in Home Assistant's Lovelace UI";
-     homepage = "https://github.com/benct/lovelace-multiple-entity-row";
--    changelog = "https://github.com/benct/lovelace-multiple-entity-row/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/azuwis/zigbee2mqtt-networkmap/releases/tag/v${finalAttrs.version}";
+     description = "Home Assistant Custom Card to show Zigbee2mqtt network map";
+     homepage = "https://github.com/azuwis/zigbee2mqtt-networkmap";
+-    maintainers = with maintainers; [ azuwis ];
 -    license = licenses.mit;
--    maintainers = with maintainers; [ hexa ];
-+    changelog = "https://github.com/benct/lovelace-multiple-entity-row/blob/v${finalAttrs.version}/CHANGELOG.md";
++    maintainers = with lib.maintainers; [ azuwis ];
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hexa ];
    };
 -}
 +})
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/update.sh b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/update.sh
+deleted file mode 100755
+index 6370cc85efcc..000000000000
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/update.sh
++++ /dev/null
+@@ -1,13 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p nix-update
+-
+-set -xe
+-
+-dirname="$(dirname "$0")"
+-
+-# nix-update picks the wrong file `pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix`
+-nix-update --override-filename "$dirname/package.nix" home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap
+-
+-# update package.json
+-source=$(nix-build -A home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap.src)
+-cp "$source/package.json" "$dirname/package.json"
