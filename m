@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rapidocr-onnxruntime: fix aarch64-linux build
-Date: Mon, 10 Nov 2025 15:51:48 +0000
-Message-ID: <458575.c3512535634@nixpkgs.nixlore.dev>
-In-Reply-To: <458575@nixpkgs.nixlore.dev>
-References: <458575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] writeTextFile: pass destination and make it overridable; restructure with `stdenvNoCC.mkDerivation`
+Date: Mon, 10 Nov 2025 16:20:49 +0000
+Message-ID: <458888.c3512663500@nixpkgs.nixlore.dev>
+In-Reply-To: <458888@nixpkgs.nixlore.dev>
+References: <458888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458575#issuecomment-3512535634
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888#issuecomment-3512663500
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-458575-to-release-25.05 origin/release-25.05
-cd .worktree/backport-458575-to-release-25.05
-git switch --create backport-458575-to-release-25.05
-git cherry-pick -x 3f0c046c5b41319aa8d651e054f9349dcc527676
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458888 --package-regex tests\.trivial-builders.write*`
+Commit: `55dbe88dee517d987382203883f10a34c24abdea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- tests.trivial-builders.writeCBin
+- tests.trivial-builders.writeClosure-union
+- tests.trivial-builders.writeScriptBin
+- tests.trivial-builders.writeShellScript
+- tests.trivial-builders.writeShellScriptBin
+- tests.trivial-builders.writeStringReferencesToFile
+- tests.trivial-builders.writeTextFile.different-exe-name
+- tests.trivial-builders.writeTextFile.weird-name
