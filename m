@@ -1,19 +1,60 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "vkryachko" <vkryachko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove iedame
-Date: Mon, 10 Nov 2025 15:11:25 +0000
-Message-ID: <460343.r3443761856@nixpkgs.nixlore.dev>
-In-Reply-To: <460343@nixpkgs.nixlore.dev>
-References: <460343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firecracker: fix firecracker static build.
+Date: Mon, 10 Nov 2025 15:12:57 +0000
+Message-ID: <460374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460343#pullrequestreview-3443761856
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460374
+X-GitHub-Login: vkryachko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It's important to use static firecracker to have support for seccomp rules.
 
-Thank you for your contribution
+Default `pkgs.firecracker` does not have seccomp enabled due to this warning at build time:
+```
+No default seccomp policy for target: x86_64-unknown-linux-gnu
+Defaulting to `resources/seccomp/unimplemented.json`.
+```
+## Things done
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460374
+base-commit: 5d2aef6a2766b8d97f520563aace1c9b7f538051
