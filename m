@@ -1,15 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-pinyin-moegirl: 20251009 -> 20251109
-Date: Mon, 10 Nov 2025 13:27:25 +0000
-Message-ID: <460331.c3511648513@nixpkgs.nixlore.dev>
-In-Reply-To: <460331@nixpkgs.nixlore.dev>
-References: <460331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lms: 3.69.0 -> 3.71.0
+Date: Mon, 10 Nov 2025 13:28:58 +0000
+Message-ID: <460329.merged.1762781338@nixpkgs.nixlore.dev>
+In-Reply-To: <460329@nixpkgs.nixlore.dev>
+References: <460329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460331#issuecomment-3511648513
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460329
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7a58e4d0a3fd536c831c7348afabbd913f9465ae.
