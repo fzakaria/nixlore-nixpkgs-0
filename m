@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] libwebsockets: apply patches for CVE-2025-11677 and CVE-2025-11678
-Date: Mon, 10 Nov 2025 20:35:52 +0000
-Message-ID: <457785.merged.1762806952@nixpkgs.nixlore.dev>
-In-Reply-To: <457785@nixpkgs.nixlore.dev>
-References: <457785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextvi: init at 2.1
+Date: Mon, 10 Nov 2025 22:47:55 +0000
+Message-ID: <457879.merged.1762814875@nixpkgs.nixlore.dev>
+In-Reply-To: <457879@nixpkgs.nixlore.dev>
+References: <457879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457785
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457879
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 077f2dae415c12a79cfbb39c81cb5237e93f0107.
+Merged into master as 6dafdbbf7b102be36d3e5e127cc678a32b3344aa.
