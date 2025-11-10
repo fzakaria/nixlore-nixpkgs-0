@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mjpegtools: Fix build on POWER targets with AltiVec-free baseline
-Date: Mon, 10 Nov 2025 18:51:36 +0000
-Message-ID: <457351.merged.1762800696@nixpkgs.nixlore.dev>
-In-Reply-To: <457351@nixpkgs.nixlore.dev>
-References: <457351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valkey: 8.1.4 -> 9.0.1
+Date: Mon, 10 Nov 2025 19:01:04 +0000
+Message-ID: <457386.c3513449610@nixpkgs.nixlore.dev>
+In-Reply-To: <457386@nixpkgs.nixlore.dev>
+References: <457386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457351
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457386#issuecomment-3513449610
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c85faba37fb0a2602e7b5e4c14996aab8e6f906d.
+@dotlambda lgtm, but I don't have the commit bit and as I'm not a maintainer of this package I can't trigger a merge.
