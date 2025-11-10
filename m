@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-recoveryservices: 3.1.0 -> 4.0.0
-Date: Mon, 10 Nov 2025 16:58:19 +0000
-Message-ID: <456806.c3512841661@nixpkgs.nixlore.dev>
-In-Reply-To: <456806@nixpkgs.nixlore.dev>
-References: <456806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] importNpmLock: fix handling of git url
+Date: Mon, 10 Nov 2025 18:24:56 +0000
+Message-ID: <456663.c3513292501@nixpkgs.nixlore.dev>
+In-Reply-To: <456663@nixpkgs.nixlore.dev>
+References: <456663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456806#issuecomment-3512841661
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456663#issuecomment-3513292501
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456806`
-Commit: `df32a381d4f920101cf99fba018d73e1bea6a258`
+I changed the strategy for handling overrides, removing them causes `npm install` if they aren't direct dependencies. Patching overrides to point to the tgz path works in both cases.
