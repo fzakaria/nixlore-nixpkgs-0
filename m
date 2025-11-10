@@ -1,22 +1,15 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocaml-pds: init at 6.55
-Date: Mon, 10 Nov 2025 12:22:08 +0000
-Message-ID: <459560.rc2510333206@nixpkgs.nixlore.dev>
-In-Reply-To: <459560.rc2506282305@nixpkgs.nixlore.dev>
-References: <459560@nixpkgs.nixlore.dev> <459560.rc2506282305@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 12:36:07 +0000
+Message-ID: <459560.c3511375705@nixpkgs.nixlore.dev>
+In-Reply-To: <459560@nixpkgs.nixlore.dev>
+References: <459560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459560#discussion_r2510333206
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459560#issuecomment-3511375705
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -1663,6 +1663,8 @@ let
->  
->          pcap-format = callPackage ../development/ocaml-modules/pcap-format { };
->  
-> +        pds = callPackage ../development/ocaml-modules/pds { };
-
-moved to `/by-name`.
+Thanks. I think it would be better if the package name matched its attribute path (i.e., use `"ocaml-pds"` as `pname`).
