@@ -1,61 +1,47 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.openfisca-core: init at 43.4.3-unstable-2025-11-10
-Date: Mon, 10 Nov 2025 14:11:33 +0000
-Message-ID: <460355.patch.1d6278ee60a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.openfisca-country-template: init at 8.0.1
+Date: Mon, 10 Nov 2025 14:11:34 +0000
+Message-ID: <460355.patch.26bc90f5ab0c@nixpkgs.nixlore.dev>
 In-Reply-To: <460355@nixpkgs.nixlore.dev>
 References: <460355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460355/commits/1d6278ee60a9e79a1f7e0c61007250dffa4e8156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460355/commits/26bc90f5ab0c18ed1d852d57b983541b27416560
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/openfisca-core/default.nix | 85 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/development/python-modules/openfisca-core/default.nix
+ .../openfisca-country-template/default.nix    | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openfisca-country-template/default.nix
 
-diff --git a/pkgs/development/python-modules/openfisca-core/default.nix b/pkgs/development/python-modules/openfisca-core/default.nix
+diff --git a/pkgs/development/python-modules/openfisca-country-template/default.nix b/pkgs/development/python-modules/openfisca-country-template/default.nix
 new file mode 100644
-index 000000000000..17b7de33f2ef
+index 000000000000..890f0d7e219b
 --- /dev/null
-+++ b/pkgs/development/python-modules/openfisca-core/default.nix
-@@ -0,0 +1,85 @@
++++ b/pkgs/development/python-modules/openfisca-country-template/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  pyyaml,
-+  dpath,
-+  flask,
-+  flask-cors,
-+  gunicorn,
-+  numexpr,
-+  numpy,
-+  pendulum,
-+  psutil,
-+  pytest,
-+  strenum,
-+  sortedcontainers,
-+  typing-extensions,
-+  pytestCheckHook,
-+  werkzeug,
++  openfisca-core,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "openfisca-core";
-+  version = "43.5.0";
++  pname = "openfisca-country-template";
++  version = "8.0.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "openfisca";
-+    repo = "openfisca-core";
++    repo = "country-template";
 +    tag = finalAttrs.version;
-+    hash = "sha256-5eMtgmuxMpOf41A5ohzwMhv5hzAnbQTmf7QSmDUniZg=";
++    hash = "sha256-9EP5RjyX2EfmxdWozP6eDeMREVduTD9vxpxdj1niLtg=";
 +  };
 +
 +  build-system = [
@@ -63,61 +49,33 @@ index 000000000000..17b7de33f2ef
 +  ];
 +
 +  dependencies = [
-+    pyyaml
-+    dpath
-+    numexpr
-+    numpy
-+    pendulum
-+    psutil
-+    pytest
-+    strenum
-+    sortedcontainers
-+    typing-extensions
-+  ];
-+
-+  optional-dependencies = {
-+    web-api = [
-+      flask
-+      flask-cors
-+      gunicorn
-+      werkzeug
-+    ];
-+  };
-+
-+  pythonRelaxDeps = [
-+    "numpy"
-+    "psutil"
-+    "pytest"
-+  ];
++    openfisca-core
++  ]
++  ++ openfisca-core.optional-dependencies.web-api;
 +
 +  pythonImportsCheck = [
-+    "openfisca_core"
++    "openfisca_country_template"
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ finalAttrs.optional-dependencies.web-api;
-+
-+  # Circular dependency with openfisca-country-template
-+  doCheck = false;
-+
 +  meta = {
-+    description = "OpenFisca core engine. See other repositories for countries-specific code & data";
-+    homepage = "https://github.com/openfisca/openfisca-core";
++    description = "Start modelling the tax and benefit system of your country in a few minutes";
++    homepage = "https://github.com/openfisca/country-template";
++    changelog = "https://github.com/openfisca/country-template/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9d7b2bdd4fb1..4e6bbc599564 100644
+index 4e6bbc599564..adb0410ad72f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11583,6 +11583,8 @@ self: super: with self; {
+@@ -11585,6 +11585,10 @@ self: super: with self; {
  
-   openfga-sdk = callPackage ../development/python-modules/openfga-sdk { };
+   openfisca-core = callPackage ../development/python-modules/openfisca-core { };
  
-+  openfisca-core = callPackage ../development/python-modules/openfisca-core { };
++  openfisca-country-template =
++    callPackage ../development/python-modules/openfisca-country-template
++      { };
 +
    openhomedevice = callPackage ../development/python-modules/openhomedevice { };
  
