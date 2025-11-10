@@ -1,13 +1,13 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Partially fix cross compilation for Zig
-Date: Mon, 10 Nov 2025 06:21:08 +0000
-Message-ID: <438621.rc2508897412@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 06:21:27 +0000
+Message-ID: <438621.rc2508898124@nixpkgs.nixlore.dev>
 In-Reply-To: <438621.rc2508835235@nixpkgs.nixlore.dev>
 References: <438621@nixpkgs.nixlore.dev> <438621.rc2508835235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438621#discussion_r2508897412
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438621#discussion_r2508898124
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          in
 > +          args.zigTarget or "${cpu}-${os}-${abi}";
 
-Oh, I can fix that, but passing `-Dtarget` at all breaks DT_RUNPATH on at least Linux, so that's still a problem
+I just wanted to point out the problems with detecting the correct glibc/libSystem versions in zig.
+I pretty sure detecting libSystem in zig is wrong for nixpkgs, but maybe same issue for glibc.
+(I don't how he pickup current stdenv glibc version)
