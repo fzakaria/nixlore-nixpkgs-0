@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongodb-7_0: 7.0.25 -> 7.0.26
-Date: Mon, 10 Nov 2025 22:36:28 +0000
-Message-ID: <457535.closed.1762814188@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 22:36:30 +0000
+Message-ID: <457535.reopened.1762814190@nixpkgs.nixlore.dev>
 In-Reply-To: <457535@nixpkgs.nixlore.dev>
 References: <457535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
