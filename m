@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [nixos-25.05] vaultwarden: 1.33.2 -> 1.34.3, vaultwarden.webvault: 2025.1.1 -> 2025.7.0.0
-Date: Sun, 09 Nov 2025 23:25:35 +0000
-Message-ID: <457093.merged.1762730735@nixpkgs.nixlore.dev>
-In-Reply-To: <457093@nixpkgs.nixlore.dev>
-References: <457093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davis: 5.2.0 -> 5.3.0
+Date: Mon, 10 Nov 2025 07:43:14 +0000
+Message-ID: <457476.r3441345614@nixpkgs.nixlore.dev>
+In-Reply-To: <457476@nixpkgs.nixlore.dev>
+References: <457476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457093
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457476#pullrequestreview-3441345614
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9a8141aef0580f0654151c59f226e67da3bdeb64.
+Approved.
+
+Thanks for those changes.
+
+Reviewed-by: Ramblurr <Ramblurr@users.noreply.github.com>
