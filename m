@@ -1,24 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitoxide: set meta.mainProgram = "gix"
-Date: Mon, 10 Nov 2025 23:19:49 +0000
-Message-ID: <460419.rc2512298376@nixpkgs.nixlore.dev>
-In-Reply-To: <460419.rc2511952047@nixpkgs.nixlore.dev>
-References: <460419@nixpkgs.nixlore.dev> <460419.rc2511952047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: fix virtualbox-image grub-install target
+Date: Mon, 10 Nov 2025 23:22:12 +0000
+Message-ID: <460092.c3514324326@nixpkgs.nixlore.dev>
+In-Reply-To: <460092@nixpkgs.nixlore.dev>
+References: <460092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460419#discussion_r2512298376
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460092#issuecomment-3514324326
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-> @@ -61,5 +61,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        asl20
->      ];
->      maintainers = with lib.maintainers; [ syberant ];
-> +    # NB: `ein` is also provided by this package, but `nix run
-> +    # nixpkgs#gitoxide` doesn't work at all without this set.
-> +    mainProgram = "gix";
-
-Doesn't work with `nix run`, which has no way to select a binary other than the `mainProgram` or one with the same name as the attribute.
+@ofborg test allDrivers.virtualbox.headless allDrivers.virtualbox.host-usb-permissions allDrivers.virtualbox.net-hostonlyif allDrivers.virtualbox.simple-cli allDrivers.virtualbox.simple-gui allDrivers.virtualbox.systemd-detect-virt
