@@ -1,13 +1,13 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest.rust-out-of-tree-module: 0-unstable-2024-05-06 -> 0-unstable-2025-03-10
-Date: Mon, 10 Nov 2025 19:10:46 +0000
-Message-ID: <460119.c3513482282@nixpkgs.nixlore.dev>
-In-Reply-To: <460119@nixpkgs.nixlore.dev>
-References: <460119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidwar: migrate to by-name
+Date: Mon, 10 Nov 2025 19:10:59 +0000
+Message-ID: <460429.c3513482907@nixpkgs.nixlore.dev>
+In-Reply-To: <460429@nixpkgs.nixlore.dev>
+References: <460429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460119#issuecomment-3513482282
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460429#issuecomment-3513482907
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,25 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 460119`
-Commit: [`96f0b8417fbf04dcb1b486b01b579f242678ab64`](https://github.com/NixOS/nixpkgs/commit/96f0b8417fbf04dcb1b486b01b579f242678ab64) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96f0b8417fbf04dcb1b486b01b579f242678ab64..pull/460119/head))
-Merge: [`4b239a31b3eae48dbc1c48d98f4d656831415fbe`](https://github.com/NixOS/nixpkgs/commit/4b239a31b3eae48dbc1c48d98f4d656831415fbe)
+Command: `nixpkgs-review pr 460429`
+Commit: [`5a1432f619a0314fcdc762d9a0fe312d98deca7b`](https://github.com/NixOS/nixpkgs/commit/5a1432f619a0314fcdc762d9a0fe312d98deca7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a1432f619a0314fcdc762d9a0fe312d98deca7b..pull/460429/head))
+Merge: [`e3338afff20f3eaf2be8070401e891f2c4739fa0`](https://github.com/NixOS/nixpkgs/commit/e3338afff20f3eaf2be8070401e891f2c4739fa0)
 
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/19243034124
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19242879240
+
 
 ---
 ### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- linuxPackages_latest.rust-out-of-tree-module (linuxKernel.packages.linux_6_17.rust-out-of-tree-module)
-- linuxPackages_lqx.rust-out-of-tree-module (linuxKernel.packages.linux_lqx.rust-out-of-tree-module)
-- linuxPackages_xanmod_latest.rust-out-of-tree-module (linuxKernel.packages.linux_xanmod_latest.rust-out-of-tree-module, linuxPackages_xanmod_stable.rust-out-of-tree-module)
-- linuxPackages_zen.rust-out-of-tree-module (linuxKernel.packages.linux_zen.rust-out-of-tree-module)
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 1 package built:
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-- linuxPackages_latest.rust-out-of-tree-module (linuxKernel.packages.linux_6_17.rust-out-of-tree-module)
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
