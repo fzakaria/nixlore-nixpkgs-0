@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svg-term: init at 2.1.1
-Date: Sun, 09 Nov 2025 16:32:33 +0000
-Message-ID: <452079.merged.1762705953@nixpkgs.nixlore.dev>
-In-Reply-To: <452079@nixpkgs.nixlore.dev>
-References: <452079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-networkd: Add missing option in netdev Tunnel
+Date: Mon, 10 Nov 2025 13:26:39 +0000
+Message-ID: <452205.merged.1762781199@nixpkgs.nixlore.dev>
+In-Reply-To: <452205@nixpkgs.nixlore.dev>
+References: <452205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452079
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452205
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d78c2fd9e832f69d77e708f6640ced37741cf269.
+Merged into master as 44c30b3ff9ec38c4807bd863a87892744e7819bf.
