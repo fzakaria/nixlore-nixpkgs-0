@@ -1,21 +1,17 @@
-From: "jeffutter" <jeffutter@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iwlwifi: firmware load issues; wifi interface not appearing in nmcli
-Date: Mon, 10 Nov 2025 00:48:00 +0000
-Message-ID: <454246.c3509039244@nixpkgs.nixlore.dev>
-In-Reply-To: <454246@nixpkgs.nixlore.dev>
-References: <454246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restinio: 0.7.7 -> 0.7.8
+Date: Mon, 10 Nov 2025 05:31:43 +0000
+Message-ID: <454203.r3440906794@nixpkgs.nixlore.dev>
+In-Reply-To: <454203@nixpkgs.nixlore.dev>
+References: <454203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454246#issuecomment-3509039244
-X-GitHub-Login: jeffutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454203#pullrequestreview-3440906794
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, the following seems to have fixed it for me on `6.17`
+Approved.
 
-```nix
-boot.initrd.extraFirmwarePaths = [ "iwlwifi-ma-b0-gf-a0-89.ucode.zst" ];
-```
-
-Why is this needed now? No idea 😆
+Reviewed-by: tobim <tobim@users.noreply.github.com>
