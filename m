@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ArcticNimbat" <ArcticNimbat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procfd: 1.2.0 -> 1.3.0
-Date: Mon, 10 Nov 2025 02:11:40 +0000
-Message-ID: <460225.patch.e32e658a0a96@nixpkgs.nixlore.dev>
-In-Reply-To: <460225@nixpkgs.nixlore.dev>
-References: <460225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrsc-launcher: init at 5.29.0
+Date: Mon, 10 Nov 2025 02:12:38 +0000
+Message-ID: <460098.c3509144305@nixpkgs.nixlore.dev>
+In-Reply-To: <460098@nixpkgs.nixlore.dev>
+References: <460098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460225/commits/e32e658a0a9688eaf4e08824c7dd6b3ecf05b4ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460098#issuecomment-3509144305
+X-GitHub-Login: ArcticNimbat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/procfd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Thanks for packaging this. Couple of things that pop out for me:
+>
+>     * Package name should be all lowercase and match the PR title.
+>
+>     * The contents are downloaded relative to the package location. (Setting line 54 to something like `$HOME/.local/share`  may fix it, but I'm not sure if that's the proper nix way.) _Might_ need something like [writableDirWrapper: init #361114](https://github.com/NixOS/nixpkgs/pull/361114)
+>
+>     * `meta.mainProgram` should be `openrsc`
+>
+>     * When launching any of the options, I get:
+>
+>
+> ```
+> java.io.IOException: Cannot run program "java" (in directory "/home/keenan/.cache/nixpkgs-review/pr-460098-1/.local/share/openrsc/extras/rsctimes"): error=2, No such file or directory
+>         at java.lang.ProcessBuilder.start(ProcessBuilder.java:1048)
+>         at java.lang.Runtime.exec(Runtime.java:593)
+>         at launcher.Utils.CmdRunner.run(CmdRunner.java:27)
+>         at java.lang.Thread.run(Thread.java:750)
+> Caused by: java.io.IOException: error=2, No such file or directory
+>         at java.lang.UNIXProcess.forkAndExec(Native Method)
+>         at java.lang.UNIXProcess.<init>(UNIXProcess.java:247)
+>         at java.lang.ProcessImpl.start(ProcessImpl.java:134)
+>         at java.lang.ProcessBuilder.start(ProcessBuilder.java:1029)
+>         ... 3 more
+> ```
+>
+> cc @iedame
 
-diff --git a/pkgs/by-name/pr/procfd/package.nix b/pkgs/by-name/pr/procfd/package.nix
-index 16aa478eacdb..538741ab28a6 100644
---- a/pkgs/by-name/pr/procfd/package.nix
-+++ b/pkgs/by-name/pr/procfd/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "procfd";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "deshaw";
-     repo = "procfd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KhnSHtPT9H9CWotwQIA9gFvwgm0PKsmDjQS817PxMw0=";
-+    hash = "sha256-Z18DUXT26ZRFbD25pCKqPlEnxboQKhyhKysXeOsebcE=";
-   };
- 
--  cargoHash = "sha256-srFXs+h+ZMXeWRwGQUAqMACJG4ZUgztWr2ff6sRfkU8=";
-+  cargoHash = "sha256-QsdHNZnh86qQTE6ZtycrzqU+L72EBmRlRNqJ2CRU4MI=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+hello, I've fixed the issues you've specified, fixed the error, and also renamed the package to something more specific, the directory issue you mentioned isn't a concern because that isn't a java flag, that's a flag with the program, thank you so much for all your help
