@@ -1,55 +1,49 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anytype: explicitly use electron_37
-Date: Mon, 10 Nov 2025 20:51:35 +0000
-Message-ID: <460471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: explicitly use electron_37
+Date: Mon, 10 Nov 2025 20:51:36 +0000
+Message-ID: <460471.patch.1b775cc04b9f@nixpkgs.nixlore.dev>
+In-Reply-To: <460471@nixpkgs.nixlore.dev>
+References: <460471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460471/commits/1b775cc04b9f60f1ef81d88533c146035746dbd6
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #460280 by pinning electron to 37.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/an/anytype/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460471
-base-commit: ec4b2f26647a6cb8f50ee6c2cad26ea081c45507
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+index b7f874c60fad..5b132cc39318 100644
+--- a/pkgs/by-name/an/anytype/package.nix
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -6,7 +6,7 @@
+   pkg-config,
+   anytype-heart,
+   libsecret,
+-  electron,
++  electron_37,
+   makeDesktopItem,
+   copyDesktopItems,
+   commandLineArgs ? "",
+@@ -44,7 +44,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmFlags = [
+     # keytar needs to be built against electron's ABI
+-    "--nodedir=${electron.headers}"
++    "--nodedir=${electron_37.headers}"
+   ];
+ 
+   patches = [
+@@ -87,7 +87,7 @@ buildNpmPackage (finalAttrs: {
+ 
+     cp LICENSE.md $out/share
+ 
+-    makeWrapper '${lib.getExe electron}' $out/bin/anytype \
++    makeWrapper '${lib.getExe electron_37}' $out/bin/anytype \
+       --set-default ELECTRON_IS_DEV 0 \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --add-flags $out/lib/anytype/ \
