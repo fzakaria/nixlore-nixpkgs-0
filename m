@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isocodes: 4.18.0 -> 4.19.0
-Date: Mon, 10 Nov 2025 00:38:09 +0000
-Message-ID: <460204.patch.3bdaa7e23f2e@nixpkgs.nixlore.dev>
-In-Reply-To: <460204@nixpkgs.nixlore.dev>
-References: <460204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-10-30 -> 0.4.0-unstable-2025-11-05
+Date: Mon, 10 Nov 2025 00:40:04 +0000
+Message-ID: <460196.c3509027742@nixpkgs.nixlore.dev>
+In-Reply-To: <460196@nixpkgs.nixlore.dev>
+References: <460196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460204/commits/3bdaa7e23f2e9398c68162507484fd8acfbd6878
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460196#issuecomment-3509027742
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isocodes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@wrmilling wants to merge this PR.
 
-diff --git a/pkgs/by-name/is/isocodes/package.nix b/pkgs/by-name/is/isocodes/package.nix
-index 68c43ab4be2a..a8af805b92de 100644
---- a/pkgs/by-name/is/isocodes/package.nix
-+++ b/pkgs/by-name/is/isocodes/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "iso-codes";
--  version = "4.18.0";
-+  version = "4.19.0";
- 
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v${version}/${pname}-v${version}.tar.gz";
--    hash = "sha256-UR9nv0tRqnfxfEWtv/UzJCtQ8eNw/kmlcGtjQZAvrIc=";
-+    hash = "sha256-SxQ6iR/rfRu2TkT+PvJT7za6EYXR0SnBQlM43G5G4n0=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wrmilling is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wrmilling is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
