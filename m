@@ -1,51 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poutine: 0.15.2 -> 1.0.4
-Date: Mon, 10 Nov 2025 07:48:19 +0000
-Message-ID: <460230.c3509941302@nixpkgs.nixlore.dev>
-In-Reply-To: <460230@nixpkgs.nixlore.dev>
-References: <460230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] chafa: 1.16.2 -> 1.18.0
+Date: Mon, 10 Nov 2025 07:48:25 +0000
+Message-ID: <460277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460230#issuecomment-3509941302
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460277
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #460268.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 460230`
-Commit: [`ced3c3fda934afc01a4ee8b6826d48ef561b23a4`](https://github.com/NixOS/nixpkgs/commit/ced3c3fda934afc01a4ee8b6826d48ef561b23a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ced3c3fda934afc01a4ee8b6826d48ef561b23a4..pull/460230/head))
-Merge: [`830cb22c0f05221b80ba06e26f76e01eb4c7730b`](https://github.com/NixOS/nixpkgs/commit/830cb22c0f05221b80ba06e26f76e01eb4c7730b)
-
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/19224121976
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- poutine
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- poutine
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- poutine
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- poutine
+GitHub: https://github.com/NixOS/nixpkgs/pull/460277
+base-commit: c2448301fb856e351aab33e64c33a3fc8bcf637d
