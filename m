@@ -1,22 +1,15 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fish: 4.1.2 -> 4.2.0
-Date: Mon, 10 Nov 2025 17:37:32 +0000
-Message-ID: <460330.rc2511412992@nixpkgs.nixlore.dev>
-In-Reply-To: <460330.rc2511293440@nixpkgs.nixlore.dev>
-References: <460330@nixpkgs.nixlore.dev> <460330.rc2511293440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22?= =?utf-8?q?.0.0-unstable-2025-11-02_->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 10 Nov 2025 17:40:08 +0000
+Message-ID: <460332.merged.1762796408@nixpkgs.nixlore.dev>
+In-Reply-To: <460332@nixpkgs.nixlore.dev>
+References: <460332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460330#discussion_r2511412992
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460332
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
-> @@ -386,6 +383,7 @@ stdenv.mkDerivation (finalAttrs: {
->        winter
->        sigmasquadron
->        rvdp
-> +      lonerOrz
-
-I know, but I don't know whose consent I need to wait for :)
+Merged into release-25.05 as cf169bf76ac175e429b18ebb23e715371c66e8d3.
