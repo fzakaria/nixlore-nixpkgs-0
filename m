@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron-{source,bin,chromedriver}: updates
-Date: Mon, 10 Nov 2025 22:08:43 +0000
-Message-ID: <459455.c3514089538@nixpkgs.nixlore.dev>
-In-Reply-To: <459455@nixpkgs.nixlore.dev>
-References: <459455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] check-meta: init packageType
+Date: Mon, 10 Nov 2025 23:09:54 +0000
+Message-ID: <459543.rc2512281371@nixpkgs.nixlore.dev>
+In-Reply-To: <459543.rc2505173369@nixpkgs.nixlore.dev>
+References: <459543@nixpkgs.nixlore.dev> <459543.rc2505173369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459455#issuecomment-3514089538
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2512281371
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/lib/package-types.nix b/lib/package-types.nix
+> @@ -0,0 +1,12 @@
+> [...]
+> +  "library"
+> +  "container"
+> +  "operating-system"
+> +  "device-driver"
+> +  "firmware"
+> +  "file"
+> +  "data"
+> +] lib.id
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-459455-to-release-25.05 origin/release-25.05
-cd .worktree/backport-459455-to-release-25.05
-git switch --create backport-459455-to-release-25.05
-git cherry-pick -x a9b9343a8d9d9266f425d65bb003c7546e7d1aec ba3b5135830839808da6e4852fcab261840ab123 6236808dd4afde2b99d8ff0424e661d1ed1cfe8f 970bc06c618fb9a38dba9648ee5724edd9104a47 cb0c3e390269aa9d5369641da052207ebdf93e82 95d4ec4b47986f7851424a873ea1f78f550aea62 9f5a72b47ed72e3a3b96490fd4384f21adb00426 a1ca1cebe87ae339ed87e3b44f3f2a8d60e83cd4 524a027e88f82d90ef3177612ced9fcb19e90f0f
-```
+Looking at other SBOM formats, SPDX looks good. It does have a similar thing to CycloneDX's component type. Might be worth adding the values from the [purpose](https://spdx.github.io/spdx-spec/v3.0.1/model/Software/Vocabularies/SoftwarePurpose/) vocabulary into the `packageTypes`. The ones we have already look like its easy to convert so I would say at least this isn't CycloneDX specific.
