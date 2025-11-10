@@ -1,28 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils-noprefix: 0.3.0 -> 0.4.0
-Date: Mon, 10 Nov 2025 08:33:46 +0000
-Message-ID: <460231.c3510156201@nixpkgs.nixlore.dev>
-In-Reply-To: <460231@nixpkgs.nixlore.dev>
-References: <460231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.52.0 -> 0.52.1
+Date: Mon, 10 Nov 2025 08:34:09 +0000
+Message-ID: <460279.c3510158656@nixpkgs.nixlore.dev>
+In-Reply-To: <460279@nixpkgs.nixlore.dev>
+References: <460279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460231#issuecomment-3510156201
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460279#issuecomment-3510158656
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 460279`
+Commit: `fc3f4396801a79a897a8f4615df4b4b406b0545f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
+- hyprpanel
+- hyprshade
+- hyprshade.dist
+- hyprshell
+- hyprshot
+- nwg-panel
+- nwg-panel.dist
+- xdg-desktop-portal-hyprland
