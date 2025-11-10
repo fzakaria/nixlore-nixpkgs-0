@@ -1,15 +1,29 @@
-From: "techie2000" <techie2000@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge pull request #1 from NixOS/master
-Date: Mon, 10 Nov 2025 13:57:15 +0000
-Message-ID: <460351.patch.195ad3700b57@nixpkgs.nixlore.dev>
-In-Reply-To: <460351@nixpkgs.nixlore.dev>
-References: <460351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stef: init at 1.0.9
+Date: Mon, 10 Nov 2025 13:58:02 +0000
+Message-ID: <460347.c3511821227@nixpkgs.nixlore.dev>
+In-Reply-To: <460347@nixpkgs.nixlore.dev>
+References: <460347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460351/commits/195ad3700b57e5d8ea52e839d83ccf9bdedbe3a7
-X-GitHub-Login: techie2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460347#issuecomment-3511821227
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 195ad3700b57e5d8ea52e839d83ccf9bdedbe3a7 is a merge and has no patch of its own.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460347`
+Commit: `4cda59f12b47f7deab0725e28bed9932822750bc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- stef
+- stef.dist
