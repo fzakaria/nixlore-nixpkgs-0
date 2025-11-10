@@ -1,19 +1,24 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] popcorn-cli: init at 1.3.30
-Date: Mon, 10 Nov 2025 21:18:59 +0000
-Message-ID: <458569.r3445191172@nixpkgs.nixlore.dev>
-In-Reply-To: <458569@nixpkgs.nixlore.dev>
-References: <458569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Update LXQt to version 2.3.0
+Date: Mon, 10 Nov 2025 21:53:21 +0000
+Message-ID: <458971.rc2512082508@nixpkgs.nixlore.dev>
+In-Reply-To: <458971.rc2510184623@nixpkgs.nixlore.dev>
+References: <458971@nixpkgs.nixlore.dev> <458971.rc2510184623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458569#pullrequestreview-3445191172
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458971#discussion_r2512082508
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/lxqt/qlipper/default.nix b/pkgs/desktops/lxqt/qlipper/default.nix
+> @@ -12,7 +12,7 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "qlipper";
+> -  version = "5.1.2-unstable-2025-10-29";
+> +  version = "5.1.2";
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Yes, you are right, and I am sorry.
+What is the easiest way to get `5.1.2-unstable-2025-10-29` back?
