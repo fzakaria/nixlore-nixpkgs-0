@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ggshield: 1.40.0 -> 1.44.1; move to pkgs/by-name
-Date: Mon, 10 Nov 2025 09:33:51 +0000
-Message-ID: <460093.r3441935491@nixpkgs.nixlore.dev>
-In-Reply-To: <460093@nixpkgs.nixlore.dev>
-References: <460093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chicago95: fix `noBrokenSymlinks`
+Date: Mon, 10 Nov 2025 09:34:01 +0000
+Message-ID: <460199.r3441936966@nixpkgs.nixlore.dev>
+In-Reply-To: <460199@nixpkgs.nixlore.dev>
+References: <460199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460093#pullrequestreview-3441935491
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460199#pullrequestreview-3441936966
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+LGTM
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
