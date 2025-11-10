@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Immich: Problems with machine-learning
-Date: Mon, 10 Nov 2025 18:06:57 +0000
-Message-ID: <459159.c3513231351@nixpkgs.nixlore.dev>
-In-Reply-To: <459159@nixpkgs.nixlore.dev>
-References: <459159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxcrypt: 4.5.0 -> 4.5.1
+Date: Mon, 10 Nov 2025 18:09:29 +0000
+Message-ID: <459458.merged.1762798169@nixpkgs.nixlore.dev>
+In-Reply-To: <459458@nixpkgs.nixlore.dev>
+References: <459458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459159#issuecomment-3513231351
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459458
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I want to keep my external server and the data there, why this doesn't work?
-
-You'll have to look at the Postgres database and see if anything Debian-specific is in there.
-Or maybe you're lucky and it's just an issue with the config you're using. Could you download your `immich-config.json` and post it here?
+Merged into staging as d2531ebc392f21915506523b916705a71fc278de.
