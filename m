@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] Update LXQt to version 2.3.0
-Date: Mon, 10 Nov 2025 21:53:21 +0000
-Message-ID: <458971.rc2512082508@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 22:16:48 +0000
+Message-ID: <458971.rc2512152693@nixpkgs.nixlore.dev>
 In-Reply-To: <458971.rc2510184623@nixpkgs.nixlore.dev>
 References: <458971@nixpkgs.nixlore.dev> <458971.rc2510184623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458971#discussion_r2512082508
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458971#discussion_r2512152693
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "5.1.2-unstable-2025-10-29";
 > +  version = "5.1.2";
 
-Yes, you are right, and I am sorry.
-What is the easiest way to get `5.1.2-unstable-2025-10-29` back?
+The source didn't change, it's just mostly cosmetic (I noticed a "downgrade" when I updated my system, but it still built fine) - just restoring the `version` attribute should be enough?
