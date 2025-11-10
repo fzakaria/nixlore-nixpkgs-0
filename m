@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alch-emi" <alch-emi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-modprobe: 580.95.05 -> 580.105.08
-Date: Mon, 10 Nov 2025 01:18:41 +0000
-Message-ID: <460215.patch.4c5e61bcbea7@nixpkgs.nixlore.dev>
-In-Reply-To: <460215@nixpkgs.nixlore.dev>
-References: <460215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] passhole, python3Packages.pykeepass-cache: init at 1.10.1 and 2.0.3 respectively
+Date: Mon, 10 Nov 2025 01:19:55 +0000
+Message-ID: <460216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460215/commits/4c5e61bcbea76850c99c9c5b2d0d851a5551b34b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460216
+X-GitHub-Login: alch-emi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvidia-modprobe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[`passhole`](https://github.com/Evidlo/passhole) is a pass-inspired command-line interface for the open-source password management database format used by KeePassXC.  It served as the inspiration for [`keepmenu`](https://github.com/firecat53/keepmenu/) (currently in Nix) and is, in my opinion, the most ergonomic CLI interface to Keepass databases.
 
-diff --git a/pkgs/by-name/nv/nvidia-modprobe/package.nix b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-index f259ba6e9fd4..f2e906297473 100644
---- a/pkgs/by-name/nv/nvidia-modprobe/package.nix
-+++ b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "nvidia-modprobe";
--  version = "580.95.05";
-+  version = "580.105.08";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "nvidia-modprobe";
-     rev = version;
--    hash = "sha256-2guTV77XY8yV9TmwbM17zQGYygv7kgzkX4cyGWqSuV4=";
-+    hash = "sha256-orOFwL9mrmqPqMorUOZlBTMEraAqYCf+2XTD9DuMeSk=";
-   };
- 
-   nativeBuildInputs = [ gnum4 ];
+[`pykeepass-cache`](https://github.com/libkeepass/pykeepass_cache) is a dependency of passhole which wraps an `pykeepass` (already in nix) and runs in the background as a daemon, thus providing the ability for `passhole` leave the database unlocked for a brief period of time after execution completes, meaning the user won't need to re-enter their password on successive runs.
+
+Notes:  I needed to include a patch for `passhole` which hasn't been included in a release yet.  The patch has been accepted upstream, but is still pending a release, and may be for some time.  I wasn't sure what nixpkg's preference is about packaging a `-unstable-` version versus including a patch, but I went with the later.  I'm happy to change my approach if need be!
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460216
+base-commit: 400156fe527ab6b54cf6f70cca2c8385548a29c4
