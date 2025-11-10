@@ -1,55 +1,112 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccls: 0.20241108 -> 0.20250815.1, modernize
-Date: Mon, 10 Nov 2025 07:13:53 +0000
-Message-ID: <460270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccls: 0.20241108 -> 0.20250815
+Date: Mon, 10 Nov 2025 07:13:54 +0000
+Message-ID: <460270.patch.25ce5bc0d77d@nixpkgs.nixlore.dev>
+In-Reply-To: <460270@nixpkgs.nixlore.dev>
+References: <460270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460270/commits/25ce5bc0d77d5176bc9db2d21a567e7a4e67bf35
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/pull/451577.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cc/ccls/package.nix | 33 +++++++++++++++++---------------
+ pkgs/by-name/cc/ccls/wrapper     |  4 +++-
+ 2 files changed, 21 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460270
-base-commit: 890cbf9b35404d1bd72685feb421b30bfa507463
+diff --git a/pkgs/by-name/cc/ccls/package.nix b/pkgs/by-name/cc/ccls/package.nix
+index c6c7f597277a..c4d554e3968c 100644
+--- a/pkgs/by-name/cc/ccls/package.nix
++++ b/pkgs/by-name/cc/ccls/package.nix
+@@ -3,29 +3,32 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
+-  llvmPackages_19,
++  llvmPackages,
+   rapidjson,
+   runtimeShell,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ccls";
+-  version = "0.20241108";
++  version = "0.20250815.1";
+ 
+   src = fetchFromGitHub {
+     owner = "MaskRay";
+     repo = "ccls";
+-    rev = finalAttrs.version;
+-    sha256 = "sha256-0hZ4VnscnKYBrXy58IjeoeDxja1oNq0mNaQGPmej5BA=";
++    tag = finalAttrs.version;
++    hash = "sha256-3Wi8hsjFtFa0/HCZtli2omOskIlxV7FndbJv9MOWhMo=";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+-    llvmPackages_19.llvm.dev
++    llvmPackages.clang
++    llvmPackages.llvm.dev
+   ];
+-  buildInputs = with llvmPackages_19; [
+-    libclang
+-    llvm
++  buildInputs = [
++    llvmPackages.libclang
++    llvmPackages.llvm
+     rapidjson
+   ];
+ 
+@@ -35,13 +38,13 @@ stdenv.mkDerivation (finalAttrs: {
+     cmakeFlagsArray+=(-DCMAKE_CXX_FLAGS="-fvisibility=hidden -fno-rtti")
+   '';
+ 
+-  clang = llvmPackages_19.clang;
+-  shell = runtimeShell;
+-
+   postFixup = ''
+     export wrapped=".ccls-wrapped"
+     mv $out/bin/ccls $out/bin/$wrapped
+-    substituteAll ${./wrapper} $out/bin/ccls
++    substitute ${./wrapper} $out/bin/ccls \
++      --replace-fail '@clang@' '${llvmPackages.clang}' \
++      --replace-fail '@shell@' '${runtimeShell}' \
++      --replace-fail '@wrapped@' "$wrapped"
+     chmod --reference=$out/bin/$wrapped $out/bin/ccls
+   '';
+ 
+@@ -51,9 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/MaskRay/ccls";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    maintainers = with lib.maintainers; [
+-      mic92
+-      tobim
++    maintainers = [
++      lib.maintainers.mic92
++      lib.maintainers.tobim
+     ];
+   };
+ })
+diff --git a/pkgs/by-name/cc/ccls/wrapper b/pkgs/by-name/cc/ccls/wrapper
+index 294b60893a3f..703bd88cfaed 100644
+--- a/pkgs/by-name/cc/ccls/wrapper
++++ b/pkgs/by-name/cc/ccls/wrapper
+@@ -1,9 +1,11 @@
+ #! @shell@ -e
+ 
++dirpath=$(CDPATH=  cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
++
+ printf -v extraArgs ',\"%s\"' \
+   $(cat @clang@/nix-support/libc-cflags \
+         @clang@/nix-support/libcxx-cxxflags) \
+   ${NIX_CFLAGS_COMPILE}
+ initString="--init={\"clang\":{\"extraArgs\":[${extraArgs:1}],\"resourceDir\":\"@clang@/resource-root\"}}"
+ 
+-exec -a "$0" "@out@/bin/@wrapped@" "${initString}" "$@"
++exec -a "$0" "$dirpath/@wrapped@" "${initString}" "$@"
