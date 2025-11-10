@@ -1,56 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pynintendoparental: 1.1.3 -> 2.0.0
-Date: Mon, 10 Nov 2025 04:21:55 +0000
-Message-ID: <460246.patch.9fbda3fe80c0@nixpkgs.nixlore.dev>
-In-Reply-To: <460246@nixpkgs.nixlore.dev>
-References: <460246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosOptionsDoc: remove documentType arg
+Date: Mon, 10 Nov 2025 04:22:01 +0000
+Message-ID: <460247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460246/commits/9fbda3fe80c0971179931b636a3038544a51aaf3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460247
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pantherale0/pynintendoparental/compare/1.1.3...2.0.0
+Removed the `documentType` arguent from `nixosOptionsDoc` and all relevant places. I believe this was left over with no functionality as the old code which consumed `documentType` no longer exists. So I think it is best to remove this in the near future.
 
-Changelog: https://github.com/pantherale0/pynintendoparental/releases/tag/2.0.0
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/pynintendoparental/default.nix           | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynintendoparental/default.nix b/pkgs/development/python-modules/pynintendoparental/default.nix
-index a3c81a46cfdf..6605149a778d 100644
---- a/pkgs/development/python-modules/pynintendoparental/default.nix
-+++ b/pkgs/development/python-modules/pynintendoparental/default.nix
-@@ -3,26 +3,28 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
-+  pynintendoauth,
-   python-dotenv,
-   setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pynintendoparental";
--  version = "1.1.3";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pantherale0";
-     repo = "pynintendoparental";
-     tag = version;
--    hash = "sha256-mH34BcbK3qyB2sAmVyAQz6GhI+xWAdRHagZzLVI9gr8=";
-+    hash = "sha256-LtIMWh4igyrZ5WQQ9ylv6NRrHAJdGq0FONw4SdH0hYI=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
-     aiohttp
-+    pynintendoauth
-   ];
- 
-   pythonImportsCheck = [ "pynintendoparental" ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460247
+base-commit: 65ac4e4b42bfd2d13a8d6dce5103845a14896f74
