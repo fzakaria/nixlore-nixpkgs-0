@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google: 7.9.0 -> 7.10.0
-Date: Mon, 10 Nov 2025 11:20:12 +0000
-Message-ID: <460288.merged.1762773612@nixpkgs.nixlore.dev>
-In-Reply-To: <460288@nixpkgs.nixlore.dev>
-References: <460288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.equinix_equinix: 4.7.0 -> 4.10.0
+Date: Mon, 10 Nov 2025 11:21:00 +0000
+Message-ID: <460271.merged.1762773660@nixpkgs.nixlore.dev>
+In-Reply-To: <460271@nixpkgs.nixlore.dev>
+References: <460271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460271
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 407110584c5df9591f4d1c7fbb5685b2ab31ad8f.
+Merged into master as a73a716424789f64d1b23074d97dfe8f7397c348.
