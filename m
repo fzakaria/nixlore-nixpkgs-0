@@ -1,15 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.1-9787-unstable-2025-10-13 -> 0.1-9903
-Date: Mon, 10 Nov 2025 09:39:06 +0000
-Message-ID: <459495.merged.1762767546@nixpkgs.nixlore.dev>
-In-Reply-To: <459495@nixpkgs.nixlore.dev>
-References: <459495@nixpkgs.nixlore.dev>
+Subject: Re: Regression: neovim and various plugins no longer build with nix 2.24.15
+Date: Mon, 10 Nov 2025 09:56:34 +0000
+Message-ID: <459461.c3510553157@nixpkgs.nixlore.dev>
+In-Reply-To: <459461@nixpkgs.nixlore.dev>
+References: <459461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459495
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459461#issuecomment-3510553157
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a7baba7343ed228754623f1df4ca4c85e460244.
+> I could build successfully on a very similar machine with same OS and Nix versions.
+
+just to be sure, did you test this with `--store` only or also with the default daemon installation?
