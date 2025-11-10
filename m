@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 1.5.3 -> 1.5.4
-Date: Mon, 10 Nov 2025 08:03:24 +0000
-Message-ID: <460069.merged.1762761804@nixpkgs.nixlore.dev>
-In-Reply-To: <460069@nixpkgs.nixlore.dev>
-References: <460069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.52.0 -> 0.52.1
+Date: Mon, 10 Nov 2025 08:05:50 +0000
+Message-ID: <460279.c3510024178@nixpkgs.nixlore.dev>
+In-Reply-To: <460279@nixpkgs.nixlore.dev>
+References: <460279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460069
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460279#issuecomment-3510024178
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa831202270dcb79102a2e70c4046305b93e64fc.
+The update script should be run, in order to also populate info.json.
