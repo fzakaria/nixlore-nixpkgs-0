@@ -1,54 +1,36 @@
-From: "bahrom04" <bahrom04@users.noreply.github.com>
+From: "bahrom04" <magdiyevbahrom@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e-imzo: 4.71 -> 5.00
-Date: Mon, 10 Nov 2025 13:46:00 +0000
-Message-ID: <460345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e-imzo: 4.71 -> 5.00
+Date: Mon, 10 Nov 2025 13:46:01 +0000
+Message-ID: <460345.patch.52c99803db47@nixpkgs.nixlore.dev>
+In-Reply-To: <460345@nixpkgs.nixlore.dev>
+References: <460345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460345/commits/52c99803db478e4346f8e5cfde09ecf8f019681c
 X-GitHub-Login: bahrom04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Updated e-imzo version to v5.00
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/e-/e-imzo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460345
-base-commit: 1033345ff94c5f35b10b92e266da47b639e1bac1
+diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
+index ace4922e3908..623f391ce77a 100644
+--- a/pkgs/by-name/e-/e-imzo/package.nix
++++ b/pkgs/by-name/e-/e-imzo/package.nix
+@@ -20,11 +20,11 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "e-imzo";
+-  version = "4.73";
++  version = "5.00";
+ 
+   src = fetchurl {
+     url = "https://cdn.xinux.uz/e-imzo/E-IMZO-v${finalAttrs.version}.tar.gz";
+-    hash = "sha256-pkBpU0pyI1kmISNShhB17psLHmTZn3JdHbnRZCgLuGc==";
++    hash = "sha256-jPAZu98prkC4NQlfA8/kJuw9qdCrSSSyzySSWPlIXpY=";
+   };
+ 
+   installPhase = ''
