@@ -1,57 +1,234 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apache-airflow.airflow-frontend: migrate from mkYarnPackage
-Date: Mon, 10 Nov 2025 23:07:57 +0000
-Message-ID: <460498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-airflow.airflow-frontend: migrate from mkYarnPackage
+Date: Mon, 10 Nov 2025 23:07:58 +0000
+Message-ID: <460498.patch.a4e4fcb0601d@nixpkgs.nixlore.dev>
+In-Reply-To: <460498@nixpkgs.nixlore.dev>
+References: <460498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460498/commits/a4e4fcb0601d4a5b5bed925a7f00caaf7a69c7ba
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Frontend builds properly, but the root apache-airflow package doesn't build.
-
-Part of #324246
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ap/apache-airflow/package.json   | 152 ------------------
+ .../ap/apache-airflow/python-package.nix      |  22 +--
+ 2 files changed, 12 insertions(+), 162 deletions(-)
+ delete mode 100644 pkgs/by-name/ap/apache-airflow/package.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460498
-base-commit: c7edb5a0bcc159d57fc5c764d8bb88e7ae8229f1
+diff --git a/pkgs/by-name/ap/apache-airflow/package.json b/pkgs/by-name/ap/apache-airflow/package.json
+deleted file mode 100644
+index 8651ca59ba58..000000000000
+--- a/pkgs/by-name/ap/apache-airflow/package.json
++++ /dev/null
+@@ -1,152 +0,0 @@
+-{
+-  "name": "airflow-www",
+-  "version": "1.0.0",
+-  "description": "Apache Airflow is a platform to programmatically author, schedule and monitor workflows.",
+-  "scripts": {
+-    "test": "jest",
+-    "dev": "NODE_ENV=development webpack --watch --progress --devtool eval-cheap-source-map --mode development",
+-    "prod": "NODE_ENV=production node --max_old_space_size=4096 ./node_modules/webpack/bin/webpack.js --mode production --progress",
+-    "build": "NODE_ENV=production webpack --progress --mode production",
+-    "lint": "eslint --ignore-path=.eslintignore --max-warnings=0 --ext .js,.jsx,.ts,.tsx . && tsc",
+-    "lint:fix": "eslint --fix --ignore-path=.eslintignore --ext .js,.jsx,.ts,.tsx . && tsc",
+-    "format": "yarn prettier --write .",
+-    "generate-api-types": "npx openapi-typescript \"../api_connexion/openapi/v1.yaml\" --output static/js/types/api-generated.ts && node alias-rest-types.js static/js/types/api-generated.ts"
+-  },
+-  "author": "Apache",
+-  "license": "Apache-2.0",
+-  "repository": {
+-    "type": "git",
+-    "url": "git+https://github.com/apache/airflow.git"
+-  },
+-  "homepage": "https://airflow.apache.org/",
+-  "keywords": [
+-    "big",
+-    "data",
+-    "workflow",
+-    "airflow",
+-    "d3",
+-    "nerds",
+-    "database",
+-    "flask"
+-  ],
+-  "browserslist": {
+-    "production": [
+-      ">0.2%",
+-      "not dead",
+-      "not op_mini all"
+-    ],
+-    "development": [
+-      "last 1 chrome version",
+-      "last 1 firefox version",
+-      "last 1 safari version"
+-    ]
+-  },
+-  "devDependencies": {
+-    "@babel/core": "^7.18.5",
+-    "@babel/eslint-parser": "^7.18.2",
+-    "@babel/plugin-transform-runtime": "^7.16.0",
+-    "@babel/preset-env": "^7.16.0",
+-    "@babel/preset-react": "^7.16.0",
+-    "@babel/preset-typescript": "^7.17.12",
+-    "@testing-library/jest-dom": "^5.16.0",
+-    "@testing-library/react": "^13.0.0",
+-    "@types/color": "^3.0.3",
+-    "@types/react": "^18.0.12",
+-    "@types/react-dom": "^18.0.5",
+-    "@types/react-syntax-highlighter": "^15.5.6",
+-    "@types/react-table": "^7.7.12",
+-    "@typescript-eslint/eslint-plugin": "^5.13.0",
+-    "@typescript-eslint/parser": "^5.0.0",
+-    "babel-jest": "^27.3.1",
+-    "babel-loader": "^9.1.0",
+-    "clean-webpack-plugin": "^3.0.0",
+-    "copy-webpack-plugin": "^6.0.3",
+-    "css-loader": "5.2.7",
+-    "css-minimizer-webpack-plugin": "^4.0.0",
+-    "eslint": "^8.6.0",
+-    "eslint-config-airbnb": "^19.0.4",
+-    "eslint-config-airbnb-typescript": "^17.0.0",
+-    "eslint-config-prettier": "^8.6.0",
+-    "eslint-plugin-html": "^6.0.2",
+-    "eslint-plugin-import": "^2.27.5",
+-    "eslint-plugin-jsx-a11y": "^6.5.0",
+-    "eslint-plugin-node": "^11.1.0",
+-    "eslint-plugin-promise": "^4.2.1",
+-    "eslint-plugin-react": "^7.30.0",
+-    "eslint-plugin-react-hooks": "^4.5.0",
+-    "eslint-plugin-standard": "^4.0.1",
+-    "file-loader": "^6.0.0",
+-    "imports-loader": "^1.1.0",
+-    "jest": "^27.3.1",
+-    "jest-canvas-mock": "^2.5.1",
+-    "mini-css-extract-plugin": "^1.6.2",
+-    "moment": "^2.29.4",
+-    "moment-locales-webpack-plugin": "^1.2.0",
+-    "nock": "^13.2.4",
+-    "openapi-typescript": "^5.4.1",
+-    "prettier": "^2.8.4",
+-    "style-loader": "^1.2.1",
+-    "stylelint": "^15.10.1",
+-    "stylelint-config-prettier": "^9.0.5",
+-    "stylelint-config-standard": "^20.0.0",
+-    "terser-webpack-plugin": "<5.0.0",
+-    "typescript": "^4.6.3",
+-    "url-loader": "4.1.0",
+-    "web-worker": "^1.2.0",
+-    "webpack": "^5.76.0",
+-    "webpack-cli": "^4.0.0",
+-    "webpack-license-plugin": "^4.2.1",
+-    "webpack-manifest-plugin": "^4.0.0"
+-  },
+-  "dependencies": {
+-    "@chakra-ui/react": "2.4.2",
+-    "@emotion/cache": "^11.9.3",
+-    "@emotion/react": "^11.9.3",
+-    "@emotion/styled": "^11",
+-    "@visx/group": "^2.10.0",
+-    "@visx/shape": "^2.12.2",
+-    "axios": "^0.26.0",
+-    "bootstrap-3-typeahead": "^4.0.2",
+-    "camelcase-keys": "^7.0.0",
+-    "chakra-react-select": "^4.0.0",
+-    "codemirror": "^5.59.1",
+-    "color": "^4.2.3",
+-    "d3": "^3.4.4",
+-    "d3-selection": "^3.0.0",
+-    "d3-shape": "^2.1.0",
+-    "d3-tip": "^0.9.1",
+-    "dagre-d3": "^0.6.4",
+-    "datatables.net": "^1.11.4",
+-    "datatables.net-bs": "^1.11.4",
+-    "echarts": "^5.4.2",
+-    "elkjs": "^0.7.1",
+-    "eonasdan-bootstrap-datetimepicker": "^4.17.47",
+-    "framer-motion": "^6.0.0",
+-    "jquery": ">=3.5.0",
+-    "jshint": "^2.13.4",
+-    "lodash": "^4.17.21",
+-    "moment-timezone": "^0.5.43",
+-    "nvd3": "^1.8.6",
+-    "react": "^18.0.0",
+-    "react-dom": "^18.0.0",
+-    "react-icons": "^4.9.0",
+-    "react-json-view": "^1.21.3",
+-    "react-markdown": "^8.0.4",
+-    "react-query": "^3.39.1",
+-    "react-router-dom": "^6.3.0",
+-    "react-syntax-highlighter": "^15.5.0",
+-    "react-table": "^7.8.0",
+-    "react-textarea-autosize": "^8.3.4",
+-    "reactflow": "^11.7.4",
+-    "redoc": "^2.0.0-rc.72",
+-    "remark-gfm": "^3.0.1",
+-    "swagger-ui-dist": "4.1.3",
+-    "tsconfig-paths": "^3.14.2",
+-    "type-fest": "^2.17.0",
+-    "url-search-params-polyfill": "^8.1.0",
+-    "validator": "^13.9.0"
+-  },
+-  "resolutions": {
+-    "d3-color": "^3.1.0"
+-  }
+-}
+diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
+index 93f1369d6b71..bd6bc72fc0ef 100644
+--- a/pkgs/by-name/ap/apache-airflow/python-package.nix
++++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
+@@ -79,7 +79,10 @@
+   pytest-asyncio,
+   pytestCheckHook,
+   time-machine,
+-  mkYarnPackage,
++  yarnConfigHook,
++  yarnBuildHook,
++  nodejs,
++  webpack-cli,
+   fetchYarnDeps,
+   writeScript,
+ 
+@@ -102,18 +105,22 @@ let
+   # airflow bundles a web interface, which is built using webpack by an undocumented shell script in airflow's source tree.
+   # This replicates this shell script, fixing bugs in yarn.lock and package.json
+ 
+-  airflow-frontend = mkYarnPackage rec {
++  airflow-frontend = stdenv.mkDerivation rec {
+     name = "airflow-frontend";
+ 
+     src = "${airflow-src}/airflow/www";
+-    packageJSON = ./package.json;
+ 
+     offlineCache = fetchYarnDeps {
+       yarnLock = "${src}/yarn.lock";
+       hash = "sha256-WQKuQgNp35fU6z7owequXOSwoUGJDJYcUgkjPDMOops=";
+     };
+ 
+-    distPhase = "true";
++    nativeBuildInputs = [
++      yarnConfigHook
++      yarnBuildHook
++      nodejs
++      webpack-cli
++    ];
+ 
+     # The webpack license plugin tries to create /licenses when given the
+     # original relative path
+@@ -121,12 +128,7 @@ let
+       sed -i 's!../../../../licenses/LICENSES-ui.txt!licenses/LICENSES-ui.txt!' webpack.config.js
+     '';
+ 
+-    configurePhase = ''
+-      cp -r $node_modules node_modules
+-    '';
+-
+-    buildPhase = ''
+-      yarn --offline build
++    postBuild = ''
+       find package.json yarn.lock static/css static/js -type f | sort | xargs md5sum > static/dist/sum.md5
+     '';
+ 
