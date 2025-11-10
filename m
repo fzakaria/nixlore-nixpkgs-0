@@ -1,19 +1,21 @@
-From: "HarryPeach" <HarryPeach@users.noreply.github.com>
+From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker: docker-in-docker fails on Linux Kernel (6.17)
-Date: Mon, 10 Nov 2025 16:06:20 +0000
-Message-ID: <451967.c3512604089@nixpkgs.nixlore.dev>
-In-Reply-To: <451967@nixpkgs.nixlore.dev>
-References: <451967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.35.1 -> 0.35.2
+Date: Mon, 10 Nov 2025 17:18:48 +0000
+Message-ID: <452008.r3444333926@nixpkgs.nixlore.dev>
+In-Reply-To: <452008@nixpkgs.nixlore.dev>
+References: <452008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451967#issuecomment-3512604089
-X-GitHub-Login: HarryPeach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452008#pullrequestreview-3444333926
+X-GitHub-Login: anton-dessiatov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to have been a problem on Fedora too:
-https://discussion.fedoraproject.org/t/heads-up-docker-and-f43/161706
+Approved.
 
-Will attempt to build a custom kernel with the changes they made here:
-https://src.fedoraproject.org/rpms/kernel/c/4fa1fe4ba68d65a69b8943f3e0af26341005ef86?branch=rawhide
+Looks good, thanks!
+
+Also tested this new version locally against one of the projects of mine and it works just fine.
+
+Reviewed-by: anton-dessiatov <anton-dessiatov@users.noreply.github.com>
