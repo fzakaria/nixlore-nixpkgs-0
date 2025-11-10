@@ -1,34 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bert-Proesmans" <Bert-Proesmans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.116 -> 3.117
-Date: Mon, 10 Nov 2025 18:17:00 +0000
-Message-ID: <460415.patch.ffa12865a952@nixpkgs.nixlore.dev>
-In-Reply-To: <460415@nixpkgs.nixlore.dev>
-References: <460415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/windmill: Add module test
+Date: Mon, 10 Nov 2025 18:18:43 +0000
+Message-ID: <460410.c3513271848@nixpkgs.nixlore.dev>
+In-Reply-To: <460410@nixpkgs.nixlore.dev>
+References: <460410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460415/commits/ffa12865a9523522e29942e6635199c4a134fcfc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460410#issuecomment-3513271848
+X-GitHub-Login: Bert-Proesmans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9b0268ed682bb6bc47d0537c5df7cdb15f6a2890)
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+At the start of this work I was thinking about creating a selenium test like [this cockpit test](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/cockpit.nix). Now I'm thinking it doesn't add much value on top of the OPEN-API test.
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index ce7f34a1a542..57c8a625e711 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.116";
--  hash = "sha256-df/xzelMk6IvcmZvzc69WhEaO3SQzSfEy0xXKhSo/Nk=";
-+  version = "3.117";
-+  hash = "sha256-sAs0TiV3TK/WtgHvEjl2KFAgebyWZYmcRcmxjpn2AME=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+Do I need to filter the passthru tests on environment architecture? Most packages do not seem to do that but I see offborg has queued up those tests for all platforms (even though meta.platforms already restricts to x64 and aarch64). This confuses me.
+
+@happysalada Feedback on what you'd like to see tested welcome!
