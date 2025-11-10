@@ -1,19 +1,24 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.1-9787-unstable-2025-10-13 -> 0.1-9903
-Date: Mon, 10 Nov 2025 09:29:44 +0000
-Message-ID: <459495.r3441907209@nixpkgs.nixlore.dev>
-In-Reply-To: <459495@nixpkgs.nixlore.dev>
-References: <459495@nixpkgs.nixlore.dev>
+Subject: Re: Regression: neovim and various plugins no longer build with nix 2.24.15
+Date: Mon, 10 Nov 2025 09:31:48 +0000
+Message-ID: <459461.c3510430929@nixpkgs.nixlore.dev>
+In-Reply-To: <459461@nixpkgs.nixlore.dev>
+References: <459461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459495#pullrequestreview-3441907209
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459461#issuecomment-3510430929
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Some more data:
+- I could build successfully on a very similar machine with same OS and Nix versions.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+On first machine with observed failure:
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+- No corruption found with `nix-store --verify --check-contents --repair`.
+- GC'd the entire `/nix/store`. Not a single file left. `nix-build -A vimPlugins.bufdelete-nvim --builders ''` still failed. 
+- Deleted `~/.cache/nix` and GC'd the entire `/nix/store`. Not a single file left. `nix-build -A vimPlugins.bufdelete-nvim --builders ''` still failed with same error.
+
+Any ideas?
