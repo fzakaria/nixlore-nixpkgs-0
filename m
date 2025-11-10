@@ -1,19 +1,22 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: migrate to by-name
-Date: Mon, 10 Nov 2025 17:35:49 +0000
-Message-ID: <460387.r3444395945@nixpkgs.nixlore.dev>
-In-Reply-To: <460387@nixpkgs.nixlore.dev>
-References: <460387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fish: 4.1.2 -> 4.2.0
+Date: Mon, 10 Nov 2025 17:37:32 +0000
+Message-ID: <460330.rc2511412992@nixpkgs.nixlore.dev>
+In-Reply-To: <460330.rc2511293440@nixpkgs.nixlore.dev>
+References: <460330@nixpkgs.nixlore.dev> <460330.rc2511293440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460387#pullrequestreview-3444395945
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460330#discussion_r2511412992
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+> @@ -386,6 +383,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        winter
+>        sigmasquadron
+>        rvdp
+> +      lonerOrz
 
-Looks good to me.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+I know, but I don't know whose consent I need to wait for :)
