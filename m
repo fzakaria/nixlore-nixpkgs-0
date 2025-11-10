@@ -1,15 +1,15 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "nwjsmith" <nwjsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anytype: fails to load interface
-Date: Mon, 10 Nov 2025 20:55:35 +0000
-Message-ID: <460280.c3513860140@nixpkgs.nixlore.dev>
-In-Reply-To: <460280@nixpkgs.nixlore.dev>
-References: <460280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.62 -> 0.16.63
+Date: Mon, 10 Nov 2025 20:56:55 +0000
+Message-ID: <460241.c3513864229@nixpkgs.nixlore.dev>
+In-Reply-To: <460241@nixpkgs.nixlore.dev>
+References: <460241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460280#issuecomment-3513860140
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460241#issuecomment-3513864229
+X-GitHub-Login: nwjsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, this seems to be caused by Electron being upgraded from 37 to 38. I've submitted a fix in #460471. In the meantime, you can use anytype from 25.05. Using the stable channel is generally a good idea for crucial software you depend on, as unstable can, well, break.
+@NixOS/nixpkgs-merge-bot merge
