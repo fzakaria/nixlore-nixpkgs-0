@@ -1,59 +1,70 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.molly-brown: replace /tmp with StateDirectory
-Date: Mon, 10 Nov 2025 10:39:21 +0000
-Message-ID: <460312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.molly-brown: replace /tmp with StateDirectory
+Date: Mon, 10 Nov 2025 10:39:22 +0000
+Message-ID: <460312.patch.01e21c066c20@nixpkgs.nixlore.dev>
+In-Reply-To: <460312@nixpkgs.nixlore.dev>
+References: <460312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460312/commits/01e21c066c2006aa13f411ef3fa9b92d682ae061
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Because /tmp isolation was causing this test to fail.
-
-Hydra: https://hydra.nixos.org/build/312642824
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/molly-brown.nix | 30 +++++++++++++++++-------------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460312
-base-commit: d71b9ebcca7f6be5d3dbe3781586fa2a08072526
+diff --git a/nixos/tests/molly-brown.nix b/nixos/tests/molly-brown.nix
+index 0d1d59beb874..9e508316d972 100644
+--- a/nixos/tests/molly-brown.nix
++++ b/nixos/tests/molly-brown.nix
+@@ -14,6 +14,7 @@ in
+       let
+         inherit (config.networking) hostName;
+         cfg = config.services.molly-brown;
++        openssl = pkgs.lib.getExe pkgs.openssl;
+       in
+       {
+ 
+@@ -47,22 +48,25 @@ in
+ 
+         services.molly-brown = {
+           enable = true;
+-          docBase = "/tmp/docs";
+-          certPath = "/tmp/cert.pem";
+-          keyPath = "/tmp/key.pem";
++          docBase = "/var/lib/molly-brown/docs";
++          certPath = "/var/lib/molly-brown/cert.pem";
++          keyPath = "/var/lib/molly-brown/key.pem";
+         };
+ 
+-        systemd.services.molly-brown.preStart = ''
+-          ${pkgs.openssl}/bin/openssl genrsa -out "/tmp/key.pem"
+-          ${pkgs.openssl}/bin/openssl req -new \
+-            -subj "/CN=${config.networking.hostName}" \
+-            -key "/tmp/key.pem" -out /tmp/request.pem
+-          ${pkgs.openssl}/bin/openssl x509 -req -days 3650 \
+-            -in /tmp/request.pem -signkey "/tmp/key.pem" -out "/tmp/cert.pem"
++        systemd.services.molly-brown = {
++          serviceConfig.StateDirectory = "molly-brown";
++          preStart = ''
++            ${openssl} genrsa -out "$STATE_DIRECTORY/key.pem"
++            ${openssl} req -new \
++              -subj "/CN=${hostName}" \
++              -key "$STATE_DIRECTORY/key.pem" -out "$STATE_DIRECTORY/request.pem"
++            ${openssl} x509 -req -days 3650 \
++              -in "$STATE_DIRECTORY/request.pem" -signkey "$STATE_DIRECTORY/key.pem" -out "$STATE_DIRECTORY/cert.pem"
+ 
+-          mkdir -p "${cfg.settings.DocBase}"
+-          echo "${testString}" > "${cfg.settings.DocBase}/test.gmi"
+-        '';
++            mkdir -p "${cfg.settings.DocBase}"
++            echo "${testString}" > "${cfg.settings.DocBase}/test.gmi"
++          '';
++        };
+       };
+   };
+   testScript = ''
