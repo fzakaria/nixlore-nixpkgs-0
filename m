@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.playwrightcapture: 1.34.1 -> 1.34.3
+Subject: Re: [PATCH 0/1] tests.trivial-builders.writeShellApplication.entries.test-meta: avoid duplicated and hard-coded value assertion
 Date: Mon, 10 Nov 2025 22:54:06 +0000
-Message-ID: <460397.merged.1762815246@nixpkgs.nixlore.dev>
-In-Reply-To: <460397@nixpkgs.nixlore.dev>
-References: <460397@nixpkgs.nixlore.dev>
+Message-ID: <460456.merged.1762815246@nixpkgs.nixlore.dev>
+In-Reply-To: <460456@nixpkgs.nixlore.dev>
+References: <460456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460397
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460456
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d68a63a038e0a8a1b4c9e451682495acc0a8a1a.
+Merged into master as 4e827fc38a620881faa4a709383e11c28c2e70af.
