@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 5.7.1 -> 5.8.0
-Date: Mon, 10 Nov 2025 21:45:50 +0000
-Message-ID: <460213.r3445275662@nixpkgs.nixlore.dev>
-In-Reply-To: <460213@nixpkgs.nixlore.dev>
-References: <460213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.25 -> 0.0.1-alpha.26
+Date: Mon, 10 Nov 2025 21:46:11 +0000
+Message-ID: <460472.c3514014632@nixpkgs.nixlore.dev>
+In-Reply-To: <460472@nixpkgs.nixlore.dev>
+References: <460472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460213#pullrequestreview-3445275662
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460472#issuecomment-3514014632
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460472`
+Commit: `3a661a262fe0081031fbb7b4fef2d726dcb39cc3`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
