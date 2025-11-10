@@ -1,30 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pretix: unpin django-compressor
-Date: Mon, 10 Nov 2025 16:47:08 +0000
-Message-ID: <460400.patch.8cfaccec273d@nixpkgs.nixlore.dev>
-In-Reply-To: <460400@nixpkgs.nixlore.dev>
-References: <460400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysmartthings: 3.3.1 -> 3.3.2
+Date: Mon, 10 Nov 2025 16:47:27 +0000
+Message-ID: <460378.merged.1762793247@nixpkgs.nixlore.dev>
+In-Reply-To: <460378@nixpkgs.nixlore.dev>
+References: <460378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460400/commits/8cfaccec273d450cc92598eb92e71350b6cbaed7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460378
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/pretix/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 715167c9f029..73ff0002ac9a 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -85,6 +85,7 @@ python.pkgs.buildPythonApplication rec {
-     "celery"
-     "css-inline"
-     "django-bootstrap3"
-+    "django-compressor"
-     "django-formset-js-improved"
-     "django-i18nfield"
-     "django-localflavor"
+Merged into master as 1216d167bccb4ae6285e3fc3a4b141cceab4bb20.
