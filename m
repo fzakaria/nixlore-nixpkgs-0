@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.locust-cloud: 1.27.9 -> 1.28.1
-Date: Mon, 10 Nov 2025 13:49:48 +0000
-Message-ID: <460285.merged.1762782588@nixpkgs.nixlore.dev>
-In-Reply-To: <460285@nixpkgs.nixlore.dev>
-References: <460285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pricehist: 1.4.7 -> 1.4.14
+Date: Mon, 10 Nov 2025 13:51:10 +0000
+Message-ID: <460179.c3511772814@nixpkgs.nixlore.dev>
+In-Reply-To: <460179@nixpkgs.nixlore.dev>
+References: <460179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460285
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460179#issuecomment-3511772814
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a429df1017a2d32d58cf25d518a2d213c144af8.
+please continue yours, I am closing mine because I am stepping down as maintainer.
