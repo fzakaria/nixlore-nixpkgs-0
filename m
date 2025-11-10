@@ -1,28 +1,33 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fish: 4.1.2 -> 4.2.0
-Date: Mon, 10 Nov 2025 19:07:43 +0000
-Message-ID: <460330.c3513471731@nixpkgs.nixlore.dev>
-In-Reply-To: <460330@nixpkgs.nixlore.dev>
-References: <460330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-{single,multi}-disk-zfs-image: fix references to kernel modules
+Date: Mon, 10 Nov 2025 19:07:49 +0000
+Message-ID: <460070.rc2511659551@nixpkgs.nixlore.dev>
+In-Reply-To: <460070.rc2510795036@nixpkgs.nixlore.dev>
+References: <460070@nixpkgs.nixlore.dev> <460070.rc2510795036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460330#issuecomment-3513471731
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460070#discussion_r2511659551
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests are failing. If you run `nix-build -A fish.tests` you will likely see:
+> diff --git a/nixos/lib/make-multi-disk-zfs-image.nix b/nixos/lib/make-multi-disk-zfs-image.nix
+> @@ -126,6 +126,7 @@ let
+>      with config.boot;
+>      [
+>        kernelPackages.kernel
+> +      (lib.getOutput "modules" kernelPackages.kernel)
+>        kernelPackages.${pkgs.zfs.kernelModuleAttribute}
+
+> Do we actually need kernelPackages.kernel still? Does it have any modules that are relevant to this?
+
+Yes:
+
 ```
-vm-test-run-fish-x86_64-linux> machine: output:
-vm-test-run-fish-x86_64-linux> !!! Traceback (most recent call last):
-vm-test-run-fish-x86_64-linux> !!!   File "<string>", line 4, in <module>
-vm-test-run-fish-x86_64-linux> !!!     machine.succeed(
-vm-test-run-fish-x86_64-linux> !!!
-vm-test-run-fish-x86_64-linux> !!! RequestedAssertionFailed: command `fish -ic 'echo $fish_complete_path' | grep -q '/share/fish/completions /etc/fish/generated_completions /root/.cache/fish/generated_completions$'` failed (exit code 1)
-vm-test-run-fish-x86_64-linux> cleanup
-vm-test-run-fish-x86_64-linux> kill machine (pid 9)
-vm-test-run-fish-x86_64-linux> qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/cfapjd2rvqrpry4grb0kljnp8bvnvfxz-python3-3.13.8/bin/python3.13)
-vm-test-run-fish-x86_64-linux> kill vlan (pid 7)
-vm-test-run-fish-x86_64-linux> (finished: cleanup, in 0.00 seconds)
+nixos-disk-image> qemu: could not open kernel file '/nix/store/9ddshcwb4cv917kjdjp1fc6qynp62iap-kernel-modules/bzImage': No such file or directory
 ```
+
+> Also, do we now need to fetch the modules output of kernelPackages.${pkgs.zfs.kernelModuleAttribute} as well?
+
+No. This is not the kernel package, but the derivation containing the zfs module (i.e. in any way it should always be the default output I'd argue)
