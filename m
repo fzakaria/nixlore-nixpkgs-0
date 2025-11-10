@@ -1,15 +1,17 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] boost: 1.87 -> 1.89; modernize
-Date: Mon, 10 Nov 2025 11:41:00 +0000
-Message-ID: <460301.closed.1762774860@nixpkgs.nixlore.dev>
-In-Reply-To: <460301@nixpkgs.nixlore.dev>
-References: <460301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: Allow building without windowing protocols
+Date: Mon, 10 Nov 2025 11:41:53 +0000
+Message-ID: <460307.r3442732244@nixpkgs.nixlore.dev>
+In-Reply-To: <460307@nixpkgs.nixlore.dev>
+References: <460307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460301
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460307#pullrequestreview-3442732244
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
