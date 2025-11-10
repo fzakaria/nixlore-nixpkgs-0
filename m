@@ -1,12 +1,12 @@
 From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Partially fix cross compilation for Zig
-Date: Mon, 10 Nov 2025 06:22:48 +0000
-Message-ID: <438621.rc2508900774@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 06:27:12 +0000
+Message-ID: <438621.rc2508908897@nixpkgs.nixlore.dev>
 In-Reply-To: <438621.rc2508835235@nixpkgs.nixlore.dev>
 References: <438621@nixpkgs.nixlore.dev> <438621.rc2508835235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438621#discussion_r2508900774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438621#discussion_r2508908897
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          in
 > +          args.zigTarget or "${cpu}-${os}-${abi}";
 
-Honestly I have no clue
+Added to TODO list in PR description. Not that I know what to do about it.
