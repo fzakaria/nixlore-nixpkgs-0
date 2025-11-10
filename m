@@ -1,74 +1,130 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.timed-threads: init at 2.0.0
-Date: Mon, 10 Nov 2025 20:51:17 +0000
-Message-ID: <460470.patch.ed62a3546d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mathics3: init at 10.0.1
+Date: Mon, 10 Nov 2025 20:51:18 +0000
+Message-ID: <460470.patch.4a2e3e39b0a4@nixpkgs.nixlore.dev>
 In-Reply-To: <460470@nixpkgs.nixlore.dev>
 References: <460470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460470/commits/ed62a3546d44d1112aacdfae58883c550ee6fcb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460470/commits/4a2e3e39b0a4faa3bc49a1acb69af51998e6acbb
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/timed-threads/default.nix  | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/timed-threads/default.nix
+ pkgs/by-name/ma/mathics3/package.nix | 105 +++++++++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mathics3/package.nix
 
-diff --git a/pkgs/development/python-modules/timed-threads/default.nix b/pkgs/development/python-modules/timed-threads/default.nix
+diff --git a/pkgs/by-name/ma/mathics3/package.nix b/pkgs/by-name/ma/mathics3/package.nix
 new file mode 100644
-index 000000000000..c3dd58b3528f
+index 000000000000..7250dca1bfe5
 --- /dev/null
-+++ b/pkgs/development/python-modules/timed-threads/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/ma/mathics3/package.nix
+@@ -0,0 +1,105 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "timed-threads";
-+  version = "2.0.0";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "mathics3";
++  version = "10.0.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "Mathics3";
-+    repo = "python-timed-threads";
++    repo = "mathics-core";
 +    tag = finalAttrs.version;
-+    hash = "sha256-1xWGN0p3g1ozWktSo995x7lcKHYIh4PWiXeE1wCtVBg=";
++    hash = "sha256-SRX4aDCGmFHi5wmzuQGWQtSzlcc0f1SVFg8UEIOp9PE=";
 +  };
 +
-+  build-system = [ setuptools ];
++  # Tagged sources carry a development version
++  postPatch = ''
++    substituteInPlace mathics/version.py \
++      --replace-fail '"${finalAttrs.version}dev0"' '"${finalAttrs.version}"'
++  '';
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  # Tagged sources lack the generated tables
++  preBuild = ''
++    bash admin-tools/make-JSON-tables.sh
++  '';
 +
-+  pythonImportsCheck = [ "timed_threads" ];
++  build-system = with python3Packages; [
++    cython
++    mathics3-scanner
++    packaging
++    setuptools
++  ];
++
++  dependencies = with python3Packages; [
++    mathics3-scanner
++    mpmath
++    numpy
++    packaging
++    palettable
++    pillow
++    pint
++    pympler
++    python-dateutil
++    requests
++    scipy
++    setuptools
++    sympy
++    timed-threads
++  ];
++
++  optional-dependencies = with python3Packages; {
++    cython = [ cython ];
++
++    full = [
++      ipywidgets
++      llvmlite
++      lxml
++      psutil
++      pyocr
++      scikit-image
++      unidecode
++      wordcloud
++    ];
++  };
++
++  pythonImportsCheck = [ "mathics" ];
++
++  nativeCheckInputs = [
++    writableTmpDirAsHomeHook
++  ]
++  ++ (with python3Packages; [
++    pexpect
++    pytestCheckHook
++  ]);
++
++  preCheck = ''
++    # Upstream runs its test suite with ASCII output
++    export MATHICS_CHARACTER_ENCODING=ASCII
++    export PATH=$out/bin:$PATH
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  # Mathics creates its config directory under HOME on startup
++  versionCheckKeepEnvironment = [ "HOME" ];
 +
 +  meta = {
-+    description = "Timeout control for Python threads and code blocks";
-+    homepage = "https://github.com/Mathics3/python-timed-threads";
-+    changelog = "https://github.com/Mathics3/python-timed-threads/blob/${finalAttrs.src.tag}/CHANGES.rst";
-+    license = lib.licenses.mit;
++    description = "General-purpose computer algebra system (CAS)";
++    longDescription = ''
++      Mathics3 is a free general-purpose computer algebra system
++      featuring Mathematica®-compatible syntax and functions.
++    '';
++    homepage = "https://mathics.org";
++    changelog = "https://github.com/Mathics3/mathics-core/blob/${finalAttrs.src.tag}/CHANGES.rst";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "mathics";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a4f3916addb0..14e9a1f9cc9a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20795,6 +20795,8 @@ self: super: with self; {
- 
-   timecop = callPackage ../development/python-modules/timecop { };
- 
-+  timed-threads = callPackage ../development/python-modules/timed-threads { };
-+
-   timelength = callPackage ../development/python-modules/timelength { };
- 
-   timelib = callPackage ../development/python-modules/timelib { };
