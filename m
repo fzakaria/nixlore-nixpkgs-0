@@ -1,17 +1,15 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] lunatask: 2.1.13 -> 2.1.15
-Date: Mon, 10 Nov 2025 23:10:42 +0000
-Message-ID: <460460.r3445563621@nixpkgs.nixlore.dev>
-In-Reply-To: <460460@nixpkgs.nixlore.dev>
-References: <460460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: 1.9.3-unstable-2025-11-01 -> 1.9.3-unstable-2025-11-05
+Date: Mon, 10 Nov 2025 23:11:48 +0000
+Message-ID: <460249.merged.1762816308@nixpkgs.nixlore.dev>
+In-Reply-To: <460249@nixpkgs.nixlore.dev>
+References: <460249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460460#pullrequestreview-3445563621
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460249
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
+Merged into master as bf099a49c3e69a8e0afe5661e7ea6f8c3c7e8845.
