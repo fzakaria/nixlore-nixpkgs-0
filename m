@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron-{source,bin,chromedriver}: updates
-Date: Mon, 10 Nov 2025 10:19:21 +0000
-Message-ID: <459455.c3510670317@nixpkgs.nixlore.dev>
-In-Reply-To: <459455@nixpkgs.nixlore.dev>
-References: <459455@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.crowdsec: Cannot enable local api
+Date: Mon, 10 Nov 2025 10:54:27 +0000
+Message-ID: <459224.c3510842892@nixpkgs.nixlore.dev>
+In-Reply-To: <459224@nixpkgs.nixlore.dev>
+References: <459224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459455#issuecomment-3510670317
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459224#issuecomment-3510842892
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`37.9.0` has been released https://github.com/electron/electron/releases/tag/v37.9.0
+> if [ ! ${lib.getExe pkgs.gnugrep} -q password "${cfg.settings.capi.credentialsFile}" ]; then
+
+ooof yes, thank you for the catch!
