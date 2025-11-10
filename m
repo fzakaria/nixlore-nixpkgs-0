@@ -1,53 +1,53 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] systemrdl-compiler: init at 1.32.1
-Date: Mon, 10 Nov 2025 20:01:06 +0000
-Message-ID: <460459.patch.7c0de1840115@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] peakrdl: init at 1.5.0
+Date: Mon, 10 Nov 2025 20:01:07 +0000
+Message-ID: <460459.patch.3820520ea9b6@nixpkgs.nixlore.dev>
 In-Reply-To: <460459@nixpkgs.nixlore.dev>
 References: <460459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460459/commits/7c0de184011562939b883ea37d0e1a0c29261003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460459/commits/3820520ea9b69fffe90c5676886d763e33df6c5d
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../systemrdl-compiler/default.nix            | 45 +++++++++++++++++++
+ .../python-modules/peakrdl/default.nix        | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/systemrdl-compiler/default.nix
+ create mode 100644 pkgs/development/python-modules/peakrdl/default.nix
 
-diff --git a/pkgs/development/python-modules/systemrdl-compiler/default.nix b/pkgs/development/python-modules/systemrdl-compiler/default.nix
+diff --git a/pkgs/development/python-modules/peakrdl/default.nix b/pkgs/development/python-modules/peakrdl/default.nix
 new file mode 100644
-index 000000000000..70430c4777b2
+index 000000000000..afa16f433a2b
 --- /dev/null
-+++ b/pkgs/development/python-modules/systemrdl-compiler/default.nix
++++ b/pkgs/development/python-modules/peakrdl/default.nix
 @@ -0,0 +1,45 @@
 +{
-+  antlr4-python3-runtime,
 +  buildPythonPackage,
-+  colorama,
 +  fetchFromGitHub,
 +  gitUpdater,
 +  lib,
-+  markdown,
 +  setuptools,
 +  setuptools-scm,
++  systemrdl-compiler,
++  typing-extensions,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "systemrdl-compiler";
-+  version = "1.32.1";
++  pname = "peakrdl";
++  version = "1.5.0";
 +
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "SystemRDL";
-+    repo = "systemrdl-compiler";
++    repo = "PeakRDL";
 +    tag = "v${version}";
-+    hash = "sha256-BTONBzNE9GfBeallS6P4E1ukPs2EzFa31/SpxEjXmKw=";
++    hash = "sha256-SqLhOzx0gUVG8k4ikNbx8p1vO/ZqTQ/KAtidRWM2SZI=";
 +  };
++  sourceRoot = "${src.name}/peakrdl-cli";
 +
 +  build-system = [
 +    setuptools
@@ -55,30 +55,30 @@ index 000000000000..70430c4777b2
 +  ];
 +
 +  dependencies = [
-+    antlr4-python3-runtime
-+    colorama
-+    markdown
++    systemrdl-compiler
++    typing-extensions
 +  ];
 +
 +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 +
 +  meta = {
-+    description = "SystemRDL 2.0 language compiler front-end";
-+    homepage = "https://systemrdl-compiler.readthedocs.io/en/stable/";
-+    license = lib.licenses.mit;
++    description = "Control and status register code generator toolchain";
++    homepage = "https://peakrdl.readthedocs.io/";
++    license = lib.licenses.lgpl3;
 +    maintainers = [ lib.maintainers.jmbaur ];
++    mainProgram = "peakrdl";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc2b67eca4f2..2432cdf4084a 100644
+index 2432cdf4084a..59ff4ad063f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18341,6 +18341,8 @@ self: super: with self; {
+@@ -11870,6 +11870,8 @@ self: super: with self; {
  
-   systemdunitparser = callPackage ../development/python-modules/systemdunitparser { };
+   peacasso = callPackage ../development/python-modules/peacasso { };
  
-+  systemrdl-compiler = callPackage ../development/python-modules/systemrdl-compiler { };
++  peakrdl = callPackage ../development/python-modules/peakrdl { };
 +
-   sysv-ipc = callPackage ../development/python-modules/sysv-ipc { };
+   peakutils = callPackage ../development/python-modules/peakutils { };
  
-   t61codec = callPackage ../development/python-modules/t61codec { };
+   peaqevcore = callPackage ../development/python-modules/peaqevcore { };
