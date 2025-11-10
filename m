@@ -1,15 +1,23 @@
-From: "lordkekz" <lordkekz@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/syncthing: add api key option and fix `override{Folder,Device}s` handling
-Date: Mon, 10 Nov 2025 11:43:39 +0000
-Message-ID: <441818.c3511103871@nixpkgs.nixlore.dev>
-In-Reply-To: <441818@nixpkgs.nixlore.dev>
-References: <441818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bash: replace `util-linux` with `util-linuxMinimal`
+Date: Mon, 10 Nov 2025 15:06:18 +0000
+Message-ID: <441781.rc2510925120@nixpkgs.nixlore.dev>
+In-Reply-To: <441781.rc2508355776@nixpkgs.nixlore.dev>
+References: <441781@nixpkgs.nixlore.dev> <441781.rc2508355776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441818#issuecomment-3511103871
-X-GitHub-Login: lordkekz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441781#discussion_r2510925120
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`apiKeyFile` is also added in https://github.com/NixOS/nixpkgs/pull/401900 but with a different implementation (using REST API instead of CLI option of syncthing service).
+> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+> @@ -49,7 +49,7 @@ lib.warnIf (withDocs != null)
+>      # bionic libc is super weird and has issues with fortify outside of its own libc, check this comment:
+>      # https://github.com/NixOS/nixpkgs/pull/192630#discussion_r978985593
+>      # or you can check libc/include/sys/cdefs.h in bionic source code
+> -    ++ lib.optional (stdenv.hostPlatform.libc == "bionic") "fortify";
+> +    ++ lib.optionals (stdenv.hostPlatform.libc == "bionic") [ "fortify" ];
+
+Sure, given those reasons and that I don't feel strongly about optional vs optionals I agree with the change
