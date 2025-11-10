@@ -1,15 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lue: init at 0.3.1
-Date: Mon, 10 Nov 2025 00:43:06 +0000
-Message-ID: <434726.r3440496545@nixpkgs.nixlore.dev>
-In-Reply-To: <434726@nixpkgs.nixlore.dev>
-References: <434726@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 00:43:24 +0000
+Message-ID: <434726.rc2508453749@nixpkgs.nixlore.dev>
+In-Reply-To: <434726.rc2508452874@nixpkgs.nixlore.dev>
+References: <434726@nixpkgs.nixlore.dev> <434726.rc2508452874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434726#pullrequestreview-3440496545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434726#discussion_r2508453749
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found this program actually quite buggy. It does not scroll up automatically, and when I scroll up, the reading sentence loses highlight. Might just be a bug.
+> diff --git a/pkgs/by-name/lu/lue/package.nix b/pkgs/by-name/lu/lue/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  optional-dependencies = with python3.pkgs; {
+> +    kokoro = [
+> +      huggingface-hub
+> +      kokoro
+> +      soundfile
+> +    ];
+> +  };
+> +
+
+Asking for ffprobe in path
