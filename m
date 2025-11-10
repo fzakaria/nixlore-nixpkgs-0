@@ -1,91 +1,55 @@
-From: "provokateurin" <kate@provokateurin.de>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: Add services.nextcloud.imaginary.enable option
-Date: Mon, 10 Nov 2025 10:21:33 +0000
-Message-ID: <460300.patch.7559f30accf3@nixpkgs.nixlore.dev>
-In-Reply-To: <460300@nixpkgs.nixlore.dev>
-References: <460300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.69.0 -> 3.70.0
+Date: Mon, 10 Nov 2025 10:21:49 +0000
+Message-ID: <460242.c3510683913@nixpkgs.nixlore.dev>
+In-Reply-To: <460242@nixpkgs.nixlore.dev>
+References: <460242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460300/commits/7559f30accf3fce2e02fe24fe1aad6f39f664823
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460242#issuecomment-3510683913
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nextcloud.nix | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
+## `nixpkgs-review` result for [#460242](https://github.com/NixOS/nixpkgs/pull/460242)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 67a756a4ea01..f88f09660165 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -956,6 +956,24 @@ in
-               Only has an effect in Nextcloud 23 and later.
-             '';
-           };
-+          enabledPreviewProviders = lib.mkOption {
-+            type = lib.types.listOf lib.types.str;
-+            default = [
-+              "OC\\Preview\\PNG"
-+              "OC\\Preview\\JPEG"
-+              "OC\\Preview\\GIF"
-+              "OC\\Preview\\BMP"
-+              "OC\\Preview\\XBitmap"
-+              "OC\\Preview\\Krita"
-+              "OC\\Preview\\WebP"
-+              "OC\\Preview\\MarkDown"
-+              "OC\\Preview\\TXT"
-+              "OC\\Preview\\OpenDocument"
-+            ];
-+            description = ''
-+              The preview providers that should be explicitly enabled.
-+            '';
-+          };
-         };
-       };
-       default = { };
-@@ -1025,6 +1043,8 @@ in
-         The value can be customized for `nextcloud-cron.service` using this option.
-       '';
-     };
-+
-+    imaginary.enable = lib.mkEnableOption "Imaginary";
-   };
- 
-   config = lib.mkIf cfg.enable (
-@@ -1461,6 +1481,20 @@ in
-                 port = 0;
-               };
-             })
-+            # https://docs.nextcloud.com/server/latest/admin_manual/installation/server_tuning.html#previews
-+            (lib.mkIf cfg.imaginary.enable {
-+              preview_imaginary_url = "http://${config.services.imaginary.address}:${toString config.services.imaginary.port}";
-+
-+              # Imaginary replaces a few of the built-in providers, so the default value has to be adjusted.
-+              enabledPreviewProviders = lib.mkDefault [
-+                "OC\\Preview\\Imaginary"
-+                "OC\\Preview\\ImaginaryPDF"
-+                "OC\\Preview\\Krita"
-+                "OC\\Preview\\MarkDown"
-+                "OC\\Preview\\TXT"
-+                "OC\\Preview\\OpenDocument"
-+              ];
-+            })
-           ];
-         };
- 
-@@ -1593,6 +1627,13 @@ in
-             ''}
-           '';
-         };
-+
-+        services.imaginary = lib.mkIf cfg.imaginary.enable {
-+          enable = true;
-+          # add -return-size flag recommend by Nextcloud
-+          # https://github.com/h2non/imaginary/pull/382
-+          settings.return-size = true;
-+        };
-       }
-     ]
-   );
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460242`
+Commit: [`f186ff8e50afab79930db090b40c78fa4f9a8f0f`](https://github.com/NixOS/nixpkgs/commit/f186ff8e50afab79930db090b40c78fa4f9a8f0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f186ff8e50afab79930db090b40c78fa4f9a8f0f..pull/460242/head))
+Merge: [`42e9ac81f8466d4970a9a533b65215e1cb9d125d`](https://github.com/NixOS/nixpkgs/commit/42e9ac81f8466d4970a9a533b65215e1cb9d125d)
+
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/19227791662
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
