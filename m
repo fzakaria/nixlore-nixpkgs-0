@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linger-users: default to null, be explicit about null = imperative
-Date: Mon, 10 Nov 2025 17:17:57 +0000
-Message-ID: <460311.r3444327633@nixpkgs.nixlore.dev>
-In-Reply-To: <460311@nixpkgs.nixlore.dev>
-References: <460311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: init at 0.19.5
+Date: Mon, 10 Nov 2025 17:18:48 +0000
+Message-ID: <460095.c3512983357@nixpkgs.nixlore.dev>
+In-Reply-To: <460095@nixpkgs.nixlore.dev>
+References: <460095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460311#pullrequestreview-3444327633
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460095#issuecomment-3512983357
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+@wolfgangwalther Hmmm, I'm not sure why it'd be trying to build for Postgres 18, as it's not in the feature list: https://github.com/paradedb/paradedb/blob/v0.19.5/pg_search/Cargo.toml#L12-L17.
