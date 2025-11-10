@@ -1,17 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.crowdsec: Cannot enable local api
-Date: Mon, 10 Nov 2025 10:54:27 +0000
-Message-ID: <459224.c3510842892@nixpkgs.nixlore.dev>
-In-Reply-To: <459224@nixpkgs.nixlore.dev>
-References: <459224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
+Date: Mon, 10 Nov 2025 10:57:24 +0000
+Message-ID: <459416.c3510859107@nixpkgs.nixlore.dev>
+In-Reply-To: <459416@nixpkgs.nixlore.dev>
+References: <459416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459224#issuecomment-3510842892
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#issuecomment-3510859107
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if [ ! ${lib.getExe pkgs.gnugrep} -q password "${cfg.settings.capi.credentialsFile}" ]; then
-
-ooof yes, thank you for the catch!
+Mirroring from matrix: my preliminary assessment is that keeping stub paths is rather desirable than undesirable, and that controlling the hook order (or commutativity & associativity & idempotence of hook execution) was the right approach
