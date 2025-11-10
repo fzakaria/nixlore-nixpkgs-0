@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] edmarketconnector: 5.13.1 -> 5.13.2 and add ToasterUwU as maintainer
-Date: Mon, 10 Nov 2025 12:43:49 +0000
-Message-ID: <460324.c3511412753@nixpkgs.nixlore.dev>
-In-Reply-To: <460324@nixpkgs.nixlore.dev>
-References: <460324@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-11-02_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 10 Nov 2025 12:45:10 +0000
+Message-ID: <460255.merged.1762778710@nixpkgs.nixlore.dev>
+In-Reply-To: <460255@nixpkgs.nixlore.dev>
+References: <460255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460324#issuecomment-3511412753
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460255
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that makes sense i guess, im not a maintainer on stable yet. @jiriks74 If you can, please do what i just did. I tested the program already and made it build on all platforms. Feel free to still test it of course, but you dont technically have to.
+Merged into master as 4094eaa19923899c987ab6c00a5f1dc9602020ee.
