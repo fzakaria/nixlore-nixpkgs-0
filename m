@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.8.2 to 31.8.3
-Date: Mon, 10 Nov 2025 12:25:01 +0000
-Message-ID: <460328.r3442961635@nixpkgs.nixlore.dev>
-In-Reply-To: <460328@nixpkgs.nixlore.dev>
-References: <460328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fish: 4.1.2 -> 4.2.0
+Date: Mon, 10 Nov 2025 12:25:39 +0000
+Message-ID: <460330.c3511314124@nixpkgs.nixlore.dev>
+In-Reply-To: <460330@nixpkgs.nixlore.dev>
+References: <460330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460328#pullrequestreview-3442961635
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460330#issuecomment-3511314124
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> This package has 5 listed maintainers, not sure why you request me for review.
 
-Currently have another PR in the pipeline that would conflict with this, easier to let the bot rebase this one later.
+github's default recommendation, I don't know why
