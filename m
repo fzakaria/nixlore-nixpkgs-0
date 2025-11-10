@@ -1,60 +1,68 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teleport_16: remove
-Date: Mon, 10 Nov 2025 15:34:37 +0000
-Message-ID: <460382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teleport_16: remove
+Date: Mon, 10 Nov 2025 15:34:38 +0000
+Message-ID: <460382.patch.cdfc3bf51e9c@nixpkgs.nixlore.dev>
+In-Reply-To: <460382@nixpkgs.nixlore.dev>
+References: <460382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460382/commits/cdfc3bf51e9c228a38c9cc87ac85b1a3d05369b8
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Teleport 16 is EOL (see https://goteleport.com/docs/upcoming-releases/).
-
-Teleport 16 did not receive a dependency update which fixes https://github.com/advisories/GHSA-pwhc-rpq9-4c8w.
-
-Teleport 17 will be supported until August 2026, Teleport 18 until August 2027.
-I suggest to drop Teleport 17 and all subsequent major versions before every xx.05 release, when upstream maintains the release cadence.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/teleport.nix                |  1 -
+ pkgs/by-name/te/teleport_16/package.nix | 17 -----------------
+ pkgs/top-level/aliases.nix              |  1 +
+ 3 files changed, 1 insertion(+), 18 deletions(-)
+ delete mode 100644 pkgs/by-name/te/teleport_16/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460382
-base-commit: aacc13494a26e64c354c67f727dda4dddf1c5024
+diff --git a/nixos/tests/teleport.nix b/nixos/tests/teleport.nix
+index 6b8acb332c43..e1dc146ce2da 100644
+--- a/nixos/tests/teleport.nix
++++ b/nixos/tests/teleport.nix
+@@ -9,7 +9,6 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
+ 
+ let
+   packages = with pkgs; {
+-    "16" = teleport_16;
+     "17" = teleport_17;
+     "18" = teleport_18;
+   };
+diff --git a/pkgs/by-name/te/teleport_16/package.nix b/pkgs/by-name/te/teleport_16/package.nix
+deleted file mode 100644
+index 2599a4488b81..000000000000
+--- a/pkgs/by-name/te/teleport_16/package.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{
+-  buildTeleport,
+-  buildGoModule,
+-  wasm-bindgen-cli_0_2_95,
+-  withRdpClient ? true,
+-  extPatches ? [ ],
+-}:
+-buildTeleport {
+-  version = "16.5.18";
+-  hash = "sha256-Dikw4y62V7S62K+8EqltXM4RRYPgE2Ad/kZrSS2TEDo=";
+-  vendorHash = "sha256-mcDybNt7Mr0HJW272Ulj1oWlfsH2kEp7rNyeonoIjf8=";
+-  pnpmHash = "sha256-Sn3rM6l6pADG7GHenlL3NC0oLc4GFZLTzqDHgzInLbk=";
+-  cargoHash = "sha256-04zykCcVTptEPGy35MIWG+tROKFzEepLBmn04mSbt7I=";
+-
+-  wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
+-  inherit buildGoModule withRdpClient extPatches;
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 930bcec70e97..7a11170c6824 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1496,6 +1496,7 @@ mapAliases {
+   teamspeak_client = throw "'teamspeak_client' has been renamed to/replaced by 'teamspeak3'"; # Converted to throw 2025-10-27
+   tegaki-zinnia-japanese = throw "'tegaki-zinnia-japanese' has been removed due to lack of maintenance"; # Added 2025-09-10
+   telepathy-haze = throw "'telepathy-haze' has been removed due to being unmaintained and broken since 2023"; # Added 2025-11-04
++  teleport_16 = throw "teleport 16 has been removed as it is EOL. Please upgrade to Teleport 17 or later"; # Added 2025-11-10
+   temporalite = throw "'temporalite' has been removed as it is obsolete and unmaintained, please use 'temporal-cli' instead (with `temporal server start-dev`)"; # Added 2025-06-26
+   temurin-bin-23 = throw "Temurin 23 has been removed as it has reached its end of life"; # Added 2025-11-04
+   temurin-bin-24 = throw "Temurin 24 has been removed as it has reached its end of life"; # Added 2025-10-04
