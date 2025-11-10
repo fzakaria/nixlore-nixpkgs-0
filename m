@@ -1,29 +1,19 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: attrTag usage helper
-Date: Mon, 10 Nov 2025 11:11:53 +0000
-Message-ID: <460322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: Allow building without windowing protocols
+Date: Mon, 10 Nov 2025 11:16:17 +0000
+Message-ID: <460307.r3442573993@nixpkgs.nixlore.dev>
+In-Reply-To: <460307@nixpkgs.nixlore.dev>
+References: <460307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460322
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460307#pullrequestreview-3442573993
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have the useful [`lib.types.attrTag`](https://nixos.org/manual/nixos/unstable/#sec-option-types-sums), which seems to cover the type checking part. But as for using those values, I have a hunch that some convenience could be easily added. Perhaps something like
+Approved.
 
-```nix
-{config, options, ...}: {
-  config.bar = config.foo {
-    a = v: v + 1;
-    b = v: v + 2;
-  };
-}
-```
+thank you!
 
-Perhaps this could be an improvement upon long `if then else` expressions. And also safer because it must be exhaustive. And perhaps a catch-all case yada yada.
-
-https://github.com/Thaigersprint/thaigersprint-2025/issues/2
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/460322
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
