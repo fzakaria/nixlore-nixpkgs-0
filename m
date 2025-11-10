@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockatrice: move to by-name, modernize
-Date: Mon, 10 Nov 2025 12:30:14 +0000
-Message-ID: <451096.closed.1762777814@nixpkgs.nixlore.dev>
-In-Reply-To: <451096@nixpkgs.nixlore.dev>
-References: <451096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-nextcloud-exporter: 0.8.0 -> 0.9.0
+Date: Mon, 10 Nov 2025 20:11:10 +0000
+Message-ID: <451528.r3444972551@nixpkgs.nixlore.dev>
+In-Reply-To: <451528@nixpkgs.nixlore.dev>
+References: <451528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451096
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451528#pullrequestreview-3444972551
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
