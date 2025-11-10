@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.helion: init at 0.2.1
-Date: Mon, 10 Nov 2025 23:36:09 +0000
-Message-ID: <460393.c3514353891@nixpkgs.nixlore.dev>
-In-Reply-To: <460393@nixpkgs.nixlore.dev>
-References: <460393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haruna: fix application launch failure
+Date: Mon, 10 Nov 2025 23:36:14 +0000
+Message-ID: <460495.c3514354079@nixpkgs.nixlore.dev>
+In-Reply-To: <460495@nixpkgs.nixlore.dev>
+References: <460495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460393#issuecomment-3514353891
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460495#issuecomment-3514354079
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,27 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 460393 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `95d89dee5094be2fdf734ef7fdbed0fe8ede79cb`
+Command: `nixpkgs-review pr 460495`
+Commit: `f9d36b181dc00ce614f7783f22a85794c4e61412`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- nixpkgs-manual
-- python312Packages.helion
-- python312Packages.helion.dist
-- python313Packages.helion
-- python313Packages.helion.dist
+- haruna
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- nixpkgs-manual
-- python312Packages.helion
-- python312Packages.helion.dist
-- python313Packages.helion
-- python313Packages.helion.dist
+- haruna
