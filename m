@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.whirlpool-sixth-sense: 1.0.2 -> 1.0.3
-Date: Mon, 10 Nov 2025 02:33:12 +0000
-Message-ID: <460228.patch.ccf9d4127e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.whirlpool-sixth-sense: modernize
+Date: Mon, 10 Nov 2025 02:33:13 +0000
+Message-ID: <460228.patch.8e852c1f297b@nixpkgs.nixlore.dev>
 In-Reply-To: <460228@nixpkgs.nixlore.dev>
 References: <460228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460228/commits/ccf9d4127e02506b972cc78fe7ecf89392e9cfab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460228/commits/8e852c1f297b41c58d32074d393ea23185221aa5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/whirlpool-sixth-sense/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/whirlpool-sixth-sense/default.nix        | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-index 41501959d4fa..bb2b1cf0041c 100644
+index bb2b1cf0041c..d71e045a5470 100644
 --- a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
 +++ b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "whirlpool-sixth-sense";
--  version = "1.0.2";
-+  version = "1.0.3";
+@@ -9,7 +9,6 @@
+   pytest-asyncio,
+   pytest-mock,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+   websockets,
+ }:
+@@ -19,8 +18,6 @@ buildPythonPackage rec {
+   version = "1.0.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.11";
+-
+   src = fetchFromGitHub {
      owner = "abmantis";
      repo = "whirlpool-sixth-sense";
-     tag = version;
--    hash = "sha256-Xgz9SqH++pWZb7r1qxOrEEfC7I80qhrqcI0Zlduxlq4=";
-+    hash = "sha256-SXa5Ccnng1McWgSWy85xCEr7odtBSJtJhjZoC/JfI/A=";
+@@ -49,7 +46,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library for Whirlpool 6th Sense appliances";
+     homepage = "https://github.com/abmantis/whirlpool-sixth-sense/";
+-    license = with licenses; [ mit ];
++    changelog = "https://github.com/abmantis/whirlpool-sixth-sense/releases/tag/${src.tag}";
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   build-system = [ setuptools ];
+ }
