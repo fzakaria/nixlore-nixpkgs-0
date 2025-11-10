@@ -1,325 +1,276 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "KenMacD" <KenMacD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquidwar: migrate to by-name
-Date: Mon, 10 Nov 2025 19:00:43 +0000
-Message-ID: <460429.patch.050b8ae0cc93@nixpkgs.nixlore.dev>
-In-Reply-To: <460429@nixpkgs.nixlore.dev>
-References: <460429@nixpkgs.nixlore.dev>
+Subject: google-cloud-sdk: components system rename warning
+Date: Mon, 10 Nov 2025 19:00:53 +0000
+Message-ID: <460430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460429/commits/050b8ae0cc930913aef83288b847d3cdae3dd1a3
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460430
+X-GitHub-Login: KenMacD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liquidwar/package.nix  | 93 ++++++++++++++++++++++++++
- pkgs/by-name/li/liquidwar5/package.nix | 36 ++++++++++
- pkgs/games/liquidwar/5.nix             | 36 ----------
- pkgs/games/liquidwar/default.nix       | 93 --------------------------
- pkgs/top-level/all-packages.nix        |  6 --
- 5 files changed, 129 insertions(+), 135 deletions(-)
- create mode 100644 pkgs/by-name/li/liquidwar/package.nix
- create mode 100644 pkgs/by-name/li/liquidwar5/package.nix
- delete mode 100644 pkgs/games/liquidwar/5.nix
- delete mode 100644 pkgs/games/liquidwar/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/liquidwar/package.nix b/pkgs/by-name/li/liquidwar/package.nix
-new file mode 100644
-index 000000000000..05f7349bf995
---- /dev/null
-+++ b/pkgs/by-name/li/liquidwar/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  xorgproto,
-+  libX11,
-+  libXrender,
-+  gmp,
-+  libjpeg,
-+  libpng,
-+  expat,
-+  gettext,
-+  perl,
-+  guile_2_0,
-+  SDL,
-+  SDL_image,
-+  SDL_mixer,
-+  SDL_ttf,
-+  curl,
-+  sqlite,
-+  libtool,
-+  readline,
-+  libogg,
-+  libvorbis,
-+  libcaca,
-+  csound,
-+  cunit,
-+  pkg-config,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "liquidwar6";
-+  version = "0.6.3902";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/liquidwar6/${pname}-${version}.tar.gz";
-+    sha256 = "1976nnl83d8wspjhb5d5ivdvdxgb8lp34wp54jal60z4zad581fn";
-+  };
-+
-+  buildInputs = [
-+    xorgproto
-+    libX11
-+    gmp
-+    guile_2_0
-+    libjpeg
-+    libpng
-+    expat
-+    gettext
-+    perl
-+    SDL
-+    SDL_image
-+    SDL_mixer
-+    SDL_ttf
-+    curl
-+    sqlite
-+    libogg
-+    libvorbis
-+    csound
-+    libXrender
-+    libcaca
-+    cunit
-+    libtool
-+    readline
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  hardeningDisable = [ "format" ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
-+      # Needed with GCC 12 but problematic with some old GCCs
-+      "-Wno-error=address"
-+      "-Wno-error=use-after-free"
-+    ]
-+    ++ [
-+      "-Wno-error=deprecated-declarations"
-+      # Avoid GL_GLEXT_VERSION double definition
-+      " -DNO_SDL_GLEXT"
-+    ]
-+  );
-+
-+  # To avoid problems finding SDL_types.h.
-+  configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
-+
-+  meta = {
-+    description = "Quick tactics game";
-+    homepage = "https://www.gnu.org/software/liquidwar6/";
-+    maintainers = [ lib.maintainers.raskin ];
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/by-name/li/liquidwar5/package.nix b/pkgs/by-name/li/liquidwar5/package.nix
-new file mode 100644
-index 000000000000..a39d316d767a
---- /dev/null
-+++ b/pkgs/by-name/li/liquidwar5/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  allegro,
-+}:
-+stdenv.mkDerivation rec {
-+  version = "5.6.6";
-+  pname = "liquidwar5";
-+  src = fetchurl {
-+    url = "http://www.ufoot.org/download/liquidwar/v5/${version}/liquidwar-${version}.tar.gz";
-+    sha256 = "sha256-JF2AZuzDiCm9EQ8AiQ6230TgmMgML7yJpG80BFqsQ/c=";
-+  };
-+
-+  buildInputs = [ allegro ];
-+
-+  configureFlags = lib.optional stdenv.hostPlatform.isx86_64 "--disable-asm";
-+
-+  hardeningDisable = [ "format" ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    # Workaround build failure on -fno-common toolchains like upstream
-+    # gcc-10. Otherwise build fails as:
-+    #   ld: random.o:(.bss+0x0): multiple definition of `LW_RANDOM_ON'; game.o:(.bss+0x4): first defined here
-+    "-fcommon"
-+
-+    "-lm"
-+  ];
-+
-+  meta = {
-+    description = "Classic version of a quick tactics game LiquidWar";
-+    maintainers = [ lib.maintainers.raskin ];
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/games/liquidwar/5.nix b/pkgs/games/liquidwar/5.nix
-deleted file mode 100644
-index a39d316d767a..000000000000
---- a/pkgs/games/liquidwar/5.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  allegro,
--}:
--stdenv.mkDerivation rec {
--  version = "5.6.6";
--  pname = "liquidwar5";
--  src = fetchurl {
--    url = "http://www.ufoot.org/download/liquidwar/v5/${version}/liquidwar-${version}.tar.gz";
--    sha256 = "sha256-JF2AZuzDiCm9EQ8AiQ6230TgmMgML7yJpG80BFqsQ/c=";
--  };
--
--  buildInputs = [ allegro ];
--
--  configureFlags = lib.optional stdenv.hostPlatform.isx86_64 "--disable-asm";
--
--  hardeningDisable = [ "format" ];
--
--  env.NIX_CFLAGS_COMPILE = toString [
--    # Workaround build failure on -fno-common toolchains like upstream
--    # gcc-10. Otherwise build fails as:
--    #   ld: random.o:(.bss+0x0): multiple definition of `LW_RANDOM_ON'; game.o:(.bss+0x4): first defined here
--    "-fcommon"
--
--    "-lm"
--  ];
--
--  meta = {
--    description = "Classic version of a quick tactics game LiquidWar";
--    maintainers = [ lib.maintainers.raskin ];
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/games/liquidwar/default.nix b/pkgs/games/liquidwar/default.nix
-deleted file mode 100644
-index 0ac6905c9f34..000000000000
---- a/pkgs/games/liquidwar/default.nix
-+++ /dev/null
-@@ -1,93 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  xorgproto,
--  libX11,
--  libXrender,
--  gmp,
--  libjpeg,
--  libpng,
--  expat,
--  gettext,
--  perl,
--  guile,
--  SDL,
--  SDL_image,
--  SDL_mixer,
--  SDL_ttf,
--  curl,
--  sqlite,
--  libtool,
--  readline,
--  libogg,
--  libvorbis,
--  libcaca,
--  csound,
--  cunit,
--  pkg-config,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "liquidwar6";
--  version = "0.6.3902";
--
--  src = fetchurl {
--    url = "mirror://gnu/liquidwar6/${pname}-${version}.tar.gz";
--    sha256 = "1976nnl83d8wspjhb5d5ivdvdxgb8lp34wp54jal60z4zad581fn";
--  };
--
--  buildInputs = [
--    xorgproto
--    libX11
--    gmp
--    guile
--    libjpeg
--    libpng
--    expat
--    gettext
--    perl
--    SDL
--    SDL_image
--    SDL_mixer
--    SDL_ttf
--    curl
--    sqlite
--    libogg
--    libvorbis
--    csound
--    libXrender
--    libcaca
--    cunit
--    libtool
--    readline
--  ];
--
--  nativeBuildInputs = [ pkg-config ];
--
--  hardeningDisable = [ "format" ];
--
--  env.NIX_CFLAGS_COMPILE = toString (
--    lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
--      # Needed with GCC 12 but problematic with some old GCCs
--      "-Wno-error=address"
--      "-Wno-error=use-after-free"
--    ]
--    ++ [
--      "-Wno-error=deprecated-declarations"
--      # Avoid GL_GLEXT_VERSION double definition
--      " -DNO_SDL_GLEXT"
--    ]
--  );
--
--  # To avoid problems finding SDL_types.h.
--  configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
--
--  meta = {
--    description = "Quick tactics game";
--    homepage = "https://www.gnu.org/software/liquidwar6/";
--    maintainers = [ lib.maintainers.raskin ];
--    license = lib.licenses.gpl3Plus;
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e641a167e423..813a81211a8e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12682,12 +12682,6 @@ with pkgs;
-     pythonSupport = true;
-   };
- 
--  liquidwar = callPackage ../games/liquidwar {
--    guile = guile_2_0;
--  };
--
--  liquidwar5 = callPackage ../games/liquidwar/5.nix { };
--
-   mindustry-wayland = callPackage ../by-name/mi/mindustry/package.nix {
-     enableWayland = true;
-   };
+- Unstable (25.11)
+
+### Describe the bug
+
+When add components the following warning is produced:
+```
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+```
+Looks like it's related [to this line](https://github.com/NixOS/nixpkgs/blob/25a9ff6075a050210f8fc276a67d21399c90a797/pkgs/by-name/go/google-cloud-sdk/components.nix#L128):
+```nix
+ filterForSystem = builtins.filter (drv: builtins.elem system drv.meta.platforms);
+```
+Partial trace
+```
+building the system configuration...
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+error:
+<trim>
+       … while evaluating derivation 'google-cloud-sdk-537.0.0'
+         whose name attribute is located at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/stdenv/generic/make-derivation.nix:544:13
+
+       … while evaluating attribute 'paths' of derivation 'google-cloud-sdk-537.0.0'
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/build-support/trivial-builders/default.nix:619:11:
+          618|           inherit preferLocalBuild allowSubstitutes;
+          619|           paths = mapPaths (path: "${path}${stripPrefix}") paths;
+             |           ^
+          620|           passAsFile = [ "paths" ];
+
+       … from call site
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/build-support/trivial-builders/default.nix:619:19:
+          618|           inherit preferLocalBuild allowSubstitutes;
+          619|           paths = mapPaths (path: "${path}${stripPrefix}") paths;
+             |                   ^
+          620|           passAsFile = [ "paths" ];
+
+       … while calling 'mapPaths'
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/build-support/trivial-builders/default.nix:599:12:
+          598|       mapPaths =
+          599|         f: paths:
+             |            ^
+          600|         map (
+
+       … while calling the 'map' builtin
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/build-support/trivial-builders/default.nix:600:9:
+          599|         f: paths:
+          600|         map (
+             |         ^
+          601|           path:
+
+       … while calling the 'filter' builtin
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/withExtraComponents.nix:42:6:
+           41|   ]
+           42|   ++ filterPreInstalled (findDepsRecursive (defaultComponents ++ comps_));
+             |      ^
+           43|
+
+       … from call site
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/withExtraComponents.nix:42:26:
+           41|   ]
+           42|   ++ filterPreInstalled (findDepsRecursive (defaultComponents ++ comps_));
+             |                          ^
+           43|
+
+       … while calling 'converge'
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/lib/fixed-points.nix:147:8:
+          146|   converge =
+          147|     f: x:
+             |        ^
+          148|     let
+
+       … while evaluating a branch condition
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/lib/fixed-points.nix:151:5:
+          150|     in
+          151|     if x' == x then x else converge f x';
+             |     ^
+          152|
+
+       … from call site
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/lib/fixed-points.nix:149:12:
+          148|     let
+          149|       x' = f x;
+             |            ^
+          150|     in
+
+       … while calling anonymous lambda
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/withExtraComponents.nix:30:5:
+           29|   findDepsRecursive = lib.converge (
+           30|     drvs: lib.unique (drvs ++ (builtins.concatMap (drv: drv.dependencies) drvs))
+             |     ^
+           31|   );
+
+       … while calling the 'foldl'' builtin
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/withExtraComponents.nix:30:11:
+           29|   findDepsRecursive = lib.converge (
+           30|     drvs: lib.unique (drvs ++ (builtins.concatMap (drv: drv.dependencies) drvs))
+             |           ^
+           31|   );
+
+       … while calling the 'concatMap' builtin
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/withExtraComponents.nix:30:32:
+           29|   findDepsRecursive = lib.converge (
+           30|     drvs: lib.unique (drvs ++ (builtins.concatMap (drv: drv.dependencies) drvs))
+             |                                ^
+           31|   );
+
+       … while calling anonymous lambda
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/withExtraComponents.nix:30:52:
+           29|   findDepsRecursive = lib.converge (
+           30|     drvs: lib.unique (drvs ++ (builtins.concatMap (drv: drv.dependencies) drvs))
+             |                                                    ^
+           31|   );
+
+       … while evaluating the attribute 'dependencies'
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/components.nix:183:9:
+          182|       passthru = {
+          183|         dependencies = filterForSystem dependencies;
+             |         ^
+          184|       };
+
+       … while calling the 'filter' builtin
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/components.nix:183:24:
+          182|       passthru = {
+          183|         dependencies = filterForSystem dependencies;
+             |                        ^
+          184|       };
+
+       … while calling anonymous lambda
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/components.nix:128:38:
+          127|   # Filter out dependencies not supported by current system
+          128|   filterForSystem = builtins.filter (drv: builtins.elem system drv.meta.platforms);
+             |                                      ^
+          129|
+
+       … while calling the 'elem' builtin
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/by-name/go/google-cloud-sdk/components.nix:128:43:
+          127|   # Filter out dependencies not supported by current system
+          128|   filterForSystem = builtins.filter (drv: builtins.elem system drv.meta.platforms);
+             |                                           ^
+          129|
+
+       … while calling anonymous lambda
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/top-level/aliases.nix:219:31:
+          218|   mapAliases =
+          219|     aliases: lib.mapAttrs (n: alias: removeRecurseForDerivations (checkInPkgs n alias)) aliases;
+             |                               ^
+          220|
+
+       … from call site
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/top-level/aliases.nix:219:38:
+          218|   mapAliases =
+          219|     aliases: lib.mapAttrs (n: alias: removeRecurseForDerivations (checkInPkgs n alias)) aliases;
+             |                                      ^
+          220|
+
+       … while calling 'removeRecurseForDerivations'
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/top-level/aliases.nix:26:5:
+           25|   removeRecurseForDerivations =
+           26|     alias:
+             |     ^
+           27|     if alias.recurseForDerivations or false then
+
+       … while evaluating a branch condition
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/top-level/aliases.nix:27:5:
+           26|     alias:
+           27|     if alias.recurseForDerivations or false then
+             |     ^
+           28|       lib.removeAttrs alias [ "recurseForDerivations" ]
+
+       … from call site
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/top-level/aliases.nix:219:67:
+          218|   mapAliases =
+          219|     aliases: lib.mapAttrs (n: alias: removeRecurseForDerivations (checkInPkgs n alias)) aliases;
+             |                                                                   ^
+          220|
+
+       … while calling 'checkInPkgs'
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/top-level/aliases.nix:215:8:
+          214|   checkInPkgs =
+          215|     n: alias:
+             |        ^
+          216|     if builtins.hasAttr n super then abort "Alias ${n} is still in all-packages.nix" else alias;
+
+       … from call site
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/top-level/aliases.nix:1463:12:
+         1462|   syndicate_utils = throw "'syndicate_utils' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
+         1463|   system = warnAlias "'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'" stdenv.hostPlatform.system; # Converted to warning 2025-10-28
+             |            ^
+         1464|   t1lib = throw "'t1lib' has been removed as it was broken and unmaintained upstream."; # Added 2025-06-11
+
+       … while calling 'warnAlias'
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/top-level/aliases.nix:224:10:
+          223|   warnAlias =
+          224|     msg: v:
+             |          ^
+          225|     if lib.isDerivation v then
+
+       … while calling the 'warn' builtin
+         at «github:NixOS/nixpkgs/b6a8526db03f735b89dd5ff348f53f752e7ddc8e?narHash=sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV%2B3DSADBX7/9YQ%3D»/pkgs/top-level/aliases.nix:241:7:
+          240|       # not common.
+          241|       lib.warn msg v;
+             |       ^
+          242| in
+
+       error: aborting to reveal stack trace of warning, as abort-on-warn is set
+Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths 'path:/home/kenny/src/nixos#nixosConfigurations."ke".config.system.build.toplevel' --option abort-on-warn true --show-trace --no-link' returned non-zero exit status 1.
+```
+### Steps to reproduce
+
+Add something like the following to a configuration:
+```nix
+    (google-cloud-sdk.withExtraComponents (
+      with pkgs.google-cloud-sdk.components; [
+        config-connector
+      ]
+    ))
+```
+### Expected behaviour
+
+Should not show a warning
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.7, NixOS, 25.11 (Xantusia), 25.11.20251108.b6a8526`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.32.3`
+ - nixpkgs: `/nix/store/js3h59i67va69xbf90pdvcabd0ddqkcg-source`
+```
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460430
