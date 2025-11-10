@@ -1,55 +1,91 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: Add services.nextcloud.imaginary.enable option
-Date: Mon, 10 Nov 2025 10:21:32 +0000
-Message-ID: <460300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: Add services.nextcloud.imaginary.enable option
+Date: Mon, 10 Nov 2025 10:21:33 +0000
+Message-ID: <460300.patch.7559f30accf3@nixpkgs.nixlore.dev>
+In-Reply-To: <460300@nixpkgs.nixlore.dev>
+References: <460300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460300/commits/7559f30accf3fce2e02fe24fe1aad6f39f664823
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it easier to use Imaginary through a single enable option.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460300
-base-commit: 9d99ad5576bfcde4137fa098f3ee1d25c7067306
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 67a756a4ea01..f88f09660165 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -956,6 +956,24 @@ in
+               Only has an effect in Nextcloud 23 and later.
+             '';
+           };
++          enabledPreviewProviders = lib.mkOption {
++            type = lib.types.listOf lib.types.str;
++            default = [
++              "OC\\Preview\\PNG"
++              "OC\\Preview\\JPEG"
++              "OC\\Preview\\GIF"
++              "OC\\Preview\\BMP"
++              "OC\\Preview\\XBitmap"
++              "OC\\Preview\\Krita"
++              "OC\\Preview\\WebP"
++              "OC\\Preview\\MarkDown"
++              "OC\\Preview\\TXT"
++              "OC\\Preview\\OpenDocument"
++            ];
++            description = ''
++              The preview providers that should be explicitly enabled.
++            '';
++          };
+         };
+       };
+       default = { };
+@@ -1025,6 +1043,8 @@ in
+         The value can be customized for `nextcloud-cron.service` using this option.
+       '';
+     };
++
++    imaginary.enable = lib.mkEnableOption "Imaginary";
+   };
+ 
+   config = lib.mkIf cfg.enable (
+@@ -1461,6 +1481,20 @@ in
+                 port = 0;
+               };
+             })
++            # https://docs.nextcloud.com/server/latest/admin_manual/installation/server_tuning.html#previews
++            (lib.mkIf cfg.imaginary.enable {
++              preview_imaginary_url = "http://${config.services.imaginary.address}:${toString config.services.imaginary.port}";
++
++              # Imaginary replaces a few of the built-in providers, so the default value has to be adjusted.
++              enabledPreviewProviders = lib.mkDefault [
++                "OC\\Preview\\Imaginary"
++                "OC\\Preview\\ImaginaryPDF"
++                "OC\\Preview\\Krita"
++                "OC\\Preview\\MarkDown"
++                "OC\\Preview\\TXT"
++                "OC\\Preview\\OpenDocument"
++              ];
++            })
+           ];
+         };
+ 
+@@ -1593,6 +1627,13 @@ in
+             ''}
+           '';
+         };
++
++        services.imaginary = lib.mkIf cfg.imaginary.enable {
++          enable = true;
++          # add -return-size flag recommend by Nextcloud
++          # https://github.com/h2non/imaginary/pull/382
++          settings.return-size = true;
++        };
+       }
+     ]
+   );
