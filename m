@@ -1,55 +1,61 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/services.nginx.sso: use 'LoadCredential'
-Date: Mon, 10 Nov 2025 10:28:49 +0000
-Message-ID: <460305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/services.nginx.sso: use 'LoadCredential'
+Date: Mon, 10 Nov 2025 10:28:50 +0000
+Message-ID: <460305.patch.abb3c9aefa56@nixpkgs.nixlore.dev>
+In-Reply-To: <460305@nixpkgs.nixlore.dev>
+References: <460305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460305/commits/abb3c9aefa56ab22ea7268720db5a8f0000b1f67
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the need for secret files to be readable by `nginx-sso` => the service can go back to being `DynamicUser=true`.
+This removes the need for secret files to be readable by `nginx-sso`.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+In fact, that was the entire reason for making the service use a named
+user account.
 ---
+ nixos/modules/services/security/nginx-sso.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460305
-base-commit: 6a941e54e14c5daeb9d24eef99775d40487678b3
+diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
+index 130cc4d8e09b..00e3df1f12ae 100644
+--- a/nixos/modules/services/security/nginx-sso.nix
++++ b/nixos/modules/services/security/nginx-sso.nix
+@@ -9,6 +9,9 @@ let
+   cfg = config.services.nginx.sso;
+   format = pkgs.formats.yaml { };
+   configPath = "/var/lib/nginx-sso/config.yaml";
++  secretsReplacement = utils.genJqSecretsReplacement {
++    loadCredential = true;
++  } cfg.configuration configPath;
+ in
+ {
+   options.services.nginx.sso = {
+@@ -47,7 +50,7 @@ in
+         Options containing secret data should be set to an attribute set
+         with the singleton attribute `_secret` - a string value set to the path
+         to the file containing the secret value which should be used in the
+-        configuration. This file must be readable by `nginx-sso`.
++        configuration.
+       '';
+     };
+   };
+@@ -63,13 +66,14 @@ in
+         ExecStartPre = pkgs.writeShellScript "merge-nginx-sso-config" ''
+           rm -f '${configPath}'
+           # Relies on YAML being a superset of JSON
+-          ${utils.genJqSecretsReplacementSnippet cfg.configuration configPath}
++          ${secretsReplacement.script}
+         '';
+         ExecStart = ''
+           ${lib.getExe cfg.package} \
+             --config ${configPath} \
+             --frontend-dir ${lib.getBin cfg.package}/share/frontend
+         '';
++        LoadCredential = secretsReplacement.credentials;
+         Restart = "always";
+         User = "nginx-sso";
+         Group = "nginx-sso";
