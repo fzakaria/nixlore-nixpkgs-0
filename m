@@ -1,12 +1,12 @@
 From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.facile: unbreak
-Date: Mon, 10 Nov 2025 15:29:55 +0000
-Message-ID: <460252.r3443862818@nixpkgs.nixlore.dev>
-In-Reply-To: <460252@nixpkgs.nixlore.dev>
-References: <460252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.nonstd: remove at 0.0.3
+Date: Mon, 10 Nov 2025 15:30:34 +0000
+Message-ID: <460251.r3443865543@nixpkgs.nixlore.dev>
+In-Reply-To: <460251@nixpkgs.nixlore.dev>
+References: <460251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460252#pullrequestreview-3443862818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460251#pullrequestreview-3443865543
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
