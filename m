@@ -1,15 +1,26 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use externalPath
-Date: Mon, 10 Nov 2025 20:58:19 +0000
-Message-ID: <460102.merged.1762808299@nixpkgs.nixlore.dev>
-In-Reply-To: <460102@nixpkgs.nixlore.dev>
-References: <460102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: set meta.mainProgram = "gix"
+Date: Mon, 10 Nov 2025 20:58:52 +0000
+Message-ID: <460419.rc2511952047@nixpkgs.nixlore.dev>
+In-Reply-To: <460419.patch.19a34109d1de@nixpkgs.nixlore.dev>
+References: <460419@nixpkgs.nixlore.dev> <460419.patch.19a34109d1de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460102
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460419#discussion_r2511952047
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73822fdf03fa8f51776edbaef6b5325114bafd5c.
+> diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
+> @@ -61,5 +61,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        asl20
+>      ];
+>      maintainers = with lib.maintainers; [ syberant ];
+> +    # NB: `ein` is also provided by this package, but `nix run
+> +    # nixpkgs#gitoxide` doesn't work at all without this set.
+> +    mainProgram = "gix";
+
+Usually when there's more than one binary provided, adding a `meta.mainProgram` is usually not advised.
+
+How about using: `(lib.getExe' gitoxide "gix")` ?
