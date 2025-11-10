@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefer-remote-fetch: use override instead of knowledge of build helper internals
-Date: Mon, 10 Nov 2025 20:42:30 +0000
-Message-ID: <457313.c3513820630@nixpkgs.nixlore.dev>
-In-Reply-To: <457313@nixpkgs.nixlore.dev>
-References: <457313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-7_0: 7.0.25 -> 7.0.26
+Date: Mon, 10 Nov 2025 22:36:28 +0000
+Message-ID: <457535.closed.1762814188@nixpkgs.nixlore.dev>
+In-Reply-To: <457535@nixpkgs.nixlore.dev>
+References: <457535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457313#issuecomment-3513820630
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please ping me when you have decided on something. Thanks!
+Closed without merging.
