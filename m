@@ -1,27 +1,22 @@
-From: "pengwius" <pengwius@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-delete-all-messages: init at 0.0.2
-Date: Mon, 10 Nov 2025 12:04:00 +0000
-Message-ID: <459764.rc2510264529@nixpkgs.nixlore.dev>
-In-Reply-To: <459764.rc2508657494@nixpkgs.nixlore.dev>
-References: <459764@nixpkgs.nixlore.dev> <459764.rc2508657494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-pds: init at 6.55
+Date: Mon, 10 Nov 2025 12:22:08 +0000
+Message-ID: <459560.rc2510333206@nixpkgs.nixlore.dev>
+In-Reply-To: <459560.rc2506282305@nixpkgs.nixlore.dev>
+References: <459560@nixpkgs.nixlore.dev> <459560.rc2506282305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459764#discussion_r2510264529
-X-GitHub-Login: pengwius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459560#discussion_r2510333206
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/telegram-delete-all-messages/package.nix b/pkgs/by-name/te/telegram-delete-all-messages/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +}:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "telegram-delete-all-messages";
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pengwius";
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -1663,6 +1663,8 @@ let
+>  
+>          pcap-format = callPackage ../development/ocaml-modules/pcap-format { };
+>  
+> +        pds = callPackage ../development/ocaml-modules/pds { };
 
-I’ve added an important feature to this project, but the maintainer appears to be inactive, so I don’t expect the PR to be merged anytime soon, that's why I used my fork
+moved to `/by-name`.
