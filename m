@@ -1,15 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: reduce src tarball size
-Date: Mon, 10 Nov 2025 14:33:11 +0000
-Message-ID: <460072.merged.1762785191@nixpkgs.nixlore.dev>
-In-Reply-To: <460072@nixpkgs.nixlore.dev>
-References: <460072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: 66 -> 67
+Date: Mon, 10 Nov 2025 14:33:30 +0000
+Message-ID: <460346.r3443566938@nixpkgs.nixlore.dev>
+In-Reply-To: <460346@nixpkgs.nixlore.dev>
+References: <460346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460072
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460346#pullrequestreview-3443566938
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fda0faf601d3e1f51128eede1321b8da259dccc.
+Changes requested.
+
+r-ryantm doesn't update only packages with a `passthru.updateScript`! Here are some examples:
+
+- https://github.com/NixOS/nixpkgs/pull/458695
+- https://github.com/NixOS/nixpkgs/pull/446496
+- https://github.com/NixOS/nixpkgs/pull/458667
+- https://github.com/NixOS/nixpkgs/pull/460144
+
+And I get very recent updates to these packages all the time. I can testify that some packages with trivial updates don't get updates as good as these packages, but I'm certain `passthru.updateScript` has nothing to do with it.
