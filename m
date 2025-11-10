@@ -1,55 +1,67 @@
-From: "alexandrutocar" <alexandrutocar@users.noreply.github.com>
+From: "Alexandru Tocar" <alexandru.tocar@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stef: init at 1.0.9
-Date: Mon, 10 Nov 2025 13:48:53 +0000
-Message-ID: <460347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stef: init at 1.0.9
+Date: Mon, 10 Nov 2025 13:48:54 +0000
+Message-ID: <460347.patch.4cda59f12b47@nixpkgs.nixlore.dev>
+In-Reply-To: <460347@nixpkgs.nixlore.dev>
+References: <460347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460347/commits/4cda59f12b47f7deab0725e28bed9932822750bc
 X-GitHub-Login: alexandrutocar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [stef](https://pypi.org/project/stef).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/st/stef/package.nix | 42 ++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/st/stef/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460347
-base-commit: 726d84f5e391bc9aed6b98d7d790b18fec55fab1
+diff --git a/pkgs/by-name/st/stef/package.nix b/pkgs/by-name/st/stef/package.nix
+new file mode 100644
+index 000000000000..bf2b3e4db7a9
+--- /dev/null
++++ b/pkgs/by-name/st/stef/package.nix
+@@ -0,0 +1,42 @@
++{
++  python3Packages,
++  fetchPypi,
++  lib,
++  nix-update-script,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "stef";
++  version = "1.0.9";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-zUmCgfTomEQk6ipbOKF41bdarWWqXsjhBxbg1oe3aIY=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  dependencies = with python3Packages; [
++    docker
++    termcolor
++  ];
++
++  pythonImportsCheck = [
++    "stef.base"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Submission TEst Framework";
++    longDescription = ''
++      Testing framework for stdin/stdout. Its intended use is automatically testing submissions of students.
++    '';
++    homepage = "https://pypi.org/project/stef";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ alexandrutocar ];
++    mainProgram = "stef_runtests";
++  };
++}
