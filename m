@@ -1,53 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.pint: 0.24.4 -> 0.25.2
-Date: Mon, 10 Nov 2025 09:54:51 +0000
-Message-ID: <460297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312.pkgs.pint: use writableTmpDirAsHomeHook
+Date: Mon, 10 Nov 2025 09:54:52 +0000
+Message-ID: <460297.patch.4a3d3899416d@nixpkgs.nixlore.dev>
+In-Reply-To: <460297@nixpkgs.nixlore.dev>
+References: <460297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460297/commits/4a3d3899416dc2a8d4232a0278777f4e2e73f634
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pint/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460297
-base-commit: 54e64edf2f0ba2f835506fa7e8e1c67f4d0b5677
+diff --git a/pkgs/development/python-modules/pint/default.nix b/pkgs/development/python-modules/pint/default.nix
+index 250ef8a8200b..3d12f2f7d398 100644
+--- a/pkgs/development/python-modules/pint/default.nix
++++ b/pkgs/development/python-modules/pint/default.nix
+@@ -21,6 +21,7 @@
+   numpy,
+   matplotlib,
+   uncertainties,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -60,14 +61,11 @@ buildPythonPackage rec {
+     pytest-subtests
+     pytest-benchmark
+     matplotlib
++    writableTmpDirAsHomeHook
+   ];
+ 
+   pytestFlags = [ "--benchmark-disable" ];
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+   meta = {
+     changelog = "https://github.com/hgrecco/pint/blob/${version}/CHANGES";
+     description = "Physical quantities module";
