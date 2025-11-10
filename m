@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mitogen: 0.3.30 -> 0.3.31
-Date: Mon, 10 Nov 2025 10:46:53 +0000
-Message-ID: <460200.merged.1762771613@nixpkgs.nixlore.dev>
-In-Reply-To: <460200@nixpkgs.nixlore.dev>
-References: <460200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: fix for aarch64-linux
+Date: Mon, 10 Nov 2025 10:47:35 +0000
+Message-ID: <460291.c3510804942@nixpkgs.nixlore.dev>
+In-Reply-To: <460291@nixpkgs.nixlore.dev>
+References: <460291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460200
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460291#issuecomment-3510804942
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19f7e348a4078decefb6fcc52379c3b28717b7a2.
+> Sorry about being to fast 😆 sometimes things slip through without me noticing...
+
+No worries ;)
