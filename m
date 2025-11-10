@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ciznia" <Ciznia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] edmarketconnector: 5.13.1 -> 5.13.2 and add ToasterUwU as maintainer
-Date: Mon, 10 Nov 2025 11:37:40 +0000
-Message-ID: <456000.c3511071325@nixpkgs.nixlore.dev>
-In-Reply-To: <456000@nixpkgs.nixlore.dev>
-References: <456000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.wakatime.vscode-wakatime: 25.3.2 -> 25.4.0
+Date: Mon, 10 Nov 2025 13:35:51 +0000
+Message-ID: <455870.c3511703835@nixpkgs.nixlore.dev>
+In-Reply-To: <455870@nixpkgs.nixlore.dev>
+References: <455870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456000#issuecomment-3511071325
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455870#issuecomment-3511703835
+X-GitHub-Login: Ciznia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #460324
+didn't see it before and #458825 that also add the passthru
