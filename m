@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-dts2repl: 0-unstable-2025-10-31 -> 0-unstable-2025-11-06
-Date: Mon, 10 Nov 2025 11:35:31 +0000
-Message-ID: <460323.patch.34b571b0f3ea@nixpkgs.nixlore.dev>
-In-Reply-To: <460323@nixpkgs.nixlore.dev>
-References: <460323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] edmarketconnector: 5.13.1 -> 5.13.2 and add ToasterUwU as maintainer
+Date: Mon, 10 Nov 2025 11:37:39 +0000
+Message-ID: <460324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460323/commits/34b571b0f3ea922bb222f54550d196ede2ae87f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460324
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #456000.
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index 5c32d6d8d4a1..f893c36b051f 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "0-unstable-2025-10-31";
-+  version = "0-unstable-2025-11-06";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "fc98e35232d4698f4947037c5b17a6bb9966a43c";
--    hash = "sha256-4Mbm+Oc3qkdUXPbqPmnKzuSBS0BtRk3Yw56lDTCZeik=";
-+    rev = "868d264f2cdfc42cf553ac4c2b7bf9729294758c";
-+    hash = "sha256-7vHZZqn+uy+iZlSnG/CZiBup0KvcfMeBX3CgQJuF4hI=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460324
+base-commit: 37a52ecc83b26df6447531b1629d2f49b6107834
