@@ -1,19 +1,19 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 5.2.0 -> 5.3.0
-Date: Mon, 10 Nov 2025 07:43:14 +0000
-Message-ID: <457476.r3441345614@nixpkgs.nixlore.dev>
-In-Reply-To: <457476@nixpkgs.nixlore.dev>
-References: <457476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.80.3 -> 0.80.4
+Date: Mon, 10 Nov 2025 13:11:11 +0000
+Message-ID: <457531.r3443184483@nixpkgs.nixlore.dev>
+In-Reply-To: <457531@nixpkgs.nixlore.dev>
+References: <457531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457476#pullrequestreview-3441345614
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457531#pullrequestreview-3443184483
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks for those changes.
+Sorry for the late reply, I missed the review request. The changes look good, and `portfolio` runs fine.
 
-Reviewed-by: Ramblurr <Ramblurr@users.noreply.github.com>
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>
