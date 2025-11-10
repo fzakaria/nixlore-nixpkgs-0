@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: 1.1.29 -> 1.1.30
-Date: Mon, 10 Nov 2025 22:27:57 +0000
-Message-ID: <460164.merged.1762813677@nixpkgs.nixlore.dev>
-In-Reply-To: <460164@nixpkgs.nixlore.dev>
-References: <460164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/windmill: Add module test
+Date: Mon, 10 Nov 2025 22:32:00 +0000
+Message-ID: <460410.c3514175981@nixpkgs.nixlore.dev>
+In-Reply-To: <460410@nixpkgs.nixlore.dev>
+References: <460410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460164
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460410#issuecomment-3514175981
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c38dec997c97b2cc57c9be080b246d9d4ac8b0b.
+Yes it looks like you need to filter the passthru attribute to only be set on linux
