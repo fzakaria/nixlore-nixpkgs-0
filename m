@@ -1,55 +1,28 @@
-From: "Filip Czaplicki" <github@starsep.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uniqtoo: init at 0.3.0
-Date: Mon, 10 Nov 2025 19:07:15 +0000
-Message-ID: <460431.patch.fba4c094c30c@nixpkgs.nixlore.dev>
-In-Reply-To: <460431@nixpkgs.nixlore.dev>
-References: <460431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fish: 4.1.2 -> 4.2.0
+Date: Mon, 10 Nov 2025 19:07:43 +0000
+Message-ID: <460330.c3513471731@nixpkgs.nixlore.dev>
+In-Reply-To: <460330@nixpkgs.nixlore.dev>
+References: <460330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460431/commits/fba4c094c30caf53c3368f65d0109da76947f5be
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460330#issuecomment-3513471731
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: adam <me@adamperkowski.dev>
----
- pkgs/by-name/un/uniqtoo/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/un/uniqtoo/package.nix
-
-diff --git a/pkgs/by-name/un/uniqtoo/package.nix b/pkgs/by-name/un/uniqtoo/package.nix
-new file mode 100644
-index 000000000000..746289b3dc38
---- /dev/null
-+++ b/pkgs/by-name/un/uniqtoo/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "uniqtoo";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "JakeWharton";
-+    repo = "uniqtoo";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Gu5nkSavZuowayLVS2c1eQKeJQ6cDjoiM4M1/3U/LTA=";
-+  };
-+
-+  cargoHash = "sha256-PwEplSiFw+MNY61V2q9EhyYARQuaHvZ74Iv41dTVWIY=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A version of `sort | uniq -c` with output that updates in real-time as each line is parsed";
-+    homepage = "https://github.com/JakeWharton/uniqtoo";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ starsep ];
-+  };
-+})
+The tests are failing. If you run `nix-build -A fish.tests` you will likely see:
+```
+vm-test-run-fish-x86_64-linux> machine: output:
+vm-test-run-fish-x86_64-linux> !!! Traceback (most recent call last):
+vm-test-run-fish-x86_64-linux> !!!   File "<string>", line 4, in <module>
+vm-test-run-fish-x86_64-linux> !!!     machine.succeed(
+vm-test-run-fish-x86_64-linux> !!!
+vm-test-run-fish-x86_64-linux> !!! RequestedAssertionFailed: command `fish -ic 'echo $fish_complete_path' | grep -q '/share/fish/completions /etc/fish/generated_completions /root/.cache/fish/generated_completions$'` failed (exit code 1)
+vm-test-run-fish-x86_64-linux> cleanup
+vm-test-run-fish-x86_64-linux> kill machine (pid 9)
+vm-test-run-fish-x86_64-linux> qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/cfapjd2rvqrpry4grb0kljnp8bvnvfxz-python3-3.13.8/bin/python3.13)
+vm-test-run-fish-x86_64-linux> kill vlan (pid 7)
+vm-test-run-fish-x86_64-linux> (finished: cleanup, in 0.00 seconds)
+```
