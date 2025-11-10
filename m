@@ -1,93 +1,109 @@
 From: "gesperon" <gesperon@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.keeper-secrets-manager-core: init at 17.0.0
-Date: Mon, 10 Nov 2025 16:17:53 +0000
-Message-ID: <460391.patch.50a08258c76e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.keeper-pam-webrtc-rs: init at 1.1.7
+Date: Mon, 10 Nov 2025 16:17:54 +0000
+Message-ID: <460391.patch.9bfc338caec1@nixpkgs.nixlore.dev>
 In-Reply-To: <460391@nixpkgs.nixlore.dev>
 References: <460391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460391/commits/50a08258c76ebc0671c47b087f03e7a6ba72dc8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460391/commits/9bfc338caec19ed098f10fa37a2588ff839fc4c1
 X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../keeper-secrets-manager-core/default.nix   | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
+ .../keeper-pam-webrtc-rs/default.nix          | 70 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix
 
-diff --git a/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix b/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
+diff --git a/pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix b/pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix
 new file mode 100644
-index 000000000000..3416f59d78a9
+index 000000000000..d062863d8f5f
 --- /dev/null
-+++ b/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/keeper-pam-webrtc-rs/default.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
-+  setuptools,
-+  cffi,
-+  cryptography,
-+  importlib-metadata,
-+  requests,
++  fetchPypi,
++  rustPlatform,
++  pytest,
++  pytest-asyncio,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "keeper-secrets-manager-core";
-+  version = "17.0.0";
++  pname = "keeper-pam-webrtc-rs";
++  version = "1.1.7";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Keeper-Security";
-+    repo = "secrets-manager";
-+    rev = "release/sdk/python/core/v${version}";
-+    hash = "sha256-kYEZOI3ucpLHjWHjvCit/NOJyBjzQ6PEtvAk3Z+NDlg=";
++  src = fetchPypi {
++    pname = builtins.replaceStrings [ "-" ] [ "_" ] pname;
++    inherit version;
++    hash = "sha256-6RnqIZx+p7a+4Dv549n4BBVJANzFfBGmDk07/Fi+ssU=";
 +  };
 +
-+  sourceRoot = "${src.name}/sdk/python/core";
-+  build-system = [
-+    setuptools
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    hash = "sha256-sdkkWJjrVDtstMnjX2VpcU46S8bHiK6eSh16dslpBUE=";
++  };
++
++  nativeBuildInputs = with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
 +  ];
 +
-+  dependencies = [
-+    cffi
-+    cryptography
-+    importlib-metadata
-+    requests
-+  ];
++  patchPhase = ''
++    # If missing README.md: Failed to read readme specified in pyproject.toml, which should be at /build/keeper_pam_webrtc_rs-1.1.6/README.md
++    touch README.md
++  '';
 +
 +  nativeCheckInputs = [
++    pytest
++    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
-+  doCheck = true;
-+  pythonImportsCheck = [
-+    "keeper_secrets_manager_core"
++  disabledTestPaths = [
++    # tests require internet access
++    "tests/test_cleanup.py::TestCleanupIntegration::test_integration_pattern_old_style"
++    "tests/test_close_operations.py::TestCloseOperations::test_close_connection_after_peer_connection"
++    "tests/test_ice_restart_and_keepalive.py::TestICERestartAndKeepalive::test_connection_stats_api"
++    "tests/test_ice_restart_and_keepalive.py::TestICERestartAndKeepalive::test_keepalive_functionality_monitoring"
++    "tests/test_ice_restart_and_keepalive.py::TestICERestartAndKeepalive::test_manual_ice_restart_api"
++    "tests/test_metrics_system.py::TestMetricsSystem::test_metrics_integration_with_basic_functionality"
++    "tests/test_performance.py::TestWebRTCPerformance::test_data_channel_load"
++    "tests/test_performance.py::TestWebRTCPerformance::test_e2e_echo_flow"
++    "tests/test_performance.py::TestWebRTCFragmentation::test_data_channel_fragmentation"
 +  ];
 +
++  preCheck = ''
++    # Or fails with: ModuleNotFoundError: No module named 'test_utils'
++    cd tests
++  '';
++
++  doCheck = true;
++  pythonImportsCheck = [ "keeper_pam_webrtc_rs" ];
++
 +  meta = {
-+    description = "Keeper Secrets Manager Python SDK";
-+    homepage = "https://github.com/Keeper-Security/secrets-manager/tree/master/sdk/python/core";
++    description = "A secure, stable, and high-performance Tube API for Python, providing WebRTC-based secure tunneling with enterprise-grade security and reliability optimizations.";
++    homepage = "https://pypi.org/project/keeper-pam-webrtc-rs";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ gesperon ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5749d69bc2fd..9b5f6cb7c44f 100644
+index 9b5f6cb7c44f..05f7c52d72b6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8195,6 +8195,10 @@ self: super: with self; {
+@@ -8195,6 +8195,8 @@ self: super: with self; {
  
    keepalive = callPackage ../development/python-modules/keepalive { };
  
-+  keeper-secrets-manager-core =
-+    callPackage ../development/python-modules/keeper-secrets-manager-core
-+      { };
++  keeper-pam-webrtc-rs = callPackage ../development/python-modules/keeper-pam-webrtc-rs { };
 +
-   keepkey = callPackage ../development/python-modules/keepkey { };
- 
-   keepkey-agent = callPackage ../development/python-modules/keepkey-agent { };
+   keeper-secrets-manager-core =
+     callPackage ../development/python-modules/keeper-secrets-manager-core
+       { };
