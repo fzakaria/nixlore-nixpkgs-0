@@ -1,106 +1,97 @@
 From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cryptpad: restore install-onlyoffice.sh
-Date: Mon, 10 Nov 2025 09:56:25 +0000
-Message-ID: <460298.patch.cb36793826af@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cryptpad: only install onlyoffice >= v7
+Date: Mon, 10 Nov 2025 09:56:26 +0000
+Message-ID: <460298.patch.0bafd706abba@nixpkgs.nixlore.dev>
 In-Reply-To: <460298@nixpkgs.nixlore.dev>
 References: <460298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298/commits/cb36793826af234a66a10a2436042b74c87dcb94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298/commits/0bafd706abbac3b5434857c6cf0a058d0456af10
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix script --check mode and use it
----
- ...ce.sh-fix-check-for-new-install_vers.patch | 50 +++++++++++++++++++
- pkgs/by-name/cr/cryptpad/package.nix          | 11 ++--
- 2 files changed, 58 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/cr/cryptpad/0001-install-onlyoffice.sh-fix-check-for-new-install_vers.patch
+We apparently don't need older versions, only install what we need.
 
-diff --git a/pkgs/by-name/cr/cryptpad/0001-install-onlyoffice.sh-fix-check-for-new-install_vers.patch b/pkgs/by-name/cr/cryptpad/0001-install-onlyoffice.sh-fix-check-for-new-install_vers.patch
-new file mode 100644
-index 000000000000..324970ae26a7
---- /dev/null
-+++ b/pkgs/by-name/cr/cryptpad/0001-install-onlyoffice.sh-fix-check-for-new-install_vers.patch
-@@ -0,0 +1,50 @@
-+From 711aa33dbc75c68ce2184d7c9ed522c0b0358cc6 Mon Sep 17 00:00:00 2001
-+From: Dominique Martinet <asmadeus@codewreck.org>
-+Date: Sat, 8 Nov 2025 07:09:39 +0900
-+Subject: [PATCH] install-onlyoffice.sh: fix --check for new install_version
-+ function
-+
-+---
-+ install-onlyoffice.sh | 20 +++++++++++++++-----
-+ 1 file changed, 15 insertions(+), 5 deletions(-)
-+
-+diff --git a/install-onlyoffice.sh b/install-onlyoffice.sh
-+index 757be5437a74..c26d98d73b48 100755
-+--- a/install-onlyoffice.sh
-++++ b/install-onlyoffice.sh
-+@@ -271,17 +271,27 @@ install_old_version() {
-+ }
-+ 
-+ install_version() {
-+-    ensure_command_available curl
-+-    ensure_command_available sha512sum
-+-    ensure_command_available unzip
-+-
-+     local DIR=$1
-+     local VERSION=$2
-+     local HASH=$3
-+     local FULL_DIR=$OO_DIR/$DIR
-+     local LAST_DIR=$(pwd)
-+ 
-+-    if [ ! -e "$FULL_DIR"/.version ] || [ "$(cat "$FULL_DIR"/.version)" != "$VERSION" ]; then
-++    local ACTUAL_VERSION="not installed"
-++    if [ -e "$FULL_DIR"/.version ]; then
-++        ACTUAL_VERSION="$(cat "$FULL_DIR"/.version)"
-++    fi
-++
-++    if [ "$ACTUAL_VERSION" != "$VERSION" ]; then
-++        if [ ${CHECK+x} ]; then
-++            echo "Wrong version in $FULL_DIR. Expected: $VERSION. Found: $ACTUAL_VERSION"
-++            exit 1
-++        fi
-++
-++        ensure_command_available sha512sum
-++        ensure_command_available curl
-++        ensure_command_available unzip
-++
-+         rm -rf "$FULL_DIR"
-+         mkdir -p "$FULL_DIR"
-+ 
-+-- 
-+2.51.1
-+
+Keep it configurable for now but we might remove older versions from
+onlyoffice_versions and remove the old installation method if there
+would be no reason to install older versions
+(older versions are no longer tested so would eventually become
+outdated, even if they should not change much as the older versions
+don't evolve)
+---
+ pkgs/by-name/cr/cryptpad/package.nix | 29 +++++++++++++++++++++++-----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
+
 diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
-index 5d79f7b01a20..1a9f6ea7d5bb 100644
+index 1a9f6ea7d5bb..7dc45e0f3b18 100644
 --- a/pkgs/by-name/cr/cryptpad/package.nix
 +++ b/pkgs/by-name/cr/cryptpad/package.nix
-@@ -143,6 +143,9 @@ buildNpmPackage {
-     # fix httpSafePort setting
-     # https://github.com/cryptpad/cryptpad/pull/1571
-     ./0001-env.js-fix-httpSafePort-handling.patch
-+    # fix install-onlyyofice.sh check
-+    # https://github.com/cryptpad/cryptpad/pull/2097
-+    ./0001-install-onlyoffice.sh-fix-check-for-new-install_vers.patch
-   ];
+@@ -11,6 +11,18 @@
+   nodejs,
+   rdfind,
+   unzip,
++  # Cryptpad supports multiple versions of onlyoffice:
++  # - the latest version is always used for new documents
++  # - old versions are used whenever opening a file that was created with an
++  # older version, at that point cryptpad coverts it to the latest version.
++  #
++  # The first version supported in nixpkgs came with v7 installed so no
++  # document have been created with an older version and we don't need
++  # anything earlier for nixos installs, but if someone wishes to migrate
++  # from an older instance to nixos they might need to use an older version
++  # so we still allow installing all the way back to v1.
++  # Older versions are not tested and might be removed in the future.
++  oldest_needed_version ? "v7",
+ }:
  
-   # cryptpad build tries to write in cache dir
-@@ -179,9 +182,11 @@ buildNpmPackage {
-     # verify that we've installed the correct versions of the various
-     # OnlyOffice components.
+ let
+@@ -46,10 +58,15 @@ let
+   onlyoffice_install = oo: ''
+     oo_dir="$out_cryptpad/www/common/onlyoffice/dist/${oo.subdir}"
+     ${
+-      if oo ? "version" then
++      if lib.versionOlder oo.subdir oldest_needed_version then
++        ''
++          echo "Skipping onlyoffice ${oo.subdir} (< ${oldest_needed_version})"
++        ''
++      else if oo ? "version" then
+         ''
+           mkdir -p "$oo_dir"
+-          unzip ${onlyoffice_fetch oo} -d "$oo_dir"
++          echo "Installing onlyoffice ${oo.subdir}"
++          unzip -q ${onlyoffice_fetch oo} -d "$oo_dir"
+           echo "${oo.version}" > "$oo_dir/.version"
  
--    # TODO: Patch the new install method to only verify versions;
--    # patchShebangs --build $out_cryptpad/install-onlyoffice.sh
--    # $out_cryptpad/install-onlyoffice.sh --accept-license --check --rdfind
-+    patchShebangs --build $out_cryptpad/install-onlyoffice.sh
-+    mkdir -p $out_cryptpad/onlyoffice-conf
-+    # Need to set this to verify older versions - next commit will optimize
-+    echo oldest_needed_version=v1 > $out_cryptpad/onlyoffice-conf/onlyoffice.properties
-+    $out_cryptpad/install-onlyoffice.sh --accept-license --check --rdfind
+           # Clean up help files and dictionaries as per upstream
+@@ -60,6 +77,7 @@ let
+         ''
+       else
+         ''
++          echo "Installing onlyoffice ${oo.subdir}"
+           cp -a "${onlyoffice_fetch oo}/." "$oo_dir"
+           chmod -R +w "$oo_dir"
+           echo "${oo.rev}" > "$oo_dir/.commit"
+@@ -113,8 +131,9 @@ let
+     hash = "sha256-hrbxrI8RC1pBatGZ76TAiVfUbZid7+eRuXk6lmz7OgQ=";
+   };
+   x2t_install = ''
++    echo "Installing x2t"
+     local X2T_DIR=$out_cryptpad/www/common/onlyoffice/dist/x2t
+-    unzip ${x2t} -d "$X2T_DIR"
++    unzip -q ${x2t} -d "$X2T_DIR"
+     echo "${x2t_version}" > "$X2T_DIR"/.version
+   '';
+ 
+@@ -184,8 +203,8 @@ buildNpmPackage {
+ 
+     patchShebangs --build $out_cryptpad/install-onlyoffice.sh
+     mkdir -p $out_cryptpad/onlyoffice-conf
+-    # Need to set this to verify older versions - next commit will optimize
+-    echo oldest_needed_version=v1 > $out_cryptpad/onlyoffice-conf/onlyoffice.properties
++    # Need to set this before running the check script
++    echo oldest_needed_version=${oldest_needed_version} > $out_cryptpad/onlyoffice-conf/onlyoffice.properties
+     $out_cryptpad/install-onlyoffice.sh --accept-license --check --rdfind
  
      # cryptpad assumes it runs in the source directory and also outputs
-     # its state files there, which is not exactly great for us.
