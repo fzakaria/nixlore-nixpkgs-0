@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MaximilianCF" <MaximilianCF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylacus: 1.19.0 -> 1.19.1
-Date: Mon, 10 Nov 2025 10:35:23 +0000
-Message-ID: <459953.merged.1762770923@nixpkgs.nixlore.dev>
-In-Reply-To: <459953@nixpkgs.nixlore.dev>
-References: <459953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rovium: init at 0.4.0
+Date: Mon, 10 Nov 2025 10:37:43 +0000
+Message-ID: <459872.c3510764411@nixpkgs.nixlore.dev>
+In-Reply-To: <459872@nixpkgs.nixlore.dev>
+References: <459872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459953
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459872#issuecomment-3510764411
+X-GitHub-Login: MaximilianCF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d71b9ebcca7f6be5d3dbe3781586fa2a08072526.
+Ok @yzhou216 Thanks.
