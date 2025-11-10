@@ -1,15 +1,17 @@
-From: "DemiMarie" <DemiMarie@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS:_`scudo`_malloc_provider_causes_=E2=80=9Cmemory_exhau?= =?utf-8?q?sted=E2=80=9D_in_`dd`_and_`cat_-v`?=
-Date: Mon, 10 Nov 2025 18:12:58 +0000
-Message-ID: <459884.c3513252954@nixpkgs.nixlore.dev>
-In-Reply-To: <459884@nixpkgs.nixlore.dev>
-References: <459884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_21: 21.1.2 -> 21.1.7
+Date: Mon, 10 Nov 2025 18:13:01 +0000
+Message-ID: <459683.c3513253155@nixpkgs.nixlore.dev>
+In-Reply-To: <459683@nixpkgs.nixlore.dev>
+References: <459683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459884#issuecomment-3513252954
-X-GitHub-Login: DemiMarie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459683#issuecomment-3513253155
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could also be some undefined behavior by coreutils.
+> Should probably confirm it's fine for Darwin too, right?
+
+Yes, we should check updates failure wouldn't cause a channel blocker since LLVM is so widely used.
