@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: 4.3.5 -> 4.4.1
-Date: Mon, 10 Nov 2025 20:33:35 +0000
-Message-ID: <457860.c3513795393@nixpkgs.nixlore.dev>
-In-Reply-To: <457860@nixpkgs.nixlore.dev>
-References: <457860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] libwebsockets: apply patches for CVE-2025-11677 and CVE-2025-11678
+Date: Mon, 10 Nov 2025 20:35:52 +0000
+Message-ID: <457785.merged.1762806952@nixpkgs.nixlore.dev>
+In-Reply-To: <457785@nixpkgs.nixlore.dev>
+References: <457785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457860#issuecomment-3513795393
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457785
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Mindavi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Mindavi is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Merged into release-25.05 as 077f2dae415c12a79cfbb39c81cb5237e93f0107.
