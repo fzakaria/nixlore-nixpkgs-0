@@ -1,55 +1,32 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "Johan Larsson" <johan@jolars.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update jolars
-Date: Mon, 10 Nov 2025 13:11:40 +0000
-Message-ID: <460336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update jolars
+Date: Mon, 10 Nov 2025 13:11:41 +0000
+Message-ID: <460336.patch.14754a36373c@nixpkgs.nixlore.dev>
+In-Reply-To: <460336@nixpkgs.nixlore.dev>
+References: <460336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460336/commits/14754a36373c98181f165e9670a4b092f8dba4fb
 X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Update the e-mail address for maintainer jolars.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460336
-base-commit: 589355f4feb3a0d314d1e91dc1efb7d4b0fb86e4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a472f1c904eb..fc64b4ff8165 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12577,7 +12577,7 @@
+     name = "Ioannis Koutras";
+   };
+   jolars = {
+-    email = "jolars@posteo.com";
++    email = "johan@jolars.co";
+     matrix = "@jola:mozilla.org";
+     github = "jolars";
+     githubId = 13087841;
