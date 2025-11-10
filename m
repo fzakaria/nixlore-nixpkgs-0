@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] runc: 1.3.2 -> 1.3.3
-Date: Mon, 10 Nov 2025 11:43:55 +0000
-Message-ID: <460325.patch.73bca3528425@nixpkgs.nixlore.dev>
-In-Reply-To: <460325@nixpkgs.nixlore.dev>
-References: <460325@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_boost_1.87_=E2=86=92_1.90?=
+Date: Mon, 10 Nov 2025 11:44:51 +0000
+Message-ID: <460326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460325/commits/73bca3528425dc431936f71c8cbd91cdb247e6ff
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460326
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8336641e79f7058eaf75b95ed12b5c724e69e988)
----
- pkgs/by-name/ru/runc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ru/runc/package.nix b/pkgs/by-name/ru/runc/package.nix
-index 590910d5ac68..6e0fc961a771 100644
---- a/pkgs/by-name/ru/runc/package.nix
-+++ b/pkgs/by-name/ru/runc/package.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "runc";
--  version = "1.3.2";
-+  version = "1.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Yva0zrcnuHCuIYVi07sxTxNc4fOXVo93jO1hbHjdYNo=";
-+    hash = "sha256-Ci/2otySB7FaFoutmzWeVaTU+tO/lnluQfneFSQM1RE=";
-   };
- 
-   vendorHash = null;
+- Unstable (25.11)
+
+### Package name
+
+boost
+
+### Upstream version
+
+1.90
+
+### Nixpkgs version
+
+1.87
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Should the default version be changed to 1.90?
+Also, are all those boost versions needed?
+I [tried](https://github.com/NixOS/nixpkgs/pull/460301) doing the update myself + some other changes, but I don't think I can understand how to get past nix-vet.
+Maybe someone else with experience can do it. 
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460326
