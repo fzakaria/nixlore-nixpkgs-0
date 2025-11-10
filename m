@@ -1,29 +1,19 @@
-From: "husjon" <husjon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nut: configure the user and group nut should be built with
-Date: Mon, 10 Nov 2025 19:45:13 +0000
-Message-ID: <460445.c3513617402@nixpkgs.nixlore.dev>
-In-Reply-To: <460445@nixpkgs.nixlore.dev>
-References: <460445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 10 Nov 2025 19:45:52 +0000
+Message-ID: <460450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460445#issuecomment-3513617402
-X-GitHub-Login: husjon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460450
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is an automated PR to sync the GitHub teams with access to this repository to the `lib.teams` list.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 460445`
-Commit: `2cb2ffd25eed714a49c1071066616059a31149a8`
+This PR can be merged without taking any further action.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- indi-3rdparty.indi-nut
-- indi-full-nonfree
-- nut
+GitHub: https://github.com/NixOS/nixpkgs/pull/460450
+base-commit: d66143a3c44559a7f90648cdb3efaa54eb0c9784
