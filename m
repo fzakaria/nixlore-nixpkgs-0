@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-11-03 -> 0.2.0-nightly-2025-11-09
-Date: Mon, 10 Nov 2025 16:38:45 +0000
-Message-ID: <460171.c3512740361@nixpkgs.nixlore.dev>
-In-Reply-To: <460171@nixpkgs.nixlore.dev>
-References: <460171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-10-31 -> 0.0.27-unstable-2025-11-09
+Date: Mon, 10 Nov 2025 16:38:48 +0000
+Message-ID: <460385.r3444165573@nixpkgs.nixlore.dev>
+In-Reply-To: <460385@nixpkgs.nixlore.dev>
+References: <460385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460171#issuecomment-3512740361
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460385#pullrequestreview-3444165573
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
