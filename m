@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.1-9787-unstable-2025-10-13 -> 0.1-9903
-Date: Mon, 10 Nov 2025 16:46:34 +0000
-Message-ID: <459495.c3512782737@nixpkgs.nixlore.dev>
-In-Reply-To: <459495@nixpkgs.nixlore.dev>
-References: <459495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly: 2.2.0 -> 2.8.0
+Date: Mon, 10 Nov 2025 16:47:27 +0000
+Message-ID: <459494.merged.1762793247@nixpkgs.nixlore.dev>
+In-Reply-To: <459494@nixpkgs.nixlore.dev>
+References: <459494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459495#issuecomment-3512782737
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matteo-pacini Do you think it would be a good idea to reach out to duckstation upstream to see if we can form a working relationship with them?
+Merged into master as bef70b49ba7fd61187a7fa0597968e313b16b2ed.
