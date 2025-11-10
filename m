@@ -1,35 +1,50 @@
 From: "brittonr" <b@robitzs.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add brittonr
-Date: Mon, 10 Nov 2025 10:11:58 +0000
-Message-ID: <460299.patch.2d047addb34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] goose-cli: 1.11.0 -> 1.13.1
+Date: Mon, 10 Nov 2025 10:11:59 +0000
+Message-ID: <460299.patch.fa7605c459f7@nixpkgs.nixlore.dev>
 In-Reply-To: <460299@nixpkgs.nixlore.dev>
 References: <460299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460299/commits/2d047addb34f3840c478d92b0ba20639c8afeb4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460299/commits/fa7605c459f7166088c228678f9f4da5d1632093
 X-GitHub-Login: brittonr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/go/goose-cli/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4ef067bbd57e..9ddadf2cc626 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3814,6 +3814,12 @@
-     github = "britter";
-     githubId = 1327662;
+diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
+index b8869a459448..cc8df032b783 100644
+--- a/pkgs/by-name/go/goose-cli/package.nix
++++ b/pkgs/by-name/go/goose-cli/package.nix
+@@ -27,16 +27,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "goose-cli";
+-  version = "1.11.0";
++  version = "1.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "block";
+     repo = "goose";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0pDJp/sWFn16HlWU+OYk0K9kIbNohC8NckZywinBRH8=";
++    hash = "sha256-61MFtAhz7yq2wStNWDIlBo+OubBVor0NnpOAX8nQ8K0=";
    };
-+  brittonr = {
-+    name = "Britton Robitzsch";
-+    email = "b@robitzs.ch";
-+    github = "brittonr";
-+    githubId = 4730485;
-+  };
-   brodes = {
-     email = "me@brod.es";
-     github = "brhoades";
+ 
+-  cargoHash = "sha256-bspPOgMEnSjICJWIicrD7B+APuUvlVZFarpwzzdLwPc=";
++  cargoHash = "sha256-YR/QUEE+EbwytiL0xkCr/EYE0O2/B/KmuLaF6TA7N6I=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -110,6 +110,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       cloudripper
+       thardin
++      brittonr
+     ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
