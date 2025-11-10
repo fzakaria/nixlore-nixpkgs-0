@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.trivial-builders.writeShellApplication.entries.test-meta: avoid duplicated and hard-coded value assertion
-Date: Mon, 10 Nov 2025 21:55:56 +0000
-Message-ID: <460456.r3445308578@nixpkgs.nixlore.dev>
-In-Reply-To: <460456@nixpkgs.nixlore.dev>
-References: <460456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsh: 1.5.0 -> 1.5.3
+Date: Mon, 10 Nov 2025 21:56:18 +0000
+Message-ID: <460223.merged.1762811778@nixpkgs.nixlore.dev>
+In-Reply-To: <460223@nixpkgs.nixlore.dev>
+References: <460223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460456#pullrequestreview-3445308578
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460223
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-yes, please!
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Merged into master as f5b75b2e3e20611dd4a4c7df8b8c4854c841cb3b.
