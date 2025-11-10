@@ -1,36 +1,68 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "gesperon" <gesperon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: migrate to by-name
-Date: Mon, 10 Nov 2025 16:17:34 +0000
-Message-ID: <460387.r3444078497@nixpkgs.nixlore.dev>
-In-Reply-To: <460387@nixpkgs.nixlore.dev>
-References: <460387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] keeper-security-commander: init at 17.1.14
+Date: Mon, 10 Nov 2025 16:17:52 +0000
+Message-ID: <460391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460387#pullrequestreview-3444078497
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460391
+X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull Request Overview
+keeper-security-commander: 17.1.14
 
-This PR migrates the buildah package from the centralized `pkgs/top-level/all-packages.nix` to the new `pkgs/by-name` directory structure, following nixpkgs' organization conventions.
+Branch tree:
+```
+○  mxtyttpx gesperon@mac.com 2025-11-15 14:08:42 keeper-security-commander 9bcc2127
+│  keeper-security-commander: init at 17.1.14
+○  szozvuyt gesperon@mac.com 2025-11-15 14:08:42 python-keeper_pam_webrtc_rs e4d82577
+│  python3Packages.keeper_pam_webrtc_rs: init at 1.1.6
+@  xkpslrnl gesperon@mac.com 2025-11-15 14:08:41 python-keeper_secrets_manager_core 533265aa
+│  python3Packages.keeper_secrets_manager_core: init at 17.0.0
+```
+PR list:
+- https://github.com/NixOS/nixpkgs/pull/460390
+- https://github.com/NixOS/nixpkgs/pull/460389
 
-**Key Changes:**
-- Removes buildah and buildah-unwrapped entries from all-packages.nix
-- Creates `pkgs/by-name/bu/buildah/package.nix` containing the wrapper that adds runtime dependencies
-- Creates `pkgs/by-name/bu/buildah-unwrapped/package.nix` containing the core buildah package build
+## Things done
 
-### Reviewed Changes
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Copilot reviewed 1 out of 3 changed files in this pull request and generated no comments.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-| File | Description |
-| ---- | ----------- |
-| pkgs/top-level/all-packages.nix | Removes buildah and buildah-unwrapped callPackage entries (cleanup of old location) |
-| pkgs/by-name/bu/buildah/package.nix | New wrapper package that provides runtime dependencies (runc, crun, conmon, etc.) to buildah |
-| pkgs/by-name/bu/buildah-unwrapped/package.nix | New core buildah package with build configuration and dependencies |
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460391
+base-commit: 10cdbc99efd371781ad872688e9785549ed7526a
