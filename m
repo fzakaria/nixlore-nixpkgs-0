@@ -1,68 +1,93 @@
-From: "gesperon" <gesperon@users.noreply.github.com>
+From: "gesperon" <gesperon@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] keeper-security-commander: init at 17.1.14
-Date: Mon, 10 Nov 2025 16:17:52 +0000
-Message-ID: <460391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.keeper-secrets-manager-core: init at 17.0.0
+Date: Mon, 10 Nov 2025 16:17:53 +0000
+Message-ID: <460391.patch.50a08258c76e@nixpkgs.nixlore.dev>
+In-Reply-To: <460391@nixpkgs.nixlore.dev>
+References: <460391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460391/commits/50a08258c76ebc0671c47b087f03e7a6ba72dc8d
 X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-keeper-security-commander: 17.1.14
-
-Branch tree:
-```
-○  mxtyttpx gesperon@mac.com 2025-11-15 14:08:42 keeper-security-commander 9bcc2127
-│  keeper-security-commander: init at 17.1.14
-○  szozvuyt gesperon@mac.com 2025-11-15 14:08:42 python-keeper_pam_webrtc_rs e4d82577
-│  python3Packages.keeper_pam_webrtc_rs: init at 1.1.6
-@  xkpslrnl gesperon@mac.com 2025-11-15 14:08:41 python-keeper_secrets_manager_core 533265aa
-│  python3Packages.keeper_secrets_manager_core: init at 17.0.0
-```
-PR list:
-- https://github.com/NixOS/nixpkgs/pull/460390
-- https://github.com/NixOS/nixpkgs/pull/460389
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../keeper-secrets-manager-core/default.nix   | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460391
-base-commit: 10cdbc99efd371781ad872688e9785549ed7526a
+diff --git a/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix b/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
+new file mode 100644
+index 000000000000..3416f59d78a9
+--- /dev/null
++++ b/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  setuptools,
++  cffi,
++  cryptography,
++  importlib-metadata,
++  requests,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "keeper-secrets-manager-core";
++  version = "17.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Keeper-Security";
++    repo = "secrets-manager";
++    rev = "release/sdk/python/core/v${version}";
++    hash = "sha256-kYEZOI3ucpLHjWHjvCit/NOJyBjzQ6PEtvAk3Z+NDlg=";
++  };
++
++  sourceRoot = "${src.name}/sdk/python/core";
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    cffi
++    cryptography
++    importlib-metadata
++    requests
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  doCheck = true;
++  pythonImportsCheck = [
++    "keeper_secrets_manager_core"
++  ];
++
++  meta = {
++    description = "Keeper Secrets Manager Python SDK";
++    homepage = "https://github.com/Keeper-Security/secrets-manager/tree/master/sdk/python/core";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gesperon ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5749d69bc2fd..9b5f6cb7c44f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8195,6 +8195,10 @@ self: super: with self; {
+ 
+   keepalive = callPackage ../development/python-modules/keepalive { };
+ 
++  keeper-secrets-manager-core =
++    callPackage ../development/python-modules/keeper-secrets-manager-core
++      { };
++
+   keepkey = callPackage ../development/python-modules/keepkey { };
+ 
+   keepkey-agent = callPackage ../development/python-modules/keepkey-agent { };
