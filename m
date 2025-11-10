@@ -1,55 +1,64 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron-chromedriver_35: remove
-Date: Mon, 10 Nov 2025 10:25:59 +0000
-Message-ID: <460303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron-chromedriver_35: remove
+Date: Mon, 10 Nov 2025 10:26:00 +0000
+Message-ID: <460303.patch.034ceb0c782c@nixpkgs.nixlore.dev>
+In-Reply-To: <460303@nixpkgs.nixlore.dev>
+References: <460303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460303/commits/034ceb0c782c3dd06d133f31de6230709a6931d0
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was overlooked in 933d435464d61189a5762785f0dc375b8402bdcf, part of #458485.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/tools/electron/chromedriver/info.json | 11 -----------
+ pkgs/top-level/aliases.nix                            |  1 +
+ pkgs/top-level/all-packages.nix                       |  1 -
+ 3 files changed, 1 insertion(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460303
-base-commit: 02fb5aea5577e0c957abb8759a75deb37106cea9
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index 35116c365d38..22b0fec00ad2 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
+@@ -1,15 +1,4 @@
+ {
+-    "35": {
+-        "hashes": {
+-            "aarch64-darwin": "9559c7dd0f59b4f9949ce982d589079123b6a1f0677fd7c2260473120e73d487",
+-            "aarch64-linux": "ab98b00e04b7f86e9f7ea8d79ab00cb317e4e3f75501e7257702510979443dbc",
+-            "armv7l-linux": "0fe5eb017c99d8b7727797595957907a9050a773ff1dc6aa1a7184a603235bfc",
+-            "headers": "1w8qcgsbii6gizv31i1nkbhaipcr6r1x384wkwnxp60dk9a6cl59",
+-            "x86_64-darwin": "19911b618f920d21244d8ea3c5ea33aea94ac6155ba88952f2846fb366798997",
+-            "x86_64-linux": "f6a0a3850fc1b63ded8d5bf1ec70308c6ee99f3bc8133d628167bb1ae6afe990"
+-        },
+-        "version": "35.7.5"
+-    },
+     "36": {
+         "hashes": {
+             "aarch64-darwin": "ad47b3386cf39ed2dfc830d4806850b784a4939a9ca132055a5b1a11f8a88835",
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 930bcec70e97..388b8e9d8751 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -521,6 +521,7 @@ mapAliases {
+   edid-decode = v4l-utils; # Added 2025-06-20
+   eidolon = throw "eidolon was removed as it is unmaintained upstream."; # Added 2025-05-28
+   eintopf = throw "'eintopf' has been renamed to/replaced by 'lauti'"; # Converted to throw 2025-10-27
++  electron-chromedriver_35 = throw "electron-chromedriver_35 has been removed in favor of newer versions"; # added 2025-11-10
+   electron_35 = throw "electron_35 has been removed in favor of newer versions"; # added 2025-11-06
+   electron_35-bin = throw "electron_35-bin has been removed in favor of newer versions"; # added 2025-11-06
+   elementsd-simplicity = throw "'elementsd-simplicity' has been removed due to lack of maintenance, consider using 'elementsd' instead"; # Added 2025-06-04
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 595f98e9eb3d..949198d461ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6091,7 +6091,6 @@ with pkgs;
+     ;
+ 
+   inherit (callPackages ../development/tools/electron/chromedriver { })
+-    electron-chromedriver_35
+     electron-chromedriver_36
+     electron-chromedriver_37
+     electron-chromedriver_38
