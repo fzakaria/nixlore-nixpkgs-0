@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gfriloux" <gfriloux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k6: 1.3.0 -> 1.4.0
-Date: Mon, 10 Nov 2025 12:58:59 +0000
-Message-ID: <460335.patch.3849fee1160a@nixpkgs.nixlore.dev>
-In-Reply-To: <460335@nixpkgs.nixlore.dev>
-References: <460335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-{single,multi}-disk-zfs-image: fix references to kernel modules
+Date: Mon, 10 Nov 2025 13:01:47 +0000
+Message-ID: <460070.c3511512811@nixpkgs.nixlore.dev>
+In-Reply-To: <460070@nixpkgs.nixlore.dev>
+References: <460070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460335/commits/3849fee1160a9f59fc7330d74b76430032a9e6a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460070#issuecomment-3511512811
+X-GitHub-Login: gfriloux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k6/k6/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello, i saw your work yesterday, i added in my todo to validate if it solves on my side but i didn't got time yet (this week is going to be really busy).
 
-diff --git a/pkgs/by-name/k6/k6/package.nix b/pkgs/by-name/k6/k6/package.nix
-index c352234fb3eb..20f07c5f62e6 100644
---- a/pkgs/by-name/k6/k6/package.nix
-+++ b/pkgs/by-name/k6/k6/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "k6";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "k6";
-     rev = "v${version}";
--    hash = "sha256-eD5MlKdC/hQbb6XdMl3stMPZkhCEKom0hfMd0qHp/ek=";
-+    hash = "sha256-CTXGRSGMVTrigmkmBuyGs66qVE2KFz8f2orYtxDKNEI=";
-   };
- 
-   subPackages = [ "./" ];
+I'll do my best as you were really kind enough to work on this!
