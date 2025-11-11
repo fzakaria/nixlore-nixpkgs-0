@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add desktop files
-Date: Tue, 11 Nov 2025 13:43:33 +0000
-Message-ID: <451601.closed.1762868613@nixpkgs.nixlore.dev>
-In-Reply-To: <451601@nixpkgs.nixlore.dev>
-References: <451601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: fix compilation for esp-idf framework devices
+Date: Tue, 11 Nov 2025 14:19:56 +0000
+Message-ID: <451760.c3517142126@nixpkgs.nixlore.dev>
+In-Reply-To: <451760@nixpkgs.nixlore.dev>
+References: <451760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451601
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451760#issuecomment-3517142126
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@thanegill Is this still a draft?
