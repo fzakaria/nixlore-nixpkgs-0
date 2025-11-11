@@ -1,19 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "ArcticNimbat" <ArcticNimbat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cryptpad: 2025.6.0 -> 2025.9.0
-Date: Tue, 11 Nov 2025 10:42:05 +0000
-Message-ID: <460298.r3447412555@nixpkgs.nixlore.dev>
-In-Reply-To: <460298@nixpkgs.nixlore.dev>
-References: <460298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrsc-launcher: init at 5.29.0
+Date: Tue, 11 Nov 2025 10:42:40 +0000
+Message-ID: <460098.rc2513724906@nixpkgs.nixlore.dev>
+In-Reply-To: <460098.rc2513675617@nixpkgs.nixlore.dev>
+References: <460098@nixpkgs.nixlore.dev> <460098.rc2513675617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298#pullrequestreview-3447412555
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460098#discussion_r2513724906
+X-GitHub-Login: ArcticNimbat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openrsc-launcher/package.nix b/pkgs/by-name/op/openrsc-launcher/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      --add-flags "-jar $out/share/OpenRSC.jar --dir ~/.local/share/openrsc --no-update"
+> +  '';
+> +
+> +  meta = {
+> +    description = "OpenRSC is a free, open-source launcher for various Classic (2001-2004) RSC servers";
+> +    homepage = "https://rsc.vet/";
+> +    license = lib.licenses.agpl3Only;
+> +    platforms = [ "x86_64-linux" ];
 
-Awesome, this looks very good. Thanks, @martinetd!
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+good catch! fixed, thank you
