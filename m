@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoctorj: 3.0.0 -> 3.0.1
-Date: Tue, 11 Nov 2025 20:09:19 +0000
-Message-ID: <459327.merged.1762891759@nixpkgs.nixlore.dev>
-In-Reply-To: <459327@nixpkgs.nixlore.dev>
-References: <459327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-kiosk: 1.0.9 -> 1.0.10
+Date: Tue, 11 Nov 2025 20:40:41 +0000
+Message-ID: <459233.merged.1762893641@nixpkgs.nixlore.dev>
+In-Reply-To: <459233@nixpkgs.nixlore.dev>
+References: <459233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459327
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459233
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eaefab333b30eb92f5d478f0077598df11e1c27.
+Merged into master as cda8322b563817c26dae3028946a020156284ff2.
