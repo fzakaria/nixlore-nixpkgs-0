@@ -1,27 +1,23 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] immich: use finalAttrs.src for all immich derivations
-Date: Tue, 11 Nov 2025 15:01:18 +0000
-Message-ID: <460603.rc2514570528@nixpkgs.nixlore.dev>
+Date: Tue, 11 Nov 2025 15:01:56 +0000
+Message-ID: <460603.rc2514573024@nixpkgs.nixlore.dev>
 In-Reply-To: <460603.patch.70b94cbb0b99@nixpkgs.nixlore.dev>
 References: <460603@nixpkgs.nixlore.dev> <460603.patch.70b94cbb0b99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460603#discussion_r2514570528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460603#discussion_r2514573024
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -111,51 +112,57 @@ let
-> [...]
->    });
->  in
-> -stdenv.mkDerivation {
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "immich";
-> -  inherit version src pnpmDeps;
-> +  inherit version src;
-> +  pnpmDeps = pnpmDeps finalAttrs.src;
+> @@ -31,6 +31,7 @@
+>    pixman,
+>    vips,
+>    buildPackages,
+> +  pnpmDepsHash ? "sha256-igkO0ID0/9uPtFAXL2v5bcFbCpZK2lcYEctWBKtFKdU=",
 
-inline version, src, and pnpmDeps
+```suggestion
+```
