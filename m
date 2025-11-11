@@ -1,19 +1,31 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/relase-cuda.nix: drop 'variant' argument
-Date: Tue, 11 Nov 2025 15:34:38 +0000
-Message-ID: <460680.c3517486044@nixpkgs.nixlore.dev>
-In-Reply-To: <460680@nixpkgs.nixlore.dev>
-References: <460680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.11.3 -> 0.13.0
+Date: Tue, 11 Nov 2025 15:34:49 +0000
+Message-ID: <460623.c3517486810@nixpkgs.nixlore.dev>
+In-Reply-To: <460623@nixpkgs.nixlore.dev>
+References: <460623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460680#issuecomment-3517486044
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460623#issuecomment-3517486810
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's decide after we do the gpuChecks auto-discovery?
+@ljxfstorm wants to merge this PR.
 
-On November 11, 2025 3:05:32 PM UTC, "nixpkgs-ci[bot]" ***@***.***> wrote:
->@nixpkgs-ci[bot] requested your review on: NixOS/nixpkgs#460680 top-level/relase-cuda.nix: drop &#39;variant&#39; argument.
->
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ljxfstorm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ljxfstorm is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
