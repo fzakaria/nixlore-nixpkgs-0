@@ -1,48 +1,28 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-tex-env: Pass `pathsToLink` as an argument, not an attr.
-Date: Tue, 11 Nov 2025 11:39:34 +0000
-Message-ID: <460639.patch.ae0b6c5a8b97@nixpkgs.nixlore.dev>
-In-Reply-To: <460639@nixpkgs.nixlore.dev>
-References: <460639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 10.2.1 -> 10.3.0
+Date: Tue, 11 Nov 2025 11:41:48 +0000
+Message-ID: <460601.c3516479187@nixpkgs.nixlore.dev>
+In-Reply-To: <460601@nixpkgs.nixlore.dev>
+References: <460601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460639/commits/ae0b6c5a8b97d0bf01ac8fd335c993aa545e221e
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460601#issuecomment-3516479187
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves an issue that began with
-https://github.com/NixOS/nixpkgs/pull/451871 because `pathsToLink` is
-no longer the operative attr in the derivation. Passing it as an
-argument properly translates it to the `pathsToLinkJSON` attr that it
-needs to be.
----
- pkgs/tools/typesetting/tex/texlive/build-tex-env.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+@programmerlexi wants to merge this PR.
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-index d179ef835a92..154ad98cab05 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-@@ -45,13 +45,17 @@ lib.fix (
-     ### buildEnv with custom attributes
-     buildEnv' =
-       args:
--      (
--        buildEnv { inherit (args) name paths; }
-+      (buildEnv (
-+        {
-+          inherit (args) name paths;
-+        }
-         // lib.optionalAttrs (args ? extraOutputsToInstall) { inherit (args) extraOutputsToInstall; }
--      ).overrideAttrs
-+        // lib.optionalAttrs (args ? pathsToLink) { inherit (args) pathsToLink; }
-+      )).overrideAttrs
-         (
-           removeAttrs args [
-             "extraOutputsToInstall"
-+            "pathsToLink"
-             "name"
-             "paths"
-             "pkgs"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: programmerlexi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: programmerlexi is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
