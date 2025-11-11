@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 4.91.0 -> 4.118.0
-Date: Tue, 11 Nov 2025 22:44:08 +0000
-Message-ID: <460612.merged.1762901048@nixpkgs.nixlore.dev>
-In-Reply-To: <460612@nixpkgs.nixlore.dev>
-References: <460612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qdl: 0-unstable-2025-07-07 -> 2.2
+Date: Tue, 11 Nov 2025 22:44:29 +0000
+Message-ID: <460586.c3518992321@nixpkgs.nixlore.dev>
+In-Reply-To: <460586@nixpkgs.nixlore.dev>
+References: <460586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460612
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460586#issuecomment-3518992321
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afaba27faa8820fa4b80b110bd9f9742322d1d8e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460586`
+Commit: `8580a0b9c284d975be780217787fba186c840034`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qdl
