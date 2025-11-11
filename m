@@ -1,43 +1,78 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.libtmux: 0.46.1 -> 0.46.2
-Date: Tue, 11 Nov 2025 17:33:15 +0000
-Message-ID: <460720.patch.b82c34c0c4c6@nixpkgs.nixlore.dev>
-In-Reply-To: <460720@nixpkgs.nixlore.dev>
-References: <460720@nixpkgs.nixlore.dev>
+Subject: nixos/onlyoffice: flush database on module stop
+Date: Tue, 11 Nov 2025 17:33:24 +0000
+Message-ID: <460721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460720/commits/b82c34c0c4c6837268ca8e10254dd2f53718897a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460721
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tmux-python/libtmux/compare/refs/tags/v0.46.1...refs/tags/v0.46.2
+### Nixpkgs version
 
-Changelog: https://github.com/tmux-python/libtmux/raw/v0.46.2/CHANGES
-(cherry picked from commit bcfb2cb00419d1ba4a22c8307debc50adbdb19a3)
+- Unstable (25.11)
+
+### Describe the bug
+
+When the documentserver is restarted while there's still changes in flight, we suspect open changes are not flushed to the database and are lost.
+
+### Steps to reproduce
+
+* open a document
+* make a change
+* within the timeout after which changes are flushed to the filesystem, restart the modules
+
+### Expected behaviour
+
+the changes are flushed to the filesystem before restarting
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.3, NixOS, 25.11 (Xantusia), 25.11.20251022.5765eaa`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.32pre20250919_4384ec24`
+ - channels(root): `"nixos-20.03pre194293.2436c27541b"`
+ - nixpkgs: `/home/aengelen/nixpkgs`
+
+### Notify maintainers
+
+
+
 ---
- pkgs/development/python-modules/libtmux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index 22aa7862545b..924ae4d87128 100644
---- a/pkgs/development/python-modules/libtmux/default.nix
-+++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "libtmux";
--  version = "0.46.1";
-+  version = "0.46.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tmux-python";
-     repo = "libtmux";
-     tag = "v${version}";
--    hash = "sha256-x+zEfHFTAF0m6j/WFmelcBVOzh7oJE02BdB3bz/EcNM=";
-+    hash = "sha256-M3su+bDFuvmNEDVK+poWfxwbpsw/0L1/R6Z4CL0mvZ4=";
-   };
- 
-   postPatch = ''
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460721
