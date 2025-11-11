@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.detachhead.basedpyright: 1.32.1 -> 1.33.0
-Date: Tue, 11 Nov 2025 06:35:57 +0000
-Message-ID: <460582.patch.b7ac886ea8ed@nixpkgs.nixlore.dev>
-In-Reply-To: <460582@nixpkgs.nixlore.dev>
-References: <460582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
+Date: Tue, 11 Nov 2025 06:39:02 +0000
+Message-ID: <460557.rc2513022936@nixpkgs.nixlore.dev>
+In-Reply-To: <460557.rc2512917887@nixpkgs.nixlore.dev>
+References: <460557@nixpkgs.nixlore.dev> <460557.rc2512917887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460582/commits/b7ac886ea8ed8fcb1152a7dce332e002990c3afb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#discussion_r2513022936
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/detachhead.basedpyright/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stremio-service/package.nix b/pkgs/by-name/st/stremio-service/package.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +    description = "Modern media center that gives you the freedom to watch everything you want (Service only)";
+> +    homepage = "https://www.stremio.com/";
+> +    license = with lib.licenses; [
+> +      gpl2Only
+> +      unfree # server.js is unfree
+> +    ];
+> +    maintainers = with lib.maintainers; [
+> +      griffi-gh
 
-diff --git a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-index 5b6bdc7566e4..fbab38cd490a 100644
---- a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "basedpyright";
-     publisher = "detachhead";
--    version = "1.32.1";
--    hash = "sha256-nipb8ilZ43V/7WnDO0Lo7ctFdjAmHtH0WUkupFUSlMQ=";
-+    version = "1.33.0";
-+    hash = "sha256-y4/DYRn6DXI1DMtWfoILw1LCkR2kT9cYu0wdtNWAgpw=";
-   };
-   meta = {
-     changelog = "https://github.com/detachhead/basedpyright/releases";
+what other thread? the one you linked said "i don't have time to edit NOW", not "i don't wanna maintain anymore"
