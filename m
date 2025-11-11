@@ -1,33 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-vault: 7.7.5 -> 7.6.5
-Date: Tue, 11 Nov 2025 05:51:02 +0000
-Message-ID: <460421.r3446365612@nixpkgs.nixlore.dev>
-In-Reply-To: <460421@nixpkgs.nixlore.dev>
-References: <460421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.wgebis_mailgun: 0.8.0 -> 0.8.1
+Date: Tue, 11 Nov 2025 05:55:47 +0000
+Message-ID: <460512.merged.1762840547@nixpkgs.nixlore.dev>
+In-Reply-To: <460512@nixpkgs.nixlore.dev>
+References: <460512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460421#pullrequestreview-3446365612
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460512
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for this, builds and works.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 460421`
-Commit: `735b827525b296a13617680c367169d20ee11e51`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aws-vault
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Merged into master as e70acc498845ae579d3a1ed9bba4fccfb5617deb.
