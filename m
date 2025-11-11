@@ -1,31 +1,33 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] tautulli: modernize
-Date: Tue, 11 Nov 2025 20:10:09 +0000
-Message-ID: <460756.patch.b4c511cef3d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] fishPlugins.github-copilot-cli-fish: modernise
+Date: Tue, 11 Nov 2025 20:10:10 +0000
+Message-ID: <460756.patch.1b047dbd28f2@nixpkgs.nixlore.dev>
 In-Reply-To: <460756@nixpkgs.nixlore.dev>
 References: <460756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/b4c511cef3d8eada89512d1579f2c4d6fe7c4d37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/1b047dbd28f222cbf6b12c060c7ae923dd4a3bdc
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tautulli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/shells/fish/plugins/github-copilot-cli-fish.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
-index f2f059be025e..6bd614eaa089 100644
---- a/pkgs/servers/tautulli/default.nix
-+++ b/pkgs/servers/tautulli/default.nix
-@@ -20,7 +20,7 @@ buildPythonApplication rec {
+diff --git a/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix b/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
+index 0a6b078aad78..a0a9761a1db4 100644
+--- a/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
++++ b/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
+@@ -10,8 +10,8 @@ buildFishPlugin rec {
  
    src = fetchFromGitHub {
-     owner = "Tautulli";
+     owner = "z11i";
 -    repo = pname;
-+    repo = "Tautulli";
-     tag = "v${version}";
-     sha256 = "sha256-nqSqWRst+gx9aZ2Ko+/tKzpQX7wuU4Bn3vLR5F87aJA=";
+-    rev = version;
++    repo = "github-copilot-cli.fish";
++    tag = version;
+     hash = "sha256-CFXbeO0euC/UtvQV0KCz4WQfdJgsuXKPM6M9oaw7hvg=";
    };
+ 
