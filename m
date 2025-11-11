@@ -1,31 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxai: 2.0.1 -> 2.0.2
-Date: Tue, 11 Nov 2025 20:14:16 +0000
-Message-ID: <460662.c3518589221@nixpkgs.nixlore.dev>
-In-Reply-To: <460662@nixpkgs.nixlore.dev>
-References: <460662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: 469rc9 -> 469e
+Date: Tue, 11 Nov 2025 20:14:36 +0000
+Message-ID: <460716.r3449859749@nixpkgs.nixlore.dev>
+In-Reply-To: <460716@nixpkgs.nixlore.dev>
+References: <460716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460662#issuecomment-3518589221
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460716#pullrequestreview-3449859749
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vinnymeller wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vinnymeller is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vinnymeller is a maintainer of all touched packages.
+## `nixpkgs-review` result
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Command: `nixpkgs-review pr 460716`
+Commit: `e86a5e300a5f4ae8b168e36934484ba2864636e8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ut1999
+
+Multiplayer games start correctly, looks great! Thanks @corps-fini
+
+Reviewed-by: dwt <dwt@users.noreply.github.com>
