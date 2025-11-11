@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit: 3.12.3 -> 3.13.1
-Date: Tue, 11 Nov 2025 00:30:46 +0000
-Message-ID: <460513.c3514472589@nixpkgs.nixlore.dev>
-In-Reply-To: <460513@nixpkgs.nixlore.dev>
-References: <460513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu-ti: disable deploy script generation
+Date: Tue, 11 Nov 2025 00:30:58 +0000
+Message-ID: <460106.r3445724582@nixpkgs.nixlore.dev>
+In-Reply-To: <460106@nixpkgs.nixlore.dev>
+References: <460106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460513#issuecomment-3514472589
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460106#pullrequestreview-3445724582
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leaving this as a draft for a few days.
+Approved.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>
