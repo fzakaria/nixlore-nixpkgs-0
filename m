@@ -1,30 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "RodEsp" <RodEsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reevr: add build options, add mrtnvgr to maintainers
-Date: Tue, 11 Nov 2025 20:05:48 +0000
-Message-ID: <460283.rc2515586630@nixpkgs.nixlore.dev>
-In-Reply-To: <460283.patch.7a72af18f6ef@nixpkgs.nixlore.dev>
-References: <460283@nixpkgs.nixlore.dev> <460283.patch.7a72af18f6ef@nixpkgs.nixlore.dev>
+Subject: Re: vintagestory: auto-update script
+Date: Tue, 11 Nov 2025 20:06:59 +0000
+Message-ID: <460371.c3518568472@nixpkgs.nixlore.dev>
+In-Reply-To: <460371@nixpkgs.nixlore.dev>
+References: <460371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460283#discussion_r2515586630
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460371#issuecomment-3518568472
+X-GitHub-Login: RodEsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reevr/package.nix b/pkgs/by-name/re/reevr/package.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace-fail "COPY_PLUGIN_AFTER_BUILD TRUE" "COPY_PLUGIN_AFTER_BUILD FALSE"
-> +  '';
-> +
-> +  cmakeFlags = [
-> +    "-DCMAKE_AR=${lib.getExe' stdenv.cc.cc "gcc-ar"}"
-> +    "-DCMAKE_RANLIB=${lib.getExe' stdenv.cc.cc "gcc-ranlib"}"
+Gotcha, sorry, I'm uninitiated in authoring nix packages and the general nixpkgs contributor ecosystem (have only contributed a few manual updates of package versions here and there).
 
-```suggestion
-    (lib.cmakeFeature "CMAKE_AR" (lib.getExe' stdenv.cc.cc "gcc-ar"))
-    (lib.cmakeFeature "CMAKE_RANLIB" (lib.getExe' stdenv.cc.cc "gcc-ranlib"))
-```
+Rest assured I will not enforce any sort of copyright or IP if someone wants to write something based on things in my dotfiles (I'll take a look at what/how to explicitly license soon)
