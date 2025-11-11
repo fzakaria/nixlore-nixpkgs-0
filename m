@@ -1,43 +1,33 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] whatstyle: modernise, update postPatch
-Date: Tue, 11 Nov 2025 20:10:13 +0000
-Message-ID: <460756.patch.1cc8527b64ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] sachet: modernise
+Date: Tue, 11 Nov 2025 20:10:14 +0000
+Message-ID: <460756.patch.2a45d0e5eda9@nixpkgs.nixlore.dev>
 In-Reply-To: <460756@nixpkgs.nixlore.dev>
 References: <460756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/1cc8527b64cae597ef0be4e0aa320b1455a5b6b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/2a45d0e5eda97dbdbf26dcfd9d3aa22d8795d4b8
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/whatstyle/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/monitoring/prometheus/sachet.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/whatstyle/default.nix b/pkgs/development/tools/misc/whatstyle/default.nix
-index fa1470213238..ca9839c2fedf 100644
---- a/pkgs/development/tools/misc/whatstyle/default.nix
-+++ b/pkgs/development/tools/misc/whatstyle/default.nix
-@@ -11,15 +11,15 @@ python3.pkgs.buildPythonApplication rec {
-   format = "setuptools";
+diff --git a/pkgs/servers/monitoring/prometheus/sachet.nix b/pkgs/servers/monitoring/prometheus/sachet.nix
+index 168694f24e85..27384f4ac18e 100644
+--- a/pkgs/servers/monitoring/prometheus/sachet.nix
++++ b/pkgs/servers/monitoring/prometheus/sachet.nix
+@@ -10,8 +10,8 @@ buildGoModule rec {
+ 
    src = fetchFromGitHub {
-     owner = "mikr";
+     owner = "messagebird";
 -    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-4LCZAEUQFPl4CBPeuqsodiAlwd8uBg+SudF5d+Vz4Gc=";
-+    repo = "whatstyle";
-+    tag = "v${version}";
-+    hash = "sha256-4LCZAEUQFPl4CBPeuqsodiAlwd8uBg+SudF5d+Vz4Gc=";
+-    rev = version;
++    repo = "sachet";
++    tag = version;
+     hash = "sha256-zcFViE1/B+wrkxZ3YIyfy2IBbxLvXOf8iK/6eqZb1ZQ=";
    };
  
-   # Fix references to previous version, to avoid confusion:
-   postPatch = ''
--    substituteInPlace setup.py --replace 0.1.6 ${version}
--    substituteInPlace ${pname}.py --replace 0.1.6 ${version}
-+    substituteInPlace setup.py --replace-fail 0.1.6 ${version}
-+    substituteInPlace whatstyle.py --replace-fail 0.1.6 ${version}
-   '';
- 
-   nativeCheckInputs = [
