@@ -1,56 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headscale: 0.27.0 -> 0.27.1
-Date: Tue, 11 Nov 2025 20:06:59 +0000
-Message-ID: <460754.patch.4218d72c84a8@nixpkgs.nixlore.dev>
-In-Reply-To: <460754@nixpkgs.nixlore.dev>
-References: <460754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ansible-compat: 25.1.5 -> 25.8.1
+Date: Tue, 11 Nov 2025 20:09:06 +0000
+Message-ID: <460755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460754/commits/4218d72c84a88a9e3799ea5a9addf17ca6ed615b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460755
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/headscale/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Solves https://github.com/NixOS/nixpkgs/issues/460422
 
-diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
-index 30ed1bda6506..cdb39fb69975 100644
---- a/pkgs/by-name/he/headscale/package.nix
-+++ b/pkgs/by-name/he/headscale/package.nix
-@@ -11,24 +11,24 @@
- }:
- buildGoModule rec {
-   pname = "headscale";
--  version = "0.27.0";
-+  version = "0.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "juanfont";
-     repo = "headscale";
-     tag = "v${version}";
--    hash = "sha256-bWY12OW2gc5m6xdEJYh6xBixUMKYRuSBH4lCkcToL04=";
-+    hash = "sha256-eMqGJL+dxBThtW+0uMvnP5n2gk2kwOao6SukA38OMOE=";
-   };
- 
--  vendorHash = "sha256-GUIzlPRsyEq1uSTzRNds9p1uVu4pTeH5PAxrJ5Njhis=";
-+  postPatch = ''
-+    substituteInPlace hscontrol/types/version.go \
-+      --replace-fail 'Version:   "dev"' 'Version: "${version}"' \
-+      --replace-fail 'Commit:    "unknown"' 'Commit: "${src.tag}"'
-+  '';
- 
--  subPackages = [ "cmd/headscale" ];
-+  vendorHash = "sha256-VOi4PGZ8I+2MiwtzxpKc/4smsL5KcH/pHVkjJfAFPJ0=";
- 
--  ldflags = [
--    "-s"
--    "-w"
--    "-X github.com/juanfont/headscale/cmd/headscale/cli.Version=v${version}"
--  ];
-+  subPackages = [ "cmd/headscale" ];
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460755
+base-commit: 2bbfb713196ae4cf5428530e8387cadcf95d3e2f
