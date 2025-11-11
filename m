@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2025-11-03 -> 0-unstable-2025-11-10
-Date: Tue, 11 Nov 2025 13:53:53 +0000
-Message-ID: <460535.merged.1762869233@nixpkgs.nixlore.dev>
-In-Reply-To: <460535@nixpkgs.nixlore.dev>
-References: <460535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.31.13 -> 1.32.1
+Date: Tue, 11 Nov 2025 13:54:09 +0000
+Message-ID: <460424.merged.1762869249@nixpkgs.nixlore.dev>
+In-Reply-To: <460424@nixpkgs.nixlore.dev>
+References: <460424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460424
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0730692f22499a3f6cf86cc68538de696dceec56.
+Merged into master as 80e6f8b5a7c26c84a43c70e3e19974c0c461e206.
