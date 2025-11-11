@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] distcc: Add darwin as a platform
-Date: Sun, 09 Nov 2025 09:21:56 +0000
-Message-ID: <426957.merged.1762680116@nixpkgs.nixlore.dev>
-In-Reply-To: <426957@nixpkgs.nixlore.dev>
-References: <426957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tal-noisemaker: init at 5.0.6
+Date: Tue, 11 Nov 2025 11:17:32 +0000
+Message-ID: <426895.c3516372859@nixpkgs.nixlore.dev>
+In-Reply-To: <426895@nixpkgs.nixlore.dev>
+References: <426895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426957
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426895#issuecomment-3516372859
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c70669f576f16d0ac17be756b5721a6964c368f.
+FYI, `distrho-ports` provides this plugin, but I'm not sure if it's the latest version.
