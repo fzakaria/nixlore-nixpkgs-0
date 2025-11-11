@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_vesktop_1.5.8_=E2=86=92_1.6.1?=
-Date: Tue, 11 Nov 2025 12:43:10 +0000
-Message-ID: <460160.closed.1762864990@nixpkgs.nixlore.dev>
-In-Reply-To: <460160@nixpkgs.nixlore.dev>
-References: <460160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Firefox: 144.0.2 -> 145.0; 140.4.0esr -> 1405.0esr
+Date: Tue, 11 Nov 2025 12:49:28 +0000
+Message-ID: <460551.merged.1762865368@nixpkgs.nixlore.dev>
+In-Reply-To: <460551@nixpkgs.nixlore.dev>
+References: <460551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460160
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460551
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1cfa94dfbbbc73b2532341a3fb9bb1fb10f977dc.
