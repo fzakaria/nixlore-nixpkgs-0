@@ -1,100 +1,73 @@
-From: "SebastianStork" <SebastianStork@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/outline: shellcheck errors
-Date: Tue, 11 Nov 2025 18:50:43 +0000
-Message-ID: <460738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.25.0 -> 1.25.1
+Date: Tue, 11 Nov 2025 18:59:19 +0000
+Message-ID: <460739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460738
-X-GitHub-Login: SebastianStork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460739
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (25.05)
-
-### Describe the bug
-
-When I enable shellcheck for the systemd service, I get the following error:
+needs to target staging because of go 1.25.3
 ```
-error: builder for '/nix/store/4pnwpc3il1ni4isck7yf55k2gv8v69k7-unit-script-outline-start.drv' failed with exit code 1;
-       last 17 log lines:
-       >
-       > In /nix/store/f9xrdza98q0xhhmcqslynfnd0r3xsjym-unit-script-outline-start/bin/outline-start line 6:
-       > export SECRET_KEY="$(head -n1 /var/lib/outline/secret_key)"
-       >        ^--------^ SC2155 (warning): Declare and assign separately to avoid masking return values.
-       >
-       >
-       > In /nix/store/f9xrdza98q0xhhmcqslynfnd0r3xsjym-unit-script-outline-start/bin/outline-start line 7:
-       > export UTILS_SECRET="$(head -n1 /var/lib/outline/utils_secret)"
-       >        ^----------^ SC2155 (warning): Declare and assign separately to avoid masking return values.
-       >
-       >
-       > In /nix/store/f9xrdza98q0xhhmcqslynfnd0r3xsjym-unit-script-outline-start/bin/outline-start line 12:
-       > export OIDC_CLIENT_SECRET="$(head -n1 /run/secrets/outline/gitlab-auth-secret)"
-       >        ^----------------^ SC2155 (warning): Declare and assign separately to avoid masking return values.
-       >
-       > For more information:
-       >   https://www.shellcheck.net/wiki/SC2155 -- Declare and assign separately to ...
-       For full logs, run:
-         nix log /nix/store/4pnwpc3il1ni4isck7yf55k2gv8v69k7-unit-script-outline-start.drv
+> Running phase: unpackPhase
+> unpacking source archive /nix/store/l0fwmpxl3wxv86524lv7y475306j4p9d-source
+> source root is source
+> Running phase: patchPhase
+> applying patch /nix/store/z61a6xfx9pmxcqf63yfycbxp2z5gv5y0-static-root-path.patch
+> patching file modules/setting/server.go
+> Hunk #1 succeeded at 348 (offset -3 lines).
+> Running phase: updateAutotoolsGnuConfigScriptsPhase
+> Running phase: configurePhase
+> Running phase: buildPhase
+> go: go.mod requires go >= 1.25.3 (running go 1.25.2; GOTOOLCHAIN=local)
+For full logs, run:
+ nix log /nix/store/dm6qfcsi0v837nh6h4md60z08g6x0acp-gitea-1.25.1-go-modules.drv
+error: Cannot build '/nix/store/dm6qfcsi0v837nh6h4md60z08g6x0acp-gitea-1.25.1-go-modules.drv'.
+Reason: builder failed with exit code 1.
+Output paths:
+ /nix/store/r266q38myqigcp2vvv2lpzzmfsrkh7rz-gitea-1.25.1-go-modules
 ```
+## Things done
 
-It seems like making all shell scripts shellcheck compliant is an ongoing effort (see the description of `systemd.enableStrictShellChecks`). I want to do my part here :)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Steps to reproduce
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Enable `systemd.services.outline.enableStrictShellChecks` or `systemd.enableStrictShellChecks` with any normal outline configuration.
-
-### Expected behaviour
-
-The systemd service's `script` should be shellcheck compliant.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.56, NixOS, 25.05 (Warbler), 25.05.20251110.c244830`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - nixpkgs: `/nix/store/y49qqnpqd04nkkanxrq1x637qa61ckpg-source`
-
-### Notify maintainers
-
-@cab404 @yrd (The module doesn't seem to have a dedicated maintainer)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/460738
+GitHub: https://github.com/NixOS/nixpkgs/pull/460739
+base-commit: c92e61274db29937375eb5b8309779f97d4f39f1
