@@ -1,15 +1,22 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-repo: 2.58 -> 2.59
-Date: Tue, 11 Nov 2025 16:01:10 +0000
-Message-ID: <460585.merged.1762876870@nixpkgs.nixlore.dev>
-In-Reply-To: <460585@nixpkgs.nixlore.dev>
-References: <460585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: use finalAttrs.src for all immich derivations
+Date: Tue, 11 Nov 2025 16:07:54 +0000
+Message-ID: <460603.rc2514808225@nixpkgs.nixlore.dev>
+In-Reply-To: <460603.rc2514573024@nixpkgs.nixlore.dev>
+References: <460603@nixpkgs.nixlore.dev> <460603.rc2514573024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460585
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460603#discussion_r2514808225
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0059957e0b1d76b7f0b6805293d5fe43a055d6bc.
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+> @@ -31,6 +31,7 @@
+>    pixman,
+>    vips,
+>    buildPackages,
+> +  pnpmDepsHash ? "sha256-igkO0ID0/9uPtFAXL2v5bcFbCpZK2lcYEctWBKtFKdU=",
+
+The same way you override the src: overrideAttrs.
