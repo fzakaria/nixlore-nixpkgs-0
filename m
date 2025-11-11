@@ -1,44 +1,38 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] gcadapter-oc-kmod: modernize
-Date: Tue, 11 Nov 2025 20:10:07 +0000
-Message-ID: <460756.patch.e6245d66ce46@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] fishPlugins.bass: modernize
+Date: Tue, 11 Nov 2025 20:10:08 +0000
+Message-ID: <460756.patch.d65b2218b3ad@nixpkgs.nixlore.dev>
 In-Reply-To: <460756@nixpkgs.nixlore.dev>
 References: <460756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/e6245d66ce464f521c12ca075b23bc0940d914d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/d65b2218b3ad1a7461151a5420546202cc4fd45a
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/gcadapter-oc-kmod/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/shells/fish/plugins/bass.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/gcadapter-oc-kmod/default.nix b/pkgs/os-specific/linux/gcadapter-oc-kmod/default.nix
-index 3db979bee6d9..e269916674d3 100644
---- a/pkgs/os-specific/linux/gcadapter-oc-kmod/default.nix
-+++ b/pkgs/os-specific/linux/gcadapter-oc-kmod/default.nix
-@@ -4,19 +4,18 @@
-   fetchFromGitHub,
-   kernel,
-   kernelModuleMakeFlags,
--  kmod,
+diff --git a/pkgs/shells/fish/plugins/bass.nix b/pkgs/shells/fish/plugins/bass.nix
+index 4894e95c2b47..2749828cbafe 100644
+--- a/pkgs/shells/fish/plugins/bass.nix
++++ b/pkgs/shells/fish/plugins/bass.nix
+@@ -5,13 +5,13 @@
+   python3,
  }:
  
- let
-   kerneldir = "lib/modules/${kernel.modDirVersion}";
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "gcadapter-oc-kmod";
-   version = "unstable-2021-12-11";
+-buildFishPlugin rec {
++buildFishPlugin {
+   pname = "bass";
+   version = "1.0-unstable-2021-02-18";
  
    src = fetchFromGitHub {
-     owner = "HannesMann";
+     owner = "edc";
 -    repo = pname;
-+    repo = "gcadapter-oc-kmod";
-     rev = "d4ddf15deb74c51dbdfc814d481ef127c371f444";
-     sha256 = "sha256-bHA1611rcO8/d48b1CHsiurEt3/n+5WErtHXAU7Eh1o=";
++    repo = "bass";
+     rev = "2fd3d2157d5271ca3575b13daec975ca4c10577a";
+     sha256 = "0mb01y1d0g8ilsr5m8a71j6xmqlyhf8w4xjf00wkk8k41cz3ypky";
    };
