@@ -1,17 +1,53 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-tex-env: Pass `pathsToLink` as an argument, not an attr.
-Date: Tue, 11 Nov 2025 12:03:58 +0000
-Message-ID: <460639.r3447750692@nixpkgs.nixlore.dev>
-In-Reply-To: <460639@nixpkgs.nixlore.dev>
-References: <460639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.111 -> 0.8.113
+Date: Tue, 11 Nov 2025 12:07:59 +0000
+Message-ID: <460638.c3516575795@nixpkgs.nixlore.dev>
+In-Reply-To: <460638@nixpkgs.nixlore.dev>
+References: <460638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460639#pullrequestreview-3447750692
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460638#issuecomment-3516575795
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460638`
+Commit: [`854101c427d5cb069708ac234f4b5975656b2a18`](https://github.com/NixOS/nixpkgs/commit/854101c427d5cb069708ac234f4b5975656b2a18) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/854101c427d5cb069708ac234f4b5975656b2a18..pull/460638/head))
+Merge: [`cb8a24cd2726ce1c342fbe53fe72c015feda58c2`](https://github.com/NixOS/nixpkgs/commit/cb8a24cd2726ce1c342fbe53fe72c015feda58c2)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/19264507451
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- xemu
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- xemu
