@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.13.7 -> 0.13.8
-Date: Tue, 11 Nov 2025 22:10:10 +0000
-Message-ID: <460766.merged.1762899010@nixpkgs.nixlore.dev>
-In-Reply-To: <460766@nixpkgs.nixlore.dev>
-References: <460766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notion-appimage: init at version 4.23.0
+Date: Tue, 11 Nov 2025 22:14:04 +0000
+Message-ID: <460767.c3518918455@nixpkgs.nixlore.dev>
+In-Reply-To: <460767@nixpkgs.nixlore.dev>
+References: <460767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460766
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767#issuecomment-3518918455
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bee1c5a592c2adb705b44666b071b1e558119ab2.
+> Updated an squashed to comply with commit conventions.
+
+There should be a separate commit `maintainers: add jcorbalanm`.
+
+
+
+> Notion itself does not provide a Linux binary. Repackaging for Linux is above my capabilities.
+
+Can't we use https://github.com/jcorbalanm/notion-appimage/blob/main/build.sh to do the repackaging?
