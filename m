@@ -1,52 +1,34 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/51] haskellPackages.proto3-wire: update list of required patches
-Date: Tue, 11 Nov 2025 10:00:07 +0000
-Message-ID: <460624.patch.f566020603c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/51] top-level/release-haskell.nix: stop redundantly git-annex w/ 9.10
+Date: Tue, 11 Nov 2025 10:00:08 +0000
+Message-ID: <460624.patch.b44e04717461@nixpkgs.nixlore.dev>
 In-Reply-To: <460624@nixpkgs.nixlore.dev>
 References: <460624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460624/commits/f566020603c18074b1887a38a029aa63a177fd07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460624/commits/b44e0471746186700366d6da8765def2cecf8518
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.4.4 incorporates most of the patches we need, but introduces a too
-strict upper bound on doctest we need to lift.
 ---
- .../haskell-modules/configuration-common.nix     | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ pkgs/top-level/release-haskell.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 949cbc977e0b..aff64750eeeb 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2958,24 +2958,14 @@ with haskellLib;
-   # https://github.com/mchav/snappy-hs/commit/400490df38e0db7f353c0427f034a231bdf73098#r167007963
-   snappy-hs = doJailbreak super.snappy-hs;
- 
-+  # Too strict upper bound on doctest
-+  # https://github.com/awakesecurity/proto3-wire/pull/111
-   proto3-wire = appendPatches [
-     (fetchpatch {
--      # https://github.com/awakesecurity/proto3-wire/pull/108
-       name = "add-reverse-encoders-for-packed-repeated-fields.patch";
--      url = "https://github.com/awakesecurity/proto3-wire/commit/d4376fb6f1c1ac03ee8ec5c5793700ca6508ea70.patch";
--      hash = "sha256-vtEYg/jLoTn1YRVhQJi6kyta+U4XiWeS7i1ZSN7BYf8=";
--      includes = [
--        "**.cabal"
--        "*.hs"
--      ];
--    })
--    (fetchpatch {
--      # https://github.com/awakesecurity/proto3-wire/pull/111
--      name = "support-LTS-24.patch";
--      url = "https://github.com/awakesecurity/proto3-wire/commit/35fd88c4daf6643135db6da9ab6ed6d6f33eb3de.patch";
-+      url = "https://github.com/awakesecurity/proto3-wire/commit/fcc53d9935b64b6d8aaf65c8cef17f4bbed56867.patch";
-       hash = "sha256-GzXlweRshVLA29xVHhJSRIU40y+KtAplIqfvp0I8cY0=";
-     })
--
-   ] super.proto3-wire;
- 
-   # 2024-07-27: building test component requires non-trivial custom build steps
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index f803f7f47dc3..ef7ec29175cf 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -548,9 +548,8 @@ let
+       cabal2nix-unstable = released;
+       funcmp = released;
+       git-annex = [
+-        # for 9.10, test that using filepath (instead of filepath-bytestring) works.
+-        compilerNames.ghc9102
+-        compilerNames.ghc9103
++        # test that -f-OsPath still works correctly
++        compilerNames.ghc984
+       ];
+       haskell-language-server = released;
+       hoogle = released;
