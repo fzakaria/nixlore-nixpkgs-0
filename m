@@ -1,39 +1,55 @@
-From: =?utf-8?q?Andr=C3=A9_Schr=C3=B6der?= <andre.schroeder@andresco.de>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxModules.lua: 0.10.28 -> 0.10.29
-Date: Tue, 11 Nov 2025 02:03:53 +0000
-Message-ID: <460544.patch.4fbbf035e6ca@nixpkgs.nixlore.dev>
-In-Reply-To: <460544@nixpkgs.nixlore.dev>
-References: <460544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regina-normal: fix darwin tests
+Date: Tue, 11 Nov 2025 02:04:34 +0000
+Message-ID: <460474.c3514665754@nixpkgs.nixlore.dev>
+In-Reply-To: <460474@nixpkgs.nixlore.dev>
+References: <460474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460544/commits/4fbbf035e6cab6bef6055337e7f0e04e55c03daf
-X-GitHub-Login: schra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460474#issuecomment-3514665754
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index b7b8c50e7a21..c414553c676c 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -384,14 +384,14 @@ let
- 
-     lua = rec {
-       name = "lua";
--      version = "0.10.28";
-+      version = "0.10.29";
- 
-       src = fetchFromGitHub {
-         name = "lua";
-         owner = "openresty";
-         repo = "lua-nginx-module";
-         rev = "v${version}";
--        hash = "sha256-GT1PpJWpEu5EciK4n9ZDz1gIU/ZdC/SAsIdu0niQy8o=";
-+        hash = "sha256-z62Vwrthl1FJiTdrdhifZZe6crdi8c6sTkUim6KmVlU=";
-       };
- 
-       inputs = [ luajit_openresty ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460474`
+Commit: [`3e36d580767da350ba24508cabba09b357427b60`](https://github.com/NixOS/nixpkgs/commit/3e36d580767da350ba24508cabba09b357427b60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e36d580767da350ba24508cabba09b357427b60..pull/460474/head))
+Merge: [`da7658fa1ed934f01c32b025783f99249e939cc2`](https://github.com/NixOS/nixpkgs/commit/da7658fa1ed934f01c32b025783f99249e939cc2)
+
+Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/19251044345
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.regina
+- regina-normal (python313Packages.regina)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.regina
+- regina-normal (python313Packages.regina)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- python312Packages.regina
+- regina-normal (python313Packages.regina)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.regina
+- regina-normal (python313Packages.regina)
