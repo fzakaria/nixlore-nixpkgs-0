@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-hls-client: 1.6.0 -> 1.6.1
-Date: Tue, 11 Nov 2025 21:19:58 +0000
-Message-ID: <460607.r3450193886@nixpkgs.nixlore.dev>
-In-Reply-To: <460607@nixpkgs.nixlore.dev>
-References: <460607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: 1.10.4 -> 1.11.0
+Date: Tue, 11 Nov 2025 21:20:26 +0000
+Message-ID: <460616.r3450196190@nixpkgs.nixlore.dev>
+In-Reply-To: <460616@nixpkgs.nixlore.dev>
+References: <460616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460607#pullrequestreview-3450193886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460616#pullrequestreview-3450196190
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
