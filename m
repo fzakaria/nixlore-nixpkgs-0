@@ -1,28 +1,76 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.1.311 -> 4.2.179
-Date: Tue, 11 Nov 2025 23:07:08 +0000
-Message-ID: <460786.c3519066799@nixpkgs.nixlore.dev>
-In-Reply-To: <460786@nixpkgs.nixlore.dev>
-References: <460786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spectral-cube: 0.6.6-unstable-2025-06-11 -> 0.6.7
+Date: Tue, 11 Nov 2025 23:10:20 +0000
+Message-ID: <460684.c3519071960@nixpkgs.nixlore.dev>
+In-Reply-To: <460684@nixpkgs.nixlore.dev>
+References: <460684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460786#issuecomment-3519066799
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460684#issuecomment-3519071960
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zh4ngx wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: zh4ngx is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 460684`
+Commit: `2b2476587d2850e9ba64cef92b33d709efcb5bf1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+- python313Packages.pvextractor
+- python313Packages.pvextractor.dist
+- python313Packages.spectral-cube
+- python313Packages.spectral-cube.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+- python313Packages.pvextractor
+- python313Packages.pvextractor.dist
+- python313Packages.spectral-cube
+- python313Packages.spectral-cube.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+- python313Packages.pvextractor
+- python313Packages.pvextractor.dist
+- python313Packages.spectral-cube
+- python313Packages.spectral-cube.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+- python313Packages.pvextractor
+- python313Packages.pvextractor.dist
+- python313Packages.spectral-cube
+- python313Packages.spectral-cube.dist
