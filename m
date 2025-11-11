@@ -1,30 +1,28 @@
-From: "osbm" <osbm@osbm.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dysk: adopt by osbm
-Date: Tue, 11 Nov 2025 10:33:55 +0000
-Message-ID: <460631.patch.b02b789a0a21@nixpkgs.nixlore.dev>
-In-Reply-To: <460631@nixpkgs.nixlore.dev>
-References: <460631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: fix cross-compilation
+Date: Tue, 11 Nov 2025 10:37:10 +0000
+Message-ID: <460621.c3516206033@nixpkgs.nixlore.dev>
+In-Reply-To: <460621@nixpkgs.nixlore.dev>
+References: <460621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460631/commits/b02b789a0a215be8eeaa7df8a6a05770f4b8e49a
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460621#issuecomment-3516206033
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dy/dysk/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@Prince213 wants to merge this PR.
 
-diff --git a/pkgs/by-name/dy/dysk/package.nix b/pkgs/by-name/dy/dysk/package.nix
-index 8babd1ac5912..cef88e954933 100644
---- a/pkgs/by-name/dy/dysk/package.nix
-+++ b/pkgs/by-name/dy/dysk/package.nix
-@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       koral
-+      osbm
-     ];
-     mainProgram = "dysk";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Prince213 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Prince213 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
