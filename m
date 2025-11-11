@@ -1,23 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arjun: 2.2.7 -> 2.2.7-unstable-2025-02-20
-Date: Tue, 11 Nov 2025 10:41:25 +0000
-Message-ID: <460451.rc2513720677@nixpkgs.nixlore.dev>
-In-Reply-To: <460451.patch.3e6b7e640054@nixpkgs.nixlore.dev>
-References: <460451@nixpkgs.nixlore.dev> <460451.patch.3e6b7e640054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cryptpad: 2025.6.0 -> 2025.9.0
+Date: Tue, 11 Nov 2025 10:42:05 +0000
+Message-ID: <460298.r3447412555@nixpkgs.nixlore.dev>
+In-Reply-To: <460298@nixpkgs.nixlore.dev>
+References: <460298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460451#discussion_r2513720677
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298#pullrequestreview-3447412555
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arjun/package.nix b/pkgs/by-name/ar/arjun/package.nix
-> @@ -32,7 +32,7 @@ python3.pkgs.buildPythonApplication rec {
->    meta = {
->      description = "HTTP parameter discovery suite";
->      homepage = "https://github.com/s0md3v/Arjun";
-> -    changelog = "https://github.com/s0md3v/Arjun/blob/${version}/CHANGELOG.md";
-> +    changelog = "https://github.com/s0md3v/Arjun/blob/2.2.7/CHANGELOG.md";
+Approved.
 
-I'm not sure hardcoding the version here is the way to go
+Awesome, this looks very good. Thanks, @martinetd!
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
