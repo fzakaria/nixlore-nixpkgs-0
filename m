@@ -1,82 +1,31 @@
-From: "Erik Skytthe" <ers@dbc.dk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-k8s-device-plugin init at 0.18.0
-Date: Tue, 11 Nov 2025 13:20:12 +0000
-Message-ID: <460663.patch.d3520b054121@nixpkgs.nixlore.dev>
-In-Reply-To: <460663@nixpkgs.nixlore.dev>
-References: <460663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.48.1 -> 0.49.0
+Date: Tue, 11 Nov 2025 13:23:09 +0000
+Message-ID: <460633.c3516918094@nixpkgs.nixlore.dev>
+In-Reply-To: <460633@nixpkgs.nixlore.dev>
+References: <460633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460663/commits/d3520b054121512eb41e5e0710132393d65d205a
-X-GitHub-Login: eskytthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460633#issuecomment-3516918094
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nv/nvidia-k8s-device-plugin/package.nix   | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/nv/nvidia-k8s-device-plugin/package.nix
+@genga898 wants to merge this PR.
 
-diff --git a/pkgs/by-name/nv/nvidia-k8s-device-plugin/package.nix b/pkgs/by-name/nv/nvidia-k8s-device-plugin/package.nix
-new file mode 100644
-index 000000000000..7e42943b586c
---- /dev/null
-+++ b/pkgs/by-name/nv/nvidia-k8s-device-plugin/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+  nvidiaPackages ? null,
-+}:
-+
-+buildGoModule rec {
-+  pname = "nvidia-k8s-device-plugin";
-+  version = "0.18.0";
-+  # version = "0.14.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "NVIDIA";
-+    repo = "k8s-device-plugin";
-+    rev = "v${version}";
-+    sha256 = "sha256-caZCbEvOQ1jHJua15qVMLrAVUOAxSou7mgvavDIeSNE=";
-+    # sha256 = "sha256-rN4SIX77EiXEe2LVoGYOIe4RkyPgo4TLtKuG8tC7NQk=";
-+  };
-+
-+  vendorHash = null;
-+
-+  buildInputs = lib.optional (nvidiaPackages != null) (with nvidiaPackages; [ production ]);
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ]
-+  ++ lib.optional (nvidiaPackages != null) [
-+    # lazy because unresolved nvmlDeviceCcuSetStreamState, which isn't used
-+    # anyway, but I can't figure out to link it properly for the loader to find
-+    # early
-+    "-extldflags '-Wl,-z,lazy -lnvidia-ml -lcuda'"
-+  ];
-+
-+  subPackages = [ "cmd/nvidia-device-plugin" ];
-+
-+  # Make it possible to build on machines without nivida hw
-+  makeFlags = lib.optional (nvidiaPackages != null) [
-+    "LDFLAGS=-L${nvidiaPackages.production}/lib"
-+    "CFLAGS=-I${nvidiaPackages.production}/include"
-+  ];
-+
-+  # # github.com/cilium/ebpf/internal/unix
-+  # vendor/github.com/cilium/ebpf/internal/unix/types_linux.go:40:36: undefined: linux.BPF_F_KPROBE_MULTI_RETURN
-+  # FAIL    github.com/NVIDIA/k8s-device-plugin/tests/e2e [build failed]
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "NVIDIA device plugin for Kubernetes";
-+    homepage = "https://github.com/NVIDIA/k8s-device-plugin";
-+    license = licenses.unfree; # Nividia stuff
-+    maintainers = [ ];
-+    mainProgram = "nvidia-device-plugin";
-+    platforms = platforms.linux;
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: genga898 is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
