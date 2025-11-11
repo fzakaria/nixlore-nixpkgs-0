@@ -1,19 +1,28 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-vault: init at 1.1.4
-Date: Tue, 11 Nov 2025 08:31:48 +0000
-Message-ID: <460169.r3446838228@nixpkgs.nixlore.dev>
-In-Reply-To: <460169@nixpkgs.nixlore.dev>
-References: <460169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toml-f: 0.4.2 -> 0.4.3
+Date: Tue, 11 Nov 2025 08:33:56 +0000
+Message-ID: <460362.c3515547308@nixpkgs.nixlore.dev>
+In-Reply-To: <460362@nixpkgs.nixlore.dev>
+References: <460362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460169#pullrequestreview-3446838228
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460362#issuecomment-3515547308
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@sheepforce wants to merge this PR.
 
-LGTM
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sheepforce is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sheepforce is a maintainer of all touched packages.
 
-Reviewed-by: zimward <zimward@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
