@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gonic: 0.18.0 -> 0.19.0
-Date: Mon, 10 Nov 2025 23:39:15 +0000
-Message-ID: <451920.merged.1762817955@nixpkgs.nixlore.dev>
-In-Reply-To: <451920@nixpkgs.nixlore.dev>
-References: <451920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add desktop files
+Date: Tue, 11 Nov 2025 13:43:33 +0000
+Message-ID: <451601.c3516996083@nixpkgs.nixlore.dev>
+In-Reply-To: <451601@nixpkgs.nixlore.dev>
+References: <451601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451601#issuecomment-3516996083
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aca825fc706595ba5fe4c88a0ff590a5d84d3557.
+Closing since this doesn't add anything.
+
+FYI, I added a desktop file for `zandronum` in https://github.com/NixOS/nixpkgs/pull/456766, which makes `dwarf-fortress` the last program without a desktop file in the issue you linked.
