@@ -1,159 +1,57 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tmuxp: 1.55.0 -> 1.56.0
-Date: Tue, 11 Nov 2025 02:35:17 +0000
-Message-ID: <460548.c3514731432@nixpkgs.nixlore.dev>
-In-Reply-To: <460548@nixpkgs.nixlore.dev>
-References: <460548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Firefox: 144.0.2 -> 145.0; 140.4.0esr -> 1405.0esr
+Date: Tue, 11 Nov 2025 02:37:11 +0000
+Message-ID: <460551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460548#issuecomment-3514731432
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460551
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://www.firefox.com/en-US/firefox/145.0/releasenotes/
+https://www.firefox.com/en-US/firefox/140.5.0/releasenotes/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 460548`
-Commit: [`c669b8e887efd9a3838a5e75ca824a599963659f`](https://github.com/NixOS/nixpkgs/commit/c669b8e887efd9a3838a5e75ca824a599963659f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c669b8e887efd9a3838a5e75ca824a599963659f..pull/460548/head))
-Merge: [`1e66c8185cea5879058ec7e55f70d31fff7284aa`](https://github.com/NixOS/nixpkgs/commit/1e66c8185cea5879058ec7e55f70d31fff7284aa)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/19252866258
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- tmuxp
-- tmuxp.dist
-
----
-
-Error logs: `x86_64-linux`
-
-tmuxp
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built tmuxp-1.56.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for tmuxp-1.56.0-py3-none-any.whl
-  - libtmux~=0.47.0 not satisfied by version 0.46.1</pre>
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- tmuxp
-- tmuxp.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-tmuxp
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built tmuxp-1.56.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for tmuxp-1.56.0-py3-none-any.whl
-  - libtmux~=0.47.0 not satisfied by version 0.46.1</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- tmuxp
-- tmuxp.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-tmuxp
-<pre>Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built tmuxp-1.56.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for tmuxp-1.56.0-py3-none-any.whl
-  - libtmux~=0.47.0 not satisfied by version 0.46.1</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- tmuxp
-- tmuxp.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-tmuxp
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built tmuxp-1.56.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for tmuxp-1.56.0-py3-none-any.whl
-  - libtmux~=0.47.0 not satisfied by version 0.46.1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/460551
+base-commit: 31fa703ba440e16d86d31598dc0601b117769b91
