@@ -1,40 +1,41 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/n8n: fix malformed env vars
-Date: Tue, 11 Nov 2025 14:08:22 +0000
-Message-ID: <460609.rc2514375625@nixpkgs.nixlore.dev>
-In-Reply-To: <460609.patch.5537ea26424f@nixpkgs.nixlore.dev>
-References: <460609@nixpkgs.nixlore.dev> <460609.patch.5537ea26424f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20251031 -> 1.0.2.20251109
+Date: Tue, 11 Nov 2025 14:08:46 +0000
+Message-ID: <460592.c3517100802@nixpkgs.nixlore.dev>
+In-Reply-To: <460592@nixpkgs.nixlore.dev>
+References: <460592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460609#discussion_r2514375625
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460592#issuecomment-3517100802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
-> @@ -59,16 +59,16 @@ in
->              readOnly = true;
->            };
->            N8N_DIAGNOSTICS_ENABLED = lib.mkOption {
-> -            type = with lib.types; coercedTo bool toString str;
-> -            default = false;
-> +            type = lib.types.str;
-> +            default = "false";
+## `nixpkgs-review` result
 
-What about just replacing `toString` with `builtins.toJSON`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```console
-nix-repl> builtins.toJSON true
-"true"
+Command: `nixpkgs-review pr 460592`
+Commit: `251462523d1d003a9095c72442968a34ffd583de`
 
-nix-repl> builtins.toJSON false
-"false"
-```
+---
+### `x86_64-linux`
 
-The name of that function doesn't have the clearest intentions, but at least we can keep the current interface where we take a boolean from the user.
+  :white_check_mark: 15 packages built:
 
-```suggestion
-            type = with lib.types; coercedTo bool builtins.toJSON str;
-            default = false;
-```
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
