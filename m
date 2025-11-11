@@ -1,15 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "yechielw" <yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdktf-cli: 0.21.0 -> 0.22.0-pre.0
-Date: Tue, 11 Nov 2025 20:00:13 +0000
-Message-ID: <460752.closed.1762891213@nixpkgs.nixlore.dev>
-In-Reply-To: <460752@nixpkgs.nixlore.dev>
-References: <460752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2025.10.3 -> 2025.10.4
+Date: Tue, 11 Nov 2025 20:01:24 +0000
+Message-ID: <460741.c3518553618@nixpkgs.nixlore.dev>
+In-Reply-To: <460741@nixpkgs.nixlore.dev>
+References: <460741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460752
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460741#issuecomment-3518553618
+X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
