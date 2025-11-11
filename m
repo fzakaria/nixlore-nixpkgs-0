@@ -1,15 +1,17 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.language-tool-python: 2.9.0 -> 2.9.5
-Date: Tue, 11 Nov 2025 22:47:21 +0000
-Message-ID: <460751.c3519000902@nixpkgs.nixlore.dev>
-In-Reply-To: <460751@nixpkgs.nixlore.dev>
-References: <460751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rauc: 1.14 -> 1.15
+Date: Tue, 11 Nov 2025 22:48:02 +0000
+Message-ID: <460589.r3450452194@nixpkgs.nixlore.dev>
+In-Reply-To: <460589@nixpkgs.nixlore.dev>
+References: <460589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460751#issuecomment-3519000902
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460589#pullrequestreview-3450452194
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no `/teams` route...
+Approved.
+
+Reviewed-by: crertel <crertel@users.noreply.github.com>
