@@ -1,39 +1,33 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mkdocs-material: 9.6.23 -> 9.7.0
-Date: Tue, 11 Nov 2025 17:10:56 +0000
-Message-ID: <460713.patch.7ee65c552dc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.mkdocs-material-extensions: use `tag` in place of `rev`, don't re-use `pname`
+Date: Tue, 11 Nov 2025 17:10:57 +0000
+Message-ID: <460713.patch.2e10bc8d0dee@nixpkgs.nixlore.dev>
 In-Reply-To: <460713@nixpkgs.nixlore.dev>
 References: <460713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460713/commits/7ee65c552dc442f505e04ad62a89af0d88e4061e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460713/commits/2e10bc8d0dee4ebc94862f72daaade9be7d3c915
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mkdocs-material/default.nix | 4 ++--
+ .../mkdocs-material/mkdocs-material-extensions.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
-index 47a5a2d005b5..5ffb2dd1c5c7 100644
---- a/pkgs/development/python-modules/mkdocs-material/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-material/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocs-material";
--  version = "9.6.23";
-+  version = "9.7.0";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/mkdocs-material/mkdocs-material-extensions.nix b/pkgs/development/python-modules/mkdocs-material/mkdocs-material-extensions.nix
+index 0dd9c1d32b61..e519284956d3 100644
+--- a/pkgs/development/python-modules/mkdocs-material/mkdocs-material-extensions.nix
++++ b/pkgs/development/python-modules/mkdocs-material/mkdocs-material-extensions.nix
+@@ -12,8 +12,8 @@ buildPythonPackage rec {
  
    src = fetchFromGitHub {
-     owner = "squidfunk";
-     repo = "mkdocs-material";
-     tag = version;
--    hash = "sha256-k9xoysCbmWqdu1hNUTbWbTvPCuo8gcyvXEDecHiOpEw=";
-+    hash = "sha256-lZ2GDB8Kb25GYVNZ+6vDbJVj7dYBVk3r6Lm3mRXVzc4=";
+     owner = "facelessuser";
+-    repo = pname;
+-    rev = "refs/tags/${version}";
++    repo = "mkdocs-material-extensions";
++    tag = version;
+     hash = "sha256-/jU30Ol10/4haR3ZPJWZ3iWRfXG/RUOU1oclOYGjjAY=";
    };
  
-   build-system = [
