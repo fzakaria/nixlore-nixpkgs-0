@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "haslersn" <haslersn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tweag-credential-helper: 0.0.8 -> 0.0.9
-Date: Tue, 11 Nov 2025 14:16:20 +0000
-Message-ID: <460567.merged.1762870580@nixpkgs.nixlore.dev>
-In-Reply-To: <460567@nixpkgs.nixlore.dev>
-References: <460567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubevirt: 1.6.2 -> 1.6.3
+Date: Tue, 11 Nov 2025 14:16:53 +0000
+Message-ID: <460667.r3448288535@nixpkgs.nixlore.dev>
+In-Reply-To: <460667@nixpkgs.nixlore.dev>
+References: <460667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460567
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460667#pullrequestreview-3448288535
+X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2050538d9bb4496e76787b5ab1ed1a41968117c1.
+Approved.
+
+Reviewed-by: haslersn <haslersn@users.noreply.github.com>
