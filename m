@@ -1,15 +1,24 @@
-From: "bahrom04" <bahrom04@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e-imzo: 4.71 -> 5.00
-Date: Tue, 11 Nov 2025 03:10:12 +0000
-Message-ID: <460345.c3514814165@nixpkgs.nixlore.dev>
-In-Reply-To: <460345@nixpkgs.nixlore.dev>
-References: <460345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: set meta.mainProgram = "gix"
+Date: Tue, 11 Nov 2025 03:11:05 +0000
+Message-ID: <460419.rc2512688572@nixpkgs.nixlore.dev>
+In-Reply-To: <460419.rc2511952047@nixpkgs.nixlore.dev>
+References: <460419@nixpkgs.nixlore.dev> <460419.rc2511952047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460345#issuecomment-3514814165
-X-GitHub-Login: bahrom04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460419#discussion_r2512688572
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for feedback. Done :green_circle:
+> diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
+> @@ -61,5 +61,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        asl20
+>      ];
+>      maintainers = with lib.maintainers; [ syberant ];
+> +    # NB: `ein` is also provided by this package, but `nix run
+> +    # nixpkgs#gitoxide` doesn't work at all without this set.
+> +    mainProgram = "gix";
+
+Then create your own wrapper ?
