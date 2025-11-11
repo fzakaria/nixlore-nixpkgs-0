@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitoxide: set meta.mainProgram = "gix"
-Date: Tue, 11 Nov 2025 22:05:57 +0000
-Message-ID: <460419.rc2515964743@nixpkgs.nixlore.dev>
-In-Reply-To: <460419.rc2511952047@nixpkgs.nixlore.dev>
-References: <460419@nixpkgs.nixlore.dev> <460419.rc2511952047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Enable ACL support for FPM
+Date: Tue, 11 Nov 2025 22:06:05 +0000
+Message-ID: <460235.merged.1762898765@nixpkgs.nixlore.dev>
+In-Reply-To: <460235@nixpkgs.nixlore.dev>
+References: <460235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460419#discussion_r2515964743
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460235
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-> @@ -61,5 +61,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        asl20
->      ];
->      maintainers = with lib.maintainers; [ syberant ];
-> +    # NB: `ein` is also provided by this package, but `nix run
-> +    # nixpkgs#gitoxide` doesn't work at all without this set.
-> +    mainProgram = "gix";
-
-I think this is because it is the entry point of all these sub commands.
+Merged into master as 0539d63614bbe07b0da9e439aa558a49b6404c5f.
