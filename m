@@ -1,198 +1,909 @@
-From: "Cobalt" <cobalt@cobalt.rocks>
+From: "Tim Van Baak" <tim.vanbaak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/nebula: enable reloadable configuration
-Date: Tue, 11 Nov 2025 22:02:24 +0000
-Message-ID: <460779.patch.364ef3c59b8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/nebula: move test to subfolder
+Date: Tue, 11 Nov 2025 22:02:25 +0000
+Message-ID: <460779.patch.8fbaea70bdb7@nixpkgs.nixlore.dev>
 In-Reply-To: <460779@nixpkgs.nixlore.dev>
 References: <460779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460779/commits/364ef3c59b8b532ad9f71d892a7aba11f5f201fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460779/commits/8fbaea70bdb75ecbc490a2c72051b33bfa0cd06c
 X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-optional support for reloading instead of restarting. This also moves
-the config into /etc/nebula/${netName}.yml, if stateVersion >= 25.11,
-regardless of enableReload.
 ---
- .../manual/release-notes/rl-2511.section.md   |   2 +
- nixos/modules/services/networking/nebula.nix  | 122 ++++++++++++------
- 2 files changed, 83 insertions(+), 41 deletions(-)
+ nixos/tests/all-tests.nix           |   2 +-
+ nixos/tests/nebula.nix              | 424 ----------------------------
+ nixos/tests/nebula/connectivity.nix | 424 ++++++++++++++++++++++++++++
+ pkgs/by-name/ne/nebula/package.nix  |   2 +-
+ 4 files changed, 426 insertions(+), 426 deletions(-)
+ delete mode 100644 nixos/tests/nebula.nix
+ create mode 100644 nixos/tests/nebula/connectivity.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 96659c6cbdd0..724c84fe3811 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -446,6 +446,8 @@ and [release notes for v18](https://goteleport.com/docs/changelog/#1800-070325).
- 
- - `linux_libre` & `linux_latest_libre` have been removed due to a lack of maintenance.
- 
-+- `services.nebula.networks.<name>` will now store configuration files in `/etc/nebula/<name>.yml` and supports config reloading.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 15f15e2fc212..4ade52acb47c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1011,7 +1011,7 @@ in
+     defaults.services.ncps.cache.dataPath = "/path/to/ncps";
+   };
+   ndppd = runTest ./ndppd.nix;
+-  nebula = runTest ./nebula.nix;
++  nebula.connectivity = runTest ./nebula/connectivity.nix;
+   neo4j = runTest ./neo4j.nix;
+   netbird = runTest ./netbird.nix;
+   netbox-upgrade = runTest ./web-apps/netbox-upgrade.nix;
+diff --git a/nixos/tests/nebula.nix b/nixos/tests/nebula.nix
+deleted file mode 100644
+index 127f6b06a878..000000000000
+--- a/nixos/tests/nebula.nix
++++ /dev/null
+@@ -1,424 +0,0 @@
+-{ pkgs, lib, ... }:
+-let
+-
+-  # We'll need to be able to trade cert files between nodes via scp.
+-  inherit (import ./ssh-keys.nix pkgs)
+-    snakeOilPrivateKey
+-    snakeOilPublicKey
+-    ;
+-
+-  makeNebulaNode =
+-    { config, ... }:
+-    name: extraConfig:
+-    lib.mkMerge [
+-      {
+-        # Expose nebula for doing cert signing.
+-        environment.systemPackages = [
+-          pkgs.dig
+-          pkgs.nebula
+-        ];
+-        users.users.root.openssh.authorizedKeys.keys = [ snakeOilPublicKey ];
+-        services.openssh.enable = true;
+-        networking.firewall.enable = true; # Implicitly true, but let's make sure.
+-        networking.interfaces.eth1.useDHCP = false;
+-
+-        services.nebula.networks.smoke = {
+-          # Note that these paths won't exist when the machine is first booted.
+-          ca = "/etc/nebula/ca.crt";
+-          cert = "/etc/nebula/${name}.crt";
+-          key = "/etc/nebula/${name}.key";
+-          listen = {
+-            host = "0.0.0.0";
+-            port =
+-              if
+-                (
+-                  config.services.nebula.networks.smoke.isLighthouse || config.services.nebula.networks.smoke.isRelay
+-                )
+-              then
+-                4242
+-              else
+-                0;
+-          };
+-        };
+-      }
+-      extraConfig
+-    ];
+-
+-in
+-{
+-  name = "nebula";
+-
+-  nodes = {
+-
+-    lighthouse =
+-      { ... }@args:
+-      makeNebulaNode args "lighthouse" {
+-        networking.firewall.allowedUDPPorts = [ 53 ];
+-        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
+-          {
+-            address = "192.168.1.1";
+-            prefixLength = 24;
+-          }
+-        ];
+-
+-        services.nebula.networks.smoke = {
+-          isLighthouse = true;
+-          isRelay = true;
+-          firewall = {
+-            outbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "any";
+-              }
+-            ];
+-            inbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "any";
+-              }
+-            ];
+-          };
+-          lighthouse = {
+-            dns = {
+-              enable = true;
+-              host = "10.0.100.1"; # bind to lighthouse interface
+-              port = 53; # answer on standard DNS port
+-            };
+-          };
+-        };
+-      };
+-
+-    allowAny =
+-      { ... }@args:
+-      makeNebulaNode args "allowAny" {
+-        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
+-          {
+-            address = "192.168.1.2";
+-            prefixLength = 24;
+-          }
+-        ];
+-
+-        services.nebula.networks.smoke = {
+-          staticHostMap = {
+-            "10.0.100.1" = [ "192.168.1.1:4242" ];
+-          };
+-          isLighthouse = false;
+-          lighthouses = [ "10.0.100.1" ];
+-          relays = [ "10.0.100.1" ];
+-          firewall = {
+-            outbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "any";
+-              }
+-            ];
+-            inbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "any";
+-              }
+-            ];
+-          };
+-        };
+-      };
+-
+-    allowFromLighthouse =
+-      { ... }@args:
+-      makeNebulaNode args "allowFromLighthouse" {
+-        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
+-          {
+-            address = "192.168.1.3";
+-            prefixLength = 24;
+-          }
+-        ];
+-
+-        services.nebula.networks.smoke = {
+-          staticHostMap = {
+-            "10.0.100.1" = [ "192.168.1.1:4242" ];
+-          };
+-          isLighthouse = false;
+-          lighthouses = [ "10.0.100.1" ];
+-          relays = [ "10.0.100.1" ];
+-          firewall = {
+-            outbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "any";
+-              }
+-            ];
+-            inbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "lighthouse";
+-              }
+-            ];
+-          };
+-        };
+-      };
+-
+-    allowToLighthouse =
+-      { ... }@args:
+-      makeNebulaNode args "allowToLighthouse" {
+-        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
+-          {
+-            address = "192.168.1.4";
+-            prefixLength = 24;
+-          }
+-        ];
+-
+-        services.nebula.networks.smoke = {
+-          enable = true;
+-          staticHostMap = {
+-            "10.0.100.1" = [ "192.168.1.1:4242" ];
+-          };
+-          isLighthouse = false;
+-          lighthouses = [ "10.0.100.1" ];
+-          relays = [ "10.0.100.1" ];
+-          firewall = {
+-            outbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "lighthouse";
+-              }
+-            ];
+-            inbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "any";
+-              }
+-            ];
+-          };
+-        };
+-      };
+-
+-    disabled =
+-      { ... }@args:
+-      makeNebulaNode args "disabled" {
+-        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
+-          {
+-            address = "192.168.1.5";
+-            prefixLength = 24;
+-          }
+-        ];
+-
+-        services.nebula.networks.smoke = {
+-          enable = false;
+-          staticHostMap = {
+-            "10.0.100.1" = [ "192.168.1.1:4242" ];
+-          };
+-          isLighthouse = false;
+-          lighthouses = [ "10.0.100.1" ];
+-          relays = [ "10.0.100.1" ];
+-          firewall = {
+-            outbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "lighthouse";
+-              }
+-            ];
+-            inbound = [
+-              {
+-                port = "any";
+-                proto = "any";
+-                host = "any";
+-              }
+-            ];
+-          };
+-        };
+-      };
+-
+-  };
+-
+-  testScript =
+-    let
+-
+-      setUpPrivateKey = name: ''
+-        ${name}.start()
+-        ${name}.succeed(
+-            "mkdir -p /root/.ssh",
+-            "chmod 700 /root/.ssh",
+-            "cat '${snakeOilPrivateKey}' > /root/.ssh/id_snakeoil",
+-            "chmod 600 /root/.ssh/id_snakeoil",
+-            "mkdir -p /root"
+-        )
+-      '';
+-
+-      # From what I can tell, StrictHostKeyChecking=no is necessary for ssh to work between machines.
+-      sshOpts = "-oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null -oIdentityFile=/root/.ssh/id_snakeoil";
+-
+-      restartAndCheckNebula = name: ip: ''
+-        ${name}.systemctl("restart nebula@smoke.service")
+-        ${name}.succeed("ping -c5 ${ip}")
+-      '';
+-
+-      # Create a keypair on the client node, then use the public key to sign a cert on the lighthouse.
+-      signKeysFor = name: ip: ''
+-        lighthouse.wait_for_unit("sshd.service")
+-        ${name}.wait_for_unit("sshd.service")
+-        ${name}.succeed(
+-            "mkdir -p /etc/nebula",
+-            "nebula-cert keygen -out-key /etc/nebula/${name}.key -out-pub /etc/nebula/${name}.pub",
+-            "scp ${sshOpts} /etc/nebula/${name}.pub root@192.168.1.1:/root/${name}.pub",
+-        )
+-        lighthouse.succeed(
+-            'nebula-cert sign -duration $((365*24*60))m -ca-crt /etc/nebula/ca.crt -ca-key /etc/nebula/ca.key -name "${name}" -groups "${name}" -ip "${ip}" -in-pub /root/${name}.pub -out-crt /root/${name}.crt'
+-        )
+-        ${name}.succeed(
+-            "scp ${sshOpts} root@192.168.1.1:/root/${name}.crt /etc/nebula/${name}.crt",
+-            "scp ${sshOpts} root@192.168.1.1:/etc/nebula/ca.crt /etc/nebula/ca.crt",
+-            '(id nebula-smoke >/dev/null && chown -R nebula-smoke:nebula-smoke /etc/nebula) || true'
+-        )
+-      '';
+-
+-      getPublicIp = node: ''
+-        ${node}.succeed("ip --brief addr show eth1 | awk '{print $3}' | tail -n1 | cut -d/ -f1").strip()
+-      '';
+-
+-      # Never do this for anything security critical! (Thankfully it's just a test.)
+-      # Restart Nebula right after the mutual block and/or restore so the state is fresh.
+-      blockTrafficBetween = nodeA: nodeB: ''
+-        node_a = ${getPublicIp nodeA}
+-        node_b = ${getPublicIp nodeB}
+-        ${nodeA}.succeed("iptables -I INPUT -s " + node_b + " -j DROP")
+-        ${nodeB}.succeed("iptables -I INPUT -s " + node_a + " -j DROP")
+-        ${nodeA}.systemctl("restart nebula@smoke.service")
+-        ${nodeB}.systemctl("restart nebula@smoke.service")
+-      '';
+-      allowTrafficBetween = nodeA: nodeB: ''
+-        node_a = ${getPublicIp nodeA}
+-        node_b = ${getPublicIp nodeB}
+-        ${nodeA}.succeed("iptables -D INPUT -s " + node_b + " -j DROP")
+-        ${nodeB}.succeed("iptables -D INPUT -s " + node_a + " -j DROP")
+-        ${nodeA}.systemctl("restart nebula@smoke.service")
+-        ${nodeB}.systemctl("restart nebula@smoke.service")
+-      '';
+-    in
+-    ''
+-      # Create the certificate and sign the lighthouse's keys.
+-      ${setUpPrivateKey "lighthouse"}
+-      lighthouse.succeed(
+-          "mkdir -p /etc/nebula",
+-          'nebula-cert ca -duration $((10*365*24*60))m -name "Smoke Test" -out-crt /etc/nebula/ca.crt -out-key /etc/nebula/ca.key',
+-          'nebula-cert sign -duration $((365*24*60))m -ca-crt /etc/nebula/ca.crt -ca-key /etc/nebula/ca.key -name "lighthouse" -groups "lighthouse" -ip "10.0.100.1/24" -out-crt /etc/nebula/lighthouse.crt -out-key /etc/nebula/lighthouse.key',
+-          'chown -R nebula-smoke:nebula-smoke /etc/nebula'
+-      )
+-
+-      # Reboot the lighthouse and verify that the nebula service comes up on boot.
+-      # Since rebooting takes a while, we'll just restart the service on the other nodes.
+-      lighthouse.shutdown()
+-      lighthouse.start()
+-      lighthouse.wait_for_unit("nebula@smoke.service")
+-      lighthouse.succeed("ping -c5 10.0.100.1")
+-
+-      # Create keys for allowAny's nebula service and test that it comes up.
+-      ${setUpPrivateKey "allowAny"}
+-      ${signKeysFor "allowAny" "10.0.100.2/24"}
+-      ${restartAndCheckNebula "allowAny" "10.0.100.2"}
+-
+-      # Create keys for allowFromLighthouse's nebula service and test that it comes up.
+-      ${setUpPrivateKey "allowFromLighthouse"}
+-      ${signKeysFor "allowFromLighthouse" "10.0.100.3/24"}
+-      ${restartAndCheckNebula "allowFromLighthouse" "10.0.100.3"}
+-
+-      # Create keys for allowToLighthouse's nebula service and test that it comes up.
+-      ${setUpPrivateKey "allowToLighthouse"}
+-      ${signKeysFor "allowToLighthouse" "10.0.100.4/24"}
+-      ${restartAndCheckNebula "allowToLighthouse" "10.0.100.4"}
+-
+-      # Create keys for disabled's nebula service and test that it does not come up.
+-      ${setUpPrivateKey "disabled"}
+-      ${signKeysFor "disabled" "10.0.100.5/24"}
+-      disabled.fail("systemctl status nebula@smoke.service")
+-      disabled.fail("ping -c5 10.0.100.5")
+-
+-      # The lighthouse can ping allowAny and allowFromLighthouse but not disabled
+-      lighthouse.succeed("ping -c3 10.0.100.2")
+-      lighthouse.succeed("ping -c3 10.0.100.3")
+-      lighthouse.fail("ping -c3 10.0.100.5")
+-
+-      # allowAny can ping the lighthouse, but not allowFromLighthouse because of its inbound firewall
+-      allowAny.succeed("ping -c3 10.0.100.1")
+-      allowAny.fail("ping -c3 10.0.100.3")
+-      # allowAny can also resolve DNS on lighthouse
+-      allowAny.succeed("dig @10.0.100.1 allowToLighthouse | grep -E 'allowToLighthouse\.\s+[0-9]+\s+IN\s+A\s+10\.0\.100\.4'")
+-
+-      # allowFromLighthouse can ping the lighthouse and allowAny
+-      allowFromLighthouse.succeed("ping -c3 10.0.100.1")
+-      allowFromLighthouse.succeed("ping -c3 10.0.100.2")
+-
+-      # block allowFromLighthouse <-> allowAny, and allowFromLighthouse -> allowAny should still work.
+-      ${blockTrafficBetween "allowFromLighthouse" "allowAny"}
+-      allowFromLighthouse.succeed("ping -c10 10.0.100.2")
+-      ${allowTrafficBetween "allowFromLighthouse" "allowAny"}
+-      allowFromLighthouse.succeed("ping -c10 10.0.100.2")
+-
+-      # allowToLighthouse can ping the lighthouse but not allowAny or allowFromLighthouse
+-      allowToLighthouse.succeed("ping -c3 10.0.100.1")
+-      allowToLighthouse.fail("ping -c3 10.0.100.2")
+-      allowToLighthouse.fail("ping -c3 10.0.100.3")
+-
+-      # allowAny can ping allowFromLighthouse now that allowFromLighthouse pinged it first
+-      allowAny.succeed("ping -c3 10.0.100.3")
+-
+-      # block allowAny <-> allowFromLighthouse, and allowAny -> allowFromLighthouse should still work.
+-      ${blockTrafficBetween "allowAny" "allowFromLighthouse"}
+-      allowFromLighthouse.succeed("ping -c10 10.0.100.2")
+-      allowAny.succeed("ping -c10 10.0.100.3")
+-      ${allowTrafficBetween "allowAny" "allowFromLighthouse"}
+-      allowFromLighthouse.succeed("ping -c10 10.0.100.2")
+-      allowAny.succeed("ping -c10 10.0.100.3")
+-
+-      # allowToLighthouse can ping allowAny if allowAny pings it first
+-      allowAny.succeed("ping -c3 10.0.100.4")
+-      allowToLighthouse.succeed("ping -c3 10.0.100.2")
+-
+-      # block allowToLighthouse <-> allowAny, and allowAny <-> allowToLighthouse should still work.
+-      ${blockTrafficBetween "allowAny" "allowToLighthouse"}
+-      allowAny.succeed("ping -c10 10.0.100.4")
+-      allowToLighthouse.succeed("ping -c10 10.0.100.2")
+-      ${allowTrafficBetween "allowAny" "allowToLighthouse"}
+-      allowAny.succeed("ping -c10 10.0.100.4")
+-      allowToLighthouse.succeed("ping -c10 10.0.100.2")
+-
+-      # block lighthouse <-> allowFromLighthouse and allowAny <-> allowFromLighthouse; allowFromLighthouse won't get to allowAny
+-      ${blockTrafficBetween "allowFromLighthouse" "lighthouse"}
+-      ${blockTrafficBetween "allowFromLighthouse" "allowAny"}
+-      allowFromLighthouse.fail("ping -c3 10.0.100.2")
+-      ${allowTrafficBetween "allowFromLighthouse" "lighthouse"}
+-      ${allowTrafficBetween "allowFromLighthouse" "allowAny"}
+-      allowFromLighthouse.succeed("ping -c3 10.0.100.2")
+-
+-      # block lighthouse <-> allowAny, allowAny <-> allowFromLighthouse, and allowAny <-> allowToLighthouse; it won't get to allowFromLighthouse or allowToLighthouse
+-      ${blockTrafficBetween "allowAny" "lighthouse"}
+-      ${blockTrafficBetween "allowAny" "allowFromLighthouse"}
+-      ${blockTrafficBetween "allowAny" "allowToLighthouse"}
+-      allowFromLighthouse.fail("ping -c3 10.0.100.2")
+-      allowAny.fail("ping -c3 10.0.100.3")
+-      allowAny.fail("ping -c3 10.0.100.4")
+-      ${allowTrafficBetween "allowAny" "lighthouse"}
+-      ${allowTrafficBetween "allowAny" "allowFromLighthouse"}
+-      ${allowTrafficBetween "allowAny" "allowToLighthouse"}
+-      allowFromLighthouse.succeed("ping -c3 10.0.100.2")
+-      allowAny.succeed("ping -c3 10.0.100.3")
+-      allowAny.succeed("ping -c3 10.0.100.4")
+-
+-      # block lighthouse <-> allowToLighthouse and allowToLighthouse <-> allowAny; it won't get to allowAny
+-      ${blockTrafficBetween "allowToLighthouse" "lighthouse"}
+-      ${blockTrafficBetween "allowToLighthouse" "allowAny"}
+-      allowAny.fail("ping -c3 10.0.100.4")
+-      allowToLighthouse.fail("ping -c3 10.0.100.2")
+-      ${allowTrafficBetween "allowToLighthouse" "lighthouse"}
+-      ${allowTrafficBetween "allowToLighthouse" "allowAny"}
+-      allowAny.succeed("ping -c3 10.0.100.4")
+-      allowToLighthouse.succeed("ping -c3 10.0.100.2")
+-    '';
+-}
+diff --git a/nixos/tests/nebula/connectivity.nix b/nixos/tests/nebula/connectivity.nix
+new file mode 100644
+index 000000000000..bf29838021e1
+--- /dev/null
++++ b/nixos/tests/nebula/connectivity.nix
+@@ -0,0 +1,424 @@
++{ pkgs, lib, ... }:
++let
 +
- - `services.pds` has been renamed to `services.bluesky-pds`.
- 
- - `services.xserver.desktopManager.deepin` and associated packages have been removed due to being unmaintained. See issue [#422090](https://github.com/NixOS/nixpkgs/issues/422090) for more details.
-diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
-index 81a50f60bd44..d309054f50b0 100644
---- a/nixos/modules/services/networking/nebula.nix
-+++ b/nixos/modules/services/networking/nebula.nix
-@@ -9,8 +9,54 @@ let
-   cfg = config.services.nebula;
-   enabledNetworks = lib.filterAttrs (n: v: v.enable) cfg.networks;
- 
-+  genSettings =
-+    netName: netCfg:
-+    lib.recursiveUpdate {
-+      pki = {
-+        ca = netCfg.ca;
-+        cert = netCfg.cert;
-+        key = netCfg.key;
-+      };
-+      static_host_map = netCfg.staticHostMap;
-+      lighthouse = {
-+        am_lighthouse = netCfg.isLighthouse;
-+        hosts = netCfg.lighthouses;
-+        serve_dns = netCfg.lighthouse.dns.enable;
-+        dns.host = netCfg.lighthouse.dns.host;
-+        dns.port = netCfg.lighthouse.dns.port;
-+      };
-+      relay = {
-+        am_relay = netCfg.isRelay;
-+        relays = netCfg.relays;
-+        use_relays = true;
-+      };
-+      listen = {
-+        host = netCfg.listen.host;
-+        port = resolveFinalPort netCfg;
-+      };
-+      tun = {
-+        disabled = netCfg.tun.disable;
-+        dev = if (netCfg.tun.device != null) then netCfg.tun.device else "nebula.${netName}";
-+      };
-+      firewall = {
-+        inbound = netCfg.firewall.inbound;
-+        outbound = netCfg.firewall.outbound;
-+      };
-+    } netCfg.settings;
-   format = pkgs.formats.yaml { };
- 
-+  genConfigFile =
-+    netName: settings:
-+    format.generate "nebula-config-${netName}.yml" (
-+      lib.warnIf
-+        ((settings.lighthouse.am_lighthouse || settings.relay.am_relay) && settings.listen.port == 0)
-+        ''
-+          Nebula network '${netName}' is configured as a lighthouse or relay, and its port is ${builtins.toString settings.listen.port}.
-+          You will likely experience connectivity issues: https://nebula.defined.net/docs/config/listen/#listenport
-+        ''
-+        settings
-+    );
++  # We'll need to be able to trade cert files between nodes via scp.
++  inherit (import ../ssh-keys.nix pkgs)
++    snakeOilPrivateKey
++    snakeOilPublicKey
++    ;
 +
-   nameToId = netName: "nebula-${netName}";
- 
-   resolveFinalPort =
-@@ -60,6 +106,16 @@ in
-                 example = "/etc/nebula/host.key";
-               };
- 
-+              enableReload = lib.mkOption {
-+                type = lib.types.bool;
-+                default = false;
-+                description = ''
-+                  Enable automatic config reload on config change.
-+                  This setting is not enabled by default as nix cannot determine if the config change is reloadable.
-+                  Please refer to the [config reference](https://nebula.defined.net/docs/config/) for documentation on reloadable changes.
-+                '';
-+              };
++  makeNebulaNode =
++    { config, ... }:
++    name: extraConfig:
++    lib.mkMerge [
++      {
++        # Expose nebula for doing cert signing.
++        environment.systemPackages = [
++          pkgs.dig
++          pkgs.nebula
++        ];
++        users.users.root.openssh.authorizedKeys.keys = [ snakeOilPublicKey ];
++        services.openssh.enable = true;
++        networking.firewall.enable = true; # Implicitly true, but let's make sure.
++        networking.interfaces.eth1.useDHCP = false;
 +
-               staticHostMap = lib.mkOption {
-                 type = lib.types.attrsOf (lib.types.listOf (lib.types.str));
-                 default = { };
-@@ -212,47 +268,13 @@ in
-         netName: netCfg:
-         let
-           networkId = nameToId netName;
--          settings = lib.recursiveUpdate {
--            pki = {
--              ca = netCfg.ca;
--              cert = netCfg.cert;
--              key = netCfg.key;
--            };
--            static_host_map = netCfg.staticHostMap;
--            lighthouse = {
--              am_lighthouse = netCfg.isLighthouse;
--              hosts = netCfg.lighthouses;
--              serve_dns = netCfg.lighthouse.dns.enable;
--              dns.host = netCfg.lighthouse.dns.host;
--              dns.port = netCfg.lighthouse.dns.port;
--            };
--            relay = {
--              am_relay = netCfg.isRelay;
--              relays = netCfg.relays;
--              use_relays = true;
--            };
--            listen = {
--              host = netCfg.listen.host;
--              port = resolveFinalPort netCfg;
--            };
--            tun = {
--              disabled = netCfg.tun.disable;
--              dev = if (netCfg.tun.device != null) then netCfg.tun.device else "nebula.${netName}";
--            };
--            firewall = {
--              inbound = netCfg.firewall.inbound;
--              outbound = netCfg.firewall.outbound;
--            };
--          } netCfg.settings;
--          configFile = format.generate "nebula-config-${netName}.yml" (
--            lib.warnIf
--              ((settings.lighthouse.am_lighthouse || settings.relay.am_relay) && settings.listen.port == 0)
--              ''
--                Nebula network '${netName}' is configured as a lighthouse or relay, and its port is ${builtins.toString settings.listen.port}.
--                You will likely experience connectivity issues: https://nebula.defined.net/docs/config/listen/#listenport
--              ''
--              settings
--          );
-+          settings = genSettings netName netCfg;
-+          generatedConfigFile = genConfigFile netName settings;
-+          configFile =
-+            if ((lib.versionAtLeast config.system.stateVersion "25.11") || netCfg.enableReload) then
-+              "/etc/nebula/${netName}.yml"
-+            else
-+              generatedConfigFile;
-           capabilities =
-             let
-               nebulaPort = if !settings.tun.disabled then settings.listen.port else 0;
-@@ -278,6 +300,8 @@ in
-             ];
-             before = [ "sshd.service" ];
-             wantedBy = [ "multi-user.target" ];
-+            restartTriggers = lib.optional (!netCfg.enableReload) generatedConfigFile;
-+            reloadTriggers = lib.optional netCfg.enableReload generatedConfigFile;
-             serviceConfig = {
-               Type = "notify";
-               Restart = "always";
-@@ -313,6 +337,22 @@ in
-       ) enabledNetworks
-     );
- 
-+    environment.etc = lib.mkMerge (
-+      lib.mapAttrsToList
-+        (netName: netCfg: {
-+          "nebula/${netName}.yml" = {
-+            source = genConfigFile netName (genSettings netName netCfg);
-+            mode = "0440";
-+            user = nameToId netName;
++        services.nebula.networks.smoke = {
++          # Note that these paths won't exist when the machine is first booted.
++          ca = "/etc/nebula/ca.crt";
++          cert = "/etc/nebula/${name}.crt";
++          key = "/etc/nebula/${name}.key";
++          listen = {
++            host = "0.0.0.0";
++            port =
++              if
++                (
++                  config.services.nebula.networks.smoke.isLighthouse || config.services.nebula.networks.smoke.isRelay
++                )
++              then
++                4242
++              else
++                0;
 +          };
-+        })
-+        (
-+          lib.filterAttrs (
-+            _: netCfg: netCfg.enableReload || (lib.versionAtLeast config.system.stateVersion "25.11")
-+          ) enabledNetworks
-+        )
-+    );
++        };
++      }
++      extraConfig
++    ];
 +
-     # Open the chosen ports for UDP.
-     networking.firewall.allowedUDPPorts = lib.unique (
-       lib.filter (port: port > 0) (
++in
++{
++  name = "nebula";
++
++  nodes = {
++
++    lighthouse =
++      { ... }@args:
++      makeNebulaNode args "lighthouse" {
++        networking.firewall.allowedUDPPorts = [ 53 ];
++        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
++          {
++            address = "192.168.1.1";
++            prefixLength = 24;
++          }
++        ];
++
++        services.nebula.networks.smoke = {
++          isLighthouse = true;
++          isRelay = true;
++          firewall = {
++            outbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "any";
++              }
++            ];
++            inbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "any";
++              }
++            ];
++          };
++          lighthouse = {
++            dns = {
++              enable = true;
++              host = "10.0.100.1"; # bind to lighthouse interface
++              port = 53; # answer on standard DNS port
++            };
++          };
++        };
++      };
++
++    allowAny =
++      { ... }@args:
++      makeNebulaNode args "allowAny" {
++        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
++          {
++            address = "192.168.1.2";
++            prefixLength = 24;
++          }
++        ];
++
++        services.nebula.networks.smoke = {
++          staticHostMap = {
++            "10.0.100.1" = [ "192.168.1.1:4242" ];
++          };
++          isLighthouse = false;
++          lighthouses = [ "10.0.100.1" ];
++          relays = [ "10.0.100.1" ];
++          firewall = {
++            outbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "any";
++              }
++            ];
++            inbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "any";
++              }
++            ];
++          };
++        };
++      };
++
++    allowFromLighthouse =
++      { ... }@args:
++      makeNebulaNode args "allowFromLighthouse" {
++        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
++          {
++            address = "192.168.1.3";
++            prefixLength = 24;
++          }
++        ];
++
++        services.nebula.networks.smoke = {
++          staticHostMap = {
++            "10.0.100.1" = [ "192.168.1.1:4242" ];
++          };
++          isLighthouse = false;
++          lighthouses = [ "10.0.100.1" ];
++          relays = [ "10.0.100.1" ];
++          firewall = {
++            outbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "any";
++              }
++            ];
++            inbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "lighthouse";
++              }
++            ];
++          };
++        };
++      };
++
++    allowToLighthouse =
++      { ... }@args:
++      makeNebulaNode args "allowToLighthouse" {
++        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
++          {
++            address = "192.168.1.4";
++            prefixLength = 24;
++          }
++        ];
++
++        services.nebula.networks.smoke = {
++          enable = true;
++          staticHostMap = {
++            "10.0.100.1" = [ "192.168.1.1:4242" ];
++          };
++          isLighthouse = false;
++          lighthouses = [ "10.0.100.1" ];
++          relays = [ "10.0.100.1" ];
++          firewall = {
++            outbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "lighthouse";
++              }
++            ];
++            inbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "any";
++              }
++            ];
++          };
++        };
++      };
++
++    disabled =
++      { ... }@args:
++      makeNebulaNode args "disabled" {
++        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
++          {
++            address = "192.168.1.5";
++            prefixLength = 24;
++          }
++        ];
++
++        services.nebula.networks.smoke = {
++          enable = false;
++          staticHostMap = {
++            "10.0.100.1" = [ "192.168.1.1:4242" ];
++          };
++          isLighthouse = false;
++          lighthouses = [ "10.0.100.1" ];
++          relays = [ "10.0.100.1" ];
++          firewall = {
++            outbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "lighthouse";
++              }
++            ];
++            inbound = [
++              {
++                port = "any";
++                proto = "any";
++                host = "any";
++              }
++            ];
++          };
++        };
++      };
++
++  };
++
++  testScript =
++    let
++
++      setUpPrivateKey = name: ''
++        ${name}.start()
++        ${name}.succeed(
++            "mkdir -p /root/.ssh",
++            "chmod 700 /root/.ssh",
++            "cat '${snakeOilPrivateKey}' > /root/.ssh/id_snakeoil",
++            "chmod 600 /root/.ssh/id_snakeoil",
++            "mkdir -p /root"
++        )
++      '';
++
++      # From what I can tell, StrictHostKeyChecking=no is necessary for ssh to work between machines.
++      sshOpts = "-oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null -oIdentityFile=/root/.ssh/id_snakeoil";
++
++      restartAndCheckNebula = name: ip: ''
++        ${name}.systemctl("restart nebula@smoke.service")
++        ${name}.succeed("ping -c5 ${ip}")
++      '';
++
++      # Create a keypair on the client node, then use the public key to sign a cert on the lighthouse.
++      signKeysFor = name: ip: ''
++        lighthouse.wait_for_unit("sshd.service")
++        ${name}.wait_for_unit("sshd.service")
++        ${name}.succeed(
++            "mkdir -p /etc/nebula",
++            "nebula-cert keygen -out-key /etc/nebula/${name}.key -out-pub /etc/nebula/${name}.pub",
++            "scp ${sshOpts} /etc/nebula/${name}.pub root@192.168.1.1:/root/${name}.pub",
++        )
++        lighthouse.succeed(
++            'nebula-cert sign -duration $((365*24*60))m -ca-crt /etc/nebula/ca.crt -ca-key /etc/nebula/ca.key -name "${name}" -groups "${name}" -ip "${ip}" -in-pub /root/${name}.pub -out-crt /root/${name}.crt'
++        )
++        ${name}.succeed(
++            "scp ${sshOpts} root@192.168.1.1:/root/${name}.crt /etc/nebula/${name}.crt",
++            "scp ${sshOpts} root@192.168.1.1:/etc/nebula/ca.crt /etc/nebula/ca.crt",
++            '(id nebula-smoke >/dev/null && chown -R nebula-smoke:nebula-smoke /etc/nebula) || true'
++        )
++      '';
++
++      getPublicIp = node: ''
++        ${node}.succeed("ip --brief addr show eth1 | awk '{print $3}' | tail -n1 | cut -d/ -f1").strip()
++      '';
++
++      # Never do this for anything security critical! (Thankfully it's just a test.)
++      # Restart Nebula right after the mutual block and/or restore so the state is fresh.
++      blockTrafficBetween = nodeA: nodeB: ''
++        node_a = ${getPublicIp nodeA}
++        node_b = ${getPublicIp nodeB}
++        ${nodeA}.succeed("iptables -I INPUT -s " + node_b + " -j DROP")
++        ${nodeB}.succeed("iptables -I INPUT -s " + node_a + " -j DROP")
++        ${nodeA}.systemctl("restart nebula@smoke.service")
++        ${nodeB}.systemctl("restart nebula@smoke.service")
++      '';
++      allowTrafficBetween = nodeA: nodeB: ''
++        node_a = ${getPublicIp nodeA}
++        node_b = ${getPublicIp nodeB}
++        ${nodeA}.succeed("iptables -D INPUT -s " + node_b + " -j DROP")
++        ${nodeB}.succeed("iptables -D INPUT -s " + node_a + " -j DROP")
++        ${nodeA}.systemctl("restart nebula@smoke.service")
++        ${nodeB}.systemctl("restart nebula@smoke.service")
++      '';
++    in
++    ''
++      # Create the certificate and sign the lighthouse's keys.
++      ${setUpPrivateKey "lighthouse"}
++      lighthouse.succeed(
++          "mkdir -p /etc/nebula",
++          'nebula-cert ca -duration $((10*365*24*60))m -name "Smoke Test" -out-crt /etc/nebula/ca.crt -out-key /etc/nebula/ca.key',
++          'nebula-cert sign -duration $((365*24*60))m -ca-crt /etc/nebula/ca.crt -ca-key /etc/nebula/ca.key -name "lighthouse" -groups "lighthouse" -ip "10.0.100.1/24" -out-crt /etc/nebula/lighthouse.crt -out-key /etc/nebula/lighthouse.key',
++          'chown -R nebula-smoke:nebula-smoke /etc/nebula'
++      )
++
++      # Reboot the lighthouse and verify that the nebula service comes up on boot.
++      # Since rebooting takes a while, we'll just restart the service on the other nodes.
++      lighthouse.shutdown()
++      lighthouse.start()
++      lighthouse.wait_for_unit("nebula@smoke.service")
++      lighthouse.succeed("ping -c5 10.0.100.1")
++
++      # Create keys for allowAny's nebula service and test that it comes up.
++      ${setUpPrivateKey "allowAny"}
++      ${signKeysFor "allowAny" "10.0.100.2/24"}
++      ${restartAndCheckNebula "allowAny" "10.0.100.2"}
++
++      # Create keys for allowFromLighthouse's nebula service and test that it comes up.
++      ${setUpPrivateKey "allowFromLighthouse"}
++      ${signKeysFor "allowFromLighthouse" "10.0.100.3/24"}
++      ${restartAndCheckNebula "allowFromLighthouse" "10.0.100.3"}
++
++      # Create keys for allowToLighthouse's nebula service and test that it comes up.
++      ${setUpPrivateKey "allowToLighthouse"}
++      ${signKeysFor "allowToLighthouse" "10.0.100.4/24"}
++      ${restartAndCheckNebula "allowToLighthouse" "10.0.100.4"}
++
++      # Create keys for disabled's nebula service and test that it does not come up.
++      ${setUpPrivateKey "disabled"}
++      ${signKeysFor "disabled" "10.0.100.5/24"}
++      disabled.fail("systemctl status nebula@smoke.service")
++      disabled.fail("ping -c5 10.0.100.5")
++
++      # The lighthouse can ping allowAny and allowFromLighthouse but not disabled
++      lighthouse.succeed("ping -c3 10.0.100.2")
++      lighthouse.succeed("ping -c3 10.0.100.3")
++      lighthouse.fail("ping -c3 10.0.100.5")
++
++      # allowAny can ping the lighthouse, but not allowFromLighthouse because of its inbound firewall
++      allowAny.succeed("ping -c3 10.0.100.1")
++      allowAny.fail("ping -c3 10.0.100.3")
++      # allowAny can also resolve DNS on lighthouse
++      allowAny.succeed("dig @10.0.100.1 allowToLighthouse | grep -E 'allowToLighthouse\.\s+[0-9]+\s+IN\s+A\s+10\.0\.100\.4'")
++
++      # allowFromLighthouse can ping the lighthouse and allowAny
++      allowFromLighthouse.succeed("ping -c3 10.0.100.1")
++      allowFromLighthouse.succeed("ping -c3 10.0.100.2")
++
++      # block allowFromLighthouse <-> allowAny, and allowFromLighthouse -> allowAny should still work.
++      ${blockTrafficBetween "allowFromLighthouse" "allowAny"}
++      allowFromLighthouse.succeed("ping -c10 10.0.100.2")
++      ${allowTrafficBetween "allowFromLighthouse" "allowAny"}
++      allowFromLighthouse.succeed("ping -c10 10.0.100.2")
++
++      # allowToLighthouse can ping the lighthouse but not allowAny or allowFromLighthouse
++      allowToLighthouse.succeed("ping -c3 10.0.100.1")
++      allowToLighthouse.fail("ping -c3 10.0.100.2")
++      allowToLighthouse.fail("ping -c3 10.0.100.3")
++
++      # allowAny can ping allowFromLighthouse now that allowFromLighthouse pinged it first
++      allowAny.succeed("ping -c3 10.0.100.3")
++
++      # block allowAny <-> allowFromLighthouse, and allowAny -> allowFromLighthouse should still work.
++      ${blockTrafficBetween "allowAny" "allowFromLighthouse"}
++      allowFromLighthouse.succeed("ping -c10 10.0.100.2")
++      allowAny.succeed("ping -c10 10.0.100.3")
++      ${allowTrafficBetween "allowAny" "allowFromLighthouse"}
++      allowFromLighthouse.succeed("ping -c10 10.0.100.2")
++      allowAny.succeed("ping -c10 10.0.100.3")
++
++      # allowToLighthouse can ping allowAny if allowAny pings it first
++      allowAny.succeed("ping -c3 10.0.100.4")
++      allowToLighthouse.succeed("ping -c3 10.0.100.2")
++
++      # block allowToLighthouse <-> allowAny, and allowAny <-> allowToLighthouse should still work.
++      ${blockTrafficBetween "allowAny" "allowToLighthouse"}
++      allowAny.succeed("ping -c10 10.0.100.4")
++      allowToLighthouse.succeed("ping -c10 10.0.100.2")
++      ${allowTrafficBetween "allowAny" "allowToLighthouse"}
++      allowAny.succeed("ping -c10 10.0.100.4")
++      allowToLighthouse.succeed("ping -c10 10.0.100.2")
++
++      # block lighthouse <-> allowFromLighthouse and allowAny <-> allowFromLighthouse; allowFromLighthouse won't get to allowAny
++      ${blockTrafficBetween "allowFromLighthouse" "lighthouse"}
++      ${blockTrafficBetween "allowFromLighthouse" "allowAny"}
++      allowFromLighthouse.fail("ping -c3 10.0.100.2")
++      ${allowTrafficBetween "allowFromLighthouse" "lighthouse"}
++      ${allowTrafficBetween "allowFromLighthouse" "allowAny"}
++      allowFromLighthouse.succeed("ping -c3 10.0.100.2")
++
++      # block lighthouse <-> allowAny, allowAny <-> allowFromLighthouse, and allowAny <-> allowToLighthouse; it won't get to allowFromLighthouse or allowToLighthouse
++      ${blockTrafficBetween "allowAny" "lighthouse"}
++      ${blockTrafficBetween "allowAny" "allowFromLighthouse"}
++      ${blockTrafficBetween "allowAny" "allowToLighthouse"}
++      allowFromLighthouse.fail("ping -c3 10.0.100.2")
++      allowAny.fail("ping -c3 10.0.100.3")
++      allowAny.fail("ping -c3 10.0.100.4")
++      ${allowTrafficBetween "allowAny" "lighthouse"}
++      ${allowTrafficBetween "allowAny" "allowFromLighthouse"}
++      ${allowTrafficBetween "allowAny" "allowToLighthouse"}
++      allowFromLighthouse.succeed("ping -c3 10.0.100.2")
++      allowAny.succeed("ping -c3 10.0.100.3")
++      allowAny.succeed("ping -c3 10.0.100.4")
++
++      # block lighthouse <-> allowToLighthouse and allowToLighthouse <-> allowAny; it won't get to allowAny
++      ${blockTrafficBetween "allowToLighthouse" "lighthouse"}
++      ${blockTrafficBetween "allowToLighthouse" "allowAny"}
++      allowAny.fail("ping -c3 10.0.100.4")
++      allowToLighthouse.fail("ping -c3 10.0.100.2")
++      ${allowTrafficBetween "allowToLighthouse" "lighthouse"}
++      ${allowTrafficBetween "allowToLighthouse" "allowAny"}
++      allowAny.succeed("ping -c3 10.0.100.4")
++      allowToLighthouse.succeed("ping -c3 10.0.100.2")
++    '';
++}
+diff --git a/pkgs/by-name/ne/nebula/package.nix b/pkgs/by-name/ne/nebula/package.nix
+index b17fb8a3651f..3ddad20ac370 100644
+--- a/pkgs/by-name/ne/nebula/package.nix
++++ b/pkgs/by-name/ne/nebula/package.nix
+@@ -26,7 +26,7 @@ buildGoModule rec {
+   ldflags = [ "-X main.Build=${version}" ];
+ 
+   passthru.tests = {
+-    inherit (nixosTests) nebula;
++    inherit (nixosTests.nebula) connectivity;
+   };
+ 
+   meta = {
