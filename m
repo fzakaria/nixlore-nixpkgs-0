@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 33.3.3 -> 33.3.4
-Date: Tue, 11 Nov 2025 21:43:17 +0000
-Message-ID: <460570.merged.1762897397@nixpkgs.nixlore.dev>
-In-Reply-To: <460570@nixpkgs.nixlore.dev>
-References: <460570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8189es: 2025-04-29 -> 2025-09-26
+Date: Tue, 11 Nov 2025 21:44:17 +0000
+Message-ID: <460572.merged.1762897457@nixpkgs.nixlore.dev>
+In-Reply-To: <460572@nixpkgs.nixlore.dev>
+References: <460572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460572
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d8ff5a3d83382e382945167e2c336238e356445.
+Merged into master as 64d97d389ae2ac85c67acf7ba16510dee858c017.
