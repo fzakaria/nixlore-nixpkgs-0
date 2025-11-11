@@ -1,69 +1,175 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ubpm: 0.10.0 -> 0.13.0-unstable-2025-10-18, migrate to pkgs/by-name, migrate from `Qt5` to `Qt6`
-Date: Tue, 11 Nov 2025 03:25:44 +0000
-Message-ID: <460553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ubpm: migrate to pkgs/by-name
+Date: Tue, 11 Nov 2025 03:25:45 +0000
+Message-ID: <460553.patch.8bef8179aff9@nixpkgs.nixlore.dev>
+In-Reply-To: <460553@nixpkgs.nixlore.dev>
+References: <460553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460553/commits/8bef8179aff9267bd206fe17a287e1bb5b03d1ca
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Updates to `ubpm`
-
-[Release notes for 0.13.0](https://codeberg.org/LazyT/ubpm/releases/tag/1.13.0)
-[Diff from 0.10.0 to 0.13.0](https://codeberg.org/LazyT/ubpm/compare/1.10.0...1.13.0)
-
-This PR introduces several improvements to the `ubpm` package:
-
-- **Location migration:** Migrated the package from `pkgs/applications/misc/ubpm` to `pkgs/by-name/ub/ubpm`.
-- **Version update:** Upgraded from 0.10.0 to 0.13.0-unstable-2025-10-18. The unstable commit is tracked because the main branch includes important fixes for `Qt 6.10`.
-- **Qt upgrade:** Migrated from `Qt 5` to `Qt 6`.
-- **Modernisation:** Added `meta.changelog` and applied other minor improvements to align with current packaging standards.
-- **Build flags:** Enabled the following `qmakeFlags`: `DISTRIBUTION`, `UPDATE_HIDE`, and `UPDATE_DISABLE`. These flags help upstream distributors like `nixpkgs` indicate that the package is externally maintained and prevent the software from attempting self-updates.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/395961
-Supersedes: https://github.com/NixOS/nixpkgs/pull/395973
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/misc/ubpm/default.nix | 67 -------------------------
+ pkgs/by-name/ub/ubpm/package.nix        | 61 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 61 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/applications/misc/ubpm/default.nix
+ create mode 100644 pkgs/by-name/ub/ubpm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460553
-base-commit: e3a74fdac2f4d0c1b0ee4f3276981212a0018320
+diff --git a/pkgs/applications/misc/ubpm/default.nix b/pkgs/applications/misc/ubpm/default.nix
+deleted file mode 100644
+index 2cb89b59c296..000000000000
+--- a/pkgs/applications/misc/ubpm/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitea,
+-  qmake,
+-  qttools,
+-  qtbase,
+-  qtserialport,
+-  qtconnectivity,
+-  qtcharts,
+-  wrapQtAppsHook,
+-  fetchpatch,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "ubpm";
+-  version = "1.10.0";
+-
+-  src = fetchFromGitea {
+-    domain = "codeberg.org";
+-    owner = "LazyT";
+-    repo = "ubpm";
+-    rev = finalAttrs.version;
+-    hash = "sha256-BUUn1WyLT7nm4I+2SpO1ZtIf8isGDy8Za15SiO7sXL8=";
+-  };
+-
+-  patches = [
+-    # fixes qmake for nix
+-    (fetchpatch {
+-      url = "https://codeberg.org/LazyT/ubpm/commit/f18841d6473cab9aa2a9d4c02392b8e103245ef6.diff";
+-      hash = "sha256-lgXWu8PUUCt66btj6hVgOFXz3U1BJM3ataSo1MpHkfU=";
+-    })
+-  ];
+-
+-  preConfigure = ''
+-    cd ./sources/
+-  '';
+-
+-  postFixup = ''
+-    wrapQtApp $out/bin/ubpm
+-  '';
+-
+-  nativeBuildInputs = [
+-    qmake
+-    qttools
+-    wrapQtAppsHook
+-  ];
+-
+-  # *.so plugins are being wrapped automatically which breaks them
+-  dontWrapQtApps = true;
+-
+-  buildInputs = [
+-    qtbase
+-    qtserialport
+-    qtconnectivity
+-    qtcharts
+-  ];
+-
+-  meta = {
+-    homepage = "https://codeberg.org/LazyT/ubpm";
+-    description = "Universal Blood Pressure Manager";
+-    mainProgram = "ubpm";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ kurnevsky ];
+-    broken = stdenv.hostPlatform.isDarwin;
+-  };
+-})
+diff --git a/pkgs/by-name/ub/ubpm/package.nix b/pkgs/by-name/ub/ubpm/package.nix
+new file mode 100644
+index 000000000000..04ef9da72b77
+--- /dev/null
++++ b/pkgs/by-name/ub/ubpm/package.nix
+@@ -0,0 +1,61 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitea,
++  libsForQt5,
++  fetchpatch,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ubpm";
++  version = "1.10.0";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "LazyT";
++    repo = "ubpm";
++    rev = finalAttrs.version;
++    hash = "sha256-BUUn1WyLT7nm4I+2SpO1ZtIf8isGDy8Za15SiO7sXL8=";
++  };
++
++  patches = [
++    # fixes qmake for nix
++    (fetchpatch {
++      url = "https://codeberg.org/LazyT/ubpm/commit/f18841d6473cab9aa2a9d4c02392b8e103245ef6.diff";
++      hash = "sha256-lgXWu8PUUCt66btj6hVgOFXz3U1BJM3ataSo1MpHkfU=";
++    })
++  ];
++
++  preConfigure = ''
++    cd ./sources/
++  '';
++
++  postFixup = ''
++    wrapQtApp $out/bin/ubpm
++  '';
++
++  nativeBuildInputs = [
++    libsForQt5.qmake
++    libsForQt5.qttools
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  # *.so plugins are being wrapped automatically which breaks them
++  dontWrapQtApps = true;
++
++  buildInputs = [
++    libsForQt5.qtbase
++    libsForQt5.qtserialport
++    libsForQt5.qtconnectivity
++    libsForQt5.qtcharts
++  ];
++
++  meta = {
++    homepage = "https://codeberg.org/LazyT/ubpm";
++    description = "Universal Blood Pressure Manager";
++    mainProgram = "ubpm";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ kurnevsky ];
++    broken = stdenv.hostPlatform.isDarwin;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3a4b3203986a..fe99587ed716 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4008,8 +4008,6 @@ with pkgs;
+     python3Packages.callPackage ../applications/misc/twitch-chat-downloader
+       { };
+ 
+-  ubpm = libsForQt5.callPackage ../applications/misc/ubpm { };
+-
+   uftraceFull = uftrace.override {
+     withLuaJIT = true;
+     withPython = true;
