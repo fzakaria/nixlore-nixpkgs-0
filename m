@@ -1,31 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.39.7 -> 0.39.9
-Date: Tue, 11 Nov 2025 02:42:52 +0000
-Message-ID: <459710.c3514744734@nixpkgs.nixlore.dev>
-In-Reply-To: <459710@nixpkgs.nixlore.dev>
-References: <459710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goose-cli: 1.11.0 -> 1.14.0
+Date: Tue, 11 Nov 2025 04:42:26 +0000
+Message-ID: <459792.c3514973445@nixpkgs.nixlore.dev>
+In-Reply-To: <459792@nixpkgs.nixlore.dev>
+References: <459792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459710#issuecomment-3514744734
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459792#issuecomment-3514973445
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xiaoxiangmoe wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 459792`
+Commit: [`497e19538fed751b09b8f80759129f7edaa7c858`](https://github.com/NixOS/nixpkgs/commit/497e19538fed751b09b8f80759129f7edaa7c858) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/497e19538fed751b09b8f80759129f7edaa7c858..pull/459792/head))
+Merge: [`fea30eea58c1ed4bce172fbf916879fd4a67a389`](https://github.com/NixOS/nixpkgs/commit/fea30eea58c1ed4bce172fbf916879fd4a67a389)
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/19254107883
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
