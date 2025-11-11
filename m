@@ -1,27 +1,15 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdl: 0-unstable-2025-07-07 -> 2.2
-Date: Tue, 11 Nov 2025 22:44:29 +0000
-Message-ID: <460586.c3518992321@nixpkgs.nixlore.dev>
-In-Reply-To: <460586@nixpkgs.nixlore.dev>
-References: <460586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.11.3 -> 0.13.0
+Date: Tue, 11 Nov 2025 22:44:31 +0000
+Message-ID: <460623.merged.1762901071@nixpkgs.nixlore.dev>
+In-Reply-To: <460623@nixpkgs.nixlore.dev>
+References: <460623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460586#issuecomment-3518992321
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460623
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 460586`
-Commit: `8580a0b9c284d975be780217787fba186c840034`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qdl
+Merged into master as 02c2b4a7ed0eab3e53787c223cd527c84e3ef87e.
