@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlsplitter: init at 0.2.0
-Date: Tue, 11 Nov 2025 15:20:39 +0000
-Message-ID: <459971.c3517420321@nixpkgs.nixlore.dev>
-In-Reply-To: <459971@nixpkgs.nixlore.dev>
-References: <459971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasma: add mobile
+Date: Tue, 11 Nov 2025 15:25:24 +0000
+Message-ID: <459790.c3517442465@nixpkgs.nixlore.dev>
+In-Reply-To: <459790@nixpkgs.nixlore.dev>
+References: <459790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#issuecomment-3517420321
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459790#issuecomment-3517442465
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrene I pushed the mac changes, could you please test?
+Also packaged the latest versions of missing `plasma-phonebook` and `plasma-settings`. Not sure it's the correct place for them, but they should [eventually migrate into KDE gear](https://plasma-mobile.org/info/).
