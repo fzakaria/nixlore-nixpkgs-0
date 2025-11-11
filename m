@@ -1,24 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cryptpad: 2025.6.0 -> 2025.9.0
-Date: Tue, 11 Nov 2025 10:14:23 +0000
-Message-ID: <460298.rc2513634974@nixpkgs.nixlore.dev>
-In-Reply-To: <460298.rc2512678381@nixpkgs.nixlore.dev>
-References: <460298@nixpkgs.nixlore.dev> <460298.rc2512678381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: boost187 -> boost189
+Date: Tue, 11 Nov 2025 10:14:31 +0000
+Message-ID: <460515.c3516057372@nixpkgs.nixlore.dev>
+In-Reply-To: <460515@nixpkgs.nixlore.dev>
+References: <460515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298#discussion_r2513634974
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460515#issuecomment-3516057372
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
-> @@ -127,10 +140,14 @@ buildNpmPackage {
->      owner = "cryptpad";
->      repo = "cryptpad";
->      tag = version;
-> -    hash = "sha256-R8Oonrnb1tqvl1zTkWv5Xv/f8bFtUljD6X/re72IvsU=";
-> +    hash = "sha256-8XScBhkJstV6TxI0eTFewwjznL5WepsvmTrKXYW6SEc=";
-> +    # case-insensitive file results in different hash on darwin, rename to avoid collision
+I'm not entirely sure why the bot asked me to review this, but given the number of rebuilds this would trigger, I'd personally be inclined to assume this is a breaking change until/unless proven otherwise, and therefore not merge it until `staging` has been unrestricted per #443568.
 
-I'm curious too, but if it ain't broke, don't fix it :smile:
+I don't have any actual authority here, though, and I get the impression I'm more risk averse when it comes to possible impact on releases than most Nixpkgs maintainers (blame working on telecoms software for 16 years…).
