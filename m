@@ -1,53 +1,24 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {lima,colima}: use pkill from nixpkgs on non-darwin
-Date: Tue, 11 Nov 2025 00:34:38 +0000
-Message-ID: <458941.c3514480057@nixpkgs.nixlore.dev>
-In-Reply-To: <458941@nixpkgs.nixlore.dev>
-References: <458941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.46.2 -> 0.47.0
+Date: Tue, 11 Nov 2025 02:45:06 +0000
+Message-ID: <459049.c3514748794@nixpkgs.nixlore.dev>
+In-Reply-To: <459049@nixpkgs.nixlore.dev>
+References: <459049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458941#issuecomment-3514480057
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459049#issuecomment-3514748794
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 458941`
-Commit: [`cca6685c174cb475db123d7330aa2d18053788ac`](https://github.com/NixOS/nixpkgs/commit/cca6685c174cb475db123d7330aa2d18053788ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cca6685c174cb475db123d7330aa2d18053788ac..pull/458941/head))
-Merge: [`1f8cfda30db3a67e68b5e496bf8cc4f2e87a8cef`](https://github.com/NixOS/nixpkgs/commit/1f8cfda30db3a67e68b5e496bf8cc4f2e87a8cef)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/19250576817
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- colima
-- lima
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- colima
-- lima
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- colima
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- colima
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-459049-to-release-25.05 origin/release-25.05
+cd .worktree/backport-459049-to-release-25.05
+git switch --create backport-459049-to-release-25.05
+git cherry-pick -x 9f2260a0c2f53ba5b3bbd343071d2bbcd9e1e9f4
+```
