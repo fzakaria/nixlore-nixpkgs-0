@@ -1,57 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvitop: 1.5.3 -> 1.6.0
-Date: Tue, 11 Nov 2025 12:50:47 +0000
-Message-ID: <460656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvitop: 1.5.3 -> 1.6.0
+Date: Tue, 11 Nov 2025 12:50:48 +0000
+Message-ID: <460656.patch.bd2d3a39c9a8@nixpkgs.nixlore.dev>
+In-Reply-To: <460656@nixpkgs.nixlore.dev>
+References: <460656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460656/commits/bd2d3a39c9a86c647e51f439102117d89fa03ccd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/XuehaiPan/nvitop/compare/v1.5.3...v1.6.0
+
 Changelog: https://github.com/XuehaiPan/nvitop/releases/tag/v1.6.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/nv/nvitop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460656
-base-commit: 1cfa94dfbbbc73b2532341a3fb9bb1fb10f977dc
+diff --git a/pkgs/by-name/nv/nvitop/package.nix b/pkgs/by-name/nv/nvitop/package.nix
+index bfbbaf2659e7..4e1fe6fb06f1 100644
+--- a/pkgs/by-name/nv/nvitop/package.nix
++++ b/pkgs/by-name/nv/nvitop/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "nvitop";
+-  version = "1.5.3";
++  version = "1.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "XuehaiPan";
+     repo = "nvitop";
+     tag = "v${version}";
+-    hash = "sha256-cqRvjK3q9fm5HPnZFGSV59FPnAdLkeq/D5wSR5ke7Ok=";
++    hash = "sha256-Ce92O0GfOIIwHHFLBYQdvYlQmAeeJ6xBfMVXps6+B5E=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools ];
