@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nss_latest: 3.116 -> 3.117
-Date: Tue, 11 Nov 2025 12:24:36 +0000
-Message-ID: <460415.merged.1762863876@nixpkgs.nixlore.dev>
-In-Reply-To: <460415@nixpkgs.nixlore.dev>
-References: <460415@nixpkgs.nixlore.dev>
+Subject: Re: ansible-lint: build_failure: outdated dependency - ansible-compat>=25.8.0 not satisfied by version 25.1.5
+Date: Tue, 11 Nov 2025 12:26:26 +0000
+Message-ID: <460422.c3516641705@nixpkgs.nixlore.dev>
+In-Reply-To: <460422@nixpkgs.nixlore.dev>
+References: <460422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460415
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460422#issuecomment-3516641705
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6a340485a8be27eb0b275f58b4cfd7513c08a3ad.
+Oh, seems like I missed something while happily instructing the bot to merge. Sorry for that! 😿 
+I'll be able to have a look in a few hours. If somebody else wants to take over and fix it in the meantime, feel free!
