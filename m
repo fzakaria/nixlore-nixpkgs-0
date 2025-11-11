@@ -1,48 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prmt: init at 0.1.7
-Date: Tue, 11 Nov 2025 13:22:58 +0000
-Message-ID: <459677.c3516917477@nixpkgs.nixlore.dev>
+Date: Tue, 11 Nov 2025 13:23:41 +0000
+Message-ID: <459677.r3448058008@nixpkgs.nixlore.dev>
 In-Reply-To: <459677@nixpkgs.nixlore.dev>
 References: <459677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459677#issuecomment-3516917477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459677#pullrequestreview-3448058008
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. Runs on my system.
 
-Command: `nixpkgs-review pr 459677`
-Commit: `2c51fdcfe3a683b665d80ae703d3d322e0032675`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prmt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prmt
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- prmt
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- prmt
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
