@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sparky3387" <sparky3387@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeysAudio: 11.80 -> 11.82
-Date: Tue, 11 Nov 2025 06:03:57 +0000
-Message-ID: <460574.patch.b2ddc71a88b1@nixpkgs.nixlore.dev>
-In-Reply-To: <460574@nixpkgs.nixlore.dev>
-References: <460574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
+Date: Tue, 11 Nov 2025 06:08:08 +0000
+Message-ID: <460557.rc2512964967@nixpkgs.nixlore.dev>
+In-Reply-To: <460557.rc2512917887@nixpkgs.nixlore.dev>
+References: <460557@nixpkgs.nixlore.dev> <460557.rc2512917887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460574/commits/b2ddc71a88b17035ac5a89d4bd4b0315de057f80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#discussion_r2512964967
+X-GitHub-Login: sparky3387
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeysAudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stremio-service/package.nix b/pkgs/by-name/st/stremio-service/package.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +    description = "Modern media center that gives you the freedom to watch everything you want (Service only)";
+> +    homepage = "https://www.stremio.com/";
+> +    license = with lib.licenses; [
+> +      gpl2Only
+> +      unfree # server.js is unfree
+> +    ];
+> +    maintainers = with lib.maintainers; [
+> +      griffi-gh
 
-diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
-index a9874a5aab18..05c8af165a66 100644
---- a/pkgs/by-name/mo/monkeysAudio/package.nix
-+++ b/pkgs/by-name/mo/monkeysAudio/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.80";
-+  version = "11.82";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-Y1Zeuelx4fAWYm9dCETM47t80b4w2biTBrLujkgH1oA=";
-+    hash = "sha256-M/ndWIga0FTqOQcekFRT4sQ3gpPsQKSdOVHmx8kiQZI=";
-     stripRoot = false;
-   };
- 
+Sorry he said in the other thread he did not want to maintain, i can maintain, i could squash but i didnt want to overwrite the original authors commit so he could have attribution, please see https://github.com/NixOS/nixpkgs/pull/418703 if you would like to see original authors response, let me know if you would still like me to squash and i can do this.
