@@ -1,15 +1,19 @@
-From: "theodorton" <theodorton@users.noreply.github.com>
+From: "jmholla" <jmholla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.playwright: 1.54.0 -> 1.56.0
-Date: Tue, 11 Nov 2025 12:19:35 +0000
-Message-ID: <437979.c3516617998@nixpkgs.nixlore.dev>
-In-Reply-To: <437979@nixpkgs.nixlore.dev>
-References: <437979@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 25.05 allows max 100 users
+Date: Tue, 11 Nov 2025 20:43:06 +0000
+Message-ID: <437870.c3518666411@nixpkgs.nixlore.dev>
+In-Reply-To: <437870@nixpkgs.nixlore.dev>
+References: <437870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437979#issuecomment-3516617998
-X-GitHub-Login: theodorton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437870#issuecomment-3518666411
+X-GitHub-Login: jmholla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pyrox0 I'm eager to get this bumped on master, I've submitted #460313 and the 4 failures present there are reproducible on master.
+> Closing this issue due to a lack of interest in resolving it in the main repository.
+
+I don't think this should have been closed and am glad it was reopened. I have a PR open to fix this: https://github.com/NixOS/nixpkgs/pull/444073
+
+The behavior in the perl script is definitely wrong.
