@@ -1,12 +1,12 @@
 From: "justrowingby" <justrowingby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildGraalvm: fix native-image on darwin
-Date: Tue, 11 Nov 2025 04:22:37 +0000
-Message-ID: <448389.rc2512779956@nixpkgs.nixlore.dev>
+Date: Tue, 11 Nov 2025 04:23:00 +0000
+Message-ID: <448389.rc2512780913@nixpkgs.nixlore.dev>
 In-Reply-To: <448389.rc2407941233@nixpkgs.nixlore.dev>
 References: <448389@nixpkgs.nixlore.dev> <448389.rc2407941233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448389#discussion_r2512779956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448389#discussion_r2512780913
 X-GitHub-Login: justrowingby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              "-H:-CheckToolchain"
 > +            ];
 
-sure
+good to know :3
