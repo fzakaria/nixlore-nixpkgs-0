@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] Firefox: 144.0.2 -> 145.0; 140.4.0esr -> 1405.0esr
-Date: Tue, 11 Nov 2025 16:21:18 +0000
-Message-ID: <460657.c3517709186@nixpkgs.nixlore.dev>
-In-Reply-To: <460657@nixpkgs.nixlore.dev>
-References: <460657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 4.91.0 -> 4.118.0
+Date: Tue, 11 Nov 2025 16:22:00 +0000
+Message-ID: <460612.r3448882679@nixpkgs.nixlore.dev>
+In-Reply-To: <460612@nixpkgs.nixlore.dev>
+References: <460612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460657#issuecomment-3517709186
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460612#pullrequestreview-3448882679
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on aarch64-linux and x86_64-linux.
+Approved.
 
-Built 140 on x86_64-darwin and 145 on aarch64-darwin.
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
