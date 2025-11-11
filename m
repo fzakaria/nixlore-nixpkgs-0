@@ -1,32 +1,21 @@
-From: "Alex Gavin" <a_gavin@icloud.com>
+From: "a-gavin" <a-gavin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hostapd: enable cli line editing and history
-Date: Tue, 11 Nov 2025 06:58:44 +0000
-Message-ID: <460584.patch.82930a23b107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd: enable cli line editing and history
+Date: Tue, 11 Nov 2025 07:00:22 +0000
+Message-ID: <460584.c3515259263@nixpkgs.nixlore.dev>
 In-Reply-To: <460584@nixpkgs.nixlore.dev>
 References: <460584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460584/commits/82930a23b107973a585115b466e2d94cc5fbc94d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460584#issuecomment-3515259263
 X-GitHub-Login: a-gavin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabling this config option permits command
-tab completion.
----
- pkgs/by-name/ho/hostapd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+First time PR here, so very open to feedback if I missed anything!
 
-diff --git a/pkgs/by-name/ho/hostapd/package.nix b/pkgs/by-name/ho/hostapd/package.nix
-index 337d4c95c150..044b8522bf7d 100644
---- a/pkgs/by-name/ho/hostapd/package.nix
-+++ b/pkgs/by-name/ho/hostapd/package.nix
-@@ -90,6 +90,7 @@ stdenv.mkDerivation rec {
-     CONFIG_ACS=y
-     CONFIG_WNM=y
-     CONFIG_MBO=y
-+    CONFIG_WPA_CLI_EDIT=y
- 
-     CONFIG_IEEE80211R=y
-     CONFIG_IEEE80211W=y
+I ran the following `nixpkgs-review` command and have successfully used the resulting `hostapd` binary with a handful of basic open, WPA2, WPA3 configs.
+
+```Bash
+nix run nixpkgs#nixpkgs-review -- rev HEAD -p hostapd
+```
