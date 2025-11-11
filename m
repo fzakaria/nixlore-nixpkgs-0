@@ -1,53 +1,59 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8189es: 2025-04-29 -> 2025-09-26
-Date: Tue, 11 Nov 2025 06:09:39 +0000
-Message-ID: <460572.c3515143660@nixpkgs.nixlore.dev>
-In-Reply-To: <460572@nixpkgs.nixlore.dev>
-References: <460572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: 1.91.0 -> 1.91.1
+Date: Tue, 11 Nov 2025 06:10:46 +0000
+Message-ID: <460575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460572#issuecomment-3515143660
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460575
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://blog.rust-lang.org/2025/11/10/Rust-1.91.1/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+build on x86_64-linux:
+- [x] fd
+- [x] firefox
 
-Command: `nixpkgs-review pr 460572`
-Commit: [`48fa66b0c712affa591b379815a0923d25d284e2`](https://github.com/NixOS/nixpkgs/commit/48fa66b0c712affa591b379815a0923d25d284e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48fa66b0c712affa591b379815a0923d25d284e2..pull/460572/head))
-Merge: [`aad5810c0b0c54c87bfa2c81d0de6bd52aa6d65f`](https://github.com/NixOS/nixpkgs/commit/aad5810c0b0c54c87bfa2c81d0de6bd52aa6d65f)
+## Things done
 
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/19256412076
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- linuxKernel.packages.linux_5_10.rtl8189es
-- linuxKernel.packages.linux_5_15.rtl8189es
-- linuxKernel.packages.linux_6_1.rtl8189es
-- linuxPackages.rtl8189es (linuxKernel.packages.linux_6_12.rtl8189es)
-- linuxKernel.packages.linux_hardened.rtl8189es (linuxKernel.packages.linux_6_12_hardened.rtl8189es)
-- linuxPackages_latest.rtl8189es (linuxKernel.packages.linux_6_17.rtl8189es)
-- linuxKernel.packages.linux_6_6.rtl8189es
-- linuxPackages_lqx.rtl8189es (linuxKernel.packages.linux_lqx.rtl8189es)
-- linuxPackages_xanmod.rtl8189es (linuxKernel.packages.linux_xanmod.rtl8189es)
-- linuxPackages_xanmod_latest.rtl8189es (linuxKernel.packages.linux_xanmod_latest.rtl8189es, linuxPackages_xanmod_stable.rtl8189es)
-- linuxPackages_zen.rtl8189es (linuxKernel.packages.linux_zen.rtl8189es)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- linuxKernel.packages.linux_5_10.rtl8189es
-- linuxKernel.packages.linux_5_15.rtl8189es
-- linuxKernel.packages.linux_6_1.rtl8189es
-- linuxPackages.rtl8189es (linuxKernel.packages.linux_6_12.rtl8189es)
-- linuxKernel.packages.linux_hardened.rtl8189es (linuxKernel.packages.linux_6_12_hardened.rtl8189es)
-- linuxPackages_latest.rtl8189es (linuxKernel.packages.linux_6_17.rtl8189es)
-- linuxKernel.packages.linux_6_6.rtl8189es
+GitHub: https://github.com/NixOS/nixpkgs/pull/460575
+base-commit: 604a9620aa202a5b16b223488693897e013dbdcb
