@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "IntangibleW" <IntangibleW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frida-tools: 14.4.5 -> 14.5.0
-Date: Tue, 11 Nov 2025 15:55:23 +0000
-Message-ID: <459478.merged.1762876523@nixpkgs.nixlore.dev>
-In-Reply-To: <459478@nixpkgs.nixlore.dev>
-References: <459478@nixpkgs.nixlore.dev>
+Subject: Re: megacmd: Crash after typing commands
+Date: Tue, 11 Nov 2025 16:11:49 +0000
+Message-ID: <459126.c3517661335@nixpkgs.nixlore.dev>
+In-Reply-To: <459126@nixpkgs.nixlore.dev>
+References: <459126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459478
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459126#issuecomment-3517661335
+X-GitHub-Login: IntangibleW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 438494c758a95c5da9a7bd0bf1288866b6af1557.
+> since NixOS is not the same as Arch Linux or Android, I'm not sure if the same patch is also relevant here or not
+
+It might be, but the matter is that the issue version is far left behind with the upstream (1.7.0 compared to 2.1.1). We better expect the issue is fixed in newer version.
