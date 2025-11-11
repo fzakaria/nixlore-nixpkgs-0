@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bash: replace `util-linux` with `util-linuxMinimal`
-Date: Mon, 10 Nov 2025 15:14:35 +0000
-Message-ID: <441781.merged.1762787675@nixpkgs.nixlore.dev>
-In-Reply-To: <441781@nixpkgs.nixlore.dev>
-References: <441781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dysk: Enable all platforms
+Date: Tue, 11 Nov 2025 10:57:11 +0000
+Message-ID: <441895.c3516301172@nixpkgs.nixlore.dev>
+In-Reply-To: <441895@nixpkgs.nixlore.dev>
+References: <441895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441781
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441895#issuecomment-3516301172
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 98f1f7db644900c67f7a13d7c62f0bbfad9de835.
+4178c866077657a19552a30b219f3638c8568e49 added support for darwin platforms.
