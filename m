@@ -1,17 +1,15 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_biboumi:_9.0_=E2=86=92_9.0-unstable-2025-10-27?=
-Date: Tue, 11 Nov 2025 06:43:33 +0000
-Message-ID: <457686.r3446486178@nixpkgs.nixlore.dev>
-In-Reply-To: <457686@nixpkgs.nixlore.dev>
-References: <457686@nixpkgs.nixlore.dev>
+Subject: Re: Extensions to the merge bot: Backports and Committer Approvals
+Date: Tue, 11 Nov 2025 07:12:31 +0000
+Message-ID: <458014.c3515292213@nixpkgs.nixlore.dev>
+In-Reply-To: <458014@nixpkgs.nixlore.dev>
+References: <458014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457686#pullrequestreview-3446486178
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458014#issuecomment-3515292213
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+Never.
