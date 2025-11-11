@@ -1,31 +1,52 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/51] git-annex: update sha256 for 10.20251029
-Date: Tue, 11 Nov 2025 10:00:06 +0000
-Message-ID: <460624.patch.3e6951eeac20@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/51] haskellPackages.proto3-wire: update list of required patches
+Date: Tue, 11 Nov 2025 10:00:07 +0000
+Message-ID: <460624.patch.f566020603c1@nixpkgs.nixlore.dev>
 In-Reply-To: <460624@nixpkgs.nixlore.dev>
 References: <460624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460624/commits/3e6951eeac20cd5ce59f9e5231f0ae4f59a044e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460624/commits/f566020603c18074b1887a38a029aa63a177fd07
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+1.4.4 incorporates most of the patches we need, but introduces a too
+strict upper bound on doctest we need to lift.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/configuration-common.nix     | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 74367ff8ea7e..949cbc977e0b 100644
+index 949cbc977e0b..aff64750eeeb 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -601,7 +601,7 @@ with haskellLib;
-           name = "git-annex-${super.git-annex.version}-src";
-           url = "git://git-annex.branchable.com/";
-           rev = "refs/tags/" + super.git-annex.version;
--          sha256 = "sha256-HkUrc9T8qpGsONIuM7ciKbx4vuJTOLFNxneIPte0wv4=";
-+          sha256 = "sha256-hDbwkpu7qpJZmLNe/rF4eOewLrozo/qpCjFEczZv9S4=";
-           # delete android and Android directories which cause issues on
-           # darwin (case insensitive directory). Since we don't need them
-           # during the build process, we can delete it to prevent a hash
+@@ -2958,24 +2958,14 @@ with haskellLib;
+   # https://github.com/mchav/snappy-hs/commit/400490df38e0db7f353c0427f034a231bdf73098#r167007963
+   snappy-hs = doJailbreak super.snappy-hs;
+ 
++  # Too strict upper bound on doctest
++  # https://github.com/awakesecurity/proto3-wire/pull/111
+   proto3-wire = appendPatches [
+     (fetchpatch {
+-      # https://github.com/awakesecurity/proto3-wire/pull/108
+       name = "add-reverse-encoders-for-packed-repeated-fields.patch";
+-      url = "https://github.com/awakesecurity/proto3-wire/commit/d4376fb6f1c1ac03ee8ec5c5793700ca6508ea70.patch";
+-      hash = "sha256-vtEYg/jLoTn1YRVhQJi6kyta+U4XiWeS7i1ZSN7BYf8=";
+-      includes = [
+-        "**.cabal"
+-        "*.hs"
+-      ];
+-    })
+-    (fetchpatch {
+-      # https://github.com/awakesecurity/proto3-wire/pull/111
+-      name = "support-LTS-24.patch";
+-      url = "https://github.com/awakesecurity/proto3-wire/commit/35fd88c4daf6643135db6da9ab6ed6d6f33eb3de.patch";
++      url = "https://github.com/awakesecurity/proto3-wire/commit/fcc53d9935b64b6d8aaf65c8cef17f4bbed56867.patch";
+       hash = "sha256-GzXlweRshVLA29xVHhJSRIU40y+KtAplIqfvp0I8cY0=";
+     })
+-
+   ] super.proto3-wire;
+ 
+   # 2024-07-27: building test component requires non-trivial custom build steps
