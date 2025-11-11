@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wild: make wrapped default, add wild-unwrapped
-Date: Tue, 11 Nov 2025 17:49:43 +0000
-Message-ID: <460568.c3518061959@nixpkgs.nixlore.dev>
-In-Reply-To: <460568@nixpkgs.nixlore.dev>
-References: <460568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.3 -> 3.0.0-beta.4
+Date: Tue, 11 Nov 2025 17:51:28 +0000
+Message-ID: <460704.merged.1762883488@nixpkgs.nixlore.dev>
+In-Reply-To: <460704@nixpkgs.nixlore.dev>
+References: <460704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460568#issuecomment-3518061959
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to go with the flow here. is `mold` likewise updates?
+Merged into master as e05c54925ecec87ac5546fafdb9e717b70eb763e.
