@@ -1,53 +1,55 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.unionFind: small fixes
-Date: Tue, 11 Nov 2025 20:12:37 +0000
-Message-ID: <460757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.unionFind: small fixes
+Date: Tue, 11 Nov 2025 20:12:38 +0000
+Message-ID: <460757.patch.ec2276ccec33@nixpkgs.nixlore.dev>
+In-Reply-To: <460757@nixpkgs.nixlore.dev>
+References: <460757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460757/commits/ec2276ccec33822014ea7fd878a15c8d501d6837
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ocaml-modules/unionFind/default.nix           | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460757
-base-commit: 1eaefab333b30eb92f5d478f0077598df11e1c27
+diff --git a/pkgs/development/ocaml-modules/unionFind/default.nix b/pkgs/development/ocaml-modules/unionFind/default.nix
+index 9bb7fcb95cdf..5081131d72b5 100644
+--- a/pkgs/development/ocaml-modules/unionFind/default.nix
++++ b/pkgs/development/ocaml-modules/unionFind/default.nix
+@@ -4,25 +4,24 @@
+   buildDunePackage,
+ }:
+ 
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "unionFind";
+   version = "20250818";
+ 
+-  useDune2 = true;
+-  minimalOCamlVersion = "4.05";
++  minimalOCamlVersion = "4.12";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.inria.fr";
+     owner = "fpottier";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-q/3Wx2/JvFO3m51OvMwO6bz+s7+4Vjs4pFgy5+OinNo=";
++    repo = "unionfind";
++    tag = finalAttrs.version;
++    hash = "sha256-q/3Wx2/JvFO3m51OvMwO6bz+s7+4Vjs4pFgy5+OinNo=";
+   };
+ 
+   meta = {
+     description = "Implementations of the union-find data structure";
+     license = lib.licenses.lgpl2Only;
+-    inherit (src.meta) homepage;
++    homepage = "https://gitlab.inria.fr/fpottier/unionfind";
+     maintainers = [ lib.maintainers.vbgl ];
+   };
+-}
++})
