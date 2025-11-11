@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1484 -> 3.0.1485
-Date: Tue, 11 Nov 2025 14:06:14 +0000
-Message-ID: <460594.c3517091163@nixpkgs.nixlore.dev>
-In-Reply-To: <460594@nixpkgs.nixlore.dev>
-References: <460594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Mellanox tools 2025-11
+Date: Tue, 11 Nov 2025 14:06:34 +0000
+Message-ID: <460640.merged.1762869994@nixpkgs.nixlore.dev>
+In-Reply-To: <460640@nixpkgs.nixlore.dev>
+References: <460640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460594#issuecomment-3517091163
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460640
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 460594`
-Commit: `32f2d2ab1227356c8df1960178f1f9326519334e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Merged into master as d2d10f1e1db301c7c572cdf32e36f3169d2cdaaa.
