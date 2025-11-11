@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-11-02
-Date: Tue, 11 Nov 2025 17:00:26 +0000
-Message-ID: <457894.c3517899791@nixpkgs.nixlore.dev>
-In-Reply-To: <457894@nixpkgs.nixlore.dev>
-References: <457894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.llvm: remove workaround for LLVMgold-path.patch
+Date: Tue, 11 Nov 2025 17:51:03 +0000
+Message-ID: <457624.r3449217943@nixpkgs.nixlore.dev>
+In-Reply-To: <457624@nixpkgs.nixlore.dev>
+References: <457624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894#issuecomment-3517899791
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457624#pullrequestreview-3449217943
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For cachix also @sandydoo
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
