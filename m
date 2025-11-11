@@ -1,15 +1,23 @@
-From: "ddz" <ddz@users.noreply.github.com>
+From: "Vortriz" <Vortriz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvi: fix build, use debian patches, and enable widechar support
-Date: Tue, 11 Nov 2025 14:32:14 +0000
-Message-ID: <442968.c3517196445@nixpkgs.nixlore.dev>
-In-Reply-To: <442968@nixpkgs.nixlore.dev>
-References: <442968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.marimo: 0.15.2 -> 0.19.5
+Date: Tue, 11 Nov 2025 19:41:20 +0000
+Message-ID: <443053.rc2515496462@nixpkgs.nixlore.dev>
+In-Reply-To: <443053.rc2452370921@nixpkgs.nixlore.dev>
+References: <443053@nixpkgs.nixlore.dev> <443053.rc2452370921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442968#issuecomment-3517196445
-X-GitHub-Login: ddz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053#discussion_r2515496462
+X-GitHub-Login: Vortriz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @iedame, are you able to approve this small PR that fixes the currently broken nvi? It already has one approval.
+> diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
+> @@ -31,15 +35,27 @@
+>    versionCheckHook,
+>  }:
+>  
+> +let
+> +  msgspec-m = msgspec.overridePythonAttrs (old: {
+
+this is not required now given https://github.com/marimo-team/marimo/pull/6797, if i am not mistaken
