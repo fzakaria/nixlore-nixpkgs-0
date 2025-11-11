@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-vault: 7.6.5 -> 7.7.9
-Date: Tue, 11 Nov 2025 23:53:50 +0000
-Message-ID: <460804.patch.c7b2e93b23b3@nixpkgs.nixlore.dev>
-In-Reply-To: <460804@nixpkgs.nixlore.dev>
-References: <460804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typesetter: init at 0.5.0
+Date: Tue, 11 Nov 2025 23:54:28 +0000
+Message-ID: <460671.rc2516216341@nixpkgs.nixlore.dev>
+In-Reply-To: <460671.patch.ccaa0205bcac@nixpkgs.nixlore.dev>
+References: <460671@nixpkgs.nixlore.dev> <460671.patch.ccaa0205bcac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460804/commits/c7b2e93b23b372247b04941f8727f309a1e2a947
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460671#discussion_r2516216341
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ty/typesetter/package.nix b/pkgs/by-name/ty/typesetter/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  ];
+> +
+> +  env.OPENSSL_NO_VENDOR = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A minimalist, local-first Typst editor";
 
-diff --git a/pkgs/by-name/aw/aws-vault/package.nix b/pkgs/by-name/aw/aws-vault/package.nix
-index 9ef03bb306d8..09407fa954bc 100644
---- a/pkgs/by-name/aw/aws-vault/package.nix
-+++ b/pkgs/by-name/aw/aws-vault/package.nix
-@@ -9,16 +9,16 @@
- }:
- buildGoModule rec {
-   pname = "aws-vault";
--  version = "7.6.5";
-+  version = "7.7.9";
- 
-   src = fetchFromGitHub {
-     owner = "ByteNess";
-     repo = "aws-vault";
-     rev = "v${version}";
--    hash = "sha256-2Z3gh4F29v04pV5hz4XEn1GZFLjXMBnbBghGKczoCBk=";
-+    hash = "sha256-+3hd3nSEm11GrxI0d7ie7q3aaXi/omkQrbClHUdi3Ws=";
-   };
- 
--  vendorHash = "sha256-nzeNwiNiDXBO9fwMVlc09Ulj/SPzxV+vrMb70PB5N+8=";
-+  vendorHash = "sha256-on9cydloRM2lWHNiMXbImU8K1OYytsVJ5fJtIwaqiUk=";
-   nativeBuildInputs = [
-     installShellFiles
-     makeWrapper
+Not start with the definite or an indefinite article.
