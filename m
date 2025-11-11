@@ -1,27 +1,53 @@
-From: "sparky3387" <sparky3387@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
-Date: Tue, 11 Nov 2025 06:08:08 +0000
-Message-ID: <460557.rc2512964967@nixpkgs.nixlore.dev>
-In-Reply-To: <460557.rc2512917887@nixpkgs.nixlore.dev>
-References: <460557@nixpkgs.nixlore.dev> <460557.rc2512917887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8189es: 2025-04-29 -> 2025-09-26
+Date: Tue, 11 Nov 2025 06:09:39 +0000
+Message-ID: <460572.c3515143660@nixpkgs.nixlore.dev>
+In-Reply-To: <460572@nixpkgs.nixlore.dev>
+References: <460572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#discussion_r2512964967
-X-GitHub-Login: sparky3387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460572#issuecomment-3515143660
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stremio-service/package.nix b/pkgs/by-name/st/stremio-service/package.nix
-> @@ -0,0 +1,168 @@
-> [...]
-> +    description = "Modern media center that gives you the freedom to watch everything you want (Service only)";
-> +    homepage = "https://www.stremio.com/";
-> +    license = with lib.licenses; [
-> +      gpl2Only
-> +      unfree # server.js is unfree
-> +    ];
-> +    maintainers = with lib.maintainers; [
-> +      griffi-gh
+## `nixpkgs-review` result
 
-Sorry he said in the other thread he did not want to maintain, i can maintain, i could squash but i didnt want to overwrite the original authors commit so he could have attribution, please see https://github.com/NixOS/nixpkgs/pull/418703 if you would like to see original authors response, let me know if you would still like me to squash and i can do this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460572`
+Commit: [`48fa66b0c712affa591b379815a0923d25d284e2`](https://github.com/NixOS/nixpkgs/commit/48fa66b0c712affa591b379815a0923d25d284e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48fa66b0c712affa591b379815a0923d25d284e2..pull/460572/head))
+Merge: [`aad5810c0b0c54c87bfa2c81d0de6bd52aa6d65f`](https://github.com/NixOS/nixpkgs/commit/aad5810c0b0c54c87bfa2c81d0de6bd52aa6d65f)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/19256412076
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- linuxKernel.packages.linux_5_10.rtl8189es
+- linuxKernel.packages.linux_5_15.rtl8189es
+- linuxKernel.packages.linux_6_1.rtl8189es
+- linuxPackages.rtl8189es (linuxKernel.packages.linux_6_12.rtl8189es)
+- linuxKernel.packages.linux_hardened.rtl8189es (linuxKernel.packages.linux_6_12_hardened.rtl8189es)
+- linuxPackages_latest.rtl8189es (linuxKernel.packages.linux_6_17.rtl8189es)
+- linuxKernel.packages.linux_6_6.rtl8189es
+- linuxPackages_lqx.rtl8189es (linuxKernel.packages.linux_lqx.rtl8189es)
+- linuxPackages_xanmod.rtl8189es (linuxKernel.packages.linux_xanmod.rtl8189es)
+- linuxPackages_xanmod_latest.rtl8189es (linuxKernel.packages.linux_xanmod_latest.rtl8189es, linuxPackages_xanmod_stable.rtl8189es)
+- linuxPackages_zen.rtl8189es (linuxKernel.packages.linux_zen.rtl8189es)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- linuxKernel.packages.linux_5_10.rtl8189es
+- linuxKernel.packages.linux_5_15.rtl8189es
+- linuxKernel.packages.linux_6_1.rtl8189es
+- linuxPackages.rtl8189es (linuxKernel.packages.linux_6_12.rtl8189es)
+- linuxKernel.packages.linux_hardened.rtl8189es (linuxKernel.packages.linux_6_12_hardened.rtl8189es)
+- linuxPackages_latest.rtl8189es (linuxKernel.packages.linux_6_17.rtl8189es)
+- linuxKernel.packages.linux_6_6.rtl8189es
