@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.50.0 -> 2.50.2
-Date: Tue, 11 Nov 2025 21:29:19 +0000
-Message-ID: <460530.r3450225987@nixpkgs.nixlore.dev>
-In-Reply-To: <460530@nixpkgs.nixlore.dev>
-References: <460530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ziglang.vscode-zig: 0.6.14 -> 0.6.15
+Date: Tue, 11 Nov 2025 21:30:02 +0000
+Message-ID: <460555.r3450228108@nixpkgs.nixlore.dev>
+In-Reply-To: <460555@nixpkgs.nixlore.dev>
+References: <460555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460530#pullrequestreview-3450225987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460555#pullrequestreview-3450228108
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
