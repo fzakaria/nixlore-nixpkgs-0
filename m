@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaniko: 1.25.3 -> 1.25.4
-Date: Tue, 11 Nov 2025 13:53:49 +0000
-Message-ID: <460668.patch.3f70447c969e@nixpkgs.nixlore.dev>
-In-Reply-To: <460668@nixpkgs.nixlore.dev>
-References: <460668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.698 -> 0.699
+Date: Tue, 11 Nov 2025 13:54:19 +0000
+Message-ID: <460614.c3517041794@nixpkgs.nixlore.dev>
+In-Reply-To: <460614@nixpkgs.nixlore.dev>
+References: <460614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460668/commits/3f70447c969e15a4a7af4faa1669bbc0df035465
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460614#issuecomment-3517041794
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kaniko/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kaniko/package.nix b/pkgs/by-name/ka/kaniko/package.nix
-index 58a28848c36e..016aa8a5851f 100644
---- a/pkgs/by-name/ka/kaniko/package.nix
-+++ b/pkgs/by-name/ka/kaniko/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kaniko";
--  version = "1.25.3";
-+  version = "1.25.4";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = "kaniko";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5KKRBAzyzmRbP/A5kOV6amUljLNCAmOMwp4jGg73fY8=";
-+    hash = "sha256-3wSiDFmcXk3gWbll4uSdvg6/TEP/JFIHX7Av4ATJO5s=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460614`
+Commit: `1f201816b08a027fe5aa8ab085e4ab4a2e2b2e88`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau
