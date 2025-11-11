@@ -1,36 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angryipscanner: 3.9.2 -> 3.9.3
-Date: Tue, 11 Nov 2025 00:28:00 +0000
-Message-ID: <460516.patch.970b0bbe49a2@nixpkgs.nixlore.dev>
-In-Reply-To: <460516@nixpkgs.nixlore.dev>
-References: <460516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vmas: init at 1.5.2
+Date: Tue, 11 Nov 2025 00:28:03 +0000
+Message-ID: <460080.c3514467104@nixpkgs.nixlore.dev>
+In-Reply-To: <460080@nixpkgs.nixlore.dev>
+References: <460080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460516/commits/970b0bbe49a20b5718f61130a24bad0c3791343c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460080#issuecomment-3514467104
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipscan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ip/ipscan/package.nix b/pkgs/by-name/ip/ipscan/package.nix
-index 9180269a4e4c..fb62fcff8439 100644
---- a/pkgs/by-name/ip/ipscan/package.nix
-+++ b/pkgs/by-name/ip/ipscan/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ipscan";
--  version = "3.9.2";
-+  version = "3.9.3";
- 
-   src = fetchurl {
-     url = "https://github.com/angryip/ipscan/releases/download/${finalAttrs.version}/ipscan_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-5H6QCT7Z3EOJks/jLBluTCgJbqpRMW5iheds9nl4ktU=";
-+    hash = "sha256-RLdlcrtpWcO4z7cKSN+y9UJzMBtnli2mAvuJSXCMoJU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460080`
+Commit: [`1b8e8b2676b35b9dde4b1dd4194487d88a2ca746`](https://github.com/NixOS/nixpkgs/commit/1b8e8b2676b35b9dde4b1dd4194487d88a2ca746) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b8e8b2676b35b9dde4b1dd4194487d88a2ca746..pull/460080/head))
+Merge: [`e2a0a2989315f507b2fc01ff65603676d4a0614a`](https://github.com/NixOS/nixpkgs/commit/e2a0a2989315f507b2fc01ff65603676d4a0614a)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/19246138937
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.vmas
+- python312Packages.vmas.dist
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.vmas
+- python313Packages.vmas.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
