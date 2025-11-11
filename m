@@ -1,38 +1,35 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] dialogbox: modernise, remove recursiveness in drv
-Date: Tue, 11 Nov 2025 20:10:17 +0000
-Message-ID: <460756.patch.20eb1a5ece4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] pandoc-eqnos: modernise
+Date: Tue, 11 Nov 2025 20:10:18 +0000
+Message-ID: <460756.patch.41aed6f43d0a@nixpkgs.nixlore.dev>
 In-Reply-To: <460756@nixpkgs.nixlore.dev>
 References: <460756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/20eb1a5ece4cfc3d44993ff4b1826e2e866a4007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/41aed6f43d0a0afeb57fcc3a9e2dd4085296a06c
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/dialogbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/pandoc-eqnos/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/dialogbox/default.nix b/pkgs/tools/misc/dialogbox/default.nix
-index 4be8bdc21aee..f11bce479b4a 100644
---- a/pkgs/tools/misc/dialogbox/default.nix
-+++ b/pkgs/tools/misc/dialogbox/default.nix
-@@ -7,13 +7,13 @@
-   qtbase,
- }:
- 
--mkDerivation rec {
-+mkDerivation {
-   pname = "dialogbox";
-   version = "1.0+unstable=2020-11-16";
+diff --git a/pkgs/tools/misc/pandoc-eqnos/default.nix b/pkgs/tools/misc/pandoc-eqnos/default.nix
+index 612a519517a8..4c5521b1d7aa 100644
+--- a/pkgs/tools/misc/pandoc-eqnos/default.nix
++++ b/pkgs/tools/misc/pandoc-eqnos/default.nix
+@@ -13,9 +13,9 @@ buildPythonApplication rec {
  
    src = fetchFromGitHub {
-     owner = "martynets";
+     owner = "tomduck";
 -    repo = pname;
-+    repo = "dialogbox";
-     rev = "6989740746f376becc989ab2698e77d14186a0f9";
-     hash = "sha256-paTas3KbV4yZ0ePnrOH1S3bLLHDddFml1h6b6azK4RQ=";
+-    rev = version;
+-    sha256 = "sha256-7GQdfGHhtQs6LZK+ZyMmcPSkoFfBWmATTMejMiFcS7Y=";
++    repo = "pandoc-eqnos";
++    tag = version;
++    hash = "sha256-7GQdfGHhtQs6LZK+ZyMmcPSkoFfBWmATTMejMiFcS7Y=";
    };
+ 
+   nativeBuildInputs = [
