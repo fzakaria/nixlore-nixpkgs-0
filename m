@@ -1,27 +1,25 @@
-From: "jcorbalanm" <jcorbalanm@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notion-appimage: init at version 4.23.0
-Date: Tue, 11 Nov 2025 22:17:13 +0000
-Message-ID: <460767.rc2515987273@nixpkgs.nixlore.dev>
-In-Reply-To: <460767.rc2515981296@nixpkgs.nixlore.dev>
-References: <460767@nixpkgs.nixlore.dev> <460767.rc2515981296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/n8n: fix malformed env vars
+Date: Tue, 11 Nov 2025 22:20:21 +0000
+Message-ID: <460609.rc2515995169@nixpkgs.nixlore.dev>
+In-Reply-To: <460609.rc2514375625@nixpkgs.nixlore.dev>
+References: <460609@nixpkgs.nixlore.dev> <460609.rc2514375625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767#discussion_r2515987273
-X-GitHub-Login: jcorbalanm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460609#discussion_r2515995169
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/notion-appimage/package.nix b/pkgs/by-name/no/notion-appimage/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  version = "4.23.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/jcorbalanm/notion-appimage/releases/download/${version}/Notion-${version}-x86_64.AppImage";
-> +    hash = "sha256:20c8a387bdb71c1ae41a0adf570cda0e9fda3f1dea4e91b5589239e5949ab21b";
-> +  };
-> +
-> +  appimageContents = appimageTools.extract { inherit pname version src; };
+> diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
+> @@ -59,16 +59,16 @@ in
+>              readOnly = true;
+>            };
+>            N8N_DIAGNOSTICS_ENABLED = lib.mkOption {
+> -            type = with lib.types; coercedTo bool toString str;
+> -            default = false;
+> +            type = lib.types.str;
+> +            default = "false";
 
-I don't understand. What isn't used anywhere?
+Okay, I applied your suggestion. I decided to keep the default as strings to lower the chance to confuse people over whether other env variables are also going to be coerced to strings or not. What do you think ?
