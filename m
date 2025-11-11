@@ -1,15 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e-imzo: 4.71 -> 5.00
-Date: Tue, 11 Nov 2025 18:38:29 +0000
-Message-ID: <460345.merged.1762886309@nixpkgs.nixlore.dev>
-In-Reply-To: <460345@nixpkgs.nixlore.dev>
-References: <460345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arjun: 2.2.7 -> 2.2.7-unstable-2025-02-20
+Date: Tue, 11 Nov 2025 18:39:09 +0000
+Message-ID: <460451.rc2515267510@nixpkgs.nixlore.dev>
+In-Reply-To: <460451.rc2513720677@nixpkgs.nixlore.dev>
+References: <460451@nixpkgs.nixlore.dev> <460451.rc2513720677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460345
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460451#discussion_r2515267510
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d600285b32b68f34eb43aa8ab3735ecc84a1926d.
+> diff --git a/pkgs/by-name/ar/arjun/package.nix b/pkgs/by-name/ar/arjun/package.nix
+> @@ -32,7 +32,7 @@ python3.pkgs.buildPythonApplication rec {
+>    meta = {
+>      description = "HTTP parameter discovery suite";
+>      homepage = "https://github.com/s0md3v/Arjun";
+> -    changelog = "https://github.com/s0md3v/Arjun/blob/${version}/CHANGELOG.md";
+> +    changelog = "https://github.com/s0md3v/Arjun/blob/2.2.7/CHANGELOG.md";
+
+I was thinking the same, but with the version being set to 2.2.7-unstable-2025-02-20, it can't use ${version}. Maybe it's best to just remove the changelog attribute?
