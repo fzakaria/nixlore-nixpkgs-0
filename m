@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-11-02
-Date: Tue, 11 Nov 2025 06:25:59 +0000
-Message-ID: <457894.c3515181024@nixpkgs.nixlore.dev>
-In-Reply-To: <457894@nixpkgs.nixlore.dev>
-References: <457894@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_biboumi:_9.0_=E2=86=92_9.0-unstable-2025-10-27?=
+Date: Tue, 11 Nov 2025 06:43:33 +0000
+Message-ID: <457686.r3446486178@nixpkgs.nixlore.dev>
+In-Reply-To: <457686@nixpkgs.nixlore.dev>
+References: <457686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457894#issuecomment-3515181024
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457686#pullrequestreview-3446486178
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] `cachix` fails to link libnixexpr on *-darwin
-  maintainer: @domenkozar; this would be a channel blocker
-  https://hydra.nixos.org/build/312752225/nixlog/2/tail
-  https://hydra.nixos.org/build/312752227/nixlog/2/tail
+Approved.
+
+Reviewed-by: marijanp <marijanp@users.noreply.github.com>
