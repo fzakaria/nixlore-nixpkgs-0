@@ -1,44 +1,80 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] workflows: run build & check in the merge queue; never push to cachix in PRs
-Date: Tue, 11 Nov 2025 17:54:17 +0000
-Message-ID: <460726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] workflows/merge-group: refactor prepare step to github-script
+Date: Tue, 11 Nov 2025 17:54:18 +0000
+Message-ID: <460726.patch.4147f97f9eca@nixpkgs.nixlore.dev>
+In-Reply-To: <460726@nixpkgs.nixlore.dev>
+References: <460726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460726/commits/4147f97f9eca433ce94fe464d8f3902226ce2bd2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an alternative approach to #460358. If we don't provide the cachix auth token to untrusted code - problem solved.
-
-Needs a few commits of preparation, but doing these things in the Merge Queue would have happened eventually anyway.
-
-TLDR: cachix is available as read-only in PRs and as read-write in the Merge Queue.
-
-## Things done
-
-- [x] Tested this: Test workflow results LGTM.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Less Bash, more JavaScript - it's policy!
 ---
+ .github/workflows/merge-group.yml | 29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460726
-base-commit: 8d14c64fa53ec4a685ab66f09ae9c9bb311b1318
+diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+index fe3d8fcc27d0..0d18cbc4732b 100644
+--- a/.github/workflows/merge-group.yml
++++ b/.github/workflows/merge-group.yml
+@@ -23,7 +23,9 @@ jobs:
+   prepare:
+     runs-on: ubuntu-24.04-arm
+     outputs:
+-      systems: ${{ steps.systems.outputs.systems }}
++      mergedSha: ${{ steps.prepare.outputs.mergedSha }}
++      targetSha: ${{ steps.prepare.outputs.targetSha }}
++      systems: ${{ steps.prepare.outputs.systems }}
+     steps:
+       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+         with:
+@@ -31,19 +33,28 @@ jobs:
+           sparse-checkout: |
+             ci/supportedSystems.json
+ 
+-      - name: Load supported systems
+-        id: systems
+-        run: |
+-          echo "systems=$(jq -c <ci/supportedSystems.json)" >> "$GITHUB_OUTPUT"
++      - id: prepare
++        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
++        env:
++          MERGED_SHA: ${{ inputs.mergedSha }}
++          TARGET_SHA: ${{ inputs.targetSha }}
++        with:
++          script: |
++            core.setOutput('mergedSha', context.payload.merge_group?.head_sha ?? process.env.MERGED_SHA)
++            core.info(`mergedSha: ${context.payload.merge_group?.head_sha ?? process.env.MERGED_SHA}`)
++            core.setOutput('targetSha', context.payload.merge_group?.base_sha ?? process.env.TARGET_SHA)
++            core.info(`targetSha: ${context.payload.merge_group?.base_sha ?? process.env.TARGET_SHA}`)
++            core.setOutput('systems', require('./ci/supportedSystems.json'))
+ 
+   lint:
+     name: Lint
++    needs: [prepare]
+     uses: ./.github/workflows/lint.yml
+     secrets:
+       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+     with:
+-      mergedSha: ${{ inputs.mergedSha || github.event.merge_group.head_sha }}
+-      targetSha: ${{ inputs.targetSha || github.event.merge_group.base_sha }}
++      mergedSha: ${{ needs.prepare.outputs.mergedSha }}
++      targetSha: ${{ needs.prepare.outputs.targetSha }}
+ 
+   eval:
+     name: Eval
+@@ -58,8 +69,8 @@ jobs:
+       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+     with:
+       artifact-prefix: ${{ inputs.artifact-prefix }}
+-      mergedSha: ${{ inputs.mergedSha || github.event.merge_group.head_sha }}
+-      targetSha: ${{ inputs.targetSha || github.event.merge_group.base_sha }}
++      mergedSha: ${{ needs.prepare.outputs.mergedSha }}
++      targetSha: ${{ needs.prepare.outputs.targetSha }}
+       systems: ${{ needs.prepare.outputs.systems }}
+ 
+   # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
