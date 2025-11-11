@@ -1,27 +1,21 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frida-tools: 14.4.5 -> 14.5.0
-Date: Tue, 11 Nov 2025 14:28:36 +0000
-Message-ID: <459478.rc2514451356@nixpkgs.nixlore.dev>
-In-Reply-To: <459478.rc2514380690@nixpkgs.nixlore.dev>
-References: <459478@nixpkgs.nixlore.dev> <459478.rc2514380690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.lsp-tree-sitter: 0.0.18 -> 0.1.1
+Date: Tue, 11 Nov 2025 14:29:19 +0000
+Message-ID: <459340.c3517182929@nixpkgs.nixlore.dev>
+In-Reply-To: <459340@nixpkgs.nixlore.dev>
+References: <459340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459478#discussion_r2514451356
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459340#issuecomment-3517182929
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frida-tools/package.nix b/pkgs/by-name/fr/frida-tools/package.nix
-> @@ -6,12 +6,13 @@
-> [...]
-> +  version = "14.5.0";
->    format = "pyproject";
->  
->    src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-sId91KB2qLasJHsfrS6Nfqctn0kCPS6ieNwtfheai8M=";
-> +    inherit version;
-> +    pname = lib.replaceString "-" "_" pname;
+All the dependents build with this PR, but the version bump was still a breaking change: https://github.com/NixOS/nixpkgs/blob/90ba5acc20352666661bfaa50ac0418e1ef5b217/maintainers/README.md#breaking-changes.
 
-(for the example you referenced it's different, as there you always want changes to the package's version to reflect in the fetched source)
+@GaetanLepage & @doronbehar I'm not sure if you saw my earlier comment:
+
+> Following the [release schedule](https://github.com/NixOS/nixpkgs/issues/443568), we'll just need to wait until November 23rd to merge the change. We could also target this to staging and merge on the 12th.
+
+I don't think it would be worth reverting now that's it's merged though.
