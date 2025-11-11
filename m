@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lttng-ust: 2.15.1 -> 2.17.0-pre
-Date: Tue, 11 Nov 2025 03:04:06 +0000
-Message-ID: <460552.patch.693a3b329d32@nixpkgs.nixlore.dev>
-In-Reply-To: <460552@nixpkgs.nixlore.dev>
-References: <460552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cryptpad: 2025.6.0 -> 2025.9.0
+Date: Tue, 11 Nov 2025 03:04:11 +0000
+Message-ID: <460298.rc2512678381@nixpkgs.nixlore.dev>
+In-Reply-To: <460298.patch.cb5483a8061d@nixpkgs.nixlore.dev>
+References: <460298@nixpkgs.nixlore.dev> <460298.patch.cb5483a8061d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460552/commits/693a3b329d322936ebf3fafa4576a8ab272cc1cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298#discussion_r2512678381
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lt/lttng-ust/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+> @@ -127,10 +140,14 @@ buildNpmPackage {
+>      owner = "cryptpad";
+>      repo = "cryptpad";
+>      tag = version;
+> -    hash = "sha256-R8Oonrnb1tqvl1zTkWv5Xv/f8bFtUljD6X/re72IvsU=";
+> +    hash = "sha256-8XScBhkJstV6TxI0eTFewwjznL5WepsvmTrKXYW6SEc=";
+> +    # case-insensitive file results in different hash on darwin, rename to avoid collision
 
-diff --git a/pkgs/by-name/lt/lttng-ust/package.nix b/pkgs/by-name/lt/lttng-ust/package.nix
-index 9f359b838cb9..557db93e48e8 100644
---- a/pkgs/by-name/lt/lttng-ust/package.nix
-+++ b/pkgs/by-name/lt/lttng-ust/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lttng-ust";
--  version = "2.15.1";
-+  version = "2.17.0-pre";
- 
-   src = fetchFromGitHub {
-     owner = "lttng";
-     repo = "lttng-ust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AWo205IPGKpEyz5RlscHfdfCTV0zOWPHOGk4ImAJbcQ=";
-+    hash = "sha256-x9Cvd/0sjXh7L83bUNpb410Pmhx0sPkiCj3Gxntp6Mw=";
-   };
- 
-   outputs = [
+I had a second look at the second failure and while I didn't see it in npm-deps directly I found that file:
+```
+/nix/store/ixghij8y5f20k56qlixqfhp1rkpvdd08-cryptpad-2025.9.0/lib/node_modules/cryptpad/node_modules/chainpad/client/SHA256.js
+/nix/store/ixghij8y5f20k56qlixqfhp1rkpvdd08-cryptpad-2025.9.0/lib/node_modules/cryptpad/node_modules/chainpad/client/sha256.js
+```
+So that'd likely need a similar rename... as well as fixing the `require(./SHA256.js)` in sha256.js to match the new path, but 1/ I'm not quite sure where to do that, 2/ I'm not sure I care enough about darwin platforms to figure out how to run this in a github action (I'm sure it's simple enough but couldn't figure it out in 5 mins)
+
+So, meh, not quite sure what to do with this half-fix -- it doesn't hurt and will help a bit whoever works on it next, but this probably deserves a much bigger comment if no-one wants to work on it right away, and we can just mark darwin as broken until then..? cc @eljamm as follow-up of https://github.com/NixOS/nixpkgs/pull/434721#discussion_r2490329021
