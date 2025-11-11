@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] lmstudio: 0.3.28.2 -> 0.3.30.2
-Date: Tue, 11 Nov 2025 05:52:33 +0000
-Message-ID: <454135.merged.1762840353@nixpkgs.nixlore.dev>
-In-Reply-To: <454135@nixpkgs.nixlore.dev>
-References: <454135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipeline: 3.0.1 -> 3.1.1
+Date: Tue, 11 Nov 2025 12:34:21 +0000
+Message-ID: <454141.c3516687875@nixpkgs.nixlore.dev>
+In-Reply-To: <454141@nixpkgs.nixlore.dev>
+References: <454141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454135
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454141#issuecomment-3516687875
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d632d01b221a92f74e3dce42a2aa2b64112a6b29.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454141`
+Commit: `eaa2e324f18e47fa7b8e8d07f89862c37148ef27`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pipeline
