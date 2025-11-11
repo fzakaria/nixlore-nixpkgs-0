@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-tuwunel: 1.4.5 -> 1.4.6
-Date: Tue, 11 Nov 2025 10:01:26 +0000
-Message-ID: <460625.patch.4dceb239a935@nixpkgs.nixlore.dev>
-In-Reply-To: <460625@nixpkgs.nixlore.dev>
-References: <460625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-color-monitor: 0.9.3 -> 0.9.5
+Date: Tue, 11 Nov 2025 10:02:19 +0000
+Message-ID: <460615.c3515980833@nixpkgs.nixlore.dev>
+In-Reply-To: <460615@nixpkgs.nixlore.dev>
+References: <460615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460625/commits/4dceb239a9352c953dd283bfa405bbf9a123a5fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460615#issuecomment-3515980833
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-tuwunel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-index e1f6f403077f..c7f7d29978ed 100644
---- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
-+++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-@@ -87,16 +87,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-tuwunel";
--  version = "1.4.5";
-+  version = "1.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-construct";
-     repo = "tuwunel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tZKq8ypDU1MkWORHFQhieDSUOqOzBcfqIQ40amyc1ls=";
-+    hash = "sha256-EmIBhSxYD52BzwewcIL53e3/7GLY+5nccmAYGf1LPqI=";
-   };
- 
--  cargoHash = "sha256-x+LhpwDytwH/NzKWqAuRRbX77OZ2JGaYSaQxqinf81Q=";
-+  cargoHash = "sha256-aVMJr216gkYpanCee6UhNGINAi/EZ0V5m0WaTYpQJcY=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460615`
+Commit: [`5febdb24780ffe7ba3a46f1d670a1053bc8f1366`](https://github.com/NixOS/nixpkgs/commit/5febdb24780ffe7ba3a46f1d670a1053bc8f1366) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5febdb24780ffe7ba3a46f1d670a1053bc8f1366..pull/460615/head))
+Merge: [`c455001d9e7c6a8b2cdf5835645add461ff1bcf8`](https://github.com/NixOS/nixpkgs/commit/c455001d9e7c6a8b2cdf5835645add461ff1bcf8)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/19261893212
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-color-monitor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-color-monitor
