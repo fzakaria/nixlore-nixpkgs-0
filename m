@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] linux-firmware: 20251021 -> 20251111
-Date: Tue, 11 Nov 2025 23:23:52 +0000
-Message-ID: <460797.merged.1762903432@nixpkgs.nixlore.dev>
-In-Reply-To: <460797@nixpkgs.nixlore.dev>
-References: <460797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiviewer-for-f1: 2.1.0 -> 2.3.0
+Date: Tue, 11 Nov 2025 23:24:04 +0000
+Message-ID: <460768.rc2516135880@nixpkgs.nixlore.dev>
+In-Reply-To: <460768.patch.f6b2e840627d@nixpkgs.nixlore.dev>
+References: <460768@nixpkgs.nixlore.dev> <460768.patch.f6b2e840627d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460797
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460768#discussion_r2516135880
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ce78c1cb66a39621c5bec800fdc74c2aae485997.
+> diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
+
+Please remove the outer `with lib;`, as per https://github.com/NixOS/nixpkgs/issues/208242
