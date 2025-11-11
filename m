@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] q: 0.19.10 -> 0.19.11
-Date: Tue, 11 Nov 2025 12:13:40 +0000
-Message-ID: <460648.patch.3e24bb68b63b@nixpkgs.nixlore.dev>
-In-Reply-To: <460648@nixpkgs.nixlore.dev>
-References: <460648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] botan3: 3.9.0 -> 3.10.0
+Date: Tue, 11 Nov 2025 12:16:19 +0000
+Message-ID: <460649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460648/commits/3e24bb68b63ba32e4824f53af9e8797e90ac3854
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460649
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/q/q/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release notes:
+https://botan.randombit.net/news.html#version-3-10-0-2025-11-06
 
-diff --git a/pkgs/by-name/q/q/package.nix b/pkgs/by-name/q/q/package.nix
-index 31748a51c2ee..6133760c1c76 100644
---- a/pkgs/by-name/q/q/package.nix
-+++ b/pkgs/by-name/q/q/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "q";
--  version = "0.19.10";
-+  version = "0.19.11";
- 
-   src = fetchFromGitHub {
-     owner = "natesales";
-     repo = "q";
-     tag = "v${version}";
--    hash = "sha256-bP4aFoGv7VlzCXkMYzDHp3VzgA3MpqugmNE3Vyta4iM=";
-+    hash = "sha256-8/pUkkG43y07XQVrlrVuXtbXJw5ueokOFngWK6N7qHQ=";
-   };
- 
-   vendorHash = "sha256-4W0lS7qh3CCSbAtohc/1EbwdiO75tELTp1aBMyPeh/o=";
+Contains mostly performance improvements.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460649
+base-commit: 54e64edf2f0ba2f835506fa7e8e1c67f4d0b5677
