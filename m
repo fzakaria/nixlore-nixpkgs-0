@@ -1,15 +1,20 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.frida-python: 17.2.11 -> 17.5.1
-Date: Tue, 11 Nov 2025 13:57:51 +0000
-Message-ID: <456756.c3517057510@nixpkgs.nixlore.dev>
-In-Reply-To: <456756@nixpkgs.nixlore.dev>
-References: <456756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mgmt: unstable-2022-10-24 -> 1.0.1
+Date: Tue, 11 Nov 2025 14:15:58 +0000
+Message-ID: <456777.r3448283692@nixpkgs.nixlore.dev>
+In-Reply-To: <456777@nixpkgs.nixlore.dev>
+References: <456777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456756#issuecomment-3517057510
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456777#pullrequestreview-3448283692
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what's preventing this from being merged? I would like to use the current frida version without needing an overlay.
+Approved.
+
+let's do this, i don't see anything obvious wrong here.
+Built on `x86_64-linux`, runs and can display help/version/license. Not sure about actual functionality, but seeing this package used to be entirely broken without anyone caring i assume not many other committers know more about the software and how to test it.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
