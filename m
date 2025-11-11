@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "jitsi-meet: 1.0.8043 -> 1.0.8792, from GitHub"
-Date: Tue, 11 Nov 2025 17:29:06 +0000
-Message-ID: <460401.closed.1762882146@nixpkgs.nixlore.dev>
-In-Reply-To: <460401@nixpkgs.nixlore.dev>
-References: <460401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows: harden against cachix token extraction
+Date: Tue, 11 Nov 2025 17:55:14 +0000
+Message-ID: <460358.c3518079344@nixpkgs.nixlore.dev>
+In-Reply-To: <460358@nixpkgs.nixlore.dev>
+References: <460358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460401
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460358#issuecomment-3518079344
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+An alternative approach is in #460726. I'm more in favor of that.
