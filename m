@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 4.91.0 -> 4.118.0
-Date: Tue, 11 Nov 2025 21:50:07 +0000
-Message-ID: <460612.c3518865163@nixpkgs.nixlore.dev>
-In-Reply-To: <460612@nixpkgs.nixlore.dev>
-References: <460612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spider: 2.37.165 -> 2.37.174
+Date: Tue, 11 Nov 2025 21:50:59 +0000
+Message-ID: <460588.merged.1762897859@nixpkgs.nixlore.dev>
+In-Reply-To: <460588@nixpkgs.nixlore.dev>
+References: <460588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460612#issuecomment-3518865163
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460588
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this PR, very first in this project ! Welcome :)
+Merged into master as 2d3a62fe7d691e5995393ef2e91dc8fb4e84a2a5.
