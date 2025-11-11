@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mgmt
-Date: Tue, 11 Nov 2025 14:25:39 +0000
-Message-ID: <453975.closed.1762871139@nixpkgs.nixlore.dev>
-In-Reply-To: <453975@nixpkgs.nixlore.dev>
-References: <453975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urserver: add support for aarch64-linux
+Date: Tue, 11 Nov 2025 22:58:35 +0000
+Message-ID: <453843.c3519049681@nixpkgs.nixlore.dev>
+In-Reply-To: <453843@nixpkgs.nixlore.dev>
+References: <453843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453975
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453843#issuecomment-3519049681
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 Anything to be improved still?
