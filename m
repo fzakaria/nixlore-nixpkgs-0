@@ -1,42 +1,27 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dgraph: 24.1.4 -> 25.0.0
-Date: Tue, 11 Nov 2025 23:16:19 +0000
-Message-ID: <460799.patch.5d2af6d429c6@nixpkgs.nixlore.dev>
-In-Reply-To: <460799@nixpkgs.nixlore.dev>
-References: <460799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/relase-cuda.nix: drop 'variant' argument
+Date: Tue, 11 Nov 2025 23:18:02 +0000
+Message-ID: <460680.c3519093280@nixpkgs.nixlore.dev>
+In-Reply-To: <460680@nixpkgs.nixlore.dev>
+References: <460680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460799/commits/5d2af6d429c60ccdb5654119a467c6bbf04f3472
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460680#issuecomment-3519093280
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dg/dgraph/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The following is meant to ensure we're on the same page.
 
-diff --git a/pkgs/by-name/dg/dgraph/package.nix b/pkgs/by-name/dg/dgraph/package.nix
-index ed43fb9df28a..52c95c22fe2f 100644
---- a/pkgs/by-name/dg/dgraph/package.nix
-+++ b/pkgs/by-name/dg/dgraph/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "dgraph";
--  version = "24.1.4";
-+  version = "25.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "dgraph-io";
-     repo = "dgraph";
-     rev = "v${version}";
--    sha256 = "sha256-tvzX5pkaad/DrJkFIIjxAIJME9KHi/2KONw6fXcml18=";
-+    sha256 = "sha256-8Lh/urzHGIepXQCXawNvJVe8IOzYs4huDOgw2m/oYiM=";
-   };
- 
--  vendorHash = "sha256-eOo2ihaabdhDRATIc5C4YEMBcA0Xl5xzBKW5GJhrTOA=";
-+  vendorHash = "sha256-eArYiLfb8rsFGnPFAoRPQzONifNjds3lahIDRwqz/h0=";
- 
-   doCheck = false;
- 
+The purpose of this jobset was to enumerate "the stuff that needs to be built to test the GPU support". This "stuff" is more or less the same for CUDA and ROCm, and likely will be the same for any future coprocessors we might support in Nixpkgs. This includes:
+
+- the discovery of what's currently referred to as `gpuChecks`;
+- the adjustment of the attribute- or system-naming scheme, compared to `release-lib`, to support enumerating sets of target GPU architectures and/or enumerating alternative `config`s;
+- coincidentally, a list of packages like "torch" whose build statuses are also important health markers and which we also want to keep cached.
+
+This last item is only a thing because neither Nix nor Hydra are particularly high-quality pieces of software, and because the current Nixpkgs architecture does not prevent unnecessary mass rebuilds.
+
+The second item is also maybe a hidden "it's not `config` it's `hostPlatform`" side-quest. One thing is certain, which is that whatever you end up writing is inherently generic over "cuda".
+
+As to whether "clean up" `release-cuda.nix` prior to "refactoring", which will almost certainly introduce the logic anticipated (but not really implemented) by this flag, possibly with a different interface: idk, idc. I see no sense in it, but your workflow is probably different from mine, so do as you see fit?
