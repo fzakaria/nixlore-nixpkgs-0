@@ -1,19 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 6.5.0 -> 6.6.0
-Date: Tue, 11 Nov 2025 08:15:27 +0000
-Message-ID: <460507.r3446762119@nixpkgs.nixlore.dev>
-In-Reply-To: <460507@nixpkgs.nixlore.dev>
-References: <460507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixbit: 0.1.5 -> 0.2.0
+Date: Tue, 11 Nov 2025 08:15:34 +0000
+Message-ID: <460540.c3515476514@nixpkgs.nixlore.dev>
+In-Reply-To: <460540@nixpkgs.nixlore.dev>
+References: <460540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460507#pullrequestreview-3446762119
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460540#issuecomment-3515476514
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@pbek wants to merge this PR.
 
-Thanks, looks good and I tested `isd` which works well.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages.
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
