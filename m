@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdjson: 4.1.0 -> 4.2.1
-Date: Mon, 10 Nov 2025 22:24:44 +0000
-Message-ID: <460029.merged.1762813484@nixpkgs.nixlore.dev>
-In-Reply-To: <460029@nixpkgs.nixlore.dev>
-References: <460029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rovium: init at 0.4.0
+Date: Tue, 11 Nov 2025 00:08:40 +0000
+Message-ID: <459872.rc2512379550@nixpkgs.nixlore.dev>
+In-Reply-To: <459872.patch.d79eeb4e9dd0@nixpkgs.nixlore.dev>
+References: <459872@nixpkgs.nixlore.dev> <459872.patch.d79eeb4e9dd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460029
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459872#discussion_r2512379550
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa218656459c8569460a3c12846b1432fc2c53d0.
+> diff --git a/pkgs/by-name/ro/rovium/package.nix b/pkgs/by-name/ro/rovium/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    substituteInPlace usr/share/applications/rovium.desktop \
+> +      --replace-fail "/opt/Rovium/rovium" "$out/bin/rovium"
+> +
+> +    install -D --mode=644 usr/share/applications/rovium.desktop \
+> +      --target-directory=$out/share/applications
+> +
+> +    install -D --mode=644 usr/share/icons/hicolor/512x512/apps/rovium.png \
+> +      --target-directory $out/share/icons/hicolor/512x512/apps
+
+```suggestion
+      --target-directory=$out/share/icons/hicolor/512x512/apps
+```
