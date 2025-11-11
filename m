@@ -1,17 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {deprecated-crypt-alternative,standard-crypt}: init at 3.13.0
-Date: Tue, 11 Nov 2025 15:12:20 +0000
-Message-ID: <459829.c3517372635@nixpkgs.nixlore.dev>
-In-Reply-To: <459829@nixpkgs.nixlore.dev>
-References: <459829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlsplitter: init at 0.2.0
+Date: Tue, 11 Nov 2025 15:20:39 +0000
+Message-ID: <459971.c3517420321@nixpkgs.nixlore.dev>
+In-Reply-To: <459971@nixpkgs.nixlore.dev>
+References: <459971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459829#issuecomment-3517372635
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459971#issuecomment-3517420321
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-very good
-i was sure i was missing a more obvious solution
-do you want to make a pr?
+@mrene I pushed the mac changes, could you please test?
