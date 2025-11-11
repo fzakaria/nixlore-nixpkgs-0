@@ -1,65 +1,81 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] workflows/merge-queue: run build jobs
-Date: Tue, 11 Nov 2025 17:54:19 +0000
-Message-ID: <460726.patch.ec50d453b6ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] workflows/merge-queue: run owners check job
+Date: Tue, 11 Nov 2025 17:54:20 +0000
+Message-ID: <460726.patch.e18eeeb4418b@nixpkgs.nixlore.dev>
 In-Reply-To: <460726@nixpkgs.nixlore.dev>
 References: <460726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460726/commits/ec50d453b6acb14ee9cb2f68bcbf5c4c038d0394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460726/commits/e18eeeb4418b47ee628bc22567cf9830a1af9b61
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/merge-group.yml | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ .github/workflows/check.yml       |  5 +++--
+ .github/workflows/merge-group.yml | 13 +++++++++++++
+ .github/workflows/test.yml        |  1 +
+ 3 files changed, 17 insertions(+), 2 deletions(-)
 
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index e317903c2f8d..54360b2dd6f8 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -4,10 +4,10 @@ on:
+   workflow_call:
+     inputs:
+       baseBranch:
+-        required: true
++        required: false
+         type: string
+       headBranch:
+-        required: true
++        required: false
+         type: string
+       mergedSha:
+         required: true
+@@ -27,6 +27,7 @@ defaults:
+ 
+ jobs:
+   commits:
++    if: inputs.baseBranch && inputs.headBranch
+     permissions:
+       pull-requests: write
+     runs-on: ubuntu-24.04-arm
 diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-index 0d18cbc4732b..05fde3617c15 100644
+index 05fde3617c15..3661f4c32429 100644
 --- a/.github/workflows/merge-group.yml
 +++ b/.github/workflows/merge-group.yml
-@@ -23,6 +23,7 @@ jobs:
-   prepare:
-     runs-on: ubuntu-24.04-arm
-     outputs:
-+      baseBranch: ${{ steps.prepare.outputs.base }}
-       mergedSha: ${{ steps.prepare.outputs.mergedSha }}
-       targetSha: ${{ steps.prepare.outputs.targetSha }}
-       systems: ${{ steps.prepare.outputs.systems }}
-@@ -40,6 +41,15 @@ jobs:
-           TARGET_SHA: ${{ inputs.targetSha }}
-         with:
-           script: |
-+            const { classify } = require('./ci/supportedBranches.js')
-+            const baseBranch = (
-+              context.payload.merge_group?.base_ref ??
-+              context.payload.pull_request.base.ref
-+            ).replace(/^refs\/heads\//, '')
-+            const baseClassification = classify(baseBranch)
-+            core.setOutput('base', baseClassification)
-+            core.info('base classification:', baseClassification)
-+
-             core.setOutput('mergedSha', context.payload.merge_group?.head_sha ?? process.env.MERGED_SHA)
-             core.info(`mergedSha: ${context.payload.merge_group?.head_sha ?? process.env.MERGED_SHA}`)
-             core.setOutput('targetSha', context.payload.merge_group?.base_sha ?? process.env.TARGET_SHA)
-@@ -73,6 +83,18 @@ jobs:
-       targetSha: ${{ needs.prepare.outputs.targetSha }}
-       systems: ${{ needs.prepare.outputs.systems }}
+@@ -56,6 +56,19 @@ jobs:
+             core.info(`targetSha: ${context.payload.merge_group?.base_sha ?? process.env.TARGET_SHA}`)
+             core.setOutput('systems', require('./ci/supportedSystems.json'))
  
-+  build:
-+    name: Build
++  check:
++    name: Check
 +    needs: [prepare]
-+    uses: ./.github/workflows/build.yml
++    uses: ./.github/workflows/check.yml
++    permissions:
++      # cherry-picks; formality right now, but unused
++      pull-requests: write
 +    secrets:
 +      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
 +    with:
-+      artifact-prefix: ${{ inputs.artifact-prefix }}
-+      baseBranch: ${{ needs.prepare.outputs.baseBranch }}
 +      mergedSha: ${{ needs.prepare.outputs.mergedSha }}
 +      targetSha: ${{ needs.prepare.outputs.targetSha }}
 +
-   # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
-   # It "needs" all the jobs that should block the Merge Queue.
-   unlock:
+   lint:
+     name: Lint
+     needs: [prepare]
+diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+index 727a9f965845..a48cc57b44e0 100644
+--- a/.github/workflows/test.yml
++++ b/.github/workflows/test.yml
+@@ -82,6 +82,7 @@ jobs:
+     uses: ./.github/workflows/merge-group.yml
+     # Those are actually only used on the merge_group event, but will throw an error if not set.
+     permissions:
++      pull-requests: write
+       statuses: write
+     secrets:
+       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
