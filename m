@@ -1,33 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmapautomator: init at 0-unstable-2021-04-10
-Date: Tue, 11 Nov 2025 22:48:20 +0000
-Message-ID: <460296.rc2516064276@nixpkgs.nixlore.dev>
-In-Reply-To: <460296.patch.21e97ade9aef@nixpkgs.nixlore.dev>
-References: <460296@nixpkgs.nixlore.dev> <460296.patch.21e97ade9aef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosOptionsDoc: remove documentType arg
+Date: Tue, 11 Nov 2025 22:55:58 +0000
+Message-ID: <460247.rc2516083126@nixpkgs.nixlore.dev>
+In-Reply-To: <460247.patch.296801341375@nixpkgs.nixlore.dev>
+References: <460247@nixpkgs.nixlore.dev> <460247.patch.296801341375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460296#discussion_r2516064276
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460247#discussion_r2516083126
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nm/nmapautomator/package.nix b/pkgs/by-name/nm/nmapautomator/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    substituteInPlace nmapAutomator.sh \
-> +      --replace-fail  '/usr/share/nmap/scripts/vulners.nse' \
-> +                      '"${nmap}/share/nmap/scripts/vulners.nse"'
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    install -Dm 555 nmapAutomator.sh $out/bin/nmapAutomator
+> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+> @@ -91,9 +91,7 @@
+>    lib,
+>    options,
+>    transformOptions ? lib.id, # function for additional transformations of the options
+> -  documentType ? "appendix",
 
-```suggestion
-    runHook preInstall
-    install -Dm 555 nmapAutomator.sh $out/bin/nmapAutomator
-    runHook postInstall
-```
+Removing this will cause "called with unexpected argument" errors for out-of-tree users still using this argument.
 
-`install -D` should already take care of creating the target dir
+I think it would be better to keep the arg for now, but add a `lib.warnIf (args ? documentType)`? That way downstream code won't break immediately, without first encountering a deprecation warning.
