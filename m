@@ -1,59 +1,63 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "osbm" <osbm@osbm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dysk: 3.3.0 -> 3.4.0, adopt by osbm
-Date: Tue, 11 Nov 2025 10:33:53 +0000
-Message-ID: <460631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dysk: 3.3.0 -> 3.4.0
+Date: Tue, 11 Nov 2025 10:33:54 +0000
+Message-ID: <460631.patch.2cb9a3fe6f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <460631@nixpkgs.nixlore.dev>
+References: <460631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460631/commits/2cb9a3fe6f7de641e11fcd10d5940781bb0cae38
 X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated dysk
-Removed with lib #208242
-Adopted the package #458096
-
-CC: @k0ral
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dy/dysk/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460631
-base-commit: 4c2f9515236a31bbef6fbcbff4862b771f31f72f
+diff --git a/pkgs/by-name/dy/dysk/package.nix b/pkgs/by-name/dy/dysk/package.nix
+index f2631156f4b5..8babd1ac5912 100644
+--- a/pkgs/by-name/dy/dysk/package.nix
++++ b/pkgs/by-name/dy/dysk/package.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "dysk";
+-  version = "3.3.0";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Canop";
+     repo = "dysk";
+-    rev = "v${version}";
+-    hash = "sha256-trqHMlBA2s5l0ay3/e6hzMZTtKndrHRTy1LhuLwrJb4=";
++    tag = "v${version}";
++    hash = "sha256-0P7JySrgIui6sWh/JSqGqAMbI9cqeAkSdPuRtJB/Hec=";
+   };
+ 
+-  cargoHash = "sha256-uloX/Mk4m7jEU5z5cb/gSuCLEGhG9qHTCQwjy+FCUsk=";
++  cargoHash = "sha256-UuJ7ya/qLU2kmAhP8aucDREXKjdTaiKlzbSgDZXj54o=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -27,15 +27,15 @@ rustPlatform.buildRustPackage rec {
+     installShellCompletion $releaseDir/build/*/out/{dysk.bash,dysk.fish,_dysk}
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Get information on your mounted disks";
+     homepage = "https://github.com/Canop/dysk";
+     changelog = "https://github.com/Canop/dysk/blob/${src.rev}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       koral
+     ];
+     mainProgram = "dysk";
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ }
