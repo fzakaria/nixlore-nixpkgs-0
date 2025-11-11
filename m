@@ -1,27 +1,27 @@
-From: "MaximilianCF" <MaximilianCF@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rovium: init at 0.4.0
-Date: Tue, 11 Nov 2025 19:50:39 +0000
-Message-ID: <459872.rc2515530285@nixpkgs.nixlore.dev>
-In-Reply-To: <459872.rc2515508477@nixpkgs.nixlore.dev>
-References: <459872@nixpkgs.nixlore.dev> <459872.rc2515508477@nixpkgs.nixlore.dev>
+Date: Tue, 11 Nov 2025 19:58:33 +0000
+Message-ID: <459872.rc2515559996@nixpkgs.nixlore.dev>
+In-Reply-To: <459872.patch.d79eeb4e9dd0@nixpkgs.nixlore.dev>
+References: <459872@nixpkgs.nixlore.dev> <459872.patch.d79eeb4e9dd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459872#discussion_r2515530285
-X-GitHub-Login: MaximilianCF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459872#discussion_r2515559996
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ro/rovium/package.nix b/pkgs/by-name/ro/rovium/package.nix
-> @@ -0,0 +1,97 @@
+> @@ -0,0 +1,100 @@
 > [...]
-> +      --add-flags "--disable-breakpad" \
-> +      --add-flags "--disable-background-networking" \
-> +      --add-flags "--enable-features=UseOzonePlatform"
+> +    nss
+> +    libxkbfile
+> +    libsecret
+> +  ];
 > +
-> +    runHook postInstall
-> +  '';
-> +
-> +  dontPatchELF = false;
+> +  autoPatchelfIgnoreMissingDeps = [
+> +    "libc.musl-x86_64.so.1"
+> +  ];
 
-I'll commit again and squash it
+Could you please add the comment back?
