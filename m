@@ -1,17 +1,24 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau: 0.698 -> 0.699
-Date: Tue, 11 Nov 2025 14:23:59 +0000
-Message-ID: <460614.r3448322213@nixpkgs.nixlore.dev>
-In-Reply-To: <460614@nixpkgs.nixlore.dev>
-References: <460614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-web-unwrapped: override jitsi-meet known vulnerabilities
+Date: Tue, 11 Nov 2025 14:24:27 +0000
+Message-ID: <460637.rc2514436079@nixpkgs.nixlore.dev>
+In-Reply-To: <460637.patch.dad40c7ba27f@nixpkgs.nixlore.dev>
+References: <460637@nixpkgs.nixlore.dev> <460637.patch.dad40c7ba27f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460614#pullrequestreview-3448322213
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460637#discussion_r2514436079
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
+> @@ -15,6 +15,14 @@ let
+>    noPhoningHome = {
+>      disable_guests = true; # disable automatic guest account registration at matrix.org
+>    };
+> +  # Element does not use libolm's code in jitsi-meet, so do not inherit its knownVulnerabilities.
+> +  # https://github.com/NixOS/nixpkgs/pull/334638
+> +  # See also: https://github.com/NixOS/nixpkgs/pull/426541#issuecomment-3515192757
 
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Please don't quote me there. We should do actual research to conclude this.
