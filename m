@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: frequent stutters/short freezes
-Date: Tue, 11 Nov 2025 00:45:58 +0000
-Message-ID: <460464.c3514502701@nixpkgs.nixlore.dev>
-In-Reply-To: <460464@nixpkgs.nixlore.dev>
-References: <460464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroarch-bare: add man output
+Date: Tue, 11 Nov 2025 00:46:40 +0000
+Message-ID: <460509.c3514503923@nixpkgs.nixlore.dev>
+In-Reply-To: <460509@nixpkgs.nixlore.dev>
+References: <460509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460464#issuecomment-3514502701
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460509#issuecomment-3514503923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I guess that is too many tabs.
-
-In general my experience is that creating a new profile every few years helps pick up speed again and reduces bugs experienced.
+retroarch seems to not support the autoconf flags we use here...
