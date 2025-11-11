@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boost: boost187 -> boost189
-Date: Tue, 11 Nov 2025 00:27:52 +0000
-Message-ID: <460515.closed.1762820872@nixpkgs.nixlore.dev>
+Date: Tue, 11 Nov 2025 00:27:53 +0000
+Message-ID: <460515.reopened.1762820873@nixpkgs.nixlore.dev>
 In-Reply-To: <460515@nixpkgs.nixlore.dev>
 References: <460515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
