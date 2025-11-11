@@ -1,55 +1,36 @@
-From: "jcorbalanm" <jcorbalanm@users.noreply.github.com>
+From: =?utf-8?q?Julio_Corbal=C3=A1n_Moreno?= <jcorbalan@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] notion-appimage: init at version 4.23.0
-Date: Tue, 11 Nov 2025 20:53:39 +0000
-Message-ID: <460767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jcorbalan
+Date: Tue, 11 Nov 2025 20:53:40 +0000
+Message-ID: <460767.patch.67463d053661@nixpkgs.nixlore.dev>
+In-Reply-To: <460767@nixpkgs.nixlore.dev>
+References: <460767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767/commits/67463d0536613dcd6763b23671096ec4a730694a
 X-GitHub-Login: jcorbalanm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created a new package that wraps a Notion AppImage found here: https://github.com/jcorbalanm/notion-appimage. Set myself as maintainer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460767
-base-commit: 31da907b3f5def5830c5dd2237394aa74c4fad43
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 729c576bcd5d..bd884e82a143 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11828,6 +11828,13 @@
+     name = "Jeffrey C. Ollie";
+     keys = [ { fingerprint = "A8CF 5B72 ABC3 9A17 3FEA  620E 6F86 035A 6D97 044E"; } ];
+   };
++  jcorbalan = {
++    email = "jcorbalan@mailbox.org";
++    github = "jcorbalanm";
++    githubId = 187110985;
++    name = "Julio Corbalán Moreno";
++    keys = [ { fingerprint = "EA6C 6CFC F9DF 839E 954D  899B CED6 C3ED 3A50 85E7"; } ];
++  };
+   jcouyang = {
+     email = "oyanglulu@gmail.com";
+     github = "jcouyang";
