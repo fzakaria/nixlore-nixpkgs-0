@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakapi: 2.15.0 -> 2.16.1
-Date: Tue, 11 Nov 2025 23:07:05 +0000
-Message-ID: <460642.c3519066712@nixpkgs.nixlore.dev>
-In-Reply-To: <460642@nixpkgs.nixlore.dev>
-References: <460642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.1.311 -> 4.2.179
+Date: Tue, 11 Nov 2025 23:07:08 +0000
+Message-ID: <460786.c3519066799@nixpkgs.nixlore.dev>
+In-Reply-To: <460786@nixpkgs.nixlore.dev>
+References: <460786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460642#issuecomment-3519066712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460786#issuecomment-3519066799
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@t4ccer wants to merge this PR.
+@zh4ngx wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -20,9 +20,9 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a committer.
   - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: t4ccer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: t4ccer is a maintainer of all touched packages.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zh4ngx is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
