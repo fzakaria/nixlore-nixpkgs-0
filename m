@@ -1,29 +1,31 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shader-slang: 2025.21.1 -> 2025.22, add test for creating executables
-Date: Tue, 11 Nov 2025 16:55:30 +0000
-Message-ID: <460184.r3449015878@nixpkgs.nixlore.dev>
-In-Reply-To: <460184@nixpkgs.nixlore.dev>
-References: <460184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aio-ownet: 0.0.4 -> 0.0.5
+Date: Tue, 11 Nov 2025 17:19:55 +0000
+Message-ID: <460395.c3517968508@nixpkgs.nixlore.dev>
+In-Reply-To: <460395@nixpkgs.nixlore.dev>
+References: <460395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460184#pullrequestreview-3449015878
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460395#issuecomment-3517968508
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the test itself seems to build fine, but running nixpkgs-review on this on darwin gives me:
+## `nixpkgs-review` result
 
-```
-review-shell> /nix/store/f8ja9sjjy3jrvrp3nsb2v3qp71m1jji4-stdenv-darwin/setup: line 855: source: /nix/store/zbycr379vphfcyj8glcg9glxgk7ipcf8-compile-hello-world: cannot execute binary file
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Which is odd, because if I check that store path myself:
+Command: `nixpkgs-review pr 460395`
+Commit: `9adf8141845e73c2885a13b2a2d59bcd1fdc11f5`
 
-```
-❯ file /nix/store/zbycr379vphfcyj8glcg9glxgk7ipcf8-compile-hello-world
-/nix/store/zbycr379vphfcyj8glcg9glxgk7ipcf8-compile-hello-world: Mach-O 64-bit executable arm64
+---
+### `x86_64-linux`
 
-❯ /nix/store/zbycr379vphfcyj8glcg9glxgk7ipcf8-compile-hello-world
-Hello, world!
-```
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.onewire
+- python312Packages.aio-ownet
+- python312Packages.aio-ownet.dist
+- python313Packages.aio-ownet
+- python313Packages.aio-ownet.dist
