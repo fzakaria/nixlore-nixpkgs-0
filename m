@@ -1,55 +1,51 @@
-From: "Tom Vincent" <git@tlvince.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/btrbk: add extraArgs option
-Date: Tue, 11 Nov 2025 17:43:44 +0000
-Message-ID: <460724.patch.22f19b998281@nixpkgs.nixlore.dev>
-In-Reply-To: <460724@nixpkgs.nixlore.dev>
-References: <460724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.78 -> 1.0.104
+Date: Tue, 11 Nov 2025 17:45:37 +0000
+Message-ID: <460710.c3518049853@nixpkgs.nixlore.dev>
+In-Reply-To: <460710@nixpkgs.nixlore.dev>
+References: <460710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460724/commits/22f19b998281032b29dbb3f6f368870429a66d32
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460710#issuecomment-3518049853
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/btrbk.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
-index 4b705b3fb88b..68bb4af40ec3 100644
---- a/nixos/modules/services/backup/btrbk.nix
-+++ b/nixos/modules/services/backup/btrbk.nix
-@@ -10,6 +10,7 @@ let
-     concatMap
-     concatMapStringsSep
-     concatStringsSep
-+    escapeShellArgs
-     filterAttrs
-     flatten
-     getAttr
-@@ -276,6 +277,15 @@ in
-                 ];
-                 description = "What actions can be performed with this SSH key. See ssh_filter_btrbk(1) for details";
-               };
-+              extraArgs = mkOption {
-+                type = listOf str;
-+                description = "Additional arguments to pass to ssh_filter_btrbk";
-+                default = [ ];
-+                example = [
-+                  "--log"
-+                  "--restrict-path <path>"
-+                ];
-+              };
-             };
-           });
-         default = [ ];
-@@ -336,7 +346,7 @@ in
-         in
-         ''command="${pkgs.util-linux}/bin/ionice -t -c ${toString ioniceClass} ${
-           optionalString (cfg.niceness >= 1) "${pkgs.coreutils}/bin/nice -n ${toString cfg.niceness}"
--        } ${pkgs.btrbk}/share/btrbk/scripts/ssh_filter_btrbk.sh ${sudo_doas_flag} ${options}" ${v.key}''
-+        } ${pkgs.btrbk}/share/btrbk/scripts/ssh_filter_btrbk.sh ${sudo_doas_flag} ${options} ${escapeShellArgs v.extraArgs}" ${v.key}''
-       ) cfg.sshAccess;
-     };
-     users.groups.btrbk = { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460710`
+Commit: [`da337e5cb0cf70c3f90073f8b177e0eab978a771`](https://github.com/NixOS/nixpkgs/commit/da337e5cb0cf70c3f90073f8b177e0eab978a771) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da337e5cb0cf70c3f90073f8b177e0eab978a771..pull/460710/head))
+Merge: [`d27312ab84f9960270c64e10a1f09d95dd060428`](https://github.com/NixOS/nixpkgs/commit/d27312ab84f9960270c64e10a1f09d95dd060428)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19272888199
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
