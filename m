@@ -1,23 +1,23 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes: invalid IPv6 host
-Date: Tue, 11 Nov 2025 06:57:28 +0000
-Message-ID: <456143.c3515252675@nixpkgs.nixlore.dev>
-In-Reply-To: <456143@nixpkgs.nixlore.dev>
-References: <456143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] First-class GitHub team reviews (reverted)
+Date: Tue, 11 Nov 2025 07:51:06 +0000
+Message-ID: <456481.rc2513185544@nixpkgs.nixlore.dev>
+In-Reply-To: <456481.patch.193deb853344@nixpkgs.nixlore.dev>
+References: <456481@nixpkgs.nixlore.dev> <456481.patch.193deb853344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456143#issuecomment-3515252675
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456481#discussion_r2513185544
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not in favor of it.
+> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+> @@ -138,6 +138,23 @@ module.exports = async ({ github, context, core, dry }) => {
+>      return users[id]
+>    }
+>  
+> +  // Same for teams
+> +  const teams = {}
 
-Thanks!
-
-> How would security updates work for such pinned patch versions? How would we argue other packages aren't allowed to bring their own Go toolchain, too?
-
-Not, and only "size/impact" arguments, I suppose.
-
-(So, I largely agree, I just think we should at least make our decision to not follow kubernetes upstream explicit. )
+Independent of this PR, we might want to start using jsdoc type annotations to typecheck these files with typescript.
