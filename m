@@ -1,21 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spectral-cube: 0.6.6-unstable-2025-06-11 -> 0.6.7
-Date: Tue, 11 Nov 2025 22:35:15 +0000
-Message-ID: <460684.r3450397964@nixpkgs.nixlore.dev>
-In-Reply-To: <460684@nixpkgs.nixlore.dev>
-References: <460684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkcs11-provider: enable entire test suite
+Date: Tue, 11 Nov 2025 22:35:51 +0000
+Message-ID: <460610.merged.1762900551@nixpkgs.nixlore.dev>
+In-Reply-To: <460610@nixpkgs.nixlore.dev>
+References: <460610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460684#pullrequestreview-3450397964
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460610
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/l8w6l90x2sylcc5q6yf5h9f6y2fcfrm5-source.drv':
-         specified: sha256-IltukBKKOUG2RgTznq+AxjUabdNM6r+hG9MYZUTuLuM=
-            got:    sha256-l5r7oeWr/JrmGOmUo4po2VlGldh8y7E3ufd+Gw1/JmM=
-```
-
-Also the diff link is wrong.
+Merged into master as 5491b6dbc65c07f1dadaae4fe59bb661ff8d4f66.
