@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-docker: 3.2.3 -> 3.2.4
-Date: Tue, 11 Nov 2025 05:38:21 +0000
-Message-ID: <460569.patch.092f644c195c@nixpkgs.nixlore.dev>
-In-Reply-To: <460569@nixpkgs.nixlore.dev>
-References: <460569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
+Date: Tue, 11 Nov 2025 05:39:50 +0000
+Message-ID: <460557.rc2512917887@nixpkgs.nixlore.dev>
+In-Reply-To: <460557.patch.1955ba843793@nixpkgs.nixlore.dev>
+References: <460557@nixpkgs.nixlore.dev> <460557.patch.1955ba843793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460569/commits/092f644c195c748b7d5c4d37143ba319e4673527
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#discussion_r2512917887
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stremio-service/package.nix b/pkgs/by-name/st/stremio-service/package.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +    description = "Modern media center that gives you the freedom to watch everything you want (Service only)";
+> +    homepage = "https://www.stremio.com/";
+> +    license = with lib.licenses; [
+> +      gpl2Only
+> +      unfree # server.js is unfree
+> +    ];
+> +    maintainers = with lib.maintainers; [
+> +      griffi-gh
 
-diff --git a/pkgs/development/python-modules/pytest-docker/default.nix b/pkgs/development/python-modules/pytest-docker/default.nix
-index e16888e1b635..89534db1b397 100644
---- a/pkgs/development/python-modules/pytest-docker/default.nix
-+++ b/pkgs/development/python-modules/pytest-docker/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-docker";
--  version = "3.2.3";
-+  version = "3.2.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "avast";
-     repo = "pytest-docker";
-     tag = "v${version}";
--    hash = "sha256-LV4v4vyfXwFHOYJdS3kPyPbFWpwXfx1rKZQfFQ0pdQ4=";
-+    hash = "sha256-Hf9ig4FPgI4Kafu9+WeAuo6NELc8m8pQHyveUM+eC1s=";
-   };
- 
-   build-system = [ setuptools ];
+@griffi-gh do you consent to maintain this?
