@@ -1,25 +1,27 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiviewer-for-f1: 2.1.0 -> 2.3.0
-Date: Tue, 11 Nov 2025 23:25:11 +0000
-Message-ID: <460768.rc2516138210@nixpkgs.nixlore.dev>
-In-Reply-To: <460768.patch.f6b2e840627d@nixpkgs.nixlore.dev>
-References: <460768@nixpkgs.nixlore.dev> <460768.patch.f6b2e840627d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dgraph: 24.1.4 -> 25.0.0
+Date: Tue, 11 Nov 2025 23:26:09 +0000
+Message-ID: <460799.c3519133294@nixpkgs.nixlore.dev>
+In-Reply-To: <460799@nixpkgs.nixlore.dev>
+References: <460799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460768#discussion_r2516138210
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460799#issuecomment-3519133294
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-> @@ -25,15 +25,15 @@
->    writeScript,
->  }:
->  let
-> -  id = "289869947";
-> +  id = "305607196";
->  in
->  stdenvNoCC.mkDerivation rec {
+## `nixpkgs-review` result
 
-It would be good to move this to `finalAttrs`: https://github.com/NixOS/nixpkgs/issues/315337
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460799`
+Commit: `5d2af6d429c60ccdb5654119a467c6bbf04f3472`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dgraph
