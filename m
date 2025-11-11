@@ -1,60 +1,61 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.password-option-override-ordering: fix by removing crypt
-Date: Tue, 11 Nov 2025 17:17:11 +0000
-Message-ID: <460715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.password-option-override-ordering: fix build by removing crypt
+Date: Tue, 11 Nov 2025 17:17:12 +0000
+Message-ID: <460715.patch.8456f8a8cb11@nixpkgs.nixlore.dev>
+In-Reply-To: <460715@nixpkgs.nixlore.dev>
+References: <460715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460715/commits/8456f8a8cb115f3687d4d69b6d85f878bcdfa050
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This fixed the build failure of this test.
-The Python module crypt has been removed since Python 3.13. This PR uses `mkpasswd` to generate the same password for testing. I have changed the name of the assert_password_match to indicate that this only works for the sha512crypt algorithm.
-
-Alternative PR: #459829
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Python module crypt has been removed since python 3.13.
+This PR uses `mkpasswd` to generate the same password for testing.
+I have changed the name of the assert_password_match to indicate that
+this only woks for sha512crypt algorithm.
 ---
+ nixos/tests/password-option-override-ordering.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460715
-base-commit: 32456a1a360d41b50397ce29b4dd92a261b52ff9
+diff --git a/nixos/tests/password-option-override-ordering.nix b/nixos/tests/password-option-override-ordering.nix
+index c2e4b1768108..caa0246735ca 100644
+--- a/nixos/tests/password-option-override-ordering.nix
++++ b/nixos/tests/password-option-override-ordering.nix
+@@ -103,18 +103,17 @@ in
+     };
+ 
+   testScript = ''
+-    import crypt
+-
+-    def assert_password_match(machine, username, password):
++    def assert_password_sha512crypt_match(machine, username, password):
+       shadow_entry = machine.succeed(f"getent shadow {username}")
+       print(shadow_entry)
+-      hash = shadow_entry.split(":")[1]
+-      seed = "$".join(hash.split("$")[:-1])
+-      assert crypt.crypt(password, seed) == hash, f"{username} user password does not match"
++      stored_hash = shadow_entry.split(":")[1]
++      salt = stored_hash.split("$")[2]
++      pass_hash = machine.succeed(f"mkpasswd -m sha512crypt {password} {salt}").strip()
++      assert stored_hash == pass_hash, f"{username} user password does not match"
+ 
+     with subtest("alice user has correct password"):
+       for machine in machines:
+-        assert_password_match(machine, "alice", "${password1}")
++        assert_password_sha512crypt_match(machine, "alice", "${password1}")
+         assert "${hashed_sha512crypt}" not in machine.succeed("getent shadow alice"), f"{machine}: alice user password is not correct"
+ 
+     with subtest("bob user has correct password"):
+@@ -136,7 +135,7 @@ in
+       print(mutable.succeed("getent shadow greg"))
+       assert "${hashed_sha512crypt}" in mutable.succeed("getent shadow greg"), "greg user password is not correct"
+ 
+-      assert_password_match(immutable, "greg", "${password1}")
++      assert_password_sha512crypt_match(immutable, "greg", "${password1}")
+       assert "${hashed_sha512crypt}" not in immutable.succeed("getent shadow greg"), "greg user password is not correct"
+ 
+     for machine in machines:
