@@ -1,17 +1,27 @@
-From: "jcorbalanm" <jcorbalanm@users.noreply.github.com>
+From: "the-mathematicaster" <the-mathematicaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notion-appimage: init at version 4.23.0
-Date: Tue, 11 Nov 2025 21:01:53 +0000
-Message-ID: <460767.c3518713828@nixpkgs.nixlore.dev>
-In-Reply-To: <460767@nixpkgs.nixlore.dev>
-References: <460767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cooklang-chef: init at version 0.10.2
+Date: Tue, 11 Nov 2025 21:02:51 +0000
+Message-ID: <460760.rc2515807652@nixpkgs.nixlore.dev>
+In-Reply-To: <460760.rc2515742525@nixpkgs.nixlore.dev>
+References: <460760@nixpkgs.nixlore.dev> <460760.rc2515742525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767#issuecomment-3518713828
-X-GitHub-Login: jcorbalanm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460760#discussion_r2515807652
+X-GitHub-Login: the-mathematicaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything that isn't covered by the current [notion-app](https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/by-name/no/notion-app?rgh-link-date=2025-11-11T20%3A58%3A25Z) package here?
+> diff --git a/pkgs/by-name/co/cooklang-chef/package.nix b/pkgs/by-name/co/cooklang-chef/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Zheoni";
+> +    repo = "cooklang-chef";
+> +    rev = "v${version}";
+> +    hash = "sha256-0Cu1fkcD8l1oea35eTv+FHwqRZxIYOCy5ytkJmSTLZc=";
+> +  };
+> +
+> +  cargoLock.lockFile = "${src}/Cargo.lock";
 
-That package is only for darwin. Currenty there is no Notion package for NixOS Linux (notion-enhanced is abandoned).
+Without this line, nix won't build the package. It complains that cargoHash, cargoVendorDir, cargoDeps, or cargoLock must be set. Should I explicitly declare the cargoHash instead?
