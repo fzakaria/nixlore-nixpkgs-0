@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyreadstat: 1.3.1 -> 1.3.2
-Date: Tue, 11 Nov 2025 21:31:09 +0000
-Message-ID: <460381.merged.1762896669@nixpkgs.nixlore.dev>
-In-Reply-To: <460381@nixpkgs.nixlore.dev>
-References: <460381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libcst: 1.8.5 -> 1.8.6
+Date: Tue, 11 Nov 2025 21:32:34 +0000
+Message-ID: <460379.closed.1762896754@nixpkgs.nixlore.dev>
+In-Reply-To: <460379@nixpkgs.nixlore.dev>
+References: <460379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460381
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bffbd623bec99e0b7d95b27b230e6f5be20de536.
+Closed without merging.
