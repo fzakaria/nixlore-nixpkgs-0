@@ -1,24 +1,38 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cryptpad: 2025.6.0 -> 2025.9.0
-Date: Tue, 11 Nov 2025 06:27:17 +0000
-Message-ID: <460298.rc2513000216@nixpkgs.nixlore.dev>
-In-Reply-To: <460298.rc2512678381@nixpkgs.nixlore.dev>
-References: <460298@nixpkgs.nixlore.dev> <460298.rc2512678381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: Add services.nextcloud.settings.mail_* options
+Date: Tue, 11 Nov 2025 06:29:38 +0000
+Message-ID: <460529.c3515189409@nixpkgs.nixlore.dev>
+In-Reply-To: <460529@nixpkgs.nixlore.dev>
+References: <460529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298#discussion_r2513000216
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#issuecomment-3515189409
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
-> @@ -127,10 +140,14 @@ buildNpmPackage {
->      owner = "cryptpad";
->      repo = "cryptpad";
->      tag = version;
-> -    hash = "sha256-R8Oonrnb1tqvl1zTkWv5Xv/f8bFtUljD6X/re72IvsU=";
-> +    hash = "sha256-8XScBhkJstV6TxI0eTFewwjznL5WepsvmTrKXYW6SEc=";
-> +    # case-insensitive file results in different hash on darwin, rename to avoid collision
+Any reason to do this in `config` rather than reusing `settings`? That way, we don't have to set most of these options. I essentially have
 
-Yup, thanks for the followup. I'll have a look at this, today, and if we can't figure out the darwin failure I suppose it would be better to mark it as broken.
+```
+{
+  services.nextcloud.settings = {
+      mail_smtpmode = "smtp";
+      mail_smtphost = "XXX";
+      mail_smtpport = 465;
+      mail_smtptimeout = 60;
+      mail_smtpsecure = "tls";
+      mail_from_address = "nextcloud";
+      mail_domain = "XXX";
+      mail_smtpauth = true;
+      mail_smtpauthtype = "LOGIN";
+  };
+}
+```
+
+Historically we've been trying to get rid of `config` in favor of going the rfc42-style approach. This unfortunately stalled at some point, but I don't think it's worth re-introducing this pattern for new stuff.
+
+For the password we have two options:
+
+* use the secret file as for everything else
+* go for the services.netcloud.secretSttings (or whatever this was called) PR.
