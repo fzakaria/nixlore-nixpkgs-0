@@ -1,17 +1,17 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ubpm: 0.10.0 -> 0.13.0-unstable-2025-10-18, migrate to pkgs/by-name, migrate from `Qt5` to `Qt6`
-Date: Tue, 11 Nov 2025 15:34:54 +0000
-Message-ID: <460553.r3448655350@nixpkgs.nixlore.dev>
-In-Reply-To: <460553@nixpkgs.nixlore.dev>
-References: <460553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easyeffects: 7.2.5 -> 8.0.3
+Date: Tue, 11 Nov 2025 15:55:50 +0000
+Message-ID: <460185.c3517574103@nixpkgs.nixlore.dev>
+In-Reply-To: <460185@nixpkgs.nixlore.dev>
+References: <460185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460553#pullrequestreview-3448655350
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460185#issuecomment-3517574103
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Agreed, it's hacky and not ideal, but I haven't found a way to fix this yet.
 
-Reviewed-by: kurnevsky <kurnevsky@users.noreply.github.com>
+I tried your suggestion, but cmake still print out the same error.
