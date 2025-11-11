@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGraalvm: fix native-image on darwin
-Date: Tue, 11 Nov 2025 05:20:22 +0000
-Message-ID: <448389.merged.1762838422@nixpkgs.nixlore.dev>
-In-Reply-To: <448389@nixpkgs.nixlore.dev>
-References: <448389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 25.9.0 -> 25.11.0
+Date: Tue, 11 Nov 2025 19:29:37 +0000
+Message-ID: <448102.c3518452118@nixpkgs.nixlore.dev>
+In-Reply-To: <448102@nixpkgs.nixlore.dev>
+References: <448102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448389
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448102#issuecomment-3518452118
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5534781ba539e74cf20d75c7cc500688c63c9a0.
+Any updates? We can also postpone the darwin stuff and leave it broken for now
