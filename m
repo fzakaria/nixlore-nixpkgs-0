@@ -1,89 +1,157 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.freeze-core: init at 0.4.1
-Date: Tue, 11 Nov 2025 04:20:36 +0000
-Message-ID: <460563.patch.02560c05ae1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cx-freeze: 8.3.0 -> 8.5.0
+Date: Tue, 11 Nov 2025 04:20:37 +0000
+Message-ID: <460563.patch.18979948a66f@nixpkgs.nixlore.dev>
 In-Reply-To: <460563@nixpkgs.nixlore.dev>
 References: <460563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460563/commits/02560c05ae1b5477e2305b7716b87e50e3bd8a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460563/commits/18979948a66fdb08bd1534dac70f42d98fa6614e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/freeze-core/default.nix    | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/freeze-core/default.nix
+Diff: https://github.com/marcelotduarte/cx_Freeze/compare/8.3.0...8.5.0
 
-diff --git a/pkgs/development/python-modules/freeze-core/default.nix b/pkgs/development/python-modules/freeze-core/default.nix
-new file mode 100644
-index 000000000000..8ab78119b42c
---- /dev/null
-+++ b/pkgs/development/python-modules/freeze-core/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  buildPythonPackage,
-+  distutils,
-+  fetchFromGitHub,
-+  filelock,
-+  lib,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "freeze-core";
-+  version = "0.4.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "marcelotduarte";
-+    repo = "freeze-core";
-+    tag = version;
-+    hash = "sha256-9uw47EwMl/I6/A76w0xrfexv9D0uKskow8zUmcdnnfE=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=78.1.1,<=80.9.0" "setuptools>=78.1.1"
-+  '';
-+
-+  build-system = [
-+    distutils
-+    setuptools
+Changelog: https://github.com/marcelotduarte/cx_Freeze/releases/tag/8.4.0
+           https://github.com/marcelotduarte/cx_Freeze/releases/tag/8.4.1
+           https://github.com/marcelotduarte/cx_Freeze/releases/tag/8.5.0
+---
+ .../python-modules/cx-freeze/default.nix      | 36 +++++++++++++++----
+ .../cx-freeze/fix-tests-relative-path.patch   | 19 +++++-----
+ 2 files changed, 39 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cx-freeze/default.nix b/pkgs/development/python-modules/cx-freeze/default.nix
+index 48dacf09a566..e480fd4df4bd 100644
+--- a/pkgs/development/python-modules/cx-freeze/default.nix
++++ b/pkgs/development/python-modules/cx-freeze/default.nix
+@@ -9,6 +9,7 @@
+ 
+   # dependencies
+   filelock,
++  freeze-core,
+   packaging,
+   tomli,
+ 
+@@ -19,23 +20,30 @@
+   dmgbuild,
+ 
+   # tests
+-  ensureNewerSourcesForZipFilesHook,
++  backports-zstd,
++  numpy,
++  pillow,
+   pytest-mock,
+   pytestCheckHook,
++  pytz,
++  scikit-image,
++  scikit-learn,
++  scipy,
++  tzdata,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cx-freeze";
+-  version = "8.3.0";
++  version = "8.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "marcelotduarte";
+     repo = "cx_Freeze";
+     tag = version;
+-    hash = "sha256-PhUzHSn9IqUcb11D0kRT8zhmZ/KusTBDpAempiDN4Rc=";
++    hash = "sha256-wGsI1Z5bcpmxnJLvgorzWxosh5+xtDZsK1YWvt7tggc=";
+   };
+ 
+   patches = [
+@@ -46,7 +54,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools>=77.0.3,<=80.4.0" "setuptools>=77.0.3"
++      --replace-fail "setuptools>=78.1.1,<81" "setuptools>=78.1.1"
+   '';
+ 
+   build-system = [
+@@ -60,8 +68,9 @@ buildPythonPackage rec {
+   pythonRemoveDeps = [ "patchelf" ];
+ 
+   dependencies = [
+-    distutils
++    #distutils
+     filelock
++    freeze-core
+     packaging
+     setuptools
+   ]
+@@ -84,21 +93,34 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    numpy
++    pillow
+     pytest-mock
+     pytestCheckHook
++    pytz
++    scikit-image
++    scikit-learn
++    scipy
++    tzdata
+     writableTmpDirAsHomeHook
+     versionCheckHook
++  ]
++  ++ lib.optionals (pythonOlder "3.14") [
++    backports-zstd
+   ];
+-  versionCheckProgram = "${placeholder "out"}/bin/cxfreeze";
+-  versionCheckProgramArg = "--version";
+ 
+   preCheck = ''
+     rm -rf cx_Freeze
+   '';
+ 
++  disabledTestPaths = [
++    "samples"
 +  ];
 +
-+  dependencies = [
-+    filelock
-+  ];
-+
-+  pythonImportsCheck = [ "freeze_core" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/marcelotduarte/freeze-core/releases/tag/${src.tag}";
-+    description = "Core dependency for cx_Freeze";
-+    homepage = "https://github.com/marcelotduarte/freeze-core";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0d556f008d00..2253d01e984d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5689,6 +5689,8 @@ self: super: with self; {
- 
-   freetype-py = callPackage ../development/python-modules/freetype-py { };
- 
-+  freeze-core = callPackage ../development/python-modules/freeze-core { };
-+
-   freezegun = callPackage ../development/python-modules/freezegun { };
- 
-   frelatage = callPackage ../development/python-modules/frelatage { };
+   disabledTests = [
+     # Require internet access
+     "test_bdist_appimage_download_appimagetool"
++    "test_bdist_appimage_download_runtime"
+     "test_bdist_appimage_target_name"
+     "test_bdist_appimage_target_name_and_version"
+     "test_bdist_appimage_target_name_and_version_none"
+diff --git a/pkgs/development/python-modules/cx-freeze/fix-tests-relative-path.patch b/pkgs/development/python-modules/cx-freeze/fix-tests-relative-path.patch
+index 4fdd64676a8c..4f6c4d1dc3a8 100644
+--- a/pkgs/development/python-modules/cx-freeze/fix-tests-relative-path.patch
++++ b/pkgs/development/python-modules/cx-freeze/fix-tests-relative-path.patch
+@@ -1,15 +1,16 @@
+ diff --git a/tests/conftest.py b/tests/conftest.py
+-index 04400a17..1facf55d 100644
++index de76c5f3..841b83b7 100644
+ --- a/tests/conftest.py
+ +++ b/tests/conftest.py
+-@@ -46,9 +46,7 @@ class TempPackage:
+-         # environment
++@@ -80,9 +80,9 @@ class TempPackage:
++         self.python: Path = sysexe
+          self.system_path: Path = Path(os.getcwd())
+-         self.system_prefix: Path = Path(sys.prefix)
+--        self.relative_site = Path(pytest.__file__).parent.parent.relative_to(
+--            self.system_prefix
+--        )
+-+        self.relative_site = Path(pytest.__file__).resolve().parent.parent
++         self.system_prefix: Path = prefix
++-        self.relative_bin: str = sysexe.parent.relative_to(prefix).as_posix()
+++        self.relative_bin: str = sysexe.resolve().parent
++         self.relative_site: str = (
++-            Path(pytest.__file__).parent.parent.relative_to(prefix).as_posix()
+++            Path(pytest.__file__).resolve().parent.parent
++         )
+  
+          # make a temporary directory and set it as current
+-         name = request.node.name
