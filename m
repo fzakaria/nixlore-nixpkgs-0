@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] necesse-server: 1.0.2-20664049 -> 1.0.2-20750801
-Date: Tue, 11 Nov 2025 23:01:45 +0000
-Message-ID: <460796.patch.fa0569561840@nixpkgs.nixlore.dev>
-In-Reply-To: <460796@nixpkgs.nixlore.dev>
-References: <460796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/n8n: fix malformed env vars
+Date: Tue, 11 Nov 2025 23:02:17 +0000
+Message-ID: <460609.rc2516094311@nixpkgs.nixlore.dev>
+In-Reply-To: <460609.rc2514375625@nixpkgs.nixlore.dev>
+References: <460609@nixpkgs.nixlore.dev> <460609.rc2514375625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460796/commits/fa0569561840891fcb0d5725da8047d206dbacf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460609#discussion_r2516094311
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/necesse-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
+> @@ -59,16 +59,16 @@ in
+>              readOnly = true;
+>            };
+>            N8N_DIAGNOSTICS_ENABLED = lib.mkOption {
+> -            type = with lib.types; coercedTo bool toString str;
+> -            default = false;
+> +            type = lib.types.str;
+> +            default = "false";
 
-diff --git a/pkgs/by-name/ne/necesse-server/package.nix b/pkgs/by-name/ne/necesse-server/package.nix
-index 754c14f64de4..46b5e137c71d 100644
---- a/pkgs/by-name/ne/necesse-server/package.nix
-+++ b/pkgs/by-name/ne/necesse-server/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "1.0.2-20664049";
-+  version = "1.0.2-20750801";
-   urlVersion = lib.replaceStrings [ "." ] [ "-" ] version;
- 
- in
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://necessegame.com/content/server/${urlVersion}/necesse-server-linux64-${urlVersion}.zip";
--    hash = "sha256-VgTAFxdI4YnTG1oOwrQpqIfKO6cf7o3NmGjcp7QZFK4=";
-+    hash = "sha256-5c+DyHLS2uveSwORpWYVGWLXdLRW1qhJPRXpGjI+T3s=";
-   };
- 
-   # removing packaged jre since we use our own
+I don't think that's correct: we are saying that the options require a boolean value but as a default we are giving it a string?
+
+I think in "Nix land" we should stick to the logical values, if it's a "yes/no" value, we should use a `bool`, if it's text, we should use a `str`. When it gets rendered into environment variables or "leave Nix land", we need to get a `str`.
+
+Also this change was suggested by @dotlambda in https://github.com/NixOS/nixpkgs/pull/445176#discussion_r2406875368, maybe they have some opinion about it.
