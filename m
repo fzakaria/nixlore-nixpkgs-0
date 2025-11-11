@@ -1,36 +1,59 @@
 From: =?utf-8?q?Julio_Corbal=C3=A1n_Moreno?= <jcorbalan@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jcorbalan
-Date: Tue, 11 Nov 2025 20:53:40 +0000
-Message-ID: <460767.patch.67463d053661@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] notion-appimage: init at version 4.23.0
+Date: Tue, 11 Nov 2025 20:53:41 +0000
+Message-ID: <460767.patch.40070fe41901@nixpkgs.nixlore.dev>
 In-Reply-To: <460767@nixpkgs.nixlore.dev>
 References: <460767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767/commits/67463d0536613dcd6763b23671096ec4a730694a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767/commits/40070fe41901d31647a52e4f939369a7582c1a87
 X-GitHub-Login: jcorbalanm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Wraps a Notion AppImage found in: github.com/jcorbalanm/notion-appimage. Motivation: Lack of NixOS package for Notion. Link to release notes.
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/no/notion-appimage/package.nix | 33 +++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/no/notion-appimage/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 729c576bcd5d..bd884e82a143 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11828,6 +11828,13 @@
-     name = "Jeffrey C. Ollie";
-     keys = [ { fingerprint = "A8CF 5B72 ABC3 9A17 3FEA  620E 6F86 035A 6D97 044E"; } ];
-   };
-+  jcorbalan = {
-+    email = "jcorbalan@mailbox.org";
-+    github = "jcorbalanm";
-+    githubId = 187110985;
-+    name = "Julio Corbalán Moreno";
-+    keys = [ { fingerprint = "EA6C 6CFC F9DF 839E 954D  899B CED6 C3ED 3A50 85E7"; } ];
+diff --git a/pkgs/by-name/no/notion-appimage/package.nix b/pkgs/by-name/no/notion-appimage/package.nix
+new file mode 100644
+index 000000000000..1b68515a0d40
+--- /dev/null
++++ b/pkgs/by-name/no/notion-appimage/package.nix
+@@ -0,0 +1,33 @@
++{
++  appimageTools,
++  fetchurl,
++  lib,
++  nix-update-script,
++}:
++let
++  pname = "notion-appimage";
++  version = "4.23.0";
++
++  src = fetchurl {
++    url = "https://github.com/jcorbalanm/notion-appimage/releases/download/${version}/Notion-${version}-x86_64.AppImage";
++    hash = "sha256-IMijh723HBrkGgrfVwzaDp/aPx3qTpG1WJI55ZSashs=";
 +  };
-   jcouyang = {
-     email = "oyanglulu@gmail.com";
-     github = "jcouyang";
++
++  passthru.updateScript = nix-update-script { };
++
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++  meta = {
++    mainProgram = "notion-appimage";
++    description = "App to write, plan, collaborate, and get organised (AppImage version)";
++    homepage = "https://www.notion.so/";
++    downloadPage = "https://github.com/jcorbalanm/notion-appimage/";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ jcorbalan ];
++    platforms = [
++      "x86_64-linux"
++    ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++}
