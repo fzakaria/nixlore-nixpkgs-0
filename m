@@ -1,29 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrsc-launcher: init at 5.29.0
-Date: Tue, 11 Nov 2025 10:27:06 +0000
-Message-ID: <460098.rc2513675617@nixpkgs.nixlore.dev>
-In-Reply-To: <460098.patch.8476942144c7@nixpkgs.nixlore.dev>
-References: <460098@nixpkgs.nixlore.dev> <460098.patch.8476942144c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cryptpad: 2025.6.0 -> 2025.9.0
+Date: Tue, 11 Nov 2025 10:29:00 +0000
+Message-ID: <460298.rc2513680991@nixpkgs.nixlore.dev>
+In-Reply-To: <460298.rc2513080686@nixpkgs.nixlore.dev>
+References: <460298@nixpkgs.nixlore.dev> <460298.rc2513080686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460098#discussion_r2513675617
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298#discussion_r2513680991
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrsc-launcher/package.nix b/pkgs/by-name/op/openrsc-launcher/package.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+> @@ -11,10 +11,16 @@
 > [...]
-> +      --add-flags "-jar $out/share/OpenRSC.jar --dir ~/.local/share/openrsc --no-update"
-> +  '';
-> +
-> +  meta = {
-> +    description = "OpenRSC is a free, open-source launcher for various Classic (2001-2004) RSC servers";
-> +    homepage = "https://rsc.vet/";
-> +    license = lib.licenses.agpl3Only;
-> +    platforms = [ "x86_64-linux" ];
+>    rdfind,
+>    unzip,
+> +  # Cryptpad supports multiple versions of onlyoffice
+> +  # The first version supported in nixpkgs came with v7 installed so no docment have been
+> +  # created with an older version and we don't need anything earlier
+> +  # The old versions are only needed until all files have been opened with a newer version
+> +  # available
+> +  oldest_needed_version ? "v7",
 
-```suggestion
-    platforms = jdk17.meta.platforms;
-```
+Alright, how about this comment?
