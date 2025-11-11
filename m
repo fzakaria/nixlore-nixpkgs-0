@@ -1,31 +1,39 @@
 From: "Lee Bousfield" <ljbousfield@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libbytesize: adopt by PlasmaPower
-Date: Tue, 11 Nov 2025 15:54:25 +0000
-Message-ID: <460695.patch.f46ecab30917@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libbytesize: add update script
+Date: Tue, 11 Nov 2025 15:54:26 +0000
+Message-ID: <460695.patch.5417584e1167@nixpkgs.nixlore.dev>
 In-Reply-To: <460695@nixpkgs.nixlore.dev>
 References: <460695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460695/commits/f46ecab30917a11ce8dd2678b37ee9c7a8d32c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460695/commits/5417584e11677a957bf08b2f5fdc1377ee4d32f0
 X-GitHub-Login: PlasmaPower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libbytesize/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libbytesize/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/li/libbytesize/package.nix b/pkgs/by-name/li/libbytesize/package.nix
-index d0a91f8d9dcc..e83def645769 100644
+index e83def645769..dd0f0e59dbca 100644
 --- a/pkgs/by-name/li/libbytesize/package.nix
 +++ b/pkgs/by-name/li/libbytesize/package.nix
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -9,6 +9,7 @@
+   gtk-doc,
+   libxslt,
+   mpfr,
++  nix-update-script,
+   pcre2,
+   pkg-config,
+   python3Packages,
+@@ -67,6 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pythonImportsCheck = [ "bytesize" ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     homepage = "https://github.com/storaged-project/libbytesize";
      description = "Tiny library providing a C 'class' for working with arbitrary big sizes in bytes";
-     license = lib.licenses.lgpl2Plus;
-     mainProgram = "bscalc";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.PlasmaPower ];
-     platforms = lib.platforms.linux;
-   };
- })
