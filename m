@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripgrep-all: 0.10.9 -> 0.10.10
-Date: Tue, 11 Nov 2025 06:32:10 +0000
-Message-ID: <460581.patch.43ef93456cf5@nixpkgs.nixlore.dev>
-In-Reply-To: <460581@nixpkgs.nixlore.dev>
-References: <460581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
+Date: Tue, 11 Nov 2025 06:33:14 +0000
+Message-ID: <460557.rc2513011439@nixpkgs.nixlore.dev>
+In-Reply-To: <460557.rc2512917887@nixpkgs.nixlore.dev>
+References: <460557@nixpkgs.nixlore.dev> <460557.rc2512917887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460581/commits/43ef93456cf5a7ddc12eb55aef5577e29afc427a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#discussion_r2513011439
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3ef176cfc0694b9be52540dd044f93a1a139405)
----
- pkgs/by-name/ri/ripgrep-all/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/st/stremio-service/package.nix b/pkgs/by-name/st/stremio-service/package.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +    description = "Modern media center that gives you the freedom to watch everything you want (Service only)";
+> +    homepage = "https://www.stremio.com/";
+> +    license = with lib.licenses; [
+> +      gpl2Only
+> +      unfree # server.js is unfree
+> +    ];
+> +    maintainers = with lib.maintainers; [
+> +      griffi-gh
 
-diff --git a/pkgs/by-name/ri/ripgrep-all/package.nix b/pkgs/by-name/ri/ripgrep-all/package.nix
-index 336cefef565e..0aacb8e47b23 100644
---- a/pkgs/by-name/ri/ripgrep-all/package.nix
-+++ b/pkgs/by-name/ri/ripgrep-all/package.nix
-@@ -23,16 +23,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "ripgrep-all";
--  version = "0.10.9";
-+  version = "0.10.10";
- 
-   src = fetchFromGitHub {
-     owner = "phiresky";
-     repo = "ripgrep-all";
-     rev = "v${version}";
--    hash = "sha256-r/+u76Qxat6U0Hb3Xh31K/F0dNSPzteFzoE69NNCerI=";
-+    hash = "sha256-fDSetB2UGzth+3KkCKsXUHj3y08RSfQ2nCKDa8OurW4=";
-   };
- 
--  cargoHash = "sha256-nTCqqTFt87snzOXkjablaX9ZMGu/s88ZnUVr5uYrzPs=";
-+  cargoHash = "sha256-v+lLCI2ti/xL8hcGkm/xDDN9qk0G9MgtijE8xYnhC68=";
- 
-   # override debug=true set in Cargo.toml upstream
-   RUSTFLAGS = "-C debuginfo=none";
+you must squash, because a) new packages are initiated in one step each and b) their final choice is not to maintain
