@@ -1,8 +1,8 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cerberus: 0-unstable-2025-08-18 -> 0-unstable-2025-11-09
-Date: Tue, 11 Nov 2025 16:44:26 +0000
-Message-ID: <458722.closed.1762879466@nixpkgs.nixlore.dev>
+Date: Tue, 11 Nov 2025 16:44:31 +0000
+Message-ID: <458722.reopened.1762879471@nixpkgs.nixlore.dev>
 In-Reply-To: <458722@nixpkgs.nixlore.dev>
 References: <458722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
