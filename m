@@ -1,21 +1,27 @@
-From: "robertkirkman" <robertkirkman@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: megacmd: Crash after typing commands
-Date: Tue, 11 Nov 2025 15:18:33 +0000
-Message-ID: <459126.c3517410361@nixpkgs.nixlore.dev>
-In-Reply-To: <459126@nixpkgs.nixlore.dev>
-References: <459126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frida-tools: 14.4.5 -> 14.5.0
+Date: Tue, 11 Nov 2025 15:35:00 +0000
+Message-ID: <459478.rc2514687206@nixpkgs.nixlore.dev>
+In-Reply-To: <459478.rc2514380690@nixpkgs.nixlore.dev>
+References: <459478@nixpkgs.nixlore.dev> <459478.rc2514380690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459126#issuecomment-3517410361
-X-GitHub-Login: robertkirkman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459478#discussion_r2514687206
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use NixOS, but I found this issue while experiencing this problem on Android.
+> diff --git a/pkgs/by-name/fr/frida-tools/package.nix b/pkgs/by-name/fr/frida-tools/package.nix
+> @@ -6,12 +6,13 @@
+> [...]
+> +  version = "14.5.0";
+>    format = "pyproject";
+>  
+>    src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-sId91KB2qLasJHsfrS6Nfqctn0kCPS6ieNwtfheai8M=";
+> +    inherit version;
+> +    pname = lib.replaceString "-" "_" pname;
 
-When I copied and pasted this patch from Arch Linux to Android and recompiled my `readline` package with this patch applied, the crash stopped happening for me.
-
-https://gitlab.archlinux.org/archlinux/packaging/packages/readline/-/blob/c27f6349cc3e3446187666821602b2d8e85f7960/8.3.0-display-null-prompt.patch
-
-since NixOS is not the same as Arch Linux or Android, I'm not sure if the same patch is also relevant here or not, but I thought I should mention it just in case it ends up helping.
+Fixed :)
