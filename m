@@ -1,33 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/ghostunnel: Documentation rendering bug
-Date: Tue, 11 Nov 2025 15:12:43 +0000
-Message-ID: <432550.c3517376399@nixpkgs.nixlore.dev>
+Date: Tue, 11 Nov 2025 16:06:08 +0000
+Message-ID: <432550.c3517636577@nixpkgs.nixlore.dev>
 In-Reply-To: <432550@nixpkgs.nixlore.dev>
 References: <432550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432550#issuecomment-3517376399
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432550#issuecomment-3517636577
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do I understand correctly that this only affects how the manual looks, but does not cause any other issues?
+> system.services.<name>.ghostunnel.package = <package>;
 
-It breaks assumption how the options are structured. Before there where only options like `abc.def.enable`. Now we have potentially duplicated options that do not really fit the scheme of the existing options.
+I quite like this, certainly in the context of the searchable options. It's crucial that it clearly displays the import that's required, but then it works well.
 
-> The `<imports ...>` syntax is meant to convey that the option is available only when imported.
+It does make the rule to have a prefix something like `ghostunnel` a hard requirement rather than a convention.
+Otherwise we can't tell from the "path" what it is, and we'd get ambiguities.
+That's significant, but I think it's ok.
 
-We should borrow the syntax from https://nixos.org/manual/nixos/unstable/#modular-services as anything else is a little confusing as if the namespace is being shared which it isn't.
+Should we then duplicate these for users services though?
 
-So
-```
-system.services.<name>.imports = [ pkgs.ghostunnel.services.default ];
-```
-or
-```
-system.services.<name>.ghostunnel.package = <package>;
-```
-would fit better in my opinion.
+Maybe the real answer is: this is a different module class that's not NixOS, and we create a separate page and search.nixos.org tab for it.
 
-Also I am wondering why the default behind services is required. We could just default to that
+Creating a new page in the manual seems easy enough; have done that before.
