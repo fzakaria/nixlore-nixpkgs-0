@@ -1,75 +1,100 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "SebastianStork" <SebastianStork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.firedrake: 2025.10.1 -> 2025.10.2
-Date: Tue, 11 Nov 2025 18:49:29 +0000
-Message-ID: <460733.c3518321998@nixpkgs.nixlore.dev>
-In-Reply-To: <460733@nixpkgs.nixlore.dev>
-References: <460733@nixpkgs.nixlore.dev>
+Subject: nixos/outline: shellcheck errors
+Date: Tue, 11 Nov 2025 18:50:43 +0000
+Message-ID: <460738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460733#issuecomment-3518321998
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460738
+X-GitHub-Login: SebastianStork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 460733`
-Commit: [`afc4a1d03e3f2e56afca322b0be7d84e5fc67723`](https://github.com/NixOS/nixpkgs/commit/afc4a1d03e3f2e56afca322b0be7d84e5fc67723) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/afc4a1d03e3f2e56afca322b0be7d84e5fc67723..pull/460733/head))
-Merge: [`eb67a5bfdef0017fc056a56a3a93abc5882fa190`](https://github.com/NixOS/nixpkgs/commit/eb67a5bfdef0017fc056a56a3a93abc5882fa190)
+### Describe the bug
 
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/19275062790
+When I enable shellcheck for the systemd service, I get the following error:
+```
+error: builder for '/nix/store/4pnwpc3il1ni4isck7yf55k2gv8v69k7-unit-script-outline-start.drv' failed with exit code 1;
+       last 17 log lines:
+       >
+       > In /nix/store/f9xrdza98q0xhhmcqslynfnd0r3xsjym-unit-script-outline-start/bin/outline-start line 6:
+       > export SECRET_KEY="$(head -n1 /var/lib/outline/secret_key)"
+       >        ^--------^ SC2155 (warning): Declare and assign separately to avoid masking return values.
+       >
+       >
+       > In /nix/store/f9xrdza98q0xhhmcqslynfnd0r3xsjym-unit-script-outline-start/bin/outline-start line 7:
+       > export UTILS_SECRET="$(head -n1 /var/lib/outline/utils_secret)"
+       >        ^----------^ SC2155 (warning): Declare and assign separately to avoid masking return values.
+       >
+       >
+       > In /nix/store/f9xrdza98q0xhhmcqslynfnd0r3xsjym-unit-script-outline-start/bin/outline-start line 12:
+       > export OIDC_CLIENT_SECRET="$(head -n1 /run/secrets/outline/gitlab-auth-secret)"
+       >        ^----------------^ SC2155 (warning): Declare and assign separately to avoid masking return values.
+       >
+       > For more information:
+       >   https://www.shellcheck.net/wiki/SC2155 -- Declare and assign separately to ...
+       For full logs, run:
+         nix log /nix/store/4pnwpc3il1ni4isck7yf55k2gv8v69k7-unit-script-outline-start.drv
+```
+
+It seems like making all shell scripts shellcheck compliant is an ongoing effort (see the description of `systemd.enableStrictShellChecks`). I want to do my part here :)
+
+### Steps to reproduce
+
+Enable `systemd.services.outline.enableStrictShellChecks` or `systemd.enableStrictShellChecks` with any normal outline configuration.
+
+### Expected behaviour
+
+The systemd service's `script` should be shellcheck compliant.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.56, NixOS, 25.05 (Warbler), 25.05.20251110.c244830`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/y49qqnpqd04nkkanxrq1x637qa61ckpg-source`
+
+### Notify maintainers
+
+@cab404 @yrd (The module doesn't seem to have a dedicated maintainer)
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- python312Packages.firedrake
-- python312Packages.firedrake-fiat
-- python312Packages.firedrake-fiat.dist
-- python312Packages.firedrake.dist
-- python313Packages.firedrake
-- python313Packages.firedrake-fiat
-- python313Packages.firedrake-fiat.dist
-- python313Packages.firedrake.dist
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 8 packages built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- python312Packages.firedrake
-- python312Packages.firedrake-fiat
-- python312Packages.firedrake-fiat.dist
-- python312Packages.firedrake.dist
-- python313Packages.firedrake
-- python313Packages.firedrake-fiat
-- python313Packages.firedrake-fiat.dist
-- python313Packages.firedrake.dist
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.firedrake-fiat
-- python312Packages.firedrake-fiat.dist
-- python313Packages.firedrake-fiat
-- python313Packages.firedrake-fiat.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.firedrake
-- python312Packages.firedrake-fiat
-- python312Packages.firedrake-fiat.dist
-- python312Packages.firedrake.dist
-- python313Packages.firedrake
-- python313Packages.firedrake-fiat
-- python313Packages.firedrake-fiat.dist
-- python313Packages.firedrake.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/460738
