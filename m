@@ -1,31 +1,60 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lunatone-rest-api-client: 0.5.3 -> 0.5.7
-Date: Tue, 11 Nov 2025 22:08:49 +0000
-Message-ID: <460778.c3518906509@nixpkgs.nixlore.dev>
-In-Reply-To: <460778@nixpkgs.nixlore.dev>
-References: <460778@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tor-browser_15.0_=E2=86=92_15.0.1?=
+Date: Tue, 11 Nov 2025 22:09:05 +0000
+Message-ID: <460784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460778#issuecomment-3518906509
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460784
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 460778`
-Commit: `f1da8b16f4d8374fb32b4c8506a3cc40533ad51a`
+### Package name
+
+tor-browser
+
+### Upstream version
+
+15.0.1
+
+### Nixpkgs version
+
+15.0
+
+### Changelog
+
+https://blog.torproject.org/new-release-tor-browser-1501/
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@c4patino @felschr @hax404 @joachifm @panicgh
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- home-assistant-component-tests.lunatone
-- python312Packages.lunatone-rest-api-client
-- python312Packages.lunatone-rest-api-client.dist
-- python313Packages.lunatone-rest-api-client
-- python313Packages.lunatone-rest-api-client.dist
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460784
