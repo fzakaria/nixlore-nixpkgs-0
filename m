@@ -1,48 +1,45 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/51] haskellPackages._4Blocks: fix transitive broken
-Date: Tue, 11 Nov 2025 10:00:33 +0000
-Message-ID: <460624.patch.2a3ef27b9460@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/51] haskellPackages._type: mark broken
+Date: Tue, 11 Nov 2025 10:00:34 +0000
+Message-ID: <460624.patch.6c0b980950ca@nixpkgs.nixlore.dev>
 In-Reply-To: <460624@nixpkgs.nixlore.dev>
 References: <460624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460624/commits/2a3ef27b94601d054826758ea3e218edc80a905f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460624/commits/6c0b980950ca0dae2d993bd8a3d2cd0e80009559
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The script didn't pick this up correctly, so manually fixing for now.
 ---
- .../configuration-hackage2nix/transitive-broken.yaml            | 2 +-
- pkgs/development/haskell-modules/hackage-packages.nix           | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index 9968c5c39699..d16b74d6144e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -4,6 +4,7 @@
- # depend on a dependency marked as broken.
- dont-distribute-packages:
- 
-+ - 4Blocks
-  - a50
-  - abcBridge
-  - AbortT-monadstf
-@@ -3918,4 +3919,3 @@ dont-distribute-packages:
-  - zoovisitor
-  - zuramaru
-  - zwirn
-- - _4Blocks
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 47bcb243c8f8..f391ea195263 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -6838,6 +6838,7 @@ broken-packages:
+   - TYB # failure in job https://hydra.nixos.org/build/233246075 at 2023-09-02
+   - tyfam-witnesses # failure in job https://hydra.nixos.org/build/233191033 at 2023-09-02
+   - typalyze # failure in job https://hydra.nixos.org/build/233246228 at 2023-09-02
++  - type # failure in job https://hydra.nixos.org/build/315191813 at 2025-11-29
+   - type-combinators # failure in job https://hydra.nixos.org/build/233230024 at 2023-09-02
+   - type-compare # failure in job https://hydra.nixos.org/build/233207530 at 2023-09-02
+   - type-eq # failure in job https://hydra.nixos.org/build/233214388 at 2023-09-02
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index ae896ccaa6a9..b49fcff2893c 100644
+index b49fcff2893c..4b8ba2977e60 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -129,6 +129,7 @@ self: {
+@@ -699561,6 +699561,8 @@ self: {
        ];
-       description = "A tetris-like game (works with GHC 6.8.3 and Gtk2hs 0.9.13)";
+       description = "Dynamic casting library with support for arbitrary rank type kinds";
        license = lib.licenses.bsd3;
 +      hydraPlatforms = lib.platforms.none;
-       mainProgram = "4Blocks";
++      broken = true;
      }
    ) { };
+ 
