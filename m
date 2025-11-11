@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/komodo-periphery: init module
-Date: Tue, 11 Nov 2025 13:28:21 +0000
-Message-ID: <453406.c3516936478@nixpkgs.nixlore.dev>
-In-Reply-To: <453406@nixpkgs.nixlore.dev>
-References: <453406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regclient: Remove usage of rec and with
+Date: Tue, 11 Nov 2025 18:30:37 +0000
+Message-ID: <453248.rc2515239873@nixpkgs.nixlore.dev>
+In-Reply-To: <453248.rc2512370296@nixpkgs.nixlore.dev>
+References: <453248@nixpkgs.nixlore.dev> <453248.rc2512370296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453406#issuecomment-3516936478
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453248#discussion_r2515239873
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
+> @@ -34,30 +35,35 @@ buildGoModule rec {
+> [...]
+> -  postInstall = lib.concatMapStringsSep "\n" (bin: ''
+> -    export bin=''$${bin}
+> -    export outputBin=bin
+> +  postInstall = lib.concatMapStringsSep "\n" (
+> +    bin:
+> +    ''
+> +      export bin=''$${bin}
+> +      export outputBin=bin
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6055
+I did not write the original derivation, but that part was me, iirc I had found that the script does `${!outputBin}` and used it as an "input method" for this variable haha :sweat_smile:
