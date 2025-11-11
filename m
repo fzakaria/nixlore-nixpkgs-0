@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 15.1 -> 15.3
-Date: Tue, 11 Nov 2025 22:06:59 +0000
-Message-ID: <460783.patch.c37a5f495612@nixpkgs.nixlore.dev>
-In-Reply-To: <460783@nixpkgs.nixlore.dev>
-References: <460783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nelm: 1.16.0 -> 1.16.1
+Date: Tue, 11 Nov 2025 22:08:07 +0000
+Message-ID: <460749.merged.1762898887@nixpkgs.nixlore.dev>
+In-Reply-To: <460749@nixpkgs.nixlore.dev>
+References: <460749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460783/commits/c37a5f495612f3c4243a0721bf071f12e6a1e972
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460749
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpxsee/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gp/gpxsee/package.nix b/pkgs/by-name/gp/gpxsee/package.nix
-index d75593ba9f25..34f311ca0837 100644
---- a/pkgs/by-name/gp/gpxsee/package.nix
-+++ b/pkgs/by-name/gp/gpxsee/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpxsee";
--  version = "15.1";
-+  version = "15.3";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     tag = finalAttrs.version;
--    hash = "sha256-KH3FZAvcDMRfUwx8I8GOx4tSpIv8kzgYo0NV5Tq5qYo=";
-+    hash = "sha256-m1jIv7+XjWHm4TLh/GFZv+hbLNtrQ+D8P9qYkGhCXeo=";
-   };
- 
-   buildInputs = [
+Merged into master as 3bb4660010a41112fe71fc79aeab96c30b1b09a1.
