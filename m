@@ -1,37 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-140-unwrapped: 140.4.0esr -> 140.5.0esr
-Date: Tue, 11 Nov 2025 02:37:14 +0000
-Message-ID: <460551.patch.3017dc9efd0b@nixpkgs.nixlore.dev>
-In-Reply-To: <460551@nixpkgs.nixlore.dev>
-References: <460551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: Add services.nextcloud.settings.mail_* options
+Date: Tue, 11 Nov 2025 02:40:59 +0000
+Message-ID: <460529.c3514741692@nixpkgs.nixlore.dev>
+In-Reply-To: <460529@nixpkgs.nixlore.dev>
+References: <460529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460551/commits/3017dc9efd0bd8d55cc829e4a508858ea81f1a6b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#issuecomment-3514741692
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.5.0/releasenotes/
----
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index 75c3252c7a1b..95fdff409565 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.4.0esr";
-+  version = "140.5.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "cfce0bdcf6d4599c7b96bccd9fd1390bfb3645db9276a369a30760ce6819850aaa4251869e6bd3c5d8582ea3728b920762c5f16f7ce12ce151c3e74327b8c811";
-+    sha512 = "412236a25cbea171bd5bd535e45c3ba40957a94e1f8dd3ab74241e0aa1c4075fcb8d394b9619599d60ce3e4563e712c825fa8bec441794f229356802f72b2861";
-   };
- 
-   meta = {
+I'm not sure if we should call it `smtp*` as e.g. `smtpmode=sendmail` is clearly not an smtp thing ... but I'm no nextcloud nixosmodule maintainer so not for me to decide i would say :sweat_smile:
