@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan3: 3.9.0 -> 3.10.0
-Date: Tue, 11 Nov 2025 12:16:57 +0000
-Message-ID: <460649.c3516609462@nixpkgs.nixlore.dev>
-In-Reply-To: <460649@nixpkgs.nixlore.dev>
-References: <460649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-tex-env: Pass `pathsToLink` as an argument, not an attr.
+Date: Tue, 11 Nov 2025 12:20:17 +0000
+Message-ID: <460639.merged.1762863617@nixpkgs.nixlore.dev>
+In-Reply-To: <460639@nixpkgs.nixlore.dev>
+References: <460639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460649#issuecomment-3516609462
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460639
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will mark this draft PR ready, when the prerequisite fix for keepassxc was merged: https://github.com/NixOS/nixpkgs/pull/460646
+Merged into staging-next as ced843de2f412910c6ef96f99748998de5951a8a.
