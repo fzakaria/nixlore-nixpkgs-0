@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.libcst: 1.8.5 -> 1.8.6
-Date: Tue, 11 Nov 2025 21:34:38 +0000
-Message-ID: <460379.closed.1762896878@nixpkgs.nixlore.dev>
+Date: Tue, 11 Nov 2025 21:34:40 +0000
+Message-ID: <460379.reopened.1762896880@nixpkgs.nixlore.dev>
 In-Reply-To: <460379@nixpkgs.nixlore.dev>
 References: <460379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
