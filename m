@@ -1,62 +1,46 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-web-unwrapped: override jitsi-meet known vulnerabilities
-Date: Tue, 11 Nov 2025 11:31:40 +0000
-Message-ID: <460637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-web-unwrapped: override jitsi-meet known vulnerabilities
+Date: Tue, 11 Nov 2025 11:31:41 +0000
+Message-ID: <460637.patch.dad40c7ba27f@nixpkgs.nixlore.dev>
+In-Reply-To: <460637@nixpkgs.nixlore.dev>
+References: <460637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460637/commits/dad40c7ba27f87cee93ab98c047d9b2ba570a1fe
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continue to avoid inheriting `jitsi-meet`'s `knownVulnerabilities`.
-
-Note that we used `jitsi-meet` in `element-web` like this since https://github.com/NixOS/nixpkgs/pull/335753, but f05f1abb5e0c2d3216011992a2ec0c72eefc95f2 changed how we use the dependency in `element-web-unwrapped`.
-
-References:
-- https://github.com/NixOS/nixpkgs/pull/334638
-
-Closes: https://github.com/NixOS/nixpkgs/pull/460401
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/NixOS/nixpkgs/pull/335753
+https://github.com/NixOS/nixpkgs/pull/334638
 ---
+ pkgs/by-name/el/element-web-unwrapped/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460637
-base-commit: 90ba5acc20352666661bfaa50ac0418e1ef5b217
+diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
+index 577dcd831cc4..b747fafd8d91 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/package.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
+@@ -15,6 +15,12 @@ let
+   noPhoningHome = {
+     disable_guests = true; # disable automatic guest account registration at matrix.org
+   };
++  # Do not inherit jitsi-meet's knownVulnerabilities (libolm).
++  # https://github.com/NixOS/nixpkgs/pull/335753
++  # https://github.com/NixOS/nixpkgs/pull/334638
++  jitsi-meet-override = jitsi-meet.overrideAttrs (previousAttrs: {
++    meta = removeAttrs previousAttrs.meta [ "knownVulnerabilities" ];
++  });
+ in
+ stdenv.mkDerivation (
+   finalAttrs:
+@@ -55,7 +61,7 @@ stdenv.mkDerivation (
+       runHook preInstall
+ 
+       cp -R webapp $out
+-      cp ${jitsi-meet}/libs/external_api.min.js $out/jitsi_external_api.min.js
++      cp ${jitsi-meet-override}/libs/external_api.min.js $out/jitsi_external_api.min.js
+       echo "${finalAttrs.version}" > "$out/version"
+       jq -s '.[0] * $conf' "config.sample.json" --argjson "conf" '${builtins.toJSON noPhoningHome}' > "$out/config.json"
+ 
