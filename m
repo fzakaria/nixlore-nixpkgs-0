@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-eeprom: 2025.05.08-2712 -> 2025.11.05-2712
-Date: Tue, 11 Nov 2025 22:17:07 +0000
-Message-ID: <460338.c3518925481@nixpkgs.nixlore.dev>
-In-Reply-To: <460338@nixpkgs.nixlore.dev>
-References: <460338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shader-slang: 2025.21.1 -> 2025.22, add test for creating executables
+Date: Tue, 11 Nov 2025 22:22:44 +0000
+Message-ID: <460184.c3518938391@nixpkgs.nixlore.dev>
+In-Reply-To: <460184@nixpkgs.nixlore.dev>
+References: <460184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460338#issuecomment-3518925481
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460184#issuecomment-3518938391
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I'll investigate a bit more tomorrow. I don't think it's darwin related but might just be that nixpkgs-review expects a directory instead of a binary as output. No need to change anything before that though, I'll run Linux for comparison too.
