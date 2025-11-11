@@ -1,17 +1,21 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "cnf" <cnf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord(-vencord): bump electron to v37
-Date: Tue, 11 Nov 2025 14:00:52 +0000
-Message-ID: <459739.r3448208019@nixpkgs.nixlore.dev>
-In-Reply-To: <459739@nixpkgs.nixlore.dev>
-References: <459739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: add option to disable STEP compression.
+Date: Tue, 11 Nov 2025 14:23:40 +0000
+Message-ID: <460055.rc2514433307@nixpkgs.nixlore.dev>
+In-Reply-To: <460055.patch.5b6ebbcd364a@nixpkgs.nixlore.dev>
+References: <460055@nixpkgs.nixlore.dev> <460055.patch.5b6ebbcd364a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459739#pullrequestreview-3448208019
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460055#discussion_r2514433307
+X-GitHub-Login: cnf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ki/kicad/libraries.nix b/pkgs/by-name/ki/kicad/libraries.nix
+> @@ -27,9 +28,9 @@ let
+>  
+>        postInstall =
+>          lib.optionalString (name == "packages3d") ''
 
-Reviewed-by: dani0854 <dani0854@users.noreply.github.com>
+why not use the same method here as for footprints?
