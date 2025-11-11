@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rovium: init at 0.4.0
-Date: Tue, 11 Nov 2025 00:09:49 +0000
-Message-ID: <459872.r3445679512@nixpkgs.nixlore.dev>
-In-Reply-To: <459872@nixpkgs.nixlore.dev>
-References: <459872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plemoljp, plemoljp-{nf,hs}: refine updateScript
+Date: Tue, 11 Nov 2025 00:20:42 +0000
+Message-ID: <459967.merged.1762820442@nixpkgs.nixlore.dev>
+In-Reply-To: <459967@nixpkgs.nixlore.dev>
+References: <459967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459872#pullrequestreview-3445679512
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459967
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Small cleanup, otherwise LGTM.  The commit message and PR title should be `rovium: init at 0.4.0`, and please don't forget to squash the commits.  Thanks for the contribution!
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Merged into master as 6067940e5f583ff427a72870d34cbf5604eaf971.
