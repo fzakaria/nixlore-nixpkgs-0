@@ -1,19 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "a-gavin" <a-gavin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ripgrep-all: 0.10.9 -> 0.10.10
-Date: Tue, 11 Nov 2025 07:09:31 +0000
-Message-ID: <460581.r3446554582@nixpkgs.nixlore.dev>
-In-Reply-To: <460581@nixpkgs.nixlore.dev>
-References: <460581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd: enable cli line editing and history
+Date: Tue, 11 Nov 2025 07:09:53 +0000
+Message-ID: <460584.c3515283819@nixpkgs.nixlore.dev>
+In-Reply-To: <460584@nixpkgs.nixlore.dev>
+References: <460584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460581#pullrequestreview-3446554582
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460584#issuecomment-3515283819
+X-GitHub-Login: a-gavin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Curious as well if this is a candiate for backporting to 25.05? My read on backporting documentation in the repository is likely no.
