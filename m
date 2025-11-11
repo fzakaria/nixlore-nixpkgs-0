@@ -1,19 +1,15 @@
-From: "jmholla" <jmholla@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 25.05 allows max 100 users
-Date: Tue, 11 Nov 2025 20:43:06 +0000
-Message-ID: <437870.c3518666411@nixpkgs.nixlore.dev>
-In-Reply-To: <437870@nixpkgs.nixlore.dev>
-References: <437870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raccoin: init at 0.2.0
+Date: Tue, 11 Nov 2025 20:49:59 +0000
+Message-ID: <437949.merged.1762894199@nixpkgs.nixlore.dev>
+In-Reply-To: <437949@nixpkgs.nixlore.dev>
+References: <437949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437870#issuecomment-3518666411
-X-GitHub-Login: jmholla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437949
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Closing this issue due to a lack of interest in resolving it in the main repository.
-
-I don't think this should have been closed and am glad it was reopened. I have a PR open to fix this: https://github.com/NixOS/nixpkgs/pull/444073
-
-The behavior in the perl script is definitely wrong.
+Merged into master as 965561b0ecee22cccdeb000ea48a5bd2de21f37a.
