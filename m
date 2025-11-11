@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secrethound: init at 1.0.0
+Subject: Re: [PATCH 0/1] uro: init at 1.0.2
 Date: Tue, 11 Nov 2025 18:41:31 +0000
-Message-ID: <460447.c3518297443@nixpkgs.nixlore.dev>
-In-Reply-To: <460447@nixpkgs.nixlore.dev>
-References: <460447@nixpkgs.nixlore.dev>
+Message-ID: <460448.c3518297384@nixpkgs.nixlore.dev>
+In-Reply-To: <460448@nixpkgs.nixlore.dev>
+References: <460448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460447#issuecomment-3518297443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460448#issuecomment-3518297384
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
