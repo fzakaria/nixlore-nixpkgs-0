@@ -1,33 +1,33 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.melange:_5.1_=E2=86=92_6.0.0?=
-Date: Tue, 11 Nov 2025 23:13:36 +0000
-Message-ID: <460473.c3519077014@nixpkgs.nixlore.dev>
-In-Reply-To: <460473@nixpkgs.nixlore.dev>
-References: <460473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeshift: add man output
+Date: Tue, 11 Nov 2025 23:15:20 +0000
+Message-ID: <460510.r3450515977@nixpkgs.nixlore.dev>
+In-Reply-To: <460510@nixpkgs.nixlore.dev>
+References: <460510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460473#issuecomment-3519077014
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460510#pullrequestreview-3450515977
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I tested the functionality of `timeshift`, the fully-wrapped Timeshift package. All the following works:
+* Enter the Nix shell with `nix shell -L github:NixOS/nixpkgs/refs/pull/460510/head#timeshift`.
+* Show the man pages of both `timeshift` and `timeshift-gtk`.
+* Test command `timeshift`, the CLI of Timeshift.
+  * Invoke `timeshift` alone prints the help message.
+* Test command `timeshift-launcher`, which launches `timeshift-gtk` with privilege requesting dialogue. `timeshift-gtk` is the GUI of Timeshift.
+  * Invoke `timeshift-launcher` as an unprivileged user and see the password dialogue.
+  * Type my user password and see the Timeshift setup wizard.
+    * This step would fail if some of the runtime dependencies were missing.
+    * If `/etc/timeshift/timeshift.json` exists, it will enter the GUI window directly without going through the wizard.
+  * Walk through the setup wizard, see the CLI log message showing the creation of `/etc/timeshift/timeshift.json` and `/etc/cron.d/timeshift-hourly`, and see the GUI window.
+  * See the GUI window with icons on the buttons, and buttons like log viewing functions by opening the file manager.
+    * Icon loss would indicate GTK wrapping issues.
 
-Command: `nixpkgs-review pr 460473`
-Commit: `f02dc88b918401e78a8fde819e0c7434b37f7ccf`
+I didn't test snapshot creation due to limited disk space. Nevertheless, it should keep working after this change.
 
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- ocamlPackages.reason-react
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- ocamlPackages.melange
-- ocamlPackages.melange-json
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
