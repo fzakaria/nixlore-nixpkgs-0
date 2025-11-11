@@ -1,15 +1,17 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2025.10.3 -> 2025.10.4
-Date: Tue, 11 Nov 2025 20:39:20 +0000
-Message-ID: <460741.c3518657140@nixpkgs.nixlore.dev>
-In-Reply-To: <460741@nixpkgs.nixlore.dev>
-References: <460741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] various: modernize derivations, remove unnecessary recursiveness
+Date: Tue, 11 Nov 2025 20:39:46 +0000
+Message-ID: <460756.r3449979823@nixpkgs.nixlore.dev>
+In-Reply-To: <460756@nixpkgs.nixlore.dev>
+References: <460756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460741#issuecomment-3518657140
-X-GitHub-Login: yechielw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756#pullrequestreview-3449979823
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is something wrong with merge-bot??
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
