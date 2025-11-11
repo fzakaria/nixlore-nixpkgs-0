@@ -1,48 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] splayer: 3.0.0-beta.3 -> 3.0.0-beta.4
-Date: Tue, 11 Nov 2025 16:45:54 +0000
-Message-ID: <460704.patch.de7eba74f851@nixpkgs.nixlore.dev>
-In-Reply-To: <460704@nixpkgs.nixlore.dev>
-References: <460704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isle-portable: 0-unstable-2025-11-03 -> 0-unstable-2025-11-10
+Date: Tue, 11 Nov 2025 16:47:08 +0000
+Message-ID: <460580.c3517824898@nixpkgs.nixlore.dev>
+In-Reply-To: <460580@nixpkgs.nixlore.dev>
+References: <460580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460704/commits/de7eba74f85104f38ea1267aa1324fde073ec2de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460580#issuecomment-3517824898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/splayer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@RossSmyth wants to merge this PR.
 
-diff --git a/pkgs/by-name/sp/splayer/package.nix b/pkgs/by-name/sp/splayer/package.nix
-index d83526beb9bc..b24019a92c40 100644
---- a/pkgs/by-name/sp/splayer/package.nix
-+++ b/pkgs/by-name/sp/splayer/package.nix
-@@ -12,14 +12,14 @@
- }:
- stdenv.mkDerivation (final: {
-   pname = "splayer";
--  version = "3.0.0-beta.3";
-+  version = "3.0.0-beta.4";
- 
-   src = fetchFromGitHub {
-     owner = "imsyy";
-     repo = "SPlayer";
-     tag = "v${final.version}";
-     fetchSubmodules = false;
--    hash = "sha256-bfxIIp8Ma52SEhlQirxnqKwG2ivpEOlCZGoQ2rQldYQ=";
-+    hash = "sha256-q8Iy8jkLvxOs5ejjORL20cJ51QCYBS4cfX+6DZbIdEM=";
-   };
- 
-   pnpm = pnpm_10;
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (final: {
-   pnpmDeps = final.pnpm.fetchDeps {
-     inherit (final) pname version src;
-     fetcherVersion = 2;
--    hash = "sha256-tHz4RtXnoFbSXqV84e6FxHLRHeDyR5sCmVPL0vRNIY8=";
-+    hash = "sha256-ZyQcuZYwfc0a5PgfYgvp2GdfV3cBf5sb8oxJtI4+kp4=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RossSmyth is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
