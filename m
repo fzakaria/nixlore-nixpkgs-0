@@ -1,61 +1,108 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/beszel: allow S.M.A.R.T monitoring
-Date: Tue, 11 Nov 2025 18:14:53 +0000
-Message-ID: <460730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/beszel: allow S.M.A.R.T monitoring
+Date: Tue, 11 Nov 2025 18:14:54 +0000
+Message-ID: <460730.patch.a11465f820a3@nixpkgs.nixlore.dev>
+In-Reply-To: <460730@nixpkgs.nixlore.dev>
+References: <460730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460730/commits/a11465f820a394d784fff6a78fa5fe37af242e7c
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to beszel 0.15.5 and allow systemd monitoring following this pr merged : https://github.com/henrygd/beszel/pull/1153
-following this comment in the module init : https://github.com/NixOS/nixpkgs/pull/380731#issuecomment-3382858351
-
-Also allow smart monitoring highly copied from nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-
-@bot-wxt1221
-@arunoruto
-@BonusPlay
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/monitoring/beszel-agent.nix      | 53 +++++++++++++++++--
+ 1 file changed, 50 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460730
-base-commit: 9a0b5314e988375390f4f72218ad5e87b5726f24
+diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
+index 9cb4e1e57c7c..7f2082d8c55b 100644
+--- a/nixos/modules/services/monitoring/beszel-agent.nix
++++ b/nixos/modules/services/monitoring/beszel-agent.nix
+@@ -19,6 +19,29 @@ in
+     openFirewall = (lib.mkEnableOption "") // {
+       description = "Whether to open the firewall port (default 45876).";
+     };
++    smartmon = {
++      enable = lib.mkOption {
++        default = false;
++        example = true;
++        description = "Include services.beszel.agent.smartmon.package in the Beszel agent path for disk monitoring and add the agent to the disk group.";
++        type = lib.types.bool;
++      };
++      package = lib.mkPackageOption pkgs "smartmontools" { };
++      deviceAllow = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++        example = [
++          "/dev/sda"
++          "/dev/sdb"
++          "/dev/nvme0"
++        ];
++        description = ''
++          List of device paths to allow access to for SMART monitoring.
++          This is only needed if the ambient capabilities are not sufficient.
++          Devices will be granted read-only access.
++        '';
++      };
++    };
+ 
+     environment = lib.mkOption {
+       type = lib.types.attrsOf lib.types.str;
+@@ -47,6 +70,11 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    services.udev.extraRules = lib.optionalString cfg.smartmon.enable ''
++      # Change NVMe devices to disk group ownership for S.M.A.R.T. monitoring
++      KERNEL=="nvme[0-9]*", GROUP="disk", MODE="0660"
++    '';
++
+     systemd.services.beszel-agent = {
+       description = "Beszel Server Monitoring Agent";
+ 
+@@ -57,6 +85,7 @@ in
+       environment = cfg.environment;
+       path =
+         cfg.extraPath
++        ++ lib.optionals cfg.smartmon.enable [ cfg.smartmon.package ]
+         ++ lib.optionals (builtins.elem "nvidia" config.services.xserver.videoDrivers) [
+           (lib.getBin config.hardware.nvidia.package)
+         ]
+@@ -79,14 +108,32 @@ in
+           lib.optionals config.virtualisation.docker.enable [ "docker" ]
+           ++ lib.optionals (
+             config.virtualisation.podman.enable && config.virtualisation.podman.dockerSocket.enable
+-          ) [ "podman" ];
++          ) [ "podman" ]
++          ++ lib.optionals cfg.smartmon.enable [ "disk" ];
+ 
+         DynamicUser = true;
+         User = "beszel-agent";
++
++        # Capabilities needed for SMART monitoring
++        AmbientCapabilities = lib.mkIf cfg.smartmon.enable [
++          "CAP_SYS_RAWIO"
++          "CAP_SYS_ADMIN"
++        ];
++        CapabilityBoundingSet = lib.mkIf cfg.smartmon.enable [
++          "CAP_SYS_RAWIO"
++          "CAP_SYS_ADMIN"
++        ];
++
++        # Device access for SMART monitoring
++        DeviceAllow = lib.mkIf (cfg.smartmon.enable && cfg.smartmon.deviceAllow != [ ]) (
++          map (device: "${device} r") cfg.smartmon.deviceAllow
++        );
++
+         LockPersonality = true;
+-        NoNewPrivileges = true;
++        NoNewPrivileges = !cfg.smartmon.enable;
++        PrivateDevices = !cfg.smartmon.enable;
+         PrivateTmp = true;
+-        PrivateUsers = true;
++        PrivateUsers = !cfg.smartmon.enable;
+         ProtectClock = true;
+         ProtectControlGroups = "strict";
+         ProtectHome = "read-only";
