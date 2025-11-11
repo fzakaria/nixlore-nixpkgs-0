@@ -1,38 +1,41 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] fishPlugins.fzf: modernize
-Date: Tue, 11 Nov 2025 20:10:05 +0000
-Message-ID: <460756.patch.08b928c169a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] cpupower-gui: modernize
+Date: Tue, 11 Nov 2025 20:10:06 +0000
+Message-ID: <460756.patch.f2a776b26df3@nixpkgs.nixlore.dev>
 In-Reply-To: <460756@nixpkgs.nixlore.dev>
 References: <460756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/08b928c169a94806c24a113bcdaa12258451aa32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756/commits/f2a776b26df322ed5187824e6f5d1766e142511c
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/fish/plugins/fzf.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/cpupower-gui/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/fish/plugins/fzf.nix b/pkgs/shells/fish/plugins/fzf.nix
-index fccbc588c715..0edddc91f3f7 100644
---- a/pkgs/shells/fish/plugins/fzf.nix
-+++ b/pkgs/shells/fish/plugins/fzf.nix
-@@ -3,13 +3,13 @@
-   buildFishPlugin,
-   fetchFromGitHub,
+diff --git a/pkgs/os-specific/linux/cpupower-gui/default.nix b/pkgs/os-specific/linux/cpupower-gui/default.nix
+index a0f17481a92c..243bae936cf9 100644
+--- a/pkgs/os-specific/linux/cpupower-gui/default.nix
++++ b/pkgs/os-specific/linux/cpupower-gui/default.nix
+@@ -18,7 +18,6 @@
+   pkg-config,
+   pygobject3,
+   pyxdg,
+-  systemd,
+   wrapGAppsHook3,
  }:
--buildFishPlugin rec {
-+buildFishPlugin {
-   pname = "fzf";
-   version = "0.16.6-unstable-2021-05-12";
+ 
+@@ -31,8 +30,8 @@ buildPythonApplication rec {
  
    src = fetchFromGitHub {
-     owner = "jethrokuan";
+     owner = "vagnum08";
 -    repo = pname;
-+    repo = "fzf";
-     rev = "479fa67d7439b23095e01b64987ae79a91a4e283";
-     sha256 = "sha256-28QW/WTLckR4lEfHv6dSotwkAKpNJFCShxmKFGQQ1Ew=";
+-    rev = "v${version}";
++    repo = "cpupower-gui";
++    tag = "v${version}";
+     sha256 = "05lvpi3wgyi741sd8lgcslj8i7yi3wz7jwl7ca3y539y50hwrdas";
    };
+ 
