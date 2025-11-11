@@ -1,52 +1,29 @@
-From: "emdnaia" <emdnaia@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/printing: Cant print any documents because of cfFilterChain: ghostscript (PID XXXXX) exited with no errors
-Date: Tue, 11 Nov 2025 03:05:21 +0000
-Message-ID: <459513.c3514805213@nixpkgs.nixlore.dev>
-In-Reply-To: <459513@nixpkgs.nixlore.dev>
-References: <459513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frida-tools: 14.4.5 -> 14.5.0
+Date: Tue, 11 Nov 2025 14:09:04 +0000
+Message-ID: <459478.rc2514380690@nixpkgs.nixlore.dev>
+In-Reply-To: <459478.patch.b42127bb5324@nixpkgs.nixlore.dev>
+References: <459478@nixpkgs.nixlore.dev> <459478.patch.b42127bb5324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459513#issuecomment-3514805213
-X-GitHub-Login: emdnaia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459478#discussion_r2514380690
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/fr/frida-tools/package.nix b/pkgs/by-name/fr/frida-tools/package.nix
+> @@ -6,12 +6,13 @@
+> [...]
+> +  version = "14.5.0";
+>    format = "pyproject";
+>  
+>    src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-sId91KB2qLasJHsfrS6Nfqctn0kCPS6ieNwtfheai8M=";
+> +    inherit version;
+> +    pname = lib.replaceString "-" "_" pname;
 
-Samsung ML-1660 (and similar GDI printers) can be configured on NixOS but have unfixable firmware bugs that prevent reliable printing. 
+Can confirm fetching with the dash does not work for this version but that they refer to the same package on pypi.
 
-After 4+ hours debugging, I achieved ~20% success rate (2-3 test pages) before permanent lockup.
-```
-nixboot.kernelParams = [ "usbcore.autosuspend=-1" ];  # PRIMARY FIX
-boot.blacklistedKernelModules = [ "usblp" ];
-services.udev.extraRules = ''
-  ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="04e8", ATTRS{idProduct}=="3301", ATTR{power/control}="on"
-'';
-services.printing = {
-  enable = true;
-  drivers = with pkgs; [ splix samsung-unified-linux-driver ];
-  extraConf = ''MaxJobs 1'';
-  browsing = true;
-};
-```
-**Root Causes**
-
-USB autosuspend (FIXED): Default 2-second suspend caused USB resets → printer firmware errors
-
-usblp conflict (FIXED): Kernel module conflicted with CUPS libusb access
-
-Firmware bug (UNFIXABLE): After processing jobs, printer reports STATUS:BUSY indefinitely, requires physical power cycle
-
-**Evidence**
-
-CUPS reports "Job completed" but STATUS:BUSY persists
-Same issue reported in #459513 (Samsung SCX-3200)
-Samsung GDI printers designed for Windows, poor Linux SPL driver support
-Samsung ended printer support 2017, no firmware updates
-
-**Recommendation**
-
-Do not use Samsung GDI printers (ML-1660, ML-1640, SCX-3200) on Linux. Replace with IPP Everywhere printers (Brother HL-L2350DW, HP LaserJet Pro M15w).
-This is NOT a NixOS bug - it's hardware/firmware incompatibility affecting all Linux distributions.
-
-**Update**: Tried a similarly old Epson printer on that same system, instantly worked
+Nit: At this point just change it to `pname = "frida_tools";`, there is no typing to be saved and also no reason to so strongly tie the fetch pname to the actual package name.
