@@ -1,34 +1,55 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cryptpad: 2025.6.0 -> 2025.9.0
-Date: Tue, 11 Nov 2025 07:46:24 +0000
-Message-ID: <460298.rc2513172539@nixpkgs.nixlore.dev>
-In-Reply-To: <460298.rc2512678381@nixpkgs.nixlore.dev>
-References: <460298@nixpkgs.nixlore.dev> <460298.rc2512678381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.calmjs-parse: 1.3.3 -> 1.3.4
+Date: Tue, 11 Nov 2025 07:48:17 +0000
+Message-ID: <460396.c3515395590@nixpkgs.nixlore.dev>
+In-Reply-To: <460396@nixpkgs.nixlore.dev>
+References: <460396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460298#discussion_r2513172539
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460396#issuecomment-3515395590
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
-> @@ -127,10 +140,14 @@ buildNpmPackage {
->      owner = "cryptpad";
->      repo = "cryptpad";
->      tag = version;
-> -    hash = "sha256-R8Oonrnb1tqvl1zTkWv5Xv/f8bFtUljD6X/re72IvsU=";
-> +    hash = "sha256-8XScBhkJstV6TxI0eTFewwjznL5WepsvmTrKXYW6SEc=";
-> +    # case-insensitive file results in different hash on darwin, rename to avoid collision
+## `nixpkgs-review` result
 
-So the issue is indeed in the `funding.json` file. I guess it's not enough to rename it because the conflict happens the moment darwin unpacks the source, so a more solid solution is to delete all conflicting files from all platforms:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-    # case-insensitive file results in different hash on darwin, remove the
-    # conflicting files
-    postFetch = ''
-      find $out -iname "funding.json" -exec rm {} \;
-    '';
-```
+Command: `nixpkgs-review pr 460396`
+Commit: `66db77627fc2e24d0cc4607f0a83d205df882798`
 
-With this, cryptpad builds again on Darwin.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- healthchecks
+- mailman-web (mailmanPackages.web)
+- mailman-web.dist (mailmanPackages.web.dist)
+- mailmanPackages.hyperkitty
+- mailmanPackages.hyperkitty.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python312Packages.calmjs
+- python312Packages.calmjs-parse
+- python312Packages.calmjs-parse.dist
+- python312Packages.calmjs.dist
+- python312Packages.django-compressor
+- python312Packages.django-compressor.dist
+- python312Packages.django-libsass
+- python312Packages.django-libsass.dist
+- python313Packages.calmjs
+- python313Packages.calmjs-parse
+- python313Packages.calmjs-parse.dist
+- python313Packages.calmjs.dist
+- python313Packages.django-compressor
+- python313Packages.django-compressor.dist
+- python313Packages.django-libsass
+- python313Packages.django-libsass.dist
+- weblate
+- weblate.dist
+- weblate.static
