@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: Add services.nextcloud.settings.mail_* options
-Date: Tue, 11 Nov 2025 21:22:14 +0000
-Message-ID: <460529.r3450203703@nixpkgs.nixlore.dev>
-In-Reply-To: <460529@nixpkgs.nixlore.dev>
-References: <460529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ts_query_ls: 3.11.1 -> 3.12.0
+Date: Tue, 11 Nov 2025 21:22:39 +0000
+Message-ID: <460425.merged.1762896159@nixpkgs.nixlore.dev>
+In-Reply-To: <460425@nixpkgs.nixlore.dev>
+References: <460425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#pullrequestreview-3450203703
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460425
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks good.
-
-Explicitly blocking merge until #394136 is through.
+Merged into master as 4c8d12042589aa0fe5840629bef60c2dc2043964.
