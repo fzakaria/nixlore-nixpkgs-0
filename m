@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Enable ACL support for FPM
-Date: Tue, 11 Nov 2025 21:30:08 +0000
-Message-ID: <460235.r3450228441@nixpkgs.nixlore.dev>
-In-Reply-To: <460235@nixpkgs.nixlore.dev>
-References: <460235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyreadstat: 1.3.1 -> 1.3.2
+Date: Tue, 11 Nov 2025 21:31:09 +0000
+Message-ID: <460381.merged.1762896669@nixpkgs.nixlore.dev>
+In-Reply-To: <460381@nixpkgs.nixlore.dev>
+References: <460381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460235#pullrequestreview-3450228441
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460381
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as bffbd623bec99e0b7d95b27b230e6f5be20de536.
