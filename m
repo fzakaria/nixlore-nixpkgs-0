@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro-core-info: 1.21.1 -> 1.22.0
-Date: Wed, 12 Nov 2025 06:12:54 +0000
-Message-ID: <460857.patch.5e233f63468f@nixpkgs.nixlore.dev>
-In-Reply-To: <460857@nixpkgs.nixlore.dev>
-References: <460857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.telescope-nvim: fix rockspec
+Date: Wed, 12 Nov 2025 06:14:11 +0000
+Message-ID: <460806.c3520218411@nixpkgs.nixlore.dev>
+In-Reply-To: <460806@nixpkgs.nixlore.dev>
+References: <460806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460857/commits/5e233f63468fed0d3c2d84c101dc08d72a9ce321
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460806#issuecomment-3520218411
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretro-core-info/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @mrcjkb @teto how do we get their rockspec changes published to luarocks.org ? 
 
-diff --git a/pkgs/by-name/li/libretro-core-info/package.nix b/pkgs/by-name/li/libretro-core-info/package.nix
-index 3f46c7482e06..9b356faee77f 100644
---- a/pkgs/by-name/li/libretro-core-info/package.nix
-+++ b/pkgs/by-name/li/libretro-core-info/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "libretro-core-info";
--  version = "1.21.1";
-+  version = "1.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-core-info";
-     rev = "v${version}";
--    hash = "sha256-k3fVXTDOLOItRq1AC+CU9cCiBH4+T5LAG6NBo3JV2Ys=";
-+    hash = "sha256-LfuBTSGESs0a8UpedQQo8rygk4jSETH2J7BZLua1hvc=";
-   };
- 
-   makeFlags = [
+It looks like clason took over maintainership of the project and I think he may be a bit hostile towards the idea of publishing plugins to luarocks. [At least doesn't seem to want to maintain the rockspec going forward](https://github.com/nvim-telescope/telescope.nvim/pull/3559#issuecomment-3496101263). @teto what are your thoughts on this? Iirc, he gave you ownership of the luarocks related stuff in nvim-lspconfig?
+
+If they're starting to publish releases again, maybe it's better to use the release rockspec now. But they may also drop the release workflow at some point 😔
+
+Let's await a response to my questions in https://github.com/nvim-telescope/telescope.nvim/pull/3569.
