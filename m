@@ -1,15 +1,29 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii: 6.4.4 -> 6.4.6
-Date: Wed, 12 Nov 2025 08:34:31 +0000
-Message-ID: <460643.c3520661683@nixpkgs.nixlore.dev>
-In-Reply-To: <460643@nixpkgs.nixlore.dev>
-References: <460643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spec-kit: init at 0.0.86
+Date: Wed, 12 Nov 2025 08:36:44 +0000
+Message-ID: <460846.rc2517393950@nixpkgs.nixlore.dev>
+In-Reply-To: <460846.patch.c36a304f5981@nixpkgs.nixlore.dev>
+References: <460846@nixpkgs.nixlore.dev> <460846.patch.c36a304f5981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460643#issuecomment-3520661683
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460846#discussion_r2517393950
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/sp/spec-kit/package.nix b/pkgs/by-name/sp/spec-kit/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  pyproject = true;
+> +
+> +  nativeBuildInputs = with python3.pkgs; [
+> +    hatchling
+> +  ];
+> +
+> +  propagatedBuildInputs =
+
+```suggestion
+  dependencies =
+```
