@@ -1,27 +1,31 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] or-tools: 9.12 -> 9.14
-Date: Wed, 12 Nov 2025 13:24:46 +0000
-Message-ID: <458786.rc2518300858@nixpkgs.nixlore.dev>
-In-Reply-To: <458786.patch.ca31461fe1e2@nixpkgs.nixlore.dev>
-References: <458786@nixpkgs.nixlore.dev> <458786.patch.ca31461fe1e2@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 13:32:01 +0000
+Message-ID: <458786.rc2518328406@nixpkgs.nixlore.dev>
+In-Reply-To: <458786.patch.08ce3cc37760@nixpkgs.nixlore.dev>
+References: <458786@nixpkgs.nixlore.dev> <458786.patch.08ce3cc37760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458786#discussion_r2518300858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458786#discussion_r2518328406
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
-> @@ -30,21 +32,76 @@ let
+> diff --git a/pkgs/by-name/or/or-tools/pybind11-2.13.6.nix b/pkgs/by-name/or/or-tools/pybind11-2.13.6.nix
+> @@ -0,0 +1,131 @@
 > [...]
-> -  protobuf = protobuf_29.override { inherit abseil-cpp; };
-> -  python-protobuf = python3.pkgs.protobuf5.override { inherit protobuf; };
-> -  pybind11-protobuf = python3.pkgs.pybind11-protobuf.override { protobuf_29 = protobuf; };
-> +  abseil-cpp' = abseil-cpp_202505;
-> +  protobuf' = protobuf_31.override { abseil-cpp = abseil-cpp'; };
-> +  python-protobuf' = python3.pkgs.protobuf5.override { protobuf = protobuf'; };
+> +  };
 > +
-> +  pybind11' = callPackage ./pybind11-2.13.6.nix {
+> +  # https://github.com/google/or-tools/commit/7f29b27840436e19b6530d5c7f23eeadd819bd3e
+> +  patches = [ ./pybind11.patch ];
+> +
+> +  build-system = [
+> +    cmake
+> +    ninja
 
-`python3Packages.callPackage` without the `inherit`s?
+Judging by which `callPackage` is used, these must be <del>`pkgs.{cmake,meson}`, so `nativeBuildInputs`</del>
+
+EDIT: Ach no, they're `inherit`ed as well...
+
+https://old.reddit.com/r/subway/comments/11jfzp8/holes_for_trash_and_recycling_go_into_the_same/
