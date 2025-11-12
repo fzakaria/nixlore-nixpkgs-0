@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 3.5.3 -> 3.5.5
-Date: Wed, 12 Nov 2025 18:07:40 +0000
-Message-ID: <460736.merged.1762970860@nixpkgs.nixlore.dev>
-In-Reply-To: <460736@nixpkgs.nixlore.dev>
-References: <460736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook: 25.10.23 -> 25.11.11
+Date: Wed, 12 Nov 2025 18:08:20 +0000
+Message-ID: <460817.merged.1762970900@nixpkgs.nixlore.dev>
+In-Reply-To: <460817@nixpkgs.nixlore.dev>
+References: <460817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460817
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74693fa4cb56a83c349e33b8fd07922ec842bfc8.
+Merged into master as 37841b75fb47d1555ee2c76ddc762f7745aa8365.
