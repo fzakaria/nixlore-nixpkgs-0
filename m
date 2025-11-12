@@ -1,15 +1,19 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] upsun: 5.2.0 -> 5.3.0
-Date: Wed, 12 Nov 2025 10:09:54 +0000
-Message-ID: <460889.c3521127306@nixpkgs.nixlore.dev>
-In-Reply-To: <460889@nixpkgs.nixlore.dev>
-References: <460889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.home-assistant-chip-wheels: clean up dependencies
+Date: Wed, 12 Nov 2025 10:12:52 +0000
+Message-ID: <460865.r3452655067@nixpkgs.nixlore.dev>
+In-Reply-To: <460865@nixpkgs.nixlore.dev>
+References: <460865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460889#issuecomment-3521127306
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460865#pullrequestreview-3452655067
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Nice!
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
