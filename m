@@ -1,109 +1,31 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tzpfms: init at 0.4.1
-Date: Wed, 12 Nov 2025 04:40:10 +0000
-Message-ID: <460848.patch.a38994a0b1f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tzpfms: fix aarch64 and cross build
+Date: Wed, 12 Nov 2025 04:40:11 +0000
+Message-ID: <460848.patch.65edf55b3bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <460848@nixpkgs.nixlore.dev>
 References: <460848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460848/commits/a38994a0b1f70cd2f507ccab1a45de1f3161e11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460848/commits/65edf55b3bb5e5a3828f0e3f092d588cde12d816
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tz/tzpfms/package.nix | 84 ++++++++++++++++++++++++++++++
- 1 file changed, 84 insertions(+)
- create mode 100644 pkgs/by-name/tz/tzpfms/package.nix
+ pkgs/by-name/tz/tzpfms/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/tz/tzpfms/package.nix b/pkgs/by-name/tz/tzpfms/package.nix
-new file mode 100644
-index 000000000000..ca7d55d612bb
---- /dev/null
+index ca7d55d612bb..43461f674b3a 100644
+--- a/pkgs/by-name/tz/tzpfms/package.nix
 +++ b/pkgs/by-name/tz/tzpfms/package.nix
-@@ -0,0 +1,84 @@
-+{
-+  lib,
-+  fetchFromSourcehut,
-+  libtirpc,
-+  libuuid,
-+  mandoc,
-+  nix-update-script,
-+  openssl,
-+  pkgconf,
-+  shellcheck,
-+  stdenv,
-+  tpm2-tss,
-+  trousers,
-+  zfs,
-+  zlib,
-+}:
-+
-+stdenv.mkDerivation (finalPackage: {
-+  pname = "tzpfms";
-+  version = "0.4.1";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~nabijaczleweli";
-+    repo = "tzpfms";
-+    rev = "v${finalPackage.version}";
-+    hash = "sha256-DHmJpfURyFPeOWxIkfwn4f0n2WeDYErevC1gY2oM3Vg=";
-+  };
-+
-+  env = {
-+    TZPFMS_VERSION = ''"${finalPackage.version}"'';
-+    TZPFMS_DATE = "January 1, 1980";
-+  };
-+
-+  nativeBuildInputs = [
-+    mandoc
-+    pkgconf
-+    shellcheck
-+  ];
-+
-+  buildInputs = [
-+    libtirpc
-+    libuuid
-+    openssl
-+    tpm2-tss
-+    trousers
-+    zfs
-+    zlib
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail "-flto=full" "" \
-+      --replace-fail "-flto" "" \
-+      --replace-fail "out/" "$out/" \
-+      --replace-fail "ln -f" "ln -sf"
-+  '';
-+
-+  dontInstall = true;
-+
-+  preFixup = ''
-+    rm -rf $out/{build,systemd,initramfs-tools,dracut}
-+    mkdir -p $out/bin
-+    mv -v $out/zfs-* $out/bin
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://git.sr.ht/~nabijaczleweli/tzpfms";
-+    description = "TPM-based encryption keys for ZFS datasets.";
-+    longDescription = ''
-+      Essentially BitLocker, but for ZFS – a random raw key is generated
-+      and sealed to the TPM (both 2 and 1.x supported) with an additional
-+      optional password in front of it, tying the dataset to the platform
-+      and an additional optional secret (or to the possession of the back-up).
-+    '';
-+    maintainers = with lib.maintainers; [ numinit ];
-+    license = with lib.licenses; [
-+      mit
-+      bsd0
-+    ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalPackage: {
+       --replace-fail "-flto" "" \
+       --replace-fail "out/" "$out/" \
+       --replace-fail "ln -f" "ln -sf"
++    substituteInPlace src/bin/zfs-tpm-list.cpp \
++      --replace-fail "none     = -1," "none     = (char)-1,"
+   '';
+ 
+   dontInstall = true;
