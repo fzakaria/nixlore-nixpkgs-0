@@ -1,31 +1,15 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fverb: mark broken on darwin-aarch64
-Date: Wed, 12 Nov 2025 13:33:10 +0000
-Message-ID: <460925.patch.d2e6934be6cb@nixpkgs.nixlore.dev>
-In-Reply-To: <460925@nixpkgs.nixlore.dev>
-References: <460925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.11.0 -> 2.12.0
+Date: Wed, 12 Nov 2025 13:33:33 +0000
+Message-ID: <460836.merged.1762954413@nixpkgs.nixlore.dev>
+In-Reply-To: <460836@nixpkgs.nixlore.dev>
+References: <460836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460925/commits/d2e6934be6cb11347b51e525e86c76a5dfdf1e69
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460836
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fv/fverb/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/fv/fverb/package.nix b/pkgs/by-name/fv/fverb/package.nix
-index 01a2151a5846..101c171b07d9 100644
---- a/pkgs/by-name/fv/fverb/package.nix
-+++ b/pkgs/by-name/fv/fverb/package.nix
-@@ -32,5 +32,8 @@ stdenv.mkDerivation {
-     license = licenses.bsd2;
-     maintainers = [ maintainers.magnetophon ];
-     platforms = platforms.unix;
-+    # clang++: error: unsupported option '-mfpu=' for target 'arm64-apple-darwin'
-+    # clang++: error: unsupported option '-mfloat-abi=' for target 'arm64-apple-darwin'
-+    broken = stdenv.isDarwin && stdenv.isAarch64;
-   };
- }
+Merged into master as 1197b29658046522736d0e123724d949afb26fcf.
