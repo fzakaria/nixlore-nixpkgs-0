@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2025-09-25 -> 0-unstable-2025-11-06
-Date: Wed, 12 Nov 2025 17:59:47 +0000
-Message-ID: <460974.merged.1762970387@nixpkgs.nixlore.dev>
-In-Reply-To: <460974@nixpkgs.nixlore.dev>
-References: <460974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nim: remove nim1 EOL
+Date: Wed, 12 Nov 2025 18:01:15 +0000
+Message-ID: <460946.c3523212117@nixpkgs.nixlore.dev>
+In-Reply-To: <460946@nixpkgs.nixlore.dev>
+References: <460946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460974
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460946#issuecomment-3523212117
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8628dbeb99f9c736362fe0b0b8eed18ced25169c.
+We can drop the 2d4c4d07e1017324086e85cfe1e041d407f5b714 commit since the other PR was merged. Otherwise this seems fine.
