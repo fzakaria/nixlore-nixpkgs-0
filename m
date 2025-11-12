@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ssdpy: mark as broken on Darwin
-Date: Wed, 12 Nov 2025 21:03:14 +0000
-Message-ID: <459314.merged.1762981394@nixpkgs.nixlore.dev>
-In-Reply-To: <459314@nixpkgs.nixlore.dev>
-References: <459314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smlnj: 110.99.8 -> 110.99.9
+Date: Wed, 12 Nov 2025 22:50:39 +0000
+Message-ID: <459348.c3524226265@nixpkgs.nixlore.dev>
+In-Reply-To: <459348@nixpkgs.nixlore.dev>
+References: <459348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459314
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459348#issuecomment-3524226265
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66f909fa06f77f8b293539224c5883e795df7ec2.
+I'll have time to review the PR this weekend
