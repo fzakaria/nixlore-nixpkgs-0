@@ -1,63 +1,57 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zzz: init at 0.2.0
-Date: Wed, 12 Nov 2025 02:04:24 +0000
-Message-ID: <460833.patch.26e836795048@nixpkgs.nixlore.dev>
-In-Reply-To: <460833@nixpkgs.nixlore.dev>
-References: <460833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-appservice-slack: drop
+Date: Wed, 12 Nov 2025 02:10:16 +0000
+Message-ID: <460834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460833/commits/26e8367950484dda0537b1855b5acbf2b600b7b6
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460834
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zz/zzz/package.nix | 38 +++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/zz/zzz/package.nix
+The package still relies on classic Slack apps, which have been deprecated, as well as mkYarnPackage in nixpkgs, which is deprecated. I'd consider it abandoned at this point.
 
-diff --git a/pkgs/by-name/zz/zzz/package.nix b/pkgs/by-name/zz/zzz/package.nix
-new file mode 100644
-index 000000000000..38b7ce7b1391
---- /dev/null
-+++ b/pkgs/by-name/zz/zzz/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  asciidoctor,
-+  fetchFromGitHub,
-+  lib,
-+  stdenv,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "zzz";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jirutka";
-+    repo = "zzz";
-+    tag = "v${version}";
-+    hash = "sha256-gm/fzhgGM2kns051PKY223uesctvMj9LmLc4btUsTt8=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace zzz.c --replace-fail \
-+      'setenv("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", 1);' 'setenv("PATH", "/run/wrappers/bin:/run/current-system/sw/bin", 1);'
-+  '';
-+
-+  nativeBuildInputs = [ asciidoctor ];
-+
-+  makeFlags = [
-+    "prefix=$(out)"
-+    "sysconfdir=$(out)/etc"
-+  ];
-+
-+  meta = {
-+    description = "Simple program to suspend or hibernate your computer";
-+    mainProgram = "zzz";
-+    homepage = "https://github.com/jirutka/zzz";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aanderse ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Supercedes #400952 and is also technically part of #324246
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460834
+base-commit: bed5f17b120e501767e020102dadf4eededcf013
