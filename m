@@ -1,15 +1,16 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.15.0 -> 2.16.0
-Date: Wed, 12 Nov 2025 19:58:46 +0000
-Message-ID: <459719.merged.1762977526@nixpkgs.nixlore.dev>
-In-Reply-To: <459719@nixpkgs.nixlore.dev>
-References: <459719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.4.2 -> 26.4.4
+Date: Wed, 12 Nov 2025 20:49:38 +0000
+Message-ID: <459561.c3523870956@nixpkgs.nixlore.dev>
+In-Reply-To: <459561@nixpkgs.nixlore.dev>
+References: <459561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459719
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459561#issuecomment-3523870956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a7f97211329ba999734d6b9e81fddd190fbda82.
+Successfully created backport PR for `release-25.05`:
+- #461040
