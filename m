@@ -1,24 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/image/repart.nix: mounting partitions on boot times out
-Date: Wed, 12 Nov 2025 18:09:15 +0000
-Message-ID: <460963.c3523261174@nixpkgs.nixlore.dev>
-In-Reply-To: <460963@nixpkgs.nixlore.dev>
-References: <460963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/70] staging-nixos merge for 2025-11-12
+Date: Wed, 12 Nov 2025 18:09:33 +0000
+Message-ID: <460995.c3523263087@nixpkgs.nixlore.dev>
+In-Reply-To: <460995@nixpkgs.nixlore.dev>
+References: <460995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460963#issuecomment-3523261174
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460995#issuecomment-3523263087
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you just need to inlcude the necessary kernel modules to boot off of a USB stick:
-
-```nix
-boot.initrd.availableKernelModules = [
-    "xhci_pci"
-    "usb_storage"
-];
-```
-
-If not, please provide some logs for further debugging.
+/cc @k900 who has been running the staging-nixos merges so far.
