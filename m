@@ -1,77 +1,54 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.pycrdt-websocket: 0.15.5 -> 0.16.0
-Date: Wed, 12 Nov 2025 18:40:17 +0000
-Message-ID: <461008.patch.b622edd6c439@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.jupyter-collaboration: 4.1.0 -> 4.1.2
+Date: Wed, 12 Nov 2025 18:40:18 +0000
+Message-ID: <461008.patch.62dcb1b7aac8@nixpkgs.nixlore.dev>
 In-Reply-To: <461008@nixpkgs.nixlore.dev>
 References: <461008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461008/commits/b622edd6c439857fb62a521d845f750a47f69f0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461008/commits/62dcb1b7aac8727af2548b6819cc917ab7bd9a53
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/y-crdt/pycrdt-websocket/releases/tag/0.16.0
-diff: https://github.com/y-crdt/pycrdt-websocket/compare/v0.15.5...0.16.0
----
- .../python-modules/pycrdt-websocket/default.nix    | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Diff: https://github.com/jupyterlab/jupyter-collaboration/compare/v4.1.0...v4.1.2
 
-diff --git a/pkgs/development/python-modules/pycrdt-websocket/default.nix b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-index 7a3a2362de00..fd6b9d80a1be 100644
---- a/pkgs/development/python-modules/pycrdt-websocket/default.nix
-+++ b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-@@ -9,6 +9,7 @@
-   # dependencies
-   anyio,
-   pycrdt,
-+  pycrdt-store,
-   sqlite-anyio,
- 
-   # optional-dependencies
-@@ -26,14 +27,14 @@
+Changelog: https://github.com/jupyterlab/jupyter_collaboration/blob/v4.1.2/CHANGELOG.md
+---
+ .../python-modules/jupyter-collaboration/default.nix     | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
+index 94f9f453ba77..80f40ec97074 100644
+--- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
++++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
+@@ -23,14 +23,14 @@
  
  buildPythonPackage rec {
-   pname = "pycrdt-websocket";
--  version = "0.15.5";
-+  version = "0.16.0";
+   pname = "jupyter-collaboration";
+-  version = "4.1.0";
++  version = "4.1.2";
    pyproject = true;
  
    src = fetchFromGitHub {
--    owner = "jupyter-server";
-+    owner = "y-crdt";
-     repo = "pycrdt-websocket";
--    tag = "v${version}";
--    hash = "sha256-piNd85X5YsTAOC9frYQRDyb/DPfzZicIPJ+bEVzgOsU=";
-+    tag = version;
-+    hash = "sha256-Qux8IxJR1nGbdpGz7RZBKJjYN0qfwfEpd2UDlduOna0=";
+     owner = "jupyterlab";
+     repo = "jupyter-collaboration";
+     tag = "v${version}";
+-    hash = "sha256-PnfUWtOXdXYG5qfzAW5kATSQr2sWKDBNiINA8/G4ZX4=";
++    hash = "sha256-/NFx76jqByPhzFKYFIcVctJv9+WQeuoUQaqNt+tUs8o=";
    };
  
-   build-system = [ hatchling ];
-@@ -41,6 +42,7 @@ buildPythonPackage rec {
-   dependencies = [
-     anyio
-     pycrdt
-+    pycrdt-store
-     sqlite-anyio
-   ];
+   sourceRoot = "${src.name}/projects/jupyter-collaboration";
+@@ -64,6 +64,11 @@ buildPythonPackage rec {
+     appendToVar enabledTestPaths "$src/tests"
+   '';
  
-@@ -48,7 +50,7 @@ buildPythonPackage rec {
-     django = [ channels ];
-   };
++  disabledTests = [
++    # Failed: Timeout (>300.0s) from pytest-timeout
++    "test_document_ttl_from_settings"
++  ];
++
+   __darwinAllowLocalNetworking = true;
  
--  pythonImportsCheck = [ "pycrdt_websocket" ];
-+  pythonImportsCheck = [ "pycrdt.websocket" ];
- 
-   nativeCheckInputs = [
-     httpx-ws
-@@ -77,7 +79,7 @@ buildPythonPackage rec {
    meta = {
-     description = "WebSocket Connector for pycrdt";
-     homepage = "https://github.com/jupyter-server/pycrdt-websocket";
--    changelog = "https://github.com/jupyter-server/pycrdt-websocket/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/jupyter-server/pycrdt-websocket/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     teams = [ lib.teams.jupyter ];
-   };
