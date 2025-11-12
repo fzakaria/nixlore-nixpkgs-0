@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hacking: 7.0.0 -> 8.0.0
-Date: Wed, 12 Nov 2025 17:22:29 +0000
-Message-ID: <460859.rc2519173981@nixpkgs.nixlore.dev>
-In-Reply-To: <460859.patch.fe659a050199@nixpkgs.nixlore.dev>
-References: <460859@nixpkgs.nixlore.dev> <460859.patch.fe659a050199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jetbrains: 2025.2.2 -> 2025.3
+Date: Wed, 12 Nov 2025 17:23:33 +0000
+Message-ID: <460906.c3523059107@nixpkgs.nixlore.dev>
+In-Reply-To: <460906@nixpkgs.nixlore.dev>
+References: <460906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460859#discussion_r2519173981
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460906#issuecomment-3523059107
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hacking/default.nix b/pkgs/development/python-modules/hacking/default.nix
-> @@ -13,14 +13,14 @@
->  
->  buildPythonPackage rec {
->    pname = "hacking";
-> -  version = "7.0.0";
-> +  version = "8.0.0";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8";
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460906`
+Commit: `ce1667b698c37d870057b7a1079abfd366fa4f7d`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- jetbrains.clion
+- jetbrains.dataspell
+- jetbrains.rider
+- jetbrains.rust-rover
