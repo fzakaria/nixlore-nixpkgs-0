@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: replace `systemd` with `systemdLibs`
-Date: Tue, 11 Nov 2025 23:09:26 +0000
-Message-ID: <441286.merged.1762902566@nixpkgs.nixlore.dev>
-In-Reply-To: <441286@nixpkgs.nixlore.dev>
-References: <441286@nixpkgs.nixlore.dev>
+Subject: Re: bluebubbles: pulling non-free dependencies without warning
+Date: Wed, 12 Nov 2025 14:39:40 +0000
+Message-ID: <441250.closed.1762958380@nixpkgs.nixlore.dev>
+In-Reply-To: <441250@nixpkgs.nixlore.dev>
+References: <441250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441286
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441250
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5072a442c35e9a791ecb502a7fa62c71d195f42c.
+Closed.
