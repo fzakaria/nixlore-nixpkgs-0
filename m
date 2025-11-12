@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MarinPostma" <MarinPostma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitoxide: set meta.mainProgram = "gix"
-Date: Wed, 12 Nov 2025 09:19:38 +0000
-Message-ID: <460419.rc2517537515@nixpkgs.nixlore.dev>
-In-Reply-To: <460419.rc2511952047@nixpkgs.nixlore.dev>
-References: <460419@nixpkgs.nixlore.dev> <460419.rc2511952047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: reduce src tarball size
+Date: Wed, 12 Nov 2025 09:29:02 +0000
+Message-ID: <460072.c3520958293@nixpkgs.nixlore.dev>
+In-Reply-To: <460072@nixpkgs.nixlore.dev>
+References: <460072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460419#discussion_r2517537515
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460072#issuecomment-3520958293
+X-GitHub-Login: MarinPostma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-> @@ -61,5 +61,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        asl20
->      ];
->      maintainers = with lib.maintainers; [ syberant ];
-> +    # NB: `ein` is also provided by this package, but `nix run
-> +    # nixpkgs#gitoxide` doesn't work at all without this set.
-> +    mainProgram = "gix";
-
-Thank you, setting this as `resolved` then.
+my bad, started tracking master instead of unstable and it works now. Thanks!
