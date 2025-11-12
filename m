@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: Shuffle definitions and deprecate system.extraSystemBuilderCmds
-Date: Wed, 12 Nov 2025 20:01:41 +0000
-Message-ID: <460976.closed.1762977701@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 20:01:43 +0000
+Message-ID: <460976.reopened.1762977703@nixpkgs.nixlore.dev>
 In-Reply-To: <460976@nixpkgs.nixlore.dev>
 References: <460976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
