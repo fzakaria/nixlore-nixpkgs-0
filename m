@@ -1,19 +1,62 @@
-From: "ornicar" <ornicar@users.noreply.github.com>
+From: "techie2000" <techie2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: 2.11.0 -> 2.12.0
-Date: Wed, 12 Nov 2025 10:15:54 +0000
-Message-ID: <460836.c3521152455@nixpkgs.nixlore.dev>
-In-Reply-To: <460836@nixpkgs.nixlore.dev>
-References: <460836@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_adguardhome_0.107.65_=E2=86=92_0.107.69?=
+Date: Wed, 12 Nov 2025 10:16:03 +0000
+Message-ID: <460891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460836#issuecomment-3521152455
-X-GitHub-Login: ornicar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460891
+X-GitHub-Login: techie2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```sh
-/nix/store/ckg22d81a76yl92kpgz04br75ima4h7y-fishnet-2.12.0/bin/fishnet --version
-fishnet 2.12.0
-```
-works for me :+1:
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Package name
+
+adguardhome
+
+### Upstream version
+
+0.107.69
+
+### Nixpkgs version
+
+0.107.65
+
+### Changelog
+
+https://github.com/adguardteam/adguardhome/releases
+
+### Additional context
+
+- Go version has been updated to prevent the possibility of exploiting the Go vulnerabilities.
+- Node.js 24 is now used to build the frontend.
+- Added HaGeZi's DNS Rebind Protection filter for protecting against DNS rebinding attacks.
+
+### Notify maintainers
+
+@numkem @iagocq @rhoriguchi @Golbinex
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460891
