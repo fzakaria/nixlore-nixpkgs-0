@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python313Packages.iamdata: 0.1.202512181 -> 0.1.202512191
-Date: Wed, 12 Nov 2025 21:26:18 +0000
-Message-ID: <461049.patch.3fc4399071d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python313Packages.msgraph-sdk: 1.50.0 -> 1.51.0
+Date: Wed, 12 Nov 2025 21:26:19 +0000
+Message-ID: <461049.patch.d293e0d04bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <461049@nixpkgs.nixlore.dev>
 References: <461049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461049/commits/3fc4399071d25d1327889fc07e3bc7fef2b15d12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461049/commits/d293e0d04bf4e6c03649d518c6cd49db1d29d3bb
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512181...v0.1.202512191
+Diff: https://github.com/microsoftgraph/msgraph-sdk-python/compare/v1.50.0...v1.51.0
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512191
+Changelog: https://github.com/microsoftgraph/msgraph-sdk-python/blob/v1.51.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 7c7684cd07d1..fc0f452219d5 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
+index 26d06c8fc579..366580a3211e 100644
+--- a/pkgs/development/python-modules/msgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "iamdata";
--  version = "0.1.202512181";
-+  version = "0.1.202512191";
+   pname = "msgraph-sdk";
+-  version = "1.50.0";
++  version = "1.51.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
+     owner = "microsoftgraph";
+     repo = "msgraph-sdk-python";
      tag = "v${version}";
--    hash = "sha256-DcDoFNfPZoZnBilBhfdoV0SnmLDyL0gmF+3joWLoZFI=";
-+    hash = "sha256-HW6xdGLAVuziYwR5NWkjfc4S0LPJ5wjIhnnUtvrrtwk=";
+-    hash = "sha256-pSyqU8sUIK+axSu5JoI/ARkhiDxTahpqgcMqLhBvmpw=";
++    hash = "sha256-ZpzbDQ+HF49WJdXeyKcUs6wgmy0/YLNFH21wQ9bE0/o=";
    };
  
-   __darwinAllowLocalNetworking = true;
+   build-system = [ flit-core ];
