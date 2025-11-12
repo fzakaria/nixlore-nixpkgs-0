@@ -1,15 +1,27 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spirit: 0.9.2 -> 0.10.0
-Date: Wed, 12 Nov 2025 13:35:30 +0000
-Message-ID: <460562.c3521979778@nixpkgs.nixlore.dev>
-In-Reply-To: <460562@nixpkgs.nixlore.dev>
-References: <460562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] team/nim: init
+Date: Wed, 12 Nov 2025 13:37:48 +0000
+Message-ID: <460881.rc2518349069@nixpkgs.nixlore.dev>
+In-Reply-To: <460881.rc2518265557@nixpkgs.nixlore.dev>
+References: <460881@nixpkgs.nixlore.dev> <460881.rc2518265557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460562#issuecomment-3521979778
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460881#discussion_r2518349069
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -706,6 +706,16 @@ with lib.maintainers;
+> [...]
+>  
+> +  nim = {
+> +    members = [
+> +      eveeifyeve
+> +      daylinmorgan
+> +    ];
+> +    scope = "Maintains the nim lanaugage and build tooling.";
+> +    shortName = "nim-lang";
+
+All 3 of us are added in now.
