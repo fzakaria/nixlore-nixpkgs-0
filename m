@@ -1,31 +1,19 @@
-From: "Morgan Jones" <me@numin.it>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tzpfms: fix aarch64 and cross build
-Date: Wed, 12 Nov 2025 04:40:11 +0000
-Message-ID: <460848.patch.65edf55b3bb5@nixpkgs.nixlore.dev>
-In-Reply-To: <460848@nixpkgs.nixlore.dev>
-References: <460848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nebula: enable reloadable configuration
+Date: Wed, 12 Nov 2025 04:45:42 +0000
+Message-ID: <460779.r3451359772@nixpkgs.nixlore.dev>
+In-Reply-To: <460779@nixpkgs.nixlore.dev>
+References: <460779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460848/commits/65edf55b3bb5e5a3828f0e3f092d588cde12d816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460779#pullrequestreview-3451359772
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tz/tzpfms/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/tz/tzpfms/package.nix b/pkgs/by-name/tz/tzpfms/package.nix
-index ca7d55d612bb..43461f674b3a 100644
---- a/pkgs/by-name/tz/tzpfms/package.nix
-+++ b/pkgs/by-name/tz/tzpfms/package.nix
-@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalPackage: {
-       --replace-fail "-flto" "" \
-       --replace-fail "out/" "$out/" \
-       --replace-fail "ln -f" "ln -sf"
-+    substituteInPlace src/bin/zfs-tpm-list.cpp \
-+      --replace-fail "none     = -1," "none     = (char)-1,"
-   '';
- 
-   dontInstall = true;
+Thanks, looks good! (and tests pass)
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
