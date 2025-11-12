@@ -1,71 +1,140 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.makeOverridable: preserve constructor override and metadata attributes
-Date: Wed, 12 Nov 2025 20:03:47 +0000
-Message-ID: <461032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.makeOverrdable: preserve constructor override and metadata attributes
+Date: Wed, 12 Nov 2025 20:03:48 +0000
+Message-ID: <461032.patch.21021adbe937@nixpkgs.nixlore.dev>
+In-Reply-To: <461032@nixpkgs.nixlore.dev>
+References: <461032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461032/commits/21021adbe9371a5e5025a5d9c24b3a0802783e61
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-The local `lib.makeOverridable` for fetchers (added by PR #158968) drops the metadata attributes `lib.extendMkDerivation`attaches to the fetchers.
-
-This PR fixes `lib.makeOverridable` to preserve the additional attributes. when the function to decorate is a callable attribute set.
-
-### Background
-
-During the pre-`finalAttrs` era, PR #158968 uses `lib.makeOverridable` to add a custom overrider `override` to the result FOD of several fetchers in order to workaround the limitation of `<pkg>.overrideAttrs`.
-
-However, `lib.makeOverride` was initially designed to be used by `callPackage` and provide the typical `<pkg>.override` interface, which doesn't take into account functions that has already been called with `callPackage` or callable attribute set containing extra attribuets (e.g., the ones defined with `lib.extendMkDerivation`).
-
-Considering that those custom overriders will  stay in Nixpkgs for quite some time, `lib.makeOverridable` should be able to handle those edge cases.
-
-### Quick validation
-
-* Evaluate `pkgs.fetchgit`. After this change, the `lib.extendMkDerivation`-provided metadata attributes (`constructDrv`, `excludeDrvArgNames`, `extendDrvArgs`, `transformDrv`) will show up.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ lib/customisation.nix | 19 ++++++++++-
+ lib/tests/misc.nix    | 79 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 97 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461032
-base-commit: c438b2cb3de520bb6c9c03e67294f9a5f6551fdb
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index 6159ce8ea27a..63bea15755aa 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -156,8 +156,25 @@ rec {
+     let
+       # Creates a functor with the same arguments as f
+       mirrorArgs = mirrorFunctionArgs f;
++      # Recover overrider and additional attributes for f
++      # When f is a callable attribute set,
++      # it may contain its own `f.override` and additional attributes.
++      # This helper function recovers those attributes and decorate the overrider.
++      recoverMetadata =
++        if isAttrs f then
++          fDecorated:
++          # Preserve additional attributes for f
++          f
++          // fDecorated
++          # Decorate f.override if presented
++          // lib.optionalAttrs (f ? override) {
++            override = fdrv: makeOverridable (f.override fdrv);
++          }
++        else
++          id;
++      decorate = f': recoverMetadata (mirrorArgs f');
+     in
+-    mirrorArgs (
++    decorate (
+       origArgs:
+       let
+         result = f origArgs;
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index e4f2222b7685..4bf2a215129a 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -202,6 +202,85 @@ runTests {
+     };
+   };
+ 
++  testOverridePreserveFunctionMetadata =
++    let
++      toCallableAttrs = f: setFunctionArgs f (functionArgs f);
++      constructDefinition =
++        {
++          a ? 3,
++        }:
++        toCallableAttrs (
++          {
++            b ? 5,
++          }:
++          {
++            inherit a b;
++          }
++        )
++        // {
++          inherit a;
++          c = 7;
++        };
++      construct0 = makeOverridable constructDefinition { };
++      construct1 = makeOverridable construct0;
++      construct0p = construct0.override { a = 11; };
++      construct1p = construct1.override { a = 11; };
++    in
++    {
++      expr = {
++        construct-metadata = {
++          inherit (construct1) a c;
++        };
++        construct-overridden-metadata = {
++          v = construct0p.a;
++          inherit (construct1p) a c;
++        };
++        construct-overridden-result-overrider = {
++          result-overriders-exist = mapAttrs (_: f: (f { }) ? override) {
++            inherit construct1 construct1p;
++          };
++          result-overrider-functionality = {
++            overridden = {
++              inherit ((construct1p { }).override { b = 13; }) a b;
++            };
++            direct = {
++              inherit (construct1p { b = 13; }) a b;
++            };
++            v = {
++              inherit (construct0p { b = 13; }) a b;
++            };
++          };
++        };
++      };
++      expected = {
++        construct-metadata = {
++          inherit (construct0) a c;
++        };
++        construct-overridden-metadata = {
++          v = 11;
++          inherit (construct0p) a c;
++        };
++        construct-overridden-result-overrider = {
++          result-overriders-exist = {
++            construct1 = true;
++            construct1p = true;
++          };
++          result-overrider-functionality = {
++            overridden = {
++              inherit (construct0p { b = 13; }) a b;
++            };
++            direct = {
++              inherit (construct0p { b = 13; }) a b;
++            };
++            v = {
++              a = 11;
++              b = 13;
++            };
++          };
++        };
++      };
++    };
++
+   testCallPackageWithOverridePreservesArguments =
+     let
+       f =
