@@ -1,27 +1,48 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zzz: init at 0.2.0
-Date: Wed, 12 Nov 2025 12:11:04 +0000
-Message-ID: <460833.rc2518063749@nixpkgs.nixlore.dev>
-In-Reply-To: <460833.rc2517457555@nixpkgs.nixlore.dev>
-References: <460833@nixpkgs.nixlore.dev> <460833.rc2517457555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frawk: fix build
+Date: Wed, 12 Nov 2025 12:16:13 +0000
+Message-ID: <460908.c3521646750@nixpkgs.nixlore.dev>
+In-Reply-To: <460908@nixpkgs.nixlore.dev>
+References: <460908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460833#discussion_r2518063749
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460908#issuecomment-3521646750
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zz/zzz/package.nix b/pkgs/by-name/zz/zzz/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    repo = "zzz";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-gm/fzhgGM2kns051PKY223uesctvMj9LmLc4btUsTt8=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace zzz.c --replace-fail \
-> +      'setenv("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", 1);' 'setenv("PATH", "/run/wrappers/bin:/run/current-system/sw/bin", 1);'
+## `nixpkgs-review` result
 
-yeah, that value is luckily unchanged
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460908`
+Commit: `a6db4e4af25a4b6f3809b0de5b44305443fc573b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- frawk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- frawk
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- frawk
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- frawk
