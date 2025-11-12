@@ -1,17 +1,17 @@
-From: "Grub4K" <Grub4K@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
-Date: Wed, 12 Nov 2025 17:03:28 +0000
-Message-ID: <460892.c3522976312@nixpkgs.nixlore.dev>
-In-Reply-To: <460892@nixpkgs.nixlore.dev>
-References: <460892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kornia: 0.8.1 -> 0.8.2
+Date: Wed, 12 Nov 2025 17:05:30 +0000
+Message-ID: <460864.r3454544258@nixpkgs.nixlore.dev>
+In-Reply-To: <460864@nixpkgs.nixlore.dev>
+References: <460864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#issuecomment-3522976312
-X-GitHub-Login: Grub4K
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460864#pullrequestreview-3454544258
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd not be comfortable packaging this with a lockfile in-tree, can this wait for the new deno tooling so that it can use deno.lock?
+Approved.
 
-See yt-dlp/ejs#29 for upstream solution tracking of this problem
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
