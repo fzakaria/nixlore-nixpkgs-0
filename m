@@ -1,22 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold: prepare to switch default from unwrapped to wrapped
-Date: Wed, 12 Nov 2025 20:15:10 +0000
-Message-ID: <461029.rc2519682466@nixpkgs.nixlore.dev>
-In-Reply-To: <461029.rc2519638083@nixpkgs.nixlore.dev>
-References: <461029@nixpkgs.nixlore.dev> <461029.rc2519638083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] libdrm: 2.4.124 -> 2.4.125
+Date: Wed, 12 Nov 2025 20:17:25 +0000
+Message-ID: <461035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461029#discussion_r2519682466
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6543,11 +6543,13 @@ with pkgs;
->  
->    mkdocs = with python3Packages; toPythonApplication mkdocs;
->  
-> +  mold = lib.warn "mold package will switch from being unwrapped to being wrapped; use explicit mold-wrapped or mold-unwrapped in the interim" mold-wrapped;
+Bot-based backport to `staging-25.05`, triggered by a label in #415197.
 
-Now that I think about it, just make it an alias and put it in the aliases.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461035
+base-commit: 696f19595ffd24568b3325f982ec7750bfb7c542
