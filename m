@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comaps: 2025.11.01-7 -> 2025.11.07-2
-Date: Wed, 12 Nov 2025 18:13:56 +0000
-Message-ID: <460984.merged.1762971236@nixpkgs.nixlore.dev>
-In-Reply-To: <460984@nixpkgs.nixlore.dev>
-References: <460984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vllm: enhance CLI UX
+Date: Wed, 12 Nov 2025 18:15:33 +0000
+Message-ID: <460701.c3523296580@nixpkgs.nixlore.dev>
+In-Reply-To: <460701@nixpkgs.nixlore.dev>
+References: <460701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460984
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460701#issuecomment-3523296580
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6142482b9ea8223023c3507e03b1c80833ab192a.
+I am running the `nixpkgs-review` for this. It finished running but I realized that I did not enable cuda support for that run unfortunately. I just kicked off another and will report when it finishes.
