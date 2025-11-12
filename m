@@ -1,60 +1,51 @@
-From: "NicoWeio" <NicoWeio@users.noreply.github.com>
+From: "er0k" <er0k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_pandoc_3.7.0.2_=E2=86=92_3.11?=
-Date: Wed, 12 Nov 2025 19:16:47 +0000
-Message-ID: <461018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-vault: 7.6.5 -> 7.7.9
+Date: Wed, 12 Nov 2025 19:16:50 +0000
+Message-ID: <460804.c3523523726@nixpkgs.nixlore.dev>
+In-Reply-To: <460804@nixpkgs.nixlore.dev>
+References: <460804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461018
-X-GitHub-Login: NicoWeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460804#issuecomment-3523523726
+X-GitHub-Login: er0k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 460804`
+Commit: [`c7b2e93b23b372247b04941f8727f309a1e2a947`](https://github.com/NixOS/nixpkgs/commit/c7b2e93b23b372247b04941f8727f309a1e2a947) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7b2e93b23b372247b04941f8727f309a1e2a947..pull/460804/head))
+Merge: [`f1396ed4038f81a54b41a6905a5f2ab57bc16bfc`](https://github.com/NixOS/nixpkgs/commit/f1396ed4038f81a54b41a6905a5f2ab57bc16bfc)
 
-pandoc
-
-### Upstream version
-
-(Written in comment)
-
-### Nixpkgs version
-
-3.11 (see https://github.com/NixOS/nixpkgs/pull/521260 )
-
-### Changelog
-
-https://pandoc.org/releases.html
-
-### Additional context
-
-- #381996
-
-### Notify maintainers
-
-@maralorn 
+Logs: https://github.com/er0k/nixpkgs-review-gha/actions/runs/19308823219
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- aws-vault
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/461018
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aws-vault
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- aws-vault
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- aws-vault
