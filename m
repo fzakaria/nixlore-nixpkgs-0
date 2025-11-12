@@ -1,17 +1,17 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qodeassist-plugin: 0.8.0 -> 0.8.1
-Date: Wed, 12 Nov 2025 07:12:53 +0000
-Message-ID: <460258.r3451950728@nixpkgs.nixlore.dev>
-In-Reply-To: <460258@nixpkgs.nixlore.dev>
-References: <460258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 41.166.0 -> 41.169.3
+Date: Wed, 12 Nov 2025 07:27:21 +0000
+Message-ID: <460409.r3451996191@nixpkgs.nixlore.dev>
+In-Reply-To: <460409@nixpkgs.nixlore.dev>
+References: <460409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460258#pullrequestreview-3451950728
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460409#pullrequestreview-3451996191
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mourogurt <mourogurt@users.noreply.github.com>
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
