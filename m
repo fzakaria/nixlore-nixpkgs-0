@@ -1,34 +1,32 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlroots_0_18: 0.18.2 -> 0.18.3
-Date: Wed, 12 Nov 2025 08:03:09 +0000
-Message-ID: <460876.patch.dd12541f31d1@nixpkgs.nixlore.dev>
-In-Reply-To: <460876@nixpkgs.nixlore.dev>
-References: <460876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odmpy: init at 0.8.1, python3.pkgs.iso639-lang: init at 2.6.3
+Date: Wed, 12 Nov 2025 08:03:29 +0000
+Message-ID: <460870.c3520545570@nixpkgs.nixlore.dev>
+In-Reply-To: <460870@nixpkgs.nixlore.dev>
+References: <460870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460876/commits/dd12541f31d193d61a1381cd0f6feb394c699337
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460870#issuecomment-3520545570
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a247e882f84b6cfde66a93e81758d39b88c7999f)
----
- pkgs/development/libraries/wlroots/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index d497049120c0..c1324e17ab22 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -162,8 +162,8 @@ in
-   };
- 
-   wlroots_0_18 = generic {
--    version = "0.18.2";
--    hash = "sha256-vKvMWRPPJ4PRKWVjmKKCdNSiqsQm+uQBoBnBUFElLNA=";
-+    version = "0.18.3";
-+    hash = "sha256-D8RapSeH+5JpTtq+OU8PyVZubLhjcebbCBPuSO5Q7kU=";
-     extraBuildInputs = [
-       lcms2
-     ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460870`
+Commit: `54ed646437f5470b13925211d91ff99c848d80f4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- odmpy
+- odmpy.dist
+- python312Packages.iso639-lang
+- python312Packages.iso639-lang.dist
+- python313Packages.iso639-lang
+- python313Packages.iso639-lang.dist
