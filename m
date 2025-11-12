@@ -1,55 +1,49 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.05] python3Packages.pyroaring: 1.0.0 -> 1.0.3
-Date: Wed, 12 Nov 2025 23:04:34 +0000
-Message-ID: <461070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pyroaring: 1.0.0 -> 1.0.1
+Date: Wed, 12 Nov 2025 23:04:35 +0000
+Message-ID: <461070.patch.9ffc37614964@nixpkgs.nixlore.dev>
+In-Reply-To: <461070@nixpkgs.nixlore.dev>
+References: <461070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461070/commits/9ffc376149649c314ba817d21920914176c7915e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #408388, #423077, #450330.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 6d24eeac332e828fd546bd6971af46a6ce7f6cae)
 ---
+ pkgs/development/python-modules/pyroaring/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461070
-base-commit: 0ff97b9330c1dd548e13db4545d7ade86cf60b8f
+diff --git a/pkgs/development/python-modules/pyroaring/default.nix b/pkgs/development/python-modules/pyroaring/default.nix
+index fd39cf6b688e..92872b04233e 100644
+--- a/pkgs/development/python-modules/pyroaring/default.nix
++++ b/pkgs/development/python-modules/pyroaring/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyroaring";
+-  version = "1.0.0";
++  version = "1.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Ezibenroc";
+     repo = "PyRoaringBitMap";
+     tag = version;
+-    hash = "sha256-pnANvqyQ5DpG4NWSgWkAkXvSNLO67nfa97nEz3fYf1Y=";
++    hash = "sha256-Zs/MO1R4iBHDfTRVizMl6KyEWI6k2iDX7jAkBZs7kZE=";
+   };
+ 
+   build-system = [
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library for handling efficiently sorted integer sets";
+     homepage = "https://github.com/Ezibenroc/PyRoaringBitMap";
+-    changelog = "https://github.com/Ezibenroc/PyRoaringBitMap/releases/tag/${version}";
++    changelog = "https://github.com/Ezibenroc/PyRoaringBitMap/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ drupol ];
+   };
