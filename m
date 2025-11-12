@@ -1,21 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] openjfx21: use gradle_8 instead of gradle_7 to fix build
-Date: Wed, 12 Nov 2025 08:50:20 +0000
-Message-ID: <460885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjfx21: use gradle_8 instead of gradle_7 to fix build
+Date: Wed, 12 Nov 2025 08:50:21 +0000
+Message-ID: <460885.patch.6faa494efe6d@nixpkgs.nixlore.dev>
+In-Reply-To: <460885@nixpkgs.nixlore.dev>
+References: <460885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460885/commits/6faa494efe6d3b4cbb58f423b5bcca16ac7e5b36
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #458536.
+gradle_7 is marked as insecure, but openjfx21 still builds fine.
+openjfx17 still requires gradle_7.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit fc70de6505fc12e2a3faf9e2f7564199d4dd71c4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/460885
-base-commit: 93f4c4c7f232d088f26d7d33c36e0bea5609b9df
+ pkgs/by-name/op/openjfx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/op/openjfx/package.nix b/pkgs/by-name/op/openjfx/package.nix
+index aef6b92888fc..7f37b9cc15dc 100644
+--- a/pkgs/by-name/op/openjfx/package.nix
++++ b/pkgs/by-name/op/openjfx/package.nix
+@@ -57,7 +57,7 @@ let
+   atLeast21 = lib.versionAtLeast featureVersion "21";
+   atLeast23 = lib.versionAtLeast featureVersion "23";
+ 
+-  gradle_openjfx = if atLeast23 then gradle_8 else gradle_7;
++  gradle_openjfx = if atLeast21 then gradle_8 else gradle_7;
+ in
+ 
+ assert lib.assertMsg (lib.pathExists sourceFile)
