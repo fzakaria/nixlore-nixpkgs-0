@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildstream: 2.5.0 -> 2.6.0
-Date: Wed, 12 Nov 2025 17:27:40 +0000
-Message-ID: <450036.c3523073955@nixpkgs.nixlore.dev>
-In-Reply-To: <450036@nixpkgs.nixlore.dev>
-References: <450036@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 17:35:32 +0000
+Message-ID: <450036.rc2519211566@nixpkgs.nixlore.dev>
+In-Reply-To: <450036.rc2518229289@nixpkgs.nixlore.dev>
+References: <450036@nixpkgs.nixlore.dev> <450036.rc2518229289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450036#issuecomment-3523073955
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450036#discussion_r2519211566
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #460988
+> diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
+> @@ -21,28 +21,16 @@
+> [...]
+>      tag = version;
+> -    hash = "sha256-/kGmAHx10//iVeqLXwcIWNI9FGIi0LlNJW+s6v0yU3Q=";
+> +    hash = "sha256-2Z+s0dQB85MBO06llhIEO3jwWfL53n74S28ENHcbe/Q=";
+>    };
+>  
+> -  # FIXME: To be removed in v2.6.0 of Buildstream.
+> -  patches = [
+> -    (fetchpatch {
+
+Opened a follow-up PR here: https://github.com/NixOS/nixpkgs/pull/460990.
