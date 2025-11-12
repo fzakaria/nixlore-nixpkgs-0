@@ -1,51 +1,32 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arti: 1.6.0 -> 1.7.0, enable `full` feature
-Date: Wed, 12 Nov 2025 20:19:53 +0000
-Message-ID: <460918.c3523750060@nixpkgs.nixlore.dev>
-In-Reply-To: <460918@nixpkgs.nixlore.dev>
-References: <460918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gxmatcheq-lv2: mark as linux-only
+Date: Wed, 12 Nov 2025 20:20:43 +0000
+Message-ID: <460919.rc2519698556@nixpkgs.nixlore.dev>
+In-Reply-To: <460919.rc2518385256@nixpkgs.nixlore.dev>
+References: <460919@nixpkgs.nixlore.dev> <460919.rc2518385256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460918#issuecomment-3523750060
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460919#discussion_r2519698556
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gx/gxmatcheq-lv2/package.nix b/pkgs/by-name/gx/gxmatcheq-lv2/package.nix
+> @@ -43,5 +43,6 @@ buildStdenv.mkDerivation (finalAttrs: {
+>      description = "Matching Equalizer to apply EQ curve from one source to another source";
+>      maintainers = with lib.maintainers; [ magnetophon ];
+>      license = lib.licenses.gpl3;
+> +    broken = stdenv.hostPlatform.isDarwin;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> > The errors look like upstream is making lots of hidden assumptions about the build platfrom.
+> 
+> Could you spell it out for me? Which assumptions is it making? How can you tell?
 
-Command: `nixpkgs-review pr 460918`
-Commit: [`b88fa69cbae2767f934f4e151599b4d8a6add4f8`](https://github.com/NixOS/nixpkgs/commit/b88fa69cbae2767f934f4e151599b4d8a6add4f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b88fa69cbae2767f934f4e151599b4d8a6add4f8..pull/460918/head))
-Merge: [`b23a715a0e09cb1b26bc148e8552d873168b231b`](https://github.com/NixOS/nixpkgs/commit/b23a715a0e09cb1b26bc148e8552d873168b231b)
+Maybe there is really only one example, but a very good one:
 
-Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/19309673345
+```
+cat: /proc/cpuinfo: No such file or directory
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arti
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arti
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- arti
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- arti
+`/proc/cpuinfo` is very Linux specific.
