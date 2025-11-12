@@ -1,15 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.31.0 -> 0.32.0
+Subject: [PATCH 019/100] level-zero: 1.26.1 -> 1.26.2 (#471807)
 Date: Wed, 12 Nov 2025 21:26:00 +0000
-Message-ID: <460980.c3523994398@nixpkgs.nixlore.dev>
-In-Reply-To: <460980@nixpkgs.nixlore.dev>
-References: <460980@nixpkgs.nixlore.dev>
+Message-ID: <461049.patch.6a972face15a@nixpkgs.nixlore.dev>
+In-Reply-To: <461049@nixpkgs.nixlore.dev>
+References: <461049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460980#issuecomment-3523994398
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461049/commits/6a972face15ad5ad1196a9676a7847ff59275e2b
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+[nixlore: commit 6a972face15ad5ad1196a9676a7847ff59275e2b is a merge and has no patch of its own.]
