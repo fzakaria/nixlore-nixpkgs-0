@@ -1,55 +1,37 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin-rpc: 1.3.3 -> 1.3.4
-Date: Wed, 12 Nov 2025 14:31:50 +0000
-Message-ID: <460947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gxmatcheq-lv2: mark as linux-only
+Date: Wed, 12 Nov 2025 14:31:51 +0000
+Message-ID: <460919.rc2518549150@nixpkgs.nixlore.dev>
+In-Reply-To: <460919.rc2518385256@nixpkgs.nixlore.dev>
+References: <460919@nixpkgs.nixlore.dev> <460919.rc2518385256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460947
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460919#discussion_r2518549150
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Radiicall/jellyfin-rpc/compare/1.3.3...1.3.4
+> diff --git a/pkgs/by-name/gx/gxmatcheq-lv2/package.nix b/pkgs/by-name/gx/gxmatcheq-lv2/package.nix
+> @@ -43,5 +43,6 @@ buildStdenv.mkDerivation (finalAttrs: {
+>      description = "Matching Equalizer to apply EQ curve from one source to another source";
+>      maintainers = with lib.maintainers; [ magnetophon ];
+>      license = lib.licenses.gpl3;
+> +    broken = stdenv.hostPlatform.isDarwin;
 
-## Things done
+> I'm not sure what the comment should be.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+See examples with: `git grep -B3 'broken = stdenv.hostPlatform.isDarwin'`.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+> I could link to the failed build logs, would that help?
+> Upstream doesn't mention platforms, but this used to build on darwin.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Yes, but a better comment would be a link to an upstream issue, since this used to build on Darwin.
 
----
+> What do you mean by this?
 
-Add a :+1: [reaction] to [pull requests you find important].
+The errors look like upstream is making lots of hidden assumptions about the build platfrom.
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+> There are no errors on aarch64_linux.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460947
-base-commit: c01d323826bf2be323fe00c0727185c32037d746
+Great :).
