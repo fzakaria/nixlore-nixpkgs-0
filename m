@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phinze" <phinze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook: 25.10.23 -> 25.11.11
-Date: Wed, 12 Nov 2025 00:49:35 +0000
-Message-ID: <460817.patch.211e553a93bc@nixpkgs.nixlore.dev>
-In-Reply-To: <460817@nixpkgs.nixlore.dev>
-References: <460817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.gitportal-nvim: init at 2025-11-11
+Date: Wed, 12 Nov 2025 00:52:19 +0000
+Message-ID: <460818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460817/commits/211e553a93bcd5d6435a3be94880fc4296a6f11a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460818
+X-GitHub-Login: phinze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Things done
 
-diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-index 67d995610d14..cc118df70464 100644
---- a/pkgs/by-name/lo/lockbook/package.nix
-+++ b/pkgs/by-name/lo/lockbook/package.nix
-@@ -12,16 +12,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook";
--  version = "25.10.23";
-+  version = "25.11.11";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-WZ6XbsIqoLfVRtxnqBPaspQQPYdn4gOrsz5WPrKFiH4=";
-+    hash = "sha256-MHeNa0MfPOslop9bdA1+5qiY9/r0TXca+UsahgyA34A=";
-   };
- 
--  cargoHash = "sha256-t7/UK/PwnUyw61mw9BlSQuT0qSeBKvFaKkS2ocmAViE=";
-+  cargoHash = "sha256-whtucq2mmhp+UZYZS2MJ9jnIg7XOh4zziGD2lO710h8=";
- 
-   doCheck = false; # there are no cli tests
-   cargoBuildFlags = [
+- [x] Built on platform(s)
+   - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - [x] Built the package successfully
+  - [x] Verified all Lua modules load correctly
+- [x] Tested basic functionality
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+
+Add gitportal.nvim to vimPlugins.
+
+**Plugin:** https://github.com/trevorhauter/gitportal.nvim
+
+**Description:** A Neovim plugin that bridges Neovim and Git hosting platforms, enabling users to open files in browser with optional line ranges and open Git permalinks directly in Neovim.
+
+**Testing:**
+```bash
+$ nix-build -A vimPlugins.gitportal-nvim
+...
+Successfully required module: gitportal
+...
+/nix/store/...-vimplugin-gitportal.nvim-2025-11-11
+```
+
+**Related:** This enables nixvim support via nix-community/nixvim#3935
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460818
+base-commit: 09ff0219ba8fb1f5eed4e4787a386f3836da81e1
