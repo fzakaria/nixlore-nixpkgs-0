@@ -1,40 +1,18 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fverb: mark broken on darwin-aarch64
-Date: Wed, 12 Nov 2025 13:42:27 +0000
-Message-ID: <460925.c3522011315@nixpkgs.nixlore.dev>
-In-Reply-To: <460925@nixpkgs.nixlore.dev>
-References: <460925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
+Date: Wed, 12 Nov 2025 13:43:17 +0000
+Message-ID: <460892.c3522015152@nixpkgs.nixlore.dev>
+In-Reply-To: <460892@nixpkgs.nixlore.dev>
+References: <460892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460925#issuecomment-3522011315
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#issuecomment-3522015152
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I went ahead and changed the license. Maybe you want to squash the last two commits.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 460925`
-Commit: [`274a420f57e529652c3f34359842a566051c2df7`](https://github.com/NixOS/nixpkgs/commit/274a420f57e529652c3f34359842a566051c2df7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/274a420f57e529652c3f34359842a566051c2df7..pull/460925/head))
-Merge: [`57019a1520b9c60782a1c2e19b8043308fd8c803`](https://github.com/NixOS/nixpkgs/commit/57019a1520b9c60782a1c2e19b8043308fd8c803)
-
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/19299226587
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I'm also not able to build yt-dlp-ejs (while building yt-dlp), apparently due to a missing package-lock.json. I repeated it on a second system with the same problem, just like ofborg here.
+`ERROR: The package-lock.json file does not exist!`
