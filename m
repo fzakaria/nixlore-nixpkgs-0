@@ -1,13 +1,13 @@
-From: "examosa" <examosa@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] within: init at 1.1.4
-Date: Wed, 12 Nov 2025 03:46:22 +0000
-Message-ID: <450469.rc2516620333@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 08:02:17 +0000
+Message-ID: <450469.rc2517302467@nixpkgs.nixlore.dev>
 In-Reply-To: <450469.rc2512232317@nixpkgs.nixlore.dev>
 References: <450469@nixpkgs.nixlore.dev> <450469.rc2512232317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450469#discussion_r2516620333
-X-GitHub-Login: examosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450469#discussion_r2517302467
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Would it be alright to use `versionCheckHook` with `awk`? I was thinking something like this:
-```nix
-nativeInstallCheckInputs = [ versionCheckHook ];
-doInstallCheck = true;
-versionCheckProgram = "awk";
-versionCheckProgramArg = ''BEGIN { getline < "CHANGELOG.md"; print }'';
-```
+Cool!
+
+We can use that if it builds.
