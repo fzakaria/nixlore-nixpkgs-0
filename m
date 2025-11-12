@@ -1,38 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainer-list: drop matrix entries which are not reachable
-Date: Wed, 12 Nov 2025 21:44:22 +0000
-Message-ID: <461056.patch.1957effcb984@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainer-list: add new matrix for snaki
+Date: Wed, 12 Nov 2025 21:44:23 +0000
+Message-ID: <461056.patch.b313fad67900@nixpkgs.nixlore.dev>
 In-Reply-To: <461056@nixpkgs.nixlore.dev>
 References: <461056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461056/commits/1957effcb98417a3be43107f8f079026c7f6d393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461056/commits/b313fad67900664be5a8b66ebf7105fb0729257b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 2 --
- 1 file changed, 2 deletions(-)
+ maintainers/maintainer-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9d595ea0a4a5..10263f1d9c4f 100644
+index 10263f1d9c4f..ebcca58ba977 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -14282,7 +14282,6 @@
-   };
-   l3af = {
-     email = "L3afMeAlon3@gmail.com";
--    matrix = "@L3afMe:matrix.org";
-     github = "L3afMe";
-     githubId = 72546287;
-     name = "L3af";
-@@ -24400,7 +24399,6 @@
+@@ -24399,6 +24399,7 @@
    };
    snaki = {
      email = "ek@kyouma.net";
--    matrix = "@snaki:kescher.at";
++    matrix = "@emily:woof.rip";
      name = "emily";
      github = "snaakey";
      githubId = 38018554;
