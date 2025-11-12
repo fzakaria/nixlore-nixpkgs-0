@@ -1,17 +1,21 @@
-From: "budimanjojo" <budimanjojo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ansible-compat: 25.1.5 -> 25.8.1
-Date: Wed, 12 Nov 2025 08:02:48 +0000
-Message-ID: <460755.r3452121218@nixpkgs.nixlore.dev>
-In-Reply-To: <460755@nixpkgs.nixlore.dev>
-References: <460755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wlroots_0_18: 0.18.2 -> 0.18.3
+Date: Wed, 12 Nov 2025 08:03:08 +0000
+Message-ID: <460876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460755#pullrequestreview-3452121218
-X-GitHub-Login: budimanjojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #454868.
 
-Reviewed-by: budimanjojo <budimanjojo@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460876
+base-commit: ce78c1cb66a39621c5bec800fdc74c2aae485997
