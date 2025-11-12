@@ -1,55 +1,56 @@
 From: "whispers" <dawnofmidnight@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arti: 1.6.0 -> 1.7.0
-Date: Wed, 12 Nov 2025 13:08:29 +0000
-Message-ID: <460918.patch.ea2d3bc3c17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] arti: enable `full` feature flag
+Date: Wed, 12 Nov 2025 13:08:30 +0000
+Message-ID: <460918.patch.b88fa69cbae2@nixpkgs.nixlore.dev>
 In-Reply-To: <460918@nixpkgs.nixlore.dev>
 References: <460918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460918/commits/ea2d3bc3c17aa05ef68767c677c66f1b2ef55214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460918/commits/b88fa69cbae2767f934f4e151599b4d8a6add4f8
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release post: https://blog.torproject.org/arti_1_7_0_released/
-Full changelog: https://gitlab.torproject.org/tpo/core/arti/-/blob/arti-v1.7.0/CHANGELOG.md
+The `full` feature flag includes all stable and non-conflicting arti
+feature flags. Upstream notes that the primary downsides are increased
+memory usage during build and an increased binary size, both of which
+are acceptable for the nixpkgs.
+
+Some tests enabled by this feature flag do fail due to security checks
+that are incompatible with the nixpkgs build sandbox, so those do need
+to be disabled.
 ---
- pkgs/by-name/ar/arti/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ar/arti/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/by-name/ar/arti/package.nix b/pkgs/by-name/ar/arti/package.nix
-index 13b04d80bfb4..ab14bea8ac15 100644
+index ab14bea8ac15..29daefe4e94e 100644
 --- a/pkgs/by-name/ar/arti/package.nix
 +++ b/pkgs/by-name/ar/arti/package.nix
-@@ -12,7 +12,7 @@
+@@ -39,9 +39,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "arti"
+   ];
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arti";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "core";
-     repo = "arti";
-     tag = "arti-v${finalAttrs.version}";
--    hash = "sha256-uBt4A9ORjJccnmzHxwoVHguvox7jOKqdrc6JdrvSrzk=";
-+    hash = "sha256-4Vx5ATVdE8AoMWjDKKkwGOFVOwI0Qhyfr8MiAo+7MNw=";
-   };
- 
--  cargoHash = "sha256-XkdkCCHY+xLc1haFvqpwNsPgs6rh4AAGxMofrIwFFk0=";
-+  cargoHash = "sha256-x1Pws9XbvwZqxJTJmPHQd6qbNLgkHxCK3YIZbRylk2M=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
- 
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
++  # `full` includes all stable and non-conflicting feature flags. the primary
++  # downsides are increased binary size and memory usage for building, but
++  # those are acceptable for nixpkgs
++  buildFeatures = [ "full" ];
++
++  # several tests under `full` require access to internal types, which are
++  # currently marked as experimental for public usage.
++  checkFeatures = [
++    "full"
++    "experimental-api"
++  ];
++
    checkFlags = [
      # problematic test that hangs the build
--    "--skip=reload_cfg::test::watch_multiple"
-+    "--skip=reload_cfg::test::watch_single_file"
+     "--skip=reload_cfg::test::watch_single_file"
++
++    # some of the cli tests attempt to validate that the filesystem and build
++    # is securely configured, which is somewhat broken by the nix build sandbox
++    "--skip=cli_tests"
    ];
  
    nativeInstallCheckInputs = [
