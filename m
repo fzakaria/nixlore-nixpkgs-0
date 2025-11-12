@@ -1,45 +1,45 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] electron-chromedriver_39: 39.1.1 -> 39.1.2
-Date: Wed, 12 Nov 2025 13:17:59 +0000
-Message-ID: <460922.patch.656ce16db364@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] electron_37-bin: 37.9.0 -> 37.10.0
+Date: Wed, 12 Nov 2025 13:18:00 +0000
+Message-ID: <460922.patch.17e9e948f08d@nixpkgs.nixlore.dev>
 In-Reply-To: <460922@nixpkgs.nixlore.dev>
 References: <460922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460922/commits/656ce16db36427eecf18cb5441c73bc535f70c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460922/commits/17e9e948f08d24fb6031e7513af0cfd3a2f979bb
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v39.1.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v39.1.1...v39.1.2
+- Changelog: https://github.com/electron/electron/releases/tag/v37.10.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v37.9.0...v37.10.0
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/binary/info.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 002e60f7ae3d..260299cb1c00 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -34,13 +34,13 @@
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index c7f9b03f83f8..0713b191ceab 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -12,14 +12,14 @@
      },
-     "39": {
+     "37": {
          "hashes": {
--            "aarch64-darwin": "555c0c1456b3cfed09b79569fc1e6d9644cb1c1ee2c6d176ed3ee9380cca963e",
--            "aarch64-linux": "5a45ad3b6d62db31f94e16ea323d559a5380b92730032e106cf602f9258b8d0b",
--            "armv7l-linux": "478fe206d431297acbff3a4cfd95df7e864ab29971a883c9518b1a4b476a14fb",
--            "headers": "1dkmd89c4z9v0aqnf7sb3zpxdjqsi43h77dawniqlcglwv6vqh8v",
--            "x86_64-darwin": "af7656f7a1d29568ea820ae50f6b32c6db12b49382037a705524986c389d25cf",
--            "x86_64-linux": "23122cda6e264f716483fe00d9c085d2faad7fe2acd1cfbc6a301f54e80c44ac"
-+            "aarch64-darwin": "d109aa625511905b8814a1ae0894222d62e373ace74ba184264268f5c1adde54",
-+            "aarch64-linux": "9e11646e02288e5a95511feac3f22d2c4e7f6801ec06bccb3484f2c5d10cd481",
-+            "armv7l-linux": "aea83d67ae4d4107a6e449a6b1ff5619b5cb852fed5389bcdd634c7fdbb12777",
-+            "headers": "1vqbmcpg57k0xr3izcy1fhi6c8135dhmbapj0cwbfgrcsd2kg6bf",
-+            "x86_64-darwin": "cdfc6405ca94eb187ff74d5787e952ba9a6444ff93488f230979603648c52b25",
-+            "x86_64-linux": "2d4d3c0888f581e02608ee3c78a699f30ab4b77edb0f7e9daad3ba581fd04fd2"
+-            "aarch64-darwin": "5d953398aeb0a578f724d18755f693c8cd32125812c3e6a6f3c9ec90bdfa414a",
+-            "aarch64-linux": "35e969cc0a4e779011f314311db07244235f5b2a8db9284bf0061ece7084f6dd",
+-            "armv7l-linux": "015c9caf6bb919b73b5118a56f260746ec4ca1ae8c5008e3591d562a6f4c5aee",
++            "aarch64-darwin": "10f0143c4590a7eb9f542ff9e26db929a3690120e7010f74df546f164a4e128b",
++            "aarch64-linux": "902f4382f42b94d36d6fb5bd0b5d136b505a56649a81152d14971294ca94fff8",
++            "armv7l-linux": "099a77b3ad0fe3d71d9efa780d2a4be187ba74c03f15714d7c791e3e64b44fcd",
+             "headers": "0lwcdw882hjb2vhj9vvngkwq5l6nrh7d2hr9adpqdm1any4rssl5",
+-            "x86_64-darwin": "44b845bc1cac455d800cec2df1be3e72af0a3a4c54e933c803f30ab12600ffea",
+-            "x86_64-linux": "e5b45933bca6acbf24a52452c976a30f5ac2614d0f08b00b7202b90efba1bc96"
++            "x86_64-darwin": "b4ea214ca58bce53f45d24acf1e3be245f787b40d3aa8532f71c91624d9502d6",
++            "x86_64-linux": "3a982dbfe21b72929ffcc80c786e0aa106a9e6ebf83ba7c8ed587dc12898c6e4"
          },
--        "version": "39.1.1"
-+        "version": "39.1.2"
-     }
- }
+-        "version": "37.9.0"
++        "version": "37.10.0"
+     },
+     "38": {
+         "hashes": {
