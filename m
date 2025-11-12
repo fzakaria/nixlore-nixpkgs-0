@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wild: make wrapped default, add wild-unwrapped
-Date: Wed, 12 Nov 2025 15:29:15 +0000
-Message-ID: <460568.c3522528181@nixpkgs.nixlore.dev>
-In-Reply-To: <460568@nixpkgs.nixlore.dev>
-References: <460568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
+Date: Wed, 12 Nov 2025 15:31:37 +0000
+Message-ID: <460892.c3522543972@nixpkgs.nixlore.dev>
+In-Reply-To: <460892@nixpkgs.nixlore.dev>
+References: <460892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460568#issuecomment-3522528181
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#issuecomment-3522543972
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this is so soon after the init of Wild I don't think it matters tbh. But generally one would rename and add an alias, let a release pass, then add a throw on the alias.
+I'd not be comfortable packaging this with a lockfile in-tree, can this wait for the new deno tooling so that it can use deno.lock?
