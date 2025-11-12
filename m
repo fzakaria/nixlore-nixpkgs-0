@@ -1,53 +1,63 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stevenblack: add whitelist
-Date: Wed, 12 Nov 2025 18:19:06 +0000
-Message-ID: <461000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/stevenblack: add whitelist
+Date: Wed, 12 Nov 2025 18:19:07 +0000
+Message-ID: <461000.patch.f586f5705b21@nixpkgs.nixlore.dev>
+In-Reply-To: <461000@nixpkgs.nixlore.dev>
+References: <461000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461000/commits/f586f5705b213795aa43c517436be07531b42405
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/config/stevenblack.nix | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461000
-base-commit: ca610c3d1a2de25f5e90e2bb303ce4889262b0df
+diff --git a/nixos/modules/config/stevenblack.nix b/nixos/modules/config/stevenblack.nix
+index 95f6c9e73eb3..c09a913bcdbe 100644
+--- a/nixos/modules/config/stevenblack.nix
++++ b/nixos/modules/config/stevenblack.nix
+@@ -16,6 +16,18 @@ let
+     ;
+ 
+   cfg = config.networking.stevenblack;
++
++  filterHostsFile =
++    hostsFile:
++    if cfg.whitelist == [ ] then
++      hostsFile
++    else
++      let
++        pattern = lib.escape [ "." "|" ] (lib.concatStringsSep "|" cfg.whitelist);
++      in
++      pkgs.runCommand "filtered-hosts" { } ''
++        sed '/${pattern}/d' ${hostsFile} > $out
++      '';
+ in
+ {
+   options.networking.stevenblack = {
+@@ -35,10 +47,20 @@ in
+       default = [ ];
+       description = "Additional blocklist extensions.";
+     };
++
++    whitelist = mkOption {
++      # https://datatracker.ietf.org/doc/html/rfc1035
++      type = types.listOf (types.strMatching "^[a-zA-Z0-9_-]+([.][a-zA-Z0-9_-]+)+$");
++      default = [ ];
++      description = "Domains to exclude from blocking.";
++      example = [ "s.click.aliexpress.com" ];
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+-    networking.hostFiles = map (x: "${getOutput x cfg.package}/hosts") ([ "ads" ] ++ cfg.block);
++    networking.hostFiles = map (x: filterHostsFile "${getOutput x cfg.package}/hosts") (
++      [ "ads" ] ++ cfg.block
++    );
+   };
+ 
+   meta.maintainers = with maintainers; [
