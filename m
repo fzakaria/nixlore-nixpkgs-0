@@ -1,25 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hushboard: use --replace-fail in postPatch substitutions
-Date: Wed, 12 Nov 2025 02:26:30 +0000
-Message-ID: <460837.r3451019819@nixpkgs.nixlore.dev>
-In-Reply-To: <460837@nixpkgs.nixlore.dev>
-References: <460837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbe: migrate to pkgs/by-name and modernize derivation
+Date: Wed, 12 Nov 2025 02:28:50 +0000
+Message-ID: <460821.c3519598701@nixpkgs.nixlore.dev>
+In-Reply-To: <460821@nixpkgs.nixlore.dev>
+References: <460821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460837#pullrequestreview-3451019819
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460821#issuecomment-3519598701
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull Request Overview
+## `nixpkgs-review` result
 
-This PR improves the robustness of the hushboard package build process by replacing `--replace` with `--replace-fail` in postPatch substitutions. This ensures that the build will fail early if the expected strings are not found, rather than silently continuing with potentially broken substitutions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-**Key changes:**
-- Updated `substituteInPlace` commands to use `--replace-fail` flag instead of `--replace`
-- Applied to both hushboard/_pulsectl.py and hushboard.desktop file substitutions
+Command: `nixpkgs-review pr 460821`
+Commit: `b08c312cde724bee684e95423f521e58f938b023`
 
 ---
+### `x86_64-linux`
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :white_check_mark: 1 package built:
+
+- tbe
