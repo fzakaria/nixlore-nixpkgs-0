@@ -1,18 +1,28 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
-Date: Wed, 12 Nov 2025 13:43:17 +0000
-Message-ID: <460892.c3522015152@nixpkgs.nixlore.dev>
-In-Reply-To: <460892@nixpkgs.nixlore.dev>
-References: <460892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirit: 0.9.2 -> 0.10.0
+Date: Wed, 12 Nov 2025 13:43:22 +0000
+Message-ID: <460562.c3522015441@nixpkgs.nixlore.dev>
+In-Reply-To: <460562@nixpkgs.nixlore.dev>
+References: <460562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#issuecomment-3522015152
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460562#issuecomment-3522015441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went ahead and changed the license. Maybe you want to squash the last two commits.
+@aaronjheng wants to merge this PR.
 
-I'm also not able to build yt-dlp-ejs (while building yt-dlp), apparently due to a missing package-lock.json. I repeated it on a second system with the same problem, just like ofborg here.
-`ERROR: The package-lock.json file does not exist!`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
