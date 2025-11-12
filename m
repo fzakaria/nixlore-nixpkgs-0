@@ -1,81 +1,132 @@
 From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.iso639-lang: init at 2.6.3
-Date: Wed, 12 Nov 2025 07:43:27 +0000
-Message-ID: <460870.patch.e69f29555b72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] odmpy: init at 0.8.1
+Date: Wed, 12 Nov 2025 07:43:28 +0000
+Message-ID: <460870.patch.e036c2c76ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <460870@nixpkgs.nixlore.dev>
 References: <460870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460870/commits/e69f29555b721845e85a4e2a023d4a3e778be28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460870/commits/e036c2c76ac74d6072b7df078316fd3552a9bb08
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/iso639-lang/default.nix    | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/iso639-lang/default.nix
+ .../od/odmpy/delete_impure_tests.patch        | 14 +++
+ pkgs/by-name/od/odmpy/package.nix             | 85 +++++++++++++++++++
+ 2 files changed, 99 insertions(+)
+ create mode 100644 pkgs/by-name/od/odmpy/delete_impure_tests.patch
+ create mode 100644 pkgs/by-name/od/odmpy/package.nix
 
-diff --git a/pkgs/development/python-modules/iso639-lang/default.nix b/pkgs/development/python-modules/iso639-lang/default.nix
+diff --git a/pkgs/by-name/od/odmpy/delete_impure_tests.patch b/pkgs/by-name/od/odmpy/delete_impure_tests.patch
 new file mode 100644
-index 000000000000..e43cb35597b4
+index 000000000000..56032fed44a0
 --- /dev/null
-+++ b/pkgs/development/python-modules/iso639-lang/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/od/odmpy/delete_impure_tests.patch
+@@ -0,0 +1,14 @@
++diff --git a/tests/__init__.py b/tests/__init__.py
++index 20e8af4..502ff6a 100644
++--- a/tests/__init__.py
+++++ b/tests/__init__.py
++@@ -2,9 +2,7 @@
++
++ # flake8: noqa
++ from .odmpy_tests import OdmpyTests
++-from .libby_tests import LibbyClientTests
++ from .utils_tests import UtilsTests
++ from .odmpy_libby_tests import OdmpyLibbyTests
++ from .odmpy_dl_tests import OdmpyDlTests
++ from .odmpy_shared_tests import ProcessingSharedTests
++-from .overdrive_tests import OverDriveClientTests
+diff --git a/pkgs/by-name/od/odmpy/package.nix b/pkgs/by-name/od/odmpy/package.nix
+new file mode 100644
+index 000000000000..4ba5c1af7809
+--- /dev/null
++++ b/pkgs/by-name/od/odmpy/package.nix
+@@ -0,0 +1,85 @@
 +{
-+  buildPythonPackage,
-+  fetchPypi,
++  ffmpeg,
 +  lib,
-+  setuptools,
-+  pytestCheckHook,
++  python3Packages,
++  fetchFromGitHub,
++  writableTmpDirAsHomeHook,
 +}:
 +
 +let
-+  version = "2.6.3";
++  version = "0.8.1";
 +in
-+buildPythonPackage {
-+  pname = "iso639-lang";
++python3Packages.buildPythonApplication {
++  pname = "odmpy";
 +  inherit version;
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    pname = "iso639_lang";
-+    inherit version;
-+    hash = "sha256-B43bfNAYLcwENnaRrMgCLd9xWLbLCfCPeYr4I/qGQmU=";
++  src = fetchFromGitHub {
++    owner = "ping";
++    repo = "odmpy";
++    tag = version;
++    hash = "sha256-RWaB/W8ilAKRr0ZSISisCG8Mdgw5LXRCLOl5o1RsmbA=";
 +  };
 +
-+  build-system = [
++  build-system = with python3Packages; [
 +    setuptools
++    wheel
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  postPatch = ''
++    substituteInPlace odmpy/processing/shared.py \
++      --replace-fail '"ffmpeg",' '"${lib.getExe ffmpeg}",'
++
++    substituteInPlace tests/odmpy_dl_tests.py \
++      --replace-fail '"ffprobe",' '"${lib.getExe' ffmpeg "ffprobe"}",'
++  '';
++
++  dependencies = with python3Packages; [
++    beautifulsoup4
++    eyed3
++    iso639-lang
++    lxml
++    mutagen
++    requests
++    termcolor
++    tqdm
++    typing-extensions
 +  ];
++
++  nativeCheckInputs =
++    (with python3Packages; [
++      coverage
++      responses
++      ebooklib
++    ])
++    ++ [
++      writableTmpDirAsHomeHook
++    ];
 +
 +  pythonImportsCheck = [
-+    "iso639"
-+    "iso639.data"
++    "odmpy"
 +  ];
 +
++  patches = [
++    # These tests (perhaps unintentionally?) access the network.
++    ./delete_impure_tests.patch
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    # Strangely, this script does not have a #! nor is executable:
++    # https://github.com/ping/odmpy/blob/0.8.0/.github/workflows/lint-test.yml#L85
++    bash ./run_tests.sh
++
++    runHook postCheck
++  '';
++
 +  meta = {
-+    description = "Fast, comprehensive, ISO 639 library";
-+    homepage = "https://pypi.org/project/iso639-lang/";
-+    license = lib.licenses.mit;
++    description = "Simple command line manager for OverDrive/Libby loans. Download your library loans from the command line";
++    homepage = "https://github.com/ping/odmpy";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ jfly ];
++    mainProgram = "odmpy";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42841471400b..b429cd545821 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7360,6 +7360,8 @@ self: super: with self; {
- 
-   iso4217 = callPackage ../development/python-modules/iso4217 { };
- 
-+  iso639-lang = callPackage ../development/python-modules/iso639-lang { };
-+
-   iso8601 = callPackage ../development/python-modules/iso8601 { };
- 
-   isodate = callPackage ../development/python-modules/isodate { };
