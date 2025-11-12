@@ -1,19 +1,27 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microhs: init at 0.14.21.0
-Date: Wed, 12 Nov 2025 13:15:30 +0000
-Message-ID: <458599.c3521887396@nixpkgs.nixlore.dev>
-In-Reply-To: <458599@nixpkgs.nixlore.dev>
-References: <458599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] or-tools: 9.12 -> 9.14
+Date: Wed, 12 Nov 2025 13:17:56 +0000
+Message-ID: <458786.rc2518278958@nixpkgs.nixlore.dev>
+In-Reply-To: <458786.patch.ca31461fe1e2@nixpkgs.nixlore.dev>
+References: <458786@nixpkgs.nixlore.dev> <458786.patch.ca31461fe1e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458599#issuecomment-3521887396
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458786#discussion_r2518278958
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > To avoid any duplication of efforts, what are your plans with MicroCabal?
-> 
-> I'm not sure what the trouble is, because I have a usable source-built MicroCabal in #460845, though it admittedly did need a bit of patching.
+> diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
+> @@ -117,37 +178,37 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    highs
+> -    protobuf
+> -    python-protobuf
+> +    abseil-cpp'
+> +    highs'
+> +    protobuf'
+> +    python-protobuf'
+>      python3.pkgs.immutabledict
 
-I was referring to changes you made re `getMhsDir` in #460845
+Ah so we never even tried to make this work with non-default pythons 👌🏿
