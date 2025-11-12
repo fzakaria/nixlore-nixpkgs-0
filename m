@@ -1,17 +1,15 @@
-From: "zstg" <zstg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vicinae: add update script, 0.16.2 -> 0.16.5
-Date: Wed, 12 Nov 2025 14:10:38 +0000
-Message-ID: <460926.r3453649698@nixpkgs.nixlore.dev>
-In-Reply-To: <460926@nixpkgs.nixlore.dev>
-References: <460926@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: arrow-cpp on darwin+staging-next
+Date: Wed, 12 Nov 2025 14:11:22 +0000
+Message-ID: <460687.c3522142208@nixpkgs.nixlore.dev>
+In-Reply-To: <460687@nixpkgs.nixlore.dev>
+References: <460687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460926#pullrequestreview-3453649698
-X-GitHub-Login: zstg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460687#issuecomment-3522142208
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zstg <zstg@users.noreply.github.com>
+For now I skipped the tests in a4402b261014, but sure, keep looking for a real fix.
