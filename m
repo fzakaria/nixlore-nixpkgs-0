@@ -1,15 +1,15 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wivrn: 25.9 -> 25.11.1
-Date: Wed, 12 Nov 2025 04:54:49 +0000
-Message-ID: <459927.c3519961841@nixpkgs.nixlore.dev>
-In-Reply-To: <459927@nixpkgs.nixlore.dev>
-References: <459927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 258.1 -> 258.2
+Date: Wed, 12 Nov 2025 05:37:14 +0000
+Message-ID: <459973.c3520104812@nixpkgs.nixlore.dev>
+In-Reply-To: <459973@nixpkgs.nixlore.dev>
+References: <459973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459927#issuecomment-3519961841
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459973#issuecomment-3520104812
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 25.11.1
+`systemd.tests` seems to pass as well as before with #460394 and #460850
