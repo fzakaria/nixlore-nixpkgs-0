@@ -1,22 +1,17 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nim: remove nim1 EOL
-Date: Wed, 12 Nov 2025 14:54:15 +0000
-Message-ID: <460946.rc2518633964@nixpkgs.nixlore.dev>
-In-Reply-To: <460946.patch.dfbe568454e9@nixpkgs.nixlore.dev>
-References: <460946@nixpkgs.nixlore.dev> <460946.patch.dfbe568454e9@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 14:54:48 +0000
+Message-ID: <460946.r3453841011@nixpkgs.nixlore.dev>
+In-Reply-To: <460946@nixpkgs.nixlore.dev>
+References: <460946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460946#discussion_r2518633964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460946#pullrequestreview-3453841011
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -108,6 +108,8 @@
->  
->  - `cudaPackages.cudatoolkit-legacy-runfile` has been removed.
->  
-> +- `nim1` and respective aliases has been removed due to EOL, please use nim.
+Changes requested.
 
-Is there an upstream announcement we can link to?
+Also as CI mentioned, please `nixfmt` the files that were changed.
