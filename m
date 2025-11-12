@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aio-pika: 9.5.6 -> 9.5.8
-Date: Wed, 12 Nov 2025 21:46:24 +0000
-Message-ID: <460909.r3455645605@nixpkgs.nixlore.dev>
-In-Reply-To: <460909@nixpkgs.nixlore.dev>
-References: <460909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.fetchtorrent: avoid builtins.convertHash
+Date: Wed, 12 Nov 2025 21:46:34 +0000
+Message-ID: <460994.c3524057294@nixpkgs.nixlore.dev>
+In-Reply-To: <460994@nixpkgs.nixlore.dev>
+References: <460994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460909#pullrequestreview-3455645605
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460994#issuecomment-3524057294
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Thanks! :)
