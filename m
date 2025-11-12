@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfga-cli: 0.7.7 -> 0.7.8
-Date: Wed, 12 Nov 2025 21:18:36 +0000
-Message-ID: <460727.merged.1762982316@nixpkgs.nixlore.dev>
-In-Reply-To: <460727@nixpkgs.nixlore.dev>
-References: <460727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC beta 6
+Date: Wed, 12 Nov 2025 21:18:39 +0000
+Message-ID: <461020.c3523973556@nixpkgs.nixlore.dev>
+In-Reply-To: <461020@nixpkgs.nixlore.dev>
+References: <461020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460727
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461020#issuecomment-3523973556
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc79ecaca5eb7d63f22d1b5aea86a12178e105c7.
+Is aarch64-linux still broken?
