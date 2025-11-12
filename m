@@ -1,15 +1,17 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "mbevc1" <mbevc1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] COSMIC beta 6
-Date: Wed, 12 Nov 2025 21:18:39 +0000
-Message-ID: <461020.c3523973556@nixpkgs.nixlore.dev>
-In-Reply-To: <461020@nixpkgs.nixlore.dev>
-References: <461020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-vault: 7.6.5 -> 7.7.9
+Date: Wed, 12 Nov 2025 21:19:21 +0000
+Message-ID: <460804.c3523975472@nixpkgs.nixlore.dev>
+In-Reply-To: <460804@nixpkgs.nixlore.dev>
+References: <460804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461020#issuecomment-3523973556
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460804#issuecomment-3523975472
+X-GitHub-Login: mbevc1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is aarch64-linux still broken?
+Hm, I'm not seeing those issues building assets in releases: https://github.com/ByteNess/aws-vault/releases/tag/v7.7.9
+
+We also have those build via Homebrew as well. I wonder if there is something else missing there :thinking:
