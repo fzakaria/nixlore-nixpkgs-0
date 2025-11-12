@@ -1,27 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: add support for `npm-shrinkwrap.json`
-Date: Sun, 09 Nov 2025 17:18:27 +0000
-Message-ID: <443832.rc2508192433@nixpkgs.nixlore.dev>
-In-Reply-To: <443832.rc2508181467@nixpkgs.nixlore.dev>
-References: <443832@nixpkgs.nixlore.dev> <443832.rc2508181467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsun: 5.2.0 -> 5.3.0
+Date: Wed, 12 Nov 2025 09:49:15 +0000
+Message-ID: <443571.c3521039946@nixpkgs.nixlore.dev>
+In-Reply-To: <443571@nixpkgs.nixlore.dev>
+References: <443571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443832#discussion_r2508192433
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443571#issuecomment-3521039946
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/balena-cli/package.nix b/pkgs/by-name/ba/balena-cli/package.nix
-> @@ -22,20 +22,17 @@ let
-> [...]
-> +    hash = "sha256-V/y2gsHjcWyduIYq+lddRqAC5ECafNBXQ0tiK/dLHOI=";
->    };
->  
-> -  npmDepsHash = "sha256-ZunJp1wY8iFhEvGKPJDPcnKO/eGGVT2NduK1kjjZ2k0=";
-> +  npmDepsHash = "sha256-SWtWXvWUuIzMqLoEDRTqVJyWNK/FXOA/LF73kCWfuz4=";
->  
-> -  postPatch = ''
-> -    ln -s npm-shrinkwrap.json package-lock.json
-
-Oh I see. We see this failure only now when this PR has reached `master`.
+Successfully created backport PR for `release-25.05`:
+- #460889
