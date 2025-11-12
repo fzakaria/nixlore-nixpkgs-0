@@ -1,27 +1,19 @@
 From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gildas: 20251001_c -> 20251101_a
-Date: Wed, 12 Nov 2025 11:42:43 +0000
-Message-ID: <460454.c3521511021@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 11:45:54 +0000
+Message-ID: <460454.r3453029072@nixpkgs.nixlore.dev>
 In-Reply-To: <460454@nixpkgs.nixlore.dev>
 References: <460454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460454#issuecomment-3521511021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460454#pullrequestreview-3453029072
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks go to me.
 
-Command: `nixpkgs-review pr 460454`
-Commit: `7a69b1e48a14caabd4056333621125135bb64b62`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gildas
+Reviewed-by: smaret <smaret@users.noreply.github.com>
