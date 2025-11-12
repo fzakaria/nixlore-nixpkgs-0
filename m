@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] team/nim: init
-Date: Wed, 12 Nov 2025 13:57:45 +0000
-Message-ID: <460881.rc2518416289@nixpkgs.nixlore.dev>
-In-Reply-To: <460881.rc2518265557@nixpkgs.nixlore.dev>
-References: <460881@nixpkgs.nixlore.dev> <460881.rc2518265557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.9.14 -> 1.10.3
+Date: Wed, 12 Nov 2025 13:57:46 +0000
+Message-ID: <460728.merged.1762955866@nixpkgs.nixlore.dev>
+In-Reply-To: <460728@nixpkgs.nixlore.dev>
+References: <460728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460881#discussion_r2518416289
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460728
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -706,6 +706,16 @@ with lib.maintainers;
-> [...]
->  
-> +  nim = {
-> +    members = [
-> +      eveeifyeve
-> +      daylinmorgan
-> +    ];
-> +    scope = "Maintains the nim lanaugage and build tooling.";
-> +    shortName = "nim-lang";
-
-Will be merged soon in #460932.
+Merged into master as 1b9f216bdd6437a27ecb0e6191b07a058ec33868.
