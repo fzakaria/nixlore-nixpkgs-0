@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutterPackages-source: clean
+Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2025-09-25 -> 0-unstable-2025-11-06
 Date: Wed, 12 Nov 2025 17:59:47 +0000
-Message-ID: <460613.merged.1762970387@nixpkgs.nixlore.dev>
-In-Reply-To: <460613@nixpkgs.nixlore.dev>
-References: <460613@nixpkgs.nixlore.dev>
+Message-ID: <460974.merged.1762970387@nixpkgs.nixlore.dev>
+In-Reply-To: <460974@nixpkgs.nixlore.dev>
+References: <460974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460613
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460974
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4d1151093af5d483d1900d9214a65e68bc21560.
+Merged into master as 8628dbeb99f9c736362fe0b0b8eed18ced25169c.
