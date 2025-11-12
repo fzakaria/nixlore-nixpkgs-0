@@ -1,47 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/70] ruff: 0.14.3 -> 0.14.4
-Date: Wed, 12 Nov 2025 18:02:48 +0000
-Message-ID: <460995.patch.a490811513e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/70] Merge master into staging-nixos
+Date: Wed, 12 Nov 2025 18:02:49 +0000
+Message-ID: <460995.patch.541f07fd3ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <460995@nixpkgs.nixlore.dev>
 References: <460995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460995/commits/a490811513e962c0d235e06cabc4546461ac3d4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460995/commits/541f07fd3ae7a086de900b2dd72b8d829e6bc049
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/0.14.3...0.14.4
-
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.14.4
----
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index c56b26a73cce..78619c4d6bee 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,18 +16,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.14.3";
-+  version = "0.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-iYXZyB0s3rlGV3HQLN1fuAohFUm/53VLAwA3Ahj6HzM=";
-+    hash = "sha256-jRH7OOT03MDomZAJM20+J4y5+xjN1ZAV27Z44O1qCEQ=";
-   };
- 
-   cargoBuildFlags = [ "--package=ruff" ];
- 
--  cargoHash = "sha256-dYXFNe+nglKelgzi2Afo0AJyt53qfCAJ7reTMMfjWOI=";
-+  cargoHash = "sha256-eY7QnKVrkXaNRWMaTxigNo0kf0oK9DQU4z9x4wC3Npw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+[nixlore: commit 541f07fd3ae7a086de900b2dd72b8d829e6bc049 is a merge and has no patch of its own.]
