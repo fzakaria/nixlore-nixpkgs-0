@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.25.0 -> 1.25.1
-Date: Wed, 12 Nov 2025 18:17:04 +0000
-Message-ID: <460739.reopened.1762971424@nixpkgs.nixlore.dev>
-In-Reply-To: <460739@nixpkgs.nixlore.dev>
-References: <460739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ocrmypdf: 16.11.1 -> 16.12.0
+Date: Wed, 12 Nov 2025 18:17:25 +0000
+Message-ID: <460811.closed.1762971445@nixpkgs.nixlore.dev>
+In-Reply-To: <460811@nixpkgs.nixlore.dev>
+References: <460811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460811
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
