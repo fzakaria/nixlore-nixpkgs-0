@@ -1,30 +1,27 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kanidm_1_8: init at 1.8.0
-Date: Wed, 12 Nov 2025 16:25:44 +0000
-Message-ID: <459785.c3522787438@nixpkgs.nixlore.dev>
-In-Reply-To: <459785@nixpkgs.nixlore.dev>
-References: <459785@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 17:17:44 +0000
+Message-ID: <459785.rc2519160853@nixpkgs.nixlore.dev>
+In-Reply-To: <459785.patch.5bd87c113f2c@nixpkgs.nixlore.dev>
+References: <459785@nixpkgs.nixlore.dev> <459785.patch.5bd87c113f2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459785#issuecomment-3522787438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459785#discussion_r2519160853
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9205,19 +9205,35 @@ with pkgs;
+> [...]
+> -  };
+> -  kanidm_1_6 = callPackage ../servers/kanidm/1_6.nix {
+> -    kanidmWithSecretProvisioning = kanidmWithSecretProvisioning_1_6;
+> -  };
+> -  kanidm_1_7 = callPackage ../servers/kanidm/1_7.nix {
+> -    kanidmWithSecretProvisioning = kanidmWithSecretProvisioning_1_7;
+> -  };
+> +  inherit
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459785 --additional-package kanidm_1_8.tests`
-Commit: `00ec07d9e4de6915832b4b0eb80cb86eea1541b9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kanidmWithSecretProvisioning_1_8
-- kanidm_1_8
-- kanidm_1_8.tests.kanidm
-- kanidm_1_8.tests.kanidm-provisioning
+Yes, I hate this too, but this is aligned with the recommended way. Technically the provisioning attributes don't need to be inside this inherit but doing so keeps them together.
