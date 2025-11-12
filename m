@@ -1,39 +1,38 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] alpaca: 8.2.2 -> 8.3.1
-Date: Wed, 12 Nov 2025 01:56:50 +0000
-Message-ID: <460830.patch.a676ad064366@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] alpaca: fix the integrated web-browser
+Date: Wed, 12 Nov 2025 01:56:51 +0000
+Message-ID: <460830.patch.f53dac859317@nixpkgs.nixlore.dev>
 In-Reply-To: <460830@nixpkgs.nixlore.dev>
 References: <460830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460830/commits/a676ad0643660e15953b97d33d82db73c07fd20d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460830/commits/f53dac85931735abd21bde46a900d220b05bcb9a
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alpaca/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/al/alpaca/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/al/alpaca/package.nix b/pkgs/by-name/al/alpaca/package.nix
-index 92ef58cba418..5747a7b8a68e 100644
+index 5747a7b8a68e..2b9f22054ea4 100644
 --- a/pkgs/by-name/al/alpaca/package.nix
 +++ b/pkgs/by-name/al/alpaca/package.nix
-@@ -31,14 +31,14 @@ let
- in
- pythonPackages.buildPythonApplication rec {
-   pname = "alpaca";
--  version = "8.2.2";
-+  version = "8.3.1";
-   pyproject = false; # Built with meson
+@@ -20,6 +20,7 @@
+   libportal,
+   webkitgtk_6_0,
+   pipewire,
++  glib-networking,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "Jeffser";
-     repo = "Alpaca";
-     tag = version;
--    hash = "sha256-i1qNLV+oKkZlS/v8jfJJc67lJBuW6j2Uz93vb1StD6g=";
-+    hash = "sha256-X3kITzZBcpN3kYDiT2PTu9UvuWQ/XSq3tVYYMa1btnY=";
-   };
+ let
+@@ -60,6 +61,7 @@ pythonPackages.buildPythonApplication rec {
+     libportal
+     webkitgtk_6_0
+     pipewire # pipewiresrc
++    glib-networking
+   ];
  
-   nativeBuildInputs = [
+   dependencies =
