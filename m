@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kanidm_1_8: init at 1.8.0
-Date: Wed, 12 Nov 2025 18:18:38 +0000
-Message-ID: <459785.closed.1762971518@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 18:18:39 +0000
+Message-ID: <459785.reopened.1762971519@nixpkgs.nixlore.dev>
 In-Reply-To: <459785@nixpkgs.nixlore.dev>
 References: <459785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
