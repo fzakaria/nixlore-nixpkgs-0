@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.41 -> 0.4.42
-Date: Wed, 12 Nov 2025 20:19:20 +0000
-Message-ID: <461034.c3523748349@nixpkgs.nixlore.dev>
-In-Reply-To: <461034@nixpkgs.nixlore.dev>
-References: <461034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Shuffle definitions and deprecate system.extraSystemBuilderCmds
+Date: Wed, 12 Nov 2025 20:19:28 +0000
+Message-ID: <460976.merged.1762978768@nixpkgs.nixlore.dev>
+In-Reply-To: <460976@nixpkgs.nixlore.dev>
+References: <460976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461034#issuecomment-3523748349
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460976
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging-nixos as a5b6d17bd787394b468c275b0b305453628fa537.
