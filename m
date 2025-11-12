@@ -1,17 +1,21 @@
-From: "senorsmile" <senorsmile@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sway: coredump starting around mid Sept 2025
-Date: Wed, 12 Nov 2025 20:05:15 +0000
-Message-ID: <449198.c3523700221@nixpkgs.nixlore.dev>
-In-Reply-To: <449198@nixpkgs.nixlore.dev>
-References: <449198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel: fix clang builds
+Date: Wed, 12 Nov 2025 22:05:56 +0000
+Message-ID: <449516.c3524108480@nixpkgs.nixlore.dev>
+In-Reply-To: <449516@nixpkgs.nixlore.dev>
+References: <449516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449198#issuecomment-3523700221
-X-GitHub-Login: senorsmile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449516#issuecomment-3524108480
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eyJhb This is most helpful!  
-I see that it's in release-25.05 now.  
-Do you know of a good way to track the PR / commit testing on hydra (which I presume is what's blocking merge to nixos-25.05)?
+> I'm not sure if it's feasible to have a package-set where localSystem (IIUC) also has isLLVM=true.
+
+It's not possible, I've tried...
+
+> I think @RossComputerGuy is the person to ask about that.
+
+Hmm? It's not entirely clear to me what my attention is needed for.
