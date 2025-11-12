@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gramps: 6.0.5 -> 6.0.6
-Date: Wed, 12 Nov 2025 06:42:54 +0000
-Message-ID: <460862.patch.12c6f72d4236@nixpkgs.nixlore.dev>
-In-Reply-To: <460862@nixpkgs.nixlore.dev>
-References: <460862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ocamlPackages.facile: unbreak
+Date: Wed, 12 Nov 2025 06:50:11 +0000
+Message-ID: <460860.c3520318129@nixpkgs.nixlore.dev>
+In-Reply-To: <460860@nixpkgs.nixlore.dev>
+References: <460860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460862/commits/12c6f72d4236c318c58156280906721301dbcf17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460860#issuecomment-3520318129
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gramps/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gr/gramps/package.nix b/pkgs/by-name/gr/gramps/package.nix
-index 000d5a6efc7c..7640fea4447f 100644
---- a/pkgs/by-name/gr/gramps/package.nix
-+++ b/pkgs/by-name/gr/gramps/package.nix
-@@ -23,7 +23,7 @@
- }:
- 
- python3Packages.buildPythonApplication rec {
--  version = "6.0.5";
-+  version = "6.0.6";
-   pname = "gramps";
-   pyproject = true;
- 
-@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "gramps-project";
-     repo = "gramps";
-     tag = "v${version}";
--    hash = "sha256-mCc79h+XovUSaehybIa64zR5hutbNh705Uil58sQh7I=";
-+    hash = "sha256-+sWO+c7haKXH42JVT6Zpz70cHdGC/TPgBUMSD+0+/JI=";
-   };
- 
-   patches = [
+Hmm. Bad try. Sorry for the noise.
