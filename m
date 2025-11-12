@@ -1,17 +1,23 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipeline: 3.0.1 -> 3.1.1
-Date: Tue, 11 Nov 2025 12:34:50 +0000
-Message-ID: <454141.r3447866455@nixpkgs.nixlore.dev>
-In-Reply-To: <454141@nixpkgs.nixlore.dev>
-References: <454141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orjson: fix build for riscv64
+Date: Wed, 12 Nov 2025 07:01:57 +0000
+Message-ID: <454437.rc2517142738@nixpkgs.nixlore.dev>
+In-Reply-To: <454437.patch.69831a46c7f5@nixpkgs.nixlore.dev>
+References: <454437@nixpkgs.nixlore.dev> <454437.patch.69831a46c7f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454141#pullrequestreview-3447866455
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454437#discussion_r2517142738
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+> @@ -4,6 +4,7 @@
+>    buildPythonPackage,
+>    fetchFromGitHub,
+>    pythonOlder,
+> +  fetchpatch2,
 
-Reviewed-by: RAVENz46 <RAVENz46@users.noreply.github.com>
+```suggestion
+```
