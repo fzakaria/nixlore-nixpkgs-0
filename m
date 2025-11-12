@@ -1,15 +1,17 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold: prepare to switch default from unwrapped to wrapped
-Date: Wed, 12 Nov 2025 22:11:34 +0000
-Message-ID: <461029.c3524124465@nixpkgs.nixlore.dev>
-In-Reply-To: <461029@nixpkgs.nixlore.dev>
-References: <461029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trickest-cli: 2.1.5 -> 2.1.6
+Date: Wed, 12 Nov 2025 22:16:09 +0000
+Message-ID: <461010.r3455738081@nixpkgs.nixlore.dev>
+In-Reply-To: <461010@nixpkgs.nixlore.dev>
+References: <461010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461029#issuecomment-3524124465
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461010#pullrequestreview-3455738081
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For a while, a link that nixpkgs-ci posted was failing to generate anything. Maybe that made the bot believe it was empty?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
