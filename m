@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.autofaiss: 2.17.0 -> 2.18.0
-Date: Wed, 12 Nov 2025 13:28:21 +0000
-Message-ID: <460558.merged.1762954101@nixpkgs.nixlore.dev>
-In-Reply-To: <460558@nixpkgs.nixlore.dev>
-References: <460558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] team/nim: init
+Date: Wed, 12 Nov 2025 13:30:52 +0000
+Message-ID: <460881.rc2518322983@nixpkgs.nixlore.dev>
+In-Reply-To: <460881.rc2518265557@nixpkgs.nixlore.dev>
+References: <460881@nixpkgs.nixlore.dev> <460881.rc2518265557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460558
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460881#discussion_r2518322983
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 599231e6b43c41502d02fe08d98a341106039d66.
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -706,6 +706,16 @@ with lib.maintainers;
+> [...]
+>  
+> +  nim = {
+> +    members = [
+> +      eveeifyeve
+> +      daylinmorgan
+> +    ];
+> +    scope = "Maintains the nim lanaugage and build tooling.";
+> +    shortName = "nim-lang";
+
+Let me know once all members are added to the GitHub team and I will trigger the sync for the .json file.
