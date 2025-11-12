@@ -1,43 +1,23 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tests.fetchtorrent: avoid builtins.convertHash
-Date: Wed, 12 Nov 2025 17:57:54 +0000
-Message-ID: <460994.patch.081f2178924e@nixpkgs.nixlore.dev>
-In-Reply-To: <460994@nixpkgs.nixlore.dev>
-References: <460994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-experimental: 0.3.4 -> 0.4.0
+Date: Wed, 12 Nov 2025 17:59:01 +0000
+Message-ID: <460914.c3523197858@nixpkgs.nixlore.dev>
+In-Reply-To: <460914@nixpkgs.nixlore.dev>
+References: <460914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460994/commits/081f2178924ea1b32583d0f89eb657490218754b
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460914#issuecomment-3523197858
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This function wasn't added until Nix 2.19, so we shouldn't (yet) be
-relying on it.
----
- pkgs/build-support/fetchtorrent/tests.nix | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+> @natsukium @sarahec I need langchain-classic for running unit test.
+> 
+> Can you add it ? or i need to create new PR ?
+> 
+> Info: https://github.com/langchain-ai/langchain-experimental/blob/5ec0c48b51494c73375031bf9ae6c0244bdefa51/libs/experimental/pyproject.toml#L31
 
-diff --git a/pkgs/build-support/fetchtorrent/tests.nix b/pkgs/build-support/fetchtorrent/tests.nix
-index c0ef386e2098..57ad7941c8a3 100644
---- a/pkgs/build-support/fetchtorrent/tests.nix
-+++ b/pkgs/build-support/fetchtorrent/tests.nix
-@@ -62,17 +62,7 @@ let
-   # Fixed output derivation hash is identical for all derivations: the empty
-   # directory.
-   fetchtorrentWithHash =
--    args:
--    fetchtorrent (
--      {
--        hash = builtins.convertHash {
--          hash = emptyDirectory.outputHash;
--          toHashFormat = "sri";
--          hashAlgo = emptyDirectory.outputHashAlgo;
--        };
--      }
--      // args
--    );
-+    args: fetchtorrent ({ hash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="; } // args);
- in
- # Seems almost but not quite worth using lib.mapCartesianProduct...
- builtins.mapAttrs (n: v: testers.invalidateFetcherByDrvHash fetchtorrentWithHash v) {
+I'm happy to create it for you. I'll give you the PR number when I'm done.
+
+UPDATE: It's in https://github.com/NixOS/nixpkgs/pull/461021. But `pyarrow` is currently broken so this won't build. @veprbl @cpcloud could you investigate?
