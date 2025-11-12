@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "worldofgeese" <worldofgeese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] lockbook-desktop: 25.10.23 -> 25.11.11
-Date: Wed, 12 Nov 2025 18:28:00 +0000
-Message-ID: <460999.c3523355941@nixpkgs.nixlore.dev>
-In-Reply-To: <460999@nixpkgs.nixlore.dev>
-References: <460999@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvm
+Date: Wed, 12 Nov 2025 18:28:33 +0000
+Message-ID: <460725.c3523358167@nixpkgs.nixlore.dev>
+In-Reply-To: <460725@nixpkgs.nixlore.dev>
+References: <460725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460999#issuecomment-3523355941
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460725#issuecomment-3523358167
+X-GitHub-Login: worldofgeese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it still work with Rust 1.86? (which is what stable has)
+It's [my Home Manager/nix-darwin flake](https://github.com/worldofgeese/fleek-nix-darwin). Happy to share it!
+
+I run `nix flake update --flake ~/.local/share/fleek/ && sudo nix run nix-darwin -- switch --flake ~/.local/share/fleek --impure` to upgrade.
