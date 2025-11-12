@@ -1,17 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add ctrl-os team to team list
-Date: Wed, 12 Nov 2025 13:21:59 +0000
-Message-ID: <460921.r3453420959@nixpkgs.nixlore.dev>
-In-Reply-To: <460921@nixpkgs.nixlore.dev>
-References: <460921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] team/nim: init
+Date: Wed, 12 Nov 2025 13:22:08 +0000
+Message-ID: <460881.c3521917240@nixpkgs.nixlore.dev>
+In-Reply-To: <460881@nixpkgs.nixlore.dev>
+References: <460881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460921#pullrequestreview-3453420959
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460881#issuecomment-3521917240
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We should get that github team created first once we decide the name.
 
-Reviewed-by: xanderio <xanderio@users.noreply.github.com>
+And to be clear: Yes, that's the best approach.
