@@ -1,15 +1,15 @@
-From: "syboxez" <syboxez@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: Fix casing and names for matrix
-Date: Wed, 12 Nov 2025 22:22:23 +0000
-Message-ID: <461054.c3524155419@nixpkgs.nixlore.dev>
-In-Reply-To: <461054@nixpkgs.nixlore.dev>
-References: <461054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyezvizapi: 1.0.4.2 -> 1.0.4.3
+Date: Wed, 12 Nov 2025 22:23:05 +0000
+Message-ID: <460851.merged.1762986185@nixpkgs.nixlore.dev>
+In-Reply-To: <460851@nixpkgs.nixlore.dev>
+References: <460851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461054#issuecomment-3524155419
-X-GitHub-Login: syboxez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460851
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this ends up being reopened, LGTM, at least for my Matrix name.
+Merged into master as 9cffc4e67932313c20815b86b1f1b03b77e31c60.
