@@ -1,24 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxmatcheq-lv2: mark as linux-only
-Date: Wed, 12 Nov 2025 22:18:19 +0000
-Message-ID: <460919.rc2519986497@nixpkgs.nixlore.dev>
-In-Reply-To: <460919.rc2518385256@nixpkgs.nixlore.dev>
-References: <460919@nixpkgs.nixlore.dev> <460919.rc2518385256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wkg: 0.12.0 -> 0.13.0
+Date: Wed, 12 Nov 2025 22:18:47 +0000
+Message-ID: <461013.r3455746741@nixpkgs.nixlore.dev>
+In-Reply-To: <461013@nixpkgs.nixlore.dev>
+References: <461013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460919#discussion_r2519986497
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461013#pullrequestreview-3455746741
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gx/gxmatcheq-lv2/package.nix b/pkgs/by-name/gx/gxmatcheq-lv2/package.nix
-> @@ -43,5 +43,6 @@ buildStdenv.mkDerivation (finalAttrs: {
->      description = "Matching Equalizer to apply EQ curve from one source to another source";
->      maintainers = with lib.maintainers; [ magnetophon ];
->      license = lib.licenses.gpl3;
-> +    broken = stdenv.hostPlatform.isDarwin;
+Approved.
 
-> That doesn't need a comment, correct?
-
-Correct.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
