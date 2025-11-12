@@ -1,40 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-ansible: 25.8.0 -> 25.11.1
-Date: Wed, 12 Nov 2025 16:15:24 +0000
-Message-ID: <460975.patch.9585027c7e65@nixpkgs.nixlore.dev>
-In-Reply-To: <460975@nixpkgs.nixlore.dev>
-References: <460975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: Shuffle definitions and deprecate system.extraSystemBuilderCmds
+Date: Wed, 12 Nov 2025 16:15:48 +0000
+Message-ID: <460976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460975/commits/9585027c7e6597b4d129ca318ab900ea39dfd6a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460976
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-ansible/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Shuffle:
+The definitions are now combined into a single option. Since they have no interdependencies, that's ok, but you may notice this trivial change by a changed hash, and analyzing with nix-diff.
 
-diff --git a/pkgs/development/python-modules/pytest-ansible/default.nix b/pkgs/development/python-modules/pytest-ansible/default.nix
-index b3218ffbec3a..fd51148d1fc4 100644
---- a/pkgs/development/python-modules/pytest-ansible/default.nix
-+++ b/pkgs/development/python-modules/pytest-ansible/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-ansible";
--  version = "25.8.0";
-+  version = "25.11.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "ansible";
-     repo = "pytest-ansible";
-     tag = "v${version}";
--    hash = "sha256-y90dvIY0Kvjvc7SYXgtAwNsP/D64k4pJ6rH+v79D1dM=";
-+    hash = "sha256-8pTw67Nn7BTLaygL/HZyQidzOdrqmbBToOK6TxpRPVo=";
-   };
- 
-   postPatch = ''
+Deprecation:
+Use the option `system.systemBuilderCommands` instead.
+
+Context:
+- https://github.com/NixOS/nixpkgs/pull/199595#pullrequestreview-3453333360
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460976
+base-commit: ccea08b7b36a1b1388c174d5b8398fcbb0bdb757
