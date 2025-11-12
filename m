@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scdoc: 1.11.3 -> 1.11.4
-Date: Wed, 12 Nov 2025 03:38:54 +0000
-Message-ID: <460842.reopened.1762918734@nixpkgs.nixlore.dev>
-In-Reply-To: <460842@nixpkgs.nixlore.dev>
-References: <460842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tealdeer: 1.8.0 -> 1.8.1
+Date: Wed, 12 Nov 2025 03:45:23 +0000
+Message-ID: <460820.r3451211967@nixpkgs.nixlore.dev>
+In-Reply-To: <460820@nixpkgs.nixlore.dev>
+References: <460820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460842
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460820#pullrequestreview-3451211967
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
