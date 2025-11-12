@@ -1,46 +1,43 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests.fetchtorrent: avoid builtins.convertHash
-Date: Wed, 12 Nov 2025 17:57:53 +0000
-Message-ID: <460994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests.fetchtorrent: avoid builtins.convertHash
+Date: Wed, 12 Nov 2025 17:57:54 +0000
+Message-ID: <460994.patch.081f2178924e@nixpkgs.nixlore.dev>
+In-Reply-To: <460994@nixpkgs.nixlore.dev>
+References: <460994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460994/commits/081f2178924ea1b32583d0f89eb657490218754b
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This function wasn't added until Nix 2.19, so we shouldn't (yet) be relying on it.
-
-Highlighted at https://github.com/NixOS/nixpkgs/pull/458193#pullrequestreview-3452841385
-
-Tagging @ma27 and @mweinelt as the folks who pointed the problem out.
-
-## Things done
-
-- Tested, as applicable:
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This function wasn't added until Nix 2.19, so we shouldn't (yet) be
+relying on it.
 ---
+ pkgs/build-support/fetchtorrent/tests.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460994
-base-commit: 26a29d17c0d408be0a1195afddac078885211a75
+diff --git a/pkgs/build-support/fetchtorrent/tests.nix b/pkgs/build-support/fetchtorrent/tests.nix
+index c0ef386e2098..57ad7941c8a3 100644
+--- a/pkgs/build-support/fetchtorrent/tests.nix
++++ b/pkgs/build-support/fetchtorrent/tests.nix
+@@ -62,17 +62,7 @@ let
+   # Fixed output derivation hash is identical for all derivations: the empty
+   # directory.
+   fetchtorrentWithHash =
+-    args:
+-    fetchtorrent (
+-      {
+-        hash = builtins.convertHash {
+-          hash = emptyDirectory.outputHash;
+-          toHashFormat = "sri";
+-          hashAlgo = emptyDirectory.outputHashAlgo;
+-        };
+-      }
+-      // args
+-    );
++    args: fetchtorrent ({ hash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="; } // args);
+ in
+ # Seems almost but not quite worth using lib.mapCartesianProduct...
+ builtins.mapAttrs (n: v: testers.invalidateFetcherByDrvHash fetchtorrentWithHash v) {
