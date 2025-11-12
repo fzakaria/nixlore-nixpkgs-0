@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsun: 5.2.0 -> 5.3.0
-Date: Wed, 12 Nov 2025 09:49:15 +0000
-Message-ID: <443571.c3521039946@nixpkgs.nixlore.dev>
-In-Reply-To: <443571@nixpkgs.nixlore.dev>
-References: <443571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] azure-cli-extensions: add acrcssc, aksarc, alias, aosm, arcappliance, arcdata, attestation, cloud-service, connectedk8s, and more
+Date: Wed, 12 Nov 2025 20:19:28 +0000
+Message-ID: <443796.c3523748771@nixpkgs.nixlore.dev>
+In-Reply-To: <443796@nixpkgs.nixlore.dev>
+References: <443796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443571#issuecomment-3521039946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443796#issuecomment-3523748771
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #460889
+@katexochen just pushed up linting fixes
