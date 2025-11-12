@@ -1,33 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] python312Packages.mypy-boto3-workspaces-web: 1.40.54 -> 1.40.73
+Subject: [PATCH 1/1] mmdbinspect: 0.2.0 -> 2.0.0
 Date: Wed, 12 Nov 2025 19:40:56 +0000
-Message-ID: <461026.patch.42f0d2e838d8@nixpkgs.nixlore.dev>
-In-Reply-To: <461026@nixpkgs.nixlore.dev>
-References: <461026@nixpkgs.nixlore.dev>
+Message-ID: <461027.patch.1071b223bb4a@nixpkgs.nixlore.dev>
+In-Reply-To: <461027@nixpkgs.nixlore.dev>
+References: <461027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461026/commits/42f0d2e838d85721355da31da7c7362959feed37
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461027/commits/1071b223bb4ab497507541a30e0bd4508f1a71cf
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mm/mmdbinspect/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index be4ea2210d15..224ddf074025 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1429,8 +1429,8 @@ in
-       "sha256-/N2wHasgisfb8fVCiKsNecyTZRGF7e111qr95hYEIac=";
+diff --git a/pkgs/by-name/mm/mmdbinspect/package.nix b/pkgs/by-name/mm/mmdbinspect/package.nix
+index 06a4b8505086..ede060b1a733 100644
+--- a/pkgs/by-name/mm/mmdbinspect/package.nix
++++ b/pkgs/by-name/mm/mmdbinspect/package.nix
+@@ -6,17 +6,17 @@
  
-   mypy-boto3-workspaces-web =
--    buildMypyBoto3Package "workspaces-web" "1.40.54"
--      "sha256-WN0pAbfJbsq+1LB1BM/S3goNS2sQlJka0Kn6ZCps2us=";
-+    buildMypyBoto3Package "workspaces-web" "1.40.73"
-+      "sha256-fMytWYfB05TBtTGKAF4/VBWUeuEwVApBe4BFq8mAkpM=";
+ buildGoModule rec {
+   pname = "mmdbinspect";
+-  version = "0.2.0";
++  version = "2.0.0";
  
-   mypy-boto3-xray =
-     buildMypyBoto3Package "xray" "1.40.61"
+   src = fetchFromGitHub {
+     owner = "maxmind";
+     repo = "mmdbinspect";
+     tag = "v${version}";
+-    hash = "sha256-PYn+NgJDZBP+9nIU0kxg9KYT0EV35omagspcsCpa9DM=";
++    hash = "sha256-3QEk8glTtUd1BACKNKNjli8cI8qsdGMeFb9fVVAbLSs=";
+     fetchSubmodules = true;
+   };
+ 
+-  vendorHash = "sha256-HNgofsfMsqXttnrNDIPgLHag+2hqQTREomcesWldpMo=";
++  vendorHash = "sha256-qQTllOx1GRKven+zItnU9Uf0l9HfRt5b6YkloJSrDKk=";
+ 
+   ldflags = [
+     "-s"
