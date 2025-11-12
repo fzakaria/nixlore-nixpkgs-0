@@ -1,55 +1,73 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.lwt_camlp4: remove at unstable-2018-03-25
-Date: Wed, 12 Nov 2025 06:41:15 +0000
-Message-ID: <460861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.lwt_camlp4: remove at unstable-2018-03-25
+Date: Wed, 12 Nov 2025 06:41:16 +0000
+Message-ID: <460861.patch.29571616e29c@nixpkgs.nixlore.dev>
+In-Reply-To: <460861@nixpkgs.nixlore.dev>
+References: <460861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460861/commits/29571616e29c749db3172bd5e8913391c120fc49
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This library has been deprecated and depends on `dune` 1 and `camlp4`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/ocaml-modules/lwt/camlp4.nix | 34 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/lwt/camlp4.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460861
-base-commit: 8bdf84d9aec5e2260cb81083c3e20cc30a964bbc
+diff --git a/pkgs/development/ocaml-modules/lwt/camlp4.nix b/pkgs/development/ocaml-modules/lwt/camlp4.nix
+deleted file mode 100644
+index 8466e20e9f48..000000000000
+--- a/pkgs/development/ocaml-modules/lwt/camlp4.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  buildDunePackage,
+-  camlp4,
+-}:
+-
+-buildDunePackage rec {
+-  pname = "lwt_camlp4";
+-  version = "unstable-2018-03-25";
+-
+-  src = fetchFromGitHub {
+-    owner = "ocsigen";
+-    repo = pname;
+-    rev = "45f25a081e01071ab566924b48ba5f7553bb33ac";
+-    sha256 = "1lv8z6ljfy47yvxmwf5jrvc5d3dc90r1n291x53j161sf22ddrk9";
+-  };
+-
+-  duneVersion = "1";
+-
+-  minimalOCamlVersion = "4.02";
+-
+-  nativeBuildInputs = [ camlp4 ];
+-  propagatedBuildInputs = [ camlp4 ];
+-
+-  preBuild = "rm META.lwt_camlp4";
+-
+-  meta = {
+-    description = "Camlp4 syntax extension for Lwt (deprecated)";
+-    license = lib.licenses.lgpl21;
+-    inherit (src.meta) homepage;
+-    maintainers = [ lib.maintainers.vbgl ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index bbcebaa75530..d38c23d0d40b 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1114,8 +1114,6 @@ let
+ 
+         lwt-canceler = callPackage ../development/ocaml-modules/lwt-canceler { };
+ 
+-        lwt_camlp4 = callPackage ../development/ocaml-modules/lwt/camlp4.nix { };
+-
+         lwt-dllist = callPackage ../development/ocaml-modules/lwt-dllist { };
+ 
+         lwt_eio = callPackage ../development/ocaml-modules/lwt_eio { };
