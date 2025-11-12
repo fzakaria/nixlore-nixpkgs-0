@@ -1,15 +1,48 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "remyvv" <remyvv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libnest2d, python3Packages.libsavitar: fix build with cmake4; python3Packages.libarcus, python3Packages.pynest2d: fix build
-Date: Wed, 12 Nov 2025 21:06:39 +0000
-Message-ID: <458513.merged.1762981599@nixpkgs.nixlore.dev>
-In-Reply-To: <458513@nixpkgs.nixlore.dev>
-References: <458513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddev: 1.24.8 -> 1.24.10
+Date: Wed, 12 Nov 2025 21:14:23 +0000
+Message-ID: <458450.c3523961893@nixpkgs.nixlore.dev>
+In-Reply-To: <458450@nixpkgs.nixlore.dev>
+References: <458450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458513
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458450#issuecomment-3523961893
+X-GitHub-Login: remyvv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3eef293ea180ef8b46c4b977c5b33cda61563ef.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458450`
+Commit: `dc1ef0aa9c307b83d201017d8f6119fa217e29f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ddev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ddev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ddev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ddev
