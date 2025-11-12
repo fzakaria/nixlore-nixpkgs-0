@@ -1,58 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainer-list: drop matrix entries which are not reachable, update snaki's matrix handle
-Date: Wed, 12 Nov 2025 21:44:21 +0000
-Message-ID: <461056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer-list: drop matrix entries which are not reachable
+Date: Wed, 12 Nov 2025 21:44:22 +0000
+Message-ID: <461056.patch.1957effcb984@nixpkgs.nixlore.dev>
+In-Reply-To: <461056@nixpkgs.nixlore.dev>
+References: <461056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461056/commits/1957effcb98417a3be43107f8f079026c7f6d393
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with
-```
-nix repl> :b builtins.toFile "maintainers.json" (builtins.toJSON (lib.attrValues (lib.mapAttrs (_: m: m.matrix) (lib.filterAttrs (_: m: builtins.hasAttr "matrix" m) lib.maintainers))))
-jq -r '.[]' /nix/store/9490h7gxsyl5ncyjabp9p0l76ijw8j8g-maintainers.json | xargs -I{} sh -c 'echo {}; curl "https://matrix.org/_matrix/client/r0/profile/{}"; echo'
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461056
-base-commit: baba1388b9c89926db757496e855e287bc73efe7
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9d595ea0a4a5..10263f1d9c4f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14282,7 +14282,6 @@
+   };
+   l3af = {
+     email = "L3afMeAlon3@gmail.com";
+-    matrix = "@L3afMe:matrix.org";
+     github = "L3afMe";
+     githubId = 72546287;
+     name = "L3af";
+@@ -24400,7 +24399,6 @@
+   };
+   snaki = {
+     email = "ek@kyouma.net";
+-    matrix = "@snaki:kescher.at";
+     name = "emily";
+     github = "snaakey";
+     githubId = 38018554;
