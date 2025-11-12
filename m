@@ -1,31 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dysk: 3.3.0 -> 3.4.0, adopt by osbm
-Date: Wed, 12 Nov 2025 13:23:23 +0000
-Message-ID: <460631.r3453427498@nixpkgs.nixlore.dev>
-In-Reply-To: <460631@nixpkgs.nixlore.dev>
-References: <460631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] team/nim: init
+Date: Wed, 12 Nov 2025 13:24:00 +0000
+Message-ID: <460881.rc2518298291@nixpkgs.nixlore.dev>
+In-Reply-To: <460881.rc2518265557@nixpkgs.nixlore.dev>
+References: <460881@nixpkgs.nixlore.dev> <460881.rc2518265557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460631#pullrequestreview-3453427498
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460881#discussion_r2518298291
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -706,6 +706,16 @@ with lib.maintainers;
+> [...]
+>  
+> +  nim = {
+> +    members = [
+> +      eveeifyeve
+> +      daylinmorgan
+> +    ];
+> +    scope = "Maintains the nim lanaugage and build tooling.";
+> +    shortName = "nim-lang";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 460631`
-Commit: `b02b789a0a215be8eeaa7df8a6a05770f4b8e49a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dysk
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Thanks, fixed.
