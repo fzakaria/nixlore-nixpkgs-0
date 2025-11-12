@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2025.10.3 -> 2025.10.4
-Date: Wed, 12 Nov 2025 13:54:52 +0000
-Message-ID: <460741.c3522068062@nixpkgs.nixlore.dev>
-In-Reply-To: <460741@nixpkgs.nixlore.dev>
-References: <460741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
+Date: Wed, 12 Nov 2025 13:55:43 +0000
+Message-ID: <460892.c3522071796@nixpkgs.nixlore.dev>
+In-Reply-To: <460892@nixpkgs.nixlore.dev>
+References: <460892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460741#issuecomment-3522068062
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#issuecomment-3522071796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this is a side-effect of #451168.
+> I went ahead and changed the license. Maybe you want to squash the last two commits.
+> 
+> I'm also not able to build yt-dlp-ejs (while building yt-dlp), apparently due to a missing package-lock.json. I repeated it on a second system with the same problem, just like ofborg here. `ERROR: The package-lock.json file does not exist!`
+
+I first pushed it without that file 😅
