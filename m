@@ -1,83 +1,84 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.in-toto-attestation: init at 0.9.3
-Date: Wed, 12 Nov 2025 13:48:25 +0000
-Message-ID: <460928.patch.dd84201d6e44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.opentelemetry-distro: init at 0.55b0
+Date: Wed, 12 Nov 2025 13:48:26 +0000
+Message-ID: <460928.patch.81fba9fd680b@nixpkgs.nixlore.dev>
 In-Reply-To: <460928@nixpkgs.nixlore.dev>
 References: <460928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460928/commits/dd84201d6e44c19197357452f58f7603ee677a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460928/commits/81fba9fd680beea90bc8659e9cf4f70eac41c6eb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../in-toto-attestation/default.nix           | 44 +++++++++++++++++++
+ .../opentelemetry-distro/default.nix          | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/in-toto-attestation/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-distro/default.nix
 
-diff --git a/pkgs/development/python-modules/in-toto-attestation/default.nix b/pkgs/development/python-modules/in-toto-attestation/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-distro/default.nix b/pkgs/development/python-modules/opentelemetry-distro/default.nix
 new file mode 100644
-index 000000000000..44d46570a88d
+index 000000000000..8d764a5bef34
 --- /dev/null
-+++ b/pkgs/development/python-modules/in-toto-attestation/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/opentelemetry-distro/default.nix
+@@ -0,0 +1,45 @@
 +{
-+  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  opentelemetry-instrumentation,
 +
 +  # build-system
 +  hatchling,
 +
 +  # dependencies
-+  protobuf,
++  opentelemetry-api,
++  opentelemetry-sdk,
++
++  # tests
++  opentelemetry-test-utils,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "in-toto-attestation";
-+  version = "0.9.3";
++  pname = "opentelemetry-distro";
++  inherit (opentelemetry-instrumentation) src version;
 +  pyproject = true;
 +
-+  # Tags on GitHub do not match the Pypi versions
-+  src = fetchPypi {
-+    pname = "in_toto_attestation";
-+    inherit version;
-+    hash = "sha256-zAz5dBfZSVO5/ubp1BWhHFm01HzuTxN0b/6TWyjj6MQ=";
-+  };
++  sourceRoot = "${src.name}/opentelemetry-distro";
 +
-+  build-system = [
-+    hatchling
-+  ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    protobuf
++    opentelemetry-api
++    opentelemetry-instrumentation
++    opentelemetry-sdk
 +  ];
 +
-+  pythonImportsCheck = [ "in_toto_attestation" ];
++  nativeCheckInputs = [
++    opentelemetry-test-utils
++    pytestCheckHook
++  ];
 +
-+  # No tests in the Pypi archive
-+  doCheck = false;
++  pythonImportsCheck = [ "opentelemetry.distro" ];
 +
-+  meta = {
-+    description = "Python implementation of in-toto attestations";
-+    homepage = "https://github.com/in-toto/attestation/tree/main/python";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
++  passthru.updateScript = opentelemetry-api.updateScript;
++
++  meta = opentelemetry-instrumentation.meta // {
++    description = "OpenTelemetry Python Distro";
++    homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-distro";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba89f00430b1..528ea1a3185a 100644
+index 528ea1a3185a..463ebbbae93d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7142,6 +7142,8 @@ self: super: with self; {
+@@ -11150,6 +11150,8 @@ self: super: with self; {
  
-   in-place = callPackage ../development/python-modules/in-place { };
+   opentelemetry-api = callPackage ../development/python-modules/opentelemetry-api { };
  
-+  in-toto-attestation = callPackage ../development/python-modules/in-toto-attestation { };
++  opentelemetry-distro = callPackage ../development/python-modules/opentelemetry-distro { };
 +
-   incomfort-client = callPackage ../development/python-modules/incomfort-client { };
- 
-   incremental = callPackage ../development/python-modules/incremental { };
+   opentelemetry-exporter-otlp =
+     callPackage ../development/python-modules/opentelemetry-exporter-otlp
+       { };
