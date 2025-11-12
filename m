@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.ocrmypdf: 16.11.1 -> 16.12.0
-Date: Wed, 12 Nov 2025 18:17:25 +0000
-Message-ID: <460811.closed.1762971445@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 18:17:26 +0000
+Message-ID: <460811.reopened.1762971446@nixpkgs.nixlore.dev>
 In-Reply-To: <460811@nixpkgs.nixlore.dev>
 References: <460811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
