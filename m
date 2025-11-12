@@ -1,61 +1,83 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.kagglehub: init at 0.3.13
-Date: Wed, 12 Nov 2025 13:48:24 +0000
-Message-ID: <460928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.in-toto-attestation: init at 0.9.3
+Date: Wed, 12 Nov 2025 13:48:25 +0000
+Message-ID: <460928.patch.dd84201d6e44@nixpkgs.nixlore.dev>
+In-Reply-To: <460928@nixpkgs.nixlore.dev>
+References: <460928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460928/commits/dd84201d6e44c19197357452f58f7603ee677a91
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [kagglehub](https://github.com/Kaggle/kagglehub), a Python library to access Kaggle resources.
-
-- **python3Packages.in-toto-attestation: init at 0.9.3**
-- **python3Packages.model-signing: init at 1.1.1**
-- **python3Packages.kagglehub: init at 0.3.13**
-
 ---
+ .../in-toto-attestation/default.nix           | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/in-toto-attestation/default.nix
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460928
-base-commit: f773354d4bb1ce325581f3760def8506766d9315
+diff --git a/pkgs/development/python-modules/in-toto-attestation/default.nix b/pkgs/development/python-modules/in-toto-attestation/default.nix
+new file mode 100644
+index 000000000000..44d46570a88d
+--- /dev/null
++++ b/pkgs/development/python-modules/in-toto-attestation/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++
++  # build-system
++  hatchling,
++
++  # dependencies
++  protobuf,
++}:
++
++buildPythonPackage rec {
++  pname = "in-toto-attestation";
++  version = "0.9.3";
++  pyproject = true;
++
++  # Tags on GitHub do not match the Pypi versions
++  src = fetchPypi {
++    pname = "in_toto_attestation";
++    inherit version;
++    hash = "sha256-zAz5dBfZSVO5/ubp1BWhHFm01HzuTxN0b/6TWyjj6MQ=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    protobuf
++  ];
++
++  pythonImportsCheck = [ "in_toto_attestation" ];
++
++  # No tests in the Pypi archive
++  doCheck = false;
++
++  meta = {
++    description = "Python implementation of in-toto attestations";
++    homepage = "https://github.com/in-toto/attestation/tree/main/python";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ba89f00430b1..528ea1a3185a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7142,6 +7142,8 @@ self: super: with self; {
+ 
+   in-place = callPackage ../development/python-modules/in-place { };
+ 
++  in-toto-attestation = callPackage ../development/python-modules/in-toto-attestation { };
++
+   incomfort-client = callPackage ../development/python-modules/incomfort-client { };
+ 
+   incremental = callPackage ../development/python-modules/incremental { };
