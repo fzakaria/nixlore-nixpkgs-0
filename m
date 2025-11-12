@@ -1,17 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.pint: 0.24.4 -> 0.25.2
-Date: Wed, 12 Nov 2025 09:47:55 +0000
-Message-ID: <460297.c3521034996@nixpkgs.nixlore.dev>
-In-Reply-To: <460297@nixpkgs.nixlore.dev>
-References: <460297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscoq -> 2.3.0 & add vsrocq extension
+Date: Wed, 12 Nov 2025 10:24:40 +0000
+Message-ID: <460186.rc2517751056@nixpkgs.nixlore.dev>
+In-Reply-To: <460186.patch.d03b7559109c@nixpkgs.nixlore.dev>
+References: <460186@nixpkgs.nixlore.dev> <460186.patch.d03b7559109c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460297#issuecomment-3521034996
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460186#discussion_r2517751056
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you explain why this needs to go to staging-next? I see `python312Packages.pint` and `python313Packages.pint` successful on all platforms
+> diff --git a/pkgs/development/coq-modules/vscoq-language-server/default.nix b/pkgs/development/coq-modules/vscoq-language-server/default.nix
+> @@ -16,6 +16,7 @@ let
+>      in
+>      with lib.versions;
+>      lib.switch coq.coq-version [
+> +      (case (range "8.18" "9.1") "2.3.0")
 
-Yea you are right, it had to go to `staging` in previous updates. I will merge when CI is green.
+Any reason not to package directly version 2.3.3? It seems that this is the one who officially supports Rocq 9.1, and it has some bug fixes.
