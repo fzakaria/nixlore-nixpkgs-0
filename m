@@ -1,15 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.26.2 -> 0.27.0
-Date: Wed, 12 Nov 2025 07:21:35 +0000
-Message-ID: <460777.merged.1762932095@nixpkgs.nixlore.dev>
-In-Reply-To: <460777@nixpkgs.nixlore.dev>
-References: <460777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mcaselector: 2.5.3 -> 2.6.1
+Date: Wed, 12 Nov 2025 07:29:23 +0000
+Message-ID: <460868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460777
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f367737750f79b1598c0f6a2390c91661b43698c.
+Bot-based backport to `release-25.05`, triggered by a label in #460504.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460868
+base-commit: ce78c1cb66a39621c5bec800fdc74c2aae485997
