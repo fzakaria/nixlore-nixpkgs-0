@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.lxc: fix lxc test and move to runTestOn
-Date: Wed, 12 Nov 2025 05:46:17 +0000
-Message-ID: <460219.merged.1762926377@nixpkgs.nixlore.dev>
-In-Reply-To: <460219@nixpkgs.nixlore.dev>
-References: <460219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openai: 2.6.0 -> 2.7.2
+Date: Wed, 12 Nov 2025 06:01:58 +0000
+Message-ID: <460182.merged.1762927318@nixpkgs.nixlore.dev>
+In-Reply-To: <460182@nixpkgs.nixlore.dev>
+References: <460182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460219
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460182
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba01a5e80678c5286cf357de07f1d7a3403b8d9e.
+Merged into staging-next as 61630d4ab5d879367242ce31672bde12cb9cb773.
