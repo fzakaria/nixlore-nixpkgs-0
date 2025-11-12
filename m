@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 1.117.3 -> 1.118.2
-Date: Wed, 12 Nov 2025 22:49:37 +0000
-Message-ID: <460541.merged.1762987777@nixpkgs.nixlore.dev>
-In-Reply-To: <460541@nixpkgs.nixlore.dev>
-References: <460541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: use fixpoint argument of `mkDerivation`
+Date: Wed, 12 Nov 2025 23:36:17 +0000
+Message-ID: <460132.c3524344050@nixpkgs.nixlore.dev>
+In-Reply-To: <460132@nixpkgs.nixlore.dev>
+References: <460132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460541
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460132#issuecomment-3524344050
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e5d9f91681b1d30405f2fbfafdf90d3e90aa1cb.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460132`
+Commit: `8d53797b89b4e46eedc19eb9a993b9f127c6f096`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- makemkv
