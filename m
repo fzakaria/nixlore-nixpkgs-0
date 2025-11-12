@@ -1,29 +1,52 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxmatcheq-lv2: mark as linux-only
+Subject: [PATCH 3/3] jenkins: Use stdenvNoCC instead of stdenv to build package
 Date: Wed, 12 Nov 2025 21:37:09 +0000
-Message-ID: <460919.rc2519893700@nixpkgs.nixlore.dev>
-In-Reply-To: <460919.rc2518385256@nixpkgs.nixlore.dev>
-References: <460919@nixpkgs.nixlore.dev> <460919.rc2518385256@nixpkgs.nixlore.dev>
+Message-ID: <461051.patch.a43903b36c8d@nixpkgs.nixlore.dev>
+In-Reply-To: <461051@nixpkgs.nixlore.dev>
+References: <461051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460919#discussion_r2519893700
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461051/commits/a43903b36c8d3ecb952ce98aebf61285eda2fbd9
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gx/gxmatcheq-lv2/package.nix b/pkgs/by-name/gx/gxmatcheq-lv2/package.nix
-> @@ -43,5 +43,6 @@ buildStdenv.mkDerivation (finalAttrs: {
->      description = "Matching Equalizer to apply EQ curve from one source to another source";
->      maintainers = with lib.maintainers; [ magnetophon ];
->      license = lib.licenses.gpl3;
-> +    broken = stdenv.hostPlatform.isDarwin;
+A C compiler is not needed in order to build Jenkins. So use stdenvNoCC
+instead.
 
-> /proc/cpuinfo is very Linux specific.
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+---
+ pkgs/by-name/je/jenkins/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Hmm, so it probably never actually did build on darwin then.
-Seems like I misremembered, since I can't find any evidence of it building on darwin.
-Is there a place where I can make sure?
-
-So I'll remove the ``broken`` line and will use ``platforms`` instead.
-That doesn't need a comment, correct?
+diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
+index c0e4d591da6c..f8e534041458 100644
+--- a/pkgs/by-name/je/jenkins/package.nix
++++ b/pkgs/by-name/je/jenkins/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchurl,
+   common-updater-scripts,
+   coreutils,
+@@ -16,7 +16,7 @@
+   curl,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "jenkins";
+   version = "2.528.1";
+ 
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = { inherit (nixosTests) jenkins jenkins-cli; };
+ 
+     updateScript = writeScript "update.sh" ''
+-      #!${stdenv.shell}
++      #!${stdenvNoCC.shell}
+       set -o errexit
+       PATH=${
+         lib.makeBinPath [
