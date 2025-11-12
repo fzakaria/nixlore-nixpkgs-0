@@ -1,32 +1,29 @@
-From: "zimward" <zimward@zimward.moe>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/polkit: reload if rule-file was changed
-Date: Wed, 12 Nov 2025 11:21:42 +0000
-Message-ID: <460903.patch.7e25c714dcad@nixpkgs.nixlore.dev>
-In-Reply-To: <460903@nixpkgs.nixlore.dev>
-References: <460903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zzz: init at 0.2.0
+Date: Wed, 12 Nov 2025 11:22:13 +0000
+Message-ID: <460833.rc2517925511@nixpkgs.nixlore.dev>
+In-Reply-To: <460833.rc2517457555@nixpkgs.nixlore.dev>
+References: <460833@nixpkgs.nixlore.dev> <460833.rc2517457555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460903/commits/7e25c714dcade650f786d8d0251ffbacbce2cc1e
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460833#discussion_r2517925511
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/polkit.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/zz/zzz/package.nix b/pkgs/by-name/zz/zzz/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    repo = "zzz";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-gm/fzhgGM2kns051PKY223uesctvMj9LmLc4btUsTt8=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace zzz.c --replace-fail \
+> +      'setenv("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", 1);' 'setenv("PATH", "/run/wrappers/bin:/run/current-system/sw/bin", 1);'
 
-diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-index 5d37cdf65115..27a70c7c4896 100644
---- a/nixos/modules/security/polkit.nix
-+++ b/nixos/modules/security/polkit.nix
-@@ -73,6 +73,9 @@ in
-     ];
- 
-     systemd.services.polkit.restartTriggers = [ config.system.path ];
-+    systemd.services.polkit.reloadTriggers = [
-+      config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
-+    ];
-     systemd.services.polkit.stopIfChanged = false;
- 
-     # The polkit daemon reads action/rule files
+hopefully this value is never needed or used, only there as an absolute fallback 
+
+if you use `zzz` from `nixpkgs` hopefully you are generating your `/etc/zzz.d/*` scripts with `nix` and generating your `PATH` that way
