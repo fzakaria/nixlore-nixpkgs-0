@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteto: 3.13.0 -> 3.13.1
-Date: Wed, 12 Nov 2025 23:35:56 +0000
-Message-ID: <460888.reopened.1762990556@nixpkgs.nixlore.dev>
-In-Reply-To: <460888@nixpkgs.nixlore.dev>
-References: <460888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyocd: 0.40.0 -> 0.41.0
+Date: Wed, 12 Nov 2025 23:36:04 +0000
+Message-ID: <460828.reopened.1762990564@nixpkgs.nixlore.dev>
+In-Reply-To: <460828@nixpkgs.nixlore.dev>
+References: <460828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460828
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
