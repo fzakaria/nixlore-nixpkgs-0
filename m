@@ -1,89 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] discord-ptb: 0.0.169 -> 0.0.171
-Date: Wed, 12 Nov 2025 21:27:08 +0000
-Message-ID: <461049.patch.e3ae3888c711@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] talhelper: 3.0.41 -> 3.0.42
+Date: Wed, 12 Nov 2025 21:27:09 +0000
+Message-ID: <461049.patch.332ab4d890cf@nixpkgs.nixlore.dev>
 In-Reply-To: <461049@nixpkgs.nixlore.dev>
 References: <461049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461049/commits/e3ae3888c7114fc5d20f21080f9a1b4ba4036aa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461049/commits/332ab4d890cf872f7d5d9b3626d80d79380f439e
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/discord/sources.json   | 48 +++++++++----------
- 1 file changed, 24 insertions(+), 24 deletions(-)
+ pkgs/by-name/ta/talhelper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/sources.json b/pkgs/applications/networking/instant-messengers/discord/sources.json
-index d85123e24952..6ee48bc54244 100644
---- a/pkgs/applications/networking/instant-messengers/discord/sources.json
-+++ b/pkgs/applications/networking/instant-messengers/discord/sources.json
-@@ -1,42 +1,42 @@
- {
-   "linux-canary": {
--    "hash": "sha256-hhrjKkXnhHm8gntPMGjst1eLu8xqube73lnbW5TEINY=",
--    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.819/discord-canary-0.0.819.tar.gz",
--    "version": "0.0.819"
-+    "hash": "sha256-Ed/VSiwvpwbdcL4v2v/bd1M3g27mQ7+n0RbqqeZdcYU=",
-+    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.832/discord-canary-0.0.832.tar.gz",
-+    "version": "0.0.832"
-   },
-   "linux-development": {
--    "hash": "sha256-1zlRLOxWUA7QNAMi2SRWCdnx1dbmkwWQSCl7Pyexoac=",
--    "url": "https://development.dl2.discordapp.net/apps/linux/0.0.93/discord-development-0.0.93.tar.gz",
--    "version": "0.0.93"
-+    "hash": "sha256-EVkjWoqWl9Z+iHCLPOLu4PIUb2wC3HVcPVjOVz++IVw=",
-+    "url": "https://development.dl2.discordapp.net/apps/linux/0.0.94/discord-development-0.0.94.tar.gz",
-+    "version": "0.0.94"
-   },
-   "linux-ptb": {
--    "hash": "sha256-IK02ro+c2fzsu7vMf/zl0cFxA2jmf7NCv3M2XJ5/EMs=",
--    "url": "https://ptb.dl2.discordapp.net/apps/linux/0.0.169/discord-ptb-0.0.169.tar.gz",
--    "version": "0.0.169"
-+    "hash": "sha256-79uScgULDIh+Ci8RHSEDT8y8xX5mxFbbPQ+TJn7iPZU=",
-+    "url": "https://ptb.dl2.discordapp.net/apps/linux/0.0.171/discord-ptb-0.0.171.tar.gz",
-+    "version": "0.0.171"
-   },
-   "linux-stable": {
--    "hash": "sha256-PN1E8GjVopEPGW9ISb0y1Lo7nnj30CXylW0nTR1Pc6U=",
--    "url": "https://stable.dl2.discordapp.net/apps/linux/0.0.117/discord-0.0.117.tar.gz",
--    "version": "0.0.117"
-+    "hash": "sha256-/NfgHBXsUWYoDEVGz13GBU1ISpSdB5OmrjhSN25SBMg=",
-+    "url": "https://stable.dl2.discordapp.net/apps/linux/0.0.119/discord-0.0.119.tar.gz",
-+    "version": "0.0.119"
-   },
-   "osx-canary": {
--    "hash": "sha256-bBimaZYUjkd7MwiqJiNjgQpiBOEUAVhTFOoQ/cnR+K0=",
--    "url": "https://canary.dl2.discordapp.net/apps/osx/0.0.923/DiscordCanary.dmg",
--    "version": "0.0.923"
-+    "hash": "sha256-x/9U+cb1M8MXG99PriElUA+ZGIULMsNRLaNB542ac4w=",
-+    "url": "https://canary.dl2.discordapp.net/apps/osx/0.0.936/DiscordCanary.dmg",
-+    "version": "0.0.936"
-   },
-   "osx-development": {
--    "hash": "sha256-x4i/bbaR4XjzyZGkVerUl8oxxhm01A+2tpN+UEtKwwc=",
--    "url": "https://development.dl2.discordapp.net/apps/osx/0.0.105/DiscordDevelopment.dmg",
--    "version": "0.0.105"
-+    "hash": "sha256-y840b3WlWnSK+22l7AoasQbDmbB+2LOzbxA13yJxrPA=",
-+    "url": "https://development.dl2.discordapp.net/apps/osx/0.0.106/DiscordDevelopment.dmg",
-+    "version": "0.0.106"
-   },
-   "osx-ptb": {
--    "hash": "sha256-WWWeVzutLK8s1/asR95fMx6CuqM4Q/XFalMNWrBZbrc=",
--    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.201/DiscordPTB.dmg",
--    "version": "0.0.201"
-+    "hash": "sha256-AxO2DxBelp2mtYUWot/WtIa72Du53gGCcmPnx+x1FOw=",
-+    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.203/DiscordPTB.dmg",
-+    "version": "0.0.203"
-   },
-   "osx-stable": {
--    "hash": "sha256-k4S9UyO2GLmT/nnR1BUcUVjhFvxjGeQv2tbuZzEh8Ro=",
--    "url": "https://stable.dl2.discordapp.net/apps/osx/0.0.369/Discord.dmg",
--    "version": "0.0.369"
-+    "hash": "sha256-OjHYJNZlM/cOLM61qvoauzNl3f/GVPdJMsnM+kxc/38=",
-+    "url": "https://stable.dl2.discordapp.net/apps/osx/0.0.371/Discord.dmg",
-+    "version": "0.0.371"
-   }
- }
+diff --git a/pkgs/by-name/ta/talhelper/package.nix b/pkgs/by-name/ta/talhelper/package.nix
+index 0fbfeb1e2f40..b5a23bd23a4b 100644
+--- a/pkgs/by-name/ta/talhelper/package.nix
++++ b/pkgs/by-name/ta/talhelper/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "talhelper";
+-  version = "3.0.41";
++  version = "3.0.42";
+ 
+   src = fetchFromGitHub {
+     owner = "budimanjojo";
+     repo = "talhelper";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-m9BHf535wNSfDhttNKezwetf1tbblh01i00xP/OAuh0=";
++    hash = "sha256-3yVKzny2R+ZA/fmIMJauul/FFNzxkB38LFozxHSpJD8=";
+   };
+ 
+-  vendorHash = "sha256-5cR2L/ex5efw6Wh+gNvZeyPZvTW/vX8LmqM74dwU2Bo=";
++  vendorHash = "sha256-BUcg08eVouYD9HAO/V1ranuot+ulWbSUqpJgJi5lHWw=";
+ 
+   ldflags = [
+     "-s"
