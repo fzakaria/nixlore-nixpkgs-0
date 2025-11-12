@@ -1,27 +1,33 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests.fetchtorrent: verify and delete in postFetch
-Date: Wed, 12 Nov 2025 17:59:32 +0000
-Message-ID: <458193.rc2519279877@nixpkgs.nixlore.dev>
-In-Reply-To: <458193.rc2517840124@nixpkgs.nixlore.dev>
-References: <458193@nixpkgs.nixlore.dev> <458193.rc2517840124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.10.3 -> 1.13.1
+Date: Wed, 12 Nov 2025 18:35:18 +0000
+Message-ID: <458076.rc2519384647@nixpkgs.nixlore.dev>
+In-Reply-To: <458076.patch.b86eb881c59f@nixpkgs.nixlore.dev>
+References: <458076@nixpkgs.nixlore.dev> <458076.patch.b86eb881c59f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458193#discussion_r2519279877
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458076#discussion_r2519384647
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchtorrent/tests.nix b/pkgs/build-support/fetchtorrent/tests.nix
-> @@ -2,90 +2,130 @@
+> diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+> @@ -25,30 +25,42 @@ let
 > [...]
+>      export * from "./${db false}";
+>      EOF
 > +
-> +  # Fixed output derivation hash is identical for all derivations: the empty
-> +  # directory.
-> +  fetchtorrentWithHash =
-> +    args:
-> +    fetchtorrent (
-> +      {
-> +        hash = builtins.convertHash {
+> +    # OSS-iffy
+> +    echo "export const build = \"$BUILD\" as any;" > server/build.ts
+> +    cp tsconfig.oss.json tsconfig.json
+> +    rm -rf server/private
+>    '';
 
-Fixed at #460994
+```suggestion
+   prePatch = ''
+     npm run set:oss
+     npm run set:sqlite
+   '';
+```
+Double check the names, it might be `db:sqlite` or something.
