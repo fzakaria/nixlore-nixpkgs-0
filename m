@@ -1,53 +1,147 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] imv: 4.5.0 -> 5.0.0, modernize
-Date: Wed, 12 Nov 2025 20:33:26 +0000
-Message-ID: <461037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] imv: 4.5.0 -> 5.0.0
+Date: Wed, 12 Nov 2025 20:33:27 +0000
+Message-ID: <461037.patch.424ef1590611@nixpkgs.nixlore.dev>
+In-Reply-To: <461037@nixpkgs.nixlore.dev>
+References: <461037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461037/commits/424ef15906111d58ec7ae4511a78471c81290d86
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/im/imv/package.nix | 44 +++++++++++++++++----------------
+ 1 file changed, 23 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461037
-base-commit: d4a375a4f1b78d9858f8b4b14d0af10abc265643
+diff --git a/pkgs/by-name/im/imv/package.nix b/pkgs/by-name/im/imv/package.nix
+index 656590150e2b..4f3b9a837e74 100644
+--- a/pkgs/by-name/im/imv/package.nix
++++ b/pkgs/by-name/im/imv/package.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromSourcehut,
+-  fetchpatch,
+   asciidoc,
+   cmocka,
+   docbook_xsl,
+@@ -10,7 +9,7 @@
+   meson,
+   ninja,
+   pkg-config,
+-  icu75,
++  icu,
+   pango,
+   inih,
+   withWindowSystem ? if stdenv.hostPlatform.isLinux then "all" else "x11",
+@@ -18,7 +17,9 @@
+   libxkbcommon,
+   libGLU,
+   wayland,
++  wayland-protocols,
+   withBackends ? [
++    "farbfeld"
+     "libjxl"
+     "libtiff"
+     "libjpeg"
+@@ -26,6 +27,9 @@
+     "librsvg"
+     "libheif"
+     "libnsgif"
++    "libnsbmp"
++    "libwebp"
++    "qoi"
+   ],
+   libtiff,
+   libjpeg_turbo,
+@@ -34,6 +38,10 @@
+   librsvg,
+   libnsgif,
+   libheif,
++  libnsbmp,
++  libwebp,
++  qoi,
++  wayland-scanner,
+ }:
+ 
+ let
+@@ -44,7 +52,11 @@ let
+       xorg.libxcb
+       xorg.libX11
+     ];
+-    wayland = [ wayland ];
++    wayland = [
++      wayland
++      wayland-scanner
++      wayland-protocols
++    ];
+   };
+ 
+   backends = {
+@@ -55,9 +67,12 @@ let
+       libheif
+       libjxl
+       libnsgif
++      libnsbmp
++      libwebp
++      qoi
+       ;
++    farbfeld = null; # builtin
+     libjpeg = libjpeg_turbo;
+-    freeimage = throw "freeimage backend not supported";
+   };
+ 
+   backendFlags = map (
+@@ -74,7 +89,7 @@ assert builtins.all (
+ 
+ stdenv.mkDerivation rec {
+   pname = "imv";
+-  version = "4.5.0";
++  version = "5.0.0";
+   outputs = [
+     "out"
+     "man"
+@@ -83,8 +98,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromSourcehut {
+     owner = "~exec64";
+     repo = "imv";
+-    rev = "v${version}";
+-    sha256 = "sha256-aJ2EXgsS0WUTxMqC1Q+uOWLG8BeuwAyXPmJB/9/NCCU=";
++    tag = "v${version}";
++    hash = "sha256-sOlWSv1GqdYzooTvcJjXxJI3pwWWJnlUpbGZgUAFYm0=";
+   };
+ 
+   mesonFlags = [
+@@ -107,7 +122,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     cmocka
+-    icu75
++    icu
+     libxkbcommon
+     pango
+     inih
+@@ -115,19 +130,6 @@ stdenv.mkDerivation rec {
+   ++ windowSystems."${withWindowSystem}"
+   ++ map (b: backends."${b}") withBackends;
+ 
+-  patches = [
+-    (fetchpatch {
+-      # https://lists.sr.ht/~exec64/imv-devel/patches/55937
+-      name = "update libnsgif backend";
+-      url = "https://lists.sr.ht/~exec64/imv-devel/%3C20241113012702.30521-2-reallyjohnreed@gmail.com%3E/raw";
+-      hash = "sha256-/OQeDfIkPtJIIZwL8jYVRy0B7LSBi9/NvAdPoDm851k=";
+-    })
+-  ];
+-
+-  postInstall = ''
+-    install -Dm644 ../files/imv.desktop $out/share/applications/
+-  '';
+-
+   postFixup = lib.optionalString (withWindowSystem == "all") ''
+     # The `bin/imv` script assumes imv-wayland or imv-x11 in PATH,
+     # so we have to fix those to the binaries we installed into the /nix/store
