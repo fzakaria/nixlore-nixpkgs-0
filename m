@@ -1,42 +1,63 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-alertmanager-receiver: 2025.11.5 -> 2025.11.12
-Date: Wed, 12 Nov 2025 20:54:26 +0000
-Message-ID: <461041.patch.adb710495205@nixpkgs.nixlore.dev>
-In-Reply-To: <461041@nixpkgs.nixlore.dev>
-References: <461041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nodriver: 0.48.0 -> 0.48.1
+Date: Wed, 12 Nov 2025 21:00:43 +0000
+Message-ID: <461031.c3523915029@nixpkgs.nixlore.dev>
+In-Reply-To: <461031@nixpkgs.nixlore.dev>
+References: <461031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461041/commits/adb71049520550d93b9009bd3a711453633bc97d
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461031#issuecomment-3523915029
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-index e3d29b7ee553..b1d1ac5416bf 100644
---- a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-+++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "matrix-alertmanager-receiver";
--  version = "2025.11.5";
-+  version = "2025.11.12";
- 
-   src = fetchFromGitHub {
-     owner = "metio";
-     repo = "matrix-alertmanager-receiver";
-     tag = finalAttrs.version;
--    hash = "sha256-vSnsPtUzoxpuV9/pZFhXwlRP6lGZPBzkdTbR1ASkdQA=";
-+    hash = "sha256-xoTNn7Sa6OOIwLbpge6zZr6jy/kMsg937yFZu6olfzA=";
-   };
- 
--  vendorHash = "sha256-EcHocZhrYgh+cIg5Y+9rHf30aVkTK4BVk0NI3PzL3X4=";
-+  vendorHash = "sha256-hweQY/vXUbBxlZrN6ZK0NxoOL66CJyQ64rVII6OVXLk=";
- 
-   env.CGO_ENABLED = "0";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 461031`
+Commit: [`3d9e74269f33d5e75bd33a7c7dca640d184d799e`](https://github.com/NixOS/nixpkgs/commit/3d9e74269f33d5e75bd33a7c7dca640d184d799e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d9e74269f33d5e75bd33a7c7dca640d184d799e..pull/461031/head))
+Merge: [`c4fa2d9869a1d3d91cb27a14a5894d8870a820de`](https://github.com/NixOS/nixpkgs/commit/c4fa2d9869a1d3d91cb27a14a5894d8870a820de)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/19311376303
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist
