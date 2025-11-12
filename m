@@ -1,19 +1,25 @@
 From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firecracker: fix firecracker static build.
-Date: Wed, 12 Nov 2025 15:45:47 +0000
-Message-ID: <460374.r3454101430@nixpkgs.nixlore.dev>
-In-Reply-To: <460374@nixpkgs.nixlore.dev>
-References: <460374@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 15:49:05 +0000
+Message-ID: <460374.rc2518848624@nixpkgs.nixlore.dev>
+In-Reply-To: <460374.rc2518806443@nixpkgs.nixlore.dev>
+References: <460374@nixpkgs.nixlore.dev> <460374.rc2518806443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460374#pullrequestreview-3454101430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460374#discussion_r2518848624
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/fi/firecracker/package.nix b/pkgs/by-name/fi/firecracker/package.nix
+> @@ -33,9 +33,18 @@ rustPlatform.buildRustPackage rec {
+>    postPatch = ''
+>      substituteInPlace $cargoDepsCopy/aws-lc-sys-*/aws-lc/crypto/asn1/a_bitstr.c \
+>        --replace-warn '(len > INT_MAX - 1)' '(len < 0 || len > INT_MAX - 1)'
+> -  '';
+> 
+> -  buildInputs = [ libseccomp ];
+> +    # In pkgsStatic set, there is no "gcc" on PATH, instead it's called "<hostPlatform.rust.rustcTargetSpec>-gcc".
 
-Thank you for the contribution! Though I lowkey consider these hardcoded issues an upstream problem, and should be addressed there.
-
-Also some questions/nitpicks before I approve this.
+If you can do that, I also suggest leaving the comments out of the actual script nix will run.
