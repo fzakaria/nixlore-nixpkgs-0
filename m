@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.langfuse: 3.10.6 -> 3.11.0
-Date: Wed, 12 Nov 2025 21:26:25 +0000
-Message-ID: <461049.patch.a75b8487de04@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python313Packages.asteval: 1.0.7 -> 1.0.8
+Date: Wed, 12 Nov 2025 21:26:26 +0000
+Message-ID: <461049.patch.910138b43c65@nixpkgs.nixlore.dev>
 In-Reply-To: <461049@nixpkgs.nixlore.dev>
 References: <461049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461049/commits/a75b8487de0435eb2f7f1364878295f254f5df2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461049/commits/910138b43c65a86bc66b9b98b665bc2fec060e32
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/lmfit/asteval/compare/1.0.7...1.0.8
+
+Changelog: https://github.com/lmfit/asteval/releases/tag/1.0.8
 ---
- pkgs/development/python-modules/langfuse/default.nix | 4 ++--
+ pkgs/development/python-modules/asteval/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
-index 6bbc429a5351..13040be3fbb6 100644
---- a/pkgs/development/python-modules/langfuse/default.nix
-+++ b/pkgs/development/python-modules/langfuse/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/asteval/default.nix b/pkgs/development/python-modules/asteval/default.nix
+index 055d73f1824b..45bcc9338918 100644
+--- a/pkgs/development/python-modules/asteval/default.nix
++++ b/pkgs/development/python-modules/asteval/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "langfuse";
--  version = "3.10.6";
-+  version = "3.11.0";
+   pname = "asteval";
+-  version = "1.0.7";
++  version = "1.0.8";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "langfuse";
-     repo = "langfuse-python";
-     tag = "v${version}";
--    hash = "sha256-1rBgHbYlqxeiA3R70KsDt8FKicJbi5CbFNvDJXr1HBs=";
-+    hash = "sha256-3hL29Gu1lonkWAOyTqH2q03joXwVQimbVF0R2nYZUIs=";
+     owner = "lmfit";
+     repo = "asteval";
+     tag = version;
+-    hash = "sha256-c+gVT947IpJC2gn1SWVth0ScOBh34m89dpgR5AikOHk=";
++    hash = "sha256-qENmfqWaKhNKMTTYg2QrhL1eqhda8dUOP8b0Wcq4Ats=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [ setuptools-scm ];
