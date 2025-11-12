@@ -1,54 +1,38 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.jupyter-collaboration: 4.1.0 -> 4.1.2
-Date: Wed, 12 Nov 2025 18:40:18 +0000
-Message-ID: <461008.patch.62dcb1b7aac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.jupyter-server-ydoc: 2.1.0 -> 2.1.2
+Date: Wed, 12 Nov 2025 18:40:19 +0000
+Message-ID: <461008.patch.e15a8097bb81@nixpkgs.nixlore.dev>
 In-Reply-To: <461008@nixpkgs.nixlore.dev>
 References: <461008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461008/commits/62dcb1b7aac8727af2548b6819cc917ab7bd9a53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461008/commits/e15a8097bb81cf582cc22b66880c3561110eb9ac
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyterlab/jupyter-collaboration/compare/v4.1.0...v4.1.2
-
-Changelog: https://github.com/jupyterlab/jupyter_collaboration/blob/v4.1.2/CHANGELOG.md
 ---
- .../python-modules/jupyter-collaboration/default.nix     | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/jupyter-server-ydoc/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-index 94f9f453ba77..80f40ec97074 100644
---- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/development/python-modules/jupyter-server-ydoc/default.nix b/pkgs/development/python-modules/jupyter-server-ydoc/default.nix
+index 3458a6569e3e..0a1605472a6f 100644
+--- a/pkgs/development/python-modules/jupyter-server-ydoc/default.nix
++++ b/pkgs/development/python-modules/jupyter-server-ydoc/default.nix
+@@ -15,13 +15,13 @@
  
  buildPythonPackage rec {
-   pname = "jupyter-collaboration";
--  version = "4.1.0";
-+  version = "4.1.2";
+   pname = "jupyter-server-ydoc";
+-  version = "2.1.0";
++  version = "2.1.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "jupyterlab";
-     repo = "jupyter-collaboration";
-     tag = "v${version}";
--    hash = "sha256-PnfUWtOXdXYG5qfzAW5kATSQr2sWKDBNiINA8/G4ZX4=";
-+    hash = "sha256-/NFx76jqByPhzFKYFIcVctJv9+WQeuoUQaqNt+tUs8o=";
+   src = fetchPypi {
+     pname = "jupyter_server_ydoc";
+     inherit version;
+-    hash = "sha256-tSa+aEqmIev9lywYpUynxhPGfy0FHPUteiaqCS9zWkY=";
++    hash = "sha256-rQOkjRB4HU8KB/M9VifIlPqkChpKPA2KjaJ8sUHIi4c=";
    };
  
-   sourceRoot = "${src.name}/projects/jupyter-collaboration";
-@@ -64,6 +64,11 @@ buildPythonPackage rec {
-     appendToVar enabledTestPaths "$src/tests"
-   '';
- 
-+  disabledTests = [
-+    # Failed: Timeout (>300.0s) from pytest-timeout
-+    "test_document_ttl_from_settings"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
+   build-system = [ hatchling ];
