@@ -1,15 +1,27 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_adguardhome_0.107.65_=E2=86=92_0.107.69?=
-Date: Wed, 12 Nov 2025 12:10:20 +0000
-Message-ID: <460891.c3521617349@nixpkgs.nixlore.dev>
-In-Reply-To: <460891@nixpkgs.nixlore.dev>
-References: <460891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zzz: init at 0.2.0
+Date: Wed, 12 Nov 2025 12:11:04 +0000
+Message-ID: <460833.rc2518063749@nixpkgs.nixlore.dev>
+In-Reply-To: <460833.rc2517457555@nixpkgs.nixlore.dev>
+References: <460833@nixpkgs.nixlore.dev> <460833.rc2517457555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460891#issuecomment-3521617349
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460833#discussion_r2518063749
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.107.69 requires go 1.25.3+ while unstable is currently on 1.25.2. Once go is updated, I'll make a pull request that should also fix the update script.
+> diff --git a/pkgs/by-name/zz/zzz/package.nix b/pkgs/by-name/zz/zzz/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    repo = "zzz";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-gm/fzhgGM2kns051PKY223uesctvMj9LmLc4btUsTt8=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace zzz.c --replace-fail \
+> +      'setenv("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", 1);' 'setenv("PATH", "/run/wrappers/bin:/run/current-system/sw/bin", 1);'
+
+yeah, that value is luckily unchanged
