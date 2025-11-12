@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.osc: 1.21.0 -> 1.22.0
-Date: Wed, 12 Nov 2025 23:30:10 +0000
-Message-ID: <461074.patch.072902c889fe@nixpkgs.nixlore.dev>
-In-Reply-To: <461074@nixpkgs.nixlore.dev>
-References: <461074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 142.0.7444.134-1 -> 142.0.7444.162-1
+Date: Wed, 12 Nov 2025 23:37:51 +0000
+Message-ID: <461069.r3456030191@nixpkgs.nixlore.dev>
+In-Reply-To: <461069@nixpkgs.nixlore.dev>
+References: <461069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461074/commits/072902c889fe36b9bfb0721620ebc990864ea145
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461069#pullrequestreview-3456030191
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/osc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/osc/default.nix b/pkgs/development/python-modules/osc/default.nix
-index ba373b3fca06..3746d9df4685 100644
---- a/pkgs/development/python-modules/osc/default.nix
-+++ b/pkgs/development/python-modules/osc/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "osc";
--  version = "1.21.0";
-+  version = "1.22.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "openSUSE";
-     repo = "osc";
-     rev = version;
--    hash = "sha256-VNDDb67zWkY1RDEjCgB29sVhtVZtY3KMB1T8N2d+xGQ=";
-+    hash = "sha256-sohuRbWoLZ6/tBMRIKlvhmsDOgHaB8oGF58veVQBWpk=";
-   };
- 
-   buildInputs = [ bashInteractive ]; # needed for bash-completion helper
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/i52chg04h3z2s4fqdw7fqlmqz8xrm99f-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461069`
+Commit: `2968629c1354073dd27def9069a72305d7c703a4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
