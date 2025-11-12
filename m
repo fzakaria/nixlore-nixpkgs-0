@@ -1,76 +1,51 @@
-From: "emilylange" <git@emilylange.de>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium,chromedriver: 142.0.7444.134 -> 142.0.7444.162
-Date: Wed, 12 Nov 2025 14:59:31 +0000
-Message-ID: <460958.patch.5776f7b2947b@nixpkgs.nixlore.dev>
-In-Reply-To: <460958@nixpkgs.nixlore.dev>
-References: <460958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-rpc: 1.3.3 -> 1.3.4
+Date: Wed, 12 Nov 2025 15:00:51 +0000
+Message-ID: <460947.c3522388011@nixpkgs.nixlore.dev>
+In-Reply-To: <460947@nixpkgs.nixlore.dev>
+References: <460947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460958/commits/5776f7b2947b63e58a510675200d17f2cbd6d98a
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460947#issuecomment-3522388011
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2025/11/stable-channel-update-for-desktop_11.html
+## `nixpkgs-review` result
 
-This update includes 1 security fix.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-CVEs:
-CVE-2025-13042
+Command: `nixpkgs-review pr 460947`
+Commit: [`bcb26dc09b8d650f7623a1669229c936bd0b8dfc`](https://github.com/NixOS/nixpkgs/commit/bcb26dc09b8d650f7623a1669229c936bd0b8dfc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcb26dc09b8d650f7623a1669229c936bd0b8dfc..pull/460947/head))
+Merge: [`c6cc5869e42773c611aecd17eb3c158c29f058b3`](https://github.com/NixOS/nixpkgs/commit/c6cc5869e42773c611aecd17eb3c158c29f058b3)
+
+Logs: https://github.com/adamperkowski/nixpkgs-review-gha/actions/runs/19301139058
+
 ---
- .../networking/browsers/chromium/info.json    | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index be1a0ffd43f0..fc16b40a966c 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,10 +1,10 @@
- {
-   "chromium": {
--    "version": "142.0.7444.134",
-+    "version": "142.0.7444.162",
-     "chromedriver": {
--      "version": "142.0.7444.135",
--      "hash_darwin": "sha256-i34SR1pfHcAA4N4ppIioa7r33PnvY0OYA8/+U1bQFs8=",
--      "hash_darwin_aarch64": "sha256-dsbjEDkZ0AVghazgF5w9O3aUWZNSy8R9WiHn9m/Sa9g="
-+      "version": "142.0.7444.162",
-+      "hash_darwin": "sha256-5IjkO18e8WiruQjTPZ4WXybbbDOwcSEbI+AnDEwNR3I=",
-+      "hash_darwin_aarch64": "sha256-xDsFiFdeDmZyceDRhe6Kl5KndDgVzkwFtvB4qdzUt0E="
-     },
-     "deps": {
-       "depot_tools": {
-@@ -21,8 +21,8 @@
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "b6965f826881a60c51151cfc0a0175966a0a4e81",
--        "hash": "sha256-NTBQrGihsT7kuY/Mac5s4oH1xEn3CFEAR6eOEvZwmYs=",
-+        "rev": "c076baf266c3ed5efb225de664cfa7b183668ad6",
-+        "hash": "sha256-HdVZl4Zvspgm/9wy+WtDc1UiSM1VrszfwpITQchYoSc=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -92,8 +92,8 @@
-       },
-       "src/third_party/angle": {
-         "url": "https://chromium.googlesource.com/angle/angle.git",
--        "rev": "e5b338502c7c65bd38d4695bc557938ca4cc3aa7",
--        "hash": "sha256-FWPyOxpsXvFtOD6OJ950NQUBcpVIeYvjuAKaqnER6A0="
-+        "rev": "7b27cb13556246035dfc7b308702b1b20710df47",
-+        "hash": "sha256-PM7msE9678QFyr7qp47Bc0vTntsSCeB/cirg9ME6TZk="
-       },
-       "src/third_party/angle/third_party/glmark2/src": {
-         "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
-@@ -807,8 +807,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "4427aa4a9c14d3d542866c0ed2ae8a8554cfd68d",
--        "hash": "sha256-SL9YaplMFA1Ez11bIzAfl/F5qQob/PvCP1uknP1LiLs="
-+        "rev": "9210361d0a26fa4afefad8c5e60c85e59c5e2c8e",
-+        "hash": "sha256-otYRT8scmJ9boG2PKXRacL0C5FFwOVctKK/Dh7WG0tU="
-       }
-     }
-   },
+  :white_check_mark: 1 package built:
+
+- jellyfin-rpc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jellyfin-rpc
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jellyfin-rpc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jellyfin-rpc
