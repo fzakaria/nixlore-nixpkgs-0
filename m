@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.fetchtorrent: avoid builtins.convertHash
-Date: Wed, 12 Nov 2025 19:49:04 +0000
-Message-ID: <460994.merged.1762976944@nixpkgs.nixlore.dev>
-In-Reply-To: <460994@nixpkgs.nixlore.dev>
-References: <460994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pycrdt-store: init at 0.1.3b1; python3Packages.pycrdt-websockets: 0.15.5 -> 0.16.0
+Date: Wed, 12 Nov 2025 19:49:21 +0000
+Message-ID: <461008.c3523634113@nixpkgs.nixlore.dev>
+In-Reply-To: <461008@nixpkgs.nixlore.dev>
+References: <461008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460994
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461008#issuecomment-3523634113
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5238267db40af4819b115e0a65d62d557822e537.
+It looks like the Jupyter ecosystem needs an update to use this.
