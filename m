@@ -1,46 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hledger-fmt: 0.3.6 -> 0.3.7
-Date: Wed, 12 Nov 2025 14:59:03 +0000
-Message-ID: <460957.patch.c1f5f6d2b5da@nixpkgs.nixlore.dev>
-In-Reply-To: <460957@nixpkgs.nixlore.dev>
-References: <460957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 142.0.7444.134 -> 142.0.7444.162
+Date: Wed, 12 Nov 2025 14:59:30 +0000
+Message-ID: <460958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460957/commits/c1f5f6d2b5dac8be1d5e640dc132f1485b9db835
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460958
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hl/hledger-fmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://chromereleases.googleblog.com/2025/11/stable-channel-update-for-desktop_11.html
 
-diff --git a/pkgs/by-name/hl/hledger-fmt/package.nix b/pkgs/by-name/hl/hledger-fmt/package.nix
-index 2b7c4b31d4b1..89a52f4b51d5 100644
---- a/pkgs/by-name/hl/hledger-fmt/package.nix
-+++ b/pkgs/by-name/hl/hledger-fmt/package.nix
-@@ -9,20 +9,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hledger-fmt";
--  version = "0.3.6";
-+  version = "0.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "mondeja";
-     repo = "hledger-fmt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xjBU8LgVIPjb758I57gDfz5q3sot8sV93gMAPXY2jOw=";
-+    hash = "sha256-u3J5wBEbxEBSr54+WxR0zkR2MGsjhkaebCMOh8+jOZk=";
-   };
- 
-   nativeBuildInputs = [
-     installShellFiles
-   ];
- 
--  cargoHash = "sha256-LQxJWllRCD7moImQdDc8Xa0mrkCbbvYITg3pb204qVs=";
-+  cargoHash = "sha256-qVJ2qAqNSwqVLwyln2caHd9ncQvUGgwlg/fj3dSo6Ks=";
- 
-   # Tests try to invoke the binary from "target/debug/hledger-fmt"
-   # https://github.com/mondeja/hledger-fmt/blob/783abdb32eefb20195c7e9562858552935bb9c8e/src/cli/tests.rs#L5
+This update includes 1 security fix.
+
+CVEs:
+CVE-2025-13042
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460958
+base-commit: 6bb18b8223b4ce7f65aed310144c48c53110fc4d
