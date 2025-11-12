@@ -1,30 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zzz: init at 0.2.0
-Date: Wed, 12 Nov 2025 08:43:06 +0000
-Message-ID: <460833.rc2517412292@nixpkgs.nixlore.dev>
-In-Reply-To: <460833.patch.26e836795048@nixpkgs.nixlore.dev>
-References: <460833@nixpkgs.nixlore.dev> <460833.patch.26e836795048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] privatebin: 2.0.2 -> 2.0.3
+Date: Wed, 12 Nov 2025 08:47:29 +0000
+Message-ID: <460884.c3520749423@nixpkgs.nixlore.dev>
+In-Reply-To: <460884@nixpkgs.nixlore.dev>
+References: <460884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460833#discussion_r2517412292
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460884#issuecomment-3520749423
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zz/zzz/package.nix b/pkgs/by-name/zz/zzz/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  pname = "zzz";
-> +  version = "0.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "jirutka";
-> +    repo = "zzz";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-gm/fzhgGM2kns051PKY223uesctvMj9LmLc4btUsTt8=";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${version}";
-    hash = "sha256-gm/fzhgGM2kns051PKY223uesctvMj9LmLc4btUsTt8=";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460884 --package nixosTests.privatebin`
+Commit: `a7edae6757b2140e08924ea727f3445f82384b48`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.privatebin
