@@ -1,31 +1,31 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hacking: drop old disabled
-Date: Wed, 12 Nov 2025 06:31:58 +0000
-Message-ID: <460859.patch.fe659a050199@nixpkgs.nixlore.dev>
-In-Reply-To: <460859@nixpkgs.nixlore.dev>
-References: <460859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jami: 20251003.0 -> 20251106.0
+Date: Wed, 12 Nov 2025 06:33:33 +0000
+Message-ID: <460722.c3520272550@nixpkgs.nixlore.dev>
+In-Reply-To: <460722@nixpkgs.nixlore.dev>
+References: <460722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460859/commits/fe659a050199f2bc994e8bfcd779db662f3b327a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460722#issuecomment-3520272550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hacking/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+@linsui wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/hacking/default.nix b/pkgs/development/python-modules/hacking/default.nix
-index 1e6f95753753..b233e1aeb042 100644
---- a/pkgs/development/python-modules/hacking/default.nix
-+++ b/pkgs/development/python-modules/hacking/default.nix
-@@ -16,8 +16,6 @@ buildPythonPackage rec {
-   version = "8.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-N89wYj7PMkdMTNYWSCeuff9HU62n+e/HBeiIOhAPi7I=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: linsui is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: linsui is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
