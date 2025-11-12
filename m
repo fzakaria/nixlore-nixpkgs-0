@@ -1,17 +1,28 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> 0.12.2
-Date: Wed, 12 Nov 2025 11:28:19 +0000
-Message-ID: <428369.c3521461587@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 11:32:27 +0000
+Message-ID: <428369.c3521475586@nixpkgs.nixlore.dev>
 In-Reply-To: <428369@nixpkgs.nixlore.dev>
 References: <428369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#issuecomment-3521461587
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#issuecomment-3521475586
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO we should merge this regardless since the work is done. We can explore adding versioned packages later on, but I would also not strain ourselves to maintain a them all indefinitely (e.g. because packaging approach changed so heavily from 0.11 to 0.12.) Lets see if this bot works...
+@nagisa wants to merge this PR.
 
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :x: nagisa is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nagisa is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
