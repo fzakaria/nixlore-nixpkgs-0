@@ -1,24 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxmatcheq-lv2: mark as linux-only
-Date: Wed, 12 Nov 2025 20:24:23 +0000
-Message-ID: <460919.c3523764646@nixpkgs.nixlore.dev>
-In-Reply-To: <460919@nixpkgs.nixlore.dev>
-References: <460919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: prepare to switch default from unwrapped to wrapped
+Date: Wed, 12 Nov 2025 20:25:28 +0000
+Message-ID: <461029.rc2519711674@nixpkgs.nixlore.dev>
+In-Reply-To: <461029.rc2519638083@nixpkgs.nixlore.dev>
+References: <461029@nixpkgs.nixlore.dev> <461029.rc2519638083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460919#issuecomment-3523764646
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461029#discussion_r2519711674
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does anyone know what the issue is with nixpkgs-review-gha? [magnetophon/nixpkgs-review-gha/actions/runs/19300613888](https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/19300613888)
-> 
-> ```
-> ### `x86_64-linux`
-> :white_check_mark: *No rebuilds*
-> jq: error: Could not open file /home/runner/.cache/nixpkgs-review/pr-460919/report.json: No such file or directory
-> Error: Process completed with exit code 2.
-> ```
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6543,11 +6543,13 @@ with pkgs;
+>  
+>    mkdocs = with python3Packages; toPythonApplication mkdocs;
+>  
+> +  mold = lib.warn "mold package will switch from being unwrapped to being wrapped; use explicit mold-wrapped or mold-unwrapped in the interim" mold-wrapped;
 
-From some reason CI has stalled. For PRs like that don't waste your resources on nixpkgs-review - you don't need that report to know what are the consequences of such simple PRs.
+CI is still failing. It's not just the usage but declaration that'll cause CI to fail.
