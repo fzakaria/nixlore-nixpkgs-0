@@ -1,12 +1,12 @@
 From: "trim21" <i@trim21.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] upgrade seaweedfs to 4.00
-Date: Wed, 12 Nov 2025 17:25:02 +0000
-Message-ID: <460986.patch.f1b6885cf10d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fix
+Date: Wed, 12 Nov 2025 17:25:03 +0000
+Message-ID: <460986.patch.9c8b0a654b60@nixpkgs.nixlore.dev>
 In-Reply-To: <460986@nixpkgs.nixlore.dev>
 References: <460986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460986/commits/f1b6885cf10da94d1a6392cfb14a057a18861a79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460986/commits/9c8b0a654b6066becb42da1180bda4099f982fd5
 X-GitHub-Login: trim21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
-index 657e512b5a20..684d99612a79 100644
+index 684d99612a79..a0877c2ddd36 100644
 --- a/pkgs/by-name/se/seaweedfs/package.nix
 +++ b/pkgs/by-name/se/seaweedfs/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "seaweedfs";
--  version = "3.97";
-+  version = "4.00";
- 
+@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
    src = fetchFromGitHub {
      owner = "seaweedfs";
+     repo = "seaweedfs";
+-    tag = finalAttrs.version;
++    tag = version;
+     hash = "sha256-h8pyjC/hbKfvt4hEKuq0v5osLMWNU+6mYqFGqsZFqXs=";
+   };
+ 
