@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2025-09-25 -> 0-unstable-2025-11-06
-Date: Wed, 12 Nov 2025 17:52:18 +0000
-Message-ID: <460974.c3523164452@nixpkgs.nixlore.dev>
-In-Reply-To: <460974@nixpkgs.nixlore.dev>
-References: <460974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook: 25.10.23 -> 25.11.11
+Date: Wed, 12 Nov 2025 17:52:38 +0000
+Message-ID: <460817.r3454723942@nixpkgs.nixlore.dev>
+In-Reply-To: <460817@nixpkgs.nixlore.dev>
+References: <460817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460974#issuecomment-3523164452
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460817#pullrequestreview-3454723942
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lykos153 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Lykos153 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Lykos153 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: Parth <Parth@users.noreply.github.com>
