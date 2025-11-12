@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vkryachko" <vkryachko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig-cuda{,-mo}: Fix build
-Date: Wed, 12 Nov 2025 14:34:43 +0000
-Message-ID: <460452.merged.1762958083@nixpkgs.nixlore.dev>
-In-Reply-To: <460452@nixpkgs.nixlore.dev>
-References: <460452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: fix firecracker static build.
+Date: Wed, 12 Nov 2025 14:35:18 +0000
+Message-ID: <460374.c3522268996@nixpkgs.nixlore.dev>
+In-Reply-To: <460374@nixpkgs.nixlore.dev>
+References: <460374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460452
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460374#issuecomment-3522268996
+X-GitHub-Login: vkryachko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c82b4883412a26d56754756b9671337169a8d1a3.
+@acid-bong Finally figured out the problem and the PR now builds successfully.
+
+Apparently firecracker upstream is always built and developed inside a docker container which has libseccomp.a at a hardcoded location at /usr/local/lib, so one of its build.rs scripts is hardcoded to that location as well. Patching that up, solved the problem
