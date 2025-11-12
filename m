@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-unstable: 3.2.8-unstable-2025-11-04 -> 3.2.8-unstable-2025-11-10
-Date: Wed, 12 Nov 2025 21:33:18 +0000
-Message-ID: <460902.c3524020129@nixpkgs.nixlore.dev>
-In-Reply-To: <460902@nixpkgs.nixlore.dev>
-References: <460902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.31.0 -> 0.32.0
+Date: Wed, 12 Nov 2025 21:33:20 +0000
+Message-ID: <460980.c3524020231@nixpkgs.nixlore.dev>
+In-Reply-To: <460980@nixpkgs.nixlore.dev>
+References: <460980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460902#issuecomment-3524020129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460980#issuecomment-3524020231
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy wants to merge this PR.
+@thilobillerbeck wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,10 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Gliczy is a maintainer of all touched packages.
+- :white_check_mark: thilobillerbeck is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thilobillerbeck is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
