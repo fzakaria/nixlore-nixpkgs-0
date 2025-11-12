@@ -1,55 +1,55 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.telescope-nvim: scm-1 -> 0.1.9
-Date: Wed, 12 Nov 2025 00:25:52 +0000
-Message-ID: <460812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.telescope-nvim: scm-1 -> 0.1.9
+Date: Wed, 12 Nov 2025 00:25:53 +0000
+Message-ID: <460812.patch.6b7ef80971fa@nixpkgs.nixlore.dev>
+In-Reply-To: <460812@nixpkgs.nixlore.dev>
+References: <460812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460812/commits/6b7ef80971fa145140f7bcbd3e06ce8bd5787f76
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version `scm-1` was showing build errors in nixpkgs-review #460801 and was released two years ago. Updated to current release 0.1.9.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/lua-modules/generated-packages.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460812
-base-commit: 09ff0219ba8fb1f5eed4e4787a386f3836da81e1
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index c59f7408556a..6d2268bd94aa 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -4991,25 +4991,25 @@ final: prev: {
+       buildLuarocksPackage,
+       fetchFromGitHub,
+       fetchurl,
+-      lua,
++      luaOlder,
+       plenary-nvim,
+     }:
+     buildLuarocksPackage {
+       pname = "telescope.nvim";
+-      version = "scm-1";
++      version = "0.1.9-1";
+       knownRockspec =
+         (fetchurl {
+-          url = "mirror://luarocks/telescope.nvim-scm-1.rockspec";
+-          sha256 = "07mjkv1nv9b3ifxk2bbpbhvp0awblyklyz6aaqw418x4gm4q1g35";
++          url = "mirror://luarocks/telescope.nvim-0.1.9-1.rockspec";
++          sha256 = "sha256-FyphN6M4vOOxsA0Z4GrEGqfdE2EKGLL0LgLoOuzgvc0=";
+         }).outPath;
+       src = fetchFromGitHub {
+         owner = "nvim-telescope";
+         repo = "telescope.nvim";
+-        rev = "0294ae3eafe662c438addb8692d9c98ef73a983e";
+-        hash = "sha256-9u2S9Tn1ZhB6JTm8k34FcFV4ex4FL4eAn5InGrWPgD0=";
++        tag = "v0.1.9";
++        hash = "sha256-xYHyojNJjG/ipt8jKWrTWV3+7Dpx9oNDEleZY7Likdg=";
+       };
+ 
+-      disabled = lua.luaversion != "5.1";
++      disabled = luaOlder "5.1";
+       propagatedBuildInputs = [ plenary-nvim ];
+ 
+       meta = {
