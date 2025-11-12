@@ -1,39 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyocd: 0.40.0 -> 0.41.0
-Date: Wed, 12 Nov 2025 01:42:34 +0000
-Message-ID: <460828.patch.63143e007cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <460828@nixpkgs.nixlore.dev>
-References: <460828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.26.2 -> 0.27.0
+Date: Wed, 12 Nov 2025 01:52:19 +0000
+Message-ID: <460777.c3519528225@nixpkgs.nixlore.dev>
+In-Reply-To: <460777@nixpkgs.nixlore.dev>
+References: <460777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460828/commits/63143e007cf070ac6c5502b6b56827b30ecfeb93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460777#issuecomment-3519528225
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyocd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyocd/default.nix b/pkgs/development/python-modules/pyocd/default.nix
-index 50d26bb5e8d8..2cfb1bc754fe 100644
---- a/pkgs/development/python-modules/pyocd/default.nix
-+++ b/pkgs/development/python-modules/pyocd/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyocd";
--  version = "0.40.0";
-+  version = "0.41.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyocd";
-     repo = "pyOCD";
-     tag = "v${version}";
--    hash = "sha256-rF2sr7aL2kceo1zBwBZcOYpAc0CTohF/1TbGF95iyIk=";
-+    hash = "sha256-LQnvTSyXjIByB70thi6Gu4n5HdQQzIHHboWUvyVki5s=";
-   };
- 
-   pythonRelaxDeps = [ "capstone" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460777`
+Commit: `d109bf6354226f3020550ec21fa1a811b9d7c6b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
