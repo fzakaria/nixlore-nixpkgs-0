@@ -1,40 +1,29 @@
 From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] etcd_3_6: 3.6.5 -> 3.6.6
-Date: Wed, 12 Nov 2025 13:50:47 +0000
-Message-ID: <460930.patch.f26ef09799e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] etcd: etcd_3_5 -> etcd_3_6
+Date: Wed, 12 Nov 2025 13:50:48 +0000
+Message-ID: <460930.patch.106915d18fcd@nixpkgs.nixlore.dev>
 In-Reply-To: <460930@nixpkgs.nixlore.dev>
 References: <460930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460930/commits/f26ef09799e48550612e04a49ef58681595483b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460930/commits/106915d18fcddf2d21ee86221b0b61f0e498d201
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/etcd-io/etcd/releases/tag/v3.6.6
+Migration notes: https://etcd.io/docs/v3.6/upgrades/upgrade_3_6/
 ---
- pkgs/by-name/et/etcd_3_6/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/et/etcd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/et/etcd_3_6/package.nix b/pkgs/by-name/et/etcd_3_6/package.nix
-index 49a2ad7f92c1..6da260ea77eb 100644
---- a/pkgs/by-name/et/etcd_3_6/package.nix
-+++ b/pkgs/by-name/et/etcd_3_6/package.nix
-@@ -11,11 +11,11 @@
- }:
+diff --git a/pkgs/by-name/et/etcd/package.nix b/pkgs/by-name/et/etcd/package.nix
+index 1d70cbf0fd3b..895d961b7642 100644
+--- a/pkgs/by-name/et/etcd/package.nix
++++ b/pkgs/by-name/et/etcd/package.nix
+@@ -1,3 +1,3 @@
+-{ etcd_3_5 }:
++{ etcd_3_6 }:
  
- let
--  version = "3.6.5";
--  etcdSrcHash = "sha256-d0Ujg9ynnnSW0PYYYrNEmPtLnYW2HcCl+zcVo8ACiS0=";
--  etcdCtlVendorHash = "sha256-5r3Q+AfWp23tzbYQoD1hXEzRttJrUUKQSpcEV3GIlOE=";
--  etcdUtlVendorHash = "sha256-funO7EEJs28w4sk4sHVA/KR1TiHumVKNs0Gn/xFl4ig=";
--  etcdServerVendorHash = "sha256-OtWpX5A+kyQej2bueTqmNf62oKmXGQzjexzXlK/XJms=";
-+  version = "3.6.6";
-+  etcdSrcHash = "sha256-MFkO2Rv38TQeREJ3zHgRdj3thnMK0ci3laEjn4CaXHs=";
-+  etcdCtlVendorHash = "sha256-VxR/pPS/HR4EBPJJmQin7XqS5MvWreJe2dlOpQn3pqY=";
-+  etcdUtlVendorHash = "sha256-xxq9t47985fA9fDvaanq2sPgUDZJDT2w46zp3pggryo=";
-+  etcdServerVendorHash = "sha256-0uPIw2T9ZrR92MBB1xBBfbqXQUVg6sNDu8F5m1C+lEQ=";
- 
-   src = applyPatches {
-     src = fetchFromGitHub {
+-etcd_3_5
++etcd_3_6
