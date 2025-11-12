@@ -1,32 +1,31 @@
 From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] jetbrains.{clion,rider,rust-rover}: patch new libssl and libcrypto versions
-Date: Wed, 12 Nov 2025 11:40:34 +0000
-Message-ID: <460906.patch.070f1d708c4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] jetbrains.{clion,rider}: use dotnet 9
+Date: Wed, 12 Nov 2025 11:40:35 +0000
+Message-ID: <460906.patch.ce1667b698c3@nixpkgs.nixlore.dev>
 In-Reply-To: <460906@nixpkgs.nixlore.dev>
 References: <460906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460906/commits/070f1d708c4c2aaeb7948d5fc8b5b524d25a03c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460906/commits/ce1667b698c37d870057b7a1079abfd366fa4f7d
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jetbrains/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/editors/jetbrains/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index c88482fa86b1..917c037cc6db 100644
+index 917c037cc6db..ccf66339bb76 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -175,7 +175,9 @@ let
-       $out/*/plugins/*/bin/*/linux/*/lib/python3.8/lib-dynload/* |
-     xargs patchelf \
-       --replace-needed libssl.so.10 libssl.so \
-+      --replace-needed libssl.so.1.1 libssl.so \
-       --replace-needed libcrypto.so.10 libcrypto.so \
-+      --replace-needed libcrypto.so.1.1 libcrypto.so \
-       --replace-needed libcrypt.so.1 libcrypt.so \
-       ${lib.optionalString stdenv.hostPlatform.isAarch "--replace-needed libxml2.so.2 libxml2.so"}
-   '';
+@@ -45,7 +45,7 @@ let
+ 
+   products = versions.${system} or (throw "Unsupported system: ${system}");
+ 
+-  dotnet-sdk = dotnetCorePackages.sdk_8_0-source;
++  dotnet-sdk = dotnetCorePackages.sdk_9_0-source;
+ 
+   package = if stdenv.hostPlatform.isDarwin then ./bin/darwin.nix else ./bin/linux.nix;
+   mkJetBrainsProductCore = callPackage package { inherit vmopts; };
