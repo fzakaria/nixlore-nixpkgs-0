@@ -1,31 +1,15 @@
-From: "Simon Gardling" <titaniumtown@proton.me>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! add set -x to installCheckPhase
-Date: Wed, 12 Nov 2025 16:59:38 +0000
-Message-ID: <460981.patch.267b031d77db@nixpkgs.nixlore.dev>
-In-Reply-To: <460981@nixpkgs.nixlore.dev>
-References: <460981@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvm
+Date: Wed, 12 Nov 2025 17:00:15 +0000
+Message-ID: <460725.c3522962035@nixpkgs.nixlore.dev>
+In-Reply-To: <460725@nixpkgs.nixlore.dev>
+References: <460725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460981/commits/267b031d77db7cc49101b5b4a217f36be572d109
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460725#issuecomment-3522962035
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jm/jmeter/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/jm/jmeter/package.nix b/pkgs/by-name/jm/jmeter/package.nix
-index 79cd9c61c04a..e9f8fe19e9a4 100644
---- a/pkgs/by-name/jm/jmeter/package.nix
-+++ b/pkgs/by-name/jm/jmeter/package.nix
-@@ -108,6 +108,8 @@ stdenv.mkDerivation (finalAttrs: {
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
-+    set -x
-+
-     # Test basic functionality
-     $out/bin/jmeter --version 2>&1 | grep -q "${finalAttrs.version}"
- 
+Since this isn't reproducible by Hydra, I am not sure of the validity of the issue. Do you have a well defined reproducer for someone to try on aarch64-darwin?
