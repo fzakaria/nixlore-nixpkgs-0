@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/recyclarr: use 'LoadCredential'
-Date: Wed, 12 Nov 2025 12:08:39 +0000
-Message-ID: <460309.c3521608179@nixpkgs.nixlore.dev>
-In-Reply-To: <460309@nixpkgs.nixlore.dev>
-References: <460309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.milorGWAS: add missing dep
+Date: Wed, 12 Nov 2025 12:26:09 +0000
+Message-ID: <460110.merged.1762950369@nixpkgs.nixlore.dev>
+In-Reply-To: <460110@nixpkgs.nixlore.dev>
+References: <460110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460309#issuecomment-3521608179
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460110
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requesting review from @oddlama, as the author of the `LoadCredential` feature.
+Merged into r-updates as 7cc00dc085a7b96c37ce5993524143e3eb87748c.
