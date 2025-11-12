@@ -1,19 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 3.0.43 -> 3.0.45
-Date: Wed, 12 Nov 2025 13:54:37 +0000
-Message-ID: <460898.r3453578336@nixpkgs.nixlore.dev>
-In-Reply-To: <460898@nixpkgs.nixlore.dev>
-References: <460898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2025.10.3 -> 2025.10.4
+Date: Wed, 12 Nov 2025 13:54:52 +0000
+Message-ID: <460741.c3522068062@nixpkgs.nixlore.dev>
+In-Reply-To: <460741@nixpkgs.nixlore.dev>
+References: <460741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460898#pullrequestreview-3453578336
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460741#issuecomment-3522068062
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Yes, this is a side-effect of #451168.
