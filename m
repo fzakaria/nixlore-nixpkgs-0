@@ -1,40 +1,114 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ansible-core: 2.19.4 -> 2.20.0
-Date: Wed, 12 Nov 2025 00:05:33 +0000
-Message-ID: <460808.patch.d35c37bbfe48@nixpkgs.nixlore.dev>
-In-Reply-To: <460808@nixpkgs.nixlore.dev>
-References: <460808@nixpkgs.nixlore.dev>
+Subject: gcc.cc: fails to build without NIX_ENFORCE_PURITY
+Date: Wed, 12 Nov 2025 00:05:59 +0000
+Message-ID: <460809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460808/commits/d35c37bbfe4872c89c7038a88dfb5a86f6835905
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460809
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index fd96ee93aaa1..0f935f6371d5 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-   pname = "ansible-core";
-   # IMPORTANT: When bumping the minor version (2.XX.0 - the XX), please update pinned package in pkgs/top-level/all-packages.nix
-   # There are pinned packages called ansible_2_XX, create a new one with the previous minor version and then update the version here
--  version = "2.19.4";
-+  version = "2.20.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-     owner = "ansible";
-     repo = "ansible";
-     tag = "v${version}";
--    hash = "sha256-TjafUlPKuxpXrfREK65D88SoGThGBzpbfCHr0ZkviI0=";
-+    hash = "sha256-4kTBzDHDfdHR/W4edxrGtWhg6TRLMtdEgUZYcn8cFQg=";
-   };
- 
-   # ansible_connection is already wrapped, so don't pass it through
+- Unstable (25.11)
+
+### Describe the bug
+
+I first noticed I couldn't build `gcc.cc` in a dev-shell, and then tracked the problem down to NIX_ENFORCE_PURITY.  When it's set, --sysroot is stripped in the ld wrapper. 
+
+I believe --sysroot originally comes from this part of the linux stdenv:
+
+```
+                  # This affects only `xgcc` (the compiler which compiles the final compiler).
+                  postFixup = (a.postFixup or "") + ''
+                    echo "--sysroot=${lib.getDev prevStage.libc}" >> $out/nix-support/cc-cflags
+                  '';
+```
+
+When it's not stripped, the initial configure fails with:
+
+```
+       > checking for the correct version of the gmp/mpfr libraries... no
+       > configure: error: Building GCC requires GMP 4.2+, MPFR 3.1.0+ and MPC 0.8.0+.
+       > Try the --with-gmp, --with-mpfr and/or --with-mpc options to specify
+       > their locations.  Source code for these libraries can be found at
+       > their respective hosting sites as well as at
+       > https://gcc.gnu.org/pub/gcc/infrastructure/.  See also
+       > http://gcc.gnu.org/install/prerequisites.html for additional info.  If
+       > you obtained GMP, MPFR and/or MPC from a vendor distribution package,
+       > make sure that you have installed both the libraries and the header
+       > files.  They may be located in separate packages.
+```
+
+Which is caused by:
+
+```
+/nix/store/aal4c7s9m716gyr9jknlfvm04pp42bri-binutils-patchelfed-ld-2.44/bin/ld: /nix/store/s4mdinbgcqci35a9jd2iv30yyvv6dhwv-libmpc-1.3.1/lib/libmpc.so: undefined reference to `sqrt@GLIBC_2.2.5'
+```
+
+When --sysroot is removed from the ld args, this undefined reference goes away.
+
+#24660 is sort of related.
+
+### Steps to reproduce
+
+```
+nix build --impure --expr 'with import ./. {}; gcc.cc.overrideAttrs (super: { env.NIX_ENFORCE_PURITY = ""; })'
+```
+
+### Expected behaviour
+
+package should ideally build in a dev-shell
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.3, NixOS, 25.11 (Xantusia), 25.11.20251017.8a92e6c`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(david): `"servers-22.11"`
+ - channels(root): `""`
+ - nixpkgs: `not found`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/460809
