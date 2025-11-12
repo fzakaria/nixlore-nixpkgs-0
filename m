@@ -1,31 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] peergos: 1.13.0 -> 1.14.0
-Date: Wed, 12 Nov 2025 18:02:09 +0000
-Message-ID: <460232.c3523218501@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 18:08:20 +0000
+Message-ID: <460232.merged.1762970900@nixpkgs.nixlore.dev>
 In-Reply-To: <460232@nixpkgs.nixlore.dev>
 References: <460232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460232#issuecomment-3523218501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460232
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@christoph-heiss wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: christoph-heiss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: christoph-heiss is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Merged into master as 0e9fe2ac176249482eea0f0641a337bbdfdc81a3.
