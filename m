@@ -1,39 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] yt-dlp: 2025.10.22 -> 2025.11.12
-Date: Wed, 12 Nov 2025 10:18:31 +0000
-Message-ID: <460892.patch.d743dbde25f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] yt-dlp: Add deno javascript runtime by default
+Date: Wed, 12 Nov 2025 10:18:32 +0000
+Message-ID: <460892.patch.5ec4b3fc6d95@nixpkgs.nixlore.dev>
 In-Reply-To: <460892@nixpkgs.nixlore.dev>
 References: <460892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892/commits/d743dbde25f927f93b5221308377d7c509cf8f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892/commits/5ec4b3fc6d95bff202484f23ae4e34e01a20be5b
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is now required for full YouTube extraction support. The upstream
+project recommends deno as JavaScript runtime for its complete sandbox
+support.
+See https://github.com/yt-dlp/yt-dlp/wiki/EJS for more info.
+
+Also disable the new javascript support in yt-dlp-light.
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/yt/yt-dlp/package.nix | 7 +++++--
+ pkgs/top-level/all-packages.nix    | 1 +
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index a54f623a3b51..ac8a15934ba6 100644
+index ac8a15934ba6..6b3d81a0439d 100644
 --- a/pkgs/by-name/yt/yt-dlp/package.nix
 +++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -19,14 +19,14 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2025.10.22";
-+  version = "2025.11.12";
-   pyproject = true;
+@@ -4,11 +4,13 @@
+   fetchFromGitHub,
+   ffmpeg-headless,
+   rtmpdump,
++  deno,
+   atomicparsley,
+   pandoc,
+   installShellFiles,
+   atomicparsleySupport ? true,
+   ffmpegSupport ? true,
++  javascriptSupport ? true,
+   rtmpSupport ? true,
+   withAlias ? false, # Provides bin/youtube-dl for backcompat
+   nix-update-script,
+@@ -80,14 +82,15 @@ python3Packages.buildPythonApplication rec {
  
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "yt-dlp";
-     tag = version;
--    hash = "sha256-jQaENEflaF9HzY/EiMXIHgUehAJ3nnDT9IbaN6bDcac=";
-+    hash = "sha256-Em8FLcCizSfvucg+KPuJyhFZ5MJ8STTjSpqaTD5xeKI=";
+   # Ensure these utilities are available in $PATH:
+   # - ffmpeg: post-processing & transcoding support
++  # - deno: required for full YouTube support (since 2025.11.12)
+   # - rtmpdump: download files over RTMP
+   # - atomicparsley: embedding thumbnails
+   makeWrapperArgs =
+     let
+       packagesToBinPath =
+-        [ ]
+-        ++ lib.optional atomicparsleySupport atomicparsley
++        lib.optional atomicparsleySupport atomicparsley
+         ++ lib.optional ffmpegSupport ffmpeg-headless
++        ++ lib.optional javascriptSupport deno
+         ++ lib.optional rtmpSupport rtmpdump;
+     in
+     lib.optionals (packagesToBinPath != [ ]) [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aee55e644d31..9963d3ea492d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12763,6 +12763,7 @@ with pkgs;
+   yt-dlp-light = yt-dlp.override {
+     atomicparsleySupport = false;
+     ffmpegSupport = false;
++    javascriptSupport = false;
+     rtmpSupport = false;
    };
  
-   postPatch = ''
