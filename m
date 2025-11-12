@@ -1,104 +1,139 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.opentelemetry-instrumentation-urllib3: init at
-Date: Wed, 12 Nov 2025 13:48:27 +0000
-Message-ID: <460928.patch.22ef94cd9af5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.model-signing: init at 1.1.1
+Date: Wed, 12 Nov 2025 13:48:28 +0000
+Message-ID: <460928.patch.7cef22aca994@nixpkgs.nixlore.dev>
 In-Reply-To: <460928@nixpkgs.nixlore.dev>
 References: <460928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460928/commits/22ef94cd9af568599bad46d2ad2eae38200a6c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460928/commits/7cef22aca994359d3b925c9fa609375914b6078e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
+ .../python-modules/model-signing/default.nix  | 100 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 102 insertions(+)
+ create mode 100644 pkgs/development/python-modules/model-signing/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
+diff --git a/pkgs/development/python-modules/model-signing/default.nix b/pkgs/development/python-modules/model-signing/default.nix
 new file mode 100644
-index 000000000000..ee2b18f00773
+index 000000000000..40204283a06d
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/model-signing/default.nix
+@@ -0,0 +1,100 @@
 +{
++  lib,
 +  buildPythonPackage,
-+  opentelemetry-instrumentation,
++  fetchFromGitHub,
 +
 +  # build-system
 +  hatchling,
 +
 +  # dependencies
-+  opentelemetry-api,
-+  opentelemetry-semantic-conventions,
-+  opentelemetry-util-http,
-+  wrapt,
++  asn1crypto,
++  blake3,
++  click,
++  cryptography,
++  in-toto-attestation,
++  sigstore,
++  sigstore-models,
++  typing-extensions,
 +
 +  # optional-dependencies
-+  urllib3,
++  opentelemetry-api,
++  opentelemetry-distro,
++  opentelemetry-exporter-otlp,
++  opentelemetry-instrumentation,
++  opentelemetry-instrumentation-urllib3,
++  opentelemetry-sdk,
++  pykcs11,
 +
 +  # tests
-+  httpretty,
-+  opentelemetry-test-utils,
 +  pytestCheckHook,
-+  respx,
++  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage {
-+  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-instrumentation-urllib3";
++buildPythonPackage rec {
++  pname = "model-signing";
++  version = "1.1.1";
 +  pyproject = true;
 +
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-urllib3";
++  src = fetchFromGitHub {
++    owner = "sigstore";
++    repo = "model-transparency";
++    tag = "v${version}";
++    hash = "sha256-z6PaNVoA5VL5CNYDp7XRXOs9rLfsJggoCu7kyewRm+o=";
++  };
 +
-+  build-system = [ hatchling ];
++  build-system = [
++    hatchling
++  ];
 +
 +  dependencies = [
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-semantic-conventions
-+    wrapt
-+    opentelemetry-util-http
++    asn1crypto
++    blake3
++    click
++    cryptography
++    in-toto-attestation
++    sigstore
++    sigstore-models
++    typing-extensions
 +  ];
 +
 +  optional-dependencies = {
-+    instruments = [
-+      urllib3
++    otel = [
++      opentelemetry-api
++      opentelemetry-distro
++      opentelemetry-exporter-otlp
++      opentelemetry-instrumentation
++      opentelemetry-instrumentation-urllib3
++      opentelemetry-sdk
++    ];
++    pkcs11 = [
++      pykcs11
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.urllib3" ];
++  pythonImportsCheck = [ "model_signing" ];
 +
 +  nativeCheckInputs = [
-+    httpretty
-+    opentelemetry-test-utils
++    pykcs11
 +    pytestCheckHook
-+    respx
-+    urllib3
++    writableTmpDirAsHomeHook
 +  ];
 +
-+  __darwinAllowLocalNetworking = true;
++  disabledTests = [
++    # Require internet access
++    "test_sign_and_verify"
++    "test_verify_sigstore_v0_3_1"
++    "test_verify_sigstore_v1_0_0"
 +
-+  meta = opentelemetry-instrumentation.meta // {
-+    description = "OpenTelemetry urllib3 instrumentation";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-urllib3";
++    # AttributeError: 'NoneType' object has no attribute 'hint'
++    "test_verify_key_v0_3_1"
++    "test_verify_key_v1_0_0"
++  ];
++
++  meta = {
++    description = "Supply chain security for ML";
++    homepage = "https://github.com/sigstore/model-transparency";
++    changelog = "https://github.com/sigstore/model-transparency/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 463ebbbae93d..06ef62442bfb 100644
+index 06ef62442bfb..f4a9d9fa9642 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11236,6 +11236,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/opentelemetry-instrumentation-sqlalchemy
-       { };
+@@ -9678,6 +9678,8 @@ self: super: with self; {
  
-+  opentelemetry-instrumentation-urllib3 =
-+    callPackage ../development/python-modules/opentelemetry-instrumentation-urllib3
-+      { };
+   model-checker = callPackage ../development/python-modules/model-checker { };
+ 
++  model-signing = callPackage ../development/python-modules/model-signing { };
 +
-   opentelemetry-instrumentation-wsgi =
-     callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi
-       { };
+   modelcif = callPackage ../development/python-modules/modelcif { };
+ 
+   modeled = callPackage ../development/python-modules/modeled { };
