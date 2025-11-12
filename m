@@ -1,16 +1,28 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2025.10.22 -> 2025.11.12
-Date: Wed, 12 Nov 2025 10:18:41 +0000
-Message-ID: <460852.c3521166583@nixpkgs.nixlore.dev>
-In-Reply-To: <460852@nixpkgs.nixlore.dev>
-References: <460852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] upsun: 5.2.0 -> 5.3.0
+Date: Wed, 12 Nov 2025 10:19:37 +0000
+Message-ID: <460889.c3521171416@nixpkgs.nixlore.dev>
+In-Reply-To: <460889@nixpkgs.nixlore.dev>
+References: <460889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460852#issuecomment-3521166583
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460889#issuecomment-3521171416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the upstream project, "[An external JavaScript runtime is now required for full YouTube support](https://github.com/yt-dlp/yt-dlp/releases/tag/2025.11.12)". It _currently_ runs fine without one, but this will probably break once the android sdkless player is blocked by YouTube. The project [writes](https://github.com/yt-dlp/yt-dlp/issues/15012):
-> Support for YouTube without a JavaScript runtime is now considered "deprecated." It does still work somewhat; however, format availability will be limited, and severely so in some cases (e.g. for logged-in users). Format availability without a JS runtime is expected to worsen as time goes on, and this will not be considered a "bug" but rather an inevitability for which there is no solution. It's also expected that, eventually, support for YouTube will not be possible at all without a JS runtime.
+@spk wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: spk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: spk is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
