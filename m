@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx: 39.1.0 -> 39.2.0
-Date: Wed, 12 Nov 2025 15:33:32 +0000
-Message-ID: <460941.merged.1762961612@nixpkgs.nixlore.dev>
-In-Reply-To: <460941@nixpkgs.nixlore.dev>
-References: <460941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nim: remove nim1 EOL
+Date: Wed, 12 Nov 2025 15:33:51 +0000
+Message-ID: <460946.rc2518790940@nixpkgs.nixlore.dev>
+In-Reply-To: <460946@nixpkgs.nixlore.dev>
+References: <460946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460941
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460946#discussion_r2518790940
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25c6d7fb35ebbb54abf0d4429b872b546e52b8f7.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1254,7 +1254,7 @@ assertNoAdditions {
+>        };
+>      in
+>      super.fruzzy.overrideAttrs (old: {
+> -      buildInputs = [ nim1 ];
+> +      buildInputs = [ nim ];
+
+Opened https://github.com/NixOS/nixpkgs/pull/460962
