@@ -1,38 +1,15 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] privatebin: 2.0.2 -> 2.0.3
-Date: Wed, 12 Nov 2025 08:39:03 +0000
-Message-ID: <460884.patch.a7edae6757b2@nixpkgs.nixlore.dev>
-In-Reply-To: <460884@nixpkgs.nixlore.dev>
-References: <460884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubevirt: 1.6.2 -> 1.6.3
+Date: Wed, 12 Nov 2025 08:40:28 +0000
+Message-ID: <460667.merged.1762936828@nixpkgs.nixlore.dev>
+In-Reply-To: <460667@nixpkgs.nixlore.dev>
+References: <460667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460884/commits/a7edae6757b2140e08924ea727f3445f82384b48
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460667
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/privatebin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
-index 984d544045ca..12f1cd29c0f3 100644
---- a/pkgs/by-name/pr/privatebin/package.nix
-+++ b/pkgs/by-name/pr/privatebin/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "privatebin";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "PrivateBin";
-     repo = "PrivateBin";
-     tag = finalAttrs.version;
--    hash = "sha256-ErTB+qUz0CQf+YZZoFH2/ceAHFfgIbKXst6dTTM1pKQ=";
-+    hash = "sha256-23NzowQCuvJHenWmFGgIXFMP6oZoTLf0AZA7+uDQs5E=";
-   };
- 
-   installPhase = ''
+Merged into master as 1f53f94618cbbab847d678ea7027d2c6a2c352e2.
