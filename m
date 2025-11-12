@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Shuffle definitions and deprecate system.extraSystemBuilderCmds
-Date: Wed, 12 Nov 2025 19:55:23 +0000
-Message-ID: <460976.r3455206046@nixpkgs.nixlore.dev>
-In-Reply-To: <460976@nixpkgs.nixlore.dev>
-References: <460976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wild: make wrapped default, add wild-unwrapped
+Date: Wed, 12 Nov 2025 19:55:41 +0000
+Message-ID: <460568.c3523662885@nixpkgs.nixlore.dev>
+In-Reply-To: <460568@nixpkgs.nixlore.dev>
+References: <460568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460976#pullrequestreview-3455206046
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460568#issuecomment-3523662885
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait we need to retarget this to `staging-nixos` I think. As it causes rebuild of all tests
+Will try to push something forward in #461029
