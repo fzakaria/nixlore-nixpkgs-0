@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "examosa" <examosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] within: init at 1.1.4
-Date: Wed, 12 Nov 2025 18:15:11 +0000
-Message-ID: <450469.rc2519328791@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 19:49:53 +0000
+Message-ID: <450469.rc2519590219@nixpkgs.nixlore.dev>
 In-Reply-To: <450469.rc2512232317@nixpkgs.nixlore.dev>
 References: <450469@nixpkgs.nixlore.dev> <450469.rc2512232317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450469#discussion_r2519328791
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450469#discussion_r2519590219
+X-GitHub-Login: examosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Do you think we should turn off the version check automatically when `version` contains `"unstable"`?
+Sounds good to me: [0e98534](https://github.com/NixOS/nixpkgs/pull/450469/commits/0e98534067602089b54e8f4f67a68f9d2b46596a)
