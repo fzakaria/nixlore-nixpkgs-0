@@ -1,22 +1,41 @@
-From: "jstrattonsmith" <jstrattonsmith@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscoq -> 2.3.0 & add vsrocq extension
-Date: Wed, 12 Nov 2025 15:14:56 +0000
-Message-ID: <460186.rc2518712567@nixpkgs.nixlore.dev>
-In-Reply-To: <460186.rc2517751056@nixpkgs.nixlore.dev>
-References: <460186@nixpkgs.nixlore.dev> <460186.rc2517751056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebuff: 1.0.508 -> 1.0.509
+Date: Wed, 12 Nov 2025 15:21:45 +0000
+Message-ID: <460318.c3522485647@nixpkgs.nixlore.dev>
+In-Reply-To: <460318@nixpkgs.nixlore.dev>
+References: <460318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460186#discussion_r2518712567
-X-GitHub-Login: jstrattonsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460318#issuecomment-3522485647
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/vscoq-language-server/default.nix b/pkgs/development/coq-modules/vscoq-language-server/default.nix
-> @@ -16,6 +16,7 @@ let
->      in
->      with lib.versions;
->      lib.switch coq.coq-version [
-> +      (case (range "8.18" "9.1") "2.3.0")
+## `nixpkgs-review` result
 
-done. Should I squash the relevant commits together or leave them as is?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460318`
+Commit: `a5f1ad7196d618f8aace727f5b53336fbd4e477c`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codebuff
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codebuff
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codebuff
