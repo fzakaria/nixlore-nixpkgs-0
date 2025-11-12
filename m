@@ -1,30 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paperless-ngx: unpin ocrmypdf
-Date: Wed, 12 Nov 2025 00:10:31 +0000
-Message-ID: <460811.patch.1f36c3ea9543@nixpkgs.nixlore.dev>
-In-Reply-To: <460811@nixpkgs.nixlore.dev>
-References: <460811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutterPackages-source: clean
+Date: Wed, 12 Nov 2025 00:11:06 +0000
+Message-ID: <460613.c3519278869@nixpkgs.nixlore.dev>
+In-Reply-To: <460613@nixpkgs.nixlore.dev>
+References: <460613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460811/commits/1f36c3ea9543b0870042cc6261b220337ab36572
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460613#issuecomment-3519278869
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 1c8ebd1e2174..729714f10ad2 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -171,6 +171,7 @@ python.pkgs.buildPythonApplication rec {
-     "django-cors-headers"
-     "drf-spectacular-sidecar"
-     "filelock"
-+    "ocrmypdf"
-     "redis"
-   ];
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460613`
+Commit: `78959ee6e3db1762024c4f8068cc9db57b8d5a6e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- flutterPackages-source.beta (flutterPackages-source.v3_38)
+- flutterPackages-source.v3_35 (flutterPackages-source.stable)
+- flutterPackages-source.v3_32
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- flutterPackages-source.beta (flutterPackages-source.v3_38)
+- flutterPackages-source.v3_35 (flutterPackages-source.stable)
+- flutterPackages-source.v3_32
