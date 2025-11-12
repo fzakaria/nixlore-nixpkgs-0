@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alpaca: 8.2.2 -> 8.3.1
-Date: Wed, 12 Nov 2025 20:52:57 +0000
-Message-ID: <460830.r3455469460@nixpkgs.nixlore.dev>
-In-Reply-To: <460830@nixpkgs.nixlore.dev>
-References: <460830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] keycloak: 26.4.2 -> 26.4.4
+Date: Wed, 12 Nov 2025 20:53:09 +0000
+Message-ID: <461040.r3455470466@nixpkgs.nixlore.dev>
+In-Reply-To: <461040@nixpkgs.nixlore.dev>
+References: <461040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460830#pullrequestreview-3455469460
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461040#pullrequestreview-3455470466
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
