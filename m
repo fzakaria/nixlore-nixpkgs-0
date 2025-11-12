@@ -1,21 +1,50 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perfect_dark: 0-unstable-2025-10-08 -> 0-unstable-2025-11-09
-Date: Wed, 12 Nov 2025 08:14:24 +0000
-Message-ID: <460873.r3452159353@nixpkgs.nixlore.dev>
-In-Reply-To: <460873@nixpkgs.nixlore.dev>
-References: <460873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wlroots_0_18: 0.18.2 -> 0.18.3
+Date: Wed, 12 Nov 2025 08:14:25 +0000
+Message-ID: <460876.c3520584646@nixpkgs.nixlore.dev>
+In-Reply-To: <460876@nixpkgs.nixlore.dev>
+References: <460876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460873#pullrequestreview-3452159353
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460876#issuecomment-3520584646
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-https://github.com/user-attachments/assets/37a066fd-d545-4921-900d-d1d8c75666d0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The glass surfaces mentioned in the changeset seem to work as well.
+Command: `nixpkgs-review pr 460876`
+Commit: `dd12541f31d193d61a1381cd0f6feb394c699337`
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- cage
+- cagebreak
+- dwl
+- dwl.man
+- kdePackages.qwlroots (qt6Packages.qwlroots)
+- kdePackages.waylib (qt6Packages.waylib)
+- kdePackages.waylib.dev (qt6Packages.waylib.dev)
+- labwc
+- labwc.doc
+- labwc.man
+- nwg-panel
+- nwg-panel.dist
+- scenefx
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- tinywl
+- wio
+- wlprop
+- wlroots_0_18
+- wlroots_0_18.examples
