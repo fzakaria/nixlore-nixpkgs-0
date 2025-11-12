@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fooyin: 0.9.1 -> 0.9.2, with build fixup patch
-Date: Wed, 12 Nov 2025 19:15:48 +0000
-Message-ID: <458734.closed.1762974948@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 19:15:52 +0000
+Message-ID: <458734.reopened.1762974952@nixpkgs.nixlore.dev>
 In-Reply-To: <458734@nixpkgs.nixlore.dev>
 References: <458734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
