@@ -1,30 +1,51 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
-Date: Wed, 12 Nov 2025 15:25:36 +0000
-Message-ID: <460892.c3522504350@nixpkgs.nixlore.dev>
-In-Reply-To: <460892@nixpkgs.nixlore.dev>
-References: <460892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx: 39.1.0 -> 39.2.0
+Date: Wed, 12 Nov 2025 15:26:40 +0000
+Message-ID: <460941.c3522510846@nixpkgs.nixlore.dev>
+In-Reply-To: <460941@nixpkgs.nixlore.dev>
+References: <460941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#issuecomment-3522504350
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460941#issuecomment-3522510846
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 460892 --package yt-dlp --package yt-dlp-light`
-Commit: `1894706397946f80a48ae976b2bb85f54546d618`
+Command: `nixpkgs-review pr 460941`
+Commit: [`36aebb66af41e2207cd01305beed700f9652bcc6`](https://github.com/NixOS/nixpkgs/commit/36aebb66af41e2207cd01305beed700f9652bcc6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36aebb66af41e2207cd01305beed700f9652bcc6..pull/460941/head))
+Merge: [`7459a41d81def1c366659ab0164f2782e3d0a92b`](https://github.com/NixOS/nixpkgs/commit/7459a41d81def1c366659ab0164f2782e3d0a92b)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/19302227623
 
 ---
 ### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- yt-dlp
-- yt-dlp-light
-- yt-dlp-light.dist (yt-dlp-light.dist.dist)
-- yt-dlp.dist (yt-dlp.dist.dist)
+- fx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- fx
