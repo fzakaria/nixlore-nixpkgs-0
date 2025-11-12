@@ -1,38 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] python313Packages.boto3-stubs: 1.40.70 -> 1.40.71
-Date: Wed, 12 Nov 2025 19:40:43 +0000
-Message-ID: <461026.patch.a54eddc53bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] python312Packages.mypy-boto3-amp: 1.40.63 -> 1.40.72
+Date: Wed, 12 Nov 2025 19:40:44 +0000
+Message-ID: <461026.patch.dc9349ed2809@nixpkgs.nixlore.dev>
 In-Reply-To: <461026@nixpkgs.nixlore.dev>
 References: <461026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461026/commits/a54eddc53bba287bf632cbf618e0e8c29d1b99e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461026/commits/dc9349ed28094df578ff62195c8ab1f09418d1d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 7bd3ea9e7c80..2a57dfa45bc9 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 66afdc47dc17..6fe80816f9b7 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -62,8 +62,8 @@ in
+       "sha256-fAg3LGBfm8qIYBzxbBPOip1RlVCnxhmGmmVq8j/EAuw=";
  
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.40.70";
-+  version = "1.40.71";
-   pyproject = true;
+   mypy-boto3-amp =
+-    buildMypyBoto3Package "amp" "1.40.63"
+-      "sha256-CWtt4C1qln56Wzu5I9NOaCoJgMwGNX7iZnD5XkZQC34=";
++    buildMypyBoto3Package "amp" "1.40.72"
++      "sha256-1YKWXOYxngzG6Ly2YFc+9Srp+VCmkMOSzaVmE6yfQwU=";
  
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-s3RBeBFPSyE0I5egZtQW+PU7+FmgY2rMet9rMLSPdqM=";
-+    hash = "sha256-T5zL/FHq2hOYA/rdeyR6gGvbKumyYmC4dQqpp3bHsaw=";
-   };
- 
-   build-system = [ setuptools ];
+   mypy-boto3-amplify =
+     buildMypyBoto3Package "amplify" "1.40.54"
