@@ -1,15 +1,64 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-es: fix missing mainProgram
-Date: Wed, 12 Nov 2025 15:13:07 +0000
-Message-ID: <460729.merged.1762960387@nixpkgs.nixlore.dev>
-In-Reply-To: <460729@nixpkgs.nixlore.dev>
-References: <460729@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Nim Programing Language
+Date: Wed, 12 Nov 2025 15:13:55 +0000
+Message-ID: <460877.c3522448341@nixpkgs.nixlore.dev>
+In-Reply-To: <460877@nixpkgs.nixlore.dev>
+References: <460877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460729
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460877#issuecomment-3522448341
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f773354d4bb1ce325581f3760def8506766d9315.
+> > [@eclairevoyant](https://github.com/eclairevoyant), Is there an existing issue (or reproducible example) for what you are describing?
+> 
+> Basically if you provide a branch reference for a dependency in the `.nimble` file, it doesn't resolve that reference into a specific commit. So even the "lockfile" is not really locked; it'll try to pull the latest commit on that branch, and fail if the branch has moved since the hash was calculated.
+
+Ah! Ya given this input:
+```nim
+requires "nim >= 2.0.0"
+requires "https://github.com/daylinmorgan/hwylterm#main"
+```
+
+It gives:
+```json
+{
+  "depends": [
+    {
+      "method": "fetchzip",
+      "path": "/nix/store/cffrjb8q5389b62vwpwqha21i4pkqnmr-source",
+      "rev": "main",
+      "sha256": "1r1k82ij1mmwnvmlprrvna9a4cn3nfk0xj5nz8ggk5mq0nkf49gc",
+      "url": "https://github.com/daylinmorgan/hwylterm/archive/main.tar.gz",
+      "packages": [
+        "hwylterm"
+      ],
+      "srcDir": "src"
+    }
+  ]
+}
+```
+
+The `rev` there should be pointing to a commit.
+
+FWIW this is the output from `nnl`: 
+```json
+{
+  "depends": [
+    {
+      "method": "fetchzip",
+      "path": "/nix/store/cffrjb8q5389b62vwpwqha21i4pkqnmr-source",
+      "rev": "3e25dbd1fc968b7df566b9ac432f3f31ab9a9362",
+      "sha256": "1r1k82ij1mmwnvmlprrvna9a4cn3nfk0xj5nz8ggk5mq0nkf49gc",
+      "srcDir": "src",
+      "url": "https://github.com/daylinmorgan/hwylterm/archive/3e25dbd1fc968b7df566b9ac432f3f31ab9a9362.tar.gz",
+      "subDir": "",
+      "packages": [
+        "hwylterm"
+      ]
+    }
+  ]
+}
+```
