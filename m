@@ -1,17 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] team/nim: init
-Date: Wed, 12 Nov 2025 13:22:08 +0000
-Message-ID: <460881.c3521917240@nixpkgs.nixlore.dev>
-In-Reply-To: <460881@nixpkgs.nixlore.dev>
-References: <460881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dysk: 3.3.0 -> 3.4.0, adopt by osbm
+Date: Wed, 12 Nov 2025 13:23:23 +0000
+Message-ID: <460631.r3453427498@nixpkgs.nixlore.dev>
+In-Reply-To: <460631@nixpkgs.nixlore.dev>
+References: <460631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460881#issuecomment-3521917240
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460631#pullrequestreview-3453427498
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should get that github team created first once we decide the name.
+Approved.
 
-And to be clear: Yes, that's the best approach.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460631`
+Commit: `b02b789a0a215be8eeaa7df8a6a05770f4b8e49a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dysk
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
