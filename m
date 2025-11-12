@@ -1,58 +1,55 @@
-From: "Svenum" <s.ziegler@holypenguin.net>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tail-tray: 0.2.23 -> 0.2.27
-Date: Wed, 12 Nov 2025 07:42:56 +0000
-Message-ID: <460869.patch.b884088c118b@nixpkgs.nixlore.dev>
-In-Reply-To: <460869@nixpkgs.nixlore.dev>
-References: <460869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] odmpy: init at 0.8.1, python3.pkgs.iso639-lang: init at 2.6.3
+Date: Wed, 12 Nov 2025 07:43:26 +0000
+Message-ID: <460870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460869/commits/b884088c118b31c50b56bdc2af74b65fc7a8582b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460870
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cfbc41e7cbe43a97f942863a2db17cc3161daf45)
----
- pkgs/by-name/ta/tail-tray/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+Adding `odmpy`, which depends on `iso639-lang`, which we did not have packaged yet.
 
-diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
-index 883285623381..cdb9cf9b9a8b 100644
---- a/pkgs/by-name/ta/tail-tray/package.nix
-+++ b/pkgs/by-name/ta/tail-tray/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   davfs2,
-   cmake,
-   extra-cmake-modules,
-@@ -12,24 +11,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tail-tray";
--  version = "0.2.23";
-+  version = "0.2.27";
- 
-   src = fetchFromGitHub {
-     owner = "SneWs";
-     repo = "tail-tray";
-     tag = "v${version}";
--    hash = "sha256-fnr7EheVG3G4oLAe9liAy5qCDED/7eL0mUiE0qXsco4=";
-+    hash = "sha256-/T7t8I1cfhNmTW277X8lz68qsp2KIDJPxAgUibh6O+w=";
-   };
- 
--  patches = [
--    # https://github.com/SneWs/tail-tray/pull/82
--    (fetchpatch {
--      name = "dont-use-absoulte-paths-in-desktop-file.patch";
--      url = "https://github.com/SneWs/tail-tray/commit/08aa4a4e061f21c2dcd07c94249f2eb15c4e4416.patch";
--      hash = "sha256-6YOJes40e2rgVabYns55M5h1FGyFG+gjSewCaXesT8U=";
--    })
--  ];
--
-   nativeBuildInputs = with kdePackages; [
-     wrapQtAppsHook
-     qttools
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460870
+base-commit: 361dae91c8b62cb82ab6f75bc580d5bae7a99f6b
