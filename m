@@ -1,27 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] or-tools: 9.12 -> 9.14
-Date: Wed, 12 Nov 2025 13:13:43 +0000
-Message-ID: <458786.rc2518265975@nixpkgs.nixlore.dev>
-In-Reply-To: <458786.patch.ca31461fe1e2@nixpkgs.nixlore.dev>
-References: <458786@nixpkgs.nixlore.dev> <458786.patch.ca31461fe1e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microhs: init at 0.14.21.0
+Date: Wed, 12 Nov 2025 13:15:30 +0000
+Message-ID: <458599.c3521887396@nixpkgs.nixlore.dev>
+In-Reply-To: <458599@nixpkgs.nixlore.dev>
+References: <458599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458786#discussion_r2518265975
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458599#issuecomment-3521887396
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
-> @@ -30,21 +32,76 @@ let
-> [...]
->    # future upgrades *will* break the build.
-> -  abseil-cpp = abseil-cpp_202407;
-> -  protobuf = protobuf_29.override { inherit abseil-cpp; };
-> -  python-protobuf = python3.pkgs.protobuf5.override { inherit protobuf; };
-> -  pybind11-protobuf = python3.pkgs.pybind11-protobuf.override { protobuf_29 = protobuf; };
-> +  abseil-cpp' = abseil-cpp_202505;
-> +  protobuf' = protobuf_31.override { abseil-cpp = abseil-cpp'; };
-> +  python-protobuf' = python3.pkgs.protobuf5.override { protobuf = protobuf'; };
+> > To avoid any duplication of efforts, what are your plans with MicroCabal?
+> 
+> I'm not sure what the trouble is, because I have a usable source-built MicroCabal in #460845, though it admittedly did need a bit of patching.
 
-unspliced pkgs detected
+I was referring to changes you made re `getMhsDir` in #460845
