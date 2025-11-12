@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wkg: 0.12.0 -> 0.13.0
-Date: Wed, 12 Nov 2025 19:02:55 +0000
-Message-ID: <461013.patch.5b39e10eb495@nixpkgs.nixlore.dev>
-In-Reply-To: <461013@nixpkgs.nixlore.dev>
-References: <461013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
+Date: Wed, 12 Nov 2025 19:03:36 +0000
+Message-ID: <460892.c3523475884@nixpkgs.nixlore.dev>
+In-Reply-To: <460892@nixpkgs.nixlore.dev>
+References: <460892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461013/commits/5b39e10eb4950eb2894cbb24a37892ace973b923
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#issuecomment-3523475884
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wk/wkg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wk/wkg/package.nix b/pkgs/by-name/wk/wkg/package.nix
-index 4ec0e91eb70a..379cd83a0275 100644
---- a/pkgs/by-name/wk/wkg/package.nix
-+++ b/pkgs/by-name/wk/wkg/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wkg";
--  version = "0.12.0";
-+  version = "0.13.0";
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-pkg-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9o0WvRSmld+VG27ysNGOklle250HdfBJQyob5nSb6vQ=";
-+    hash = "sha256-6adUBw3jtmEq1y+hdnE7EBMgF5KChXr2MtOiSEPi1Ao=";
-   };
- 
--  cargoHash = "sha256-f+P/kxnxinWAfsk6fz6fsVeZcf7t4qUh8XP1Tev89LM=";
-+  cargoHash = "sha256-BAHdOrLrSspSN1WsCtglCOQebI39zw6Byj9EgvU3onA=";
- 
-   # A large number of tests require Internet access in order to function.
-   doCheck = false;
+My concern is primarily about bloat as mentioned above, as I've been working to remove lockfiles and large files in general from nixpkgs recently(see my recent PRs), so as long as this is strictly temporary, its fine. But I do not want a lockfile sticking around permanently, as that causes lockfile bloat that makes nixpkgs less accessible for everyone.
