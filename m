@@ -1,19 +1,21 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] team/nim: init
-Date: Wed, 12 Nov 2025 14:57:40 +0000
-Message-ID: <460881.c3522370103@nixpkgs.nixlore.dev>
-In-Reply-To: <460881@nixpkgs.nixlore.dev>
-References: <460881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] jump: add shell completion for bash, zsh, fish
+Date: Wed, 12 Nov 2025 14:58:58 +0000
+Message-ID: <460956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460881#issuecomment-3522370103
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff LGTM.
-> 
-> Do you want to add codeowners now, too?
+Bot-based backport to `release-25.05`, triggered by a label in #432450.
 
-Done.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460956
+base-commit: 693705c58796935bef7b4ca671806c245f19de55
