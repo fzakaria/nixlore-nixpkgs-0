@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjfx21: use gradle_8 instead of gradle_7 to fix build
-Date: Wed, 12 Nov 2025 08:50:20 +0000
-Message-ID: <458536.c3520760368@nixpkgs.nixlore.dev>
-In-Reply-To: <458536@nixpkgs.nixlore.dev>
-References: <458536@nixpkgs.nixlore.dev>
+Subject: Re: woeusb-ng: not starting
+Date: Wed, 12 Nov 2025 09:15:11 +0000
+Message-ID: <458524.c3520884472@nixpkgs.nixlore.dev>
+In-Reply-To: <458524@nixpkgs.nixlore.dev>
+References: <458524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458536#issuecomment-3520760368
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458524#issuecomment-3520884472
+X-GitHub-Login: mhkarimi1383
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #460885
+> maybe `ventoy` already replaces it? i have not tested it
+
+It's a bit buggy with windows
