@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.google-cloud-translate: 3.22.0 -> 3.23.0
-Date: Wed, 12 Nov 2025 20:00:53 +0000
-Message-ID: <460719.closed.1762977653@nixpkgs.nixlore.dev>
-In-Reply-To: <460719@nixpkgs.nixlore.dev>
-References: <460719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Shuffle definitions and deprecate system.extraSystemBuilderCmds
+Date: Wed, 12 Nov 2025 20:01:41 +0000
+Message-ID: <460976.closed.1762977701@nixpkgs.nixlore.dev>
+In-Reply-To: <460976@nixpkgs.nixlore.dev>
+References: <460976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460976
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
