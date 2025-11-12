@@ -1,57 +1,61 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] glitchtip: 5.1.1 -> 5.2.1
-Date: Wed, 12 Nov 2025 19:15:43 +0000
-Message-ID: <461017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python313Packages.gremlinpython: ignore dead locking tests, remove unused dep, don't ignore working tests
+Date: Wed, 12 Nov 2025 19:15:44 +0000
+Message-ID: <461017.patch.fbfff38e3e57@nixpkgs.nixlore.dev>
+In-Reply-To: <461017@nixpkgs.nixlore.dev>
+References: <461017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461017/commits/fbfff38e3e57081f95c42b7476ea44bc0ffef939
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.com/glitchtip/glitchtip-backend/-/blob/v5.2.1/CHANGELOG
-Diff: https://gitlab.com/glitchtip/glitchtip-backend/-/compare/v5.1.1...v5.2.1
-Diff: https://gitlab.com/glitchtip/glitchtip-frontend/-/compare/v5.1.1...v5.2.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/gremlinpython/default.nix          | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461017
-base-commit: 184f35f2123f46405de9a32d3dcb3ebf06a07b0e
+diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
+index 4464edfac965..19881387cec4 100644
+--- a/pkgs/development/python-modules/gremlinpython/default.nix
++++ b/pkgs/development/python-modules/gremlinpython/default.nix
+@@ -8,7 +8,6 @@
+   isodate,
+   nest-asyncio,
+   pytestCheckHook,
+-  mock,
+   pyhamcrest,
+   pyyaml,
+   radish-bdd,
+@@ -60,7 +59,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    mock
+     pyhamcrest
+     pyyaml
+     radish-bdd
+@@ -79,6 +77,7 @@ buildPythonPackage rec {
+     "tests/driver/test_driver_remote_connection_threaded.py"
+     "tests/driver/test_web_socket_client_behavior.py"
+     "tests/process/test_dsl.py"
++    "tests/process/test_traversal.py" # dead locks
+     "tests/structure/io/test_functionalityio.py"
+   ];
+ 
+@@ -86,14 +85,6 @@ buildPythonPackage rec {
+     "TestFunctionalGraphSONIO and test_timestamp"
+     "TestFunctionalGraphSONIO and test_datetime"
+     "TestFunctionalGraphSONIO and test_uuid"
+-    "test_transaction_commit"
+-    "test_transaction_rollback"
+-    "test_transaction_no_begin"
+-    "test_multi_commit_transaction"
+-    "test_multi_rollback_transaction"
+-    "test_multi_commit_and_rollback"
+-    "test_transaction_close_tx"
+-    "test_transaction_close_tx_from_parent"
+   ];
+ 
+   meta = {
