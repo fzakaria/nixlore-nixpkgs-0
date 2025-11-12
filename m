@@ -1,55 +1,61 @@
-From: "kyehn" <228304369+kyehn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iconic: 2025.3.2 -> 2025.9.1
-Date: Wed, 12 Nov 2025 19:00:58 +0000
-Message-ID: <461012.patch.cb7455c2ab5c@nixpkgs.nixlore.dev>
-In-Reply-To: <461012@nixpkgs.nixlore.dev>
-References: <461012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ocrmypdf: 16.11.1 -> 16.12.0
+Date: Wed, 12 Nov 2025 19:02:47 +0000
+Message-ID: <460811.c3523472863@nixpkgs.nixlore.dev>
+In-Reply-To: <460811@nixpkgs.nixlore.dev>
+References: <460811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461012/commits/cb7455c2ab5cef28213fe5fb11dd54b0f3463603
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460811#issuecomment-3523472863
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/iconic/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ic/iconic/package.nix b/pkgs/by-name/ic/iconic/package.nix
-index 293de5d6c18e..9bf12f4a5bf8 100644
---- a/pkgs/by-name/ic/iconic/package.nix
-+++ b/pkgs/by-name/ic/iconic/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "iconic";
--  version = "2025.3.2";
-+  version = "2025.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "youpie";
-     repo = "Iconic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mj95GShV/PxFXweL14zTVANO10CGpXyktJjJGtD1XS8=";
-+    hash = "sha256-vjtPVE+n1p5DB+KewhylA9w1kVkpKyDz0WF5Mrd+BBM=";
-   };
- 
-   postPatch = ''
-@@ -33,15 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "/app" "$out"
-     substituteInPlace src/windows/regeneration.rs \
-       --replace-fail "/app" "$out"
--    substituteInPlace src/config.rs \
--      --replace-fail "/app" "$out"
-     substituteInPlace src/window.rs \
-       --replace-fail "create_dir" "create_dir_all"
-   '';
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-/D4l85PO2h+172f8AgQFze665otIeouxEdVL56f+hoM=";
-+    hash = "sha256-Ma+ryvDaFfP3BYrtuPPKMVjF2l83xP+T7GlIiOenRAo=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460811`
+Commit: `a4ab474b5b2c103517ae007a2e5042aafb58afc0`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- paperless-ngx
+- paperless-ngx.dist
+
+  :white_check_mark: 4 packages built:
+
+- ocrmypdf (python313Packages.ocrmypdf)
+- ocrmypdf.dist (python313Packages.ocrmypdf.dist)
+- python312Packages.ocrmypdf
+- python312Packages.ocrmypdf.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+paperless-ngx
+<pre>processing file django.po in /build/source/src/locale/da_DK/LC_MESSAGES
+processing file django.po in /build/source/src/locale/xh_ZA/LC_MESSAGES
+processing file django.po in /build/source/src/locale/el_GR/LC_MESSAGES
+processing file django.po in /build/source/src/locale/vi_VN/LC_MESSAGES
+processing file django.po in /build/source/src/locale/de_DE/LC_MESSAGES
+processing file django.po in /build/source/src/locale/hr_HR/LC_MESSAGES
+processing file django.po in /build/source/src/locale/la_LA/LC_MESSAGES
+processing file django.po in /build/source/src/locale/ja_JP/LC_MESSAGES
+processing file django.po in /build/source/src/locale/th_TH/LC_MESSAGES
+processing file django.po in /build/source/src/locale/pt_BR/LC_MESSAGES
+/build/source/dist /build/source
+Unpacking to: unpacked/paperless_ngx-2.19.5...OK
+Repacking wheel as ./paperless_ngx-2.19.5-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+buildPhase completed in 34 seconds
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for paperless_ngx-2.19.5-py3-none-any.whl
+  - ocrmypdf~=16.11.0 not satisfied by version 16.12.0</pre>
