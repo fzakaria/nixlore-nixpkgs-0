@@ -1,30 +1,53 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "trim21" <trim21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {mir,mir_2_15}: Drop onny from meta.maintainers
-Date: Wed, 12 Nov 2025 17:24:13 +0000
-Message-ID: <460985.patch.c9deaa11f417@nixpkgs.nixlore.dev>
-In-Reply-To: <460985@nixpkgs.nixlore.dev>
-References: <460985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] seaweedfs: 3.97 -> 4.00
+Date: Wed, 12 Nov 2025 17:25:01 +0000
+Message-ID: <460986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460985/commits/c9deaa11f417abe14fe7e6f606b3c7b639d8e57b
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460986
+X-GitHub-Login: trim21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mir/common.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/servers/mir/common.nix b/pkgs/servers/mir/common.nix
-index f28c27aded5b..dc4111c165e7 100644
---- a/pkgs/servers/mir/common.nix
-+++ b/pkgs/servers/mir/common.nix
-@@ -235,7 +235,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/canonical/mir/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [
--      onny
-       OPNA2608
-     ];
-     # Onle LE has valid graphics buffer formats
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/460986
+base-commit: 5d2aef6a2766b8d97f520563aace1c9b7f538051
