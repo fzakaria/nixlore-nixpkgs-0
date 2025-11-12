@@ -1,21 +1,27 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: Add services.nextcloud.settings.mail_* options
-Date: Wed, 12 Nov 2025 10:52:11 +0000
-Message-ID: <460529.r3452840906@nixpkgs.nixlore.dev>
-In-Reply-To: <460529@nixpkgs.nixlore.dev>
-References: <460529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20251001_c -> 20251101_a
+Date: Wed, 12 Nov 2025 11:42:43 +0000
+Message-ID: <460454.c3521511021@nixpkgs.nixlore.dev>
+In-Reply-To: <460454@nixpkgs.nixlore.dev>
+References: <460454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#pullrequestreview-3452840906
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460454#issuecomment-3521511021
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-tested `nix run .#nixosTests.nextcloud.with-mail32.driver`: PASS
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-code looks nice
+Command: `nixpkgs-review pr 460454`
+Commit: `7a69b1e48a14caabd4056333621125135bb64b62`
 
-Reviewed-by: 6543 <6543@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gildas
