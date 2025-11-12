@@ -1,21 +1,23 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "er0k" <er0k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvm
-Date: Wed, 12 Nov 2025 19:25:57 +0000
-Message-ID: <460725.c3523553382@nixpkgs.nixlore.dev>
-In-Reply-To: <460725@nixpkgs.nixlore.dev>
-References: <460725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-vault: 7.6.5 -> 7.7.9
+Date: Wed, 12 Nov 2025 19:35:29 +0000
+Message-ID: <460804.c3523588130@nixpkgs.nixlore.dev>
+In-Reply-To: <460804@nixpkgs.nixlore.dev>
+References: <460804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460725#issuecomment-3523553382
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460804#issuecomment-3523588130
+X-GitHub-Login: er0k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, that's different than what's on GitHub. Also `0.1.0` is different than `0.1`, the instructions on FlakeHub show `0.1` and not `0.1.0`. I evaluated your config and found you do have an overlay:
+Since version [7.7.0](https://github.com/ByteNess/aws-vault/compare/v7.6.5...v7.7.0) I can't get this building on Darwin. I keep running into errors like
 ```
-nix-repl> builtins.elemAt darwinConfigurations.M-02877.config.nixpkgs.overlays 0
-«lambda @ /nix/store/92r5an70ip3fq73k2l1v4j8p7fbdbwm1-source/overlay.nix:2:1
+error: unable to open output file '/homeless-shelter/.cache/clang/ModuleCache/O96FC9HB00Q9/Darwin-2FKJ18J5EDKYP.pcm': 'No such file or directory'
+cgo-builtin-prolog:1:10: fatal error: could not build module 'Darwin'
+    1 | #include <stddef.h>
 ```
+I think it is related to the addition of [go-touchid](https://github.com/lox/go-touchid) as a dependency, which uses [LocalAuthentication](https://developer.apple.com/documentation/localauthentication) headers from Apple's SDK. I've tried adding the various CGO [CFLAGS and LDFLAGS](https://github.com/lox/go-touchid/blob/master/touchid.go#L4-L8) without success.
 
-Though it looks like it shouldn't cause any particularly large rebuilds. I did see the activation derivation is causing a rebuild of the stdenv but idk why. I am not familiar enough with nix-darwin to know why.
+@mbevc1 / @NixOS/darwin-maintainers : any help would be greatly appreciated :pray:
