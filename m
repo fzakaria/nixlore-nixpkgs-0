@@ -1,27 +1,29 @@
-From: "echozio" <echozio@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] piko: init at 0.10.0
-Date: Wed, 12 Nov 2025 08:15:28 +0000
-Message-ID: <460880.rc2517335771@nixpkgs.nixlore.dev>
-In-Reply-To: <460880.rc2517330139@nixpkgs.nixlore.dev>
-References: <460880@nixpkgs.nixlore.dev> <460880.rc2517330139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spec-kit: init at 0.0.86
+Date: Wed, 12 Nov 2025 08:16:42 +0000
+Message-ID: <460846.rc2517338782@nixpkgs.nixlore.dev>
+In-Reply-To: <460846.patch.c36a304f5981@nixpkgs.nixlore.dev>
+References: <460846@nixpkgs.nixlore.dev> <460846.patch.c36a304f5981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460880#discussion_r2517335771
-X-GitHub-Login: echozio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460846#discussion_r2517338782
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/piko/package.nix b/pkgs/by-name/pi/piko/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    tag = "v${version}";
-> +    hash = "sha256-2fQQNVUnQVhDHVJwpLs/1Is9N9paq9izvrlrFVzRgfk=";
-> +  };
+> diff --git a/pkgs/by-name/sp/spec-kit/package.nix b/pkgs/by-name/sp/spec-kit/package.nix
+> @@ -0,0 +1,53 @@
+> +{
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +}:
 > +
-> +  vendorHash = "sha256-pkUVp9O8VrfRmZtWDgFj/hqlqQsfEhnPPe6Hi92d3eU=";
-> +
-> +  meta = {
-> +    description = "An open-source alternative to Ngrok, designed to serve production traffic and be simple to host (particularly on Kubernetes)";
+> +python3.pkgs.buildPythonApplication rec {
 
-Fixed
+```suggestion
+python3Packages.buildPythonApplication rec {
+```
+a bit easier to override
