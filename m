@@ -1,15 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmpc: 0.9.0 -> 0.10.0
-Date: Wed, 12 Nov 2025 08:50:32 +0000
-Message-ID: <460742.c3520761085@nixpkgs.nixlore.dev>
-In-Reply-To: <460742@nixpkgs.nixlore.dev>
-References: <460742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.4.4 -> 6.4.6
+Date: Wed, 12 Nov 2025 08:56:14 +0000
+Message-ID: <460643.merged.1762937774@nixpkgs.nixlore.dev>
+In-Reply-To: <460643@nixpkgs.nixlore.dev>
+References: <460643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460742#issuecomment-3520761085
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460643
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested basic functionality of the binary, everything works as expected.
+Merged into master as 89549925b95bf4c977f72afe5dd96032ce42b387.
