@@ -1,53 +1,77 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spec-kit: init at 0.0.86
-Date: Wed, 12 Nov 2025 04:19:18 +0000
-Message-ID: <460846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spec-kit: init at 0.0.86
+Date: Wed, 12 Nov 2025 04:19:19 +0000
+Message-ID: <460846.patch.c36a304f5981@nixpkgs.nixlore.dev>
+In-Reply-To: <460846@nixpkgs.nixlore.dev>
+References: <460846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460846/commits/c36a304f598160389ec5ef08c372c3ecda306332
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Acid Bong <acidbong@tilde.club>
 ---
+ pkgs/by-name/sp/spec-kit/package.nix | 51 ++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spec-kit/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/460846
-base-commit: 694eb37b70b33ca15187ee91cb982b70a7fe6d1a
+diff --git a/pkgs/by-name/sp/spec-kit/package.nix b/pkgs/by-name/sp/spec-kit/package.nix
+new file mode 100644
+index 000000000000..320a61547ffc
+--- /dev/null
++++ b/pkgs/by-name/sp/spec-kit/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "spec-kit";
++  version = "0.0.86";
++
++  src = fetchFromGitHub {
++    owner = "github";
++    repo = "spec-kit";
++    tag = "v${version}";
++    hash = "sha256-zgiJN7rzD5x/xpL6CMvxITy+/YTu1TKk26UhhQ/s5V8=";
++  };
++
++  pyproject = true;
++
++  build-system = with python3Packages; [
++    hatchling
++  ];
++
++  dependencies =
++    with python3Packages;
++    [
++      typer
++      rich
++      httpx
++      platformdirs
++      readchar
++      truststore
++    ]
++    ++ httpx.optional-dependencies.socks;
++
++  pythonImportsCheck = [
++    "specify_cli"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Bootstrap your projects for Spec-Driven Development (SDD)";
++    homepage = "https://github.com/github/spec-kit";
++    changelog = "https://github.com/github/spec-kit/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ luochen1990 ];
++    mainProgram = "specify";
++  };
++}
