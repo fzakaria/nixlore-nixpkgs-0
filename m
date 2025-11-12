@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaookctl: 0-unstable-2025-09-25 -> 0-unstable-2025-11-06
-Date: Wed, 12 Nov 2025 16:03:00 +0000
-Message-ID: <460974.patch.87ed96494f55@nixpkgs.nixlore.dev>
-In-Reply-To: <460974@nixpkgs.nixlore.dev>
-References: <460974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 142.0.7444.134 -> 142.0.7444.162
+Date: Wed, 12 Nov 2025 16:09:16 +0000
+Message-ID: <460968.r3454263258@nixpkgs.nixlore.dev>
+In-Reply-To: <460968@nixpkgs.nixlore.dev>
+References: <460968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460974/commits/87ed96494f555a938d5de64729873250f84d330c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460968#pullrequestreview-3454263258
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaookctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ya/yaookctl/package.nix b/pkgs/by-name/ya/yaookctl/package.nix
-index 111cd18135e7..95534294a23d 100644
---- a/pkgs/by-name/ya/yaookctl/package.nix
-+++ b/pkgs/by-name/ya/yaookctl/package.nix
-@@ -6,13 +6,13 @@
- }:
- python3.pkgs.buildPythonApplication {
-   pname = "yaookctl";
--  version = "0-unstable-2025-09-25";
-+  version = "0-unstable-2025-11-06";
- 
-   src = fetchFromGitLab {
-     owner = "yaook";
-     repo = "yaookctl";
--    rev = "255dc7db8d532937be5b49f326ffcb346507b1e7";
--    hash = "sha256-Hf+vmH4FrSMlNhYWeImn7//7Lt9k3nJoHT9LJwma3Yw=";
-+    rev = "8a4bd469e9731cccd4dc3de37f28d37247c0355c";
-+    hash = "sha256-aOZ4iXGgZyTphYvS90mcqENSOMv7L5L1BkwtorR0648=";
-   };
- 
-   pyproject = true;
+~~~shellSession
+$ nix-build -A nixosTests.chromium
+/nix/store/xxd12kgsgkwlvmch67ay9ygp4qjgqrmg-vm-test-run-chromium-stable
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460968 --skip-package sitespeed-io`
+Commit: `a2e48bd566cfc443a6eadc221877b44a1d3ad2d4`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 24 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli (nodePackages.fast-cli)
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- nodePackages_latest.fast-cli
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
