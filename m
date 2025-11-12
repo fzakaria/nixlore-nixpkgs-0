@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwacom: 2.16.1 -> 2.17.0
-Date: Wed, 12 Nov 2025 11:07:13 +0000
-Message-ID: <460900.patch.e2ce824ee6f3@nixpkgs.nixlore.dev>
-In-Reply-To: <460900@nixpkgs.nixlore.dev>
-References: <460900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
+Date: Wed, 12 Nov 2025 11:07:27 +0000
+Message-ID: <460892.c3521381772@nixpkgs.nixlore.dev>
+In-Reply-To: <460892@nixpkgs.nixlore.dev>
+References: <460892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460900/commits/e2ce824ee6f368fdb573596224dc38c3da2a65d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#issuecomment-3521381772
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libwacom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I will take a look how to package yt-dlp-ejs probably later today or tomorrow.
+> 
+> Please don't get into a panic, everything will be fine.
 
-diff --git a/pkgs/by-name/li/libwacom/package.nix b/pkgs/by-name/li/libwacom/package.nix
-index 17b41e59128f..090986245f88 100644
---- a/pkgs/by-name/li/libwacom/package.nix
-+++ b/pkgs/by-name/li/libwacom/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libwacom";
--  version = "2.16.1";
-+  version = "2.17.0";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "linuxwacom";
-     repo = "libwacom";
-     rev = "libwacom-${finalAttrs.version}";
--    hash = "sha256-YP6z+2HyIRmIAJIdJMbVTQA0rf3EXBZvlCdM4jrmHXM=";
-+    hash = "sha256-2JbO3B/PqsLKnaCeQcn1x9Z2pQL4kScuS39F1JlpDpc=";
-   };
- 
-   postPatch = ''
+Everything's good, I just wanted to help out as far as I get. The previous version of yt-dlp works fine so far.
+
+The current PR works, it just doesn't package the ejs part. Thanks for having a look, I don't think I can do that.
