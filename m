@@ -1,17 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-unstable: 3.2.8-unstable-2025-11-04 -> 3.2.8-unstable-2025-11-10
-Date: Wed, 12 Nov 2025 21:28:25 +0000
-Message-ID: <460902.r3455585649@nixpkgs.nixlore.dev>
-In-Reply-To: <460902@nixpkgs.nixlore.dev>
-References: <460902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 11.70.2 -> 11.70.6
+Date: Wed, 12 Nov 2025 21:28:38 +0000
+Message-ID: <460674.merged.1762982918@nixpkgs.nixlore.dev>
+In-Reply-To: <460674@nixpkgs.nixlore.dev>
+References: <460674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460902#pullrequestreview-3455585649
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460674
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+Merged into master as 28cdde39f38f219f1def550c680833470ae9da68.
