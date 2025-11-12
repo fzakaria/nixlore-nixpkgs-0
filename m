@@ -1,36 +1,31 @@
 From: "Romain Paquet" <rpqt@rpqt.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add rpqt
-Date: Wed, 12 Nov 2025 21:07:33 +0000
-Message-ID: <461044.patch.a7412a30e320@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] djot-js: add rpqt as maintainer
+Date: Wed, 12 Nov 2025 21:07:34 +0000
+Message-ID: <461044.patch.c80f82f9140b@nixpkgs.nixlore.dev>
 In-Reply-To: <461044@nixpkgs.nixlore.dev>
 References: <461044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461044/commits/a7412a30e3200bf100c351b5533c063a90372391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461044/commits/c80f82f9140ba8b46aa64142ce931906245af42c
 X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/dj/djot-js/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a9dbf6e4b95e..6f516ad050a7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22574,6 +22574,13 @@
-     githubId = 592876;
-     name = "Robert W. Pearce";
+diff --git a/pkgs/by-name/dj/djot-js/package.nix b/pkgs/by-name/dj/djot-js/package.nix
+index dd93707fbf41..a04ec1d68e40 100644
+--- a/pkgs/by-name/dj/djot-js/package.nix
++++ b/pkgs/by-name/dj/djot-js/package.nix
+@@ -31,7 +31,7 @@ buildNpmPackage rec {
+     homepage = "https://github.com/jgm/djot.js";
+     changelog = "https://github.com/jgm/djot.js/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ rpqt ];
+     mainProgram = "djot";
    };
-+  rpqt = {
-+    email = "rpqt@rpqt.fr";
-+    matrix = "@rpqt:matrix.org";
-+    github = "rpqt";
-+    githubId = 49253685;
-+    name = "Romain Paquet";
-+  };
-   rprecenth = {
-     email = "rasmus@precenth.eu";
-     github = "Prillan";
+ }
