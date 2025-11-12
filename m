@@ -1,17 +1,28 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: 0.52.0 -> 0.53.1
-Date: Wed, 12 Nov 2025 12:40:56 +0000
-Message-ID: <460875.r3453239778@nixpkgs.nixlore.dev>
-In-Reply-To: <460875@nixpkgs.nixlore.dev>
-References: <460875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rojo: 7.6.0 -> 7.6.1
+Date: Wed, 12 Nov 2025 12:43:10 +0000
+Message-ID: <460854.c3521743986@nixpkgs.nixlore.dev>
+In-Reply-To: <460854@nixpkgs.nixlore.dev>
+References: <460854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460875#pullrequestreview-3453239778
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460854#issuecomment-3521743986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@HeitorAugustoLN wants to merge this PR.
 
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: HeitorAugustoLN is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: HeitorAugustoLN is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
