@@ -1,141 +1,121 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: prismlauncher: the app is not starting
-Date: Wed, 12 Nov 2025 23:10:15 +0000
-Message-ID: <461072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termscp: 0.18.0 -> 0.19.0
+Date: Wed, 12 Nov 2025 23:11:09 +0000
+Message-ID: <461066.c3524274106@nixpkgs.nixlore.dev>
+In-Reply-To: <461066@nixpkgs.nixlore.dev>
+References: <461066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461072
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461066#issuecomment-3524274106
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 461066`
+Commit: [`d6f1030ca26d22899f1fb317d2b978293e813033`](https://github.com/NixOS/nixpkgs/commit/d6f1030ca26d22899f1fb317d2b978293e813033) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6f1030ca26d22899f1fb317d2b978293e813033..pull/461066/head))
+Merge: [`a8c2fdfeaa6baf1f8264ef7f93220ea6e79b89f9`](https://github.com/NixOS/nixpkgs/commit/a8c2fdfeaa6baf1f8264ef7f93220ea6e79b89f9)
 
-when i installed prismlauncher, it won't start, neither on the stable channel 25.05 or the unstable channel, but when i ran a prismlauncher it worked without any problems, idk what the issue is, i see no errors, nothing
+Logs: https://github.com/gepbird/nixpkgs-review-gha/actions/runs/19314244637
 
-### Steps to reproduce
+Download packages from cache:
 
-install prism launcher in home manager or nixos, the stable or unstable, i've tried it all same issue
-
-### Expected behaviour
-
-prismlauncher should at least start
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-i'm sorry if i'm not helpful but i couldn't gather much
-
-
-
-QGuiApplication::setDesktopFileName: the specified desktop file name ends with .desktop. For compatibility reasons, the .desktop suffix will be removed. Please specify a desktop file name without .desktop suffix
-     0.000 D | Testing "/home/nyxar/.local/share/PrismLauncher/qtlogging.ini" ...
-     0.000 D | Testing "/nix/store/pnxk94myhi662zd8vislljw3xaag9w4g-prismlauncher-unwrapped-9.4/share/PrismLauncher/qtlogging.ini" ...
-     0.000 D | Loading logging rules from: "/nix/store/pnxk94myhi662zd8vislljw3xaag9w4g-prismlauncher-unwrapped-9.4/share/PrismLauncher/qtlogging.ini"
-     0.000 D | Setting log rules:
-     0.000 D |      "*.debug=true"
-     0.000 D |      "launcher.auth.credentials.debug=false"
-     0.000 D |      "launcher.task=false"
-     0.000 D |      "launcher.task.net=true"
-     0.000 D |      "launcher.task.net.download.debug=false"
-     0.000 D |      "launcher.task.net.metacache=false"
-     0.000 D |      "launcher.task.net.metacache.http=true"
-     0.000 D |      "launcher.task.net.upload=true"
-     0.000 D |      "qt.*.debug=false"
-     0.000 D | <> Log initialized.
-     0.001 D | <> No migration needed from "PolyMC"
-     0.001 D | <> No migration needed from "MultiMC"
-     0.001 D | Prism Launcher, © 2022-2025 Prism Launcher Contributors, © 2021-2022 PolyMC Contributors, © 2012-2021 MultiMC Contributors
-     0.001 D | Version                    :  "9.4"
-     0.001 D | Platform                   :  "nixpkgs"
-     0.001 D | Git commit                 :  ""
-     0.001 D | Git refspec                :  "refs/heads/stable"
-     0.001 D | Compiled for               :  "Linux 6.12.53 x86_64"
-     0.001 D | Compiled by                :  "GNU - 14.3.0"
-     0.001 D | Build Artifact             :  ""
-     0.001 D | Updates Enabled           :  No
-     0.001 D | Work dir before adjustment :  "/home/nyxar/.config/home-manager"
-     0.001 D | Work dir after adjustment  :  "/home/nyxar/.local/share/PrismLauncher"
-     0.001 D | Adjusted by                :  "Persistent data path"
-     0.001 D | Binary path                :  "/nix/store/pnxk94myhi662zd8vislljw3xaag9w4g-prismlauncher-unwrapped-9.4/bin"
-     0.001 D | Application root path      :  "/nix/store/pnxk94myhi662zd8vislljw3xaag9w4g-prismlauncher-unwrapped-9.4"
-     0.001 D | <> Paths set.
-     0.021 D | Detected default console font: "DejaVu Sans Mono" , substitutions: ""
-     0.042 D | <> Settings loaded.
-     0.043 D | Detecting proxy settings...
-     0.043 D | Using no proxy is an option!
-     0.043 D | <> Network done.
-     0.044 D | Your language is "en_US"
-     0.044 D | <> Translations loaded.
-     0.044 D | Started watching  "/home/nyxar/.local/share/PrismLauncher/icons"
-     0.044 D | Adding  "icons/curseforge_the-minecraft-story-mode-ultimate-modpack.png"
-     0.049 D | Adding  "icons/herobrine_legacy"
-     0.064 D | [kf.imageformats.plugins.hdr]: Unknown HDR format: ""
-     0.075 D | [kf.imageformats.plugins.xcf]: XCF: read called on non-XCF file
-     0.076 D | [kf.imageformats.plugins.hdr]: Unknown HDR format: ""
-     0.076 D | [kf.imageformats.plugins.xcf]: XCF: read called on non-XCF file
-     0.077 D | Sorting icon list...
-     0.077 D | <> Instance icons initialized.
-     0.077 D | [Theme] Determining System Widget Theme...
-     0.077 D | [Theme] System theme seems to be: "windows"
-     0.077 D | [Theme] <> Initializing Icon Themes
-     0.077 D | [Theme] Loaded Built-In Icon Theme "pe_colored"
-     0.077 D | [Theme] Loaded Built-In Icon Theme "pe_light"
-     0.077 D | [Theme] Loaded Built-In Icon Theme "pe_dark"
-     0.077 D | [Theme] Loaded Built-In Icon Theme "pe_blue"
-     0.078 D | [Theme] Loaded Built-In Icon Theme "breeze_light"
-     0.078 D | [Theme] Loaded Built-In Icon Theme "breeze_dark"
-     0.078 D | [Theme] Loaded Built-In Icon Theme "OSX"
-     0.078 D | [Theme] Loaded Built-In Icon Theme "iOS"
-     0.078 D | [Theme] Loaded Built-In Icon Theme "flat"
-     0.078 D | [Theme] Loaded Built-In Icon Theme "flat_white"
-     0.078 D | [Theme] Loaded Built-In Icon Theme "multimc"
-     0.078 D | [Theme] Icon Theme Folder Path:  "/home/nyxar/.local/share/PrismLauncher/iconthemes"
-     0.078 D | [Theme] <> Icon themes initialized.
-     0.078 D | [Theme] <> Initializing Widget Themes
-     0.078 D | [Theme] Loading Built-in Theme: "system"
-     0.078 D | [Theme] Loading Built-in Theme: "dark"
-     0.078 D | [Theme] Loading Built-in Theme: "bright"
-     0.078 D | [Theme] <> Initializing System Widget Themes
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-461066-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
+  ' \
+  /nix/store/wwvpx6w7yzbrfyq5qpbzffk9kp1kf2dk-termscp-0.19.0
 ```
-### Additional context
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-461066-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
+  ' \
+  /nix/store/f31z8269661yqr46fqqqfgh4fvjwb0rr-termscp-0.19.0
+```
+---
+### `x86_64-linux`
 
-_No response_
+  :white_check_mark: 1 package built:
 
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.48, NixOS, 25.05 (Warbler), 25.05.20250923.d1d8831`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - channels(root): `"nixos-25.05, unstable"`
- - nixpkgs: `/nix/store/6x7c6xk6rk8p71lr50d7mdyvn3riw0hs-source`
-
-### Notify maintainers
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- termscp
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/461072
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termscp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- termscp
+
+---
+
+Error logs: `x86_64-darwin`
+
+termscp
+<pre>  CFLAGS_x86_64-apple-darwin = None
+  cargo:warning=Inherited flag &quot;-fno-omit-frame-pointer&quot; is not supported by the currently used CC
+  cargo:warning=Warning: supplying the --target x86_64-apple-macosx != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
+  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/6MCFWZ85AED2/Cocoa-30FV25KD39NTL.pcm&#x27;: &#x27;No such file or directory&#x27;
+  cargo:warning=In file included from objc/notify.m:1:
+  cargo:warning=objc/notify.h:1:9: fatal error: could not build module &#x27;Cocoa&#x27;
+  cargo:warning=    1 | #import &lt;Cocoa/Cocoa.h&gt;
+  cargo:warning=      |  ~~~~~~~^
+  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/6MCFWZ85AED2/CoreServices-952R3FYBTI6X.pcm&#x27;: &#x27;No such file or directory&#x27;
+  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/6MCFWZ85AED2/Foundation-14OSOQUTCNVX7.pcm&#x27;: &#x27;No such file or directory&#x27;
+  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/6MCFWZ85AED2/ObjectiveC-101YTV4RIP50P.pcm&#x27;: &#x27;No such file or directory&#x27;
+  cargo:warning=5 errors generated.
+
+  --- stderr
+
+  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): env -u IPHONEOS_DEPLOYMENT_TARGET LC_ALL=&quot;C&quot; &quot;/nix/store/byd2xnp55dlbhq1n4kkzhb4amplns3ic-clang-wrapper-21.1.2/bin/cc&quot; &quot;-O3&quot; &quot;-ffunction-sections&quot; &quot;-fdata-sections&quot; &quot;-fPIC&quot; &quot;-m64&quot; &quot;--target=x86_64-apple-macosx&quot; &quot;-mmacosx-version-min=14.0&quot; &quot;-Wall&quot; &quot;-Wextra&quot; &quot;-fmodules&quot; &quot;-Wno-deprecated-declarations&quot; &quot;-mmacos-version-min=14.0&quot; &quot;-o&quot; &quot;/nix/build/nix-9925-2998277652/source/target/x86_64-apple-darwin/release/build/mac-notification-sys-864d9f45594b599c/out/54532c69c7c8f551-notify.o&quot; &quot;-c&quot; &quot;objc/notify.m&quot;
+
+warning: build failed, waiting for other jobs to finish...</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- termscp
+
+---
+
+Error logs: `aarch64-darwin`
+
+termscp
+<pre>  CFLAGS_aarch64-apple-darwin = None
+  cargo:warning=Inherited flag &quot;-fno-omit-frame-pointer&quot; is not supported by the currently used CC
+  cargo:warning=Warning: supplying the --target arm64-apple-macosx != arm64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
+  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/2CKLSIJSF8WKK/Cocoa-34KZ8ONUOXIJJ.pcm&#x27;: &#x27;No such file or directory&#x27;
+  cargo:warning=In file included from objc/notify.m:1:
+  cargo:warning=objc/notify.h:1:9: fatal error: could not build module &#x27;Cocoa&#x27;
+  cargo:warning=    1 | #import &lt;Cocoa/Cocoa.h&gt;
+  cargo:warning=      |  ~~~~~~~^
+  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/2CKLSIJSF8WKK/CoreServices-1YIYPYDANCYPY.pcm&#x27;: &#x27;No such file or directory&#x27;
+  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/2CKLSIJSF8WKK/Foundation-2WL54GKFR4P3X.pcm&#x27;: &#x27;No such file or directory&#x27;
+  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/2CKLSIJSF8WKK/ObjectiveC-1WXYE085C1U8F.pcm&#x27;: &#x27;No such file or directory&#x27;
+  cargo:warning=5 errors generated.
+
+  --- stderr
+
+  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): env -u IPHONEOS_DEPLOYMENT_TARGET LC_ALL=&quot;C&quot; &quot;/nix/store/b0pmskfnq9b3vfqqn2zr0kfp3lj17zaw-clang-wrapper-21.1.2/bin/cc&quot; &quot;-O3&quot; &quot;-ffunction-sections&quot; &quot;-fdata-sections&quot; &quot;-fPIC&quot; &quot;--target=arm64-apple-macosx&quot; &quot;-mmacosx-version-min=14.0&quot; &quot;-Wall&quot; &quot;-Wextra&quot; &quot;-fmodules&quot; &quot;-Wno-deprecated-declarations&quot; &quot;-mmacos-version-min=14.0&quot; &quot;-o&quot; &quot;/nix/build/nix-5953-3522619701/source/target/aarch64-apple-darwin/release/build/mac-notification-sys-18ed88d8cf13f02e/out/54532c69c7c8f551-notify.o&quot; &quot;-c&quot; &quot;objc/notify.m&quot;
+
+warning: build failed, waiting for other jobs to finish...</pre>
