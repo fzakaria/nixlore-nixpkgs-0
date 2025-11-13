@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 5.1.2 -> 5.1.3
-Date: Thu, 13 Nov 2025 12:17:05 +0000
-Message-ID: <461182.c3527546443@nixpkgs.nixlore.dev>
-In-Reply-To: <461182@nixpkgs.nixlore.dev>
-References: <461182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2025-10-16 -> 0-unstable-2025-11-08
+Date: Thu, 13 Nov 2025 12:18:06 +0000
+Message-ID: <461214.merged.1763036286@nixpkgs.nixlore.dev>
+In-Reply-To: <461214@nixpkgs.nixlore.dev>
+References: <461214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461182#issuecomment-3527546443
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461214
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kashw2 is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Merged into master as 8d435b314a68866ae7e0f05e25839f264dd7a451.
