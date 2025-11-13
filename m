@@ -1,30 +1,32 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] prometheus-pushgateway: Add changelog
-Date: Thu, 13 Nov 2025 16:27:46 +0000
-Message-ID: <461299.patch.8aa0295e8e9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/prometheus: pushgateway test: Have client wait for network
+Date: Thu, 13 Nov 2025 16:27:47 +0000
+Message-ID: <461299.patch.bad8fe30ab2c@nixpkgs.nixlore.dev>
 In-Reply-To: <461299@nixpkgs.nixlore.dev>
 References: <461299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461299/commits/8aa0295e8e9e80287b71c84af1a5e128a9ceb461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461299/commits/bad8fe30ab2c106afdcce565907fdd902490b8ac
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prometheus-pushgateway/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/prometheus/pushgateway.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/pr/prometheus-pushgateway/package.nix b/pkgs/by-name/pr/prometheus-pushgateway/package.nix
-index c3a3c8e50fd5..8144d6ca2b96 100644
---- a/pkgs/by-name/pr/prometheus-pushgateway/package.nix
-+++ b/pkgs/by-name/pr/prometheus-pushgateway/package.nix
-@@ -42,6 +42,7 @@ buildGoModule (finalAttrs: {
-     description = "Allows ephemeral and batch jobs to expose metrics to Prometheus";
-     mainProgram = "pushgateway";
-     homepage = "https://github.com/prometheus/pushgateway";
-+    changelog = "https://github.com/prometheus/pushgateway/releases/tag/v${finalAttrs.version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ benley ];
-   };
+diff --git a/nixos/tests/prometheus/pushgateway.nix b/nixos/tests/prometheus/pushgateway.nix
+index 6b13447085d9..8bd78a2c3aad 100644
+--- a/nixos/tests/prometheus/pushgateway.nix
++++ b/nixos/tests/prometheus/pushgateway.nix
+@@ -56,6 +56,9 @@
+       + "jq '.data.result[0].metric.version' | grep '\"${pkgs.prometheus-pushgateway.version}\"'"
+     )
+ 
++    client.systemctl("start network-online.target")
++    client.wait_for_unit("network-online.target")
++
+     # Add a metric and check in Prometheus
+     client.wait_until_succeeds(
+       "echo 'some_metric 3.14' | curl --data-binary @- http://pushgateway:9091/metrics/job/some_job"
