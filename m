@@ -1,55 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-izone: replace async-timeout with asyncio.timeout
-Date: Thu, 13 Nov 2025 03:14:45 +0000
-Message-ID: <461131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-izone: replace async-timeout with asyncio.timeout
+Date: Thu, 13 Nov 2025 03:14:46 +0000
+Message-ID: <461131.patch.3755e7002232@nixpkgs.nixlore.dev>
+In-Reply-To: <461131@nixpkgs.nixlore.dev>
+References: <461131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461131/commits/3755e7002232c0529de75b1b816b78db99ec0b29
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/python-izone/default.nix   | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461131
-base-commit: f51666be16d68c6a826f06de4124e87f88bfce30
+diff --git a/pkgs/development/python-modules/python-izone/default.nix b/pkgs/development/python-modules/python-izone/default.nix
+index 5a52d2d58a8a..7946f8201559 100644
+--- a/pkgs/development/python-modules/python-izone/default.nix
++++ b/pkgs/development/python-modules/python-izone/default.nix
+@@ -1,8 +1,8 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
++  fetchpatch,
+   aiohttp,
+   netifaces,
+   pytest-aio,
+@@ -14,9 +14,7 @@
+ buildPythonPackage rec {
+   pname = "python-izone";
+   version = "1.2.9";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.8";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Swamp-Ig";
+@@ -25,9 +23,24 @@ buildPythonPackage rec {
+     hash = "sha256-0rj+tKn2pbFe+nczTMGLwIwmc4jCznGGF4/IMjlEvQg=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  patches = [
++    # https://github.com/Swamp-Ig/pizone/pull/26
++    (fetchpatch {
++      name = "replace-async-timeout-with-asyncio.timeout.patch";
++      url = "https://github.com/Swamp-Ig/pizone/commit/776a7c5682ecd1b75a0b36dea71c914c25476a77.patch";
++      hash = "sha256-Cl71BErInSPtFNbPaV7E/LEDZPMuFNGKA8i5e+C3BMA=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools_scm[toml] >= 4, <6" "setuptools-scm[toml]" \
++      --replace-fail '"setuptools_scm_git_archive",' ""
++  '';
++
++  build-system = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     netifaces
+   ];
