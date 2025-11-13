@@ -1,17 +1,19 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prismlauncher: the app is not starting
-Date: Thu, 13 Nov 2025 12:33:14 +0000
-Message-ID: <461072.c3527605718@nixpkgs.nixlore.dev>
-In-Reply-To: <461072@nixpkgs.nixlore.dev>
-References: <461072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3-shadercross: init at 0-unstable-2025-09-18
+Date: Thu, 13 Nov 2025 12:35:15 +0000
+Message-ID: <461163.c3527613002@nixpkgs.nixlore.dev>
+In-Reply-To: <461163@nixpkgs.nixlore.dev>
+References: <461163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461072#issuecomment-3527605718
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461163#issuecomment-3527613002
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update your channel as d1d883129b193f0b495d75c148c2c3a7d95789a0 is from almost 2 months ago.
-The launcher should work now with the last commit c2448301fb856e351aab33e64c33a3fc8bcf637d, so do: `$ nixos-rebuild switch --upgrade-all`
-Then come back and tell if the problem persists.
+OP, note that we have local title conventions (apply for both commits and PRs). The correct format should be `PROGRAM: CHANGES`, if you're editing a package, or `nixos/PROGRAM: CHANGES`, if it's a NixOS module.
+
+See more in the contributing docs.
+
+May `git commit --amend`, `git rebase -i` and `git push --force-with-lease` be with you 🖖
