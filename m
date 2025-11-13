@@ -1,15 +1,15 @@
-From: "fe3dback" <fe3dback@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-arch-lint: init at 1.13.0
-Date: Wed, 12 Nov 2025 14:45:05 +0000
-Message-ID: <445236.c3522309166@nixpkgs.nixlore.dev>
-In-Reply-To: <445236@nixpkgs.nixlore.dev>
-References: <445236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.emoji: 2.14.1 -> 2.15.0
+Date: Thu, 13 Nov 2025 18:57:35 +0000
+Message-ID: <445173.merged.1763060255@nixpkgs.nixlore.dev>
+In-Reply-To: <445173@nixpkgs.nixlore.dev>
+References: <445173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445236#issuecomment-3522309166
-X-GitHub-Login: fe3dback
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445173
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir hi, what is my next step to make it merged?
+Merged into master as 77668a1d0c91c1564fa38a682e6d3753c0965a8f.
