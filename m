@@ -1,51 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass-hibp: 1.15.18 -> 1.16.0
-Date: Thu, 13 Nov 2025 20:37:08 +0000
-Message-ID: <461354.c3529620402@nixpkgs.nixlore.dev>
-In-Reply-To: <461354@nixpkgs.nixlore.dev>
-References: <461354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xen: 4.20.1 -> 4.20.2
+Date: Thu, 13 Nov 2025 20:37:25 +0000
+Message-ID: <461356.rc2524862283@nixpkgs.nixlore.dev>
+In-Reply-To: <461356.rc2524838894@nixpkgs.nixlore.dev>
+References: <461356@nixpkgs.nixlore.dev> <461356.rc2524838894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461354#issuecomment-3529620402
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461356#discussion_r2524862283
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+> @@ -241,10 +201,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  src = fetchgit {
+> -    url = "https://xenbits.xenproject.org/git-http/xen.git";
+> -    rev = "08f043965a7b1047aabd6d81da6b031465f2d797";
+> -    hash = "sha256-a4dIJBY5aeznXPoI8nSipMgimmww7ejoQ1GE28Gq13o=";
+> +  src = fetchFromGitHub {
+> +    owner = "xen-project";
+> +    repo = "xen";
+> +    tag = "RELEASE-${finalAttrs.version}";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+There is just no point in that.
 
-Command: `nixpkgs-review pr 461354`
-Commit: [`661e65e6b580e4400df5e6dd6637c6a1f91edc07`](https://github.com/NixOS/nixpkgs/commit/661e65e6b580e4400df5e6dd6637c6a1f91edc07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/661e65e6b580e4400df5e6dd6637c6a1f91edc07..pull/461354/head))
-Merge: [`bfea43bc2fe7d6d44488fc7c6463dcc749908abe`](https://github.com/NixOS/nixpkgs/commit/bfea43bc2fe7d6d44488fc7c6463dcc749908abe)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19344842485
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gopass-hibp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gopass-hibp
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gopass-hibp
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gopass-hibp
+You can't just override version and expect that to work, you would still need to override the whole `src` attribute with new fetchFromGitHub call, rendering `finalAttrs` usage here as pointless, and only as a potential cache poisoning source (fetchurl, which fetchFromGitHub uses doesn't check for url change, if there is already file downloaded with the same hash - it will happily use it regardless of the url).
