@@ -1,53 +1,29 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] COSMIC beta 6
-Date: Thu, 13 Nov 2025 08:43:05 +0000
-Message-ID: <461020.c3526490560@nixpkgs.nixlore.dev>
-In-Reply-To: <461020@nixpkgs.nixlore.dev>
-References: <461020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs30-small: init at 30.2
+Date: Thu, 13 Nov 2025 08:46:15 +0000
+Message-ID: <460970.rc2522366274@nixpkgs.nixlore.dev>
+In-Reply-To: <460970.patch.db2196874a80@nixpkgs.nixlore.dev>
+References: <460970@nixpkgs.nixlore.dev> <460970.patch.db2196874a80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461020#issuecomment-3526490560
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460970#discussion_r2522366274
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran tests manually on nix-community `x86_64-linux` and `aarch64-linux` servers:
+> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-461020]$ nix build --max-jobs 1 --keep-going /home/thefossguy/.cache/nixpkgs-review/pr-461020/nixpkgs#nixosTests.cosmic{,-autologin,-noxwayland,-autologin-noxwayland}
-08:39:21|
---------+
+> Size comparison using nix path-info -Sh .#emacs30-small/pgtk/nox though this over-estimates the size so the number shouldn't be taken exactly as is in terms of closure size increase on typical systems, but it still illustrates this point.
 
-[nix-shell:~/.cache/nixpkgs-review/pr-461020]$ uname -m
-08:39:57|
---------+
-x86_64
+It seems the major part of closure diff comes from gcc used by the native compilation feature of Emacs.
 
-[nix-shell:~/.cache/nixpkgs-review/pr-461020]$ ls -l result*
-08:40:00|
---------+
-lrwxrwxrwx 1 thefossguy users 62 Nov 13 08:39 result -> /nix/store/74bx3c4d4qam0crnv2ziax2diljqpr1j-vm-test-run-cosmic
-lrwxrwxrwx 1 thefossguy users 72 Nov 13 08:39 result-1 -> /nix/store/gg1r2rjqy6mgd41lxb8mc65iy65bd0hj-vm-test-run-cosmic-autologin
-lrwxrwxrwx 1 thefossguy users 73 Nov 13 08:39 result-2 -> /nix/store/dz2sxia8zv1x74lml7rv7ihxiq036g53-vm-test-run-cosmic-noxwayland
-lrwxrwxrwx 1 thefossguy users 83 Nov 13 08:39 result-3 -> /nix/store/5gmniy84phg1a5nxrshkznacc03z8s78-vm-test-run-cosmic-autologin-noxwayland
-```
+> Introduces a new variant of Emacs named "emacs-small" that is a build of emacs with the least amount of features compiled in. This is useful for users that only want to use/study Emacs' base feature set or have the smallest possible installation of Emacs.
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-461020]$ nix build --max-jobs 1 --keep-going /home/thefossguy/.cache/nixpkgs-review/pr-461020/nixpkgs#nixosTests.cosmic{,-autologin,-noxwayland,-autologin-noxwayland}
-08:41:24|
---------+
+I do not think emacs-small meets [the new package requirement][1], especially the 3rd point "How realistic is it that it will be used by other people?".
 
-[nix-shell:~/.cache/nixpkgs-review/pr-461020]$ uname -m
-08:42:14|
---------+
-aarch64
+---
 
-[nix-shell:~/.cache/nixpkgs-review/pr-461020]$ ls -l result*
-08:42:22|
---------+
-lrwxrwxrwx 1 thefossguy users 62 Nov 13 08:42 result -> /nix/store/ga4i8k94ik02f6v239xdsx9wwsf361av-vm-test-run-cosmic
-lrwxrwxrwx 1 thefossguy users 72 Nov 13 08:42 result-1 -> /nix/store/zwp41rypr885jsx8gzc4fbg7km23s87a-vm-test-run-cosmic-autologin
-lrwxrwxrwx 1 thefossguy users 73 Nov 13 08:42 result-2 -> /nix/store/6yhbkgvwq6fdi1b84073qhnycnjxl2l6-vm-test-run-cosmic-noxwayland
-lrwxrwxrwx 1 thefossguy users 83 Nov 13 08:42 result-3 -> /nix/store/ys80hlmyi98q20qnvx6x1fxbw1blp4q2-vm-test-run-cosmic-autologin-noxwayland
-```
+BTW, you do not introduce "emacs-small". You introduce "emacs30-small". I guess you forget to add an "alias" for it `emacs-small = emacs30-small;`.
+
+[1]: https://github.com/NixOS/nixpkgs/blob/fde16189feaa6eaa81bcf9fe54988d92145e9d41/pkgs/README.md?plain=1#L27-L50
