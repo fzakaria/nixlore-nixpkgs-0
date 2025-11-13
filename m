@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_roaringbitmap: 0.5.5 -> 1.1.0
-Date: Thu, 13 Nov 2025 18:04:44 +0000
-Message-ID: <461320.patch.a68ba60b141b@nixpkgs.nixlore.dev>
-In-Reply-To: <461320@nixpkgs.nixlore.dev>
-References: <461320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainer-list: drop matrix entries which are not reachable, update snaki's matrix handle
+Date: Thu, 13 Nov 2025 18:07:21 +0000
+Message-ID: <461056.c3529068060@nixpkgs.nixlore.dev>
+In-Reply-To: <461056@nixpkgs.nixlore.dev>
+References: <461056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461320/commits/a68ba60b141bc411a9ea6e7d016566041cbaac0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461056#issuecomment-3529068060
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> would it be worth doing a CI job for this to go though and create a massive pr mentioning the user and it get's merged after (time)?
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix b/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix
-index e8778ca26b10..94a077b3f8ba 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg_roaringbitmap";
--  version = "0.5.5";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "ChenHuajun";
-     repo = "pg_roaringbitmap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5tThowu8k7R33rD/SXINOmzfgSkc4P3lVJ35BeCinZw=";
-+    hash = "sha256-XX68Kgx9uFhnWSUIhErw3yOjo7K/seP/6oca3vS7b84=";
-   };
- 
-   meta = {
+I don't really have time to do that but we don't have that many entries and there where in total 8 wrong of which I could easily fix 4.
