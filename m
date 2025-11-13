@@ -1,61 +1,107 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bootspec: Modularly include bootspec in top-level derivation
-Date: Thu, 13 Nov 2025 19:43:39 +0000
-Message-ID: <461347.patch.88591f7346e4@nixpkgs.nixlore.dev>
-In-Reply-To: <461347@nixpkgs.nixlore.dev>
-References: <461347@nixpkgs.nixlore.dev>
+Subject: nixos/system-path: files from propagated outputs, like `terminfo`, are superceded by their namesakes from `corePackages`
+Date: Thu, 13 Nov 2025 19:44:39 +0000
+Message-ID: <461348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461347/commits/88591f7346e4689dc04b27927776a64e221517db
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461348
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This decouples the bootspec module from the top-level module
----
- nixos/modules/system/activation/bootspec.nix  | 9 ++++++++-
- nixos/modules/system/activation/top-level.nix | 5 -----
- 2 files changed, 8 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
-index c625b91ec1e2..89483bcb73b1 100644
---- a/nixos/modules/system/activation/bootspec.nix
-+++ b/nixos/modules/system/activation/bootspec.nix
-@@ -101,7 +101,7 @@ in
-     enable =
-       lib.mkEnableOption "the generation of RFC-0125 bootspec in $system/boot.json, e.g. /run/current-system/boot.json"
-       // {
--        default = true;
-+        default = !config.boot.isContainer;
-         internal = true;
-       };
-     enableValidation = lib.mkEnableOption ''
-@@ -144,4 +144,11 @@ in
-       default = schemas.v1.filename;
-     };
-   };
-+
-+  config = lib.mkIf cfg.enable {
-+    system.systemBuilderCommands = ''
-+      ${cfg.writer}
-+      ${lib.optionalString cfg.enableValidation ''${cfg.validator} "$out/${cfg.filename}"''}
-+    '';
-+  };
- }
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index f09bd38aa393..e5936b38fd5d 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -48,11 +48,6 @@ let
-     ${config.system.systemBuilderCommands}
- 
-     cp "$extraDependenciesPath" "$out/extra-dependencies"
--
--    ${optionalString (!config.boot.isContainer && config.boot.bootspec.enable) ''
--      ${config.boot.bootspec.writer}
--      ${optionalString config.boot.bootspec.enableValidation ''${config.boot.bootspec.validator} "$out/${config.boot.bootspec.filename}"''}
--    ''}
-   '';
- 
-   # Putting it all together.  This builds a store path containing
+- Unstable (25.11)
+
+### Describe the bug
+
+If I just put any terminal package (all of which have separate propagated `terminfo` outputs) into `systemPackages`, and Ncurses has a terminfo of the same name, the Ncurses file gets linked in the end.
+
+### Steps to reproduce
+
+```nix
+{pkgs, ...}:
+{
+  environment.systemPackages = [alacritty];
+}
+```
+
+```console
+$ realpath result/etc/terminfo/a/alacritty
+/nix/store/s58723hvjaaq0qs3h61mn64mwp7044wj-ncurses-6.5/share/terminfo/a/alacritty
+```
+
+---
+```nix
+{pkgs, ...}:
+{
+  environment.systemPackages = [
+    alacritty
+    alacritty.terminfo
+    # or a `symlinkJoin` that includes both the terminal and its terminfo
+  ];
+}
+```
+```console
+$ realpath result/etc/terminfo/a/alacritty
+/nix/store/idnkqdhlllkf090zbwb4z177xwlr0xgs-alacritty-0.16.1-terminfo/share/terminfo/a/alacritty
+```
+
+### Expected behaviour
+
+Terminfo files from `terminfo` outputs shouldn't be overriden by Ncurses' ones
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+One of cases where it might matter: ST, patched with [undercurl](https://st.suckless.org/patches/undercurl). It's one of the patches that edits the terminfo, adding an undercurl capability. When I put `st.override {...}` into my `systemPackages`, I expect that terminfo to be available. But instead it uses the undercurl-less terminfo from Ncurses.
+
+Also terminfos provided by Ncurses might not be up-to-date.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.57, NixOS, 25.11 (Xantusia), 25.11.20251105.ae814fd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/mdf5s0a86b7lnh38b71mkgzz5ca9f8gm-source`
+
+
+
+### Notify maintainers
+
+oof, i don't even know whom to call, let it be folks from Alacritty (@r-vdp), Kitty (@leiserfg) and ST (@Qusic)
+
+maybe also @nikstur who introduced `environment.corePackages`, just in case
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461348
