@@ -1,27 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Partially fix cross compilation for Zig
-Date: Mon, 10 Nov 2025 06:27:12 +0000
-Message-ID: <438621.rc2508908897@nixpkgs.nixlore.dev>
-In-Reply-To: <438621.rc2508835235@nixpkgs.nixlore.dev>
-References: <438621@nixpkgs.nixlore.dev> <438621.rc2508835235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] graylog-6_0: 6.0.8 -> 6.0.14
+Date: Thu, 13 Nov 2025 07:07:32 +0000
+Message-ID: <439009.r3457924175@nixpkgs.nixlore.dev>
+In-Reply-To: <439009@nixpkgs.nixlore.dev>
+References: <439009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438621#discussion_r2508908897
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439009#pullrequestreview-3457924175
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -370,6 +370,22 @@ let
-> [...]
-> +                final.parsed.kernel.name;
-> +            abi =
-> +              {
-> +                "unknown" = "none"; # e.g. x86_64-macos-none
-> +              }
-> +              .${final.parsed.abi.name} or final.parsed.abi.name;
-> +          in
-> +          args.zigTarget or "${cpu}-${os}-${abi}";
+Approved.
 
-Added to TODO list in PR description. Not that I know what to do about it.
+Reviewed-by: eetwas <eetwas@users.noreply.github.com>
