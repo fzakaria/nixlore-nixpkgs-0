@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: 2.58.1 -> 2.58.8
-Date: Thu, 13 Nov 2025 03:40:21 +0000
-Message-ID: <461139.patch.7570a1e2f883@nixpkgs.nixlore.dev>
-In-Reply-To: <461139@nixpkgs.nixlore.dev>
-References: <461139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wechat: 4.1.4.15-31252 -> 4.1.4.17-31268 for darwin
+Date: Thu, 13 Nov 2025 03:41:55 +0000
+Message-ID: <461140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461139/commits/7570a1e2f883dabdb9ba06e41068b5711219e7b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supabase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #460334.
 
-diff --git a/pkgs/by-name/su/supabase-cli/package.nix b/pkgs/by-name/su/supabase-cli/package.nix
-index b8698cad5acc..ed0cc4b739d5 100644
---- a/pkgs/by-name/su/supabase-cli/package.nix
-+++ b/pkgs/by-name/su/supabase-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "supabase-cli";
--  version = "2.58.1";
-+  version = "2.58.8";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-JvFfA8hgzVLs+DQqt5CWEdUkgQMrB3zaWaHZAx4d5rg=";
-+    hash = "sha256-NmqDOM5IQp/dsRWN1qTaGARADWa1M3pzUjiiv2UY4ow=";
-   };
- 
--  vendorHash = "sha256-oogYnjcoSS+9BX6ybISpzbKuV9AJjxJ8mvuNY66vsQ4=";
-+  vendorHash = "sha256-RH5U85/NjzCbzgxAm8t/NEMiHUURZBtrM7Dejs9aQEI=";
- 
-   ldflags = [
-     "-s"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461140
+base-commit: db00d77b9ba5f7e48028729300adace7ef6bf254
