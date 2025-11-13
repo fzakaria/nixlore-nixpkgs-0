@@ -1,19 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "aware70" <aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] venator: init at 1.0.4
-Date: Thu, 13 Nov 2025 01:03:35 +0000
-Message-ID: <428403.r3456455519@nixpkgs.nixlore.dev>
-In-Reply-To: <428403@nixpkgs.nixlore.dev>
-References: <428403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> 0.12.2
+Date: Thu, 13 Nov 2025 15:28:01 +0000
+Message-ID: <428369.c3528350117@nixpkgs.nixlore.dev>
+In-Reply-To: <428369@nixpkgs.nixlore.dev>
+References: <428369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428403#pullrequestreview-3456455519
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#issuecomment-3528350117
+X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks for writing this!
-
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+@GaetanLepage given the dependency and earlier interaction with `supercell-wx`, are you able to assist here?
