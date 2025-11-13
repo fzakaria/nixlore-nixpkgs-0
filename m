@@ -1,27 +1,19 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "collinarnett" <collinarnett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Immich: Problems with machine-learning
-Date: Thu, 13 Nov 2025 13:34:00 +0000
-Message-ID: <459159.c3527846392@nixpkgs.nixlore.dev>
-In-Reply-To: <459159@nixpkgs.nixlore.dev>
-References: <459159@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop: crash on startup when using gpu
+Date: Thu, 13 Nov 2025 14:53:00 +0000
+Message-ID: <459481.c3528194001@nixpkgs.nixlore.dev>
+In-Reply-To: <459481@nixpkgs.nixlore.dev>
+References: <459481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459159#issuecomment-3527846392
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459481#issuecomment-3528194001
+X-GitHub-Login: collinarnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I take the time and compared the databases. The one on my external server and the one created from nix immich.
-I leave out some tables clearly related to assets and/or the processed data for that. Sure that this are different.
-I fired this command:
-```sql
-pg_dump -U immich -d immich \
-  $(psql -U immich -d immich -Atc \
-    "SELECT '-t ' || tablename FROM pg_tables WHERE schemaname = 'public' AND tablename NOT IN ('album_asset', 'album_asset_audit', 'album_audit', 'asset', 'asset_audit', 'asset_exif', 'asset_face_audit', 'asset_face', 'asset_file', 'asset_job_status', 'asset_metadata', 'asset_metadata_audit', 'asset_ocr', 'audit', 'face_search', 'geodata_places', 'smart_search');") \
-  -f export.sql
-```
-As far as I see, only the path is different. `/photos/` on the docker file and `/var/lib/immich/` on the nix side.
-That is to be expected. When I boot up my nix immich with external db, the file path changed in the gui (at file details). But I'm unsure if this also reflects on db level.
-On the weekend I will update my nix immich to the latest version and take a look.
-When this isn't changed, I will clone/backup the db and run a sql to change the path.
+Updated to 7.78.0 still have the same problem. 
+
+> Try starting it minimised with --start-in-tray option and then once again in different terminal session to see if the window shows up.
+
+I tried this using `signal-desktop --use-tray-icon --ozone-platform-hint=auto` in one terminal session and then ` signal-desktop --use-tray-icon` in another session and still nothing. I also tried just plain ` signal-desktop` in the other window and that didn't work as well.
