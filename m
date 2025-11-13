@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgsl-analyzer: 2025-08-08 -> 2025-11-04
-Date: Thu, 13 Nov 2025 05:19:52 +0000
-Message-ID: <461024.merged.1763011192@nixpkgs.nixlore.dev>
-In-Reply-To: <461024@nixpkgs.nixlore.dev>
-References: <461024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notion-appimage: init at version 4.23.0
+Date: Thu, 13 Nov 2025 05:28:55 +0000
+Message-ID: <460767.c3525486794@nixpkgs.nixlore.dev>
+In-Reply-To: <460767@nixpkgs.nixlore.dev>
+References: <460767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461024
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767#issuecomment-3525486794
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3ca3185bb27958941927598b76caf591187f9bf.
+This shouldn't be packaged. There aren't enough users.
