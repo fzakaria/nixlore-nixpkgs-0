@@ -1,69 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/tasks/reiserfs: drop
-Date: Thu, 13 Nov 2025 14:19:31 +0000
-Message-ID: <461260.patch.9fb5374acb6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linux: be explicit about REISERFS being gone after 6.13
+Date: Thu, 13 Nov 2025 14:19:32 +0000
+Message-ID: <461260.patch.4c232305c92f@nixpkgs.nixlore.dev>
 In-Reply-To: <461260@nixpkgs.nixlore.dev>
 References: <461260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461260/commits/9fb5374acb6cd1faa025b76386cdecd1e1732a45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461260/commits/4c232305c92f379671492f2ff193de362ca1d521
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+see 25.05 release notes
 ---
- nixos/modules/module-list.nix                |  1 -
- nixos/modules/tasks/filesystems/reiserfs.nix | 31 --------------------
- 2 files changed, 32 deletions(-)
- delete mode 100644 nixos/modules/tasks/filesystems/reiserfs.nix
+ pkgs/os-specific/linux/kernel/common-config.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 953444abe586..660c8d2c1321 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1930,7 +1930,6 @@
-   ./tasks/filesystems/nfs.nix
-   ./tasks/filesystems/ntfs.nix
-   ./tasks/filesystems/overlayfs.nix
--  ./tasks/filesystems/reiserfs.nix
-   ./tasks/filesystems/squashfs.nix
-   ./tasks/filesystems/sshfs.nix
-   ./tasks/filesystems/unionfs-fuse.nix
-diff --git a/nixos/modules/tasks/filesystems/reiserfs.nix b/nixos/modules/tasks/filesystems/reiserfs.nix
-deleted file mode 100644
-index 6302ff735816..000000000000
---- a/nixos/modules/tasks/filesystems/reiserfs.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--
--with lib;
--
--let
--
--  inInitrd = config.boot.initrd.supportedFilesystems.reiserfs or false;
--
--in
--
--{
--  config = mkIf (config.boot.supportedFilesystems.reiserfs or false) {
--
--    system.fsPackages = [ pkgs.reiserfsprogs ];
--
--    boot.initrd.kernelModules = mkIf inInitrd [ "reiserfs" ];
--
--    boot.initrd.extraUtilsCommands = mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
--      copy_bin_and_libs ${pkgs.reiserfsprogs}/sbin/reiserfsck
--      ln -s reiserfsck $out/bin/fsck.reiserfs
--    '';
--
--    boot.initrd.systemd.initrdBin = mkIf inInitrd [ pkgs.reiserfsprogs ];
--
--  };
--}
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index e1380b86a11f..4302e9041166 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -699,9 +699,9 @@ let
+       NTFS3_LZX_XPRESS = whenAtLeast "5.15" yes;
+       NTFS3_FS_POSIX_ACL = whenAtLeast "5.15" yes;
+ 
+-      REISERFS_FS_XATTR = option yes;
+-      REISERFS_FS_POSIX_ACL = option yes;
+-      REISERFS_FS_SECURITY = option yes;
++      REISERFS_FS_XATTR = whenOlder "6.13" (option yes);
++      REISERFS_FS_POSIX_ACL = whenOlder "6.13" (option yes);
++      REISERFS_FS_SECURITY = whenOlder "6.13" (option yes);
+ 
+       JFS_POSIX_ACL = option yes;
+       JFS_SECURITY = option yes;
