@@ -1,59 +1,113 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "Maevi" <me@maevi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove exec bit from files that don't need it
-Date: Thu, 13 Nov 2025 17:42:42 +0000
-Message-ID: <461314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove exec bit from files that don't need it
+Date: Thu, 13 Nov 2025 17:42:43 +0000
+Message-ID: <461314.patch.3126d71478b6@nixpkgs.nixlore.dev>
+In-Reply-To: <461314@nixpkgs.nixlore.dev>
+References: <461314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461314/commits/3126d71478b613c8ef68ef67121e44b66868eb38
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that some files in nixpkgs are unnecessarily executable, all this does is `chmod` them from 755 to 644.
-
-Excluded all `.sh` files and files with shebangs, this was the command used to generate the diff:
-```sh
 find . -type f -executable ! -name '*.sh' -exec grep -L '^#!' {} \; | xargs chmod a-x
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/lib/test-driver/src/test_driver/__init__.py          | 0
+ nixos/modules/services/networking/speedify.nix             | 0
+ pkgs/build-support/buildenv/builder.pl                     | 0
+ pkgs/build-support/rust/fetchcargo-default-config.toml     | 0
+ pkgs/by-name/de/dell-command-configure/wrapper-lib.c       | 0
+ pkgs/by-name/go/google-cloud-sdk/alpha__init__.py          | 0
+ pkgs/by-name/go/google-cloud-sdk/beta__init__.py           | 0
+ pkgs/by-name/pa/papertrail/Gemfile                         | 0
+ pkgs/by-name/ro/roc/package.nix                            | 0
+ pkgs/by-name/sp/speedify/package.nix                       | 0
+ pkgs/development/compilers/chicken/5/read-egg.scm          | 0
+ pkgs/development/julia-modules/extract_artifacts.jl        | 0
+ pkgs/development/julia-modules/extract_artifacts_16.jl     | 0
+ pkgs/development/julia-modules/python/dedup_overrides.py   | 0
+ pkgs/development/julia-modules/python/extract_artifacts.py | 0
+ pkgs/development/julia-modules/python/minimal_registry.py  | 0
+ pkgs/development/julia-modules/python/project.py           | 0
+ pkgs/development/julia-modules/python/sources_nix.py       | 0
+ pkgs/development/tools/electron/update_util.py             | 0
+ 19 files changed, 0 insertions(+), 0 deletions(-)
+ mode change 100755 => 100644 nixos/lib/test-driver/src/test_driver/__init__.py
+ mode change 100755 => 100644 nixos/modules/services/networking/speedify.nix
+ mode change 100755 => 100644 pkgs/build-support/buildenv/builder.pl
+ mode change 100755 => 100644 pkgs/build-support/rust/fetchcargo-default-config.toml
+ mode change 100755 => 100644 pkgs/by-name/de/dell-command-configure/wrapper-lib.c
+ mode change 100755 => 100644 pkgs/by-name/go/google-cloud-sdk/alpha__init__.py
+ mode change 100755 => 100644 pkgs/by-name/go/google-cloud-sdk/beta__init__.py
+ mode change 100755 => 100644 pkgs/by-name/pa/papertrail/Gemfile
+ mode change 100755 => 100644 pkgs/by-name/ro/roc/package.nix
+ mode change 100755 => 100644 pkgs/by-name/sp/speedify/package.nix
+ mode change 100755 => 100644 pkgs/development/compilers/chicken/5/read-egg.scm
+ mode change 100755 => 100644 pkgs/development/julia-modules/extract_artifacts.jl
+ mode change 100755 => 100644 pkgs/development/julia-modules/extract_artifacts_16.jl
+ mode change 100755 => 100644 pkgs/development/julia-modules/python/dedup_overrides.py
+ mode change 100755 => 100644 pkgs/development/julia-modules/python/extract_artifacts.py
+ mode change 100755 => 100644 pkgs/development/julia-modules/python/minimal_registry.py
+ mode change 100755 => 100644 pkgs/development/julia-modules/python/project.py
+ mode change 100755 => 100644 pkgs/development/julia-modules/python/sources_nix.py
+ mode change 100755 => 100644 pkgs/development/tools/electron/update_util.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461314
-base-commit: c5829b03be2bb61ab9550189c2c60cc2c8d9924e
+diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
+old mode 100755
+new mode 100644
+diff --git a/nixos/modules/services/networking/speedify.nix b/nixos/modules/services/networking/speedify.nix
+old mode 100755
+new mode 100644
+diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
+old mode 100755
+new mode 100644
+diff --git a/pkgs/build-support/rust/fetchcargo-default-config.toml b/pkgs/build-support/rust/fetchcargo-default-config.toml
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/de/dell-command-configure/wrapper-lib.c b/pkgs/by-name/de/dell-command-configure/wrapper-lib.c
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/go/google-cloud-sdk/alpha__init__.py b/pkgs/by-name/go/google-cloud-sdk/alpha__init__.py
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/go/google-cloud-sdk/beta__init__.py b/pkgs/by-name/go/google-cloud-sdk/beta__init__.py
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/pa/papertrail/Gemfile b/pkgs/by-name/pa/papertrail/Gemfile
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/sp/speedify/package.nix b/pkgs/by-name/sp/speedify/package.nix
+old mode 100755
+new mode 100644
+diff --git a/pkgs/development/compilers/chicken/5/read-egg.scm b/pkgs/development/compilers/chicken/5/read-egg.scm
+old mode 100755
+new mode 100644
+diff --git a/pkgs/development/julia-modules/extract_artifacts.jl b/pkgs/development/julia-modules/extract_artifacts.jl
+old mode 100755
+new mode 100644
+diff --git a/pkgs/development/julia-modules/extract_artifacts_16.jl b/pkgs/development/julia-modules/extract_artifacts_16.jl
+old mode 100755
+new mode 100644
+diff --git a/pkgs/development/julia-modules/python/dedup_overrides.py b/pkgs/development/julia-modules/python/dedup_overrides.py
+old mode 100755
+new mode 100644
+diff --git a/pkgs/development/julia-modules/python/extract_artifacts.py b/pkgs/development/julia-modules/python/extract_artifacts.py
+old mode 100755
+new mode 100644
+diff --git a/pkgs/development/julia-modules/python/minimal_registry.py b/pkgs/development/julia-modules/python/minimal_registry.py
+old mode 100755
+new mode 100644
+diff --git a/pkgs/development/julia-modules/python/project.py b/pkgs/development/julia-modules/python/project.py
+old mode 100755
+new mode 100644
+diff --git a/pkgs/development/julia-modules/python/sources_nix.py b/pkgs/development/julia-modules/python/sources_nix.py
+old mode 100755
+new mode 100644
+diff --git a/pkgs/development/tools/electron/update_util.py b/pkgs/development/tools/electron/update_util.py
+old mode 100755
+new mode 100644
