@@ -1,15 +1,17 @@
-From: "netbrain" <netbrain@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli-pac: 0.39.0 -> 0.37.2
-Date: Thu, 13 Nov 2025 06:43:25 +0000
-Message-ID: <461118.c3525795786@nixpkgs.nixlore.dev>
-In-Reply-To: <461118@nixpkgs.nixlore.dev>
-References: <461118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.19.0 -> 3.20.1
+Date: Thu, 13 Nov 2025 06:43:55 +0000
+Message-ID: <461081.r3457821550@nixpkgs.nixlore.dev>
+In-Reply-To: <461081@nixpkgs.nixlore.dev>
+References: <461081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461118#issuecomment-3525795786
-X-GitHub-Login: netbrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461081#pullrequestreview-3457821550
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lol. this again... :upside_down_face:
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
