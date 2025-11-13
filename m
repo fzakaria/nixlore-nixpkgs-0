@@ -1,43 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.torchvision: 0.24.0 -> 0.24.1
-Date: Thu, 13 Nov 2025 13:01:02 +0000
-Message-ID: <461241.patch.c7e8b47d26fe@nixpkgs.nixlore.dev>
-In-Reply-To: <461241@nixpkgs.nixlore.dev>
-References: <461241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changelogen: add update script
+Date: Thu, 13 Nov 2025 13:01:47 +0000
+Message-ID: <461235.r3459692090@nixpkgs.nixlore.dev>
+In-Reply-To: <461235@nixpkgs.nixlore.dev>
+References: <461235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461241/commits/c7e8b47d26fe14a697e80811f3566f7f645ca7fb
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461235#pullrequestreview-3459692090
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/vision/compare/v0.24.0...v0.24.1
+Approved.
 
-Changelog: https://github.com/pytorch/vision/releases/tag/v0.24.1
----
- pkgs/development/python-modules/torchvision/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index be337533b977..c13be8dfb523 100644
---- a/pkgs/development/python-modules/torchvision/default.nix
-+++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -28,7 +28,7 @@ let
-   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
- 
-   pname = "torchvision";
--  version = "0.24.0";
-+  version = "0.24.1";
- in
- buildPythonPackage {
-   format = "setuptools";
-@@ -40,7 +40,7 @@ buildPythonPackage {
-     owner = "pytorch";
-     repo = "vision";
-     tag = "v${version}";
--    hash = "sha256-EyA/d2fAdK2arMBqNtDwKtpaKb171zqEnYFrqAFQr+g=";
-+    hash = "sha256-ddJWD2xjoNAuyZIaZD7ctcuSQZ9lSUGExWCq1W5prI8=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
