@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: 4.1.4.15-31252 -> 4.1.4.17-31268 for darwin
-Date: Thu, 13 Nov 2025 03:41:56 +0000
-Message-ID: <460334.c3525121376@nixpkgs.nixlore.dev>
-In-Reply-To: <460334@nixpkgs.nixlore.dev>
-References: <460334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 1.3.0 -> 1.4.0
+Date: Thu, 13 Nov 2025 03:42:13 +0000
+Message-ID: <460335.merged.1763005333@nixpkgs.nixlore.dev>
+In-Reply-To: <460335@nixpkgs.nixlore.dev>
+References: <460335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460334#issuecomment-3525121376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460335
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #461140
+Merged into master as 0a784f77a25b334ba069065ead0852853dec6a4f.
