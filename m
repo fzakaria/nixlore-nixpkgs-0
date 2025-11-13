@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starboard: 0.15.27 -> 0.15.28
-Date: Thu, 13 Nov 2025 20:43:20 +0000
-Message-ID: <461338.merged.1763066600@nixpkgs.nixlore.dev>
-In-Reply-To: <461338@nixpkgs.nixlore.dev>
-References: <461338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xen: 4.20.1 -> 4.20.2
+Date: Thu, 13 Nov 2025 20:44:17 +0000
+Message-ID: <461356.rc2524879734@nixpkgs.nixlore.dev>
+In-Reply-To: <461356.rc2524838894@nixpkgs.nixlore.dev>
+References: <461356@nixpkgs.nixlore.dev> <461356.rc2524838894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461338
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461356#discussion_r2524879734
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd58bdc612d80e5fae05973c04975dfc320a0113.
+> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+> @@ -241,10 +201,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  src = fetchgit {
+> -    url = "https://xenbits.xenproject.org/git-http/xen.git";
+> -    rev = "08f043965a7b1047aabd6d81da6b031465f2d797";
+> -    hash = "sha256-a4dIJBY5aeznXPoI8nSipMgimmww7ejoQ1GE28Gq13o=";
+> +  src = fetchFromGitHub {
+> +    owner = "xen-project";
+> +    repo = "xen";
+> +    tag = "RELEASE-${finalAttrs.version}";
+
+I avoid using local `let...in` bindings whenever possible, as they make it kinda hard to override packages downstream. Some packages have entire sub-derivations in the `let...in` header, which are impossible to customise outside of the derivation file itself.
