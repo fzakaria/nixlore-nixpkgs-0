@@ -1,69 +1,55 @@
-From: "Yuxuan Shui" <yshuiv7@gmail.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wine: add ffmpeg as dependency
-Date: Thu, 13 Nov 2025 18:16:34 +0000
-Message-ID: <461324.patch.d269f093b1d4@nixpkgs.nixlore.dev>
-In-Reply-To: <461324@nixpkgs.nixlore.dev>
-References: <461324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beszel: 0.14.1 -> 0.16.1
+Date: Thu, 13 Nov 2025 18:21:28 +0000
+Message-ID: <461325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461324/commits/d269f093b1d416ae729db3cbddf441ae127a4374
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461325
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version 9.18 added ffmpeg as a dependency.
+update beszel to 0.16.0
 
-Reference: https://gitlab.winehq.org/wine/wine/-/releases/wine-9.18
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/applications/emulators/wine/base.nix    | 3 +++
- pkgs/applications/emulators/wine/default.nix | 2 ++
- pkgs/top-level/wine-packages.nix             | 1 +
- 3 files changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-index 9ac68c4ffcea..02fc066447b3 100644
---- a/pkgs/applications/emulators/wine/base.nix
-+++ b/pkgs/applications/emulators/wine/base.nix
-@@ -195,6 +195,9 @@ stdenv.mkDerivation (
-             libgbm
-           ]
-         )
-+        ++ lib.optionals ffmpegSupport [
-+          pkgs.ffmpeg-headless
-+        ]
-       )
-     );
- 
-diff --git a/pkgs/applications/emulators/wine/default.nix b/pkgs/applications/emulators/wine/default.nix
-index 605f327a5f6b..acc89c0ee11a 100644
---- a/pkgs/applications/emulators/wine/default.nix
-+++ b/pkgs/applications/emulators/wine/default.nix
-@@ -42,6 +42,7 @@
-   mingwSupport ? stdenv.hostPlatform.isDarwin,
-   waylandSupport ? false,
-   x11Support ? false,
-+  ffmpegSupport ? false,
-   embedInstallers ? false, # The Mono and Gecko MSI installers
-   moltenvk, # Allow users to override MoltenVK easily
- }:
-@@ -83,6 +84,7 @@ let
-             vulkanSupport
-             waylandSupport
-             x11Support
-+            ffmpegSupport
-             xineramaSupport
-             ;
-         };
-diff --git a/pkgs/top-level/wine-packages.nix b/pkgs/top-level/wine-packages.nix
-index 2656241d4acd..627b190bf5d9 100644
---- a/pkgs/top-level/wine-packages.nix
-+++ b/pkgs/top-level/wine-packages.nix
-@@ -33,6 +33,7 @@ rec {
-     usbSupport = true;
-     waylandSupport = stdenv.hostPlatform.isLinux;
-     x11Support = stdenv.hostPlatform.isLinux;
-+    ffmpegSupport = true;
-   };
- 
-   full = base.override {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461325
+base-commit: 115e1d0e88943ce9ed9aec852cfe6704a60d95bc
