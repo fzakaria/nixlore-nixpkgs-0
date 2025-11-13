@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sratom:0.6.18 -> 0.6.20
-Date: Thu, 13 Nov 2025 22:51:25 +0000
-Message-ID: <461059.merged.1763074285@nixpkgs.nixlore.dev>
-In-Reply-To: <461059@nixpkgs.nixlore.dev>
-References: <461059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_azurerm: 4.51.0 -> 4.52.0
+Date: Thu, 13 Nov 2025 22:51:29 +0000
+Message-ID: <461362.merged.1763074289@nixpkgs.nixlore.dev>
+In-Reply-To: <461362@nixpkgs.nixlore.dev>
+References: <461362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461059
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461362
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f74e22d9565f3888352f79274c7d1c17757daf3f.
+Merged into master as 5f36aef8969af759ce429e24f7c66e9af288cf05.
