@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zix: 0.6.2 -> 0.8.0
-Date: Thu, 13 Nov 2025 00:37:30 +0000
-Message-ID: <461086.patch.1288485298bc@nixpkgs.nixlore.dev>
-In-Reply-To: <461086@nixpkgs.nixlore.dev>
-References: <461086@nixpkgs.nixlore.dev>
+Subject: Update Request: rhash 1.4.4 -> 1.4.6
+Date: Thu, 13 Nov 2025 00:38:18 +0000
+Message-ID: <461087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461086/commits/1288485298bcc47387630be8c1301baeb5aedaa8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461087
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/zi/zix/package.nix b/pkgs/by-name/zi/zix/package.nix
-index d49e0492d386..fd7223c24dd3 100644
---- a/pkgs/by-name/zi/zix/package.nix
-+++ b/pkgs/by-name/zi/zix/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zix";
--  version = "0.6.2";
-+  version = "0.8.0";
- 
-   src = fetchFromGitLab {
-     owner = "drobilla";
-     repo = "zix";
-     rev = "v${version}";
--    hash = "sha256-1fdW014QKvTYHaEmDsivUVPzF/vZgnW3Srk6edp6G1o=";
-+    hash = "sha256-742N2U/3viVzmyfCHFezpDCuzLzquCgoDlrdOtcxkUI=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.11)
+
+### Package name
+
+rhash
+
+### Upstream version
+
+1.4.6
+
+### Nixpkgs version
+
+1.4.4
+
+### Changelog
+
+https://github.com/rhash/RHash/releases/tag/v1.4.5 https://github.com/rhash/RHash/releases/tag/v1.4.6
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@andrewrk
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461087
