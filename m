@@ -1,45 +1,78 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lima: 2.0.2 -> 2.0.3
-Date: Thu, 13 Nov 2025 08:29:58 +0000
-Message-ID: <461178.patch.645c4c608fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <461178@nixpkgs.nixlore.dev>
-References: <461178@nixpkgs.nixlore.dev>
+Subject: Build failure: flyctl
+Date: Thu, 13 Nov 2025 08:30:33 +0000
+Message-ID: <461179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461178/commits/645c4c608fe3f99c31387c019a2a8ae111f645f1
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461179
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lima-vm/lima/compare/v2.0.2...v2.0.3
+### Nixpkgs version
 
-Release: https://github.com/lima-vm/lima/releases/tag/v2.0.3
+- Unstable (25.11)
+
+### Steps to reproduce
+
+`nix build github:nixos/nixpkgs#flyctl`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/312855748
+
+### Relevant log output
+
+```console
+error: hash mismatch in fixed-output derivation '/nix/store/pykrg6l4p3ks0lcfh8npa6qh4v5yv7ra-source.drv':
+         specified: sha256-D1MSlg6oFmdyiEaq10DUwzADzleilFIQ22oQd8LGfRk=
+            got:    sha256-hzKKCwGTaz1MFQ1+F9piNBnaEDZJwJqoerR1c/uzSsQ=
+error: Cannot build '/nix/store/s87z1wa0rbk8wyadpiyiih4va4pgymw2-flyctl-0.3.209.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/3z7l2lpwp4c3zh7krf3mw1l301r8kbq2-flyctl-0.3.209
+```
+
+### Additional context
+
+Probably introduced in https://github.com/NixOS/nixpkgs/pull/453033
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.7-cachyos, NixOS, 25.11 (Xantusia), 25.11.20251108.b6a8526`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.32.3`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/js3h59i67va69xbf90pdvcabd0ddqkcg-source`
+
+### Notify maintainers
+
+@adtya @jsierles @techknowlogick @RaghavSood @SchahinRohani
+
 ---
- pkgs/by-name/li/lima/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/lima/source.nix b/pkgs/by-name/li/lima/source.nix
-index e03d087ea50a..215f72966a26 100644
---- a/pkgs/by-name/li/lima/source.nix
-+++ b/pkgs/by-name/li/lima/source.nix
-@@ -3,7 +3,7 @@
- }:
- 
- let
--  version = "2.0.2";
-+  version = "2.0.3";
- in
- {
-   inherit version;
-@@ -12,8 +12,8 @@ in
-     owner = "lima-vm";
-     repo = "lima";
-     tag = "v${version}";
--    hash = "sha256-MWNvHHyf2qZxt83D22tTKR6EXAeAgcoXE1YjXHc9SwQ=";
-+    hash = "sha256-NoHNmJ6z7eZTzjl8ps3wFY2e68FcoBsu5ZhE0NXt95g=";
-   };
- 
--  vendorHash = "sha256-fCqAf0buqA6GajP7SIsVPyKM3jY2n9CbS5hpa3dsWbc=";
-+  vendorHash = "sha256-SeLYVQI+ZIbR9qVaNyF89VUvXdfv1M5iM+Cbas6e2E0=";
- }
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461179
