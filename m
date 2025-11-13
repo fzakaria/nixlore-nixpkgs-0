@@ -1,34 +1,19 @@
-From: "Defelo" <mail@defelo.de>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] obfs4: add defelo as maintainer
-Date: Thu, 13 Nov 2025 16:05:41 +0000
-Message-ID: <461290.patch.c536439a556a@nixpkgs.nixlore.dev>
-In-Reply-To: <461290@nixpkgs.nixlore.dev>
-References: <461290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocdbgapi: remove workaround for doxygen <1.15 table bug
+Date: Thu, 13 Nov 2025 16:06:01 +0000
+Message-ID: <461289.r3460536431@nixpkgs.nixlore.dev>
+In-Reply-To: <461289@nixpkgs.nixlore.dev>
+References: <461289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461290/commits/c536439a556aa5c5eda514275b279be6b434a416
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461289#pullrequestreview-3460536431
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/obfs4/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ob/obfs4/package.nix b/pkgs/by-name/ob/obfs4/package.nix
-index bd03fab18185..e61f4c1df65a 100644
---- a/pkgs/by-name/ob/obfs4/package.nix
-+++ b/pkgs/by-name/ob/obfs4/package.nix
-@@ -67,7 +67,10 @@ buildGoModule (finalAttrs: {
-       bsd3
-       gpl3
-     ];
--    maintainers = with lib.maintainers; [ thoughtpolice ];
-+    maintainers = with lib.maintainers; [
-+      thoughtpolice
-+      defelo
-+    ];
-     mainProgram = "lyrebird";
-   };
- })
+Looks good. I had gotten a notification about this being fixed in doxygen now, but hadn't gotten around yet to removing this workaround.
+
+Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
