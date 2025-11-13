@@ -1,17 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nextcloud-exporter: 0.8.0 -> 0.9.0
-Date: Mon, 10 Nov 2025 20:11:10 +0000
-Message-ID: <451528.r3444972551@nixpkgs.nixlore.dev>
-In-Reply-To: <451528@nixpkgs.nixlore.dev>
-References: <451528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoctor: move to pkgs/by-name, refresh gemset
+Date: Thu, 13 Nov 2025 03:17:05 +0000
+Message-ID: <451430.r3457008349@nixpkgs.nixlore.dev>
+In-Reply-To: <451430@nixpkgs.nixlore.dev>
+References: <451430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451528#pullrequestreview-3444972551
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451430#pullrequestreview-3457008349
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
