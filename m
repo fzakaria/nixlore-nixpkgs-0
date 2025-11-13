@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tree-sitter-language-pack: 0.10.0 -> 0.13.0
-Date: Thu, 13 Nov 2025 16:27:11 +0000
-Message-ID: <461298.patch.cc53eadbdb10@nixpkgs.nixlore.dev>
-In-Reply-To: <461298@nixpkgs.nixlore.dev>
-References: <461298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckmarines: migrate to by-name
+Date: Thu, 13 Nov 2025 16:27:41 +0000
+Message-ID: <461297.r3460636391@nixpkgs.nixlore.dev>
+In-Reply-To: <461297@nixpkgs.nixlore.dev>
+References: <461297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461298/commits/cc53eadbdb10015c09c2bd48c6e82877b2f777ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461297#pullrequestreview-3460636391
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tree-sitter-language-pack/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull Request Overview
 
-diff --git a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
-index 2ba55fd2e30e..f35fbeb99301 100644
---- a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "tree-sitter-language-pack";
--  version = "0.10.0";
-+  version = "0.13.0";
-   pyproject = true;
- 
-   # Using the GitHub sources necessitates fetching the treesitter grammar parsers by using a vendored script.
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "tree_sitter_language_pack";
-     inherit version;
--    hash = "sha256-oWGLKYKLZEIu1rKhEYdZnFUheBNI/t2EIPAfb1A5ofw=";
-+    hash = "sha256-AyA0xeJ7H24AcwuefC28ggO0cA0MaB/QGdbe/PYRg+w=";
-   };
- 
-   # Upstream bumped dependencies aggressively, but we can still use older
+This PR migrates the `duckmarines` package from `pkgs/games/duckmarines` (referenced in `all-packages.nix`) to the new `pkgs/by-name/du/duckmarines` directory structure.
+
+- Removes the callPackage entry from `all-packages.nix`
+- Updates the package to accept `love_0_10` as a direct parameter instead of `love`
+- Maintains the same runtime behavior by consistently using `love_0_10` throughout the package
+
+### Reviewed Changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/top-level/all-packages.nix | Removes the duckmarines callPackage entry as the package is now auto-discovered from pkgs/by-name |
+| pkgs/by-name/du/duckmarines/package.nix | Updates parameter and all references from `love` to `love_0_10` to match the explicit version previously passed in all-packages.nix |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
