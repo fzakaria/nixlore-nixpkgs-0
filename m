@@ -1,59 +1,113 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: enable more functionality on musl
-Date: Thu, 13 Nov 2025 15:21:21 +0000
-Message-ID: <461277.patch.43545a48f1f9@nixpkgs.nixlore.dev>
-In-Reply-To: <461277@nixpkgs.nixlore.dev>
-References: <461277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: 3.0.5.1 -> 3.0.6
+Date: Thu, 13 Nov 2025 15:22:19 +0000
+Message-ID: <461221.c3528324247@nixpkgs.nixlore.dev>
+In-Reply-To: <461221@nixpkgs.nixlore.dev>
+References: <461221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461277/commits/43545a48f1f9ea5266cab8ac3d128a41db575c40
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461221#issuecomment-3528324247
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was all originally disabled because it didn't build.  Now it
-does, and we can probably expect it to going forward now that musl
-support has been accepted upstream.
----
- pkgs/os-specific/linux/systemd/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 964ebdf07d2b..d69b0a1d94c4 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -108,10 +108,10 @@
-   withFido2 ? true,
-   withFirstboot ? true,
-   withGcrypt ? true,
--  withHomed ? !stdenv.hostPlatform.isMusl,
-+  withHomed ? true,
-   withHostnamed ? true,
-   withHwdb ? true,
--  withImportd ? !stdenv.hostPlatform.isMusl,
-+  withImportd ? true,
-   withKmod ? true,
-   withLibBPF ?
-     lib.versionAtLeast buildPackages.llvmPackages.clang.version "10.0"
-@@ -143,9 +143,9 @@
-   withPasswordQuality ? true,
-   withPCRE2 ? true,
-   withPolkit ? true,
--  withPortabled ? !stdenv.hostPlatform.isMusl,
-+  withPortabled ? true,
-   withQrencode ? true,
--  withRemote ? !stdenv.hostPlatform.isMusl,
-+  withRemote ? true,
-   withResolved ? true,
-   withShellCompletions ? true,
-   withSysusers ? true,
-@@ -156,7 +156,7 @@
-   # adds python to closure which is too much by default
-   withUkify ? false,
-   withUserDb ? true,
--  withUtmp ? !stdenv.hostPlatform.isMusl,
-+  withUtmp ? true,
-   withVmspawn ? true,
-   # kernel-install shouldn't usually be used on NixOS, but can be useful, e.g. for
-   # building disk images for non-NixOS systems. To save users from trying to use it
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 461221`
+Commit: [`760c3343e64c005d38d9ad81405d5d29858626a7`](https://github.com/NixOS/nixpkgs/commit/760c3343e64c005d38d9ad81405d5d29858626a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/760c3343e64c005d38d9ad81405d5d29858626a7..pull/461221/head))
+Merge: [`8e0e377d9ab51c0e87d86b3a105a48ca518f9b89`](https://github.com/NixOS/nixpkgs/commit/8e0e377d9ab51c0e87d86b3a105a48ca518f9b89)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/19334157624
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- deja-dup
+- duplicity
+- duplicity.dist
+- duply
+
+---
+
+Error logs: `x86_64-linux`
+
+duplicity
+<pre>TestBackend is not made for production use!
+TestBackend is not made for production use!
+----------------------------- Captured stderr call -----------------------------
+
+...command: &#x27;setsid&#x27; &#x27;-w&#x27; &#x27;python3.13&#x27; &#x27;/build/source/duplicity/__main__.py&#x27; &#x27;full&#x27; &#x27;/build/testfiles/dir1&#x27; &#x27;fortestsonly:///build/testfiles/output&#x27; &#x27;--volsize=1&#x27; &#x27;-v0&#x27; &#x27;--no-print-statistics&#x27; &#x27;--archive-dir=/build/testfiles/cache&#x27; &lt; /dev/null
+...cwd: /build
+...output:
+...return_val: 0
+
+...command: &#x27;setsid&#x27; &#x27;-w&#x27; &#x27;python3.13&#x27; &#x27;/build/source/duplicity/__main__.py&#x27; &#x27;restore&#x27; &#x27;fortestsonly:///build/testfiles/output&#x27; &#x27;/build/testfiles/restore_out&#x27; &#x27;-v0&#x27; &#x27;--no-print-statistics&#x27; &#x27;--archive-dir=/build/testfiles/cache&#x27; &lt; /dev/null
+...cwd: /build
+...output:
+...return_val: 0
+------------------------------ Captured log call -------------------------------
+Level 8  duplicity:log.py:101 TestBackend is not made for production use!
+Level 8  duplicity:log.py:101 TestBackend is not made for production use!
+Level 8  duplicity:log.py:101 TestBackend is not made for production use!
+=========================== short test summary info ============================
+FAILED testing/functional/test_restore.py::RestoreTest::test_restore_to_nonexisting_dir - AssertionError: Lists differ: [&#x27;largefile&#x27;, &#x27;deleted_file&#x27;, &#x27;directory_to[1...
+= 1 failed, 473 passed, 15 skipped, 2 deselected, 2 xfailed, 2 xpassed in 684.76s (0:11:24) =</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- deja-dup
+- duplicity
+- duplicity.dist
+- duply
+
+---
+
+Error logs: `aarch64-linux`
+
+duplicity
+<pre>TestBackend is not made for production use!
+TestBackend is not made for production use!
+----------------------------- Captured stderr call -----------------------------
+
+...command: &#x27;setsid&#x27; &#x27;-w&#x27; &#x27;python3.13&#x27; &#x27;/build/source/duplicity/__main__.py&#x27; &#x27;full&#x27; &#x27;/build/testfiles/dir1&#x27; &#x27;fortestsonly:///build/testfiles/output&#x27; &#x27;--volsize=1&#x27; &#x27;-v0&#x27; &#x27;--no-print-statistics&#x27; &#x27;--archive-dir=/build/testfiles/cache&#x27; &lt; /dev/null
+...cwd: /build
+...output:
+...return_val: 0
+
+...command: &#x27;setsid&#x27; &#x27;-w&#x27; &#x27;python3.13&#x27; &#x27;/build/source/duplicity/__main__.py&#x27; &#x27;restore&#x27; &#x27;fortestsonly:///build/testfiles/output&#x27; &#x27;/build/testfiles/restore_out&#x27; &#x27;-v0&#x27; &#x27;--no-print-statistics&#x27; &#x27;--archive-dir=/build/testfiles/cache&#x27; &lt; /dev/null
+...cwd: /build
+...output:
+...return_val: 0
+------------------------------ Captured log call -------------------------------
+Level 8  duplicity:log.py:101 TestBackend is not made for production use!
+Level 8  duplicity:log.py:101 TestBackend is not made for production use!
+Level 8  duplicity:log.py:101 TestBackend is not made for production use!
+=========================== short test summary info ============================
+FAILED testing/functional/test_restore.py::RestoreTest::test_restore_to_nonexisting_dir - AssertionError: Lists differ: [&#x27;largefile&#x27;, &#x27;deleted_file&#x27;, &#x27;directory_to[1...
+= 1 failed, 473 passed, 15 skipped, 2 deselected, 2 xfailed, 2 xpassed in 531.44s (0:08:51) =</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- duplicity
+- duplicity.dist
+- duply
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- duplicity
+- duplicity.dist
+- duply
