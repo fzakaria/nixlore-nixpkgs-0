@@ -1,17 +1,31 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_1: remove
-Date: Thu, 13 Nov 2025 13:41:30 +0000
-Message-ID: <461177.r3459857982@nixpkgs.nixlore.dev>
-In-Reply-To: <461177@nixpkgs.nixlore.dev>
-References: <461177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.93.3 -> 1.94.0
+Date: Thu, 13 Nov 2025 13:43:01 +0000
+Message-ID: <461188.c3527883493@nixpkgs.nixlore.dev>
+In-Reply-To: <461188@nixpkgs.nixlore.dev>
+References: <461188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461177#pullrequestreview-3459857982
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461188#issuecomment-3527883493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@lelgenio wants to merge this PR.
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lelgenio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lelgenio is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
