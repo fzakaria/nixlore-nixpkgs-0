@@ -1,13 +1,13 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/jenkins: Apply hardening options
-Date: Wed, 12 Nov 2025 21:38:12 +0000
-Message-ID: <435751.rc2519895895@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2025 07:20:57 +0000
+Message-ID: <435751.rc2521972471@nixpkgs.nixlore.dev>
 In-Reply-To: <435751.rc2518458227@nixpkgs.nixlore.dev>
 References: <435751@nixpkgs.nixlore.dev> <435751.rc2518458227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435751#discussion_r2519895895
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435751#discussion_r2521972471
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +        ProtectControlGroups = true;
 > +        ProtectHome = true;
 
-Thank you for bringing it up. I will take care of it.
+Just in case, workaround:
+```nix
+systemd.services.jenkins.serviceConfig.ProtectHome = lib.mkForce false;
+```
