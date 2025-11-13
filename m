@@ -1,15 +1,27 @@
-From: "ajbt200128" <ajbt200128@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl: fails to build with gnutls
-Date: Thu, 13 Nov 2025 20:41:44 +0000
-Message-ID: <454275.closed.1763066504@nixpkgs.nixlore.dev>
-In-Reply-To: <454275@nixpkgs.nixlore.dev>
-References: <454275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libresplit: 0-unstable-2025-10-15 -> 0-unstable-2025-11-11
+Date: Thu, 13 Nov 2025 21:27:35 +0000
+Message-ID: <454352.rc2524988069@nixpkgs.nixlore.dev>
+In-Reply-To: <454352.patch.ccc5633ebed9@nixpkgs.nixlore.dev>
+References: <454352@nixpkgs.nixlore.dev> <454352.patch.ccc5633ebed9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454275
-X-GitHub-Login: ajbt200128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454352#discussion_r2524988069
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/li/libresplit/package.nix b/pkgs/by-name/li/libresplit/package.nix
+> @@ -1,31 +1,33 @@
+> [...]
+>    pkg-config,
+>    unstableGitUpdater,
+>    wrapGAppsHook3,
+> -  xxd,
+>  }:
+>  
+> -stdenv.mkDerivation {
+> +gcc15Stdenv.mkDerivation {
+
+Why gcc15?
