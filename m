@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bitsandbytes: specify updateScript
-Date: Wed, 12 Nov 2025 19:13:30 +0000
-Message-ID: <459925.r3455041155@nixpkgs.nixlore.dev>
-In-Reply-To: <459925@nixpkgs.nixlore.dev>
-References: <459925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/h2o: some refactoring
+Date: Thu, 13 Nov 2025 04:47:06 +0000
+Message-ID: <459979.c3525344798@nixpkgs.nixlore.dev>
+In-Reply-To: <459979@nixpkgs.nixlore.dev>
+References: <459979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459925#pullrequestreview-3455041155
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459979#issuecomment-3525344798
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+https://github.com/Thaigersprint/thaigersprint-2025/issues/2
