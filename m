@@ -1,61 +1,53 @@
-From: "Mori Zen" <92977828+71zenith@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify-player: 0.21.1 -> 0.21.2
-Date: Thu, 13 Nov 2025 15:01:49 +0000
-Message-ID: <461271.patch.4b229bec67df@nixpkgs.nixlore.dev>
-In-Reply-To: <461271@nixpkgs.nixlore.dev>
-References: <461271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pandoc-ext-diagram: init at 1.2.0
+Date: Thu, 13 Nov 2025 15:02:51 +0000
+Message-ID: <461272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461271/commits/4b229bec67df0c39868596c90822f419381b3015
-X-GitHub-Login: 71zenith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461272
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://github.com/aome510/spotify-player/releases/tag/v0.21.2
----
- pkgs/by-name/sp/spotify-player/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sp/spotify-player/package.nix b/pkgs/by-name/sp/spotify-player/package.nix
-index e2c14b916ae9..db28c6ec4100 100644
---- a/pkgs/by-name/sp/spotify-player/package.nix
-+++ b/pkgs/by-name/sp/spotify-player/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  fetchpatch,
-   pkg-config,
-   openssl,
-   cmake,
-@@ -23,7 +22,7 @@
-   # build options
-   withStreaming ? true,
-   withDaemon ? true,
--  withAudioBackend ? "rodio", # alsa, pulseaudio, rodio, portaudio, jackaudio, rodiojack, sdl
-+  withAudioBackend ? "rodio", # alsa, pulseaudio, rodio, portaudio, jackaudio, rodiojack, sdl, gstreamer
-   withMediaControl ? true,
-   withImage ? true,
-   withNotify ? true,
-@@ -50,16 +49,16 @@ assert lib.assertOneOf "withAudioBackend" withAudioBackend [
- 
- rustPlatform.buildRustPackage rec {
-   pname = "spotify-player";
--  version = "0.21.1";
-+  version = "0.21.2";
- 
-   src = fetchFromGitHub {
-     owner = "aome510";
-     repo = "spotify-player";
-     tag = "v${version}";
--    hash = "sha256-yjm5NFW+6vEyv45AVfwx+6w2dJ3lKj/UM2NQhGW5SSs=";
-+    hash = "sha256-2LOsFcFZRdgH4TqtmVDqf8dxsPwZVQKsQbjyuDHwP/4=";
-   };
- 
--  cargoHash = "sha256-rqDLkzCl7gn3s/37MPytYaGb0tdtemYi8bgEkrkllDU=";
-+  cargoHash = "sha256-JgPf68KpRE8z+2webU99cR0+6xmaplcVwgFcgvHiwrs=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461272
+base-commit: bf69298d52f9705b96282b520f7c6cb270e68984
