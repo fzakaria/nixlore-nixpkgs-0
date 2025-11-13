@@ -1,21 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stevenblack: add whitelist
-Date: Thu, 13 Nov 2025 08:20:03 +0000
-Message-ID: <461000.c3526340522@nixpkgs.nixlore.dev>
-In-Reply-To: <461000@nixpkgs.nixlore.dev>
-References: <461000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imv: 4.5.0 -> 5.0.0, modernize
+Date: Thu, 13 Nov 2025 08:23:10 +0000
+Message-ID: <461037.r3458315396@nixpkgs.nixlore.dev>
+In-Reply-To: <461037@nixpkgs.nixlore.dev>
+References: <461037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461000#issuecomment-3526340522
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461037#pullrequestreview-3458315396
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I assume you have tested it?
+Approved.
 
-Hi,
+Looks good, thank you!
 
-Yes have test & im using it.
-
-Best Regards
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
