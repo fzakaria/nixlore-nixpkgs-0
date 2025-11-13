@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncspot: 1.3.1 -> 1.3.2
-Date: Thu, 13 Nov 2025 21:23:16 +0000
-Message-ID: <461001.merged.1763068996@nixpkgs.nixlore.dev>
-In-Reply-To: <461001@nixpkgs.nixlore.dev>
-References: <461001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jaero: init at 1.0.4.14-unstable-2023-11-21
+Date: Thu, 13 Nov 2025 21:27:42 +0000
+Message-ID: <460681.c3529780282@nixpkgs.nixlore.dev>
+In-Reply-To: <460681@nixpkgs.nixlore.dev>
+References: <460681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461001
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460681#issuecomment-3529780282
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca65d5ded429da2eedb9803de383ad36765bef94.
+The diff for the temporary merge commit 14d2bc215c3abc5b64a0ffafe81396a12502d47d is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
