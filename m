@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0.0.1-unstable-2025-10-29 -> 0.0.1-unstable-2025-11-12
-Date: Thu, 13 Nov 2025 20:10:59 +0000
-Message-ID: <461103.merged.1763064659@nixpkgs.nixlore.dev>
-In-Reply-To: <461103@nixpkgs.nixlore.dev>
-References: <461103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2257 -> 2.0.2263
+Date: Thu, 13 Nov 2025 20:11:48 +0000
+Message-ID: <461082.r3461511058@nixpkgs.nixlore.dev>
+In-Reply-To: <461082@nixpkgs.nixlore.dev>
+References: <461082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461103
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461082#pullrequestreview-3461511058
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f569337840f0d1a2d57b0d30c6e8f66fc3d77c7a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
