@@ -1,60 +1,67 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.iscream: fix build and optimize
-Date: Thu, 13 Nov 2025 21:23:26 +0000
-Message-ID: <461375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.iscream: fix build and optimize
+Date: Thu, 13 Nov 2025 21:23:27 +0000
+Message-ID: <461375.patch.9ddb016350b2@nixpkgs.nixlore.dev>
+In-Reply-To: <461375@nixpkgs.nixlore.dev>
+References: <461375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461375/commits/9ddb016350b22a7f40c4431136f01295326f6307
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - Add missing build inputs
+- Add missing build inputs
  - Compile htslib with libdeflate
  - Remove superfluous Rhtslib dependency
-(https://huishenlab.github.io/iscream/articles/htslib.html)
-
-https://github.com/NixOS/nixpkgs/pull/457385
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/r-modules/default.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461375
-base-commit: da4fc2743bbe66ae30271d8d0806a277123534c9
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index f0152970898e..d9ed45d7b7fe 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -609,6 +609,10 @@ let
+       libpng.dev
+     ];
+     iBMQ = [ pkgs.gsl ];
++    iscream = with pkgs; [
++      pkg-config
++      which
++    ];
+     jack = [ pkgs.pkg-config ];
+     JavaGD = [ pkgs.jdk ];
+     jpeg = [ pkgs.libjpeg.dev ];
+@@ -1179,6 +1183,11 @@ let
+     chebpol = [ pkgs.pkg-config ];
+     baseline = [ pkgs.lapack ];
+     eds = [ pkgs.zlib.dev ];
++    iscream = with pkgs; [
++      bzip2.dev
++      xz.dev
++      zlib.dev
++    ];
+     pgenlibr = [ pkgs.zlib.dev ];
+     fftw = [ pkgs.pkg-config ];
+     gdtools = [ pkgs.pkg-config ];
+@@ -3004,6 +3013,18 @@ let
+       '';
+     });
+ 
++    iscream = let
++      # https://huishenlab.github.io/iscream/articles/htslib.html
++      htslib-deflate = pkgs.htslib.overrideAttrs (attrs: {
++        buildInputs = attrs.buildInputs ++ [ pkgs.libdeflate ];
++      });
++    in
++    old.iscream.overrideAttrs (attrs: {
++      # Rhtslib (in LinkingTo) is not needed if we provide a proper htslib
++      propagatedBuildInputs = builtins.filter (el: el != pkgs.rPackages.Rhtslib ) attrs.propagatedBuildInputs ++ [ htslib-deflate];
++    });
++
++
+     torch = old.torch.overrideAttrs (attrs: {
+       preConfigure = ''
+         patchShebangs configure
