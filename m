@@ -1,27 +1,17 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xen: 4.20.1 -> 4.20.2
-Date: Thu, 13 Nov 2025 21:00:14 +0000
-Message-ID: <461356.rc2524923362@nixpkgs.nixlore.dev>
-In-Reply-To: <461356.rc2524838894@nixpkgs.nixlore.dev>
-References: <461356@nixpkgs.nixlore.dev> <461356.rc2524838894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianobar: 2022.04.01-unstable-2024-08-16 -> 2024.12.21
+Date: Thu, 13 Nov 2025 21:00:23 +0000
+Message-ID: <461275.r3461668992@nixpkgs.nixlore.dev>
+In-Reply-To: <461275@nixpkgs.nixlore.dev>
+References: <461275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461356#discussion_r2524923362
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461275#pullrequestreview-3461668992
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-> @@ -241,10 +201,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  src = fetchgit {
-> -    url = "https://xenbits.xenproject.org/git-http/xen.git";
-> -    rev = "08f043965a7b1047aabd6d81da6b031465f2d797";
-> -    hash = "sha256-a4dIJBY5aeznXPoI8nSipMgimmww7ejoQ1GE28Gq13o=";
-> +  src = fetchFromGitHub {
-> +    owner = "xen-project";
-> +    repo = "xen";
-> +    tag = "RELEASE-${finalAttrs.version}";
+Approved.
 
-(Have also elaborated further in matrix room)
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
