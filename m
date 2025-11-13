@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtnbdbackup: 2.38 -> 2.39
-Date: Thu, 13 Nov 2025 13:54:16 +0000
-Message-ID: <461175.c3527933371@nixpkgs.nixlore.dev>
-In-Reply-To: <461175@nixpkgs.nixlore.dev>
-References: <461175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-ci-broker: 0.21.0 -> 0.22.0
+Date: Thu, 13 Nov 2025 13:54:45 +0000
+Message-ID: <461176.merged.1763042085@nixpkgs.nixlore.dev>
+In-Reply-To: <461176@nixpkgs.nixlore.dev>
+References: <461176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461175#issuecomment-3527933371
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461176
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: genga898 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 822fe9b8bc7c5bc54a0c7d0a36795d9792616fe9.
