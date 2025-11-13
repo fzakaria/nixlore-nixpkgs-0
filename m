@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.tuya_local: 2025.10.1 -> 2025.11.1
-Date: Thu, 13 Nov 2025 16:39:00 +0000
-Message-ID: <461302.patch.a5e0ee66a1db@nixpkgs.nixlore.dev>
-In-Reply-To: <461302@nixpkgs.nixlore.dev>
-References: <461302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3-shadercross: init at 0-unstable-2025-09-18
+Date: Thu, 13 Nov 2025 16:39:05 +0000
+Message-ID: <461163.rc2524170579@nixpkgs.nixlore.dev>
+In-Reply-To: <461163.rc2523303043@nixpkgs.nixlore.dev>
+References: <461163@nixpkgs.nixlore.dev> <461163.rc2523303043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461302/commits/a5e0ee66a1db7e98b9f59990cc309f1946c53908
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461163#discussion_r2524170579
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/tuya_local/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sh/shadercross/package.nix b/pkgs/by-name/sh/shadercross/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "shadercross";
+> +  version = "3e572c3219ea438bff849cebea34f3aad7e1859b";
+> +
+> +  outputs = [
+> +    "out"
+> +  ];
 
-diff --git a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-index a06fb92710f8..151fe0ac9a27 100644
---- a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "make-all";
-   domain = "tuya_local";
--  version = "2025.10.1";
-+  version = "2025.11.1";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "tuya-local";
-     tag = version;
--    hash = "sha256-Sqk6FBaEDp9KdcpKzWMeF6baqk7atbCtSRKTsQogwfo=";
-+    hash = "sha256-9CYq/+aRzGRXCY8WmJBF/2kP+DzEGe/BWNDDFMOlJ4o=";
-   };
- 
-   dependencies = [
+Ideally `outputs` would be `[out, bin, dev]` or `[out, lib, dev]` since there are 3 parts to this package: the CLI binary for cross compiling, the library for doing it at runtime, and headers only needed for development.
