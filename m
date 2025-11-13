@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/recyclarr: use 'LoadCredential'
-Date: Thu, 13 Nov 2025 20:24:43 +0000
-Message-ID: <460309.merged.1763065483@nixpkgs.nixlore.dev>
-In-Reply-To: <460309@nixpkgs.nixlore.dev>
-References: <460309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: boost187 -> boost189
+Date: Thu, 13 Nov 2025 21:20:58 +0000
+Message-ID: <460515.c3529758151@nixpkgs.nixlore.dev>
+In-Reply-To: <460515@nixpkgs.nixlore.dev>
+References: <460515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460309
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460515#issuecomment-3529758151
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7ba01dfbcc67d1b833972d4bb16d393a745c924.
+I think this is will probably cause too many problems directly before release. let's wait for branch-off.
