@@ -1,13 +1,13 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xen: 4.20.1 -> 4.20.2
-Date: Thu, 13 Nov 2025 20:39:00 +0000
-Message-ID: <461356.rc2524867134@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2025 20:40:03 +0000
+Message-ID: <461356.rc2524870017@nixpkgs.nixlore.dev>
 In-Reply-To: <461356.rc2524838894@nixpkgs.nixlore.dev>
 References: <461356@nixpkgs.nixlore.dev> <461356.rc2524838894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461356#discussion_r2524867134
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461356#discussion_r2524870017
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "xen";
 > +    tag = "RELEASE-${finalAttrs.version}";
 
-It would be fine if both tag and hash were overridable this way:
-```nix
-  src = fetchFromGitHub {
-    owner = "xen-project";
-    repo = "xen";
-    tag = "RELEASE-${finalAttrs.version}";
-    hash = finalAttrs.gitHash;
-  };
-```
-
-But at the same time, just override src completely instead of trying to abstract it somehow.
+So we keep the `rev` to the commit hash as is?
