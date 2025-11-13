@@ -1,27 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
-Date: Thu, 13 Nov 2025 03:04:10 +0000
-Message-ID: <460892.rc2521068791@nixpkgs.nixlore.dev>
-In-Reply-To: <460892.rc2520967191@nixpkgs.nixlore.dev>
-References: <460892@nixpkgs.nixlore.dev> <460892.rc2520967191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tor: 0.4.8.16 -> 0.4.8.20
+Date: Thu, 13 Nov 2025 03:17:24 +0000
+Message-ID: <460934.c3525039281@nixpkgs.nixlore.dev>
+In-Reply-To: <460934@nixpkgs.nixlore.dev>
+References: <460934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#discussion_r2521068791
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460934#issuecomment-3525039281
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -1,32 +1,90 @@
-> [...]
-> +  javascriptSupport ? true,
->    rtmpSupport ? true,
->    withAlias ? false, # Provides bin/youtube-dl for backcompat
->    nix-update-script,
->  }:
->  
-> +let
-> +  yt-dlp-ejs = python3Packages.buildPythonApplication rec {
-
-I'm not convinced this should block this PR, but I 100% agree that this should be exposed as a separate package.
+@prusnak Hi! The auto-merge doesn't seem to have gone through, because the github-actions bot's review is still pending. Would you mind dismissing that review and then merging? Thank you!
