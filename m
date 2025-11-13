@@ -1,17 +1,15 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv: update wrapper to support multiple `--script` args
-Date: Thu, 13 Nov 2025 11:37:07 +0000
-Message-ID: <461114.r3459366135@nixpkgs.nixlore.dev>
-In-Reply-To: <461114@nixpkgs.nixlore.dev>
-References: <461114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: switch back to latest tags
+Date: Thu, 13 Nov 2025 11:39:13 +0000
+Message-ID: <461211.merged.1763033953@nixpkgs.nixlore.dev>
+In-Reply-To: <461211@nixpkgs.nixlore.dev>
+References: <461211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461114#pullrequestreview-3459366135
-X-GitHub-Login: thegu5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461211
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thegu5 <thegu5@users.noreply.github.com>
+Merged into master as 5b09bbd023fafa50c250ff02e712d1bae5be29fb.
