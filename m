@@ -1,19 +1,21 @@
-From: "theodorton" <theodorton@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright: 1.54.0 -> 1.56.1
-Date: Thu, 13 Nov 2025 10:06:01 +0000
-Message-ID: <460313.c3526933481@nixpkgs.nixlore.dev>
-In-Reply-To: <460313@nixpkgs.nixlore.dev>
-References: <460313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/services.nginx.sso: use 'LoadCredential'
+Date: Thu, 13 Nov 2025 10:24:36 +0000
+Message-ID: <460305.rc2522811066@nixpkgs.nixlore.dev>
+In-Reply-To: <460305.rc2522348528@nixpkgs.nixlore.dev>
+References: <460305@nixpkgs.nixlore.dev> <460305.rc2522348528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460313#issuecomment-3526933481
-X-GitHub-Login: theodorton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460305#discussion_r2522811066
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I got different hashes on x86_64-linux and aarch64-darwin. Did not test x86_64-darwin.
+> diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
+> @@ -9,6 +9,9 @@ let
+>    cfg = config.services.nginx.sso;
+>    format = pkgs.formats.yaml { };
+>    configPath = "/var/lib/nginx-sso/config.yaml";
 
-Could you please share the command you used to reproduce this? I have access to `x86_64-linux` and `aarch64-darwin`, so I can try to reproduce it and fix it.
-
-I had to make some modifications after running `update.sh` as it bumped `playwright-mcp` too aggressively and I suspect that could be related.
+Will open a new issue for this.
