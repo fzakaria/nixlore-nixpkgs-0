@@ -1,19 +1,23 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hledger-fmt: 0.3.6 -> 0.3.7
-Date: Thu, 13 Nov 2025 09:18:43 +0000
-Message-ID: <460957.r3458616599@nixpkgs.nixlore.dev>
-In-Reply-To: <460957@nixpkgs.nixlore.dev>
-References: <460957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.5.1 -> 18.5.2
+Date: Thu, 13 Nov 2025 09:21:23 +0000
+Message-ID: <461039.r3458630342@nixpkgs.nixlore.dev>
+In-Reply-To: <461039@nixpkgs.nixlore.dev>
+References: <461039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460957#pullrequestreview-3458616599
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461039#pullrequestreview-3458630342
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+Changes look good. Thanks for preparing the update!
 
-Reviewed-by: dwoffinden <dwoffinden@users.noreply.github.com>
+The announcement mentions a couple CVEs.
+
+> These versions contain important bug and security fixes, and we strongly recommend that all self-managed GitLab installations be upgraded to one of these versions immediately.
+
+Reviewed-by: snue <snue@users.noreply.github.com>
