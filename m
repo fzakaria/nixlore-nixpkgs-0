@@ -1,19 +1,27 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: crash on startup when using gpu
-Date: Thu, 13 Nov 2025 14:53:00 +0000
-Message-ID: <459481.c3528194001@nixpkgs.nixlore.dev>
-In-Reply-To: <459481@nixpkgs.nixlore.dev>
-References: <459481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
+Date: Thu, 13 Nov 2025 15:02:23 +0000
+Message-ID: <459416.c3528218590@nixpkgs.nixlore.dev>
+In-Reply-To: <459416@nixpkgs.nixlore.dev>
+References: <459416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459481#issuecomment-3528194001
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#issuecomment-3528218590
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 7.78.0 still have the same problem. 
+**To future readers:** Connor notified us on `#cuda:nixos.org` matrix that he's unlikely to be available any time soon, due to dealing with the grimmer aspects of life.
 
-> Try starting it minimised with --start-in-tray option and then once again in different terminal session to see if the window shows up.
+> All I can think of is the error I (sometimes) get when loading the stub library
 
-I tried this using `signal-desktop --use-tray-icon --ozone-platform-hint=auto` in one terminal session and then ` signal-desktop --use-tray-icon` in another session and still nothing. I also tried just plain ` signal-desktop` in the other window and that didn't work as well.
+Yeah we just need to rewrite the message 😂 Well, to ask for permission to rewrite the message
+
+> But that’s a very heavy lift, which is why I looked into hook re-ordering. That’s the origin of my arrayUtilities PRs [...] While I agree hooks should have these properties, there’s so much in the way of a clean, principled implementation.
+
+I know, I've been there: https://github.com/NixOS/nixpkgs/pull/297590/files#diff-ec85191a2f968fa96c76a95ed2755151e530eebeb9852acb6a96e07e6eee9f81R10-R36
+
+> Can we just remove the stub entries for now and make an issue to fix everything else later?
+
+If we do, I'd probably go with modifying `mkDerivation` with `disallowReferences` and `removeReferencesTo`. I guess let's ponder next time we chat @GaetanLepage ?
