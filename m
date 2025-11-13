@@ -1,19 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookstack: 25.07.3 -> 25.11.1
-Date: Thu, 13 Nov 2025 14:31:26 +0000
-Message-ID: <461248.r3460088535@nixpkgs.nixlore.dev>
-In-Reply-To: <461248@nixpkgs.nixlore.dev>
-References: <461248@nixpkgs.nixlore.dev>
+Subject: biglybt: build from source
+Date: Thu, 13 Nov 2025 14:33:30 +0000
+Message-ID: <461266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461248#pullrequestreview-3460088535
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461266
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+A goal for nixpkgs to always strive for: lib.sourceTypes.fromSource instead of binaryNativeCode
+which itself is a sidenote for the improvement of packaging for the different languages
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461266
