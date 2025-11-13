@@ -1,15 +1,15 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxwitness-client: fix build
-Date: Thu, 13 Nov 2025 16:30:11 +0000
-Message-ID: <461257.merged.1763051411@nixpkgs.nixlore.dev>
-In-Reply-To: <461257@nixpkgs.nixlore.dev>
-References: <461257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2025.11.03.00 -> 2025.11.10.00
+Date: Thu, 13 Nov 2025 16:31:07 +0000
+Message-ID: <461151.c3528646642@nixpkgs.nixlore.dev>
+In-Reply-To: <461151@nixpkgs.nixlore.dev>
+References: <461151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461257
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461151#issuecomment-3528646642
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64d2fd869d27eeab77dfa0ee99bffa88affc189c.
+@NixOS/nixpkgs-merge-bot merge
