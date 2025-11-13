@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notion-appimage: init at version 4.23.0
-Date: Thu, 13 Nov 2025 06:57:09 +0000
-Message-ID: <460767.closed.1763017029@nixpkgs.nixlore.dev>
-In-Reply-To: <460767@nixpkgs.nixlore.dev>
-References: <460767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebeat8: 8.19.6 -> 8.19.7
+Date: Thu, 13 Nov 2025 07:01:17 +0000
+Message-ID: <460961.r3457898140@nixpkgs.nixlore.dev>
+In-Reply-To: <460961@nixpkgs.nixlore.dev>
+References: <460961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460961#pullrequestreview-3457898140
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>
