@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-huggingface: 1.0.0 -> 1.0.1
-Date: Thu, 13 Nov 2025 03:16:01 +0000
-Message-ID: <461132.patch.75527a929ab7@nixpkgs.nixlore.dev>
-In-Reply-To: <461132@nixpkgs.nixlore.dev>
-References: <461132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-11-05 -> 11.7-unstable-2025-11-12
+Date: Thu, 13 Nov 2025 03:16:08 +0000
+Message-ID: <461071.c3525035628@nixpkgs.nixlore.dev>
+In-Reply-To: <461071@nixpkgs.nixlore.dev>
+References: <461071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461132/commits/75527a929ab7fb15fe85c918c234aaa2ac30b45b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461071#issuecomment-3525035628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langchain-huggingface/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@rc-zb wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/langchain-huggingface/default.nix b/pkgs/development/python-modules/langchain-huggingface/default.nix
-index ef4043f16e1c..d66b83373d26 100644
---- a/pkgs/development/python-modules/langchain-huggingface/default.nix
-+++ b/pkgs/development/python-modules/langchain-huggingface/default.nix
-@@ -33,14 +33,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-huggingface";
--  version = "1.0.0";
-+  version = "1.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-huggingface==${version}";
--    hash = "sha256-5ovHScT4bi4Ix7ejeyTjYxBvraoegtyIBojTdTBH5Js=";
-+    hash = "sha256-SPWGPwOphT0ewgLYIhFdbNtzCI2wFhmsBlxYxNjswOY=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/huggingface";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rc-zb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
