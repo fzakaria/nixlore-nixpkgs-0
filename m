@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lacuscore: 1.19.2 -> 1.19.3
-Date: Thu, 13 Nov 2025 17:04:33 +0000
-Message-ID: <461308.patch.5d16035ba81b@nixpkgs.nixlore.dev>
-In-Reply-To: <461308@nixpkgs.nixlore.dev>
-References: <461308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 2.4.2 -> 2.4.3
+Date: Thu, 13 Nov 2025 17:08:06 +0000
+Message-ID: <461294.c3528825056@nixpkgs.nixlore.dev>
+In-Reply-To: <461294@nixpkgs.nixlore.dev>
+References: <461294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461308/commits/5d16035ba81b0b4456d5ebd0720ad350e9bdd69f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461294#issuecomment-3528825056
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lacuscore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/lacuscore/default.nix b/pkgs/development/python-modules/lacuscore/default.nix
-index 0313e19e055e..e4017d2c7899 100644
---- a/pkgs/development/python-modules/lacuscore/default.nix
-+++ b/pkgs/development/python-modules/lacuscore/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "lacuscore";
--  version = "1.19.2";
-+  version = "1.19.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ail-project";
-     repo = "LacusCore";
-     tag = "v${version}";
--    hash = "sha256-8cAN560wg2MwZ9EooHVz3dsoNC5WQWhCAGqu48ZeRtY=";
-+    hash = "sha256-mm9oInWx7xZ+39kNOt77TLjCCf60Tmisefh71+2ZIMw=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 461294`
+Commit: [`7e40d565859567f9db0fd299a2771a2b7f99204b`](https://github.com/NixOS/nixpkgs/commit/7e40d565859567f9db0fd299a2771a2b7f99204b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e40d565859567f9db0fd299a2771a2b7f99204b..pull/461294/head))
+Merge: [`34b6e04d1957e04417017fcbf282a8d3fc14e8c8`](https://github.com/NixOS/nixpkgs/commit/34b6e04d1957e04417017fcbf282a8d3fc14e8c8)
+
+Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/19338271715
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-verge-rev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-verge-rev
