@@ -1,17 +1,38 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs30-small: init at 30.2
-Date: Thu, 13 Nov 2025 09:00:45 +0000
-Message-ID: <460970.r3458444853@nixpkgs.nixlore.dev>
-In-Reply-To: <460970@nixpkgs.nixlore.dev>
-References: <460970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vllm: enhance CLI UX
+Date: Thu, 13 Nov 2025 09:04:14 +0000
+Message-ID: <460701.c3526602689@nixpkgs.nixlore.dev>
+In-Reply-To: <460701@nixpkgs.nixlore.dev>
+References: <460701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460970#pullrequestreview-3458444853
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460701#issuecomment-3526602689
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-I strongly object to this PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460701`
+Commit: `daaf408d76a79665eff007872a53ebcf7c07d65b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
