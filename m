@@ -1,21 +1,19 @@
-From: "storopoli" <storopoli@users.noreply.github.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jsonrpc-server: drop
-Date: Thu, 13 Nov 2025 16:59:30 +0000
-Message-ID: <460711.c3528787530@nixpkgs.nixlore.dev>
-In-Reply-To: <460711@nixpkgs.nixlore.dev>
-References: <460711@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Nim Programing Language
+Date: Thu, 13 Nov 2025 17:09:15 +0000
+Message-ID: <460877.c3528829531@nixpkgs.nixlore.dev>
+In-Reply-To: <460877@nixpkgs.nixlore.dev>
+References: <460877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460711#issuecomment-3528787530
-X-GitHub-Login: storopoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460877#issuecomment-3528829531
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apart from the political argument, which in my opinion is not a valid reason for a package removal, can we discuss technically what it means to "not be used by anyone"?
+Nim BDFL says the "LTS" release is 2.2.X
 
-If you do a github search with `lang:nix python-jsonrpc-server NOT path:pkgs/development NOT path:pkgs/top-level` you can find at least 9 repos that uses `python-jsonrpc-server` in a Nix file. Where do we draw the line on "not be used by anyone"? 10 people? How do we measure it? Do we have any technical definition of ""not be used by anyone" anywhere in Nix?
+So following discussion in Nim community channels I think the path forward would be to either remove nim1 (and either update or remove the 1-2 packages that actively depend on it) Or just kick the can down the road an remove it later but keep it as `nim1`. But I imagine the refactoring you plan to do will be much simpler if you aren't handling different versions. 
 
-Should we ask PyPI to remove the package from their repositories, then we can beyond any doub consider it "not be used by anyone"?
-
-EDIT: `NOT path:pkgs/development NOT path:pkgs/top-level` is to filter out `nixpkgs` old and recent forks in the search results.
+If folks *really* want a nim 1.6 packaged for nix it's straightforward enough to obtain from an old `nixpkgs` release or to repackage from the existing derivation.
