@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiohomeconnect: 0.23.0 -> 0.23.1
-Date: Thu, 13 Nov 2025 20:59:11 +0000
-Message-ID: <461365.patch.e80ad8a1096f@nixpkgs.nixlore.dev>
-In-Reply-To: <461365@nixpkgs.nixlore.dev>
-References: <461365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xen: 4.20.1 -> 4.20.2
+Date: Thu, 13 Nov 2025 20:59:29 +0000
+Message-ID: <461356.rc2524921522@nixpkgs.nixlore.dev>
+In-Reply-To: <461356.rc2524838894@nixpkgs.nixlore.dev>
+References: <461356@nixpkgs.nixlore.dev> <461356.rc2524838894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461365/commits/e80ad8a1096f01a07e18ac3a137a509c83ba9b2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461356#discussion_r2524921522
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohomeconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+> @@ -241,10 +201,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  src = fetchgit {
+> -    url = "https://xenbits.xenproject.org/git-http/xen.git";
+> -    rev = "08f043965a7b1047aabd6d81da6b031465f2d797";
+> -    hash = "sha256-a4dIJBY5aeznXPoI8nSipMgimmww7ejoQ1GE28Gq13o=";
+> +  src = fetchFromGitHub {
+> +    owner = "xen-project";
+> +    repo = "xen";
+> +    tag = "RELEASE-${finalAttrs.version}";
 
-diff --git a/pkgs/development/python-modules/aiohomeconnect/default.nix b/pkgs/development/python-modules/aiohomeconnect/default.nix
-index 30704da5e25b..391199f1b664 100644
---- a/pkgs/development/python-modules/aiohomeconnect/default.nix
-+++ b/pkgs/development/python-modules/aiohomeconnect/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiohomeconnect";
--  version = "0.23.0";
-+  version = "0.23.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aiohomeconnect";
-     tag = "v${version}";
--    hash = "sha256-W3m5LMrCLIawleAVQ32SspzkhSdArYvnSyWC1EfEnYI=";
-+    hash = "sha256-66VT0+eHJ0Z1Q3aYNmBs1DRmaQBCUbVk3XrfJzGFj5E=";
-   };
- 
-   build-system = [ setuptools ];
+Another related issue: https://github.com/NixOS/nixpkgs/issues/310373
