@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.makeOverridable: preserve constructor override and metadata attributes
-Date: Thu, 13 Nov 2025 10:02:19 +0000
-Message-ID: <461032.c3526912312@nixpkgs.nixlore.dev>
-In-Reply-To: <461032@nixpkgs.nixlore.dev>
-References: <461032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nim: remove nim1 EOL
+Date: Thu, 13 Nov 2025 10:04:12 +0000
+Message-ID: <460946.c3526923537@nixpkgs.nixlore.dev>
+In-Reply-To: <460946@nixpkgs.nixlore.dev>
+References: <460946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461032#issuecomment-3526912312
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460946#issuecomment-3526923537
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test cases added.
+Evaluation is failing.
