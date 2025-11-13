@@ -1,39 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kurve: 2.2.0 -> 3.4.0
-Date: Thu, 13 Nov 2025 09:20:41 +0000
-Message-ID: <461187.patch.0d39a9e7704f@nixpkgs.nixlore.dev>
-In-Reply-To: <461187@nixpkgs.nixlore.dev>
-References: <461187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.triton-bin: 3.5.0 -> 3.5.1; python3Packages.torch-bin: 2.8.0 -> 2.9.0
+Date: Thu, 13 Nov 2025 09:23:03 +0000
+Message-ID: <461078.c3526700790@nixpkgs.nixlore.dev>
+In-Reply-To: <461078@nixpkgs.nixlore.dev>
+References: <461078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461187/commits/0d39a9e7704fde706d28dfb57434bfc168caae1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461078#issuecomment-3526700790
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kurve/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kurve/package.nix b/pkgs/by-name/ku/kurve/package.nix
-index 48e0f9028383..91a43d574f43 100644
---- a/pkgs/by-name/ku/kurve/package.nix
-+++ b/pkgs/by-name/ku/kurve/package.nix
-@@ -13,14 +13,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kurve";
--  version = "2.2.0";
-+  version = "3.4.0";
-   dontWrapQtApps = true;
- 
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "kurve";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TWNgQUgjrlzQs+cjzfoD13dHG3M93Akxyg5VNB9Rp9E=";
-+    hash = "sha256-yLe8K4DbVqOKunWNxLXdvjBtJBj87NJtSw9Dul0CrMg=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461078`
+Commit: `4ceda046147d49f27d63911c7921e859b0985e5f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.torchaudio-bin
+- python312Packages.torchaudio-bin.dist
+- python312Packages.torchvision-bin
+- python312Packages.torchvision-bin.dist
+- python312Packages.triton-bin
+- python312Packages.triton-bin.dist
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
+- python313Packages.triton-bin
+- python313Packages.triton-bin.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.torchaudio-bin
+- python312Packages.torchaudio-bin.dist
+- python312Packages.torchvision-bin
+- python312Packages.torchvision-bin.dist
+- python312Packages.triton-bin
+- python312Packages.triton-bin.dist
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
+- python313Packages.triton-bin
+- python313Packages.triton-bin.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.torchaudio-bin
+- python312Packages.torchaudio-bin.dist
+- python312Packages.torchvision-bin
+- python312Packages.torchvision-bin.dist
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
