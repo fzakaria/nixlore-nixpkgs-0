@@ -1,30 +1,15 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r2t: init at 0.3.0
-Date: Thu, 13 Nov 2025 15:45:18 +0000
-Message-ID: <461276.c3528428209@nixpkgs.nixlore.dev>
-In-Reply-To: <461276@nixpkgs.nixlore.dev>
-References: <461276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-xapp: 1.1.2 -> 1.1.3
+Date: Thu, 13 Nov 2025 15:46:21 +0000
+Message-ID: <461225.merged.1763048781@nixpkgs.nixlore.dev>
+In-Reply-To: <461225@nixpkgs.nixlore.dev>
+References: <461225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461276#issuecomment-3528428209
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461225
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 461276`
-Commit: `8a75ddf91593d11b1d7bcae418df113de8c81384`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- r2t
-
-LGTM, Binary test successful, too
+Merged into master as 723d4ff6bb54e6082aceddda508505326a95799b.
