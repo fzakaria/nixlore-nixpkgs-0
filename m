@@ -1,21 +1,15 @@
-From: "auscyber" <auscyber@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kanata: 1.9.0 -> 1.10.0
-Date: Thu, 13 Nov 2025 05:43:38 +0000
-Message-ID: <461152.c3525541087@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2025 05:44:26 +0000
+Message-ID: <461152.c3525544216@nixpkgs.nixlore.dev>
 In-Reply-To: <461152@nixpkgs.nixlore.dev>
 References: <461152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461152#issuecomment-3525541087
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461152#issuecomment-3525544216
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For darwin, there is a breaking change. If that is a breaking change for users (I am not a darwin user so I am not sure), we need to:
-> 
->     * postpone the merge according to the 25.11 [release schedule](https://www.github.com/NixOS/nixpkgs/issues/443568)
-> 
->     * mention the breaking change in "Nixpkgs Release Notes" following the PR template
->       > Package update: when the change is major or breaking.
-It is pseudo breaking as long as people use the darwinDriver output it's no difference for the user, if people are not, then yes it is breaking
+BTW, have you done any testing?  It is a bit weird to open a PR without ticking any boxes in the PR template.  I can test it on Linux.
