@@ -1,42 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pscale: 0.259.0 -> 0.260.0
-Date: Thu, 13 Nov 2025 00:44:08 +0000
-Message-ID: <461092.patch.5cd43e1663dd@nixpkgs.nixlore.dev>
-In-Reply-To: <461092@nixpkgs.nixlore.dev>
-References: <461092@nixpkgs.nixlore.dev>
+Subject: Repeated Evaluation Warnings for Some Derivations on Stable Channel
+Date: Thu, 13 Nov 2025 00:45:25 +0000
+Message-ID: <461093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461092/commits/5cd43e1663dd40a98a6fb15add68bd332b6c6e84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461093
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm using `Nix` on `Arch Linux` with the `nixos-25.05` (stable) channel. Every `nix-*` operation (install/update) is going through a large number of evaluation warnings. They repeat many times and it happens every single time:
 
-diff --git a/pkgs/by-name/ps/pscale/package.nix b/pkgs/by-name/ps/pscale/package.nix
-index 0fef9a01c30b..2831ac8f24eb 100644
---- a/pkgs/by-name/ps/pscale/package.nix
-+++ b/pkgs/by-name/ps/pscale/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "pscale";
--  version = "0.259.0";
-+  version = "0.260.0";
- 
-   src = fetchFromGitHub {
-     owner = "planetscale";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-y5MPABNCP99I001tm9vOrUezjqt7TQ6U7JCowyVsWgI=";
-+    sha256 = "sha256-E35/bvTaqaW1+19nHpO+RoYGucR/fH+QxsCqHmGe5b0=";
-   };
- 
--  vendorHash = "sha256-oN9IC/RpSZWxelIyebhd6jv0fJ0ZUUv0pOkDFnOhzDM=";
-+  vendorHash = "sha256-QW4CbnDEksNYjwU51KnNR2FXGCmMkQtfEBn8z5E+c/0=";
- 
-   ldflags = [
-     "-s"
+```shell
+evaluation warning: The package set `androidndkPkgs_23b` has been renamed to `androidndkPkgs_23`.
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+evaluation warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
+evaluation warning: cudaPackages.cudaVersion is deprecated, use cudaPackages.cudaMajorMinorVersion instead
+```
+
+Unsure if this is normal, or if they are meant to be fixed. Warnings should be displayed once per relevant deprecated attribute or package rename (or otherwise limited), not repeated many times.
+
+## Additional Information
+
+```shell
+[x80486@uplink:~]$ nix-channel --list 
+nixpkgs https://nixos.org/channels/nixos-25.05
+
+[x80486@uplink:~]$ nix-shell -p nix-info --run "nix-info -m"
+these 48 paths will be fetched (79.4 MiB download, 375.4 MiB unpacked):
+...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.57-1-lts, Arch Linux, noversion, rolling`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) nix-2.32.4`
+ - nixpkgs: `/nix/store/1fzf1m6r01y9ssj72kkyf5l8hfyx8hlz-nixpkgs-25.05/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461093
