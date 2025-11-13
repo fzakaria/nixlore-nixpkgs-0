@@ -1,21 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jsonrpc-server: drop
-Date: Thu, 13 Nov 2025 11:48:48 +0000
-Message-ID: <460711.c3527442399@nixpkgs.nixlore.dev>
-In-Reply-To: <460711@nixpkgs.nixlore.dev>
-References: <460711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
+Date: Thu, 13 Nov 2025 11:56:42 +0000
+Message-ID: <460892.rc2523183700@nixpkgs.nixlore.dev>
+In-Reply-To: <460892.rc2520967191@nixpkgs.nixlore.dev>
+References: <460892@nixpkgs.nixlore.dev> <460892.rc2520967191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460711#issuecomment-3527442399
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#discussion_r2523183700
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Contrary to previous SC decision: [#365781 (comment)](https://github.com/NixOS/nixpkgs/issues/365781#issuecomment-2558578941)
+> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+> @@ -1,32 +1,90 @@
+> [...]
+> +  javascriptSupport ? true,
+>    rtmpSupport ? true,
+>    withAlias ? false, # Provides bin/youtube-dl for backcompat
+>    nix-update-script,
+>  }:
+>  
+> +let
+> +  yt-dlp-ejs = python3Packages.buildPythonApplication rec {
 
-I disagree with that statement. The SC decision says, that "Nixpkgs *can* accept [...]". It doesn't say it *must*.
+> FWIW the upstream project more or less also [recommends](https://github.com/yt-dlp/yt-dlp/issues/15012) packaging yt-dlp-ejs as separate python package.
 
-The SC decision can be taken as reference if somebody were to *block on the inclusion of this*. The inverse doesn't follow immediately, though.
-
-On these grounds, I dismissed the second blocking review as well. Since this is still controversial and there have been concrete proposals made by @Mic92, I am not going to merge this now, especially after dismissing two reviews. I just want to make clear that neither of these are *blockers* in my opinion.
+It is a separate python package already in a let in because it is built in a separate derivation.
+They just hint you to not combine the build of both into one package. I don't know why anyone would want to do that but oh well.
