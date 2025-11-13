@@ -1,54 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.vllm: enhance CLI UX
-Date: Thu, 13 Nov 2025 06:24:52 +0000
-Message-ID: <460701.c3525716760@nixpkgs.nixlore.dev>
-In-Reply-To: <460701@nixpkgs.nixlore.dev>
-References: <460701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-jsonrpc-server: drop
+Date: Thu, 13 Nov 2025 06:27:49 +0000
+Message-ID: <460711.c3525729909@nixpkgs.nixlore.dev>
+In-Reply-To: <460711@nixpkgs.nixlore.dev>
+References: <460711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460701#issuecomment-3525716760
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460711#issuecomment-3525729909
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I don't understand what politics have to do with a python library...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 460701 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `daaf408d76a79665eff007872a53ebcf7c07d65b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 17 packages built:
-
-- nixpkgs-manual
-- python312Packages.flashinfer
-- python312Packages.flashinfer.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
-- python313Packages.flashinfer
-- python313Packages.flashinfer.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- nixpkgs-manual
-- python312Packages.flashinfer
-- python312Packages.flashinfer.dist
-- python313Packages.flashinfer
-- python313Packages.flashinfer.dist
+It's not about this Python library but Nixpkgs as a whole.
+I think it would be wise for us not to platform fascists by repackaging their software.
