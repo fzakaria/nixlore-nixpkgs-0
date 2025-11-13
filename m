@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca: fix cross-compiled builds
-Date: Wed, 12 Nov 2025 14:48:03 +0000
-Message-ID: <453917.merged.1762958883@nixpkgs.nixlore.dev>
-In-Reply-To: <453917@nixpkgs.nixlore.dev>
-References: <453917@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bcachefs-6.18-rc2-1.31.11
+Date: Thu, 13 Nov 2025 21:53:20 +0000
+Message-ID: <453978.c3529864627@nixpkgs.nixlore.dev>
+In-Reply-To: <453978@nixpkgs.nixlore.dev>
+References: <453978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453917
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453978#issuecomment-3529864627
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 334e33a83b02859304ad2dd79dd6da84366e01b1.
+Fixed now.  Closing.
