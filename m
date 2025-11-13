@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jaero: init at 1.0.4.14-unstable-2023-11-21
-Date: Thu, 13 Nov 2025 13:32:32 +0000
-Message-ID: <460681.rc2523488901@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2025 13:37:36 +0000
+Message-ID: <460681.rc2523505918@nixpkgs.nixlore.dev>
 In-Reply-To: <460681.patch.25bd02d0f66e@nixpkgs.nixlore.dev>
 References: <460681@nixpkgs.nixlore.dev> <460681.patch.25bd02d0f66e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460681#discussion_r2523488901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460681#discussion_r2523505918
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ja/jaero/package.nix b/pkgs/by-name/ja/jaero/package.nix
 > @@ -0,0 +1,80 @@
 > [...]
-> +    repo = "JFFT";
-> +    rev = "4b74486e58e1d266f1cc3c570f3d073d40c353d6";
-> +    hash = "sha256-GDagnbbYT6Xn8IQ7YH7giBiNqSYYkyyTqInlvT5TZZA=";
-> +  };
-> +in
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "jaero";
-> +  version = "v1.0.4.14-unstable-2023-11-21";
+> +    mv $out/JAERO $out/bin/JAERO
+> +
+> +    wrapProgram $out/bin/JAERO \
+> +      --prefix QT_PLUGIN_PATH : ${with libsForQt5; "${qtbase}/${qtbase.qtPluginPrefix}"}
+> +  '';
+> +
+> +  meta = {
+> +    description = "A SatCom ACARS demodulator and decoder for the Aero standard";
 
+Must have links to the website/repo (for search.nixos.org) and platforms (without them set, Hydra won't build the package) 
 ```suggestion
-  version = "1.0.4.14-unstable-2023-11-21";
+    description = "SatCom ACARS demodulator and decoder for the Aero standard";
+    homepage = "https://github.com/jontio/JAERO";
 ```
-may i ask why the latest commit and not the latest version?
