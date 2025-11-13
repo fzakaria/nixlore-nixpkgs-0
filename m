@@ -1,19 +1,15 @@
-From: "storopoli" <storopoli@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jsonrpc-server: drop
-Date: Thu, 13 Nov 2025 15:35:27 +0000
-Message-ID: <460711.r3460386411@nixpkgs.nixlore.dev>
-In-Reply-To: <460711@nixpkgs.nixlore.dev>
-References: <460711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree: Replace stdenv with stdenvNoCC for some packages
+Date: Thu, 13 Nov 2025 16:01:06 +0000
+Message-ID: <461051.c3528505176@nixpkgs.nixlore.dev>
+In-Reply-To: <461051@nixpkgs.nixlore.dev>
+References: <461051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460711#pullrequestreview-3460386411
-X-GitHub-Login: storopoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461051#issuecomment-3528505176
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-It's just code and the package is in [PyPI](https://pypi.org/project/python-jsonrpc-server/).
-
-What is the technical reason of removing it from `nixpkgs`?
+@NixOS/nixpkgs-merge-bot merge
