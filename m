@@ -1,118 +1,34 @@
-From: "euxane" <euxane.trangirard@euxane.eu>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gscan2pdf: 2.13.4 -> 2.13.5 (and fix build)
-Date: Thu, 13 Nov 2025 16:11:59 +0000
-Message-ID: <461292.patch.a3e36dc01ad8@nixpkgs.nixlore.dev>
-In-Reply-To: <461292@nixpkgs.nixlore.dev>
-References: <461292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxwitness-client: fix build
+Date: Thu, 13 Nov 2025 16:13:34 +0000
+Message-ID: <461257.c3528560927@nixpkgs.nixlore.dev>
+In-Reply-To: <461257@nixpkgs.nixlore.dev>
+References: <461257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461292/commits/a3e36dc01ad8977063eb831150f5d731fc076025
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461257#issuecomment-3528560927
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes issues with imagemagick 7.
+## `nixpkgs-review` result
 
-This change also re-enables two disabled tests which are now passing.
-The font init has been fixed upstream.
-The Tesseract input is aligned to the currently supported version.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-(cherry picked from commit 5ea380bca358203a7397a0fa87c56239e31bd4c8)
+Command: `nixpkgs-review pr 461257`
+Commit: [`0a042c46a1dbda19746d1274b22e441882072ecf`](https://github.com/NixOS/nixpkgs/commit/0a042c46a1dbda19746d1274b22e441882072ecf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a042c46a1dbda19746d1274b22e441882072ecf..pull/461257/head))
+Merge: [`9ec118747a424a0a0a98ad22ffdd1829547ac723`](https://github.com/NixOS/nixpkgs/commit/9ec118747a424a0a0a98ad22ffdd1829547ac723)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/19337923759
+
 ---
- pkgs/by-name/gs/gscan2pdf/package.nix | 47 ++++++---------------------
- 1 file changed, 10 insertions(+), 37 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gs/gscan2pdf/package.nix b/pkgs/by-name/gs/gscan2pdf/package.nix
-index c0ac37768c9d..3091f396e1b0 100644
---- a/pkgs/by-name/gs/gscan2pdf/package.nix
-+++ b/pkgs/by-name/gs/gscan2pdf/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchurl,
-+  fetchpatch,
-   perlPackages,
-   wrapGAppsHook3,
-   # libs
-@@ -17,18 +18,17 @@
-   pdftk,
-   # test dependencies
-   xvfb-run,
--  liberation_ttf,
-   file,
--  tesseract3,
-+  tesseract,
- }:
- 
- perlPackages.buildPerlPackage rec {
-   pname = "gscan2pdf";
--  version = "2.13.4";
-+  version = "2.13.5";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gscan2pdf/gscan2pdf-${version}.tar.xz";
--    hash = "sha256-4HcTkVJBscBb8AxeN6orMQFVR0w4hFfkGhxQOzP3mWk=";
-+    hash = "sha256-DUME9nI9B2+Gj+sBPj176SXfuxDc3CMXfby/Zga31fo=";
-   };
- 
-   patches = [
-@@ -74,18 +74,11 @@ perlPackages.buildPerlPackage rec {
-     SubOverride
-   ]);
- 
--  postPatch =
--    let
--      fontSubstitute = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
--    in
--    ''
--      # Required for the program to properly load its SVG assets
--      substituteInPlace bin/gscan2pdf \
--        --replace "/usr/share" "$out/share"
--
--      # Substitute the non-free Helvetica font in the tests
--      sed -i 's|-pointsize|-font ${fontSubstitute} -pointsize|g' t/*.t
--    '';
-+  # Required for the program to properly load its SVG assets
-+  postPatch = ''
-+    substituteInPlace bin/gscan2pdf \
-+      --replace-fail "/usr/share" "$out/share"
-+  '';
- 
-   postInstall = ''
-     # Remove impurity
-@@ -123,33 +116,13 @@ perlPackages.buildPerlPackage rec {
- 
-     xvfb-run
-     file
--    tesseract3 # tests are expecting tesseract 3.x precisely
-+    tesseract
-   ]
-   ++ (with perlPackages; [
-     TestPod
-   ]);
- 
-   checkPhase = ''
--    # Temporarily disable a dubiously failing test:
--    # t/169_import_scan.t ........................... 1/1
--    # #   Failed test 'variable-height scan imported with expected size'
--    # #   at t/169_import_scan.t line 50.
--    # #          got: '179'
--    # #     expected: '296'
--    # # Looks like you failed 1 test of 1.
--    # t/169_import_scan.t ........................... Dubious, test returned 1 (wstat 256, 0x100)
--    rm t/169_import_scan.t
--
--    # Disable a test failing because of a warning interfering with the pinned output
--    # t/3722_user_defined.t ......................... 1/2
--    #   Failed test 'user_defined caught error injected in queue'
--    #   at t/3722_user_defined.t line 41.
--    #          got: 'error
--    # WARNING: The convert command is deprecated in IMv7, use "magick" instead of "convert" or "magick convert"'
--    #     expected: 'error'
--    # Looks like you failed 1 test of 2.
--    rm t/3722_user_defined.t
--
-     export XDG_CACHE_HOME="$(mktemp -d)"
-     xvfb-run -s '-screen 0 800x600x24' \
-       make test
+  :white_check_mark: 1 package built:
+
+- nxwitness-client
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
