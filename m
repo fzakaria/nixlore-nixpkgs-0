@@ -1,55 +1,64 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xjadeo: 0.8.14 -> 0.8.14-unstable-2025-09-30
-Date: Thu, 13 Nov 2025 13:52:00 +0000
-Message-ID: <461251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xjadeo: 0.8.14 -> 0.8.14-unstable-2025-09-30
+Date: Thu, 13 Nov 2025 13:52:01 +0000
+Message-ID: <461251.patch.62a13663c32f@nixpkgs.nixlore.dev>
+In-Reply-To: <461251@nixpkgs.nixlore.dev>
+References: <461251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461251/commits/62a13663c32fc895f09d24dd7bcb8ec85b833242
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes: https://github.com/NixOS/nixpkgs/issues/461167
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xj/xjadeo/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461251
-base-commit: b741a0216ae71c11b722cf0af52f3c38c0d52d69
+diff --git a/pkgs/by-name/xj/xjadeo/package.nix b/pkgs/by-name/xj/xjadeo/package.nix
+index 6ba651e7244a..935e1ea1bd51 100644
+--- a/pkgs/by-name/xj/xjadeo/package.nix
++++ b/pkgs/by-name/xj/xjadeo/package.nix
+@@ -15,15 +15,15 @@
+   xorg,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "xjadeo";
+-  version = "0.8.14";
++  version = "0.8.14-unstable-2025-09-30";
+ 
+   src = fetchFromGitHub {
+     owner = "x42";
+     repo = "xjadeo";
+-    rev = "v${version}";
+-    sha256 = "sha256-GTg0W3D0BRSxsmeVsB4On3MfwncScEGFJGVJK7wflCM=";
++    rev = "88dbd570148f05956ce9dcc49d4957250d516c7c";
++    hash = "sha256-SFP1uYaPEN9eqB4xaN6V17OGQrOF4ZyBM8NiZ+tSuYY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+     portmidi
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "X Jack Video Monitor";
+     longDescription = ''
+       Xjadeo is a software video player that displays a video-clip in sync with
+@@ -58,8 +58,8 @@ stdenv.mkDerivation rec {
+       synchronizing movie frames with external events.
+     '';
+     homepage = "https://xjadeo.sourceforge.net";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ mitchmindtree ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ mitchmindtree ];
+   };
+ }
