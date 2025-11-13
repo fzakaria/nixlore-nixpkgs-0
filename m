@@ -1,27 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theodorton" <theodorton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] vrcx: 2025.10.11 -> 2025.10.27
-Date: Thu, 13 Nov 2025 10:04:14 +0000
-Message-ID: <460426.c3526923720@nixpkgs.nixlore.dev>
-In-Reply-To: <460426@nixpkgs.nixlore.dev>
-References: <460426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: 1.54.0 -> 1.56.1
+Date: Thu, 13 Nov 2025 10:06:01 +0000
+Message-ID: <460313.c3526933481@nixpkgs.nixlore.dev>
+In-Reply-To: <460313@nixpkgs.nixlore.dev>
+References: <460313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460426#issuecomment-3526923720
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460313#issuecomment-3526933481
+X-GitHub-Login: theodorton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShyAssassin wants to merge this PR.
+> I got different hashes on x86_64-linux and aarch64-darwin. Did not test x86_64-darwin.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: ShyAssassin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Could you please share the command you used to reproduce this? I have access to `x86_64-linux` and `aarch64-darwin`, so I can try to reproduce it and fix it.
 
-:x: Pull Request could not be merged (#305350)
+I had to make some modifications after running `update.sh` as it bumped `playwright-mcp` too aggressively and I suspect that could be related.
