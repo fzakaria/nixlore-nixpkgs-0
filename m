@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] notary: drop; notation: cleanup
-Date: Thu, 13 Nov 2025 16:21:30 +0000
-Message-ID: <461273.c3528597752@nixpkgs.nixlore.dev>
-In-Reply-To: <461273@nixpkgs.nixlore.dev>
-References: <461273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.agent-py: replace async-timeout with asyncio.timeout
+Date: Thu, 13 Nov 2025 16:23:35 +0000
+Message-ID: <461123.merged.1763051015@nixpkgs.nixlore.dev>
+In-Reply-To: <461123@nixpkgs.nixlore.dev>
+References: <461123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461273#issuecomment-3528597752
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461123
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-force pushed to fix the date the alias was marked as added
+Merged into master as 9a9e8985dd1a9cb53e8cb79c00179194fcc55093.
