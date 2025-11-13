@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jsonrpc-server: drop
-Date: Thu, 13 Nov 2025 07:09:47 +0000
-Message-ID: <460711.c3525929603@nixpkgs.nixlore.dev>
-In-Reply-To: <460711@nixpkgs.nixlore.dev>
-References: <460711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notion-appimage: init at version 4.23.0
+Date: Thu, 13 Nov 2025 07:15:32 +0000
+Message-ID: <460767.c3525962941@nixpkgs.nixlore.dev>
+In-Reply-To: <460767@nixpkgs.nixlore.dev>
+References: <460767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460711#issuecomment-3525929603
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767#issuecomment-3525962941
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah feels like a bit weird line to draw. Do we than also need to drop the Linux kernel? I am pretty sure there is company you consider fascist contributing to it. If the the code would do something unethical or user hostile than we can talk about it.
+I know, but what you're saying isn't reality, the author hasn't accepted these ideas yet.
