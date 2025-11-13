@@ -1,15 +1,15 @@
-From: "ArcticNimbat" <ArcticNimbat@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrsc-launcher: init at 5.29.0
-Date: Thu, 13 Nov 2025 15:31:13 +0000
-Message-ID: <460098.c3528366057@nixpkgs.nixlore.dev>
-In-Reply-To: <460098@nixpkgs.nixlore.dev>
-References: <460098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinchflat: 2025.6.6 -> 2025.9.26
+Date: Thu, 13 Nov 2025 15:56:58 +0000
+Message-ID: <460214.merged.1763049418@nixpkgs.nixlore.dev>
+In-Reply-To: <460214@nixpkgs.nixlore.dev>
+References: <460214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460098#issuecomment-3528366057
-X-GitHub-Login: ArcticNimbat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460214
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks so much! that's really exciting for me, thanks for your help and guidance along the way
+Merged into master as aa2d9069561edfc0231877bf59b90098b58b789a.
