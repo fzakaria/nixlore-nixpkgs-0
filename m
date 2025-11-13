@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: 4.4.8-beta -> 4.4.10
-Date: Thu, 13 Nov 2025 10:38:41 +0000
-Message-ID: <461201.c3527124911@nixpkgs.nixlore.dev>
-In-Reply-To: <461201@nixpkgs.nixlore.dev>
-References: <461201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.8 -> 0.9.9
+Date: Thu, 13 Nov 2025 10:39:06 +0000
+Message-ID: <461134.r3459074722@nixpkgs.nixlore.dev>
+In-Reply-To: <461134@nixpkgs.nixlore.dev>
+References: <461134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461201#issuecomment-3527124911
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461134#pullrequestreview-3459074722
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice that we actually get to replace the beta release before branch-off 😅
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
