@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubyz: init at 0.4.2
-Date: Thu, 13 Nov 2025 11:53:58 +0000
-Message-ID: <455683.rc2523176181@nixpkgs.nixlore.dev>
-In-Reply-To: <455683.patch.d339134533ab@nixpkgs.nixlore.dev>
-References: <455683@nixpkgs.nixlore.dev> <455683.patch.d339134533ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit, fetchFromGitHub: preserve attributes through overrideAttrs
+Date: Thu, 13 Nov 2025 13:58:18 +0000
+Message-ID: <455637.c3527958255@nixpkgs.nixlore.dev>
+In-Reply-To: <455637@nixpkgs.nixlore.dev>
+References: <455637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455683#discussion_r2523176181
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455637#issuecomment-3527958255
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cubyz/package.nix b/pkgs/by-name/cu/cubyz/package.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +
-> +  # Symlink the assets to $out, add a desktop entry
-> +  postBuild = ''
-> +    mkdir -p $out/assets/cubyz
-> +    ln -s $assets/* $out/assets/cubyz/
-> +    ln -s $src/assets/cubyz/* $out/assets/cubyz/
-> +
-> +    mkdir -p $out/share/applications
-
-use makeDesktopItem,copyDesktopItems
+I updated the composition expression in my above comment to fix an error and add a working code to rewrite the metadata of a build helpers to base on `stdnevNoCC.mkDerivation`.
