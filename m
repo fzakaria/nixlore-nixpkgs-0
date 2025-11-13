@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redpanda-client: 25.2.10 -> 25.2.11
-Date: Thu, 13 Nov 2025 22:35:56 +0000
-Message-ID: <461252.merged.1763073356@nixpkgs.nixlore.dev>
-In-Reply-To: <461252@nixpkgs.nixlore.dev>
-References: <461252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weaviate-client: 4.17.0 -> 4.18.0
+Date: Thu, 13 Nov 2025 22:37:29 +0000
+Message-ID: <461128.merged.1763073449@nixpkgs.nixlore.dev>
+In-Reply-To: <461128@nixpkgs.nixlore.dev>
+References: <461128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461128
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d6795abd6888869bcfc048b62061438e6f849c8.
+Merged into master as 9bf27aece98a31219f3ff1f76e3ecf9268a8f482.
