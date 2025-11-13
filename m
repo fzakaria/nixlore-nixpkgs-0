@@ -1,27 +1,40 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-shadercross: init at 0-unstable-2025-09-18
-Date: Thu, 13 Nov 2025 16:35:33 +0000
-Message-ID: <461163.rc2524157092@nixpkgs.nixlore.dev>
-In-Reply-To: <461163.r3460674097@nixpkgs.nixlore.dev>
-References: <461163@nixpkgs.nixlore.dev> <461163.r3460674097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckmarines: migrate to by-name
+Date: Thu, 13 Nov 2025 16:35:40 +0000
+Message-ID: <461297.c3528667343@nixpkgs.nixlore.dev>
+In-Reply-To: <461297@nixpkgs.nixlore.dev>
+References: <461297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461163#discussion_r2524157092
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461297#issuecomment-3528667343
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shadercross/package.nix b/pkgs/by-name/sh/shadercross/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +, python3
-> +, git
-> +, stdenv
-> +, fetchFromGitHub
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "shadercross";
+## `nixpkgs-review` result
 
-`pname` should be `sdl3-shadercross` to match the project name and existing nixpkgs conventions.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 461297`
+Commit: [`b9b1dcaa62d1b027a65f8c5137b3f29946df0724`](https://github.com/NixOS/nixpkgs/commit/b9b1dcaa62d1b027a65f8c5137b3f29946df0724) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9b1dcaa62d1b027a65f8c5137b3f29946df0724..pull/461297/head))
+Merge: [`cfdc138f14f2c8e5ca5454d5ea474bae234e4c4c`](https://github.com/NixOS/nixpkgs/commit/cfdc138f14f2c8e5ca5454d5ea474bae234e4c4c)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19338403214
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
