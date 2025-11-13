@@ -1,46 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.agent-py: replace async-timeout with asyncio.timeout
-Date: Thu, 13 Nov 2025 02:49:03 +0000
-Message-ID: <461123.patch.b04fe73df609@nixpkgs.nixlore.dev>
-In-Reply-To: <461123@nixpkgs.nixlore.dev>
-References: <461123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] necesse-server: 1.0.2-20664049 -> 1.0.2-20750801
+Date: Thu, 13 Nov 2025 02:50:30 +0000
+Message-ID: <461124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461123/commits/b04fe73df609f3eb6974a11dc00c4bcb6ef7e1ce
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461124
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/agent-py/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #460796.
 
-diff --git a/pkgs/development/python-modules/agent-py/default.nix b/pkgs/development/python-modules/agent-py/default.nix
-index 915b80077d9e..a711fcc690cc 100644
---- a/pkgs/development/python-modules/agent-py/default.nix
-+++ b/pkgs/development/python-modules/agent-py/default.nix
-@@ -2,6 +2,7 @@
-   aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   lib,
-   setuptools,
-   pytestCheckHook,
-@@ -19,6 +20,15 @@ buildPythonPackage rec {
-     hash = "sha256-PP4gQ3AFYLJPUt9jhhiV9HkfBhIzd+JIsGpgK6FNmaE=";
-   };
- 
-+  patches = [
-+    # https://github.com/ispysoftware/agent-py/pull/4
-+    (fetchpatch {
-+      name = "replace-async-timeout-with-asyncio.timeout.patch";
-+      url = "https://github.com/ispysoftware/agent-py/commit/2d7bcf46dce9bc733ce243858f0e91ced512c72d.patch";
-+      hash = "sha256-G/C/e/F+xtUH+2a7mNhhKONqVjYvLHt5/I75WGafl0w=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [ aiohttp ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461124
+base-commit: 311a6597ac4ba5cb01573a034ce21388a718de71
