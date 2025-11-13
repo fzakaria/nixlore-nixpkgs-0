@@ -1,65 +1,57 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] catppuccin: add palette
-Date: Thu, 13 Nov 2025 14:19:50 +0000
-Message-ID: <461262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] catppuccin: add palette
+Date: Thu, 13 Nov 2025 14:19:51 +0000
+Message-ID: <461262.patch.575b7bc370d9@nixpkgs.nixlore.dev>
+In-Reply-To: <461262@nixpkgs.nixlore.dev>
+References: <461262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461262/commits/575b7bc370d91094dea925b7470b417feaaa4f80
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added [catppuccin/palette](https://github.com/catppuccin/palette)
-Can be used like:
-```nix
-let
-  flavor = "mocha";
-  accent = "mauve";
-  palette = (lib.importJSON "${pkgs.catppuccin}/palette/palette.json").${flavor}.colors;
-in
-my-color = palette.${accent}.hex;
-```
-I've also cleaned up inconsistencies in the installPhase.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/catppuccin/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461262
-base-commit: 99fdca177e56f11010fa1259e721bba288309075
+diff --git a/pkgs/by-name/ca/catppuccin/package.nix b/pkgs/by-name/ca/catppuccin/package.nix
+index d6ae9a5e091a..083d24891109 100644
+--- a/pkgs/by-name/ca/catppuccin/package.nix
++++ b/pkgs/by-name/ca/catppuccin/package.nix
+@@ -11,6 +11,7 @@ let
+     "kvantum"
+     "lazygit"
+     "lxqt"
++    "palette"
+     "plymouth"
+     "qt5ct"
+     "refind"
+@@ -144,6 +145,14 @@ let
+       hash = "sha256-3TuUkOwk6BSc7BnLnTowGAkSlNTOtGTRlEcjJ6MNJ5g=";
+     };
+ 
++    palette = fetchFromGitHub {
++      name = "palette";
++      owner = "catppuccin";
++      repo = "palette";
++      rev = "0df7db6fe201b437d91e7288fa22807bb0e44701";
++      hash = "sha256-R52Q1FVAclvBk7xNgj/Jl+GPCIbORNf6YbJ1nxH3Gzs=";
++    };
++
+     plymouth = fetchFromGitHub {
+       name = "plymouth";
+       owner = "catppuccin";
+@@ -287,6 +296,11 @@ lib.checkListOfEnum "${pname}: variant" validVariants [ variant ] lib.checkListO
+       mkdir -p "$out/share/lxqt/themes/catppuccin-${variant}"
+       cp -r "${sources.lxqt}/src/catppuccin-${variant}/"* "$out/share/lxqt/themes/catppuccin-${variant}"
+ 
++    ''
++    + lib.optionalString (lib.elem "palette" themeList) ''
++      mkdir -p "$out/palette"
++      cp "${sources.palette}/palette.json" "$out/palette"
++
+     ''
+     + lib.optionalString (lib.elem "plymouth" themeList) ''
+       mkdir -p "$out/share/plymouth/themes/catppuccin-${variant}"
