@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keydb: drop
-Date: Thu, 13 Nov 2025 01:47:46 +0000
-Message-ID: <459727.merged.1762998466@nixpkgs.nixlore.dev>
-In-Reply-To: <459727@nixpkgs.nixlore.dev>
-References: <459727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skeema: 1.13.0 -> 1.13.1
+Date: Thu, 13 Nov 2025 02:20:10 +0000
+Message-ID: <459624.c3524845783@nixpkgs.nixlore.dev>
+In-Reply-To: <459624@nixpkgs.nixlore.dev>
+References: <459624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459727
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459624#issuecomment-3524845783
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0344ff99aac10f864bec5c53812b01119cea6e4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6061
