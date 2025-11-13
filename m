@@ -1,15 +1,30 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] notary: drop; notation: cleanup
-Date: Thu, 13 Nov 2025 15:43:24 +0000
-Message-ID: <461273.c3528419962@nixpkgs.nixlore.dev>
-In-Reply-To: <461273@nixpkgs.nixlore.dev>
-References: <461273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r2t: init at 0.3.0
+Date: Thu, 13 Nov 2025 15:45:18 +0000
+Message-ID: <461276.c3528428209@nixpkgs.nixlore.dev>
+In-Reply-To: <461276@nixpkgs.nixlore.dev>
+References: <461276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461273#issuecomment-3528419962
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461276#issuecomment-3528428209
+X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool. I'll fix this build issue with darwin sandboxing & add you :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461276`
+Commit: `8a75ddf91593d11b1d7bcae418df113de8c81384`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- r2t
+
+LGTM, Binary test successful, too
