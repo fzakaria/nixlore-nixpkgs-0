@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-lint: 25.8.1 -> 25.8.2
-Date: Sun, 09 Nov 2025 19:44:52 +0000
-Message-ID: <437116.c3508753371@nixpkgs.nixlore.dev>
-In-Reply-To: <437116@nixpkgs.nixlore.dev>
-References: <437116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.lazy-restore: init at 0.1.1
+Date: Thu, 13 Nov 2025 07:24:37 +0000
+Message-ID: <437360.c3526015869@nixpkgs.nixlore.dev>
+In-Reply-To: <437360@nixpkgs.nixlore.dev>
+References: <437360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437116#issuecomment-3508753371
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437360#issuecomment-3526015869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #460133
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6062
