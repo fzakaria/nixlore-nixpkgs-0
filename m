@@ -1,17 +1,15 @@
 From: "qsevers23" <qsevers23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [WIP] dotnet: 10.0.0-rc.2.25502.107 -> 10.0.0, 9.0.10 -> 9.0.11, 8.0.21 -> 8.0.22
-Date: Thu, 13 Nov 2025 13:27:59 +0000
-Message-ID: <461120.c3527820115@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2025 13:28:39 +0000
+Message-ID: <461120.c3527823183@nixpkgs.nixlore.dev>
 In-Reply-To: <461120@nixpkgs.nixlore.dev>
 References: <461120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461120#issuecomment-3527820115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461120#issuecomment-3527823183
 X-GitHub-Login: qsevers23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here's my attempt: #461246
-
-I'll close this out in favor of yours. Thanks!
+Duplicate work from https://github.com/NixOS/nixpkgs/pull/461246. Closing
