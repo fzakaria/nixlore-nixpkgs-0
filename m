@@ -1,48 +1,19 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsc-leetcode-cli: unbreak
-Date: Thu, 13 Nov 2025 13:54:52 +0000
-Message-ID: <461250.c3527935764@nixpkgs.nixlore.dev>
-In-Reply-To: <461250@nixpkgs.nixlore.dev>
-References: <461250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] dotnet: 10.0.0-rc.2.25502.107 -> 10.0.0, 9.0.10 -> 9.0.11, 8.0.21 -> 8.0.22
+Date: Thu, 13 Nov 2025 13:55:43 +0000
+Message-ID: <461120.c3527939264@nixpkgs.nixlore.dev>
+In-Reply-To: <461120@nixpkgs.nixlore.dev>
+References: <461120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461250#issuecomment-3527935764
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461120#issuecomment-3527939264
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@qsevers23 if you're interested in doing this in the future, you could post on https://matrix.to/#/#dotnet:nixos.org when you start.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Essentially what I do is run `./maintainers/scripts/update.nix` for each of `dotnetCorePackages.sdk_{8..10}_0-bin` and `dotnetCorePackages.dotnet_{8..10}.vmr`.
 
-Command: `nixpkgs-review pr 461250`
-Commit: `6e3791c572f508380635423a4d05acc78cc51ac0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vsc-leetcode-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vsc-leetcode-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vsc-leetcode-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vsc-leetcode-cli
+However, since Microsoft can never do a release without changing something structurally in the process, or making a typo in the metadata, it usually involves some sort of fix to the update scripts.
