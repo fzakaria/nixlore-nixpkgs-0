@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter338: 3.38.0 -> 3.38.1
-Date: Thu, 13 Nov 2025 23:48:39 +0000
-Message-ID: <461343.merged.1763077719@nixpkgs.nixlore.dev>
-In-Reply-To: <461343@nixpkgs.nixlore.dev>
-References: <461343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.5.0 -> 4.5.1
+Date: Thu, 13 Nov 2025 23:49:39 +0000
+Message-ID: <461372.r3462186158@nixpkgs.nixlore.dev>
+In-Reply-To: <461372@nixpkgs.nixlore.dev>
+References: <461372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461343
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461372#pullrequestreview-3462186158
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaee25c15a91fe645c25b1b9f5e151c596ce23c5.
+Approved.
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
