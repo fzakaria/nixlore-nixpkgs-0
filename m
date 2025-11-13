@@ -1,19 +1,15 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fish: 4.1.2 -> 4.2.0
-Date: Thu, 13 Nov 2025 20:22:15 +0000
-Message-ID: <460330.c3529571950@nixpkgs.nixlore.dev>
-In-Reply-To: <460330@nixpkgs.nixlore.dev>
-References: <460330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/recyclarr: use 'LoadCredential'
+Date: Thu, 13 Nov 2025 20:24:43 +0000
+Message-ID: <460309.merged.1763065483@nixpkgs.nixlore.dev>
+In-Reply-To: <460309@nixpkgs.nixlore.dev>
+References: <460309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460330#issuecomment-3529571950
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460309
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if it's just me, but some of the fish tests might be a bit flaky (no pun intended) on master branch
-
-I didn't capture a log but somehow after a few `nixos-rebuild`s the problem went away, making me think there is either something wrong with my setup or the test suite
-
-**EDIT**: Seems it was fixed in #461243 or #461265 and I must have updated my flake input around the time it was merged
+Merged into master as f7ba01dfbcc67d1b833972d4bb16d393a745c924.
