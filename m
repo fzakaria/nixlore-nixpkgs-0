@@ -1,59 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtorrent-rakshasa/rtorrent: 0.16.0 -> 0.16.2
-Date: Thu, 13 Nov 2025 18:21:32 +0000
-Message-ID: <460991.c3529116255@nixpkgs.nixlore.dev>
-In-Reply-To: <460991@nixpkgs.nixlore.dev>
-References: <460991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beszel: allow S.M.A.R.T monitoring
+Date: Thu, 13 Nov 2025 18:23:16 +0000
+Message-ID: <460730.rc2524487344@nixpkgs.nixlore.dev>
+In-Reply-To: <460730.rc2523821666@nixpkgs.nixlore.dev>
+References: <460730@nixpkgs.nixlore.dev> <460730.rc2523821666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460991#issuecomment-3529116255
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460730#discussion_r2524487344
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
+> @@ -74,17 +75,40 @@ in
+> [...]
+>          SupplementaryGroups =
+>            lib.optionals config.virtualisation.docker.enable [ "docker" ]
+>            ++ lib.optionals (
+>              config.virtualisation.podman.enable && config.virtualisation.podman.dockerSocket.enable
+> -          ) [ "podman" ];
+> +          ) [ "podman" ]
+> +          ++ [
+> +            "wheel"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 460991`
-Commit: [`f32505a02f1b4cf42c14f8ce17796803fa0a7e4d`](https://github.com/NixOS/nixpkgs/commit/f32505a02f1b4cf42c14f8ce17796803fa0a7e4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f32505a02f1b4cf42c14f8ce17796803fa0a7e4d..pull/460991/head))
-Merge: [`09cb823404382bf7de0cf9cb6e9217c6b5180de4`](https://github.com/NixOS/nixpkgs/commit/09cb823404382bf7de0cf9cb6e9217c6b5180de4)
-
-Logs: https://github.com/thiagokokada/nixpkgs-review-gha/actions/runs/19341047939
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libtorrent-rakshasa
-- rtorrent
-- rtorrent.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libtorrent-rakshasa
-- rtorrent
-- rtorrent.man
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- libtorrent-rakshasa
-- rtorrent
-- rtorrent.man
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- libtorrent-rakshasa
-- rtorrent
-- rtorrent.man
+Closing as this will be reviewed in #461327
