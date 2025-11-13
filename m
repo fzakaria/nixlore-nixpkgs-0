@@ -1,16 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jsonrpc-server: drop
-Date: Thu, 13 Nov 2025 01:47:29 +0000
-Message-ID: <460711.r3456636437@nixpkgs.nixlore.dev>
-In-Reply-To: <460711@nixpkgs.nixlore.dev>
-References: <460711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] necesse-server: 1.0.2-20664049 -> 1.0.2-20750801
+Date: Thu, 13 Nov 2025 02:01:16 +0000
+Message-ID: <460796.r3456691422@nixpkgs.nixlore.dev>
+In-Reply-To: <460796@nixpkgs.nixlore.dev>
+References: <460796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460711#pullrequestreview-3456636437
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460796#pullrequestreview-3456691422
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contrary to previous SC decision: https://github.com/NixOS/nixpkgs/issues/365781#issuecomment-2558578941
-More discussion is needed to make a new consensus.
+Approved.
+
+Reviewed-by: n0rc <n0rc@users.noreply.github.com>
