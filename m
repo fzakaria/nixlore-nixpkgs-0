@@ -1,15 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melmatcheq-lv2: 0.1 -> 0.1-unstable-2025-01-30
-Date: Thu, 13 Nov 2025 21:44:34 +0000
-Message-ID: <459831.merged.1763070274@nixpkgs.nixlore.dev>
-In-Reply-To: <459831@nixpkgs.nixlore.dev>
-References: <459831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] casacore: init at 3.7.1
+Date: Thu, 13 Nov 2025 22:05:14 +0000
+Message-ID: <459919.rc2525080216@nixpkgs.nixlore.dev>
+In-Reply-To: <459919.patch.c9132b30fdbe@nixpkgs.nixlore.dev>
+References: <459919@nixpkgs.nixlore.dev> <459919.patch.c9132b30fdbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459831
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459919#discussion_r2525080216
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8ddb2147c6d0af95128da30fb37764b4b0cdd19.
+> diff --git a/pkgs/by-name/ca/casacore/package.nix b/pkgs/by-name/ca/casacore/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  version = "3.7.1";
+> +  src = fetchFromGitHub {
+> +    owner = "casacore";
+> +    repo = "casacore";
+> +    tag = "v${version}";
+> +    hash = "sha256-6zgTSGNKp2hHsh3GFl+o6ElavSNYnQvLsfb1xUrgNZI=";
+> +  };
+> +
+
+`strictDeps = true;`
