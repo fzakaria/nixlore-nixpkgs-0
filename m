@@ -1,27 +1,57 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shader-slang: 2025.21.1 -> 2025.22, add test for creating executables
-Date: Thu, 13 Nov 2025 11:14:23 +0000
-Message-ID: <460184.rc2523050068@nixpkgs.nixlore.dev>
-In-Reply-To: <460184.rc2520742306@nixpkgs.nixlore.dev>
-References: <460184@nixpkgs.nixlore.dev> <460184.rc2520742306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrsc-launcher: init at 5.29.0
+Date: Thu, 13 Nov 2025 12:24:38 +0000
+Message-ID: <460098.r3459539033@nixpkgs.nixlore.dev>
+In-Reply-To: <460098@nixpkgs.nixlore.dev>
+References: <460098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460184#discussion_r2523050068
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460098#pullrequestreview-3459539033
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
-> @@ -30,6 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> +  patches = [
-> +    # https://github.com/shader-slang/slang/pull/8909
-> +    (fetchpatch2 {
-> +      url = "https://github.com/shader-slang/slang/commit/18e32d34d5558bda8ff1b6faef034f40414a05ce.patch?full_index=1";
-> +      hash = "sha256-SAxNZn7kz8WqgPYmxHrWPmy5/Vo2plPytG0YHzJnp7M=";
-> +    })
-> +  ];
+Approved.
 
-Bot PR is at #459000, if you prefer we can just merge that and then merge the changes from this PR sans the slang patch
+Works great now. Thank you!
+
+## `nixpkgs-review` result for [#460098](https://github.com/NixOS/nixpkgs/pull/460098)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 460098`
+Commit: [`a76ba7f1a9888506125c351b84f64945811a7d2f`](https://github.com/NixOS/nixpkgs/commit/a76ba7f1a9888506125c351b84f64945811a7d2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a76ba7f1a9888506125c351b84f64945811a7d2f..pull/460098/head))
+Merge: [`8997670b31a401f09e6322d5f623ee3fcb40f5f9`](https://github.com/NixOS/nixpkgs/commit/8997670b31a401f09e6322d5f623ee3fcb40f5f9)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/19331160307
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openrsc-launcher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openrsc-launcher
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openrsc-launcher
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openrsc-launcher
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
