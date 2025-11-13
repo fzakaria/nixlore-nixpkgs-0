@@ -1,10 +1,10 @@
 From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: rhash 1.4.4 -> 1.4.6
-Date: Thu, 13 Nov 2025 00:38:18 +0000
-Message-ID: <461087@nixpkgs.nixlore.dev>
+Subject: Update Request: swig 4.3.1 -> 4.4.0
+Date: Thu, 13 Nov 2025 00:40:43 +0000
+Message-ID: <461088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461088
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-rhash
+swig
 
 ### Upstream version
 
-1.4.6
+4.4.0
 
 ### Nixpkgs version
 
-1.4.4
+4.3.1
 
 ### Changelog
 
-https://github.com/rhash/RHash/releases/tag/v1.4.5 https://github.com/rhash/RHash/releases/tag/v1.4.6
+https://github.com/swig/swig/blob/v4.4.0/CHANGES.current
 
 ### Additional context
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-@andrewrk
+@orivej
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/461087
+GitHub: https://github.com/NixOS/nixpkgs/issues/461088
