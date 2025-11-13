@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-error-reporting: 1.12.0 -> 1.13.0
-Date: Thu, 13 Nov 2025 10:58:17 +0000
-Message-ID: <461206.patch.8d1a20501de6@nixpkgs.nixlore.dev>
-In-Reply-To: <461206@nixpkgs.nixlore.dev>
-References: <461206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx-sso: use '/run' to generate config
+Date: Thu, 13 Nov 2025 11:00:52 +0000
+Message-ID: <461207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461206/commits/8d1a20501de6c40d78e5c165fc651a86feeb85ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461207
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-error-reporting/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Closes #461198.
 
-diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-index c059104f30e2..93f9fa41ca60 100644
---- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-error-reporting";
--  version = "1.12.0";
-+  version = "1.13.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "python-error-reporting";
-     tag = "v${version}";
--    hash = "sha256-V97V3WbsChc93nqhCOh34O/hn8fqLMwR4/DcHmc9vdU=";
-+    hash = "sha256-THTzoiwF34/detu3HkpcSufb5MwbUeB0giS3i4BB2C0=";
-   };
- 
-   build-system = [ setuptools ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461207
+base-commit: 2a1f3303bfc736cdb23bc593ff72079d82b5a589
