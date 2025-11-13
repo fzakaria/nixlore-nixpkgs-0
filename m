@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTestRunner: cache store path length to avoid useless calls
-Date: Wed, 12 Nov 2025 21:48:01 +0000
-Message-ID: <442793.c3524061134@nixpkgs.nixlore.dev>
-In-Reply-To: <442793@nixpkgs.nixlore.dev>
-References: <442793@nixpkgs.nixlore.dev>
+Subject: Re: esphome: fails to build projects based on `esp-idf` framework due to platformio
+Date: Thu, 13 Nov 2025 00:53:37 +0000
+Message-ID: <442676.closed.1762995217@nixpkgs.nixlore.dev>
+In-Reply-To: <442676@nixpkgs.nixlore.dev>
+References: <442676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442793#issuecomment-3524061134
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442676
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6060
+Closed.
