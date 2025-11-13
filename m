@@ -1,17 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 5.1.2 -> 5.1.3
-Date: Thu, 13 Nov 2025 12:31:38 +0000
-Message-ID: <461182.r3459566349@nixpkgs.nixlore.dev>
-In-Reply-To: <461182@nixpkgs.nixlore.dev>
-References: <461182@nixpkgs.nixlore.dev>
+Subject: Re: prismlauncher: the app is not starting
+Date: Thu, 13 Nov 2025 12:33:14 +0000
+Message-ID: <461072.c3527605718@nixpkgs.nixlore.dev>
+In-Reply-To: <461072@nixpkgs.nixlore.dev>
+References: <461072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461182#pullrequestreview-3459566349
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461072#issuecomment-3527605718
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Please update your channel as d1d883129b193f0b495d75c148c2c3a7d95789a0 is from almost 2 months ago.
+The launcher should work now with the last commit c2448301fb856e351aab33e64c33a3fc8bcf637d, so do: `$ nixos-rebuild switch --upgrade-all`
+Then come back and tell if the problem persists.
