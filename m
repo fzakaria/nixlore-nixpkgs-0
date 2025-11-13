@@ -1,21 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: Make sdl2 a dependency of ffplay
-Date: Thu, 13 Nov 2025 17:48:31 +0000
-Message-ID: <460295.r3460972255@nixpkgs.nixlore.dev>
-In-Reply-To: <460295@nixpkgs.nixlore.dev>
-References: <460295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: 1.54.0 -> 1.56.1
+Date: Thu, 13 Nov 2025 17:58:25 +0000
+Message-ID: <460313.c3529033909@nixpkgs.nixlore.dev>
+In-Reply-To: <460313@nixpkgs.nixlore.dev>
+References: <460313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460295#pullrequestreview-3460972255
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460313#issuecomment-3529033909
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For Linux, since that's what I'm on: `nix build .#playwright-driver.browsers`. For macOS it was from adding your branch to the `flake.nix` for a project and running it via CI.
 
-Crosse checked with source and indeed ffplay requires sdl2.
-
-src: https://code.ffmpeg.org/FFmpeg/FFmpeg/src/commit/62184be5486ec06d6976c20931b30738c8e83fd8/configure#L4200
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+You can see all the updates in my branch: https://github.com/austinbutler/nixpkgs/compare/master...austinbutler:nixpkgs:playwright-155.
