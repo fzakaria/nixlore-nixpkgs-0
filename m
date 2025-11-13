@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleepwatcher: init at 2.2.1
-Date: Thu, 13 Nov 2025 17:33:49 +0000
-Message-ID: <455927.c3528938111@nixpkgs.nixlore.dev>
-In-Reply-To: <455927@nixpkgs.nixlore.dev>
-References: <455927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools.pullImage: add `ociArchive` parameter
+Date: Thu, 13 Nov 2025 17:49:01 +0000
+Message-ID: <456052.c3528997392@nixpkgs.nixlore.dev>
+In-Reply-To: <456052@nixpkgs.nixlore.dev>
+References: <456052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455927#issuecomment-3528938111
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456052#issuecomment-3528997392
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #461312
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6063
