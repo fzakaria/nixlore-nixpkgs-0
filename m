@@ -1,25 +1,60 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lima: 1.2.2 -> 2.0.3
-Date: Thu, 13 Nov 2025 08:53:01 +0000
-Message-ID: <461178.rc2522394801@nixpkgs.nixlore.dev>
-In-Reply-To: <461178@nixpkgs.nixlore.dev>
-References: <461178@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_playwright_1.54.1_=E2=86=92_1.56.1?=
+Date: Thu, 13 Nov 2025 08:55:30 +0000
+Message-ID: <461183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461178#discussion_r2522394801
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461183
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -212,6 +212,8 @@
->  
->  - `lima` package now only includes the guest agent for the host's architecture by default. If your guest VM's architecture differs from your Lima host's, you'll need to enable the `lima-additional-guestagents` package by setting `withAdditionalGuestAgents = true` when overriding lima with this input.
->  
-> +- `lima` has been updated from `1.2.2` to `2.0.1`. This major update includes several breaking changes, such as `/tmp/lima` no longer being mounted by default.
+### Nixpkgs version
 
-ref: https://github.com/NixOS/nixpkgs/issues/443568
- 
-* Currently under merge restriction
-* Should I move this entry to `rl-2605.section.md` after it is available (2025-11-23?)?
+unstable
+
+### Package name
+
+playwright
+
+### Upstream version
+
+1.56.1
+
+### Nixpkgs version
+
+1.54.1
+
+### Changelog
+
+https://github.com/microsoft/playwright/releases/tag/v1.56.1
+
+### Additional context
+
+version 1.55.0 and before got a CVE https://www.cvedetails.com/cve/CVE-2025-59288/
+
+### Notify maintainers
+
+@NyCodeGHG @kalekseev
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461183
