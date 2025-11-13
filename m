@@ -1,41 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "netbrain" <netbrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charp-ls: 0.19.0 -> 0.20.0
-Date: Thu, 13 Nov 2025 10:40:17 +0000
-Message-ID: <461202.c3527134198@nixpkgs.nixlore.dev>
-In-Reply-To: <461202@nixpkgs.nixlore.dev>
-References: <461202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli-pac: 0.39.0 -> 0.37.2
+Date: Thu, 13 Nov 2025 10:41:50 +0000
+Message-ID: <461118.c3527142105@nixpkgs.nixlore.dev>
+In-Reply-To: <461118@nixpkgs.nixlore.dev>
+References: <461118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461202#issuecomment-3527134198
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461118#issuecomment-3527142105
+X-GitHub-Login: netbrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I asked AI to investigate the issue (so with a grain of salt):
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> The package uses nix-update-script { } with no arguments, which means it uses the default behavior.
+> The nix-update-script defaults to sorting by release date, not semantic version. Since 0.37.2 was published more recently, it's being detected as the "latest" release.
 
-Command: `nixpkgs-review pr 461202`
-Commit: `3bdbbb11faeee7d395ec5da1558cb908c577316c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
+>   The fix: You need to configure the updateScript to use version comparison instead of date comparison. This can be done by passing extra arguments to
+>   nix-update-script:
+> 
+```nix
+   passthru.updateScript = nix-update-script {
+     extraArgs = [ "--version-regex" "v([0-9.]+)" ];
+   };
+```
+> 
+>   Or potentially use a custom updateScript that explicitly handles their branching strategy.
