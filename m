@@ -1,17 +1,17 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clever-tools: 4.3.0 -> 4.4.0
-Date: Thu, 13 Nov 2025 16:51:01 +0000
-Message-ID: <461237.r3460750216@nixpkgs.nixlore.dev>
-In-Reply-To: <461237@nixpkgs.nixlore.dev>
-References: <461237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.swh-perfecthash: remove
+Date: Thu, 13 Nov 2025 16:51:49 +0000
+Message-ID: <461305.r3460753562@nixpkgs.nixlore.dev>
+In-Reply-To: <461305@nixpkgs.nixlore.dev>
+References: <461305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461237#pullrequestreview-3460750216
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461305#pullrequestreview-3460753562
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: florian-sanders-cc <florian-sanders-cc@users.noreply.github.com>
+Add a `throw` to `python-aliases.nix`. It's not the same module name so it shouldn't be an alias.
