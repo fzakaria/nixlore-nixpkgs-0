@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild{,-ng}: profile is set to current even if activation fails
-Date: Wed, 05 Nov 2025 15:00:52 +0000
-Message-ID: <436826.closed.1762354852@nixpkgs.nixlore.dev>
-In-Reply-To: <436826@nixpkgs.nixlore.dev>
-References: <436826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptcpdump: init at 0.37.0
+Date: Thu, 13 Nov 2025 16:01:41 +0000
+Message-ID: <437003.c3528507611@nixpkgs.nixlore.dev>
+In-Reply-To: <437003@nixpkgs.nixlore.dev>
+References: <437003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436826
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437003#issuecomment-3528507611
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@dvaerum Any chance you could do a quick test of the built binary, please?
