@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Leha44581" <Leha44581@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cubyz: init at 0.4.2
-Date: Thu, 13 Nov 2025 05:50:24 +0000
-Message-ID: <455683.rc2521652516@nixpkgs.nixlore.dev>
-In-Reply-To: <455683.patch.d339134533ab@nixpkgs.nixlore.dev>
-References: <455683@nixpkgs.nixlore.dev> <455683.patch.d339134533ab@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2025 08:08:33 +0000
+Message-ID: <455683.rc2522181712@nixpkgs.nixlore.dev>
+In-Reply-To: <455683.rc2519688143@nixpkgs.nixlore.dev>
+References: <455683@nixpkgs.nixlore.dev> <455683.rc2519688143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455683#discussion_r2521652516
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455683#discussion_r2522181712
+X-GitHub-Login: Leha44581
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cu/cubyz/package.nix b/pkgs/by-name/cu/cubyz/package.nix
 > @@ -0,0 +1,121 @@
 > [...]
-> +    printf "
-> +      [Desktop Entry]
-> +      Name=Cubyz
-> +      Exec=$out/bin/Cubyz
-> +      Icon=$out/assets/cubyz/logo.png
-> +      Type=Application
-> +      Categories=Game;
-> +    " > $out/cubyz.desktop
+> +stdenv.mkDerivation (finalAttrs: {
+> +  version = "0.0.1";
+> +  pname = "cubyz";
+> +  src = fetchFromGitHub {
+> +    owner = "pixelguys";
+> +    repo = "cubyz";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-8dceQWoTUJHkClKiFH573gvi94SmTSiSl42Rh9+sPoE=";
 
-Why not install it in a standard location?
+No, this is my mistake, good catch, fixed
