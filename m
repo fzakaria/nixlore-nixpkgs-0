@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "swdunlop" <swdunlop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-ext-diagram: init at 1.2.0
-Date: Thu, 13 Nov 2025 15:13:39 +0000
-Message-ID: <461272.c3528284888@nixpkgs.nixlore.dev>
-In-Reply-To: <461272@nixpkgs.nixlore.dev>
-References: <461272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.12.1 -> 2.12.2
+Date: Thu, 13 Nov 2025 15:14:04 +0000
+Message-ID: <461264.r3460286514@nixpkgs.nixlore.dev>
+In-Reply-To: <461264@nixpkgs.nixlore.dev>
+References: <461264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461272#issuecomment-3528284888
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461264#pullrequestreview-3460286514
+X-GitHub-Login: swdunlop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 461272`
-Commit: `6b9a10f4b22ba7862d127ce26f7e26af4093e139`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pandoc-ext-diagram
+Reviewed-by: swdunlop <swdunlop@users.noreply.github.com>
