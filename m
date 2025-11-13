@@ -1,17 +1,28 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typora: 1.12.2 -> 1.12.3
-Date: Thu, 13 Nov 2025 06:53:31 +0000
-Message-ID: <461162.r3457866511@nixpkgs.nixlore.dev>
-In-Reply-To: <461162@nixpkgs.nixlore.dev>
-References: <461162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.19.0 -> 3.20.1
+Date: Thu, 13 Nov 2025 06:54:55 +0000
+Message-ID: <461081.c3525848554@nixpkgs.nixlore.dev>
+In-Reply-To: <461081@nixpkgs.nixlore.dev>
+References: <461081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461162#pullrequestreview-3457866511
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461081#issuecomment-3525848554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@matthiasbeyer wants to merge this PR.
 
-Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
