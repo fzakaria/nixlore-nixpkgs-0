@@ -1,58 +1,28 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.2.0 -> 4.2.1
-Date: Thu, 13 Nov 2025 13:53:50 +0000
-Message-ID: <461243.c3527931495@nixpkgs.nixlore.dev>
-In-Reply-To: <461243@nixpkgs.nixlore.dev>
-References: <461243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtnbdbackup: 2.38 -> 2.39
+Date: Thu, 13 Nov 2025 13:54:16 +0000
+Message-ID: <461175.c3527933371@nixpkgs.nixlore.dev>
+In-Reply-To: <461175@nixpkgs.nixlore.dev>
+References: <461175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461243#issuecomment-3527931495
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461175#issuecomment-3527933371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@genga898 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: genga898 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 461243`
-Commit: `543ab11a55b9d298a1021f8e8511ea8e4f1dc3f7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 32 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
-- direnv
-- fish
-- fish-lsp
-- fish.doc
-- fishMinimal
-- fishMinimal.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- fzf-git-sh
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- mise
-- nixpkgs-manual
-- oh-my-fish
-- swaynotificationcenter
-- tests.writers.bin.fish
-- tests.writers.simple.fish
-- vimPlugins.direnv-vim
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
