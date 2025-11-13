@@ -1,57 +1,106 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] venator: init at 1.0.4
-Date: Thu, 13 Nov 2025 00:56:51 +0000
-Message-ID: <461098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] venator: init at 1.0.4
+Date: Thu, 13 Nov 2025 00:56:52 +0000
+Message-ID: <461098.patch.2ce27f35995b@nixpkgs.nixlore.dev>
+In-Reply-To: <461098@nixpkgs.nixlore.dev>
+References: <461098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461098/commits/2ce27f35995bb7dde88626137274299ec451ebd8
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Venator](https://github.com/kmdreko/venator), an OpenTelemetry log viewer GUI.
-
-I don't have a Linux machine, so help verifying the Linux dependencies would be appreciated.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ve/venator/package.nix | 81 +++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/by-name/ve/venator/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461098
-base-commit: b4799c4e2ab67607399726b3d2406cfe0f58997c
+diff --git a/pkgs/by-name/ve/venator/package.nix b/pkgs/by-name/ve/venator/package.nix
+new file mode 100644
+index 000000000000..fcdfbd78d318
+--- /dev/null
++++ b/pkgs/by-name/ve/venator/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchNpmDeps,
++  cargo-tauri,
++  glib-networking,
++  nodejs,
++  npmHooks,
++  openssl,
++  pkg-config,
++  webkitgtk_4_1,
++  wrapGAppsHook4,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "venator";
++  version = "1.0.4";
++
++  src = fetchFromGitHub {
++    owner = "kmdreko";
++    repo = "venator";
++    tag = "v1.0.4";
++    hash = "sha256-qjSB/XAxB/VbO4m9Gg/XP9332WaSm/d/ejSTrHRchHg=";
++  };
++
++  cargoRoot = "venator-app";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  cargoHash = "sha256-OLtWDJuK9fXbpjUfidLP2nKdD49cWmqWI92bhV29054=";
++
++  # Nasty honestly.
++  postPatch = ''
++    cp ${finalAttrs.src}/venator-app/package.json .
++    cp ${finalAttrs.src}/venator-app/package-lock.json .
++    cp ${finalAttrs.src}/Cargo.lock venator-app/
++  '';
++
++  # Assuming our app's frontend uses `npm` as a package manager
++  npmDeps = fetchNpmDeps {
++    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
++    inherit (finalAttrs) src;
++    sourceRoot = "${finalAttrs.src.name}/venator-app";
++    hash = "sha256-DnpqX+B0s2d5GwftPh2rpBvUuZpzG+i4+jdgcaB7fIg=";
++  };
++
++  cargoBuildFlags = [
++    "--package"
++    "venator-app"
++  ];
++
++  cargoTestFlags = [
++    "--package"
++    "venator-app"
++  ];
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    nodejs
++    npmHooks.npmConfigHook
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    glib-networking
++    openssl
++    webkitgtk_4_1
++  ];
++
++  meta = {
++    description = "OpenTelemetry trace viewer GUI";
++    homepage = "https://github.com/kmdreko/venator";
++    license = lib.licenses.mit;
++    maintainers = [
++      lib.maintainers._9999years
++    ];
++    mainProgram = "venator";
++  };
++})
