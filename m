@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.amazon-ion: include c_ext module
-Date: Thu, 13 Nov 2025 23:20:43 +0000
-Message-ID: <461391.closed.1763076043@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2025 23:20:45 +0000
+Message-ID: <461391.reopened.1763076045@nixpkgs.nixlore.dev>
 In-Reply-To: <461391@nixpkgs.nixlore.dev>
 References: <461391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
