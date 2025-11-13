@@ -1,37 +1,59 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beszel: allow S.M.A.R.T monitoring
-Date: Thu, 13 Nov 2025 18:18:12 +0000
-Message-ID: <460730.rc2524469608@nixpkgs.nixlore.dev>
-In-Reply-To: <460730.rc2523734192@nixpkgs.nixlore.dev>
-References: <460730@nixpkgs.nixlore.dev> <460730.rc2523734192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorrent-rakshasa/rtorrent: 0.16.0 -> 0.16.2
+Date: Thu, 13 Nov 2025 18:21:32 +0000
+Message-ID: <460991.c3529116255@nixpkgs.nixlore.dev>
+In-Reply-To: <460991@nixpkgs.nixlore.dev>
+References: <460991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460730#discussion_r2524469608
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460991#issuecomment-3529116255
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-> @@ -74,17 +75,40 @@ in
-> [...]
-> +
-> +        # Device access for SMART monitoring
-> +        DevicePolicy = "closed";
-> +        DeviceAllow = [
-> +          "block-blkext rw"
-> +          "block-sd rw"
-> +          "char-nvme rw"
-> +        ];
+## `nixpkgs-review` result
 
-Having an option for this is definitely a good idea, but I’m not entirely sure whether it should default to `true` or `false`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Pros of setting it to `true` by default:
+Command: `nixpkgs-review pr 460991`
+Commit: [`f32505a02f1b4cf42c14f8ce17796803fa0a7e4d`](https://github.com/NixOS/nixpkgs/commit/f32505a02f1b4cf42c14f8ce17796803fa0a7e4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f32505a02f1b4cf42c14f8ce17796803fa0a7e4d..pull/460991/head))
+Merge: [`09cb823404382bf7de0cf9cb6e9217c6b5180de4`](https://github.com/NixOS/nixpkgs/commit/09cb823404382bf7de0cf9cb6e9217c6b5180de4)
 
-- Improves discoverability of Beszel’s features.
-- Prevents potential warnings if Beszel tries to access a disk without the proper permissions.
-- Could alert users to disk issues they might not have been aware of.
+Logs: https://github.com/thiagokokada/nixpkgs-review-gha/actions/runs/19341047939
 
-Pros of setting it to `false` by default:
+---
+### `x86_64-linux`
 
-- Avoids interfering with users’ drive sleep schedules, which can be important for some setups.
+  :white_check_mark: 3 packages built:
+
+- libtorrent-rakshasa
+- rtorrent
+- rtorrent.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libtorrent-rakshasa
+- rtorrent
+- rtorrent.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- libtorrent-rakshasa
+- rtorrent
+- rtorrent.man
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- libtorrent-rakshasa
+- rtorrent
+- rtorrent.man
