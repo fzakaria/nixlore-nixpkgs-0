@@ -1,16 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notion-appimage: init at version 4.23.0
-Date: Thu, 13 Nov 2025 01:46:36 +0000
-Message-ID: <460767.c3524747025@nixpkgs.nixlore.dev>
-In-Reply-To: <460767@nixpkgs.nixlore.dev>
-References: <460767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-jsonrpc-server: drop
+Date: Thu, 13 Nov 2025 01:47:29 +0000
+Message-ID: <460711.r3456636437@nixpkgs.nixlore.dev>
+In-Reply-To: <460711@nixpkgs.nixlore.dev>
+References: <460711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460767#issuecomment-3524747025
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460711#pullrequestreview-3456636437
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We also package https://github.com/notion-enhancer/notion-repackaged which is outdated and should probably be removed.
-cc @sei40kr
+Contrary to previous SC decision: https://github.com/NixOS/nixpkgs/issues/365781#issuecomment-2558578941
+More discussion is needed to make a new consensus.
