@@ -1,21 +1,17 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: crash on startup when using gpu
-Date: Thu, 13 Nov 2025 15:05:00 +0000
-Message-ID: <459481.c3528228018@nixpkgs.nixlore.dev>
-In-Reply-To: <459481@nixpkgs.nixlore.dev>
-References: <459481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: 20.2.2 -> 20.2.3
+Date: Thu, 13 Nov 2025 15:12:13 +0000
+Message-ID: <459337.r3460276749@nixpkgs.nixlore.dev>
+In-Reply-To: <459337@nixpkgs.nixlore.dev>
+References: <459337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459481#issuecomment-3528228018
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459337#pullrequestreview-3460276749
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Updated to 7.78.0 still have the same problem.
+Approved.
 
-Can you kill all signal-desktop processes before you try again, and can you paste the relevant part of the output?
-
-Also, can you try `nix run -- nixpkgs#signal-desktop --ozone-platform=wayland` as that works for me?
-
-I'm also using sway.
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
