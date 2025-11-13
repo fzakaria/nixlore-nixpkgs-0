@@ -1,40 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2025.10.4 -> 2025.10.5
-Date: Thu, 13 Nov 2025 01:21:49 +0000
-Message-ID: <461108.patch.4082f3dfb4b7@nixpkgs.nixlore.dev>
-In-Reply-To: <461108@nixpkgs.nixlore.dev>
-References: <461108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: Update for GNOME 49
+Date: Thu, 13 Nov 2025 01:22:33 +0000
+Message-ID: <461080.r3456534051@nixpkgs.nixlore.dev>
+In-Reply-To: <461080@nixpkgs.nixlore.dev>
+References: <461080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461108/commits/4082f3dfb4b7474e84be6619ec1cc4356d7eb6cb
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461080#pullrequestreview-3456534051
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2025.10.5
----
- pkgs/by-name/es/esphome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 2575593d575a..93c366b2e72a 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -33,14 +33,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2025.10.4";
-+  version = "2025.10.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-+j3x/9wmPk9HEHkQEfdgYnpUojGc89dU4pvRNaT5czk=";
-+    hash = "sha256-o40zMoqgjBpkn80dUvr7mJQ/EtmIHEI/cf/E+wbBPOw=";
-   };
- 
-   patches = [
+LGTM
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
