@@ -1,12 +1,12 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xen: 4.20.1 -> 4.20.2
-Date: Thu, 13 Nov 2025 20:58:16 +0000
-Message-ID: <461356.rc2524918407@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2025 20:58:41 +0000
+Message-ID: <461356.rc2524919566@nixpkgs.nixlore.dev>
 In-Reply-To: <461356.rc2524838894@nixpkgs.nixlore.dev>
 References: <461356@nixpkgs.nixlore.dev> <461356.rc2524838894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461356#discussion_r2524918407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461356#discussion_r2524919566
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "xen";
 > +    tag = "RELEASE-${finalAttrs.version}";
 
-Pushed a new version with the override-able `hash` attribute.
+@emilazy: You might want to weigh in on this. How not okay is it to have `inherit (finalAttrs) hash` in a `src` derivation?
