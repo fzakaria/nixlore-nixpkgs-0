@@ -1,53 +1,35 @@
-From: "brightmeows" <brightmeows@users.noreply.github.com>
+From: "MiyakoMeow" <110924386+MiyakoMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] continue-cli: init at 1.5.11
-Date: Thu, 13 Nov 2025 20:53:50 +0000
-Message-ID: <461363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add MiyakoMeow
+Date: Thu, 13 Nov 2025 20:53:51 +0000
+Message-ID: <461363.patch.b6b4fbfea643@nixpkgs.nixlore.dev>
+In-Reply-To: <461363@nixpkgs.nixlore.dev>
+References: <461363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461363/commits/b6b4fbfea64389f70040c02e1f2fc4ad2292f823
 X-GitHub-Login: brightmeows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461363
-base-commit: d636f6c605d2769421ad2340cd4b0dd3939a11d3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 567dbcffb05a..30e072bde998 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17262,6 +17262,12 @@
+     githubId = 24192522;
+     name = "MithicSpirit";
+   };
++  MiyakoMeow = {
++    email = "miyakomeowaqwq@gmail.com";
++    github = "MiyakoMeow";
++    githubId = 110924386;
++    name = "MiyakoMeow";
++  };
+   miyu = {
+     email = "miyu@allthingslinux.org";
+     github = "fndov";
