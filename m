@@ -1,17 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jsonrpc-server: drop
-Date: Thu, 13 Nov 2025 07:49:41 +0000
-Message-ID: <460711.r3458118674@nixpkgs.nixlore.dev>
-In-Reply-To: <460711@nixpkgs.nixlore.dev>
-References: <460711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC beta 6
+Date: Thu, 13 Nov 2025 08:02:20 +0000
+Message-ID: <461020.c3526222229@nixpkgs.nixlore.dev>
+In-Reply-To: <461020@nixpkgs.nixlore.dev>
+References: <461020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460711#pullrequestreview-3458118674
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461020#issuecomment-3526222229
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is aarch64-linux still broken?
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Are you referring to https://github.com/NixOS/nixpkgs/issues/401485? I forgot to close it with a comment explaining it is now resolved. Closed now.
