@@ -1,48 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jetpham" <jetpham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typora: 1.12.2 -> 1.12.3
-Date: Thu, 13 Nov 2025 06:29:25 +0000
-Message-ID: <461162.patch.55eb22df1d13@nixpkgs.nixlore.dev>
-In-Reply-To: <461162@nixpkgs.nixlore.dev>
-References: <461162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.7.52 -> 2.0.75
+Date: Thu, 13 Nov 2025 06:37:49 +0000
+Message-ID: <461161.c3525773412@nixpkgs.nixlore.dev>
+In-Reply-To: <461161@nixpkgs.nixlore.dev>
+References: <461161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461162/commits/55eb22df1d13a5f79270882c00e0637032a1a504
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461161#issuecomment-3525773412
+X-GitHub-Login: jetpham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typora/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ty/typora/package.nix b/pkgs/by-name/ty/typora/package.nix
-index 4a87315d3a67..4b2bf17854a7 100644
---- a/pkgs/by-name/ty/typora/package.nix
-+++ b/pkgs/by-name/ty/typora/package.nix
-@@ -22,7 +22,7 @@
- 
- let
-   pname = "typora";
--  version = "1.12.2";
-+  version = "1.12.3";
- 
-   src =
-     fetchurl
-@@ -32,14 +32,14 @@ let
-             "https://download.typora.io/linux/typora_${version}_amd64.deb"
-             "https://downloads.typoraio.cn/linux/typora_${version}_amd64.deb"
-           ];
--          hash = "sha256-g5GB4hc1cphnOXcVV+YR+YULJOzWAslio3yXjW9MGOk=";
-+          hash = "sha256-Ha+lI7JkCI/ISGAzb5MhDYTEsYZBhVw1H8lzHcz9JOs=";
-         };
-         aarch64-linux = {
-           urls = [
-             "https://download.typora.io/linux/typora_${version}_arm64.deb"
-             "https://downloads.typoraio.cn/linux/typora_${version}_arm64.deb"
-           ];
--          hash = "sha256-br9kn3P4Pzbef6u581YcX8c0uiB/c1pKqGogLX3sruw=";
-+          hash = "sha256-qyyIH8jhjZnhzX1/FZno7dIDwANvuLHDL6TsMMD336Y=";
-         };
-       }
-       .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
+honestly guys, I'm tired ignore this one for now
