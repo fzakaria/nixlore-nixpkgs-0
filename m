@@ -1,19 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Tom94" <Tom94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: 4.4.8-beta -> 4.4.10
-Date: Thu, 13 Nov 2025 12:52:07 +0000
-Message-ID: <461201.r3459650827@nixpkgs.nixlore.dev>
-In-Reply-To: <461201@nixpkgs.nixlore.dev>
-References: <461201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tev: 2.5.2 -> 2.6.0
+Date: Thu, 13 Nov 2025 12:52:37 +0000
+Message-ID: <461229.r3459652760@nixpkgs.nixlore.dev>
+In-Reply-To: <461229@nixpkgs.nixlore.dev>
+References: <461229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461201#pullrequestreview-3459650827
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461229#pullrequestreview-3459652760
+X-GitHub-Login: Tom94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested the basics of the binary, looks good
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Reviewed-by: Tom94 <Tom94@users.noreply.github.com>
