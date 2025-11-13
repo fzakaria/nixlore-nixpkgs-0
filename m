@@ -1,15 +1,27 @@
-From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: homepage-dashboard: Dashboard styles are destroyed after a server restart
-Date: Thu, 13 Nov 2025 09:23:38 +0000
-Message-ID: <458494.c3526704538@nixpkgs.nixlore.dev>
-In-Reply-To: <458494@nixpkgs.nixlore.dev>
-References: <458494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.morse-driver: init at 1.16.4
+Date: Thu, 13 Nov 2025 10:40:15 +0000
+Message-ID: <458358.rc2522890322@nixpkgs.nixlore.dev>
+In-Reply-To: <458358.patch.9dfea99101f1@nixpkgs.nixlore.dev>
+References: <458358@nixpkgs.nixlore.dev> <458358.patch.9dfea99101f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458494#issuecomment-3526704538
-X-GitHub-Login: parthiv-krishna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458358#discussion_r2522890322
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like, when the page loads correctly, I get the error with the prerender cache as seen in https://github.com/NixOS/nixpkgs/issues/328621. When the page does not load correctly (no background image etc like you report here), I get no error. They seem mutually exclusive. I have a few theories that I am testing out.
+> diff --git a/pkgs/os-specific/linux/morse-driver/default.nix b/pkgs/os-specific/linux/morse-driver/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/MorseMicro/morse_driver/commit/366772a6801baa37171afbf4ecec103d58f97de5.patch";
+> +      sha256 = "sha256-DqpPYBeeQXkXvmqvC7ltAwrFRO/rtNv+PZYd3I01H4M=";
+> +    })
+
+Per pkgs/README.md, unmerged GitHub PRs shouldn't be fetched with fetchpatch.  Include the patch file in the package directory.
