@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.akamai_akamai: 9.1.0 -> 9.2.0
-Date: Thu, 13 Nov 2025 21:08:18 +0000
-Message-ID: <461296.merged.1763068098@nixpkgs.nixlore.dev>
-In-Reply-To: <461296@nixpkgs.nixlore.dev>
-References: <461296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobloody: 0.1.8 -> 1.1.0
+Date: Thu, 13 Nov 2025 21:08:41 +0000
+Message-ID: <461184.r3461696934@nixpkgs.nixlore.dev>
+In-Reply-To: <461184@nixpkgs.nixlore.dev>
+References: <461184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461296
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461184#pullrequestreview-3461696934
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a8e572eab7f43a14ce880a7b1d541e999c596eb.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
