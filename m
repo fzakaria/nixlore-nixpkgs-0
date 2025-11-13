@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Noderyos" <Noderyos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs30-small: init at 30.2
-Date: Thu, 13 Nov 2025 13:54:42 +0000
-Message-ID: <460970.c3527935073@nixpkgs.nixlore.dev>
-In-Reply-To: <460970@nixpkgs.nixlore.dev>
-References: <460970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jaero: init at 1.0.4.14-unstable-2023-11-21
+Date: Thu, 13 Nov 2025 13:55:46 +0000
+Message-ID: <460681.rc2523566740@nixpkgs.nixlore.dev>
+In-Reply-To: <460681.rc2523488901@nixpkgs.nixlore.dev>
+References: <460681@nixpkgs.nixlore.dev> <460681.rc2523488901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460970#issuecomment-3527935073
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460681#discussion_r2523566740
+X-GitHub-Login: Noderyos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It remembers me an old PR asking to a flavor of emacs with native compilation disabled. My argument was/is "you can keep this locally". I see no need to keep a stripped down software in the Hydra cache.
+> diff --git a/pkgs/by-name/ja/jaero/package.nix b/pkgs/by-name/ja/jaero/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    repo = "JFFT";
+> +    rev = "4b74486e58e1d266f1cc3c570f3d073d40c353d6";
+> +    hash = "sha256-GDagnbbYT6Xn8IQ7YH7giBiNqSYYkyyTqInlvT5TZZA=";
+> +  };
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "jaero";
+> +  version = "v1.0.4.14-unstable-2023-11-21";
 
-Further, a truly small Emacs requires "patching" Emacs itself, especially by deleting many if not all Emacs Lisp packages bundled with it - from cedet and use-package to org and eglot.
+There have been more than two years of commits since the last release, so I thought it would be interesting to include them, but if it's better to use the latest version, I can change it.
