@@ -1,19 +1,21 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty-themes: 0-unstable-2024-08-14 -> 0-unstable-2025-10-24
-Date: Thu, 13 Nov 2025 04:52:36 +0000
-Message-ID: <461148.r3457370142@nixpkgs.nixlore.dev>
-In-Reply-To: <461148@nixpkgs.nixlore.dev>
-References: <461148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] mbedtls: 3.6.4 -> 3.6.5
+Date: Thu, 13 Nov 2025 04:56:41 +0000
+Message-ID: <461150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461148#pullrequestreview-3457370142
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461150
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-25.05`, triggered by a label in #458608.
 
-Missing the Unicode rightwards arrow, `→`, in title, but otherwise LGTM
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461150
+base-commit: 26ec7f7656d57bf3c7dd2c3a5989581032821bd5
