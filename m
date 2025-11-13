@@ -1,12 +1,12 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] NixOS AMIs: send whole host public keys
-Date: Thu, 13 Nov 2025 11:41:51 +0000
-Message-ID: <442408.rc2523139189@nixpkgs.nixlore.dev>
-In-Reply-To: <442408.patch.814676357432@nixpkgs.nixlore.dev>
-References: <442408@nixpkgs.nixlore.dev> <442408.patch.814676357432@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2025 11:43:10 +0000
+Message-ID: <442408.rc2523143656@nixpkgs.nixlore.dev>
+In-Reply-To: <442408.rc2523139189@nixpkgs.nixlore.dev>
+References: <442408@nixpkgs.nixlore.dev> <442408.rc2523139189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442408#discussion_r2523139189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442408#discussion_r2523143656
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        # IMDS v1 endpoints (what fetch-ec2-metadata.sh actually fetches)
 
-You're confusing concepts here.   IMDSv1 has to do with the authentication mechanism; not with the `1.0` uri.    IMDSv2 also has the 1.0 endpoints.  it just doesn't allow you to access the URI without a token.
-
-We dont' support IMDSv1 in the NixOS images at all anymore
+What you are implementing here is indeed IMDSv2. But with the  `1.0` version of the metadata
