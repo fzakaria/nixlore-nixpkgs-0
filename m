@@ -1,21 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nim: remove nim1 EOL
-Date: Thu, 13 Nov 2025 10:16:29 +0000
-Message-ID: <460946.c3526994151@nixpkgs.nixlore.dev>
-In-Reply-To: <460946@nixpkgs.nixlore.dev>
-References: <460946@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Nim Programing Language
+Date: Thu, 13 Nov 2025 10:42:54 +0000
+Message-ID: <460877.c3527148480@nixpkgs.nixlore.dev>
+In-Reply-To: <460877@nixpkgs.nixlore.dev>
+References: <460877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460946#issuecomment-3526994151
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460877#issuecomment-3527148480
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have received a response that nim1 is in LTS mode and is still getting patches. I will be making another pr moving the lts versions to nim-lts and nim2 to nim.
-> 
-> Users should be aiming to migrate to nim 2 as soon as possible.
-> 
-> Please read this for more info: https://matrix.to/#/!NtPGCsIuIJTmoxqwHM:matrix.org/$-mqvqmTFNEF_wPqmJ4rPOyMPE92wBuxV7BnkhqEORyk?via=matrix.org&via=t2bot.io&via=envs.net
-
-Ok thanks!
+I forgot we also need a matrix chat like `nim:nixos.org` so we can stop communicating in `dev:nixos.org` or if users need help with nim with nix. What do you say?
