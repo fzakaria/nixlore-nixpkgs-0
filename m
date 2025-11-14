@@ -1,17 +1,15 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: build failures
-Date: Fri, 14 Nov 2025 19:15:35 +0000
-Message-ID: <461605.c3534208231@nixpkgs.nixlore.dev>
-In-Reply-To: <461605@nixpkgs.nixlore.dev>
-References: <461605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.avea: 1.5.2 -> 1.6.1
+Date: Fri, 14 Nov 2025 19:16:21 +0000
+Message-ID: <461662.merged.1763147781@nixpkgs.nixlore.dev>
+In-Reply-To: <461662@nixpkgs.nixlore.dev>
+References: <461662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461605#issuecomment-3534208231
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461662
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> langchain-community build failure
-
-Might require updating `langchain-community` to `0.4` and [packaging `langchain-classic`](https://github.com/langchain-ai/langchain-community/blob/c3a9294d4b9e0e0cb6716e5f4b6198bd4853a08b/libs/community/pyproject.toml#L16)
+Merged into master as 6d15e4077a366acc769f0a9fae26fb1c07990f97.
