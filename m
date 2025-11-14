@@ -1,17 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-node-exporter: Add versionCheckHook
-Date: Fri, 14 Nov 2025 03:15:02 +0000
-Message-ID: <461329.r3462587523@nixpkgs.nixlore.dev>
-In-Reply-To: <461329@nixpkgs.nixlore.dev>
-References: <461329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textcompare: 0.1.7 -> 0.1.8
+Date: Fri, 14 Nov 2025 03:15:07 +0000
+Message-ID: <461438.c3530636732@nixpkgs.nixlore.dev>
+In-Reply-To: <461438@nixpkgs.nixlore.dev>
+References: <461438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461329#pullrequestreview-3462587523
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461438#issuecomment-3530636732
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@iamanaws wants to merge this PR.
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
