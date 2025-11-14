@@ -1,19 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceph: Build with Python 3.12
-Date: Fri, 14 Nov 2025 04:45:16 +0000
-Message-ID: <455889.r3462749271@nixpkgs.nixlore.dev>
-In-Reply-To: <455889@nixpkgs.nixlore.dev>
-References: <455889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot: 1.372.0 -> 1.388.0
+Date: Fri, 14 Nov 2025 05:40:45 +0000
+Message-ID: <455887.merged.1763098845@nixpkgs.nixlore.dev>
+In-Reply-To: <455887@nixpkgs.nixlore.dev>
+References: <455887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#pullrequestreview-3462749271
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455887
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I think this becomes imperative again since `ceph` is broken on `master` (this time due to some python deps).
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Merged into master as 65786f723b453fbc301a7b134fb69099c296d8c8.
