@@ -1,48 +1,33 @@
 From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bluesky-pds: 0.4.188 -> 0.4.193
-Date: Fri, 14 Nov 2025 23:15:30 +0000
-Message-ID: <461753.patch.b8d4a3c53257@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/bluesky-pds: increase PDS_BLOB_UPLOAD_LIMIT
+Date: Fri, 14 Nov 2025 23:15:31 +0000
+Message-ID: <461753.patch.bb26cfa2942f@nixpkgs.nixlore.dev>
 In-Reply-To: <461753@nixpkgs.nixlore.dev>
 References: <461753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461753/commits/b8d4a3c532577f43a242e3fd7865e47dd46fcb08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461753/commits/bb26cfa2942fbea8c6e2328e34a6e0909f68f4a7
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bluesky-social/pds/compare/v0.4.188...v0.4.193
+copying upstream
+https://github.com/bluesky-social/pds/commit/cdc46aae58ce04a2e64dc6487152d026f4b7b92f
 ---
- pkgs/by-name/bl/bluesky-pds/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/web-apps/bluesky-pds.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
-index 58b1ae48e455..078335951346 100644
---- a/pkgs/by-name/bl/bluesky-pds/package.nix
-+++ b/pkgs/by-name/bl/bluesky-pds/package.nix
-@@ -21,13 +21,13 @@ in
+diff --git a/nixos/modules/services/web-apps/bluesky-pds.nix b/nixos/modules/services/web-apps/bluesky-pds.nix
+index 56611917f0c8..c19a791a16b1 100644
+--- a/nixos/modules/services/web-apps/bluesky-pds.nix
++++ b/nixos/modules/services/web-apps/bluesky-pds.nix
+@@ -73,7 +73,7 @@ in
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pds";
--  version = "0.4.188";
-+  version = "0.4.193";
+           PDS_BLOB_UPLOAD_LIMIT = mkOption {
+             type = types.str;
+-            default = "52428800";
++            default = "104857600";
+             description = "Size limit of uploaded blobs in bytes";
+           };
  
-   src = fetchFromGitHub {
-     owner = "bluesky-social";
-     repo = "pds";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-t8KdyEygXdbj/5Rhj8W40e1o8mXprELpjsKddHExmo0=";
-+    hash = "sha256-OCG1YR56k0syIxRVrwUr0teaBJFQXocq0H6j9JaQkh8=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/service";
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-       sourceRoot
-       ;
-     fetcherVersion = 2;
--    hash = "sha256-D+yjUPnBkeEkC3hV5z5n6IDswbpvHsK5aYj7POYATCY=";
-+    hash = "sha256-4qKWkINpUHzatiMa7ZNYp1NauU2641W0jHDjmRL9ipI=";
-   };
- 
-   buildPhase = ''
