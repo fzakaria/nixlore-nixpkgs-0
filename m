@@ -1,15 +1,28 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move cmake into nativeBuildInputs
-Date: Fri, 14 Nov 2025 22:13:21 +0000
-Message-ID: <461718.c3534856830@nixpkgs.nixlore.dev>
-In-Reply-To: <461718@nixpkgs.nixlore.dev>
-References: <461718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.20.0 -> 0.20.1
+Date: Fri, 14 Nov 2025 22:15:27 +0000
+Message-ID: <461706.c3534864138@nixpkgs.nixlore.dev>
+In-Reply-To: <461706@nixpkgs.nixlore.dev>
+References: <461706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461718#issuecomment-3534856830
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461706#issuecomment-3534864138
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kiranshila it's to help with cross-compilation. `cmake`, `pkg-config`, etc. are build-time dependencies so they should go in `nativeBuildInputs`
+@mrcjkb wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mrcjkb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mrcjkb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
