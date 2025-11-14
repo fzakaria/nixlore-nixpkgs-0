@@ -1,55 +1,101 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zcf: init at 3.4.2
-Date: Fri, 14 Nov 2025 05:40:38 +0000
-Message-ID: <461468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zcf: init at 3.4.2
+Date: Fri, 14 Nov 2025 05:40:39 +0000
+Message-ID: <461468.patch.9360812147e7@nixpkgs.nixlore.dev>
+In-Reply-To: <461468@nixpkgs.nixlore.dev>
+References: <461468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461468/commits/9360812147e7d9a92bba5bfa1e0616c43da1875f
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR provide [zcf](https://github.com/UfoMiao/zcf): Zero-Config Code Flow for Claude code & Codex
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/zc/zcf/package.nix | 76 +++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/zc/zcf/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461468
-base-commit: 96ca3529c27caa2ba3e8c17327ec551193cb12dd
+diff --git a/pkgs/by-name/zc/zcf/package.nix b/pkgs/by-name/zc/zcf/package.nix
+new file mode 100644
+index 000000000000..e8948a82715d
+--- /dev/null
++++ b/pkgs/by-name/zc/zcf/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nodejs,
++  pnpm,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zcf";
++  version = "3.4.2";
++
++  src = fetchFromGitHub {
++    owner = "UfoMiao";
++    repo = "zcf";
++    rev = "9093db33ed363f6f74c7418cf5907ff721278bc3";
++    hash = "sha256-wOiMPkf9FRGZvp8qBh4SVSvQANA0Ome+0t9KNxjfkDM=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    pnpm.configHook
++  ];
++
++  pnpmDeps = pnpm.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    fetcherVersion = 2;
++    hash = "sha256-Zxyi4QcXT63++AXdmWfRO897ErbemZVDPCK3L9COuzk=";
++  };
++
++  # Build phase - use unbuild to compile TypeScript
++  buildPhase = ''
++    runHook preBuild
++    pnpm build
++    runHook postBuild
++  '';
++
++  # Install phase
++  installPhase = ''
++    runHook preInstall
++
++    # Create the standard Node.js package structure
++    mkdir -p $out/lib/node_modules/zcf
++    mkdir -p $out/bin
++
++    # Copy all necessary files
++    cp -r dist bin templates package.json $out/lib/node_modules/zcf/
++
++    # Copy node_modules but exclude broken symlinks
++    cp -r node_modules $out/lib/node_modules/zcf/
++
++    # Remove broken symlink to docs directory
++    rm -f $out/lib/node_modules/zcf/node_modules/.pnpm/node_modules/@zcf/docs
++
++    # Create symlink for the binary
++    ln -s $out/lib/node_modules/zcf/bin/zcf.mjs $out/bin/zcf
++
++    runHook postInstall
++  '';
++
++  # Fix up shebangs and permissions
++  postFixup = ''
++    chmod +x $out/lib/node_modules/zcf/bin/zcf.mjs $out/bin/zcf
++    patchShebangs $out/lib/node_modules/zcf/bin/zcf.mjs $out/bin/zcf
++  '';
++
++  # Meta information
++  meta = {
++    description = "Zero-Config Code Flow - One-click configuration tool for Code Cli";
++    homepage = "https://github.com/UfoMiao/zcf";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ luochen1990 ];
++    mainProgram = "zcf";
++    platforms = lib.platforms.all;
++  };
++})
