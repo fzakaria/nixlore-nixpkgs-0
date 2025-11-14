@@ -1,64 +1,88 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.samsungtvws: replace async-timeout with asyncio.timeout
-Date: Fri, 14 Nov 2025 15:13:42 +0000
-Message-ID: <461606.patch.b81fc778edee@nixpkgs.nixlore.dev>
-In-Reply-To: <461606@nixpkgs.nixlore.dev>
-References: <461606@nixpkgs.nixlore.dev>
+Subject: Build failure: evolution-ews
+Date: Fri, 14 Nov 2025 15:15:34 +0000
+Message-ID: <461607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461606/commits/b81fc778edee4023c60e1e70a2ecb5f5f003fac4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461607
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/samsungtvws/default.nix    | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/samsungtvws/default.nix b/pkgs/development/python-modules/samsungtvws/default.nix
-index 5fa6bff8ccd7..777e3afc0bc7 100644
---- a/pkgs/development/python-modules/samsungtvws/default.nix
-+++ b/pkgs/development/python-modules/samsungtvws/default.nix
-@@ -2,7 +2,10 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  isPy27,
-+  fetchpatch,
-+
-+  # build system
-+  setuptools,
+- Unstable (25.11)
+
+### Steps to reproduce
+
+`nix build 'nixpkgs#evolution-ews'`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/313146151
+
+### Relevant log output
+
+```console
+[ 45%] Building C object src/EWS/common/CMakeFiles/evolution-ews.dir/e-ews-query-to-restriction.c.o
+/build/evolution-ews-3.56.2/src/EWS/common/e-ews-query-to-restriction.c: In function 'message_func_relative_months':
+/build/evolution-ews-3.56.2/src/EWS/common/e-ews-query-to-restriction.c:856:35: error: implicit declaration of function 'camel_folder_search_util_add_months'; did you mean 'camel_search_util_add_months'? [-Wimplicit-function-declaration]
+  856 |                 r->value.number = camel_folder_search_util_add_months (time (NULL), argv[0]->value.number);
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                   camel_search_util_add_months
+/build/evolution-ews-3.56.2/src/EWS/common/e-ews-query-to-restriction.c:856:35: warning: nested extern declaration of 'camel_folder_search_util_add_months' [-Wnested-externs]
+make[2]: *** [src/EWS/common/CMakeFiles/evolution-ews.dir/build.make:255: src/EWS/common/CMakeFiles/evolution-ews.dir/e-ews-query-to-restriction.c.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:1111: src/EWS/common/CMakeFiles/evolution-ews.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 46%] Building C object src/Microsoft365/calendar/CMakeFiles/ecalbackendmicrosoft365.dir/e-cal-backend-m365-factory.c.o
+[ 46%] Building C object src/Microsoft365/calendar/CMakeFiles/ecalbackendmicrosoft365.dir/e-cal-backend-m365-recur-blob.c.o
+[ 47%] Building C object src/Microsoft365/calendar/CMakeFiles/ecalbackendmicrosoft365.dir/e-cal-backend-m365-utils.c.o
+[ 47%] Linking C shared module libecalbackendmicrosoft365.so
+[ 47%] Built target ecalbackendmicrosoft365
+make: *** [Makefile:136: all] Error 2
+```
+
+### Additional context
+
+https://github.com/NixOS/nixpkgs/pull/458325
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.7, NixOS, 25.11 (Xantusia), 25.11.20251112.c5ae371`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/c9asdiqw1rf5qwdjz26f57hp68ppb8fc-source`
+
+
+### Notify maintainers
+
+@dasj19 @jtojnar 
  
-   # propagates:
-   requests,
-@@ -25,8 +28,7 @@
- buildPythonPackage rec {
-   pname = "samsungtvws";
-   version = "2.7.2";
--  format = "setuptools";
--  disabled = isPy27;
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "xchwarze";
-@@ -35,7 +37,18 @@ buildPythonPackage rec {
-     hash = "sha256-CU59Kg8kSEE71x6wifCKCaVFdaMftodtkrAOpD+qvWY=";
-   };
- 
--  propagatedBuildInputs = [
-+  patches = [
-+    # https://github.com/xchwarze/samsung-tv-ws-api/pull/159
-+    (fetchpatch {
-+      name = "replace-async-timeout-with-asyncio.timeout.patch";
-+      url = "https://github.com/xchwarze/samsung-tv-ws-api/commit/c5b363aababe0e859cf3aa521a658c83c567f876.patch";
-+      hash = "sha256-gEtcqmxy2Til0KYLGwCxRThx9fndqdMbYam5WbzDKOo=";
-+    })
-+  ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     requests
-     websocket-client
-   ];
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461607
