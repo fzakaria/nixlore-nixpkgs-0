@@ -1,17 +1,34 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove exec bit from files that don't need it
-Date: Fri, 14 Nov 2025 12:12:10 +0000
-Message-ID: <461314.r3464654338@nixpkgs.nixlore.dev>
-In-Reply-To: <461314@nixpkgs.nixlore.dev>
-References: <461314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boringssl: 0.20251002.0 -> 0.20251110.0
+Date: Fri, 14 Nov 2025 12:13:29 +0000
+Message-ID: <461515.c3532457682@nixpkgs.nixlore.dev>
+In-Reply-To: <461515@nixpkgs.nixlore.dev>
+References: <461515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461314#pullrequestreview-3464654338
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461515#issuecomment-3532457682
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: koibtw <koibtw@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461515`
+Commit: `a3da154c71f5805643a0f3514c78123be5ac5e53`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- mautrix-signal
+
+  :white_check_mark: 4 packages built:
+
+- boringssl
+- boringssl.bin
+- boringssl.dev
+- libsignal-ffi
