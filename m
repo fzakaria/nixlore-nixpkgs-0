@@ -1,12 +1,12 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] elmPackages.elm-verify-examples: migrate from internal node-packages.nix set
-Date: Fri, 14 Nov 2025 23:10:00 +0000
-Message-ID: <461751.patch.2767324cf8bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] elmPackages.elm-xref: migrate from internal node-packages.nix set
+Date: Fri, 14 Nov 2025 23:10:01 +0000
+Message-ID: <461751.patch.3b3da8abf115@nixpkgs.nixlore.dev>
 In-Reply-To: <461751@nixpkgs.nixlore.dev>
 References: <461751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461751/commits/2767324cf8bbdcaf5f7b9a800caf73a398b248f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461751/commits/3b3da8abf115cfa3b478bd31e4e1895cf3d48a75
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/development/compilers/elm/default.nix    |   2 +
- .../packages/elm-verify-examples/default.nix  |  50 ++++++
- .../packages/elm-verify-examples/elm-srcs.nix |  62 +++++++
- .../packages/elm-verify-examples/registry.dat | Bin 0 -> 298 bytes
- .../packages/elm-verify-examples/update.sh    |  17 ++
- .../compilers/elm/packages/node/default.nix   |  12 --
+ .../elm/packages/elm-xref/default.nix         |  48 ++++++++++
+ .../elm/packages/elm-xref/elm-srcs.nix        |  57 ++++++++++++
+ .../elm/packages/elm-xref/registry.dat        | Bin 0 -> 329 bytes
+ .../compilers/elm/packages/elm-xref/update.sh |  17 ++++
+ .../compilers/elm/packages/node/default.nix   |   1 -
  .../elm/packages/node/node-packages.json      |   1 -
- .../elm/packages/node/node-packages.nix       | 170 ------------------
- 8 files changed, 131 insertions(+), 183 deletions(-)
- create mode 100644 pkgs/development/compilers/elm/packages/elm-verify-examples/default.nix
- create mode 100644 pkgs/development/compilers/elm/packages/elm-verify-examples/elm-srcs.nix
- create mode 100644 pkgs/development/compilers/elm/packages/elm-verify-examples/registry.dat
- create mode 100755 pkgs/development/compilers/elm/packages/elm-verify-examples/update.sh
+ .../elm/packages/node/node-packages.nix       |  84 ------------------
+ 8 files changed, 124 insertions(+), 86 deletions(-)
+ create mode 100644 pkgs/development/compilers/elm/packages/elm-xref/default.nix
+ create mode 100644 pkgs/development/compilers/elm/packages/elm-xref/elm-srcs.nix
+ create mode 100644 pkgs/development/compilers/elm/packages/elm-xref/registry.dat
+ create mode 100755 pkgs/development/compilers/elm/packages/elm-xref/update.sh
 
 diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index 9517b3ebe947..696a00d1e825 100644
+index 696a00d1e825..74f9de42f788 100644
 --- a/pkgs/development/compilers/elm/default.nix
 +++ b/pkgs/development/compilers/elm/default.nix
-@@ -75,6 +75,8 @@ lib.makeScope pkgs.newScope (
+@@ -77,6 +77,8 @@ lib.makeScope pkgs.newScope (
  
-       elm-upgrade = callPackage ./packages/elm-upgrade { };
+       elm-verify-examples = callPackage ./packages/elm-verify-examples { };
  
-+      elm-verify-examples = callPackage ./packages/elm-verify-examples { };
++      elm-xref = callPackage ./packages/elm-xref { };
 +
        lamdera = callPackage ./packages/lamdera { };
      }
    )
-diff --git a/pkgs/development/compilers/elm/packages/elm-verify-examples/default.nix b/pkgs/development/compilers/elm/packages/elm-verify-examples/default.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-xref/default.nix b/pkgs/development/compilers/elm/packages/elm-xref/default.nix
 new file mode 100644
-index 000000000000..887eec701cc7
+index 000000000000..616bbca334a2
 --- /dev/null
-+++ b/pkgs/development/compilers/elm/packages/elm-verify-examples/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/compilers/elm/packages/elm-xref/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildNpmPackage,
@@ -54,17 +54,17 @@ index 000000000000..887eec701cc7
 +}:
 +
 +buildNpmPackage (finalAttrs: {
-+  pname = "elm-verify-examples";
-+  version = "6.0.3";
++  pname = "elm-xref";
++  version = "4.1.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "stoeffel";
-+    repo = "elm-verify-examples";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HUmIrwmJyGvkCRHRiA069Aj25WBIGtJ7DJxwwF6OvWU=";
++    owner = "zwilias";
++    repo = "elm-xref";
++    tag = finalAttrs.version;
++    hash = "sha256-J58NTSMo2uxpWFnPX+AGHVAqQOiRfgBxYzis/PZp1MA=";
 +  };
 +
-+  npmDepsHash = "sha256-frNCo97GOwiClzQwRXHpqqjimJrmipsBebAshJqGZco=";
++  npmDepsHash = "sha256-LZynUf2M+g31mia41jw7vmGNugUUUAX/TehDxQ7j+YY=";
 +
 +  nativeBuildInputs = [
 +    elmPackages.elm
@@ -72,56 +72,39 @@ index 000000000000..887eec701cc7
 +
 +  npmFlags = [ "--ignore-scripts" ];
 +
-+  buildPhase = ''
-+    runHook preBuild
-+    make build
-+    runHook postBuild
-+  '';
++  npmBuildScript = "elm";
 +
-+  postConfigure = (
-+    elmPackages.fetchElmDeps {
++  postConfigure =
++    (elmPackages.fetchElmDeps {
 +      elmPackages = import ./elm-srcs.nix;
 +      elmVersion = elmPackages.elm.version;
 +      registryDat = ./registry.dat;
-+    }
-+  );
++    })
++    + ''
++      ln -sf ${lib.getExe elmPackages.elm} node_modules/.bin/elm
++    '';
 +
 +  passthru.updateScript = ./update.sh;
 +
 +  meta = {
-+    description = "Verify examples in your docs";
-+    homepage = "https://github.com/stoeffel/elm-verify-examples";
++    description = "Cross referencing tool for Elm";
++    homepage = "https://github.com/zwilias/elm-xref";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
-+    mainProgram = "elm-verify-examples";
++    mainProgram = "elm-xref";
 +  };
 +})
-diff --git a/pkgs/development/compilers/elm/packages/elm-verify-examples/elm-srcs.nix b/pkgs/development/compilers/elm/packages/elm-verify-examples/elm-srcs.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-xref/elm-srcs.nix b/pkgs/development/compilers/elm/packages/elm-xref/elm-srcs.nix
 new file mode 100644
-index 000000000000..127f9edad352
+index 000000000000..7f9715b33ae2
 --- /dev/null
-+++ b/pkgs/development/compilers/elm/packages/elm-verify-examples/elm-srcs.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/compilers/elm/packages/elm-xref/elm-srcs.nix
+@@ -0,0 +1,57 @@
 +{
 +
-+  "elm-community/list-extra" = {
-+    sha256 = "02grd0p5hc2gvdy4n723d1s28pm1grn95jrzic6jcgb26qh16vcc";
-+    version = "8.7.0";
-+  };
-+
-+  "elm/browser" = {
-+    sha256 = "0nagb9ajacxbbg985r4k9h0jadqpp0gp84nm94kcgbr5sf8i9x13";
-+    version = "1.0.2";
-+  };
-+
 +  "elm/core" = {
-+    sha256 = "19w0iisdd66ywjayyga4kv2p1v9rxzqjaxhckp8ni6n8i0fb2dvf";
-+    version = "1.0.5";
-+  };
-+
-+  "elm/html" = {
-+    sha256 = "1n3gpzmpqqdsldys4ipgyl1zacn0kbpc3g4v3hdpiyfjlgh8bf3k";
-+    version = "1.0.0";
++    sha256 = "1hf4sw78zav7czzgjnc4rn6r7ipj76ya7zbwnjgz7wbs5ijiacmc";
++    version = "1.0.3";
 +  };
 +
 +  "elm/json" = {
@@ -129,9 +112,24 @@ index 000000000000..127f9edad352
 +    version = "1.1.3";
 +  };
 +
-+  "elm/regex" = {
-+    sha256 = "0lijsp50w7n1n57mjg6clpn9phly8vvs07h0qh2rqcs0f1jqvsa2";
-+    version = "1.0.0";
++  "elm/parser" = {
++    sha256 = "0a3cxrvbm7mwg9ykynhp7vjid58zsw03r63qxipxp3z09qks7512";
++    version = "1.1.0";
++  };
++
++  "stil4m/elm-syntax" = {
++    sha256 = "182fz12a115j3wz3fkc209mq8rbbqmvl237pmrvygmvbxwv4ix37";
++    version = "7.1.1";
++  };
++
++  "elm-community/json-extra" = {
++    sha256 = "0hwlhdlvd5xi866m9bpnabcg2qrgcvfj34p1x1mhx85ymr3gv9mv";
++    version = "4.2.0";
++  };
++
++  "elm-community/list-extra" = {
++    sha256 = "06ddwrc0ai0pn5mw99a1d9xnihkliyvq0qvzn32z1l88msflrib7";
++    version = "8.2.2";
 +  };
 +
 +  "elm/time" = {
@@ -144,44 +142,39 @@ index 000000000000..127f9edad352
 +    version = "1.0.0";
 +  };
 +
-+  "elm/virtual-dom" = {
-+    sha256 = "1yvb8px2z62xd578ag2q0r5hd1vkz9y7dfkx05355iiy1d7jwq4v";
-+    version = "1.0.3";
-+  };
-+
-+  "elm-explorations/test" = {
-+    sha256 = "0q3bplgdd2q0zkfcbfjr44mm7ip98ijqarzzsq0kg4hvysdhhzgs";
-+    version = "2.1.2";
-+  };
-+
-+  "elm/bytes" = {
-+    sha256 = "02ywbf52akvxclpxwj9n04jydajcbsbcbsnjs53yjc5lwck3abwj";
-+    version = "1.0.8";
-+  };
-+
-+  "elm/random" = {
-+    sha256 = "138n2455wdjwa657w6sjq18wx2r0k60ibpc4frhbqr50sncxrfdl";
++  "rtfeldman/elm-hex" = {
++    sha256 = "1y0aa16asvwdqmgbskh5iba6psp43lkcjjw9mgzj3gsrg33lp00d";
 +    version = "1.0.0";
 +  };
++
++  "rtfeldman/elm-iso8601-date-strings" = {
++    sha256 = "1fa5sslklldy0dq8bm0zdkb9ni50yxhb09xb6lgk00x55bmza9ik";
++    version = "1.1.3";
++  };
++
++  "stil4m/structured-writer" = {
++    sha256 = "0xr95m8k42vwyff91vfd4q59fhnmhywyj20nzxqhl7blk82hnwj0";
++    version = "1.0.2";
++  };
 +}
-diff --git a/pkgs/development/compilers/elm/packages/elm-verify-examples/registry.dat b/pkgs/development/compilers/elm/packages/elm-verify-examples/registry.dat
+diff --git a/pkgs/development/compilers/elm/packages/elm-xref/registry.dat b/pkgs/development/compilers/elm/packages/elm-xref/registry.dat
 new file mode 100644
-index 0000000000000000000000000000000000000000..988d12ad1f189a4fcc19405b80cc98ba16be8f2d
+index 0000000000000000000000000000000000000000..df677556c8c715b40f5edbbe5f576c4c002e3898
 GIT binary patch
-literal 298
-zcmZR803Ha%z{8xHlgpk|lwV$)TExh}1Qlig39}|umZTOlGH@UZvLxphr7|+GqKIXb
-z<mNEKL>R!DS+a`r^B5VKVWJ=d*@_bLQu1@rRI(POrl(e*39^)A=BA>FF_#vh+rnLz
-zSyWP*n4=3e7H%1DYEG_ha(-@ZX<lYYC09;nafxnfMM+U22RqC?3<4lEsTBn|`9+B(
-SnfZCeEG4PMB}|O)AOHZJT{S!a
+literal 329
+zcmZR80B#7yz|EYRlgpBvUzEzozzh{*0E=Z6=jSmpqKL5-Bo-B?7BMoy6hc&%Wag$K
+zgur6VrA0YNLcFOtxw^^uxw)lznI)B6Aft6tD@uwIS(xBPp{dEqEG~hl;b4L*;w&mj
+zOU+5iP0V8lnV6AUfn*6nQUWBIS)6ZSW?-nBl30?eTU=6<nU`LS<R7-;lFS^FTrQB(
+m;>x^|#0qwVzo3$W#U(|h$t9&lsVTbUMVTe3MT`t^w*Uarhed7x
 
 literal 0
 HcmV?d00001
 
-diff --git a/pkgs/development/compilers/elm/packages/elm-verify-examples/update.sh b/pkgs/development/compilers/elm/packages/elm-verify-examples/update.sh
+diff --git a/pkgs/development/compilers/elm/packages/elm-xref/update.sh b/pkgs/development/compilers/elm/packages/elm-xref/update.sh
 new file mode 100755
 index 000000000000..2bc827f3c5ca
 --- /dev/null
-+++ b/pkgs/development/compilers/elm/packages/elm-verify-examples/update.sh
++++ b/pkgs/development/compilers/elm/packages/elm-xref/update.sh
 @@ -0,0 +1,17 @@
 +#!/usr/bin/env nix-shell
 +#! nix-shell -i bash -p nix-update elm2nix nixfmt
@@ -201,258 +194,140 @@ index 000000000000..2bc827f3c5ca
 +elm2nix snapshot
 +cp registry.dat "$PACKAGE_DIR/registry.dat"
 diff --git a/pkgs/development/compilers/elm/packages/node/default.nix b/pkgs/development/compilers/elm/packages/node/default.nix
-index 92f40d36ee10..c3cff6a18b46 100644
+index c3cff6a18b46..af2abc9f533a 100644
 --- a/pkgs/development/compilers/elm/packages/node/default.nix
 +++ b/pkgs/development/compilers/elm/packages/node/default.nix
-@@ -21,18 +21,6 @@ with elmLib;
+@@ -17,7 +17,6 @@ with self;
+ with elmLib;
+ {
+   inherit (nodePkgs)
+-    elm-xref
      elm-git-install
      ;
  
--  elm-verify-examples = nodePkgs.elm-verify-examples // {
--    meta =
--      with lib;
--      nodePkgs.elm-verify-examples.meta
--      // {
--        description = "Verify examples in your docs";
--        homepage = "https://github.com/stoeffel/elm-verify-examples";
--        license = licenses.bsd3;
--        maintainers = [ maintainers.turbomack ];
--      };
--  };
--
-   create-elm-app = patchNpmElm nodePkgs.create-elm-app // {
-     meta =
-       with lib;
 diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.json b/pkgs/development/compilers/elm/packages/node/node-packages.json
-index 834d16602e2b..377909773f35 100644
+index 377909773f35..c9dec5c2b82e 100644
 --- a/pkgs/development/compilers/elm/packages/node/node-packages.json
 +++ b/pkgs/development/compilers/elm/packages/node/node-packages.json
 @@ -1,5 +1,4 @@
  [
--  "elm-verify-examples",
-   "elm-xref",
+-  "elm-xref",
    "create-elm-app",
    "elm-optimize-level-2",
+   "elm-pages",
 diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.nix b/pkgs/development/compilers/elm/packages/node/node-packages.nix
-index ff2806560fd0..99f6ea1b3f74 100644
+index 99f6ea1b3f74..5cdcfeeacef7 100644
 --- a/pkgs/development/compilers/elm/packages/node/node-packages.nix
 +++ b/pkgs/development/compilers/elm/packages/node/node-packages.nix
-@@ -2829,15 +2829,6 @@ let
-         sha512 = "PYeGSEmmHM6zvoef2w8TPzlrnNpXIjTipYK780YswmIP9vjxmd6Y2a3CB2Ks6/AU8NHjZugXvo8w3oWM2qnwXA==";
+@@ -3045,15 +3045,6 @@ let
+         sha512 = "W9pAhw0ja1Edb5GVdIF1mjZw/ASI0AlShXM83UUGe2DVr5TdAPEA1OA8m/g8zWp9x6On7gqufY+FatDbC3MDQg==";
        };
      };
--    "cliui-8.0.1" = {
--      name = "cliui";
--      packageName = "cliui";
--      version = "8.0.1";
+-    "compare-versions-3.6.0" = {
+-      name = "compare-versions";
+-      packageName = "compare-versions";
+-      version = "3.6.0";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz";
--        sha512 = "BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==";
+-        url = "https://registry.npmjs.org/compare-versions/-/compare-versions-3.6.0.tgz";
+-        sha512 = "W6Af2Iw1z4CB7q4uU4hv646dW9GQuBM+YpC0UvUCWSD8w90SJjp+ujJuXaEMtAXBtSqGfMPuFOVn4/+FlaqfBA==";
 -      };
 -    };
-     "coa-2.0.2" = {
-       name = "coa";
-       packageName = "coa";
-@@ -9966,15 +9957,6 @@ let
-         sha512 = "uWjbaKIK3T1OSVptzX7Nl6PvQ3qAGtKEtVRjRuazjfL3Bx5eI409VZSqgND+4UNnmzLVdPj9FqFJNPqBZFve4w==";
+     "component-emitter-1.3.1" = {
+       name = "component-emitter";
+       packageName = "component-emitter";
+@@ -6951,15 +6942,6 @@ let
+         sha512 = "dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==";
        };
      };
--    "rimraf-5.0.10" = {
--      name = "rimraf";
--      packageName = "rimraf";
--      version = "5.0.10";
+-    "klaw-2.1.1" = {
+-      name = "klaw";
+-      packageName = "klaw";
+-      version = "2.1.1";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/rimraf/-/rimraf-5.0.10.tgz";
--        sha512 = "l0OE8wL34P4nJH/H2ffoaniAokM2qSmrtXHmlpvYr5AVVX8msAyW0l8NVJFDxlSK4u3Uh/f41cQheDVdnYijwQ==";
+-        url = "https://registry.npmjs.org/klaw/-/klaw-2.1.1.tgz";
+-        sha512 = "kuInGWCNc98b1ghOqBJfqPOvAKn9HHgm+SdluR5VNfdA7rs7uNsuXGy7CCqsP6pFKPpUoCH4s9o00GEj9xONHg==";
 -      };
 -    };
-     "ripemd160-2.0.2" = {
-       name = "ripemd160";
-       packageName = "ripemd160";
-@@ -12423,15 +12405,6 @@ let
-         sha512 = "QC1/iN/2/RPVJ5jYK8BGttj5z83LmSKmvbvrXPNCLZSEb32KKVDJDl/MOt2N01qU2H/FkzEa9PKto1BqDjtd7Q==";
+     "kleur-4.1.5" = {
+       name = "kleur";
+       packageName = "kleur";
+@@ -10218,24 +10200,6 @@ let
+         sha512 = "RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==";
        };
      };
--    "wrap-ansi-7.0.0" = {
--      name = "wrap-ansi";
--      packageName = "wrap-ansi";
--      version = "7.0.0";
+-    "semver-regex-3.1.4" = {
+-      name = "semver-regex";
+-      packageName = "semver-regex";
+-      version = "3.1.4";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz";
--        sha512 = "YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==";
+-        url = "https://registry.npmjs.org/semver-regex/-/semver-regex-3.1.4.tgz";
+-        sha512 = "6IiqeZNgq01qGf0TId0t3NvKzSvUsjcpdEO3AQNeIjR6A2+ckTnQlDpl4qu1bjRv0RzN3FP9hzFmws3lKqRWkA==";
 -      };
 -    };
-     "wrap-ansi-8.1.0" = {
-       name = "wrap-ansi";
-       packageName = "wrap-ansi";
-@@ -12522,15 +12495,6 @@ let
-         sha512 = "JKhqTOwSrqNA1NY5lSztJ1GrBiUodLMmIZuLiDaMRJ+itFd+ABVE8XBjOvIWL+rSqNDC74LCSFmlb/U4UZ4hJQ==";
-       };
-     };
--    "y18n-5.0.8" = {
--      name = "y18n";
--      packageName = "y18n";
--      version = "5.0.8";
+-    "semver-sort-1.0.0" = {
+-      name = "semver-sort";
+-      packageName = "semver-sort";
+-      version = "1.0.0";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz";
--        sha512 = "0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==";
+-        url = "https://registry.npmjs.org/semver-sort/-/semver-sort-1.0.0.tgz";
+-        sha512 = "JicVlQKz/C//4BiPmbHEDou6HihXxo5xqB/8Hm9FaLJ6HHkRRvYgCECq4u/z0XF8kyJQ/KAZt++A/kYz/oOSSg==";
 -      };
 -    };
-     "yallist-2.1.2" = {
-       name = "yallist";
-       packageName = "yallist";
-@@ -12594,15 +12558,6 @@ let
-         sha512 = "AX3Zw5iPruN5ie6xGRIDgqkT+ZhnRlZMLMHAs8tg7nRruy2Nb+i5o9bwghAogtM08q1dpr2LVoS8KSTMYpWXUw==";
-       };
-     };
--    "yargs-17.7.2" = {
--      name = "yargs";
--      packageName = "yargs";
--      version = "17.7.2";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/yargs/-/yargs-17.7.2.tgz";
--        sha512 = "7dSzzRQ++CKnNI/krKnYRV7JKKPUXMEh61soaHKg9mrWEhzFWhFnxPxGl+69cD1Ou63C13NUPCnmIcrvqCuM6w==";
--      };
--    };
-     "yargs-6.6.0" = {
-       name = "yargs";
-       packageName = "yargs";
-@@ -12621,15 +12576,6 @@ let
-         sha512 = "3lbsNRf/j+A4QuSZfDRA7HRSfWrzO0YjqTJd5kjAq37Zep1CEgaYmrH9Q3GwPiB9cHyd1Y1UwggGhJGoxipbzg==";
-       };
-     };
--    "yargs-parser-21.1.1" = {
--      name = "yargs-parser";
--      packageName = "yargs-parser";
--      version = "21.1.1";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz";
--        sha512 = "tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw==";
--      };
--    };
-     "yargs-parser-4.2.1" = {
-       name = "yargs-parser";
-       packageName = "yargs-parser";
-@@ -12642,122 +12588,6 @@ let
+     "send-0.19.0" = {
+       name = "send";
+       packageName = "send";
+@@ -12588,54 +12552,6 @@ let
    };
  in
  {
--  elm-verify-examples = nodeEnv.buildNodePackage {
--    name = "elm-verify-examples";
--    packageName = "elm-verify-examples";
--    version = "6.0.3";
+-  elm-xref = nodeEnv.buildNodePackage {
+-    name = "elm-xref";
+-    packageName = "elm-xref";
+-    version = "4.1.1";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/elm-verify-examples/-/elm-verify-examples-6.0.3.tgz";
--      sha512 = "VgZpUwYik+d7u9ZDLhbTEMN/MIE7qJ9OQRtreGmwE9ehr+JSJvnKcpZwGILIHjiNWjZqarx4d6vA2OtLZm48AA==";
+-      url = "https://registry.npmjs.org/elm-xref/-/elm-xref-4.1.1.tgz";
+-      sha512 = "1Cl3pZ8Z8Nd0VIu6277C4l4IMjDJEZuX1jkGZX/YZGdCQvGd1v0pB20NKi+U8YbfyjzaereAHah2eL3eXamn6w==";
 -    };
 -    dependencies = [
--      sources."@isaacs/cliui-8.0.2"
--      sources."ansi-regex-5.0.1"
--      sources."ansi-styles-4.3.0"
--      sources."balanced-match-1.0.2"
--      sources."brace-expansion-2.0.2"
--      sources."chalk-4.1.2"
--      (
--        sources."cliui-8.0.1"
--        // {
--          dependencies = [
--            sources."emoji-regex-8.0.0"
--            sources."string-width-4.2.3"
--            sources."strip-ansi-6.0.1"
--            sources."wrap-ansi-7.0.0"
--          ];
--        }
--      )
--      sources."color-convert-2.0.1"
--      sources."color-name-1.1.4"
--      sources."cross-spawn-7.0.6"
--      sources."eastasianwidth-0.2.0"
--      sources."emoji-regex-9.2.2"
--      sources."escalade-3.2.0"
--      sources."foreground-child-3.3.1"
--      sources."fs-extra-11.3.0"
--      sources."get-caller-file-2.0.5"
--      sources."glob-10.4.5"
+-      sources."bluebird-3.7.2"
+-      sources."compare-versions-3.6.0"
+-      sources."core-util-is-1.0.3"
+-      sources."fs-extra-6.0.1"
 -      sources."graceful-fs-4.2.11"
--      sources."has-flag-4.0.0"
--      sources."is-fullwidth-code-point-3.0.0"
--      sources."isexe-2.0.0"
--      sources."jackspeak-3.4.3"
--      sources."jsonfile-6.1.0"
--      sources."lru-cache-10.4.3"
--      sources."minimatch-9.0.5"
--      sources."minipass-7.1.2"
--      sources."mkdirp-3.0.1"
--      sources."package-json-from-dist-1.0.1"
--      sources."path-key-3.1.1"
--      sources."path-scurry-1.11.1"
--      sources."require-directory-2.1.1"
--      sources."rimraf-5.0.10"
--      sources."shebang-command-2.0.0"
--      sources."shebang-regex-3.0.0"
--      sources."signal-exit-4.1.0"
--      sources."string-width-5.1.2"
+-      sources."inherits-2.0.4"
+-      sources."isarray-1.0.0"
+-      sources."jsonfile-4.0.0"
+-      sources."klaw-2.1.1"
+-      sources."minimist-1.2.8"
+-      sources."process-nextick-args-2.0.1"
+-      sources."readable-stream-2.3.8"
+-      sources."safe-buffer-5.1.2"
+-      sources."semver-6.3.1"
+-      sources."semver-regex-3.1.4"
 -      (
--        sources."string-width-cjs-4.2.3"
+-        sources."semver-sort-1.0.0"
 -        // {
 -          dependencies = [
--            sources."emoji-regex-8.0.0"
--            sources."strip-ansi-6.0.1"
+-            sources."semver-5.7.2"
 -          ];
 -        }
 -      )
--      (
--        sources."strip-ansi-7.1.0"
--        // {
--          dependencies = [
--            sources."ansi-regex-6.1.0"
--          ];
--        }
--      )
--      sources."strip-ansi-cjs-6.0.1"
--      sources."supports-color-7.2.0"
--      sources."universalify-2.0.1"
--      sources."which-2.0.2"
--      (
--        sources."wrap-ansi-8.1.0"
--        // {
--          dependencies = [
--            sources."ansi-styles-6.2.1"
--          ];
--        }
--      )
--      (
--        sources."wrap-ansi-cjs-7.0.0"
--        // {
--          dependencies = [
--            sources."emoji-regex-8.0.0"
--            sources."string-width-4.2.3"
--            sources."strip-ansi-6.0.1"
--          ];
--        }
--      )
--      sources."y18n-5.0.8"
--      (
--        sources."yargs-17.7.2"
--        // {
--          dependencies = [
--            sources."emoji-regex-8.0.0"
--            sources."string-width-4.2.3"
--            sources."strip-ansi-6.0.1"
--          ];
--        }
--      )
--      sources."yargs-parser-21.1.1"
+-      sources."string_decoder-1.1.1"
+-      sources."through2-2.0.5"
+-      sources."universalify-0.1.2"
+-      sources."util-deprecate-1.0.2"
+-      sources."xtend-4.0.2"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "Verify examples in Elm doc-comments";
+-      description = "Cross referencing tool for Elm - find usages and unused code";
+-      homepage = "https://github.com/zwilias/elm-xref#readme";
 -      license = "BSD-3-Clause";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   elm-xref = nodeEnv.buildNodePackage {
-     name = "elm-xref";
-     packageName = "elm-xref";
+   create-elm-app = nodeEnv.buildNodePackage {
+     name = "create-elm-app";
+     packageName = "create-elm-app";
