@@ -1,27 +1,50 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ipa: fix proper hostname handling
-Date: Fri, 14 Nov 2025 18:10:20 +0000
-Message-ID: <461646.rc2528461041@nixpkgs.nixlore.dev>
-In-Reply-To: <461646.rc2528456084@nixpkgs.nixlore.dev>
-References: <461646@nixpkgs.nixlore.dev> <461646.rc2528456084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] music-assistant: fix `pytestCheckPhase` by pinning to `ffmpeg_7`, 2.6.2 -> 2.6.3
+Date: Fri, 14 Nov 2025 18:10:22 +0000
+Message-ID: <461660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461646#discussion_r2528461041
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461660
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
-> @@ -279,13 +282,13 @@ in
-> [...]
->        };
->      };
->  
-> -    networking.timeServers = singleton cfg.server;
-> +    networking.timeServers = lib.singleton cfg.server;
->  
-> -    security.pki.certificateFiles = singleton cfg.certificate;
-> +    security.pki.certificateFiles = lib.singleton cfg.certificate;
+Please refer to the commit messages for details.
 
-Same as above, I did not change the implementation. If this is a problem, please handle this outside this PR. For me, this is just the lets encrypt ca.
+Note that for the YTMusic provider to actually start working again, #460892 (or similar) must get merged.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461660
+base-commit: 6e59cdd334a1df134b7db53571190a1b101712f3
