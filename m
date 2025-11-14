@@ -1,136 +1,50 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "pjjonas" <pjjonas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fava-portfolio-returns: init at 2.3.0
-Date: Fri, 14 Nov 2025 22:27:44 +0000
-Message-ID: <461734.patch.7e2a5ab7e396@nixpkgs.nixlore.dev>
-In-Reply-To: <461734@nixpkgs.nixlore.dev>
-References: <461734@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-boot: Failed to install bootloader if /boot/loader/random-seed does not exist
+Date: Fri, 14 Nov 2025 22:29:14 +0000
+Message-ID: <461676.c3534914486@nixpkgs.nixlore.dev>
+In-Reply-To: <461676@nixpkgs.nixlore.dev>
+References: <461676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461734/commits/7e2a5ab7e39644e22ac24960c940618cd76d4995
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461676#issuecomment-3534914486
+X-GitHub-Login: pjjonas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fava-portfolio-returns/default.nix        | 97 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 99 insertions(+)
- create mode 100644 pkgs/development/python-modules/fava-portfolio-returns/default.nix
+In my case the file /boot/loader/random-seed exists but I have a similar error message:
+```
+sudo nixos-rebuild switch --flake .
+warning: Git tree '/etc/nixos' is dirty
+building the system configuration...
+warning: Git tree '/etc/nixos' is dirty
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+Assertion 'n <= st.st_size + 1' failed at src/basic/efivars.c:104, function efi_get_variable(). Aborting.
+Traceback (most recent call last):
+  File "/nix/store/91rn4hxsjr7v43gzq70irhvfkkkwsbc7-systemd-boot/bin/systemd-boot", line 452, in <module>
+    main()
+    ~~~~^^
+  File "/nix/store/91rn4hxsjr7v43gzq70irhvfkkkwsbc7-systemd-boot/bin/systemd-boot", line 435, in main
+    install_bootloader(args)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/91rn4hxsjr7v43gzq70irhvfkkkwsbc7-systemd-boot/bin/systemd-boot", line 339, in install_bootloader
+    installed_out = run(
+                    ~~~^
+        [f"{SYSTEMD}/bin/bootctl", f"--esp-path={EFI_SYS_MOUNT_POINT}", "status"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stdout=subprocess.PIPE,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ).stdout
+    ^
+  File "/nix/store/91rn4hxsjr7v43gzq70irhvfkkkwsbc7-systemd-boot/bin/systemd-boot", line 58, in run
+    return subprocess.run(cmd, check=True, text=True, stdout=stdout)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/7gl4khq26h625mpqzkiiqsify3hclar1-python3-3.13.9/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/nix/store/2gcl8s7879s6pa9jyvvf2n3ak0f3wpfk-systemd-258.1/bin/bootctl', '--esp-path=/boot', 'status']' died with <Signals.SIGABRT: 6>.
+Failed to install bootloader
+Command 'systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER --collect --no-ask-password --pipe --quiet --service-type=exec --unit=nixos-rebuild-switch-to-configuration /nix/store/84dbv06gv2lvcq6rr3a322pzrw55ak65-nixos-system-v110-25.11.20251112.c5ae371/bin/switch-to-configuration switch' returned non-zero exit status 1.
 
-diff --git a/pkgs/development/python-modules/fava-portfolio-returns/default.nix b/pkgs/development/python-modules/fava-portfolio-returns/default.nix
-new file mode 100644
-index 000000000000..b539d281c094
---- /dev/null
-+++ b/pkgs/development/python-modules/fava-portfolio-returns/default.nix
-@@ -0,0 +1,97 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  stdenv,
-+  fava,
-+  hatch-vcs,
-+  hatchling,
-+  numpy,
-+  pandas,
-+  protobuf,
-+  pytestCheckHook,
-+  scipy,
-+}:
-+let
-+  pname = "fava-portfolio-returns";
-+  version = "2.3.0";
-+  src = fetchFromGitHub {
-+    owner = "andreasgerstmayr";
-+    repo = "fava-portfolio-returns";
-+    rev = "v${version}";
-+    hash = "sha256-NM+0gcgSztcgzYj0nCe9DOK90lrzE0TOzH30WvTKsUA=";
-+  };
-+
-+  frontend = buildNpmPackage (finalAttrs: {
-+    pname = "${pname}-frontend";
-+    inherit version;
-+
-+    src = "${src}/frontend";
-+
-+    npmDepsHash = "sha256-MDoZC5IAR9puWMLBhLb5HRoagBPyNiyJ+0879ljCNUo=";
-+
-+    postPatch = ''
-+      substituteInPlace package.json \
-+        --replace-fail '"name": "fava-portfolio-returns",' '"name": "fava-portfolio-returns", "version": "${finalAttrs.version}",'
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp ../src/fava_portfolio_returns/FavaPortfolioReturns.js $out/
-+
-+      runHook postInstall
-+    '';
-+  });
-+in
-+buildPythonPackage {
-+  inherit pname version src;
-+  pyproject = true;
-+
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    fava
-+    numpy
-+    pandas
-+    protobuf
-+    scipy
-+  ];
-+
-+  preInstall = ''
-+    cp ${frontend}/FavaPortfolioReturns.js src/fava_portfolio_returns/
-+  '';
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "fava_portfolio_returns" ];
-+
-+  # Stay in the root of the repository, so that relative paths to example files
-+  # loaded by tests stay correct.
-+  # Remove `src` to avoid `PYTHONPATH` issues related to `pytestCheckHook` ([1])
-+  # [1]: https://github.com/NixOS/nixpkgs/issues/255262
-+  preCheck = ''
-+    rm -rf src
-+  '';
-+
-+  pytestFlags = [
-+    "${placeholder "out"}"
-+  ];
-+
-+  passthru = {
-+    inherit frontend;
-+  };
-+
-+  meta = {
-+    description = "Show portfolio returns in Fava";
-+    homepage = "https://github.com/andreasgerstmayr/fava-portfolio-returns";
-+    changelog = "https://github.com/andreasgerstmayr/fava-portfolio-returns/blob/main/CHANGELOG.md";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ ambroisie ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de97391232de..164474e69453 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5328,6 +5328,8 @@ self: super: with self; {
- 
-   fava-investor = callPackage ../development/python-modules/fava-investor { };
- 
-+  fava-portfolio-returns = callPackage ../development/python-modules/fava-portfolio-returns { };
-+
-   favicon = callPackage ../development/python-modules/favicon { };
- 
-   fe25519 = callPackage ../development/python-modules/fe25519 { };
+
+```
