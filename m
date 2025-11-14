@@ -1,51 +1,44 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openorienteering-mapper:_0.9.5_=E2=86=92_0.9.6?=
-Date: Fri, 14 Nov 2025 21:22:44 +0000
-Message-ID: <461708.c3534610760@nixpkgs.nixlore.dev>
-In-Reply-To: <461708@nixpkgs.nixlore.dev>
-References: <461708@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wivrn
+Date: Fri, 14 Nov 2025 21:23:41 +0000
+Message-ID: <461681.c3534613747@nixpkgs.nixlore.dev>
+In-Reply-To: <461681@nixpkgs.nixlore.dev>
+References: <461681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461708#issuecomment-3534610760
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461681#issuecomment-3534613747
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 461708`
-Commit: [`d9d29a59d9c255e44f82c4de3f378a84d1a921f6`](https://github.com/NixOS/nixpkgs/commit/d9d29a59d9c255e44f82c4de3f378a84d1a921f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9d29a59d9c255e44f82c4de3f378a84d1a921f6..pull/461708/head))
-Merge: [`bb6dfd22d4ea83523b8f4c0079a52259dfe09350`](https://github.com/NixOS/nixpkgs/commit/bb6dfd22d4ea83523b8f4c0079a52259dfe09350)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19377760684
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openorienteering-mapper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openorienteering-mapper
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- openorienteering-mapper
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- openorienteering-mapper
+Ah actually, tried it cuda disabled and the same error occurred
+```
+ ⋮
+┃        > [100%] Building CXX object server/CMakeFiles/wivrn-server.dir/audio/audio_pipewire.cpp.o
+┃        > /build/source/server/encoder/ffmpeg/video_encoder_va.cpp: In constructor 'wivrn::video_encoder_va::video_encoder_va(wivrn::wivrn_vk_bundle&, wivrn::encoder_settings&, float, uint8_t)':
+┃        > /build/source/server/encoder/ffmpeg/video_encoder_va.cpp:231:48: error: 'FF_PROFILE_H264_CONSTRAINED_BASELINE' was not declared in this scope; did you mean 'AV_PROFILE_H264_CONSTRAINED_BASELINE'?
+┃        >   231 |                         encoder_ctx->profile = FF_PROFILE_H264_CONSTRAINED_BASELINE;
+┃        >       |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+┃        >       |                                                AV_PROFILE_H264_CONSTRAINED_BASELINE
+┃        > /build/source/server/encoder/ffmpeg/video_encoder_va.cpp:237:75: error: 'FF_PROFILE_HEVC_MAIN_10' was not declared in this scope; did you mean 'AV_PROFILE_HEVC_MAIN_10'?
+┃        >   237 |                         encoder_ctx->profile = settings.bit_depth == 10 ? FF_PROFILE_HEVC_MAIN_10 : FF_PROFILE_HEVC_MAIN;
+┃        >       |                                                                           ^~~~~~~~~~~~~~~~~~~~~~~
+┃        >       |                                                                           AV_PROFILE_HEVC_MAIN_10
+┃        > /build/source/server/encoder/ffmpeg/video_encoder_va.cpp:237:101: error: 'FF_PROFILE_HEVC_MAIN' was not declared in this scope; did you mean 'AV_PROFILE_HEVC_MAIN'?
+┃        >   237 |                         encoder_ctx->profile = settings.bit_depth == 10 ? FF_PROFILE_HEVC_MAIN_10 : FF_PROFILE_HEVC_MAIN;
+┃        >       |                                                                                                     ^~~~~~~~~~~~~~~~~~~~
+┃        >       |                                                                                                     AV_PROFILE_HEVC_MAIN
+┃        > /build/source/server/encoder/ffmpeg/video_encoder_va.cpp:240:48: error: 'FF_PROFILE_AV1_MAIN' was not declared in this scope; did you mean 'AV_PROFILE_AV1_MAIN'?
+┃        >   240 |                         encoder_ctx->profile = FF_PROFILE_AV1_MAIN;
+┃        >       |                                                ^~~~~~~~~~~~~~~~~~~
+┃        >       |                                                AV_PROFILE_AV1_MAIN
+┃        > [100%] Building CXX object server/CMakeFiles/wivrn-server.dir/audio/audio_pulse.cpp.o
+┃        > [100%] Building CXX object server/CMakeFiles/wivrn-server.dir/start_systemd_unit.cpp.o
+┃        > make[2]: *** [server/CMakeFiles/wivrn-server.dir/build.make:555: server/CMakeFiles/wivrn-server.dir/encoder/ffmpeg/video_encoder_va.cpp.o] Error 1
+┃        > make[2]: *** Waiting for unfinished jobs....
+┃        > make[1]: *** [CMakeFiles/Makefile2:1675: server/CMakeFiles/wivrn-server.dir/all] Error 2
+┃        > make: *** [Makefile:136: all] Error 2
+┃        For full logs, run:
+┃          nix log /nix/store/hjvrx4h9k2h15fsj13ylw5gh9h726nd4-wivrn-25.9.drv
+```
