@@ -1,17 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angie: 1.10.2 -> 1.10.3
-Date: Fri, 14 Nov 2025 18:12:41 +0000
-Message-ID: <461565.r3466150341@nixpkgs.nixlore.dev>
-In-Reply-To: <461565@nixpkgs.nixlore.dev>
-References: <461565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mealie: 3.3.2 -> 3.5.0
+Date: Fri, 14 Nov 2025 18:14:21 +0000
+Message-ID: <461641.rc2528472439@nixpkgs.nixlore.dev>
+In-Reply-To: <461641.rc2528284248@nixpkgs.nixlore.dev>
+References: <461641@nixpkgs.nixlore.dev> <461641.rc2528284248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461565#pullrequestreview-3466150341
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461641#discussion_r2528472439
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/me/mealie/mealie-frontend.nix b/pkgs/by-name/me/mealie/mealie-frontend.nix
+> @@ -20,7 +20,7 @@ stdenv.mkDerivation {
+>  
+>    yarnOfflineCache = fetchYarnDeps {
+>      yarnLock = "${src}/frontend/yarn.lock";
+> -    hash = "sha256-vw7OtXRrASOac4J5j6X/U2kxZa9I9thecUUl6XOYz5w=";
+> +    hash = "sha256-qwxsnl9xKzNJEomMB4p8eaiybmlpeUgSUpJtIRhF1Cw=";
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Ah! Just noticed that there was no `passthru` indeed.
