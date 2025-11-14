@@ -1,68 +1,25 @@
-From: "emilylange" <git@emilylange.de>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] music-assistant: 2.6.2 -> 2.6.3
-Date: Fri, 14 Nov 2025 18:10:24 +0000
-Message-ID: <461660.patch.25beb9782f21@nixpkgs.nixlore.dev>
-In-Reply-To: <461660@nixpkgs.nixlore.dev>
-References: <461660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.105.1 -> 1.106.0
+Date: Fri, 14 Nov 2025 18:11:27 +0000
+Message-ID: <461659.r3466145683@nixpkgs.nixlore.dev>
+In-Reply-To: <461659@nixpkgs.nixlore.dev>
+References: <461659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461660/commits/25beb9782f21cec006de79b3c6e448ba80303f20
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461659#pullrequestreview-3466145683
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release is more or less meaningless for us, as it only really added
-deno for yt-dlp used by the YTMusic provider, which we already address
-in our own yt-dlp packaging.
+## Pull Request Overview
 
-https://github.com/music-assistant/server/releases/tag/2.6.3
+This PR updates VSCode from version 1.105.1 to 1.106.0 by running the `update-vscode.sh` script, which automatically updates version numbers, git revisions, and platform-specific hashes.
 
-diff: https://github.com/music-assistant/server/compare/2.6.2...2.6.3
+- Updates VSCode version to 1.106.0
+- Updates all platform-specific binary hashes
+- Updates the git revision and vscode-server hash
+
 ---
- pkgs/by-name/mu/music-assistant/package.nix   | 4 ++--
- pkgs/by-name/mu/music-assistant/providers.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-index 01fdcd891f5c..065f6ee4c0a6 100644
---- a/pkgs/by-name/mu/music-assistant/package.nix
-+++ b/pkgs/by-name/mu/music-assistant/package.nix
-@@ -47,14 +47,14 @@ assert
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "music-assistant";
--  version = "2.6.2";
-+  version = "2.6.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "server";
-     tag = version;
--    hash = "sha256-mNSTXMQDG5LiP3Bv9GGy2AO1bQfpFLH8tSCOB/wAzOU=";
-+    hash = "sha256-vvhynBor5tj5n53Dm3K4ZOkFZ5LM7bFevOCdZjJsbbM=";
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
-index 97344f585851..a80079c45771 100644
---- a/pkgs/by-name/mu/music-assistant/providers.nix
-+++ b/pkgs/by-name/mu/music-assistant/providers.nix
-@@ -1,7 +1,7 @@
- # Do not edit manually, run ./update-providers.py
- 
- {
--  version = "2.6.2";
-+  version = "2.6.3";
-   providers = {
-     airplay = ps: [
-     ];
-@@ -150,6 +150,6 @@
-         duration-parser
-         yt-dlp
-         ytmusicapi
--      ];
-+      ]; # missing deno
-   };
- }
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
