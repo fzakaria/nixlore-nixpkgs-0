@@ -1,90 +1,24 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/onlyoffice: allow specifying a nonce
-Date: Fri, 14 Nov 2025 16:28:54 +0000
-Message-ID: <461628.patch.f3903d11ca5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] nixos/onlyoffice: allow specifying a nonce
+Date: Fri, 14 Nov 2025 16:29:23 +0000
+Message-ID: <461628.r3465741826@nixpkgs.nixlore.dev>
 In-Reply-To: <461628@nixpkgs.nixlore.dev>
 References: <461628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461628/commits/f3903d11ca5a9aca4a955e337a1cfc8a622929de
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461628#pullrequestreview-3465741826
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Marcel <me@m4rc3l.de>
-(cherry picked from commit acad2ac1d37a4ea3985c7f20f895a1e0701e5228)
----
- .../modules/services/web-apps/onlyoffice.nix  | 30 ++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
-index 88b194091651..066d5784624d 100644
---- a/nixos/modules/services/web-apps/onlyoffice.nix
-+++ b/nixos/modules/services/web-apps/onlyoffice.nix
-@@ -7,6 +7,10 @@
- 
- let
-   cfg = config.services.onlyoffice;
-+  defaultNginxNonceFileContent = "set $secure_link_secret \"mynonce\";";
-+  defaultNginxNonceFile = pkgs.writeText "onlyoffice-nonce-nginx.conf" ''
-+    ${defaultNginxNonceFileContent}
-+  '';
- in
- {
-   options.services.onlyoffice = {
-@@ -20,6 +24,22 @@ in
-       description = "FQDN for the OnlyOffice instance.";
-     };
- 
-+    securityNonceFile = lib.mkOption {
-+      type = lib.types.str;
-+      default = "${defaultNginxNonceFile}";
-+      defaultText = lib.literalExpression ''
-+        (pkgs.writeText "onlyoffice-nonce-nginx.conf" \'\'
-+          ${defaultNginxNonceFileContent}
-+        \'\').outPath;
-+      '';
-+      description = ''
-+        Path to a file that contains a secret to sign web requests.
-+        This file should set a 'secure_link_secret' nginx variable,
-+        and ideally be managed by a
-+        [secret managing scheme](https://wiki.nixos.org/wiki/Comparison_of_secret_managing_schemes).
-+      '';
-+    };
-+
-     jwtSecretFile = lib.mkOption {
-       type = lib.types.nullOr lib.types.str;
-       default = null;
-@@ -83,6 +103,12 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
-+    warnings = [
-+      (lib.optionalString (cfg.securityNonceFile == "${defaultNginxNonceFile}") ''
-+        Please set `options.services.onlyoffice.securityNonceFile`
-+        to avoid an (albeit unlikely) information disclosure issue.
-+      '')
-+    ];
-     services = {
-       nginx = {
-         enable = lib.mkDefault true;
-@@ -147,7 +173,7 @@ in
-               alias /var/lib/onlyoffice/documentserver/App_Data$1;
-               more_set_headers "Content-Disposition: attachment; filename*=UTF-8''$arg_filename";
- 
--              set $secure_link_secret verysecretstring;
-+              include ${cfg.securityNonceFile};
-               secure_link $arg_md5,$arg_expires;
-               secure_link_md5 "$secure_link_expires$uri$secure_link_secret";
- 
-@@ -279,7 +305,9 @@ in
- 
-             # for a mapping of environment variables from the docker container to json options see
-             # https://github.com/ONLYOFFICE/Docker-DocumentServer/blob/master/run-document-server.sh
-+            FS_SECRET_STRING=$(cut -d '"' -f 2 < ${cfg.securityNonceFile})
-             jq '
-+              .storage.fs.secretString = "'$FS_SECRET_STRING'" |
-               .services.CoAuthoring.server.port = ${toString cfg.port} |
-               .services.CoAuthoring.sql.dbHost = "${cfg.postgresHost}" |
-               .services.CoAuthoring.sql.dbName = "${cfg.postgresName}" |
+The PR's base branch is set to `staging-25.11`, but 0 commits from the `staging-next` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-next` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-25.11` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-25.11 HEAD) $(git merge-base upstream/staging-next HEAD)
+  git rebase --onto 38ab204bb046824462652a482411f669c87bcbfa 38ab204bb046824462652a482411f669c87bcbfa
+  git push --force-with-lease
+  ```
