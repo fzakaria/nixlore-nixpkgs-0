@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/waydroid: waydroid fails to start on latest nixpkgs unstable
-Date: Fri, 14 Nov 2025 03:53:40 +0000
-Message-ID: <459520.c3530723370@nixpkgs.nixlore.dev>
-In-Reply-To: <459520@nixpkgs.nixlore.dev>
-References: <459520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: 2.1.4 -> 2.2.0
+Date: Fri, 14 Nov 2025 05:17:23 +0000
+Message-ID: <459282.r3462804372@nixpkgs.nixlore.dev>
+In-Reply-To: <459282@nixpkgs.nixlore.dev>
+References: <459282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459520#issuecomment-3530723370
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459282#pullrequestreview-3462804372
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On newer kernel versions, maybe. (Not sure who to tag for this, the nftables module hasn't been touched in forever.)
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
