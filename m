@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onlyoffice: allow specifying a nonce
-Date: Fri, 14 Nov 2025 15:49:32 +0000
-Message-ID: <461561.r3465548387@nixpkgs.nixlore.dev>
-In-Reply-To: <461561@nixpkgs.nixlore.dev>
-References: <461561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.20.1 -> 0.20.2
+Date: Fri, 14 Nov 2025 15:50:42 +0000
+Message-ID: <461603.r3465554728@nixpkgs.nixlore.dev>
+In-Reply-To: <461603@nixpkgs.nixlore.dev>
+References: <461603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461561#pullrequestreview-3465548387
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461603#pullrequestreview-3465554728
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
