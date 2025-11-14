@@ -1,41 +1,67 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-browser: 15.0 -> 15.0.1
-Date: Fri, 14 Nov 2025 19:36:27 +0000
-Message-ID: <461673.patch.d33e57703f35@nixpkgs.nixlore.dev>
-In-Reply-To: <461673@nixpkgs.nixlore.dev>
-References: <461673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromit-mpx: 1.7.0 -> 1.8.0
+Date: Fri, 14 Nov 2025 19:39:58 +0000
+Message-ID: <461671.c3534295943@nixpkgs.nixlore.dev>
+In-Reply-To: <461671@nixpkgs.nixlore.dev>
+References: <461671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461673/commits/d33e57703f350f4f1315ace48376ac1f1af0ceee
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461671#issuecomment-3534295943
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/15.0.1
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index 1496b01ddbe4..a31aa9b5fb18 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "15.0";
-+  version = "15.0.1";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-BD5pnPeE3PZHJKNoJE46Gm6i+ksc7wdl9Eq7pWqB84g=";
-+      hash = "sha256-xnSi+0i5yG/sporHj+kIm39bE5KSpoBooFCpTcPfXiA=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 461671`
+Commit: [`8dea61c42dced4995f34c6d431a9c2656a7c4988`](https://github.com/NixOS/nixpkgs/commit/8dea61c42dced4995f34c6d431a9c2656a7c4988) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8dea61c42dced4995f34c6d431a9c2656a7c4988..pull/461671/head))
+Merge: [`9b1351ecebf6a33cebf26b06b2f78cb54d265e55`](https://github.com/NixOS/nixpkgs/commit/9b1351ecebf6a33cebf26b06b2f78cb54d265e55)
+
+Logs: https://github.com/gepbird/nixpkgs-review-gha/actions/runs/19375479846
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-461671-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
+  ' \
+  /nix/store/6jf9bnx36plzvifq6sc83h7crlpx3032-gromit-mpx-1.8.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-461671-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
+  ' \
+  /nix/store/wx5cxk0094yakpwzfni81y4c9f0l03wv-gromit-mpx-1.8.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gromit-mpx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gromit-mpx
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
