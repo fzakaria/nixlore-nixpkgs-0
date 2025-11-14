@@ -1,19 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] actions for staging branchoff: release-notes 26.05 init and periodic-merge
-Date: Fri, 14 Nov 2025 11:34:42 +0000
-Message-ID: <461526.c3532319223@nixpkgs.nixlore.dev>
-In-Reply-To: <461526@nixpkgs.nixlore.dev>
-References: <461526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manifold: 3.2.1 -> 3.3.2
+Date: Fri, 14 Nov 2025 11:35:10 +0000
+Message-ID: <461357.r3464530006@nixpkgs.nixlore.dev>
+In-Reply-To: <461357@nixpkgs.nixlore.dev>
+References: <461357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461526#issuecomment-3532319223
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461357#pullrequestreview-3464530006
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But we need to add to .github/labeler-no-sync.yml, so that changes to CI stuff are backported to both stable branches.
+Approved.
 
-but we don't need to do this now, right? `.github/labeler-no-sync.yml` only mentions `release-25.05` now, so we can add `release-25.11` at branch-off? 
-
-I think this one is good to merge.
+Reviewed-by: pca006132 <pca006132@users.noreply.github.com>
