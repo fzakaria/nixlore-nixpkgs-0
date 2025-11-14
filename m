@@ -1,18 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prismlauncher: the app is not starting
-Date: Fri, 14 Nov 2025 11:15:53 +0000
-Message-ID: <461072.c3532254438@nixpkgs.nixlore.dev>
-In-Reply-To: <461072@nixpkgs.nixlore.dev>
-References: <461072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.14.4 -> 0.14.5
+Date: Fri, 14 Nov 2025 11:21:05 +0000
+Message-ID: <461535.c3532273269@nixpkgs.nixlore.dev>
+In-Reply-To: <461535@nixpkgs.nixlore.dev>
+References: <461535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461072#issuecomment-3532254438
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461535#issuecomment-3532273269
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be a problem with your Qt theme. Could you run the launcher with the following command?
-```
-env QT_QPA_PLATFORMTHEME=a-platform-theme-that-doesnt-exist prismlauncher
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461535 --package ruff --package ruff.tests`
+Commit: `05e5be1a53f522d8c978d664237b1417310a4085`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
