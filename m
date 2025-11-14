@@ -1,58 +1,72 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.wagtail: 7.1.1 -> 7.2
-Date: Fri, 14 Nov 2025 09:32:07 +0000
-Message-ID: <461519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.django-modelcluster: cleanup
+Date: Fri, 14 Nov 2025 09:32:08 +0000
+Message-ID: <461519.patch.aef75c7aa538@nixpkgs.nixlore.dev>
+In-Reply-To: <461519@nixpkgs.nixlore.dev>
+References: <461519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461519/commits/aef75c7aa538e1df3059ed2d3417fa0ce731005a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Changelog: https://github.com/wagtail/wagtail/blob/v7.2/CHANGELOG.txt
-
-cc @sephii
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../django-modelcluster/default.nix           | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461519
-base-commit: 34fc45370d1ab6c245034ab14a25626e455da542
+diff --git a/pkgs/development/python-modules/django-modelcluster/default.nix b/pkgs/development/python-modules/django-modelcluster/default.nix
+index ada5591773f9..06cbb3fc2c68 100644
+--- a/pkgs/development/python-modules/django-modelcluster/default.nix
++++ b/pkgs/development/python-modules/django-modelcluster/default.nix
+@@ -1,14 +1,21 @@
+ {
+   lib,
+   buildPythonPackage,
+-  django-taggit,
+-  django,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  django,
++  pytz,
++
++  # optional-dependencies
++  django-taggit,
++
++  # tests
+   pytest-django,
+   pytestCheckHook,
+-  pythonOlder,
+-  pytz,
+-  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -16,8 +23,6 @@ buildPythonPackage rec {
+   version = "6.4";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "wagtail";
+     repo = "django-modelcluster";
+@@ -44,10 +49,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "modelcluster" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Django extension to allow working with 'clusters' of models as a single unit, independently of the database";
+     homepage = "https://github.com/torchbox/django-modelcluster/";
+-    changelog = "https://github.com/wagtail/django-modelcluster/blob/v${version}/CHANGELOG.txt";
+-    license = licenses.bsd2;
++    changelog = "https://github.com/wagtail/django-modelcluster/blob/${src.tag}/CHANGELOG.txt";
++    license = lib.licenses.bsd2;
+   };
+ }
