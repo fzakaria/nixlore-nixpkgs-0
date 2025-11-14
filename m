@@ -1,20 +1,15 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.avr.buildPackages.gcc: build error e.g. in QMK as -fPIC and -fPIE are added per default
-Date: Fri, 14 Nov 2025 02:21:48 +0000
-Message-ID: <451396.c3530535706@nixpkgs.nixlore.dev>
-In-Reply-To: <451396@nixpkgs.nixlore.dev>
-References: <451396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-toolsai.jupyter: 2025.8.0 -> 2025.9.1
+Date: Fri, 14 Nov 2025 05:47:05 +0000
+Message-ID: <451219.merged.1763099225@nixpkgs.nixlore.dev>
+In-Reply-To: <451219@nixpkgs.nixlore.dev>
+References: <451219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451396#issuecomment-3530535706
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451219
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A quick search in nixpkgs shows that as of a few weeks ago, `whisper` needs to be built without `-fPIE`: 
-https://github.com/NixOS/nixpkgs/blob/9d1b4bb10a9216b1b53a7f19e1de915c1d0988aa/pkgs/by-name/wh/whisper/package.nix#L38-L42
-
-I'm not familiar enough with compilers to understand what's going on, perhaps someone else can use the information.
-
-In the meantime, is there a temporary workaround?
+Merged into master as ebd05fb53759b2bbe881f1a6acf11f110d503e54.
