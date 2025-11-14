@@ -1,80 +1,55 @@
-From: "mrtnvgr" <martynovegorOF@yandex.ru>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auburn-sounds-inner-pitch: init at 2.0.1
-Date: Fri, 14 Nov 2025 05:47:03 +0000
-Message-ID: <461472.patch.3abbcd06c059@nixpkgs.nixlore.dev>
-In-Reply-To: <461472@nixpkgs.nixlore.dev>
-References: <461472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] auburn-sounds-lens: init at 1.3.1
+Date: Fri, 14 Nov 2025 05:51:49 +0000
+Message-ID: <461473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461472/commits/3abbcd06c059d429a3017d6ffef4e035fb740eae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461473
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../au/auburn-sounds-inner-pitch/package.nix  | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/au/auburn-sounds-inner-pitch/package.nix
+This plugin is paid, but has a free version which works fine without any license, "time bombing" or random audio cuts.
 
-diff --git a/pkgs/by-name/au/auburn-sounds-inner-pitch/package.nix b/pkgs/by-name/au/auburn-sounds-inner-pitch/package.nix
-new file mode 100644
-index 000000000000..fd4a7f366ac1
---- /dev/null
-+++ b/pkgs/by-name/au/auburn-sounds-inner-pitch/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  stdenvNoCC,
-+  lib,
-+  fetchzip,
-+  autoPatchelfHook,
-+  libX11,
-+  libgcc,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  name = "auburn-sounds-inner-pitch";
-+  version = "2.0.1";
-+
-+  src = fetchzip {
-+    url = "https://www.auburnsounds.com/downloads/Inner-Pitch-FREE-${finalAttrs.version}.zip";
-+    hash = "sha256-1FRDksENFCKZSv1AwjbIMPqEX4BEZ9WSi0hocULYxZI=";
-+  };
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+
-+  buildInputs = [
-+    libX11
-+    libgcc
-+  ];
-+
-+  installPhase =
-+    let
-+      mkInstaller = format: ''
-+        mkdir -p $out/lib/${format}
-+        cp -r "Linux-64b-${lib.toUpper format}-FREE/Auburn Sounds Inner Pitch 2.${format}" $out/lib/${format}
-+      '';
-+      mkInstallers = formats: lib.concatStringsSep "\n" (map mkInstaller formats);
-+    in
-+    ''
-+      runHook preInstall
-+
-+      pushd Linux
-+        ${mkInstallers [
-+          "clap"
-+          "lv2"
-+          "vst3"
-+        ]}
-+      popd
-+
-+      runHook postInstall
-+    '';
-+
-+  meta = {
-+    description = "Fun pitch-shifting plug-in with a very high-quality natural sound";
-+    homepage = "https://www.auburnsounds.com/products/InnerPitch.html";
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    platforms = [ "x86_64-linux" ];
-+    license = lib.licenses.unfree;
-+    maintainers = [ lib.maintainers.mrtnvgr ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461473
+base-commit: 729486d025117a12eb1493cb53bcc95520090e0b
