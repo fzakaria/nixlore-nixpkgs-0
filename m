@@ -1,113 +1,58 @@
-From: "Conroy Cheers" <conroy@corncheese.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fan2go: 0.10.0 -> 0.11.1
-Date: Fri, 14 Nov 2025 13:02:26 +0000
-Message-ID: <461568.patch.198e3588dc82@nixpkgs.nixlore.dev>
-In-Reply-To: <461568@nixpkgs.nixlore.dev>
-References: <461568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] apache-orc: 2.1.2 -> 2.2.1, arrow-cpp: 20.0.0 -> 22.0.0
+Date: Fri, 14 Nov 2025 13:03:45 +0000
+Message-ID: <461569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461568/commits/198e3588dc827df210ac3576258a90ea26529708
-X-GitHub-Login: conroy-cheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461569
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/markusressel/fan2go/releases
+## Things done
 
-Co-authored-by: Guillaume Girol <symphorien+git@xlumurb.eu>
+**Motivation:** Use latest `protobuf` to avoid multiple different `protobuf` versions ending in downstream closures.
+
+Diff: https://github.com/apache/orc/compare/v2.1.2...v2.2.1
+Changelog: https://github.com/apache/orc/releases/tag/v2.2.1
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fa/fan2go/lazy-binding.patch | 18 ------------------
- pkgs/by-name/fa/fan2go/package.nix        | 21 +++++++++++++++------
- 2 files changed, 15 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/by-name/fa/fan2go/lazy-binding.patch
 
-diff --git a/pkgs/by-name/fa/fan2go/lazy-binding.patch b/pkgs/by-name/fa/fan2go/lazy-binding.patch
-deleted file mode 100644
-index fc5d07fd2e1d..000000000000
---- a/pkgs/by-name/fa/fan2go/lazy-binding.patch
-+++ /dev/null
-@@ -1,18 +0,0 @@
--diff --git a/Makefile b/Makefile
--index c92df71..724911a 100644
----- a/Makefile
--+++ b/Makefile
--@@ -10,11 +10,12 @@ DATE       ?= $(shell date -u -d @${SOURCE_DATE_EPOCH} +"%Y-%m-%dT%H:%M:%SZ")
-- VERSION    ?= 0.10.0
-- 
-- test:   ## Run all tests
---	@go clean --testcache && go test -v ./...
--+	@go clean --testcache && go test -ldflags -extldflags=-Wl,-z,lazy -v ./...
-- 
-- build:  ## Builds the CLI
-- 	@go build ${GO_FLAGS} \
-- 	-ldflags "-w -s \
--+	-extldflags=-Wl,-z,lazy \
-- 	-X ${NAME}/cmd/global.Version=${VERSION} \
-- 	-X ${PACKAGE}/cmd/global.Version=${VERSION} \
-- 	-X ${NAME}/cmd/global.Commit=${GIT_REV} \
-diff --git a/pkgs/by-name/fa/fan2go/package.nix b/pkgs/by-name/fa/fan2go/package.nix
-index 08c9ab25b497..aff0ff0a7167 100644
---- a/pkgs/by-name/fa/fan2go/package.nix
-+++ b/pkgs/by-name/fa/fan2go/package.nix
-@@ -1,19 +1,22 @@
- {
-+  config,
-   buildGoModule,
-   fetchFromGitHub,
-   lib,
-   lm_sensors,
-+  autoAddDriverRunpath,
-+  enableNVML ? config.cudaSupport,
- }:
- 
- buildGoModule rec {
-   pname = "fan2go";
--  version = "0.10.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "markusressel";
-     repo = "fan2go";
-     tag = version;
--    hash = "sha256-mLypuOGjYrXFf3BGCDggEDk1+PVx2CgsxAjZQ7uiSW0=";
-+    hash = "sha256-CHBJhG10RD5rQW1SFk7ffV9M4t6LtJR6xQrw47KQzC0=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd $out
-@@ -22,11 +25,13 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-IJJTolpOtstVov8MNel6EOJqv1oCkTOTiPyW42ElQjc=";
-+  vendorHash = "sha256-BSZwvD9psXtSmoUPBxMVuvbcpqDSpFEKVskJo05e4fo=";
- 
--  buildInputs = [ lm_sensors ];
-+  nativeBuildInputs = lib.optionals enableNVML [
-+    autoAddDriverRunpath
-+  ];
- 
--  patches = [ ./lazy-binding.patch ];
-+  buildInputs = [ lm_sensors ];
- 
-   postConfigure = ''
-     substituteInPlace vendor/github.com/md14454/gosensors/gosensors.go \
-@@ -41,7 +46,7 @@ buildGoModule rec {
-   buildPhase = ''
-     runHook preBuild
- 
--    make build GIT_REV="$(cat GIT_REV)"
-+    make build${lib.optionalString (!enableNVML) "-no-nvml"} GIT_REV="$(cat GIT_REV)"
- 
-     dir="$GOPATH/bin"
-     mkdir -p "$dir"
-@@ -50,6 +55,10 @@ buildGoModule rec {
-     runHook postBuild
-   '';
- 
-+  postFixup = lib.optionalString enableNVML ''
-+    patchelf --add-needed libnvidia-ml.so "$out/bin/fan2go"
-+  '';
-+
-   checkPhase = ''
-     runHook preCheck
-     make test
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461569
+base-commit: 0670d12fa92373e9ce3432098e31c24e134a4273
