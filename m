@@ -1,44 +1,27 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ipa: add timeserver enable option
-Date: Fri, 14 Nov 2025 22:36:22 +0000
-Message-ID: <461739.patch.5ffe57b89f45@nixpkgs.nixlore.dev>
-In-Reply-To: <461739@nixpkgs.nixlore.dev>
-References: <461739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ipa: fix proper hostname handling
+Date: Fri, 14 Nov 2025 22:37:18 +0000
+Message-ID: <461646.rc2529155543@nixpkgs.nixlore.dev>
+In-Reply-To: <461646.rc2528453601@nixpkgs.nixlore.dev>
+References: <461646@nixpkgs.nixlore.dev> <461646.rc2528453601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461739/commits/5ffe57b89f45e5f5f015ee4eb627c4da188c0e2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461646#discussion_r2529155543
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/ipa.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
+> @@ -279,13 +282,13 @@ in
+> [...]
+> -          allowed_uids = concatStringsSep ", " cfg.ifpAllowedUids;
+> +          allowed_uids = lib.concatStringsSep ", " cfg.ifpAllowedUids;
+>          };
+>        };
+>      };
+>  
+> -    networking.timeServers = singleton cfg.server;
+> +    networking.timeServers = lib.singleton cfg.server;
 
-diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
-index a1e7bd72b986..695de6e2d230 100644
---- a/nixos/modules/security/ipa.nix
-+++ b/nixos/modules/security/ipa.nix
-@@ -84,6 +84,12 @@ in
-         description = "Whether to cache credentials.";
-       };
- 
-+      useAsTimeserver = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = "Whether to add the IPA server to the timeserver.";
-+      };
-+
-       ipaHostname = lib.mkOption {
-         type = lib.types.str;
-         example = "myworkstation.example.com";
-@@ -287,7 +293,7 @@ in
-       };
-     };
- 
--    networking.timeServers = lib.singleton cfg.server;
-+    networking.timeServers = lib.optional cfg.useAsTimeserver cfg.server;
- 
-     security.pki.certificateFiles = lib.singleton cfg.certificate;
-   };
+see #461739
