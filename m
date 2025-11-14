@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 8.13.0 -> 8.14.0
-Date: Fri, 14 Nov 2025 05:25:07 +0000
-Message-ID: <459715.merged.1763097907@nixpkgs.nixlore.dev>
-In-Reply-To: <459715@nixpkgs.nixlore.dev>
-References: <459715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odamex: 0.9.5 -> 11.1.1; add eljamm to maintainers
+Date: Fri, 14 Nov 2025 10:24:36 +0000
+Message-ID: <459626.merged.1763115876@nixpkgs.nixlore.dev>
+In-Reply-To: <459626@nixpkgs.nixlore.dev>
+References: <459626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459715
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459626
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a5c0875e8af767ee4a690ac921eac10ac1e7933.
+Merged into master as 00ad3e73d4c30e31173438b6472f0d0427cb0942.
