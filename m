@@ -1,53 +1,55 @@
-From: "Galen Huntington" <galen.huntington@gmail.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmux: Don't install bash completions
-Date: Fri, 14 Nov 2025 23:09:35 +0000
-Message-ID: <461750.patch.c7e6d5fe27d8@nixpkgs.nixlore.dev>
-In-Reply-To: <461750@nixpkgs.nixlore.dev>
-References: <461750@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] elmPackages: migrate easily doable packages from internal nodePackages
+Date: Fri, 14 Nov 2025 23:09:52 +0000
+Message-ID: <461751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461750/commits/c7e6d5fe27d89f1674238f6d586bdf4fd30b4830
-X-GitHub-Login: galenhuntington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461751
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmux/package.nix | 17 +----------------
- 1 file changed, 1 insertion(+), 16 deletions(-)
+As title says, one package per commit too.
 
-diff --git a/pkgs/by-name/tm/tmux/package.nix b/pkgs/by-name/tm/tmux/package.nix
-index 385f1f74f736..093d10277bdf 100644
---- a/pkgs/by-name/tm/tmux/package.nix
-+++ b/pkgs/by-name/tm/tmux/package.nix
-@@ -18,17 +18,6 @@
-   withSixel ? true,
- }:
- 
--let
--
--  bashCompletion = fetchFromGitHub {
--    owner = "imomaliev";
--    repo = "tmux-bash-completion";
--    rev = "f5d53239f7658f8e8fbaf02535cc369009c436d6";
--    sha256 = "0sq2g3w0h3mkfa6qwqdw93chb5f1hgkz5vdl8yw8mxwdqwhsdprr";
--  };
--
--in
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tmux";
-   version = "3.5a";
-@@ -70,11 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  postInstall = ''
--    mkdir -p $out/share/bash-completion/completions
--    cp -v ${bashCompletion}/completions/tmux $out/share/bash-completion/completions/tmux
--  ''
--  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     mkdir $out/nix-support
-     echo "${finalAttrs.passthru.terminfo}" >> $out/nix-support/propagated-user-env-packages
-   '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461751
+base-commit: b668129d5b6f236f832321cae58431ab4e0fda71
