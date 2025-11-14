@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix-tlspol: 1.8.20 -> 1.8.21
-Date: Fri, 14 Nov 2025 19:52:50 +0000
-Message-ID: <461682.patch.b63e2c58c47c@nixpkgs.nixlore.dev>
-In-Reply-To: <461682@nixpkgs.nixlore.dev>
-References: <461682@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] firefly-iii: 6.4.4 -> 6.4.6 (#460643)
+Date: Fri, 14 Nov 2025 19:52:51 +0000
+Message-ID: <461679.patch.89549925b95b@nixpkgs.nixlore.dev>
+In-Reply-To: <461679@nixpkgs.nixlore.dev>
+References: <461679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461682/commits/b63e2c58c47c62794969f4b094e533079c1f9002
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/89549925b95bf4c977f72afe5dd96032ce42b387
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/postfix-tlspol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
-index 627a0309d56f..1aacf8b93fb5 100644
---- a/pkgs/by-name/po/postfix-tlspol/package.nix
-+++ b/pkgs/by-name/po/postfix-tlspol/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "postfix-tlspol";
--  version = "1.8.20";
-+  version = "1.8.21";
- 
-   src = fetchFromGitHub {
-     owner = "Zuplu";
-     repo = "postfix-tlspol";
-     tag = "v${version}";
--    hash = "sha256-/+FWTrb39PB1L6UDXAr3w0c0bMrpptX23g8WHI794GA=";
-+    hash = "sha256-EBgP2gwq3pei2TBNuinyY2PgLKaV6PBmk3aCkecGvk4=";
-   };
- 
-   vendorHash = null;
+[nixlore: commit 89549925b95bf4c977f72afe5dd96032ce42b387 is a merge and has no patch of its own.]
