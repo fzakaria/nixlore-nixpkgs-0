@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redocly: 2.8.0 -> 2.11.1
-Date: Fri, 14 Nov 2025 20:42:47 +0000
-Message-ID: <461540.c3534493933@nixpkgs.nixlore.dev>
-In-Reply-To: <461540@nixpkgs.nixlore.dev>
-References: <461540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubetail: 1.6.21 -> 1.6.22
+Date: Fri, 14 Nov 2025 20:44:41 +0000
+Message-ID: <461493.merged.1763153081@nixpkgs.nixlore.dev>
+In-Reply-To: <461493@nixpkgs.nixlore.dev>
+References: <461493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461540#issuecomment-3534493933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461493
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@szlend wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: szlend is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: szlend is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Merged into master as cadb6491f0e194f7b49e10a44bbc6b1057fb7481.
