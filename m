@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alephone:_1.10.1_=E2=86=92_1.11?=
-Date: Fri, 14 Nov 2025 11:09:11 +0000
-Message-ID: <444720.merged.1763118551@nixpkgs.nixlore.dev>
-In-Reply-To: <444720@nixpkgs.nixlore.dev>
-References: <444720@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Fri, 14 Nov 2025 18:37:25 +0000
+Message-ID: <444721.c3534069596@nixpkgs.nixlore.dev>
+In-Reply-To: <444721@nixpkgs.nixlore.dev>
+References: <444721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444720
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3534069596
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1adbb0cc1ef61e0d91bea0a43f7fd9879df43930.
+Several severe `rubyPackages` regressions should be solved:
+
+ - https://github.com/NixOS/nixpkgs/pull/461637
