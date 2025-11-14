@@ -1,15 +1,17 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: apply patch for CVE-2025-4382
-Date: Fri, 14 Nov 2025 05:14:15 +0000
-Message-ID: <459793.c3530866571@nixpkgs.nixlore.dev>
-In-Reply-To: <459793@nixpkgs.nixlore.dev>
-References: <459793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] containerd: 2.1.4 -> 2.1.5
+Date: Fri, 14 Nov 2025 05:16:29 +0000
+Message-ID: <459787.r3462802513@nixpkgs.nixlore.dev>
+In-Reply-To: <459787@nixpkgs.nixlore.dev>
+References: <459787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459793#issuecomment-3530866571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459787#pullrequestreview-3462802513
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed base from master to staging-nixos due to [rebuild-nixos-tests](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A10.rebuild-nixos-tests) label.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
