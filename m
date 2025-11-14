@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rendercanvas: 2.3.0 -> 2.4.1
-Date: Fri, 14 Nov 2025 20:35:58 +0000
-Message-ID: <461584.merged.1763152558@nixpkgs.nixlore.dev>
-In-Reply-To: <461584@nixpkgs.nixlore.dev>
-References: <461584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.7.8 -> 0.7.9
+Date: Fri, 14 Nov 2025 20:36:41 +0000
+Message-ID: <461688.r3466731561@nixpkgs.nixlore.dev>
+In-Reply-To: <461688@nixpkgs.nixlore.dev>
+References: <461688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461584
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461688#pullrequestreview-3466731561
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28ab71127680d23b05838cb43c8ad3e80596b481.
+Approved.
+
+Reviewed-by: pilz0 <pilz0@users.noreply.github.com>
