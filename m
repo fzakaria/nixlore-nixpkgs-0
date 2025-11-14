@@ -1,61 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3.pkgs.pint: 0.24.4 -> 0.25.2
-Date: Fri, 14 Nov 2025 19:52:57 +0000
-Message-ID: <461679.patch.b28642d7cdcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.tikzplotlib: drop (#460839)
+Date: Fri, 14 Nov 2025 19:52:58 +0000
+Message-ID: <461679.patch.6b2cda37c17e@nixpkgs.nixlore.dev>
 In-Reply-To: <461679@nixpkgs.nixlore.dev>
 References: <461679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/b28642d7cdcb06e1295af322e8cd682171a2d666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/6b2cda37c17e70217ceaec4f372e277b1078ae81
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hgrecco/pint/compare/0.24.4...0.25.2
-
-Changelog: https://github.com/hgrecco/pint/blob/0.25.2/CHANGES
----
- pkgs/development/python-modules/pint/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pint/default.nix b/pkgs/development/python-modules/pint/default.nix
-index 3d12f2f7d398..2e19bfbc3ef0 100644
---- a/pkgs/development/python-modules/pint/default.nix
-+++ b/pkgs/development/python-modules/pint/default.nix
-@@ -5,8 +5,8 @@
-   pythonOlder,
- 
-   # build-system
--  setuptools,
--  setuptools-scm,
-+  hatchling,
-+  hatch-vcs,
- 
-   # dependencies
-   flexcache,
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "pint";
--  version = "0.24.4";
-+  version = "0.25.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -35,12 +35,12 @@ buildPythonPackage rec {
-     owner = "hgrecco";
-     repo = "pint";
-     tag = version;
--    hash = "sha256-Pr+BRLj6BjEDwKJ24qxmfiJswpgQJDumAx3rT6tQHSY=";
-+    hash = "sha256-Ushg7e920TTW7AYXg5C076Bl/yWPLO+H8I3Ytlc7OKc=";
-   };
- 
-   build-system = [
--    setuptools
--    setuptools-scm
-+    hatchling
-+    hatch-vcs
-   ];
- 
-   dependencies = [
+[nixlore: commit 6b2cda37c17e70217ceaec4f372e277b1078ae81 is a merge and has no patch of its own.]
