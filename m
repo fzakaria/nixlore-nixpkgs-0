@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtorrent-rakshasa/rtorrent: 0.16.0 -> 0.16.2
-Date: Fri, 14 Nov 2025 20:11:07 +0000
-Message-ID: <460991.merged.1763151067@nixpkgs.nixlore.dev>
-In-Reply-To: <460991@nixpkgs.nixlore.dev>
-References: <460991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] electron-{source,bin,chromedriver}: updates, electron-source_39: fix build
+Date: Fri, 14 Nov 2025 20:30:04 +0000
+Message-ID: <460922.c3534459605@nixpkgs.nixlore.dev>
+In-Reply-To: <460922@nixpkgs.nixlore.dev>
+References: <460922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460991
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460922#issuecomment-3534459605
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89af7337673598d6cea8fe1ad6009b227c8a9806.
+Building on `aarch64-linux`...
