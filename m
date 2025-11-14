@@ -1,21 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] kernel updates for 2025-11-13
-Date: Fri, 14 Nov 2025 13:22:21 +0000
-Message-ID: <461578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_6_17: 6.17.7 -> 6.17.8
+Date: Fri, 14 Nov 2025 13:22:22 +0000
+Message-ID: <461578.patch.a32761a21a17@nixpkgs.nixlore.dev>
+In-Reply-To: <461578@nixpkgs.nixlore.dev>
+References: <461578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461578/commits/a32761a21a17c5cbdd8f75a984262a771c4b5de9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #461393.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1a41aa87c3f40f7493b3e4da391b2ff3af9ffb24)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/461578
-base-commit: c710683e4a9394224ba7028d585e4873c72661a4
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 01fd2ec5de35..f55b1118a536 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -35,8 +35,8 @@
+         "lts": true
+     },
+     "6.17": {
+-        "version": "6.17.7",
+-        "hash": "sha256:03lxl2p8hvi4hdzbf72v3xh8yigr58826dmy6rqxbq9r8h6ymwnx",
++        "version": "6.17.8",
++        "hash": "sha256:1nmi5xmsys023xgy55dikm1ihim7fp7pf2kc3k00d9zwfm5fd3as",
+         "lts": false
+     }
+ }
