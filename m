@@ -1,27 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cmudict: 1.1.1 -> 1.1.2
-Date: Fri, 14 Nov 2025 18:39:42 +0000
-Message-ID: <461658.c3534080526@nixpkgs.nixlore.dev>
-In-Reply-To: <461658@nixpkgs.nixlore.dev>
-References: <461658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.1.0-1.25506.3 -> 5.3.0-2.25553.6
+Date: Fri, 14 Nov 2025 18:47:07 +0000
+Message-ID: <461633.r3466325228@nixpkgs.nixlore.dev>
+In-Reply-To: <461633@nixpkgs.nixlore.dev>
+References: <461633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461658#issuecomment-3534080526
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461633#pullrequestreview-3466325228
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SandaruKasa wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: SandaruKasa is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+LGTM.  Should we add the backport label?
 
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: corngood <corngood@users.noreply.github.com>
