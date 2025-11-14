@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 257.9 -> 257.10
-Date: Fri, 14 Nov 2025 01:50:26 +0000
-Message-ID: <453715.c3530472902@nixpkgs.nixlore.dev>
-In-Reply-To: <453715@nixpkgs.nixlore.dev>
-References: <453715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icesprog: init 1.1b
+Date: Fri, 14 Nov 2025 04:17:50 +0000
+Message-ID: <453669.r3462698704@nixpkgs.nixlore.dev>
+In-Reply-To: <453669@nixpkgs.nixlore.dev>
+References: <453669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453715#issuecomment-3530472902
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453669#pullrequestreview-3462698704
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/my-nixos-rebuild-switch-doesnt-work/72055/3
+Reviewed-by: numinit <numinit@users.noreply.github.com>
