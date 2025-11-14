@@ -1,55 +1,64 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.samsungtvws: replace async-timeout with asyncio.timeout
-Date: Fri, 14 Nov 2025 15:13:41 +0000
-Message-ID: <461606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.samsungtvws: replace async-timeout with asyncio.timeout
+Date: Fri, 14 Nov 2025 15:13:42 +0000
+Message-ID: <461606.patch.b81fc778edee@nixpkgs.nixlore.dev>
+In-Reply-To: <461606@nixpkgs.nixlore.dev>
+References: <461606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461606/commits/b81fc778edee4023c60e1e70a2ecb5f5f003fac4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/samsungtvws/default.nix    | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461606
-base-commit: a941e363078f70fb43bd483f1a37a8e9e7ffdc1f
+diff --git a/pkgs/development/python-modules/samsungtvws/default.nix b/pkgs/development/python-modules/samsungtvws/default.nix
+index 5fa6bff8ccd7..777e3afc0bc7 100644
+--- a/pkgs/development/python-modules/samsungtvws/default.nix
++++ b/pkgs/development/python-modules/samsungtvws/default.nix
+@@ -2,7 +2,10 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  isPy27,
++  fetchpatch,
++
++  # build system
++  setuptools,
+ 
+   # propagates:
+   requests,
+@@ -25,8 +28,7 @@
+ buildPythonPackage rec {
+   pname = "samsungtvws";
+   version = "2.7.2";
+-  format = "setuptools";
+-  disabled = isPy27;
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "xchwarze";
+@@ -35,7 +37,18 @@ buildPythonPackage rec {
+     hash = "sha256-CU59Kg8kSEE71x6wifCKCaVFdaMftodtkrAOpD+qvWY=";
+   };
+ 
+-  propagatedBuildInputs = [
++  patches = [
++    # https://github.com/xchwarze/samsung-tv-ws-api/pull/159
++    (fetchpatch {
++      name = "replace-async-timeout-with-asyncio.timeout.patch";
++      url = "https://github.com/xchwarze/samsung-tv-ws-api/commit/c5b363aababe0e859cf3aa521a658c83c567f876.patch";
++      hash = "sha256-gEtcqmxy2Til0KYLGwCxRThx9fndqdMbYam5WbzDKOo=";
++    })
++  ];
++
++  build-system = [ setuptools ];
++
++  dependencies = [
+     requests
+     websocket-client
+   ];
