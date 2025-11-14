@@ -1,37 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] liburcu: 0.15.3 -> 0.15.4
-Date: Fri, 14 Nov 2025 09:49:36 +0000
-Message-ID: <461523.patch.8fa2407be42f@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] curl: 8.16.0 -> 8.17.0
+Date: Fri, 14 Nov 2025 09:49:37 +0000
+Message-ID: <461523.patch.d6681923240f@nixpkgs.nixlore.dev>
 In-Reply-To: <461523@nixpkgs.nixlore.dev>
 References: <461523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/8fa2407be42f50a8401951a7e9c45468afb52d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/d6681923240fbd2b44baf680c6ff743a89840022
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/liburcu/package.nix | 4 ++--
+ pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/liburcu/package.nix b/pkgs/by-name/li/liburcu/package.nix
-index 3ba541fd11ca..7a1538aa9def 100644
---- a/pkgs/by-name/li/liburcu/package.nix
-+++ b/pkgs/by-name/li/liburcu/package.nix
-@@ -6,12 +6,12 @@
- }:
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index 2ce9522d6f4d..f64a4c9de767 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -86,7 +86,7 @@ assert
  
- stdenv.mkDerivation rec {
--  version = "0.15.3";
-+  version = "0.15.4";
-   pname = "liburcu";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "curl";
+-  version = "8.16.0";
++  version = "8.17.0";
  
    src = fetchurl {
-     url = "https://lttng.org/files/urcu/userspace-rcu-${version}.tar.bz2";
--    hash = "sha256-Jmh+yE4+EUdZRUyISgir6ved7AmwQYld30xF7BUKy20=";
-+    hash = "sha256-EaFKdmCsm6nAu9Oy2BcYUj0n3GyKnfq9XkAbQGZz7jo=";
+     urls = [
+@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+       }/curl-${finalAttrs.version}.tar.xz"
+     ];
+-    hash = "sha256-QMjN28tsxiUcA96kI6Ryps6kA3vmVLpc9d7G6y0i/x0=";
++    hash = "sha256-lV9ucprWs1ZiYOj+9oYg52ujwxrPChhSRBahhaz3eZI=";
    };
  
-   outputs = [
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
