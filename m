@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: fix performance issue
-Date: Fri, 14 Nov 2025 06:19:56 +0000
-Message-ID: <460192.merged.1763101196@nixpkgs.nixlore.dev>
-In-Reply-To: <460192@nixpkgs.nixlore.dev>
-References: <460192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.rust-out-of-tree-module: 0-unstable-2024-05-06 -> 0-unstable-2025-03-10
+Date: Fri, 14 Nov 2025 08:34:43 +0000
+Message-ID: <460119.r3463644198@nixpkgs.nixlore.dev>
+In-Reply-To: <460119@nixpkgs.nixlore.dev>
+References: <460119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460192
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460119#pullrequestreview-3463644198
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2858ab13ce8d051869ac4109b770cc5868309259.
+Approved.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
