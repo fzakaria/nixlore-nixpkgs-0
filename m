@@ -1,101 +1,92 @@
-From: "LuoChen" <luochen1990@gmail.com>
+From: "plzfgme" <plzfgme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zcf: init at 3.4.2
-Date: Fri, 14 Nov 2025 05:40:39 +0000
-Message-ID: <461468.patch.9360812147e7@nixpkgs.nixlore.dev>
-In-Reply-To: <461468@nixpkgs.nixlore.dev>
-References: <461468@nixpkgs.nixlore.dev>
+Subject: clang: `clang++ --print-file-name=libstdc++.a` not work
+Date: Fri, 14 Nov 2025 05:43:49 +0000
+Message-ID: <461469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461468/commits/9360812147e7d9a92bba5bfa1e0616c43da1875f
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461469
+X-GitHub-Login: plzfgme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zc/zcf/package.nix | 76 +++++++++++++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
- create mode 100644 pkgs/by-name/zc/zcf/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/zc/zcf/package.nix b/pkgs/by-name/zc/zcf/package.nix
-new file mode 100644
-index 000000000000..e8948a82715d
---- /dev/null
-+++ b/pkgs/by-name/zc/zcf/package.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nodejs,
-+  pnpm,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "zcf";
-+  version = "3.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "UfoMiao";
-+    repo = "zcf";
-+    rev = "9093db33ed363f6f74c7418cf5907ff721278bc3";
-+    hash = "sha256-wOiMPkf9FRGZvp8qBh4SVSvQANA0Ome+0t9KNxjfkDM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm.configHook
-+  ];
-+
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit (finalAttrs) pname version src;
-+    fetcherVersion = 2;
-+    hash = "sha256-Zxyi4QcXT63++AXdmWfRO897ErbemZVDPCK3L9COuzk=";
-+  };
-+
-+  # Build phase - use unbuild to compile TypeScript
-+  buildPhase = ''
-+    runHook preBuild
-+    pnpm build
-+    runHook postBuild
-+  '';
-+
-+  # Install phase
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Create the standard Node.js package structure
-+    mkdir -p $out/lib/node_modules/zcf
-+    mkdir -p $out/bin
-+
-+    # Copy all necessary files
-+    cp -r dist bin templates package.json $out/lib/node_modules/zcf/
-+
-+    # Copy node_modules but exclude broken symlinks
-+    cp -r node_modules $out/lib/node_modules/zcf/
-+
-+    # Remove broken symlink to docs directory
-+    rm -f $out/lib/node_modules/zcf/node_modules/.pnpm/node_modules/@zcf/docs
-+
-+    # Create symlink for the binary
-+    ln -s $out/lib/node_modules/zcf/bin/zcf.mjs $out/bin/zcf
-+
-+    runHook postInstall
-+  '';
-+
-+  # Fix up shebangs and permissions
-+  postFixup = ''
-+    chmod +x $out/lib/node_modules/zcf/bin/zcf.mjs $out/bin/zcf
-+    patchShebangs $out/lib/node_modules/zcf/bin/zcf.mjs $out/bin/zcf
-+  '';
-+
-+  # Meta information
-+  meta = {
-+    description = "Zero-Config Code Flow - One-click configuration tool for Code Cli";
-+    homepage = "https://github.com/UfoMiao/zcf";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ luochen1990 ];
-+    mainProgram = "zcf";
-+    platforms = lib.platforms.all;
-+  };
-+})
+- Unstable (25.11)
+
+### Describe the bug
+
+clang++ cannot print the path of libstdc++.a.
+
+```
+❯ clang++ --print-file-name=libstdc++.a
+libstdc++.a
+```
+
+I have used NIX_DEBUG to print the flages, it contains `-B/nix/store/ffrg0560kj0066s4k9pznjand907nlnz-gcc-14.3.0/lib/gcc/x86_64-unknown-linux-gnu/14.3.0`, but libstdc++.a is in `/nix/store/ffrg0560kj0066s4k9pznjand907nlnz-gcc-14.3.0/lib/ `
+
+After I added `-B/nix/store/ffrg0560kj0066s4k9pznjand907nlnz-gcc-14.3.0/lib/ `, it printed the path correctly.
+
+```
+❯ zsh tmp.sh # tmp.sh is just `/nix/store/z42x51lsd78mzyxpp7shaii8a1zlglk3-clang-18.1.8/bin/clang++` + NIX_DEBUG flags + `-B/nix/store/ffrg0560kj0066s4k9pznjand907nlnz-gcc-14.3.0/lib/ `
+/nix/store/ffrg0560kj0066s4k9pznjand907nlnz-gcc-14.3.0/lib/libstdc++.a
+```
+
+### Steps to reproduce
+
+1. nix shell nixpkgs#clang
+2. clang++ --print-file-name=libstdc++.a
+
+
+### Expected behaviour
+
+prints actual path of libstdc++.a
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.4, NixOS, 25.11 (Xantusia), 25.11.20251022.01f116e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/sqilaxdxljyalv530z1qrd1q3nd4lyxq-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461469
