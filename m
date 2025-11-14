@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 25.11.1 -> 25.11.2
-Date: Fri, 14 Nov 2025 17:41:17 +0000
-Message-ID: <461648.patch.936148f403d6@nixpkgs.nixlore.dev>
-In-Reply-To: <461648@nixpkgs.nixlore.dev>
-References: <461648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mealie: 3.3.2 -> 3.5.0
+Date: Fri, 14 Nov 2025 17:47:31 +0000
+Message-ID: <461641.rc2528405193@nixpkgs.nixlore.dev>
+In-Reply-To: <461641.rc2528284248@nixpkgs.nixlore.dev>
+References: <461641@nixpkgs.nixlore.dev> <461641.rc2528284248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461648/commits/936148f403d6b2e131b9b1db9d22a8cc45ef78e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461641#discussion_r2528405193
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qo/qownnotes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/me/mealie/mealie-frontend.nix b/pkgs/by-name/me/mealie/mealie-frontend.nix
+> @@ -20,7 +20,7 @@ stdenv.mkDerivation {
+>  
+>    yarnOfflineCache = fetchYarnDeps {
+>      yarnLock = "${src}/frontend/yarn.lock";
+> -    hash = "sha256-vw7OtXRrASOac4J5j6X/U2kxZa9I9thecUUl6XOYz5w=";
+> +    hash = "sha256-qwxsnl9xKzNJEomMB4p8eaiybmlpeUgSUpJtIRhF1Cw=";
 
-diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-index ca20001ba823..671c194a0f49 100644
---- a/pkgs/by-name/qo/qownnotes/package.nix
-+++ b/pkgs/by-name/qo/qownnotes/package.nix
-@@ -19,11 +19,11 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "25.11.1";
-+  version = "25.11.2";
- 
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
--    hash = "sha256-6U+UYF45Nv6cX9ghSmOBQF13HxgcwTbBDnDMLr9jxXY=";
-+    hash = "sha256-SkHtuS43pYHzPyCxB6tvPI074T/GONm3I/nXGzwMHns=";
-   };
- 
-   nativeBuildInputs = [
+It isn't exposed through the mealie derivation, do to this nix-update doesn't know about it. I wanted to look into fixing it, but life got in the way.
