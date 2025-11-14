@@ -1,15 +1,21 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin-desktop: 0.1.3 -> 0.1.11
-Date: Fri, 14 Nov 2025 08:52:47 +0000
-Message-ID: <461304.c3531652065@nixpkgs.nixlore.dev>
-In-Reply-To: <461304@nixpkgs.nixlore.dev>
-References: <461304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.aiomysql: 0.2.0 -> 0.3.2
+Date: Fri, 14 Nov 2025 08:55:10 +0000
+Message-ID: <461509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461304#issuecomment-3531652065
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461509
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following the discussion from https://github.com/NixOS/nixpkgs/pull/448901, the tests still fail on Darwin, but upstream confirmed that testing on Darwin was never intended. The built package should work without a problem. That one skipped test is weird, but ultimately is only something that works when run manually. I will investigate further and potentially ask upstream, but I see no reason to block merging the PR with this.
+Bot-based backport to `release-25.05`, triggered by a label in #457751.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461509
+base-commit: 0b41724a0d8e069a2f47a192ec221b65fa767d0e
