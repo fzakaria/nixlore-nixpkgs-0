@@ -1,53 +1,33 @@
-From: "Gleb Smirnov" <glebsmirnov0708@gmail.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] textpieces: 4.2.0 -> 4.3.1
-Date: Fri, 14 Nov 2025 23:31:47 +0000
-Message-ID: <461759.patch.fee2daf5f3b1@nixpkgs.nixlore.dev>
-In-Reply-To: <461759@nixpkgs.nixlore.dev>
-References: <461759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluesky-pds: 0.4.188 -> 0.4.193, nixos/bluesky-pds: increase blobsize
+Date: Fri, 14 Nov 2025 23:31:51 +0000
+Message-ID: <461753.c3535044262@nixpkgs.nixlore.dev>
+In-Reply-To: <461753@nixpkgs.nixlore.dev>
+References: <461753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461759/commits/fee2daf5f3b17934cc04d06c0372935fc8d29ccd
-X-GitHub-Login: liferooter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461753#issuecomment-3535044262
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/textpieces/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/textpieces/package.nix b/pkgs/by-name/te/textpieces/package.nix
-index 10593a11195e..29b3d744d26e 100644
---- a/pkgs/by-name/te/textpieces/package.nix
-+++ b/pkgs/by-name/te/textpieces/package.nix
-@@ -20,18 +20,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "textpieces";
--  version = "4.2.0";
-+  version = "4.3.1";
- 
-   src = fetchFromGitLab {
-     owner = "liferooter";
-     repo = "textpieces";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-JFHDPzVRD3HZI9+TBCe92xTcuIPAF/iD8hIiYPgetLc=";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-BUhcPnvi6cuhaYYNZV9pvOLH/cIV3t7ncpG55fBjqwo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-SMNyPo0y8376wjuZVyu3jMjfPgddEMrqCPvUzsYa0xc=";
-+    hash = "sha256-bJKhakxHBhhqvgrFwEgaSNDI7cDaYQ+2SW/gSZzRvK0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [
-       zendo
-+      liferooter
-     ];
-     teams = [ lib.teams.gnome-circle ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461753`
+Commit: `de688da16bc73d6aca36bac8af408df00b842356`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- bluesky-pds
+- bluesky-pdsadmin
