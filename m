@@ -1,22 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.gpy: remove at 1.13.2
-Date: Fri, 14 Nov 2025 16:49:58 +0000
-Message-ID: <457904.rc2528231190@nixpkgs.nixlore.dev>
-In-Reply-To: <457904.rc2526654856@nixpkgs.nixlore.dev>
-References: <457904@nixpkgs.nixlore.dev> <457904.rc2526654856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyfin: add hardware transcode options to module
+Date: Fri, 14 Nov 2025 19:45:27 +0000
+Message-ID: <457987.rc2528744651@nixpkgs.nixlore.dev>
+In-Reply-To: <457987.rc2524604824@nixpkgs.nixlore.dev>
+References: <457987@nixpkgs.nixlore.dev> <457987.rc2524604824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457904#discussion_r2528231190
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457987#discussion_r2528744651
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -185,6 +185,7 @@ mapAliases {
->    googleapis_common_protos = throw "'googleapis_common_protos' has been renamed to/replaced by 'googleapis-common-protos'"; # Converted to throw 2025-10-29
->    gpapi = throw "'gpapi' has been superseded by google-api-python-client"; # Added 2025-11-09
->    gplaycli = throw "'gplaycli' has been removed as it was broken and lacked maintenance"; # Added 2025-11-09
-> +  gpy = throw "'gpy' has been renamed as it is based on 'paramz', which was removed"; # added 2025-11-10
+> diff --git a/nixos/tests/jellyfin.nix b/nixos/tests/jellyfin.nix
+> @@ -35,6 +57,21 @@
+> [...]
+> +          machineWithTranscoding.wait_for_open_port(8096)
+> +          machineWithTranscoding.wait_until_succeeds("journalctl --since -1m --unit jellyfin --grep 'Startup complete'")
+> +
+> +          # Check configuration files are generated
+> +          machineWithTranscoding.succeed("test -f /etc/jellyfin/encoding.xml")
+> +          machineWithTranscoding.succeed("grep '<HardwareAccelerationType>vaapi</HardwareAccelerationType>' /etc/jellyfin/encoding.xml")
+> +          machineWithTranscoding.succeed("grep '<EncodingThreadCount>4</EncodingThreadCount>' /etc/jellyfin/encoding.xml")
+> +          machineWithTranscoding.succeed("grep '<EnableTonemapping>false</EnableTonemapping>' /etc/jellyfin/encoding.xml")
 
-Thanks.
+ah, i meant to do `-q` so the return code is dependent on the result of the grep command.
