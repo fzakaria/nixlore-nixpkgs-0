@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ayushthoren" <ayushthoren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fulcio: 1.7.1 -> 1.8.1
-Date: Fri, 14 Nov 2025 09:20:25 +0000
-Message-ID: <461398.merged.1763112025@nixpkgs.nixlore.dev>
-In-Reply-To: <461398@nixpkgs.nixlore.dev>
-References: <461398@nixpkgs.nixlore.dev>
+Subject: Re: python313Packages.proton-core: `test_api.py` failed when building package
+Date: Fri, 14 Nov 2025 09:20:44 +0000
+Message-ID: <461480.c3531752919@nixpkgs.nixlore.dev>
+In-Reply-To: <461480@nixpkgs.nixlore.dev>
+References: <461480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461398
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461480#issuecomment-3531752919
+X-GitHub-Login: ayushthoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14782e238589f8ca0fa79752b177cfa67ed800e9.
+It seems like this issue is caused by proton-core attempting to call `bcrypt.hashpw()` with a password longer than 72 bytes in one of its tests. I opened up a [PR upstream](https://github.com/ProtonVPN/python-proton-core/pull/10) with a patch, but until that gets merged, a separate patch may be needed here to resolve the issue temporarily.
