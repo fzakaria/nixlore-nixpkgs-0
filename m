@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: use finalAttrs.src for all immich derivations
-Date: Fri, 14 Nov 2025 00:17:52 +0000
-Message-ID: <460603.merged.1763079472@nixpkgs.nixlore.dev>
-In-Reply-To: <460603@nixpkgs.nixlore.dev>
-References: <460603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.27.0 -> 0.27.1
+Date: Fri, 14 Nov 2025 00:19:35 +0000
+Message-ID: <460754.merged.1763079575@nixpkgs.nixlore.dev>
+In-Reply-To: <460754@nixpkgs.nixlore.dev>
+References: <460754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460603
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460754
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 190dee756cb7a75b416e16051cadb8546f900b58.
+Merged into master as 04fe387586bc242499ee8be6533581f348b1369e.
