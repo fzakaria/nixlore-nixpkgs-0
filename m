@@ -1,63 +1,15 @@
-From: "Morgan Jones" <me@numin.it>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] nixos/nebula-lighthouse-service: run as lower privilege user
-Date: Fri, 14 Nov 2025 19:52:17 +0000
-Message-ID: <461679.patch.9f316d886cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] tzpfms: init at 0.4.1 (#460848)
+Date: Fri, 14 Nov 2025 19:52:18 +0000
+Message-ID: <461679.patch.c7c85fc48b1d@nixpkgs.nixlore.dev>
 In-Reply-To: <461679@nixpkgs.nixlore.dev>
 References: <461679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/9f316d886cdfb82abdb8eefb8e40773c8a4ca033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/c7c85fc48b1d962f47fbc8f99d60b3766e0df699
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/nebula-lighthouse-service.nix   | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
-
-diff --git a/nixos/modules/services/networking/nebula-lighthouse-service.nix b/nixos/modules/services/networking/nebula-lighthouse-service.nix
-index 0c747129d447..cd9371cba2ae 100644
---- a/nixos/modules/services/networking/nebula-lighthouse-service.nix
-+++ b/nixos/modules/services/networking/nebula-lighthouse-service.nix
-@@ -6,6 +6,8 @@
- }:
- 
- let
-+  inherit (lib) types;
-+
-   cfg = config.services.nebula-lighthouse-service;
-   settingsFormat = pkgs.formats.yaml { };
- in
-@@ -13,6 +15,14 @@ in
- 
-   options.services.nebula-lighthouse-service = {
-     enable = lib.mkEnableOption "nebula-lighthouse-service";
-+    user = lib.mkOption {
-+      type = types.str;
-+      default = "nebula-lighthouse";
-+      description = ''
-+        The user and group to run nebula-lighthouse-service as.
-+      '';
-+      example = "nebula-lighthouse";
-+    };
-     settings = lib.mkOption {
-       type = settingsFormat.type;
-       default = { };
-@@ -50,8 +60,16 @@ in
-         Restart = "always";
-         ExecStart = "${pkgs.nebula-lighthouse-service}/bin/nebula-lighthouse-service";
-         StateDirectory = "nebula-lighthouse-service";
-+        User = cfg.user;
-+        Group = cfg.user;
-       };
-     };
-+    users.users.${cfg.user} = {
-+      group = cfg.user;
-+      description = "nebula-lighthouse-service user";
-+      isSystemUser = true;
-+    };
-+    users.groups.${cfg.user} = { };
-   };
-   meta.maintainers = with lib.maintainers; [
-     bloominstrong
+[nixlore: commit c7c85fc48b1d962f47fbc8f99d60b3766e0df699 is a merge and has no patch of its own.]
