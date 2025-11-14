@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.polyfactory: 2.22.3 -> 2.22.4
-Date: Fri, 14 Nov 2025 23:50:10 +0000
-Message-ID: <461762.patch.cbf31f41dbf0@nixpkgs.nixlore.dev>
-In-Reply-To: <461762@nixpkgs.nixlore.dev>
-References: <461762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wivrn: 25.9 -> 25.11.1
+Date: Fri, 14 Nov 2025 23:50:42 +0000
+Message-ID: <461736.c3535079363@nixpkgs.nixlore.dev>
+In-Reply-To: <461736@nixpkgs.nixlore.dev>
+References: <461736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461762/commits/cbf31f41dbf0df5fad11e09f3e47dd636d9c02b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461736#issuecomment-3535079363
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/polyfactory/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ImSapphire wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/polyfactory/default.nix b/pkgs/development/python-modules/polyfactory/default.nix
-index 3e0d3b275268..954c2702b18b 100644
---- a/pkgs/development/python-modules/polyfactory/default.nix
-+++ b/pkgs/development/python-modules/polyfactory/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "polyfactory";
--  version = "2.22.3";
-+  version = "2.22.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "litestar-org";
-     repo = "polyfactory";
-     tag = "v${version}";
--    hash = "sha256-/LHGUQsYwEPBHWSyzaX0gUrqNm2cvWGraxMhWWvMkBc=";
-+    hash = "sha256-yX71aWRubQ4kjYmhNIKLHG+F+oLh6OHN71xfJcmRaT4=";
-   };
- 
-   build-system = [ hatchling ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: ImSapphire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ImSapphire is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
