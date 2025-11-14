@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ec2-data: sshd.service -> sshd-keygen.service
-Date: Thu, 13 Nov 2025 11:44:57 +0000
-Message-ID: <444040.c3527429851@nixpkgs.nixlore.dev>
-In-Reply-To: <444040@nixpkgs.nixlore.dev>
-References: <444040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2025.12.0 -> 2025.16.0
+Date: Fri, 14 Nov 2025 05:47:22 +0000
+Message-ID: <443848.merged.1763099242@nixpkgs.nixlore.dev>
+In-Reply-To: <443848@nixpkgs.nixlore.dev>
+References: <443848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444040#issuecomment-3527429851
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443848
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems NixOps 4 is going another way and will get the host key through the serial console. This is much more in-line with what I Want: https://github.com/NixOS/nixpkgs/pull/442408
-
-I will thus be removing the ssh host key pre-provisioning capability soon
+Merged into master as 8b2a2e3c5b23ee045904df6157cdc55d6121bffd.
