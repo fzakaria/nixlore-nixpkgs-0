@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] spotify-player: 0.21.0 -> 0.21.1
-Date: Fri, 14 Nov 2025 08:40:49 +0000
-Message-ID: <461502.merged.1763109649@nixpkgs.nixlore.dev>
-In-Reply-To: <461502@nixpkgs.nixlore.dev>
-References: <461502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: add fetchGitHashesScript
+Date: Fri, 14 Nov 2025 08:41:06 +0000
+Message-ID: <461421.rc2526488492@nixpkgs.nixlore.dev>
+In-Reply-To: <461421.rc2525626156@nixpkgs.nixlore.dev>
+References: <461421@nixpkgs.nixlore.dev> <461421.rc2525626156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461502
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461421#discussion_r2526488492
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 0b41724a0d8e069a2f47a192ec221b65fa767d0e.
+> diff --git a/pkgs/by-name/bu/butterfly/package.nix b/pkgs/by-name/bu/butterfly/package.nix
+> @@ -49,8 +50,14 @@ flutter335.buildFlutterApplication {
+> [...]
+> +          dart.fetchGitHashesScript
+> +          "--input"
+> +          ./pubspec.lock.json
+> +          "--output"
+> +          ./git-hashes.json
+> +        ];
+> +        supportedFeatures = [ ];
+>        }
+
+Updater has access to the tree so it doesn't have to
