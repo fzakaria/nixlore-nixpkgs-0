@@ -1,27 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "1518152-ship-it" <1518152-ship-it@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uptime-kuma: 1.23.16 -> 2.0.2
-Date: Fri, 14 Nov 2025 11:52:50 +0000
-Message-ID: <455928.rc2527233307@nixpkgs.nixlore.dev>
-In-Reply-To: <455928.patch.d4cb2eb133fe@nixpkgs.nixlore.dev>
-References: <455928@nixpkgs.nixlore.dev> <455928.patch.d4cb2eb133fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 2.0.9 -> 2.0.11
+Date: Fri, 14 Nov 2025 13:21:54 +0000
+Message-ID: <455693.c3532743568@nixpkgs.nixlore.dev>
+In-Reply-To: <455693@nixpkgs.nixlore.dev>
+References: <455693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455928#discussion_r2527233307
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455693#issuecomment-3532743568
+X-GitHub-Login: 1518152-ship-it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/uptime-kuma.nix b/nixos/modules/services/monitoring/uptime-kuma.nix
-> @@ -15,7 +17,10 @@ in
->      services.uptime-kuma = {
->        enable = lib.mkEnableOption "Uptime Kuma, this assumes a reverse proxy to be set";
->  
-> -      package = lib.mkPackageOption pkgs "uptime-kuma" { };
-> +      package = lib.mkPackageOption pkgs "uptime-kuma" { } // {
-> +        default = if lib.versionOlder stateVersion "25.11" then pkgs.uptime-kuma_1 else pkgs.uptime-kuma_2;
-> +        defaultText = lib.literalExpression ''if lib.versionOlder stateVersion "25.11" then pkgs.uptime-kuma_1 else pkgs.uptime-kuma_2'';
-> +      };
+Just kidding
 
-I have `pkgs.uptime-kuma_1` here but we probably want `pkgs.uptime-kuma` so that the eval warning is triggered 🤔 Otherwise people might not upgrade by 26.05.
-Will change
+ you ready to get fired first
