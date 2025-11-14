@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-whois: 0.9.5 -> 0.9.6
-Date: Fri, 14 Nov 2025 12:42:26 +0000
-Message-ID: <450904.closed.1763124146@nixpkgs.nixlore.dev>
-In-Reply-To: <450904@nixpkgs.nixlore.dev>
-References: <450904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calls: 48.2 -> 49.1.1
+Date: Fri, 14 Nov 2025 12:42:28 +0000
+Message-ID: <450855.closed.1763124148@nixpkgs.nixlore.dev>
+In-Reply-To: <450855@nixpkgs.nixlore.dev>
+References: <450855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450855
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
