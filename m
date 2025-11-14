@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 1.7.0 -> 1.8.0
-Date: Fri, 14 Nov 2025 21:57:44 +0000
-Message-ID: <461672.r3466990205@nixpkgs.nixlore.dev>
-In-Reply-To: <461672@nixpkgs.nixlore.dev>
-References: <461672@nixpkgs.nixlore.dev>
+Subject: Re: tmux and bash-completion: Conflicting completion files
+Date: Fri, 14 Nov 2025 21:59:12 +0000
+Message-ID: <461700.c3534795247@nixpkgs.nixlore.dev>
+In-Reply-To: <461700@nixpkgs.nixlore.dev>
+References: <461700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461672#pullrequestreview-3466990205
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461700#issuecomment-3534795247
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think it would be reasonable to decrease `bash-completion` priority to allow packages bring their own completion. I can't reproduce the failure on `master` though. I tried a simple addition of both packages to `systemPackages`.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Is it how you do it? Do you have a minimal config to trigger it? By default `nixos/modules/programs/bash/bash-completion.nix` pulls in `bash-completion`.
+
+As a workaround try installing package as `lib.hiPrio pkgs.tmux` instead of `tmux`.
