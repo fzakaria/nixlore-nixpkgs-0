@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.slack-sdk: 3.37.0 -> 3.38.0
-Date: Fri, 14 Nov 2025 23:38:23 +0000
-Message-ID: <461724.c3535054892@nixpkgs.nixlore.dev>
-In-Reply-To: <461724@nixpkgs.nixlore.dev>
-References: <461724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 308 -> 309
+Date: Fri, 14 Nov 2025 23:38:37 +0000
+Message-ID: <461713.c3535055356@nixpkgs.nixlore.dev>
+In-Reply-To: <461713@nixpkgs.nixlore.dev>
+References: <461713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461724#issuecomment-3535054892
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461713#issuecomment-3535055356
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,24 +16,50 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 461724`
-Commit: `ab42e33e5089823ab60a3f0196415254e340a397`
+Command: `nixpkgs-review pr 461713`
+Commit: `e48a23131253b0bc96750e1b2d281d82e6cc1850`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 39 packages built:
 
-- home-assistant-component-tests.slack
-- ntfy
-- ntfy.dist
-- prowler
-- prowler.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.slack-sdk
-- python312Packages.slack-sdk.dist
-- python313Packages.slack-bolt
-- python313Packages.slack-bolt.dist
-- python313Packages.slack-sdk
-- python313Packages.slack-sdk.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- nixpkgs-manual
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExe
+- tests.testers.testEqualContents.unequalExeInDir
+- tests.trivial-builders.symlinkJoin.symlinkJoin
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
+- tests.writers.data.json
+- tests.writers.data.toml
+- tests.writers.data.yaml
