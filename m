@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.0.22 -> 2.0.23
-Date: Fri, 14 Nov 2025 00:38:16 +0000
-Message-ID: <461402.merged.1763080696@nixpkgs.nixlore.dev>
-In-Reply-To: <461402@nixpkgs.nixlore.dev>
-References: <461402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: split xdg files into their own outputs
+Date: Fri, 14 Nov 2025 00:38:52 +0000
+Message-ID: <461350.r3462282840@nixpkgs.nixlore.dev>
+In-Reply-To: <461350@nixpkgs.nixlore.dev>
+References: <461350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461402
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461350#pullrequestreview-3462282840
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59fd3f2ddfe8abd7d36fc7a166d6f9e9e2596340.
+I don't see a need to merge this
+
+These new outputs aren't "Nixpkgs conventions" that I've ever really seen around. I also don't know how they would help with "modularity" - splitting the service will still pull in the main bin output, for example
+
+I'm also sure there are other ways to make the binary use NixGL? I'm honestly not too sure how this would even help with it either
