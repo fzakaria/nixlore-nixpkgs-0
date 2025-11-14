@@ -1,18 +1,15 @@
-From: "mradalbert" <mradalbert@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-boot: Failed to install bootloader if /boot/loader/random-seed does not exist
-Date: Fri, 14 Nov 2025 20:58:41 +0000
-Message-ID: <461676.c3534532994@nixpkgs.nixlore.dev>
-In-Reply-To: <461676@nixpkgs.nixlore.dev>
-References: <461676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flip-link: 0.1.11 -> 0.1.12
+Date: Fri, 14 Nov 2025 20:59:13 +0000
+Message-ID: <461618.merged.1763153953@nixpkgs.nixlore.dev>
+In-Reply-To: <461618@nixpkgs.nixlore.dev>
+References: <461618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461676#issuecomment-3534532994
-X-GitHub-Login: mradalbert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461618
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just noticed that `bootctl status` exits with code 1 if random-seed file is missing (should have read logs more carefully). Seems to be upstream issue.
-
-EDIT:
-Confirmed on systemd 257.10 `bootctl status` exits with code 0
+Merged into master as 826a8b7208b7882775dba5f0240ff4b6ada9eb25.
