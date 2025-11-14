@@ -1,17 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rubyPackages: fix rubocop
-Date: Fri, 14 Nov 2025 16:53:49 +0000
-Message-ID: <461517.r3465856657@nixpkgs.nixlore.dev>
-In-Reply-To: <461517@nixpkgs.nixlore.dev>
-References: <461517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 314.251030.0 -> 314.251111.0
+Date: Fri, 14 Nov 2025 17:09:23 +0000
+Message-ID: <461432.r3465908674@nixpkgs.nixlore.dev>
+In-Reply-To: <461432@nixpkgs.nixlore.dev>
+References: <461432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461517#pullrequestreview-3465856657
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461432#pullrequestreview-3465908674
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-(No change requested, just leaving a "request change" note, see previous comment.)
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
