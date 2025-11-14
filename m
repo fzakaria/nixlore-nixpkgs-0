@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lambda-delta: fix build with modern GCC
-Date: Fri, 14 Nov 2025 09:27:25 +0000
-Message-ID: <461505.merged.1763112445@nixpkgs.nixlore.dev>
-In-Reply-To: <461505@nixpkgs.nixlore.dev>
-References: <461505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 5.5.1 -> 5.5.2
+Date: Fri, 14 Nov 2025 09:28:18 +0000
+Message-ID: <461510.r3463913411@nixpkgs.nixlore.dev>
+In-Reply-To: <461510@nixpkgs.nixlore.dev>
+References: <461510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461505
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461510#pullrequestreview-3463913411
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cb3a32b07f4ff5d4896477c72202d5a40624212.
+Approved.
+
+AI ✨
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
