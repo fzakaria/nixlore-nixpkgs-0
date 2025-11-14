@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: apply patch for CVE-2025-4382
-Date: Fri, 14 Nov 2025 05:22:03 +0000
-Message-ID: <459793.c3530880822@nixpkgs.nixlore.dev>
-In-Reply-To: <459793@nixpkgs.nixlore.dev>
-References: <459793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] containerd: 2.1.4 -> 2.1.5
+Date: Fri, 14 Nov 2025 05:22:56 +0000
+Message-ID: <459787.merged.1763097776@nixpkgs.nixlore.dev>
+In-Reply-To: <459787@nixpkgs.nixlore.dev>
+References: <459787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459793#issuecomment-3530880822
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459787
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #461466
+Merged into release-25.05 as 133519eaef82388d4ed61dd65b1ae3abc895bd1b.
