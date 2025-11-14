@@ -1,58 +1,129 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.manim: don't override av
-Date: Fri, 14 Nov 2025 15:04:15 +0000
-Message-ID: <461602.patch.b2ee4b62745b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.av_13: init at 13.1.0
+Date: Fri, 14 Nov 2025 15:04:16 +0000
+Message-ID: <461602.patch.0dabb109e41d@nixpkgs.nixlore.dev>
 In-Reply-To: <461602@nixpkgs.nixlore.dev>
 References: <461602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461602/commits/b2ee4b62745b0b85fa5708b5429fa419b48eb101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461602/commits/0dabb109e41d68f26826a102afb2778721919bc0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overriding Python packages isn't allowed within python3Packages.
 ---
- pkgs/development/python-modules/manim/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ .../python-modules/av_13/default.nix          | 90 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/python-modules/av_13/default.nix
 
-diff --git a/pkgs/development/python-modules/manim/default.nix b/pkgs/development/python-modules/manim/default.nix
-index 67d820774f35..04d864118ac3 100644
---- a/pkgs/development/python-modules/manim/default.nix
-+++ b/pkgs/development/python-modules/manim/default.nix
-@@ -183,16 +183,6 @@ let
-       cbfonts-fd
-     ]
-   );
--  # https://github.com/ManimCommunity/manim/pull/4037
--  av_13_1 = av.overridePythonAttrs rec {
--    version = "13.1.0";
--    src = fetchFromGitHub {
--      owner = "PyAV-Org";
--      repo = "PyAV";
--      tag = "v${version}";
--      hash = "sha256-x2a9SC4uRplC6p0cD7fZcepFpRidbr6JJEEOaGSWl60=";
--    };
--  };
- in
- buildPythonPackage rec {
-   pname = "manim";
-@@ -216,7 +206,7 @@ buildPythonPackage rec {
-   buildInputs = [ cairo ];
+diff --git a/pkgs/development/python-modules/av_13/default.nix b/pkgs/development/python-modules/av_13/default.nix
+new file mode 100644
+index 000000000000..333aee52270c
+--- /dev/null
++++ b/pkgs/development/python-modules/av_13/default.nix
+@@ -0,0 +1,90 @@
++{
++  buildPythonPackage,
++  cython,
++  fetchFromGitHub,
++  fetchurl,
++  ffmpeg_7-headless,
++  lib,
++  linkFarm,
++  numpy,
++  pillow,
++  pkg-config,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "av";
++  version = "13.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "PyAV-Org";
++    repo = "PyAV";
++    tag = "v${version}";
++    hash = "sha256-x2a9SC4uRplC6p0cD7fZcepFpRidbr6JJEEOaGSWl60=";
++  };
++
++  build-system = [
++    cython
++    setuptools
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ ffmpeg_7-headless ];
++
++  preCheck =
++    let
++      testSamples = linkFarm "pyav-test-samples" (
++        lib.mapAttrs (_: fetchurl) (lib.importTOML ../av/test-samples.toml)
++      );
++    in
++    ''
++      # ensure we import the built version
++      rm -r av
++      ln -s ${testSamples} tests/assets
++    '';
++
++  nativeCheckInputs = [
++    numpy
++    pillow
++    pytestCheckHook
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [
++    "av"
++    "av.audio"
++    "av.buffer"
++    "av.bytesource"
++    "av.codec"
++    "av.container"
++    "av._core"
++    "av.datasets"
++    "av.descriptor"
++    "av.dictionary"
++    "av.error"
++    "av.filter"
++    "av.format"
++    "av.frame"
++    "av.logging"
++    "av.option"
++    "av.packet"
++    "av.plane"
++    "av.stream"
++    "av.subtitles"
++    "av.utils"
++    "av.video"
++  ];
++
++  meta = {
++    changelog = "https://github.com/PyAV-Org/PyAV/blob/${src.tag}/CHANGELOG.rst";
++    description = "Pythonic bindings for FFmpeg";
++    homepage = "https://github.com/PyAV-Org/PyAV";
++    license = lib.licenses.bsd2;
++    mainProgram = "pyav";
++    maintainers = [ lib.maintainers.dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 471b0d264065..4458b561ddf7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1208,6 +1208,8 @@ self: super: with self; {
  
-   dependencies = [
--    av_13_1
-+    av
-     beautifulsoup4
-     click
-     cloup
-@@ -278,6 +268,8 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "manim" ];
+   av = callPackage ../development/python-modules/av { };
  
-   meta = {
-+    # https://github.com/ManimCommunity/manim/pull/4037
-+    broken = lib.versionAtLeast av.version "14";
-     description = "Animation engine for explanatory math videos - Community version";
-     longDescription = ''
-       Manim is an animation engine for explanatory math videos. It's used to
++  av_13 = callPackage ../development/python-modules/av_13 { };
++
+   avahi = toPythonModule (
+     pkgs.avahi.override {
+       inherit python;
