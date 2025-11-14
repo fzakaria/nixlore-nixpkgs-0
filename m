@@ -1,17 +1,17 @@
-From: "rpqt" <rpqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djot-js: run tests
-Date: Fri, 14 Nov 2025 15:57:39 +0000
-Message-ID: <461590.r3465584494@nixpkgs.nixlore.dev>
-In-Reply-To: <461590@nixpkgs.nixlore.dev>
-References: <461590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlyoffice-documentserver: raboof maintainer instead of Sandro
+Date: Fri, 14 Nov 2025 15:57:40 +0000
+Message-ID: <461566.r3465584546@nixpkgs.nixlore.dev>
+In-Reply-To: <461566@nixpkgs.nixlore.dev>
+References: <461566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461590#pullrequestreview-3465584494
-X-GitHub-Login: rpqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461566#pullrequestreview-3465584546
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rpqt <rpqt@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
