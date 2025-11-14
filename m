@@ -1,100 +1,148 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] cataclysm: Rename git and unstable to dda
-Date: Fri, 14 Nov 2025 20:45:25 +0000
-Message-ID: <461699.patch.42205b8a731b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] cataclysm: Move asset builders to the asset pkgSet
+Date: Fri, 14 Nov 2025 20:45:26 +0000
+Message-ID: <461699.patch.cdf707768071@nixpkgs.nixlore.dev>
 In-Reply-To: <461699@nixpkgs.nixlore.dev>
 References: <461699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461699/commits/42205b8a731b3a91cc2a37ee61f66d7e1e155a26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461699/commits/cdf7077680718756ed5b80643319b5c1dac13f74
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/cataclysm-dda/default.nix | 22 +++++++++++++++++-----
- pkgs/top-level/aliases.nix           |  2 ++
- pkgs/top-level/all-packages.nix      |  6 +-----
- 3 files changed, 20 insertions(+), 10 deletions(-)
+ pkgs/games/cataclysm-dda/default.nix      | 13 +----
+ pkgs/games/cataclysm-dda/pkgs/default.nix | 11 ++++
+ pkgs/games/cataclysm-dda/pkgs/mkAsset.nix | 68 +++++++++++++++++++++++
+ 3 files changed, 82 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/games/cataclysm-dda/pkgs/mkAsset.nix
 
 diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
-index 5d9b3166219f..3c0e4991a100 100644
+index 3c0e4991a100..268105819caf 100644
 --- a/pkgs/games/cataclysm-dda/default.nix
 +++ b/pkgs/games/cataclysm-dda/default.nix
-@@ -1,20 +1,24 @@
--{ lib, newScope }:
-+{
-+  lib,
-+  config,
-+  newScope,
-+}:
- lib.makeScope newScope (
-   self:
-   let
+@@ -23,16 +23,6 @@ lib.makeScope newScope (
+ 
+     pkgs = callPackage ./pkgs { };
+ 
+-    buildMod = callPackage ./builder.nix {
+-      type = "mod";
+-    };
+-    buildSoundPack = callPackage ./builder.nix {
+-      type = "soundpack";
+-    };
+-
+-    buildTileSet = callPackage ./builder.nix {
+-      type = "tileset";
+-    };
+     wrapCDDA = callPackage ./wrapper.nix { };
+ 
+     # Required to fix `pkgs` and `withMods` attrs after applying `overrideAttrs`.
+@@ -66,6 +56,9 @@ lib.makeScope newScope (
+       new;
+   }
+   // lib.optionalAttrs config.allowAliases {
++    buildMod = lib.warn "'cataclysm.buildMod' has been moved to 'cataclysm.pkgs.buildMod'" self.pkgs.buildMod;
++    buildSoundPack = lib.warn "'cataclysm.buildSoundPack' has been moved to 'cataclysm.pkgs.buildSoundPack'" self.pkgs.buildSoundPack;
++    buildTileSet = lib.warn "'cataclysm.buildTileSet' has been moved to 'cataclysm.pkgs.buildTileSet'" self.pkgs.buildTileSet;
+     stable = lib.mapAttrs (
+       _: lib.warn "'cataclysm.stable' has been renamed to 'cataclysm.dark-days-ahead'"
+     ) self.dark-days-ahead;
+diff --git a/pkgs/games/cataclysm-dda/pkgs/default.nix b/pkgs/games/cataclysm-dda/pkgs/default.nix
+index 7c19705253c7..acc39765e72f 100644
+--- a/pkgs/games/cataclysm-dda/pkgs/default.nix
++++ b/pkgs/games/cataclysm-dda/pkgs/default.nix
+@@ -9,6 +9,17 @@ lib.makeScope newScope (
      inherit (self) callPackage;
    in
    {
--    stable = {
-+    dark-days-ahead = {
-       tiles = callPackage ./dda/stable.nix { };
++    buildMod = callPackage ./mkAsset.nix {
++      type = "mod";
++    };
++    buildSoundPack = callPackage ./mkAsset.nix {
++      type = "soundpack";
++    };
++
++    buildTileSet = callPackage ./mkAsset.nix {
++      type = "tileset";
++    };
++
+     mod = { };
  
--      curses = self.stable.tiles.override { tiles = false; };
-+      curses = self.darkDaysAhead.tiles.override { tiles = false; };
-     };
- 
--    git = {
-+    dark-days-ahead-unstable = {
-       tiles = callPackage ./dda/git.nix { };
- 
--      curses = self.git.tiles.override { tiles = false; };
-+      curses = self.darkDaysAheadUnstable.tiles.override { tiles = false; };
-     };
- 
-     pkgs = callPackage ./pkgs { };
-@@ -61,4 +65,12 @@ lib.makeScope newScope (
-       in
-       new;
-   }
-+  // lib.optionalAttrs config.allowAliases {
-+    stable = lib.mapAttrs (
-+      _: lib.warn "'cataclysm.stable' has been renamed to 'cataclysm.dark-days-ahead'"
-+    ) self.dark-days-ahead;
-+    git = lib.mapAttrs (
-+      _: lib.warn "'cataclysm.git' has been renamed to 'cataclysm.dark-days-ahead-unstable'"
-+    ) self.dark-days-ahead-unstable;
+     soundpack = { };
+diff --git a/pkgs/games/cataclysm-dda/pkgs/mkAsset.nix b/pkgs/games/cataclysm-dda/pkgs/mkAsset.nix
+new file mode 100644
+index 000000000000..96e9a5758bd6
+--- /dev/null
++++ b/pkgs/games/cataclysm-dda/pkgs/mkAsset.nix
+@@ -0,0 +1,68 @@
++{
++  stdenvNoCC,
++  lib,
++  type,
++}:
++
++assert lib.elem type [
++  "mod"
++  "soundpack"
++  "tileset"
++];
++
++{
++  modName,
++  version,
++  src,
++  ...
++}@args:
++
++stdenvNoCC.mkDerivation (
++  args
++  // rec {
++    pname = args.pname or "cataclysm-dda-${type}-${modName}";
++
++    modRoot = args.modRoot or ".";
++
++    configurePhase =
++      args.configurePhase or ''
++        runHook preConfigure
++        runHook postConfigure
++      '';
++
++    buildPhase =
++      args.buildPhase or ''
++        runHook preBuild
++        runHook postBuild
++      '';
++
++    checkPhase =
++      args.checkPhase or ''
++        runHook preCheck
++        runHook postCheck
++      '';
++
++    installPhase =
++      let
++        baseDir =
++          {
++            mod = "mods";
++            soundpack = "sound";
++            tileset = "gfx";
++          }
++          .${type};
++      in
++      args.installPhase or ''
++        runHook preInstall
++        destdir="$out/share/cataclysm-dda/${baseDir}"
++        mkdir -p "$destdir"
++        cp -R "${modRoot}" "$destdir/${modName}"
++        runHook postInstall
++      '';
++
++    passthru = {
++      forTiles = true;
++      forCurses = type == "mod";
++    };
 +  }
- )
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8e8b07be4f7f..d4a1f12bb2ff 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -406,6 +406,8 @@ mapAliases {
-   cargo-sync-readme = throw "'cargo-sync-readme' has been removed because upstream 404s"; # Converted to throw 2025-12-18
-   cargonode = throw "'cargonode' has been removed due to lack of upstream maintenance"; # Added 2025-06-18
-   cask = throw "'cask' has been renamed to/replaced by 'emacs.pkgs.cask'"; # Converted to throw 2025-10-27
-+  cataclysm-dda = cataclysmPackages.dark-days-ahead.withTiles; # Added 2025-11-13
-+  cataclysm-dda-git = cataclysmPackages.dark-days-ahead-unstable.withTiles; # Added 2025-11-13
-   cataclysmDDA = warnAlias "'cataclysmDDA' has been renamed cataclysmPackages" cataclysmPackages; # Added 2025-11-13
-   catalyst-browser = throw "'catalyst-browser' has been removed due to a lack of maintenance and not satisfying our security criteria for browsers."; # Added 2025-06-25
-   cataract = throw "'cataract' has been removed due to a lack of maintenace"; # Added 2025-08-25
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f0268187324..fa8b2c824425 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12070,14 +12070,10 @@ with pkgs;
- 
-   cataclysmPackages = recurseIntoAttrs (callPackage ../games/cataclysm-dda { });
- 
--  cataclysm-dda = cataclysmPackages.stable.tiles;
--
--  cataclysm-dda-git = cataclysmPackages.git.tiles;
--
-   construoBase = construo.override {
-     withLibGL = false;
-     withLibGLU = false;
--    withLibglut = false;
-+    withLibglut = true;
-   };
- 
-   crawlTiles = callPackage ../by-name/cr/crawl/package.nix {
++)
