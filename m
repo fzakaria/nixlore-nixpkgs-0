@@ -1,15 +1,20 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.system-monitor: fix order for collisions
-Date: Fri, 14 Nov 2025 17:57:45 +0000
-Message-ID: <461619.c3533920450@nixpkgs.nixlore.dev>
-In-Reply-To: <461619@nixpkgs.nixlore.dev>
-References: <461619@nixpkgs.nixlore.dev>
+Subject: Build failure: cachix on darwin
+Date: Fri, 14 Nov 2025 18:02:04 +0000
+Message-ID: <461651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461619#issuecomment-3533920450
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461651
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like [`GIRepository.Repository`](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20GIRepository.Repository&type=code) is used in a bunch of places, and AFAICT `Repository.dup_default()` is the new way of accessing it: https://gjs-docs.gnome.org/girepository30~3.0/girepository.repository#function-dup_default
+`cachix` now fails to link libnixexpr on *-darwin:
+ https://hydra.nixos.org/build/313304807/nixlog/2/tail
+ https://hydra.nixos.org/build/313304803/nixlog/2/tail
+
+This is currently blocking the `nixpkgs-unstable` channel.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461651
