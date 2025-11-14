@@ -1,55 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aware70" <aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autobrr: 1.68.0 -> 1.69.0
-Date: Fri, 14 Nov 2025 14:22:21 +0000
-Message-ID: <461598.patch.ebe96f7698d0@nixpkgs.nixlore.dev>
-In-Reply-To: <461598@nixpkgs.nixlore.dev>
-References: <461598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] actiona: fix build for Qt 6.10
+Date: Fri, 14 Nov 2025 14:39:32 +0000
+Message-ID: <461599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461598/commits/ebe96f7698d0cd1ba8474fb9521f09ea0142b98f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461599
+X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autobrr/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Fixes build broken by Qt 6.10 upgrade.
 
-diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
-index c407155b262e..b2561d8a2978 100644
---- a/pkgs/by-name/au/autobrr/package.nix
-+++ b/pkgs/by-name/au/autobrr/package.nix
-@@ -13,12 +13,12 @@
- 
- let
-   pname = "autobrr";
--  version = "1.68.0";
-+  version = "1.69.0";
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "autobrr";
-     tag = "v${version}";
--    hash = "sha256-BURejp9ncaSfUw7dq80rFECjWwNSGcRxOTHRBXon67k=";
-+    hash = "sha256-16C160Wg7pm3BoJyyC5tuHdp4H1BDO7GfnA5u0HJ8YM=";
-   };
- 
-   autobrr-web = stdenvNoCC.mkDerivation {
-@@ -41,7 +41,7 @@ let
-         sourceRoot
-         ;
-       fetcherVersion = 1;
--      hash = "sha256-59CNJq0D5TJBL9zccBOjZif+xbNibWDiAQq51BqqQhg=";
-+      hash = "sha256-LOY8fLGsX966MyH4w+pa9tm/5HS6LnGwd51cj8TG6Mk=";
-     };
- 
-     postBuild = ''
-@@ -61,7 +61,7 @@ buildGoModule rec {
-     src
-     ;
- 
--  vendorHash = "sha256-6K//pt5xg1wEHAVe+vP7wicWQ8L/ty3f1PkZhBm8mCE=";
-+  vendorHash = "sha256-7gmF3yQFRqN7Oro/f+jhmxCUU9CltobY6EAoskCZISQ=";
- 
-   preBuild = ''
-     cp -r ${autobrr-web}/* web/dist
+Qt 6.10 no longer provides `*Private` targets automatically when requesting a component with CMake `find_package`, so these must now be explicitly requested when linked against.
+
+ZHF: #457852
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461599
+base-commit: cf7ee62ae1c0e18492bdae52b36deb5d6083a16c
