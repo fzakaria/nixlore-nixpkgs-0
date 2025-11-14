@@ -1,15 +1,23 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "daimond113" <daimond113@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python313Packages.swh-core:_relax_click_depende?= =?utf-8?q?ncy_and_disable_failin=E2=80=A6?=
-Date: Fri, 14 Nov 2025 10:14:08 +0000
-Message-ID: <461506.c3531989132@nixpkgs.nixlore.dev>
-In-Reply-To: <461506@nixpkgs.nixlore.dev>
-References: <461506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: rename mariadb exes due to deprecation
+Date: Fri, 14 Nov 2025 10:16:48 +0000
+Message-ID: <461420.rc2526900626@nixpkgs.nixlore.dev>
+In-Reply-To: <461420.rc2526875585@nixpkgs.nixlore.dev>
+References: <461420@nixpkgs.nixlore.dev> <461420.rc2526875585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461506#issuecomment-3531989132
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461420#discussion_r2526900626
+X-GitHub-Login: daimond113
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed with #459528 (currently on `staging-next`)
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -13,6 +13,9 @@ let
+>    # Oracle MySQL has supported "notify" service type since 8.0
+>    hasNotify = isMariaDB || (isOracle && lib.versionAtLeast cfg.package.version "8.0");
+>  
+> +  isRenamedMariaDB = isMariaDB && lib.versionAtLeast cfg.package.version "10.5";
+> +  exeNamePrefix = if isRenamedMariaDB then "mariadb" else "mysql";
+
+Changed.
