@@ -1,60 +1,30 @@
-From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcupsfilters: apply patches CVE-2025-64503 and CVE-2025-57812
-Date: Fri, 14 Nov 2025 14:15:35 +0000
-Message-ID: <461597.patch.98fbc45e13fd@nixpkgs.nixlore.dev>
-In-Reply-To: <461597@nixpkgs.nixlore.dev>
-References: <461597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rendercanvas: 2.3.0 -> 2.4.1
+Date: Fri, 14 Nov 2025 14:19:40 +0000
+Message-ID: <461584.c3533022996@nixpkgs.nixlore.dev>
+In-Reply-To: <461584@nixpkgs.nixlore.dev>
+References: <461584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461597/commits/98fbc45e13fd8351c49fd5247de771fec33e5e78
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461584#issuecomment-3533022996
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-jpxg-qc2c-hgv4
-https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-rc6w-jmvv-v7gx
-https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-fmvr-45mx-43c6
-https://github.com/OpenPrinting/cups-filters/security/advisories/GHSA-893j-2wr2-wrh9
----
- pkgs/by-name/li/libcupsfilters/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libcupsfilters/package.nix b/pkgs/by-name/li/libcupsfilters/package.nix
-index 65a4d293d91a..8630c5fc3d72 100644
---- a/pkgs/by-name/li/libcupsfilters/package.nix
-+++ b/pkgs/by-name/li/libcupsfilters/package.nix
-@@ -4,6 +4,7 @@
-   dbus,
-   dejavu_fonts,
-   fetchFromGitHub,
-+  fetchpatch,
-   fontconfig,
-   ghostscript,
-   lcms2,
-@@ -31,6 +32,25 @@ stdenv.mkDerivation {
-     hash = "sha256-WEcg+NSsny/N1VAR1ejytM+3nOF3JlNuIUPf4w6N2ew=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/OpenPrinting/cups-filters/security/advisories/GHSA-893j-2wr2-wrh9
-+      name = "CVE-2025-64503.patch";
-+      url = "https://github.com/OpenPrinting/libcupsfilters/commit/fd01543f372ca3ba1f1c27bd3427110fa0094e3f.patch";
-+      # File has been renamed before the fix
-+      decode = "sed -e 's/pdftoraster\.c/pdftoraster\.cxx/g'";
-+      hash = "sha256-cKbDHZEc/A51M+ce3kVsRxjRUWA96ynGv/avpq4iUHU=";
-+    })
-+    (fetchpatch {
-+      # https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-jpxg-qc2c-hgv4
-+      # https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-rc6w-jmvv-v7gx
-+      # https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-fmvr-45mx-43c6
-+      name = "CVE-2025-57812.patch";
-+      url = "https://github.com/OpenPrinting/libcupsfilters/commit/b69dfacec7f176281782e2f7ac44f04bf9633cfa.patch";
-+      hash = "sha256-rPUbgtTu7j3uUZrtUhUPO1vFbV6naxIWsHf6x3JhS74=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461584`
+Commit: `0d6b0468b17a5b4f1036de7bafe92a782354afeb`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rendercanvas
+- python312Packages.rendercanvas.dist
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
