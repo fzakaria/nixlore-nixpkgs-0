@@ -1,21 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] grub2: apply patch for CVE-2025-4382
-Date: Fri, 14 Nov 2025 05:22:02 +0000
-Message-ID: <461466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grub2: apply patch for CVE-2025-4382
+Date: Fri, 14 Nov 2025 05:22:03 +0000
+Message-ID: <461466.patch.a8e70bc2ea1d@nixpkgs.nixlore.dev>
+In-Reply-To: <461466@nixpkgs.nixlore.dev>
+References: <461466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461466/commits/a8e70bc2ea1d42bd4a7b7e1e65e2d26497bc660f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #459793.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 753b67e7d99f792eb6909a8da7d4cb2cf55124fc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/461466
-base-commit: adc635d16ddd9659c57f28323ead5d0ae9ed3263
+ pkgs/tools/misc/grub/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
+index 4e795fd6607e..d81d576aa6c1 100644
+--- a/pkgs/tools/misc/grub/default.nix
++++ b/pkgs/tools/misc/grub/default.nix
+@@ -495,6 +495,11 @@ stdenv.mkDerivation rec {
+       url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=348cd416a3574348f4255bf2b04ec95938990997";
+       hash = "sha256-WBLYQxv8si2tvdPAvbm0/4NNqYWBMJpFV4GC0HhN/kE=";
+     })
++    (fetchpatch {
++      name = "CVE-2025-4382.patch";
++      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=c448f511e74cb7c776b314fcb7943f98d3f22b6d";
++      hash = "sha256-64gMhCEW0aYHt46crX/qN/3Hj8MgvWLazgQlVXqe8LE=";
++    })
+   ];
+ 
+   postPatch =
