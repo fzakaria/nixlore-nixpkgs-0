@@ -1,42 +1,42 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] dgraph: 24.1.4 -> 25.0.0
+Subject: [PATCH 1/1] nuclei: 3.4.10 -> 3.5.1
 Date: Fri, 14 Nov 2025 19:51:32 +0000
-Message-ID: <461679.patch.5d2af6d429c6@nixpkgs.nixlore.dev>
-In-Reply-To: <461679@nixpkgs.nixlore.dev>
-References: <461679@nixpkgs.nixlore.dev>
+Message-ID: <461680.patch.53e3e692df81@nixpkgs.nixlore.dev>
+In-Reply-To: <461680@nixpkgs.nixlore.dev>
+References: <461680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/5d2af6d429c60ccdb5654119a467c6bbf04f3472
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461680/commits/53e3e692df819f00898b59bbf3bb54840932c3d5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dg/dgraph/package.nix | 6 +++---
+ pkgs/by-name/nu/nuclei/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/dg/dgraph/package.nix b/pkgs/by-name/dg/dgraph/package.nix
-index ed43fb9df28a..52c95c22fe2f 100644
---- a/pkgs/by-name/dg/dgraph/package.nix
-+++ b/pkgs/by-name/dg/dgraph/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/nu/nuclei/package.nix b/pkgs/by-name/nu/nuclei/package.nix
+index ce4acf746936..eb13bb875a3f 100644
+--- a/pkgs/by-name/nu/nuclei/package.nix
++++ b/pkgs/by-name/nu/nuclei/package.nix
+@@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "dgraph";
--  version = "24.1.4";
-+  version = "25.0.0";
+   pname = "nuclei";
+-  version = "3.4.10";
++  version = "3.5.1";
  
    src = fetchFromGitHub {
-     owner = "dgraph-io";
-     repo = "dgraph";
-     rev = "v${version}";
--    sha256 = "sha256-tvzX5pkaad/DrJkFIIjxAIJME9KHi/2KONw6fXcml18=";
-+    sha256 = "sha256-8Lh/urzHGIepXQCXawNvJVe8IOzYs4huDOgw2m/oYiM=";
+     owner = "projectdiscovery";
+     repo = "nuclei";
+     tag = "v${version}";
+-    hash = "sha256-lFyp5VXEX0nK83p2LmWdhNoQKvNtgln1GG3OpZEXaL8=";
++    hash = "sha256-85gGcNDuARc7sMJcl3yVwuTYG0laQ5/Uk7qxcXFeViQ=";
    };
  
--  vendorHash = "sha256-eOo2ihaabdhDRATIc5C4YEMBcA0Xl5xzBKW5GJhrTOA=";
-+  vendorHash = "sha256-eArYiLfb8rsFGnPFAoRPQzONifNjds3lahIDRwqz/h0=";
+-  vendorHash = "sha256-cDK0xP3vHRVBeFK2dKDnaCNge7EBKkMcrYen12XI7G0=";
++  vendorHash = "sha256-VKszu2WNLL2gSkgyAoA80HkYGD6kRdfj5fGLErjL86A=";
  
-   doCheck = false;
+   proxyVendor = true; # hash mismatch between Linux and Darwin
  
