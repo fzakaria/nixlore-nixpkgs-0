@@ -1,38 +1,80 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: 0-unstable-2025-11-11 -> 0-unstable-2025-11-14
-Date: Fri, 14 Nov 2025 03:36:12 +0000
-Message-ID: <461451.patch.ecae27e4318d@nixpkgs.nixlore.dev>
-In-Reply-To: <461451@nixpkgs.nixlore.dev>
-References: <461451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsc-leetcode-cli: unbreak
+Date: Fri, 14 Nov 2025 03:41:00 +0000
+Message-ID: <461250.rc2525644860@nixpkgs.nixlore.dev>
+In-Reply-To: <461250.rc2525616777@nixpkgs.nixlore.dev>
+References: <461250@nixpkgs.nixlore.dev> <461250.rc2525616777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461451/commits/ecae27e4318d8943304c403f9b9c247944d61d0f
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461250#discussion_r2525644860
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/models-dev/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/vs/vsc-leetcode-cli/package.nix b/pkgs/by-name/vs/vsc-leetcode-cli/package.nix
+> @@ -19,6 +19,10 @@ buildNpmPackage {
+>  
+>    dontNpmBuild = true;
+>  
+> +  postInstall = ''
+> +    find "$out/lib/node_modules" -xtype l -delete
 
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index 74102aede12c..4395c70bb2ef 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -8,12 +8,12 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "models-dev";
--  version = "0-unstable-2025-11-11";
-+  version = "0-unstable-2025-11-14";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "models.dev";
--    rev = "2273498a2d97d73b19a60e611899073329499d23";
--    hash = "sha256-L+zmAq1efNv77jogWRdUqt6MmFV3zO5mUiUwnozOqZw=";
-+    rev = "83a038148a44242ab39430d41d88e862f782e796";
-+    hash = "sha256-dRHnDRMVObcE26MrD8DCdkdMrxhHYIBF+ZGJTfsrxNs=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
+>removed all symlinks
+
+I intended to remove only the broken symlinks (`-xtype l`), not all of them (`-type l`).
+My motivation is the same as https://github.com/NixOS/nixpkgs/pull/461091#discussion_r2525626026.
+
+```
+> find lib/node_modules -type l
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/detect-libc
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/pkg
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/pkg-fetch
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/escodegen
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/esvalidate
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/sshpk-verify
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/rc
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/eslint
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/which
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/acorn
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/nanoid
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/_mocha
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/jsesc
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/json5
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/prebuild-install
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/esparse
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/uuid
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/parser
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/sshpk-sign
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/js-yaml
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/ncp
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/mocha
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/rimraf
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/mkdirp
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/esgenerate
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/semver
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/nyc
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/sshpk-conv
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/flat
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/he
+lib/node_modules/vsc-leetcode-cli/node_modules/utile/node_modules/.bin/mkdirp
+
+> find lib/node_modules -xtype l
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/detect-libc
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/pkg
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/pkg-fetch
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/rc
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/eslint
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/which
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/nanoid
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/_mocha
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/jsesc
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/json5
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/prebuild-install
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/parser
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/js-yaml
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/mocha
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/semver
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/nyc
+lib/node_modules/vsc-leetcode-cli/node_modules/.bin/flat
+```
