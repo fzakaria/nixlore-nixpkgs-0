@@ -1,15 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.git: 2.31pre20250712_b1245123 -> 2.32pre20250919_07b96c1d
-Date: Fri, 07 Nov 2025 22:58:32 +0000
-Message-ID: <444089.c3505297909@nixpkgs.nixlore.dev>
-In-Reply-To: <444089@nixpkgs.nixlore.dev>
-References: <444089@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_alephone_1.10.1_=E2=86=92_1.11?=
+Date: Fri, 14 Nov 2025 11:09:12 +0000
+Message-ID: <444489.closed.1763118552@nixpkgs.nixlore.dev>
+In-Reply-To: <444489@nixpkgs.nixlore.dev>
+References: <444489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444089#issuecomment-3505297909
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444489
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyabinary https://github.com/NixOS/nixpkgs/pull/459601.
+Closed.
