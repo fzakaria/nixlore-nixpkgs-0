@@ -1,35 +1,58 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mt32emu-qt: Generate cmakeFlags via lib.cmakeBool
-Date: Fri, 14 Nov 2025 22:38:19 +0000
-Message-ID: <461740.patch.cb0e6f044aa8@nixpkgs.nixlore.dev>
-In-Reply-To: <461740@nixpkgs.nixlore.dev>
-References: <461740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.testcontainers: 4.13.2 -> 4.13.3
+Date: Fri, 14 Nov 2025 22:41:05 +0000
+Message-ID: <461741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461740/commits/cb0e6f044aa8a109cb81598ffdcb5ae38d7f9614
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461741
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mt32emu-qt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/mt/mt32emu-qt/package.nix b/pkgs/by-name/mt/mt32emu-qt/package.nix
-index ab356671d063..135f8e7431b1 100644
---- a/pkgs/by-name/mt/mt32emu-qt/package.nix
-+++ b/pkgs/by-name/mt/mt32emu-qt/package.nix
-@@ -59,9 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional withJack libjack2;
- 
-   cmakeFlags = [
--    "-Dmt32emu-qt_USE_PULSEAUDIO_DYNAMIC_LOADING=OFF"
--    "-Dmunt_WITH_MT32EMU_QT=ON"
--    "-Dmunt_WITH_MT32EMU_SMF2WAV=OFF"
-+    (lib.cmakeBool "mt32emu-qt_USE_PULSEAUDIO_DYNAMIC_LOADING" false)
-+    (lib.cmakeBool "munt_WITH_MT32EMU_QT" true)
-+    (lib.cmakeBool "munt_WITH_MT32EMU_SMF2WAV" false)
-   ];
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+Diff: https://github.com/testcontainers/testcontainers-python/compare/testcontainers-v4.13.2...testcontainers-v4.13.3
+Changelog: https://github.com/testcontainers/testcontainers-python/releases/tag/testcontainers-v4.13.3
+
+cc @onny
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461741
+base-commit: a4c5345233cb566c60806545e38c6664ccd38c0f
