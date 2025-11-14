@@ -1,35 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aware70" <aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydralauncher: 3.7.3 -> 3.7.4
-Date: Fri, 14 Nov 2025 16:54:21 +0000
-Message-ID: <461635.patch.a2b1db51aed5@nixpkgs.nixlore.dev>
-In-Reply-To: <461635@nixpkgs.nixlore.dev>
-References: <461635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tenacity: fix build with ffmpeg 7 pin
+Date: Fri, 14 Nov 2025 16:55:20 +0000
+Message-ID: <461636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461635/commits/a2b1db51aed56d3848d2e2c22f16770ce4557752
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461636
+X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydralauncher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`tenacity` uses `-lpostproc` in `NIX_LDFLAGS` which is acquired from the `ffmpeg` dependency, but this library was specifically removed from ffmpeg 8, seen [here](https://github.com/NixOS/nixpkgs/blob/15321b1c95c329035dc890e4a9b3ed5a8a0e5d8e/pkgs/development/libraries/ffmpeg/generic.nix#L213).
 
-diff --git a/pkgs/by-name/hy/hydralauncher/package.nix b/pkgs/by-name/hy/hydralauncher/package.nix
-index 5153c04bd11f..18f0b9992470 100644
---- a/pkgs/by-name/hy/hydralauncher/package.nix
-+++ b/pkgs/by-name/hy/hydralauncher/package.nix
-@@ -6,10 +6,10 @@
- }:
- let
-   pname = "hydralauncher";
--  version = "3.7.3";
-+  version = "3.7.4";
-   src = fetchurl {
-     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
--    hash = "sha256-prX/6cmWEz81nj/W28QbclyaJyNmGOug/ANXee3e0Cs=";
-+    hash = "sha256-A68WatvQrq7QI7DvzFNkG5Sgsz6fZkaxc1soeAaDwOs=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname src version; };
+Pinning to `ffmpeg_7` fixes this. I suspect some significant upstream changes might be necessary to support ffmpeg 8.
+
+Fixes: #461508.
+ZHF: #457852
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461636
+base-commit: e149b0d840d19af5802890cae56c21ba9a63ba23
