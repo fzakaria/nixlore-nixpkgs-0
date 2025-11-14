@@ -1,17 +1,15 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blivet: use GIRepository 3.0, fix `prepend_search_path` call
-Date: Fri, 14 Nov 2025 22:06:23 +0000
-Message-ID: <461722.r3467015334@nixpkgs.nixlore.dev>
-In-Reply-To: <461722@nixpkgs.nixlore.dev>
-References: <461722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.20.0 -> 0.20.1
+Date: Fri, 14 Nov 2025 22:06:35 +0000
+Message-ID: <461706.c3534833378@nixpkgs.nixlore.dev>
+In-Reply-To: <461706@nixpkgs.nixlore.dev>
+References: <461706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461722#pullrequestreview-3467015334
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461706#issuecomment-3534833378
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: CyberShadow <CyberShadow@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
