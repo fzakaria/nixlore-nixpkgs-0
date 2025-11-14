@@ -1,48 +1,15 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] rustPlatform: run cargoDepsHook inside cargoSetupPostUnpackHook
-Date: Fri, 14 Nov 2025 09:49:14 +0000
-Message-ID: <461523.patch.cdb722fa01b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] dav1d: 1.5.1 -> 1.5.2 (#457539)
+Date: Fri, 14 Nov 2025 09:49:15 +0000
+Message-ID: <461523.patch.6672824c7a13@nixpkgs.nixlore.dev>
 In-Reply-To: <461523@nixpkgs.nixlore.dev>
 References: <461523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/cdb722fa01b243c104b74efcb896462d218ff8d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/6672824c7a1399883ec05cebf35acd2ef0192d38
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/build-rust-package/default.nix | 5 -----
- pkgs/build-support/rust/hooks/cargo-setup-hook.sh      | 2 ++
- 2 files changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index 1e500cd82c97..7ad39a58935c 100644
---- a/pkgs/build-support/rust/build-rust-package/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -162,11 +162,6 @@ lib.extendMkDerivation {
- 
-       patches = cargoPatches ++ patches;
- 
--      postUnpack = ''
--        eval "$cargoDepsHook"
--      ''
--      + (args.postUnpack or "");
--
-       configurePhase =
-         args.configurePhase or ''
-           runHook preConfigure
-diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-index 1c779a6541d8..4ba6760a1a23 100644
---- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-@@ -1,6 +1,8 @@
- cargoSetupPostUnpackHook() {
-     echo "Executing cargoSetupPostUnpackHook"
- 
-+    eval "${cargoDepsHook-}"
-+
-     # Some cargo builds include build hooks that modify their own vendor
-     # dependencies. This copies the vendor directory into the build tree and makes
-     # it writable. If we're using a tarball, the unpackFile hook already handles
+[nixlore: commit 6672824c7a1399883ec05cebf35acd2ef0192d38 is a merge and has no patch of its own.]
