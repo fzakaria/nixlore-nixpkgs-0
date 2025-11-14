@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] libcap: fix cross-compilation from darwin
-Date: Fri, 14 Nov 2025 19:58:58 +0000
-Message-ID: <461679.reopened.1763150338@nixpkgs.nixlore.dev>
-In-Reply-To: <461679@nixpkgs.nixlore.dev>
-References: <461679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vis: add mainProgram
+Date: Fri, 14 Nov 2025 19:59:06 +0000
+Message-ID: <461557.r3466608812@nixpkgs.nixlore.dev>
+In-Reply-To: <461557@nixpkgs.nixlore.dev>
+References: <461557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461557#pullrequestreview-3466608812
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
