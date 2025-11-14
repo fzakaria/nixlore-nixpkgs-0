@@ -1,15 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] electron-{source,bin,chromedriver}: updates, electron-source_39: fix build
-Date: Fri, 14 Nov 2025 23:36:17 +0000
-Message-ID: <460922.r3467194271@nixpkgs.nixlore.dev>
-In-Reply-To: <460922@nixpkgs.nixlore.dev>
-References: <460922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.types-aiobotocore-*: 2.24.3 -> 2.25.1
+Date: Fri, 14 Nov 2025 23:48:29 +0000
+Message-ID: <460718.merged.1763164109@nixpkgs.nixlore.dev>
+In-Reply-To: <460718@nixpkgs.nixlore.dev>
+References: <460718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460922#pullrequestreview-3467194271
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460718
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You first fixed electron_39 build, and then broke it again in 5bcfc655f07e1ca4e7db969044cb8b58454810f3
+Merged into master as 0d1df6d67c174ac7a562e4e0bddb960f3e20b14c.
