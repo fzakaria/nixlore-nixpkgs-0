@@ -1,40 +1,19 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imhex: fix build
-Date: Fri, 14 Nov 2025 04:57:02 +0000
-Message-ID: <461461.patch.c789c697d524@nixpkgs.nixlore.dev>
-In-Reply-To: <461461@nixpkgs.nixlore.dev>
-References: <461461@nixpkgs.nixlore.dev>
+Subject: Re: nixos/system-path: files from propagated outputs, like `terminfo`, are superceded by their namesakes from `corePackages`
+Date: Fri, 14 Nov 2025 04:57:20 +0000
+Message-ID: <461348.c3530835353@nixpkgs.nixlore.dev>
+In-Reply-To: <461348@nixpkgs.nixlore.dev>
+References: <461348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461461/commits/c789c697d524fa148266b224a74d9e39e69736a1
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461348#issuecomment-3530835353
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imhex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> having the terminal without its own terminfo
 
-diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-index 1ee656cdc5c5..794dbf6a60ae 100644
---- a/pkgs/by-name/im/imhex/package.nix
-+++ b/pkgs/by-name/im/imhex/package.nix
-@@ -17,7 +17,7 @@
-   python3,
-   jansson,
-   curl,
--  fmt,
-+  fmt_11,
-   nlohmann_json,
-   yara,
-   rsync,
-@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     curl
-     dbus
-     file
--    fmt
-+    fmt_11
-     glfw3
-     gtk3
-     jansson
+they're not technically without their terminfos -- those are propagated: https://github.com/NixOS/nixpkgs/blob/7a81b4060c5e98733feafa353e247439431b4e41/pkgs/by-name/al/alacritty/package.nix#L134-L135 and https://github.com/NixOS/nixpkgs/blob/7a81b4060c5e98733feafa353e247439431b4e41/pkgs/by-name/st/st/package.nix#L65-L66
+
+the propagation itself is iffy
