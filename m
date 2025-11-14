@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "galenhuntington" <galenhuntington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tutanota-desktop: 314.251030.0 -> 314.251111.0
-Date: Fri, 14 Nov 2025 22:08:25 +0000
-Message-ID: <461720.merged.1763158105@nixpkgs.nixlore.dev>
-In-Reply-To: <461720@nixpkgs.nixlore.dev>
-References: <461720@nixpkgs.nixlore.dev>
+Subject: Re: tmux and bash-completion: Conflicting completion files
+Date: Fri, 14 Nov 2025 22:09:31 +0000
+Message-ID: <461700.c3534842416@nixpkgs.nixlore.dev>
+In-Reply-To: <461700@nixpkgs.nixlore.dev>
+References: <461700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461720
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461700#issuecomment-3534842416
+X-GitHub-Login: galenhuntington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8b2991f0ef12cb64fba1cd7efed2b8f35710fc71.
+I am using Home Manager with the `nixos-unstable` branch, and had `home.packages = [ … bash-completion … tmux … ]`, and get the error above.  (I am not on NixOS, but running Nix on top of Debian, so that may be a difference.)
+
+For now my workaround is
+```
+bash-completion.overrideAttrs (old: { postInstall = "rm $out/share/bash-completion/completions/tmux"; })`
+```
+Not elegant but it prevents the conflict.
