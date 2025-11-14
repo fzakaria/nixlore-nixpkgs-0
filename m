@@ -1,29 +1,29 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "atagen" <atagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 17.0.2 -> 18.0.0
-Date: Fri, 14 Nov 2025 04:10:03 +0000
-Message-ID: <461366.c3530747994@nixpkgs.nixlore.dev>
-In-Reply-To: <461366@nixpkgs.nixlore.dev>
-References: <461366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.python-jsonrpc-server: drop"
+Date: Fri, 14 Nov 2025 04:12:47 +0000
+Message-ID: <461423.rc2525680931@nixpkgs.nixlore.dev>
+In-Reply-To: <461423.patch.61598767dbea@nixpkgs.nixlore.dev>
+References: <461423@nixpkgs.nixlore.dev> <461423.patch.61598767dbea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461366#issuecomment-3530747994
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461423#discussion_r2525680931
+X-GitHub-Login: atagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/python-jsonrpc-server/default.nix b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  pythonImportsCheck = [ "pyls_jsonrpc" ];
+> +
+> +  meta = with lib; {
+> +    description = "Module for erver implementation of the JSON RPC 2.0 protocol";
+> +    homepage = "https://github.com/palantir/python-jsonrpc-server";
+> +    changelog = "https://github.com/palantir/python-jsonrpc-server/releases/tag/${version}";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ mic92 ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+should @Mic92 be removed as maintainer?
 
-Command: `nixpkgs-review pr 461366 --package qtcreator --package qt6Packages.qodeassist-plugin`
-Commit: `4924ff312d4ee28bfda1e9385dfc2aac2d61fda0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- qt6Packages.qodeassist-plugin
-- qtcreator
-- qtcreator.dev (qtcreator.dev.dev)
+he approved of removing it here: https://github.com/NixOS/nixpkgs/pull/460711#issuecomment-3526122537
