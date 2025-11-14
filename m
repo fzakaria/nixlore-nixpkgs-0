@@ -1,47 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfietz@github" <jfietz@github>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] fishnet: 2.11.0 -> 2.12.0
-Date: Fri, 14 Nov 2025 19:51:54 +0000
-Message-ID: <461679.patch.f251798ebe05@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] ucx: fix `./configure` error due to strict_deps and incorrect package
+Date: Fri, 14 Nov 2025 19:51:55 +0000
+Message-ID: <461679.patch.dd21a6dbf358@nixpkgs.nixlore.dev>
 In-Reply-To: <461679@nixpkgs.nixlore.dev>
 References: <461679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/f251798ebe0544d2aaea12e0361021fc457be487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/dd21a6dbf358c5286db83f9b19add2bda91e89f9
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fishnet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The package was failing after strict_deps was enabled because a
+line-change described in the todo at the top was not made. This commit
+corrects this issue and follows the guidance from the todo.
 
-diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
-index 7f0d006c6d32..b14ef5d13137 100644
---- a/pkgs/by-name/fi/fishnet/package.nix
-+++ b/pkgs/by-name/fi/fishnet/package.nix
-@@ -28,13 +28,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fishnet";
--  version = "2.11.0";
-+  version = "2.12.0";
+Fixes: #459635
+---
+ pkgs/by-name/uc/ucx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/uc/ucx/package.nix b/pkgs/by-name/uc/ucx/package.nix
+index 570ea4737645..ac43c32435bd 100644
+--- a/pkgs/by-name/uc/ucx/package.nix
++++ b/pkgs/by-name/uc/ucx/package.nix
+@@ -102,7 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-dm"
+     "--with-verbs=${lib.getDev rdma-core}"
+   ]
+-  ++ lib.optionals enableCuda [ "--with-cuda=${cudaPackages.cuda_cudart}" ]
++  ++ lib.optionals enableCuda [ "--with-cuda=${cudaPackages.cuda_nvcc}" ]
+   ++ lib.optionals enableRocm [ "--with-rocm=${rocm}" ];
  
-   src = fetchFromGitHub {
-     owner = "lichess-org";
-     repo = "fishnet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hdeg8fqrzBwXgGteapFt0Aec5/yxmRRY2ZvKl2JoJV4=";
-+    hash = "sha256-35/izbCfDA5R+HudL8gdk7CVmwu+GLuVtwTuYAwSBDg=";
-     fetchSubmodules = true;
-   };
- 
-@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     cp -v '${nnueSmall}' 'Fairy-Stockfish/src/${nnueSmallFile}'
-   '';
- 
--  cargoHash = "sha256-zceH1Ctj4p5deMWQYpoSSvkbT9Y3bcaBw4Pti62ckqU=";
-+  cargoHash = "sha256-cBNooWIVRk3DsXuF03mSOPYrgadxg8gEhG2aReeUkGs=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+   postInstall = ''
