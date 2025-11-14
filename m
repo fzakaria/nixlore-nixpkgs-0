@@ -1,55 +1,80 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "mrtnvgr" <martynovegorOF@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] auburn-sounds-graillon: init at 3.1.1
-Date: Fri, 14 Nov 2025 09:52:49 +0000
-Message-ID: <461524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] auburn-sounds-graillon: init at 3.1.1
+Date: Fri, 14 Nov 2025 09:52:50 +0000
+Message-ID: <461524.patch.65c2f2e0d880@nixpkgs.nixlore.dev>
+In-Reply-To: <461524@nixpkgs.nixlore.dev>
+References: <461524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461524/commits/65c2f2e0d8809b26b73feae87ed198b76adb053e
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This plugin is paid, but has a free version which works fine without any license, "time bombing" or random audio cuts.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../au/auburn-sounds-graillon/package.nix     | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/au/auburn-sounds-graillon/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461524
-base-commit: e4220e2d97eb18a4f508647f452f7d7d397fa7c9
+diff --git a/pkgs/by-name/au/auburn-sounds-graillon/package.nix b/pkgs/by-name/au/auburn-sounds-graillon/package.nix
+new file mode 100644
+index 000000000000..4a0961b028d0
+--- /dev/null
++++ b/pkgs/by-name/au/auburn-sounds-graillon/package.nix
+@@ -0,0 +1,55 @@
++{
++  stdenvNoCC,
++  lib,
++  fetchzip,
++  autoPatchelfHook,
++  libX11,
++  libgcc,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  name = "auburn-sounds-graillon";
++  version = "3.1.1";
++
++  src = fetchzip {
++    url = "https://www.auburnsounds.com/downloads/Graillon-FREE-${finalAttrs.version}.zip";
++    hash = "sha256-xIy89I9hXO1Dllwb8uv2/A2a63iSRc9pc/IHxNVjjFM=";
++  };
++
++  nativeBuildInputs = [ autoPatchelfHook ];
++
++  buildInputs = [
++    libX11
++    libgcc
++  ];
++
++  installPhase =
++    let
++      mkInstaller = format: ''
++        mkdir -p $out/lib/${format}
++        cp -r "Linux-64b-${lib.toUpper format}-FREE/Auburn Sounds Graillon 3.${format}" $out/lib/${format}
++      '';
++      mkInstallers = formats: lib.concatStringsSep "\n" (map mkInstaller formats);
++    in
++    ''
++      runHook preInstall
++
++      pushd Linux
++        ${mkInstallers [
++          "clap"
++          "lv2"
++          "vst3"
++        ]}
++      popd
++
++      runHook postInstall
++    '';
++
++  meta = {
++    description = "Enhanced pitch correction tool";
++    homepage = "https://www.auburnsounds.com/products/Graillon.html";
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    platforms = [ "x86_64-linux" ];
++    license = lib.licenses.unfree;
++    maintainers = [ lib.maintainers.mrtnvgr ];
++  };
++})
