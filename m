@@ -1,27 +1,15 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
-Date: Thu, 13 Nov 2025 20:27:19 +0000
-Message-ID: <456702.rc2524839119@nixpkgs.nixlore.dev>
-In-Reply-To: <456702.rc2524755893@nixpkgs.nixlore.dev>
-References: <456702@nixpkgs.nixlore.dev> <456702.rc2524755893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonvpn-gui: migrate to pkgs/by-name
+Date: Fri, 14 Nov 2025 02:47:06 +0000
+Message-ID: <456782.c3530588042@nixpkgs.nixlore.dev>
+In-Reply-To: <456782@nixpkgs.nixlore.dev>
+References: <456782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#discussion_r2524839119
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456782#issuecomment-3530588042
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deadlock-modmanager/package.nix b/pkgs/by-name/de/deadlock-modmanager/package.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +  gst_all_1,
-> +  makeDesktopItem,
-> +  fontconfig,
-> +  nix-update-script,
-> +}:
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "deadlock-modmanager";
-
-true, forgot about that. pr and commit names as well.
+Version bumps superseded by https://github.com/NixOS/nixpkgs/pull/456599. Once that's merged, this PR can do the `pkgs/by-name` move.
