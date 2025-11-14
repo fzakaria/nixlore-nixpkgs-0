@@ -1,12 +1,12 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] elmPackages.elm-upgrade: migrate from internal node-packages.nix set
-Date: Fri, 14 Nov 2025 23:09:59 +0000
-Message-ID: <461751.patch.8fbb32445cd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] elmPackages.elm-verify-examples: migrate from internal node-packages.nix set
+Date: Fri, 14 Nov 2025 23:10:00 +0000
+Message-ID: <461751.patch.2767324cf8bb@nixpkgs.nixlore.dev>
 In-Reply-To: <461751@nixpkgs.nixlore.dev>
 References: <461751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461751/commits/8fbb32445cd8c9a10dfd8217a944d073d715091a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461751/commits/2767324cf8bbdcaf5f7b9a800caf73a398b248f0
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,737 +14,445 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/development/compilers/elm/default.nix    |   2 +
- .../elm/packages/elm-upgrade/default.nix      |  39 ++
- .../compilers/elm/packages/node/default.nix   |   1 -
+ .../packages/elm-verify-examples/default.nix  |  50 ++++++
+ .../packages/elm-verify-examples/elm-srcs.nix |  62 +++++++
+ .../packages/elm-verify-examples/registry.dat | Bin 0 -> 298 bytes
+ .../packages/elm-verify-examples/update.sh    |  17 ++
+ .../compilers/elm/packages/node/default.nix   |  12 --
  .../elm/packages/node/node-packages.json      |   1 -
- .../elm/packages/node/node-packages.nix       | 416 ------------------
- 5 files changed, 41 insertions(+), 418 deletions(-)
- create mode 100644 pkgs/development/compilers/elm/packages/elm-upgrade/default.nix
+ .../elm/packages/node/node-packages.nix       | 170 ------------------
+ 8 files changed, 131 insertions(+), 183 deletions(-)
+ create mode 100644 pkgs/development/compilers/elm/packages/elm-verify-examples/default.nix
+ create mode 100644 pkgs/development/compilers/elm/packages/elm-verify-examples/elm-srcs.nix
+ create mode 100644 pkgs/development/compilers/elm/packages/elm-verify-examples/registry.dat
+ create mode 100755 pkgs/development/compilers/elm/packages/elm-verify-examples/update.sh
 
 diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index 5b2e8ce70126..9517b3ebe947 100644
+index 9517b3ebe947..696a00d1e825 100644
 --- a/pkgs/development/compilers/elm/default.nix
 +++ b/pkgs/development/compilers/elm/default.nix
-@@ -73,6 +73,8 @@ lib.makeScope pkgs.newScope (
+@@ -75,6 +75,8 @@ lib.makeScope pkgs.newScope (
  
-       elm-test = callPackage ./packages/elm-test { };
+       elm-upgrade = callPackage ./packages/elm-upgrade { };
  
-+      elm-upgrade = callPackage ./packages/elm-upgrade { };
++      elm-verify-examples = callPackage ./packages/elm-verify-examples { };
 +
        lamdera = callPackage ./packages/lamdera { };
      }
    )
-diff --git a/pkgs/development/compilers/elm/packages/elm-upgrade/default.nix b/pkgs/development/compilers/elm/packages/elm-upgrade/default.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-verify-examples/default.nix b/pkgs/development/compilers/elm/packages/elm-verify-examples/default.nix
 new file mode 100644
-index 000000000000..6e7e6b1f82d5
+index 000000000000..887eec701cc7
 --- /dev/null
-+++ b/pkgs/development/compilers/elm/packages/elm-upgrade/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/compilers/elm/packages/elm-verify-examples/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildNpmPackage,
 +  fetchFromGitHub,
-+  nix-update-script,
++  elmPackages,
 +}:
 +
 +buildNpmPackage (finalAttrs: {
-+  pname = "elm-upgrade";
-+  version = "0.19.8";
++  pname = "elm-verify-examples";
++  version = "6.0.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "avh4";
-+    repo = "elm-upgrade";
++    owner = "stoeffel";
++    repo = "elm-verify-examples";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-frMh8PO9pDYTH03WlDUHuP3QPAz/oubxMYCcMlCU1MQ=";
++    hash = "sha256-HUmIrwmJyGvkCRHRiA069Aj25WBIGtJ7DJxwwF6OvWU=";
 +  };
 +
-+  npmDepsHash = "sha256-QP2dlsZb43/p3+P+uNPn3hd3zbKtlYRVl0ABXbv12V4=";
++  npmDepsHash = "sha256-frNCo97GOwiClzQwRXHpqqjimJrmipsBebAshJqGZco=";
 +
-+  dontNpmBuild = true;
++  nativeBuildInputs = [
++    elmPackages.elm
++  ];
 +
 +  npmFlags = [ "--ignore-scripts" ];
 +
-+  postInstall = ''
-+    rm -rf $out/lib/node_modules/elm-upgrade/node_modules/.bin
++  buildPhase = ''
++    runHook preBuild
++    make build
++    runHook postBuild
 +  '';
 +
-+  passthru.updateScript = nix-update-script { };
++  postConfigure = (
++    elmPackages.fetchElmDeps {
++      elmPackages = import ./elm-srcs.nix;
++      elmVersion = elmPackages.elm.version;
++      registryDat = ./registry.dat;
++    }
++  );
++
++  passthru.updateScript = ./update.sh;
 +
 +  meta = {
-+    changelog = "https://github.com/avh4/elm-upgrade/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    description = "Upgrade your Elm 0.18 projects to Elm 0.19";
-+    homepage = "https://github.com/avh4/elm-upgrade";
-+    license = lib.licenses.mit;
++    description = "Verify examples in your docs";
++    homepage = "https://github.com/stoeffel/elm-verify-examples";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
-+    mainProgram = "elm-upgrade";
++    mainProgram = "elm-verify-examples";
 +  };
 +})
+diff --git a/pkgs/development/compilers/elm/packages/elm-verify-examples/elm-srcs.nix b/pkgs/development/compilers/elm/packages/elm-verify-examples/elm-srcs.nix
+new file mode 100644
+index 000000000000..127f9edad352
+--- /dev/null
++++ b/pkgs/development/compilers/elm/packages/elm-verify-examples/elm-srcs.nix
+@@ -0,0 +1,62 @@
++{
++
++  "elm-community/list-extra" = {
++    sha256 = "02grd0p5hc2gvdy4n723d1s28pm1grn95jrzic6jcgb26qh16vcc";
++    version = "8.7.0";
++  };
++
++  "elm/browser" = {
++    sha256 = "0nagb9ajacxbbg985r4k9h0jadqpp0gp84nm94kcgbr5sf8i9x13";
++    version = "1.0.2";
++  };
++
++  "elm/core" = {
++    sha256 = "19w0iisdd66ywjayyga4kv2p1v9rxzqjaxhckp8ni6n8i0fb2dvf";
++    version = "1.0.5";
++  };
++
++  "elm/html" = {
++    sha256 = "1n3gpzmpqqdsldys4ipgyl1zacn0kbpc3g4v3hdpiyfjlgh8bf3k";
++    version = "1.0.0";
++  };
++
++  "elm/json" = {
++    sha256 = "0kjwrz195z84kwywaxhhlnpl3p251qlbm5iz6byd6jky2crmyqyh";
++    version = "1.1.3";
++  };
++
++  "elm/regex" = {
++    sha256 = "0lijsp50w7n1n57mjg6clpn9phly8vvs07h0qh2rqcs0f1jqvsa2";
++    version = "1.0.0";
++  };
++
++  "elm/time" = {
++    sha256 = "0vch7i86vn0x8b850w1p69vplll1bnbkp8s383z7pinyg94cm2z1";
++    version = "1.0.0";
++  };
++
++  "elm/url" = {
++    sha256 = "0av8x5syid40sgpl5vd7pry2rq0q4pga28b4yykn9gd9v12rs3l4";
++    version = "1.0.0";
++  };
++
++  "elm/virtual-dom" = {
++    sha256 = "1yvb8px2z62xd578ag2q0r5hd1vkz9y7dfkx05355iiy1d7jwq4v";
++    version = "1.0.3";
++  };
++
++  "elm-explorations/test" = {
++    sha256 = "0q3bplgdd2q0zkfcbfjr44mm7ip98ijqarzzsq0kg4hvysdhhzgs";
++    version = "2.1.2";
++  };
++
++  "elm/bytes" = {
++    sha256 = "02ywbf52akvxclpxwj9n04jydajcbsbcbsnjs53yjc5lwck3abwj";
++    version = "1.0.8";
++  };
++
++  "elm/random" = {
++    sha256 = "138n2455wdjwa657w6sjq18wx2r0k60ibpc4frhbqr50sncxrfdl";
++    version = "1.0.0";
++  };
++}
+diff --git a/pkgs/development/compilers/elm/packages/elm-verify-examples/registry.dat b/pkgs/development/compilers/elm/packages/elm-verify-examples/registry.dat
+new file mode 100644
+index 0000000000000000000000000000000000000000..988d12ad1f189a4fcc19405b80cc98ba16be8f2d
+GIT binary patch
+literal 298
+zcmZR803Ha%z{8xHlgpk|lwV$)TExh}1Qlig39}|umZTOlGH@UZvLxphr7|+GqKIXb
+z<mNEKL>R!DS+a`r^B5VKVWJ=d*@_bLQu1@rRI(POrl(e*39^)A=BA>FF_#vh+rnLz
+zSyWP*n4=3e7H%1DYEG_ha(-@ZX<lYYC09;nafxnfMM+U22RqC?3<4lEsTBn|`9+B(
+SnfZCeEG4PMB}|O)AOHZJT{S!a
+
+literal 0
+HcmV?d00001
+
+diff --git a/pkgs/development/compilers/elm/packages/elm-verify-examples/update.sh b/pkgs/development/compilers/elm/packages/elm-verify-examples/update.sh
+new file mode 100755
+index 000000000000..2bc827f3c5ca
+--- /dev/null
++++ b/pkgs/development/compilers/elm/packages/elm-verify-examples/update.sh
+@@ -0,0 +1,17 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash -p nix-update elm2nix nixfmt
++
++set -eu -o pipefail
++
++PACKAGE_DIR=$(realpath "$(dirname "$0")")
++
++# Update version, src and npm deps
++nix-update "$UPDATE_NIX_ATTR_PATH"
++
++# Update elm deps
++cp "$(nix-build -A "$UPDATE_NIX_ATTR_PATH".src)/elm.json" elm.json
++trap 'rm -rf elm.json registry.dat &> /dev/null' EXIT
++elm2nix convert >"$PACKAGE_DIR/elm-srcs.nix"
++nixfmt "$PACKAGE_DIR/elm-srcs.nix"
++elm2nix snapshot
++cp registry.dat "$PACKAGE_DIR/registry.dat"
 diff --git a/pkgs/development/compilers/elm/packages/node/default.nix b/pkgs/development/compilers/elm/packages/node/default.nix
-index fd6fb85f2de0..92f40d36ee10 100644
+index 92f40d36ee10..c3cff6a18b46 100644
 --- a/pkgs/development/compilers/elm/packages/node/default.nix
 +++ b/pkgs/development/compilers/elm/packages/node/default.nix
-@@ -17,7 +17,6 @@ with self;
- with elmLib;
- {
-   inherit (nodePkgs)
--    elm-upgrade
-     elm-xref
+@@ -21,18 +21,6 @@ with elmLib;
      elm-git-install
      ;
+ 
+-  elm-verify-examples = nodePkgs.elm-verify-examples // {
+-    meta =
+-      with lib;
+-      nodePkgs.elm-verify-examples.meta
+-      // {
+-        description = "Verify examples in your docs";
+-        homepage = "https://github.com/stoeffel/elm-verify-examples";
+-        license = licenses.bsd3;
+-        maintainers = [ maintainers.turbomack ];
+-      };
+-  };
+-
+   create-elm-app = patchNpmElm nodePkgs.create-elm-app // {
+     meta =
+       with lib;
 diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.json b/pkgs/development/compilers/elm/packages/node/node-packages.json
-index d0f04aa6f4ce..834d16602e2b 100644
+index 834d16602e2b..377909773f35 100644
 --- a/pkgs/development/compilers/elm/packages/node/node-packages.json
 +++ b/pkgs/development/compilers/elm/packages/node/node-packages.json
 @@ -1,5 +1,4 @@
  [
--  "elm-upgrade",
-   "elm-verify-examples",
+-  "elm-verify-examples",
    "elm-xref",
    "create-elm-app",
+   "elm-optimize-level-2",
 diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.nix b/pkgs/development/compilers/elm/packages/node/node-packages.nix
-index a9b4a6bde277..ff2806560fd0 100644
+index ff2806560fd0..99f6ea1b3f74 100644
 --- a/pkgs/development/compilers/elm/packages/node/node-packages.nix
 +++ b/pkgs/development/compilers/elm/packages/node/node-packages.nix
-@@ -1092,15 +1092,6 @@ let
-         sha512 = "c83qWb22rNRuB0UaVCI0uRPNRr8Z0FWnEIvT47jiHAmOIUHbBOg5XvV7pM5x+rKn9HRpjxquDbXYSXr3fAKFcw==";
+@@ -2829,15 +2829,6 @@ let
+         sha512 = "PYeGSEmmHM6zvoef2w8TPzlrnNpXIjTipYK780YswmIP9vjxmd6Y2a3CB2Ks6/AU8NHjZugXvo8w3oWM2qnwXA==";
        };
      };
--    "@sindresorhus/is-2.1.1" = {
--      name = "_at_sindresorhus_slash_is";
--      packageName = "@sindresorhus/is";
--      version = "2.1.1";
+-    "cliui-8.0.1" = {
+-      name = "cliui";
+-      packageName = "cliui";
+-      version = "8.0.1";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/@sindresorhus/is/-/is-2.1.1.tgz";
--        sha512 = "/aPsuoj/1Dw/kzhkgz+ES6TxG0zfTMGLwuK2ZG00k/iJzYHTLCE8mVU8EPqEOp/lmxPoq1C1C9RYToRKb2KEfg==";
--      };
--    };
-     "@sindresorhus/merge-streams-2.3.0" = {
-       name = "_at_sindresorhus_slash_merge-streams";
-       packageName = "@sindresorhus/merge-streams";
-@@ -1119,24 +1110,6 @@ let
-         sha512 = "tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==";
-       };
-     };
--    "@szmarczak/http-timer-4.0.6" = {
--      name = "_at_szmarczak_slash_http-timer";
--      packageName = "@szmarczak/http-timer";
--      version = "4.0.6";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/@szmarczak/http-timer/-/http-timer-4.0.6.tgz";
--        sha512 = "4BAffykYOgO+5nzBWYwE3W90sBgLJoUPRWWcL8wlyiM8IB8ipJz3UMJ9KXQd1RKQXpKp8Tutn80HZtWsu2u76w==";
--      };
--    };
--    "@types/cacheable-request-6.0.3" = {
--      name = "_at_types_slash_cacheable-request";
--      packageName = "@types/cacheable-request";
--      version = "6.0.3";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/@types/cacheable-request/-/cacheable-request-6.0.3.tgz";
--        sha512 = "IQ3EbTzGxIigb1I3qPZc1rWJnH0BmSKv5QYTalEwweFvyBDLSAe24zP0le/hyi7ecGfZVlIVAg4BZqb8WBwKqw==";
--      };
--    };
-     "@types/configstore-2.1.1" = {
-       name = "_at_types_slash_configstore";
-       packageName = "@types/configstore";
-@@ -1200,15 +1173,6 @@ let
-         sha512 = "h4lTMgMJctJybDp8CQrxTUiiYmedihHWkjnF/8Pxseu2S6Nlfcy8kwboQ8yejh456rP2yWoEVm1sS/FVsfM48w==";
-       };
-     };
--    "@types/http-cache-semantics-4.0.4" = {
--      name = "_at_types_slash_http-cache-semantics";
--      packageName = "@types/http-cache-semantics";
--      version = "4.0.4";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/@types/http-cache-semantics/-/http-cache-semantics-4.0.4.tgz";
--        sha512 = "1m0bIFVc7eJWyve9S0RnuRgcQqF/Xd5QsUZAZeQFr1Q3/p9JWoQQEqmVy+DPTNpGXwhgIetAoYF8JSc33q29QA==";
--      };
--    };
-     "@types/http-proxy-1.17.16" = {
-       name = "_at_types_slash_http-proxy";
-       packageName = "@types/http-proxy";
-@@ -1236,15 +1200,6 @@ let
-         sha512 = "5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==";
-       };
-     };
--    "@types/keyv-3.1.4" = {
--      name = "_at_types_slash_keyv";
--      packageName = "@types/keyv";
--      version = "3.1.4";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/@types/keyv/-/keyv-3.1.4.tgz";
--        sha512 = "BQ5aZNSCpj7D6K2ksrRCTmKRLEpnPvWDiLPfoGyhZ++8YtiK9d/3DBKPJgry359X/P1PfruyYwvnvwFjuEiEIg==";
--      };
--    };
-     "@types/lodash-4.17.17" = {
-       name = "_at_types_slash_lodash";
-       packageName = "@types/lodash";
-@@ -1308,15 +1263,6 @@ let
-         sha512 = "hroOstUScF6zhIi+5+x0dzqrHA1EJi+Irri6b1fxolMTqqHIV/Cg77EtnQcZqZCu8hR3mX2BzIxN4/GzI68Kfw==";
-       };
-     };
--    "@types/responselike-1.0.3" = {
--      name = "_at_types_slash_responselike";
--      packageName = "@types/responselike";
--      version = "1.0.3";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/@types/responselike/-/responselike-1.0.3.tgz";
--        sha512 = "H/+L+UkTV33uf49PH5pCAUBVPNj2nDBXTN+qS1dOwyyg24l3CcicicCA7ca+HMvJBZcFgl5r8e+RR6elsb4Lyw==";
--      };
--    };
-     "@types/rimraf-2.0.5" = {
-       name = "_at_types_slash_rimraf";
-       packageName = "@types/rimraf";
-@@ -2559,24 +2505,6 @@ let
-         sha512 = "AKcdTnFSWATd5/GCPRxr2ChwIJ85CeyrEyjRHlKxQ56d4XJMGym0uAiKn0xbLOGOl3+yRpOTi484dVCEc5AUzQ==";
-       };
-     };
--    "cacheable-lookup-2.0.1" = {
--      name = "cacheable-lookup";
--      packageName = "cacheable-lookup";
--      version = "2.0.1";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/cacheable-lookup/-/cacheable-lookup-2.0.1.tgz";
--        sha512 = "EMMbsiOTcdngM/K6gV/OxF2x0t07+vMOWxZNSCRQMjO2MY2nhZQ6OYhOOpyQrbhqsgtvKGI7hcq6xjnA92USjg==";
--      };
--    };
--    "cacheable-request-7.0.4" = {
--      name = "cacheable-request";
--      packageName = "cacheable-request";
--      version = "7.0.4";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/cacheable-request/-/cacheable-request-7.0.4.tgz";
--        sha512 = "v+p6ongsrp0yTGbJXjgxPow2+DL93DASP4kXCDKb8/bwRtt9OEF3whggkkDkGNzgcWy2XaF4a8nZglC7uElscg==";
--      };
--    };
-     "call-bind-1.0.8" = {
-       name = "call-bind";
-       packageName = "call-bind";
-@@ -2721,15 +2649,6 @@ let
-         sha512 = "4tYFyifaFfGacoiObjJegolkwSU4xQNGbVgUiNYVUxbQ2x2lUsFvY4hVgVzGiIe6WLOPqycWXA40l+PWsxthUw==";
-       };
-     };
--    "caw-2.0.1" = {
--      name = "caw";
--      packageName = "caw";
--      version = "2.0.1";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/caw/-/caw-2.0.1.tgz";
--        sha512 = "Cg8/ZSBEa8ZVY9HspcGUYaK63d/bN7rqS3CYCzEGUxuYv6UlmcjzDUz2fCFFHyTvUW5Pk0I+3hkA3iXlIj6guA==";
--      };
--    };
-     "chalk-2.4.1" = {
-       name = "chalk";
-       packageName = "chalk";
-@@ -2919,15 +2838,6 @@ let
-         sha512 = "BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==";
-       };
-     };
--    "clone-response-1.0.3" = {
--      name = "clone-response";
--      packageName = "clone-response";
--      version = "1.0.3";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/clone-response/-/clone-response-1.0.3.tgz";
--        sha512 = "ROoL94jJH2dUVML2Y/5PEDNaSHgeOdSDicUyS7izcF63G6sTc/FTjLub4b8Il9S8S0beOfYt0TaA5qvFK+w0wA==";
+-        url = "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz";
+-        sha512 = "BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==";
 -      };
 -    };
      "coa-2.0.2" = {
        name = "coa";
        packageName = "coa";
-@@ -3738,15 +3648,6 @@ let
-         sha512 = "FqUYQ+8o158GyGTrMFJms9qh3CqTKvAqgqsTnkLI8sKu0028orqBhxNMFkFen0zGyg6epACD32pjVk58ngIErQ==";
+@@ -9966,15 +9957,6 @@ let
+         sha512 = "uWjbaKIK3T1OSVptzX7Nl6PvQ3qAGtKEtVRjRuazjfL3Bx5eI409VZSqgND+4UNnmzLVdPj9FqFJNPqBZFve4w==";
        };
      };
--    "decompress-response-5.0.0" = {
--      name = "decompress-response";
--      packageName = "decompress-response";
--      version = "5.0.0";
+-    "rimraf-5.0.10" = {
+-      name = "rimraf";
+-      packageName = "rimraf";
+-      version = "5.0.10";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/decompress-response/-/decompress-response-5.0.0.tgz";
--        sha512 = "TLZWWybuxWgoW7Lykv+gq9xvzOsUjQ9tF09Tj6NSTYGMTCHNXzrPnD6Hi+TgZq19PyTAGH4Ll/NIM/eTGglnMw==";
+-        url = "https://registry.npmjs.org/rimraf/-/rimraf-5.0.10.tgz";
+-        sha512 = "l0OE8wL34P4nJH/H2ffoaniAokM2qSmrtXHmlpvYr5AVVX8msAyW0l8NVJFDxlSK4u3Uh/f41cQheDVdnYijwQ==";
 -      };
 -    };
-     "deep-equal-0.2.2" = {
-       name = "deep-equal";
-       packageName = "deep-equal";
-@@ -3801,15 +3702,6 @@ let
-         sha512 = "h6sMrVB1VMWVrW13mSc6ia/DwYYw5MN6+exNu1OaJeFac5aSAvwM7lZ0NVfTABuSkQelr4h5oebg3KB1XPdjgA==";
+     "ripemd160-2.0.2" = {
+       name = "ripemd160";
+       packageName = "ripemd160";
+@@ -12423,15 +12405,6 @@ let
+         sha512 = "QC1/iN/2/RPVJ5jYK8BGttj5z83LmSKmvbvrXPNCLZSEb32KKVDJDl/MOt2N01qU2H/FkzEa9PKto1BqDjtd7Q==";
        };
      };
--    "defer-to-connect-2.0.1" = {
--      name = "defer-to-connect";
--      packageName = "defer-to-connect";
--      version = "2.0.1";
+-    "wrap-ansi-7.0.0" = {
+-      name = "wrap-ansi";
+-      packageName = "wrap-ansi";
+-      version = "7.0.0";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/defer-to-connect/-/defer-to-connect-2.0.1.tgz";
--        sha512 = "4tvttepXG1VaYGrRibk5EwJd1t4udunSOVMdLSAL6mId1ix438oPwPZMALY41FCijukO1L0twNcGsdzS7dHgDg==";
+-        url = "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz";
+-        sha512 = "YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==";
 -      };
 -    };
-     "define-data-property-1.1.4" = {
-       name = "define-data-property";
-       packageName = "define-data-property";
-@@ -4134,15 +4026,6 @@ let
-         sha512 = "jtD6YG370ZCIi/9GTaJKQxWTZD045+4R4hTk/x1UyoqadyJ9x9CgSi1RlVDQF8U2sxLLSnFkCaMihqljHIWgMg==";
+     "wrap-ansi-8.1.0" = {
+       name = "wrap-ansi";
+       packageName = "wrap-ansi";
+@@ -12522,15 +12495,6 @@ let
+         sha512 = "JKhqTOwSrqNA1NY5lSztJ1GrBiUodLMmIZuLiDaMRJ+itFd+ABVE8XBjOvIWL+rSqNDC74LCSFmlb/U4UZ4hJQ==";
        };
      };
--    "duplexer3-0.1.5" = {
--      name = "duplexer3";
--      packageName = "duplexer3";
--      version = "0.1.5";
+-    "y18n-5.0.8" = {
+-      name = "y18n";
+-      packageName = "y18n";
+-      version = "5.0.8";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/duplexer3/-/duplexer3-0.1.5.tgz";
--        sha512 = "1A8za6ws41LQgv9HrE/66jyC5yuSjQ3L/KOpFtoBilsAK2iA2wuS5rTt1OCzIvtS2V7nVmedsUU+DGRcjBmOYA==";
+-        url = "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz";
+-        sha512 = "0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==";
 -      };
 -    };
-     "duplexify-3.7.1" = {
-       name = "duplexify";
-       packageName = "duplexify";
-@@ -5124,15 +5007,6 @@ let
-         sha512 = "YJDaCJZEnBmcbw13fvdAM9AwNOJwOzrE4pqMqBq5nFiEqXUqHwlK4B+3pUw6JNvfSPtX05xFHtYy/1ni01eGCw==";
+     "yallist-2.1.2" = {
+       name = "yallist";
+       packageName = "yallist";
+@@ -12594,15 +12558,6 @@ let
+         sha512 = "AX3Zw5iPruN5ie6xGRIDgqkT+ZhnRlZMLMHAs8tg7nRruy2Nb+i5o9bwghAogtM08q1dpr2LVoS8KSTMYpWXUw==";
        };
      };
--    "fs-extra-8.1.0" = {
--      name = "fs-extra";
--      packageName = "fs-extra";
--      version = "8.1.0";
+-    "yargs-17.7.2" = {
+-      name = "yargs";
+-      packageName = "yargs";
+-      version = "17.7.2";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/fs-extra/-/fs-extra-8.1.0.tgz";
--        sha512 = "yhlQgA6mnOJUKOsRUFsgJdQCvkKhcz8tlZG5HBQfReYZy46OwLcY+Zia0mtdHsOo9y/hP+CxMN0TU9QxoOtG4g==";
+-        url = "https://registry.npmjs.org/yargs/-/yargs-17.7.2.tgz";
+-        sha512 = "7dSzzRQ++CKnNI/krKnYRV7JKKPUXMEh61soaHKg9mrWEhzFWhFnxPxGl+69cD1Ou63C13NUPCnmIcrvqCuM6w==";
 -      };
 -    };
-     "fs-minipass-3.0.3" = {
-       name = "fs-minipass";
-       packageName = "fs-minipass";
-@@ -5268,15 +5142,6 @@ let
-         sha512 = "sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==";
+     "yargs-6.6.0" = {
+       name = "yargs";
+       packageName = "yargs";
+@@ -12621,15 +12576,6 @@ let
+         sha512 = "3lbsNRf/j+A4QuSZfDRA7HRSfWrzO0YjqTJd5kjAq37Zep1CEgaYmrH9Q3GwPiB9cHyd1Y1UwggGhJGoxipbzg==";
        };
      };
--    "get-proxy-2.1.0" = {
--      name = "get-proxy";
--      packageName = "get-proxy";
--      version = "2.1.0";
+-    "yargs-parser-21.1.1" = {
+-      name = "yargs-parser";
+-      packageName = "yargs-parser";
+-      version = "21.1.1";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/get-proxy/-/get-proxy-2.1.0.tgz";
--        sha512 = "zmZIaQTWnNQb4R4fJUEp/FC51eZsc6EkErspy3xtIYStaq8EB/hDIWipxsal+E8rz0qD7f2sL/NA9Xee4RInJw==";
+-        url = "https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz";
+-        sha512 = "tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw==";
 -      };
 -    };
-     "get-stream-4.1.0" = {
-       name = "get-stream";
-       packageName = "get-stream";
-@@ -5286,15 +5151,6 @@ let
-         sha512 = "GMat4EJ5161kIy2HevLlr4luNjBgvmj413KaQA7jt4V8B4RDsfpHk7WQ9GVqfYyyx8OS/L66Kox+rJRNklLK7w==";
-       };
-     };
--    "get-stream-5.2.0" = {
--      name = "get-stream";
--      packageName = "get-stream";
--      version = "5.2.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/get-stream/-/get-stream-5.2.0.tgz";
--        sha512 = "nBF+F1rAZVCu/p7rjzgA+Yb4lfYXrpl7a6VmJrU8wF9I1CKvP/QwPNZHnOlwbTkY6dvtFIzFMSyQXbLoTQPRpA==";
--      };
--    };
-     "get-symbol-description-1.1.0" = {
-       name = "get-symbol-description";
-       packageName = "get-symbol-description";
-@@ -5475,15 +5331,6 @@ let
-         sha512 = "ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==";
-       };
-     };
--    "got-10.7.0" = {
--      name = "got";
--      packageName = "got";
--      version = "10.7.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/got/-/got-10.7.0.tgz";
--        sha512 = "aWTDeNw9g+XqEZNcTjMMZSy7B7yE9toWOFYip7ofFTLleJhvZwUxxTxkTpKvF+p1SAA4VHmuEy7PiHTHyq8tJg==";
--      };
--    };
-     "graceful-fs-4.2.10" = {
-       name = "graceful-fs";
-       packageName = "graceful-fs";
-@@ -5619,15 +5466,6 @@ let
-         sha512 = "KIL7eQPfHQRC8+XluaIw7BHUwwqL19bQn4hzNgdr+1wXoU0KKj6rufu47lhY7KbJR2C6T6+PfyN0Ea7wkSS+qQ==";
-       };
-     };
--    "has-symbol-support-x-1.4.2" = {
--      name = "has-symbol-support-x";
--      packageName = "has-symbol-support-x";
--      version = "1.4.2";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/has-symbol-support-x/-/has-symbol-support-x-1.4.2.tgz";
--        sha512 = "3ToOva++HaW+eCpgqZrCfN51IPB+7bJNVT6CUATzueB5Heb8o6Nam0V3HG5dlDvZU1Gn5QLcbahiKw/XVk5JJw==";
--      };
--    };
-     "has-symbols-1.1.0" = {
-       name = "has-symbols";
-       packageName = "has-symbols";
-@@ -5637,15 +5475,6 @@ let
-         sha512 = "1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==";
-       };
-     };
--    "has-to-string-tag-x-1.4.1" = {
--      name = "has-to-string-tag-x";
--      packageName = "has-to-string-tag-x";
--      version = "1.4.1";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/has-to-string-tag-x/-/has-to-string-tag-x-1.4.1.tgz";
--        sha512 = "vdbKfmw+3LoOYVr+mtxHaX5a96+0f3DljYd8JOqvOLsf5mw2Otda2qCDT9qRqLAhrjyQ0h7ual5nOiASpsGNFw==";
--      };
--    };
-     "has-tostringtag-1.0.2" = {
-       name = "has-tostringtag";
-       packageName = "has-tostringtag";
-@@ -6573,15 +6402,6 @@ let
-         sha512 = "drqDG3cbczxxEJRoOXcOjtdp1J/lyp1mNn0xaznRs8+muBhgQcrnbspox5X5fOw0HnMnbfDzvnEMEtqDEJEo8w==";
-       };
-     };
--    "is-object-1.0.2" = {
--      name = "is-object";
--      packageName = "is-object";
--      version = "1.0.2";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/is-object/-/is-object-1.0.2.tgz";
--        sha512 = "2rRIahhZr2UWb45fIOuvZGpFtz0TyOZLf32KxBbSoUCeZR495zCKlWUKKUByk3geS2eAs7ZAABt0Y/Rx0GiQGA==";
--      };
--    };
-     "is-path-cwd-2.2.0" = {
-       name = "is-path-cwd";
-       packageName = "is-path-cwd";
-@@ -6870,15 +6690,6 @@ let
-         sha512 = "Yljz7ffyPbrLpLngrMtZ7NduUgVvi6wG9RJ9IUcyCd59YQ911PBJphODUcbOVbqYfxe1wuYf/LJ8PauMRwsM/g==";
-       };
-     };
--    "isurl-1.0.0" = {
--      name = "isurl";
--      packageName = "isurl";
--      version = "1.0.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/isurl/-/isurl-1.0.0.tgz";
--        sha512 = "1P/yWsxPlDtn7QeRD+ULKQPaIaN6yF368GZ2vDfv0AL0NwpStafjWCDDdn0k8wgFMWpVAqG7oJhxHnlud42i9w==";
--      };
--    };
-     "jackspeak-3.4.3" = {
-       name = "jackspeak";
-       packageName = "jackspeak";
-@@ -6987,15 +6798,6 @@ let
-         sha512 = "/sM3dO2FOzXjKQhJuo0Q173wf2KOo8t4I8vHy6lF9poUp7bKT0/NHE8fPX23PwfhnykfqnC2xRxOnVw5XuGIaA==";
-       };
-     };
--    "json-buffer-3.0.1" = {
--      name = "json-buffer";
--      packageName = "json-buffer";
--      version = "3.0.1";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/json-buffer/-/json-buffer-3.0.1.tgz";
--        sha512 = "4bV5BfR2mqfQTJm+V5tPPdf+ZpuhiIvTuAB5g8kcrXOZpTT/QwwVRWBywX1ozr6lEuPdbHxwaJlm9G6mI2sfSQ==";
--      };
--    };
-     "json-parse-better-errors-1.0.2" = {
-       name = "json-parse-better-errors";
-       packageName = "json-parse-better-errors";
-@@ -7122,15 +6924,6 @@ let
-         sha512 = "P2bSOMAc/ciLz6DzgjVlGJP9+BrJWu5UDGK70C2iweC5QBIeFf0ZXRvGjEj2uYgrY2MkAAhsSWHDWlFtEroZWw==";
-       };
-     };
--    "keyv-4.5.4" = {
--      name = "keyv";
--      packageName = "keyv";
--      version = "4.5.4";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/keyv/-/keyv-4.5.4.tgz";
--        sha512 = "oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==";
--      };
--    };
-     "killable-1.0.1" = {
-       name = "killable";
-       packageName = "killable";
-@@ -7410,15 +7203,6 @@ let
-         sha512 = "7fm3l3NAF9WfN6W3JOmf5drwpVqX78JtoGJ3A6W0a6ZnldM41w2fV5D490psKFTpMds8TJse/eHLFFsNHHjHgg==";
-       };
-     };
--    "lowercase-keys-2.0.0" = {
--      name = "lowercase-keys";
--      packageName = "lowercase-keys";
--      version = "2.0.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/lowercase-keys/-/lowercase-keys-2.0.0.tgz";
--        sha512 = "tqNXrS78oMOE73NMxK4EMLQsQowWf8jKooH9g7xPavRT706R6bkQJ6DY2Te7QukaZsulxa30wQ7bk0pm4XiHmA==";
--      };
--    };
-     "lru-cache-10.4.3" = {
-       name = "lru-cache";
-       packageName = "lru-cache";
-@@ -7689,24 +7473,6 @@ let
-         sha512 = "VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==";
-       };
-     };
--    "mimic-response-1.0.1" = {
--      name = "mimic-response";
--      packageName = "mimic-response";
--      version = "1.0.1";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/mimic-response/-/mimic-response-1.0.1.tgz";
--        sha512 = "j5EctnkH7amfV/q5Hgmoal1g2QHFJRraOtmx0JpIqkxhBhI/lJSl1nMpQ45hVarwNETOoWEimndZ4QK0RHxuxQ==";
--      };
--    };
--    "mimic-response-2.1.0" = {
--      name = "mimic-response";
--      packageName = "mimic-response";
--      version = "2.1.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/mimic-response/-/mimic-response-2.1.0.tgz";
--        sha512 = "wXqjST+SLt7R009ySCglWBCFpjUygmCIfD790/kVbiGmUgfYGuB14PiTd5DwVxSV4NcYHjzMkoj5LjQZwTQLEA==";
--      };
--    };
-     "mini-css-extract-plugin-0.12.0" = {
-       name = "mini-css-extract-plugin";
-       packageName = "mini-css-extract-plugin";
-@@ -8193,24 +7959,6 @@ let
-         sha512 = "U+JJi7duF1o+u2pynbp2zXDW2/PADgC30f0GsHZtRh+HOcXHnw137TrNlyxxRvWW5fjKd3bcLHPxofWuCjaeZg==";
-       };
-     };
--    "normalize-url-6.1.0" = {
--      name = "normalize-url";
--      packageName = "normalize-url";
--      version = "6.1.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/normalize-url/-/normalize-url-6.1.0.tgz";
--        sha512 = "DlL+XwOy3NxAQ8xuC0okPgK46iuVNAK01YN7RueYBqqFeGsBjV9XmCAzAdgt+667bCl5kPh9EqKKDwnaPG1I7A==";
--      };
--    };
--    "npm-conf-1.1.3" = {
--      name = "npm-conf";
--      packageName = "npm-conf";
--      version = "1.1.3";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/npm-conf/-/npm-conf-1.1.3.tgz";
--        sha512 = "Yic4bZHJOt9RCFbRP3GgpqhScOY4HH3V2P8yBj6CeYq118Qr+BLXqT2JvpJ00mryLESpgOxf5XlFv4ZjXxLScw==";
--      };
--    };
-     "npm-run-path-2.0.2" = {
-       name = "npm-run-path";
-       packageName = "npm-run-path";
-@@ -8499,24 +8247,6 @@ let
-         sha512 = "qFOyK5PjiWZd+QQIh+1jhdb9LpxTF0qs7Pm8o5QHYZ0M3vKqSqzsZaEB6oWlxZ+q2sJBMI/Ktgd2N5ZwQoRHfg==";
-       };
-     };
--    "p-cancelable-2.1.1" = {
--      name = "p-cancelable";
--      packageName = "p-cancelable";
--      version = "2.1.1";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/p-cancelable/-/p-cancelable-2.1.1.tgz";
--        sha512 = "BZOr3nRQHOntUjTrH8+Lh54smKHoHyur8We1V8DSMVrl5A2malOOwuJRnKRDjSnkoeBh4at6BwEnb5I7Jl31wg==";
--      };
--    };
--    "p-event-4.2.0" = {
--      name = "p-event";
--      packageName = "p-event";
--      version = "4.2.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/p-event/-/p-event-4.2.0.tgz";
--        sha512 = "KXatOjCRXXkSePPb1Nbi0p0m+gQAwdlbhi4wQKJPI1HsMQS9g+Sqp2o+QHziPr7eYJyOZet836KoHEVM1mwOrQ==";
--      };
--    };
-     "p-finally-1.0.0" = {
-       name = "p-finally";
-       packageName = "p-finally";
-@@ -8598,15 +8328,6 @@ let
-         sha512 = "XE6G4+YTTkT2a0UWb2kjZe8xNwf8bIbnqpc/IS/idOBVhyves0mK5OJgeocjx7q5pvX/6m23xuzVPYT1uGM73w==";
-       };
-     };
--    "p-timeout-3.2.0" = {
--      name = "p-timeout";
--      packageName = "p-timeout";
--      version = "3.2.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/p-timeout/-/p-timeout-3.2.0.tgz";
--        sha512 = "rhIwUycgwwKcP9yTOOFK/AKsAopjjCakVqLHePO3CC6Mir1Z99xT+R63jZxAT5lFZLa2inS5h+ZS2GvR99/FBg==";
--      };
--    };
-     "p-try-1.0.0" = {
-       name = "p-try";
-       packageName = "p-try";
-@@ -10155,15 +9876,6 @@ let
-         sha512 = "ZuF55hVUQaaczgOIwqWzkEcEidmlD/xl44x1UZnhOXcYuFN2S6+rcxpG+C1N3So0wvNI3DmJICUFfu2SxhBmvg==";
-       };
-     };
--    "responselike-2.0.1" = {
--      name = "responselike";
--      packageName = "responselike";
--      version = "2.0.1";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/responselike/-/responselike-2.0.1.tgz";
--        sha512 = "4gl03wn3hj1HP3yzgdI7d3lCkF95F21Pz4BPGvKHinyQzALR5CapwC8yIi0Rh58DEMQ/SguC03wFj2k0M/mHhw==";
--      };
--    };
-     "restore-cursor-2.0.0" = {
-       name = "restore-cursor";
-       packageName = "restore-cursor";
-@@ -10389,15 +10101,6 @@ let
-         sha512 = "x/+Cz4YrimQxQccJf5mKEbIa1NzeCRNI5Ecl/ekmlYaampdNLPalVyIcCZNNH3MvmqBugV5TMYZXv0ljslUlaw==";
-       };
-     };
--    "safename-1.0.2" = {
--      name = "safename";
--      packageName = "safename";
--      version = "1.0.2";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/safename/-/safename-1.0.2.tgz";
--        sha512 = "MEa7NKjmDdLauyshwWGBcFgwHpr8pTKG7TLMOz/6Wb79U5mOVomBAAW5yR85ecf5XMMkuwqaKX/N9w8Wi+X2wA==";
--      };
--    };
-     "safer-buffer-2.1.2" = {
-       name = "safer-buffer";
-       packageName = "safer-buffer";
-@@ -11712,15 +11415,6 @@ let
-         sha512 = "9mWHdnGRuh3onocaHzukyvCZhzvr6tiflAy/JRFXcJX0TjgfWA9pk9t8CMbzmBE4Jfw58pXbkngtBtqYxzNEyg==";
-       };
-     };
--    "to-readable-stream-2.1.0" = {
--      name = "to-readable-stream";
--      packageName = "to-readable-stream";
--      version = "2.1.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/to-readable-stream/-/to-readable-stream-2.1.0.tgz";
--        sha512 = "o3Qa6DGg1CEXshSdvWNX2sN4QHqg03SPq7U6jPXRahlQdl5dK8oXjkU/2/sGrnOZKeGV1zLSO8qPwyKklPPE7w==";
--      };
--    };
-     "to-regex-3.0.2" = {
-       name = "to-regex";
-       packageName = "to-regex";
-@@ -11847,15 +11541,6 @@ let
-         sha512 = "KXXFFdAbFXY4geFIwoyNK+f5Z1b7swfXABfL7HXCmoIWMKU3dmS26672A4EeQtDzLKy7SXmfBu51JolvEKwtGA==";
-       };
-     };
--    "type-fest-0.10.0" = {
--      name = "type-fest";
--      packageName = "type-fest";
--      version = "0.10.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/type-fest/-/type-fest-0.10.0.tgz";
--        sha512 = "EUV9jo4sffrwlg8s0zDhP0T2WD3pru5Xi0+HTE3zTUmBaZNhfkite9PdSJwdXLwPVW0jnAHT56pZHIOYckPEiw==";
--      };
--    };
-     "type-fest-0.21.3" = {
-       name = "type-fest";
-       packageName = "type-fest";
-@@ -12189,15 +11874,6 @@ let
-         sha512 = "WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==";
-       };
-     };
--    "url-to-options-1.0.1" = {
--      name = "url-to-options";
--      packageName = "url-to-options";
--      version = "1.0.1";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/url-to-options/-/url-to-options-1.0.1.tgz";
--        sha512 = "0kQLIzG4fdk/G5NONku64rSH/x32NOA39LVQqlK8Le6lvTF6GGRJpqaQFGgU+CLwySIqBSMdwYM0sYcW9f6P4A==";
--      };
--    };
-     "use-3.1.1" = {
-       name = "use";
-       packageName = "use";
-@@ -12963,101 +12639,9 @@ let
-         sha512 = "+QQWqC2xeL0N5/TE+TY6OGEqyNRM+g2/r712PDNYgiCdXYCApXf1vzfmDSLBxfGRwV+moTq/V8FnMI24JCm2Yg==";
-       };
-     };
--    "yn-4.0.0" = {
--      name = "yn";
--      packageName = "yn";
--      version = "4.0.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/yn/-/yn-4.0.0.tgz";
--        sha512 = "huWiiCS4TxKc4SfgmTwW1K7JmXPPAmuXWYy4j9qjQo4+27Kni8mGhAAi1cloRWmBe2EqcLgt3IGqQoRL/MtPgg==";
--      };
--    };
+     "yargs-parser-4.2.1" = {
+       name = "yargs-parser";
+       packageName = "yargs-parser";
+@@ -12642,122 +12588,6 @@ let
    };
  in
  {
--  elm-upgrade = nodeEnv.buildNodePackage {
--    name = "elm-upgrade";
--    packageName = "elm-upgrade";
--    version = "0.19.8";
+-  elm-verify-examples = nodeEnv.buildNodePackage {
+-    name = "elm-verify-examples";
+-    packageName = "elm-verify-examples";
+-    version = "6.0.3";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/elm-upgrade/-/elm-upgrade-0.19.8.tgz";
--      sha512 = "SwNzV40wu9IEe35TWR9b7F8WctIRUkpl6F3lzF0AqmYnCcKjbzrxbW6G7DYfA9ICUYjuSLcyYJKm5c86oMiH8w==";
+-      url = "https://registry.npmjs.org/elm-verify-examples/-/elm-verify-examples-6.0.3.tgz";
+-      sha512 = "VgZpUwYik+d7u9ZDLhbTEMN/MIE7qJ9OQRtreGmwE9ehr+JSJvnKcpZwGILIHjiNWjZqarx4d6vA2OtLZm48AA==";
 -    };
 -    dependencies = [
--      sources."@sindresorhus/is-2.1.1"
--      sources."@szmarczak/http-timer-4.0.6"
--      sources."@types/cacheable-request-6.0.3"
--      sources."@types/http-cache-semantics-4.0.4"
--      sources."@types/keyv-3.1.4"
--      sources."@types/node-24.0.1"
--      sources."@types/responselike-1.0.3"
--      sources."cacheable-lookup-2.0.1"
--      sources."cacheable-request-7.0.4"
--      sources."caw-2.0.1"
+-      sources."@isaacs/cliui-8.0.2"
+-      sources."ansi-regex-5.0.1"
+-      sources."ansi-styles-4.3.0"
+-      sources."balanced-match-1.0.2"
+-      sources."brace-expansion-2.0.2"
+-      sources."chalk-4.1.2"
 -      (
--        sources."clone-response-1.0.3"
+-        sources."cliui-8.0.1"
 -        // {
 -          dependencies = [
--            sources."mimic-response-1.0.1"
+-            sources."emoji-regex-8.0.0"
+-            sources."string-width-4.2.3"
+-            sources."strip-ansi-6.0.1"
+-            sources."wrap-ansi-7.0.0"
 -          ];
 -        }
 -      )
--      sources."config-chain-1.1.13"
--      sources."decompress-response-5.0.0"
--      sources."defer-to-connect-2.0.1"
--      sources."duplexer3-0.1.5"
--      sources."end-of-stream-1.4.4"
--      sources."fs-extra-8.1.0"
--      sources."get-proxy-2.1.0"
--      sources."get-stream-5.2.0"
--      sources."got-10.7.0"
+-      sources."color-convert-2.0.1"
+-      sources."color-name-1.1.4"
+-      sources."cross-spawn-7.0.6"
+-      sources."eastasianwidth-0.2.0"
+-      sources."emoji-regex-9.2.2"
+-      sources."escalade-3.2.0"
+-      sources."foreground-child-3.3.1"
+-      sources."fs-extra-11.3.0"
+-      sources."get-caller-file-2.0.5"
+-      sources."glob-10.4.5"
 -      sources."graceful-fs-4.2.11"
--      sources."has-symbol-support-x-1.4.2"
--      sources."has-to-string-tag-x-1.4.1"
--      sources."http-cache-semantics-4.2.0"
--      sources."ini-1.3.8"
--      sources."is-object-1.0.2"
+-      sources."has-flag-4.0.0"
+-      sources."is-fullwidth-code-point-3.0.0"
 -      sources."isexe-2.0.0"
--      sources."isurl-1.0.0"
--      sources."json-buffer-3.0.1"
--      sources."jsonfile-4.0.0"
--      sources."keyv-4.5.4"
--      sources."lowercase-keys-2.0.0"
--      sources."mimic-response-2.1.0"
--      sources."normalize-url-6.1.0"
--      sources."npm-conf-1.1.3"
--      sources."once-1.4.0"
--      sources."p-cancelable-2.1.1"
--      sources."p-event-4.2.0"
--      sources."p-finally-1.0.0"
--      sources."p-timeout-3.2.0"
--      sources."pify-3.0.0"
--      sources."proto-list-1.2.4"
--      sources."pump-3.0.2"
--      sources."responselike-2.0.1"
--      sources."safe-buffer-5.2.1"
--      sources."safename-1.0.2"
--      sources."semver-7.7.2"
--      sources."to-readable-stream-2.1.0"
--      sources."tunnel-agent-0.6.0"
--      sources."type-fest-0.10.0"
--      sources."undici-types-7.8.0"
--      sources."universalify-0.1.2"
--      sources."url-to-options-1.0.1"
+-      sources."jackspeak-3.4.3"
+-      sources."jsonfile-6.1.0"
+-      sources."lru-cache-10.4.3"
+-      sources."minimatch-9.0.5"
+-      sources."minipass-7.1.2"
+-      sources."mkdirp-3.0.1"
+-      sources."package-json-from-dist-1.0.1"
+-      sources."path-key-3.1.1"
+-      sources."path-scurry-1.11.1"
+-      sources."require-directory-2.1.1"
+-      sources."rimraf-5.0.10"
+-      sources."shebang-command-2.0.0"
+-      sources."shebang-regex-3.0.0"
+-      sources."signal-exit-4.1.0"
+-      sources."string-width-5.1.2"
+-      (
+-        sources."string-width-cjs-4.2.3"
+-        // {
+-          dependencies = [
+-            sources."emoji-regex-8.0.0"
+-            sources."strip-ansi-6.0.1"
+-          ];
+-        }
+-      )
+-      (
+-        sources."strip-ansi-7.1.0"
+-        // {
+-          dependencies = [
+-            sources."ansi-regex-6.1.0"
+-          ];
+-        }
+-      )
+-      sources."strip-ansi-cjs-6.0.1"
+-      sources."supports-color-7.2.0"
+-      sources."universalify-2.0.1"
 -      sources."which-2.0.2"
--      sources."wrappy-1.0.2"
--      sources."yn-4.0.0"
+-      (
+-        sources."wrap-ansi-8.1.0"
+-        // {
+-          dependencies = [
+-            sources."ansi-styles-6.2.1"
+-          ];
+-        }
+-      )
+-      (
+-        sources."wrap-ansi-cjs-7.0.0"
+-        // {
+-          dependencies = [
+-            sources."emoji-regex-8.0.0"
+-            sources."string-width-4.2.3"
+-            sources."strip-ansi-6.0.1"
+-          ];
+-        }
+-      )
+-      sources."y18n-5.0.8"
+-      (
+-        sources."yargs-17.7.2"
+-        // {
+-          dependencies = [
+-            sources."emoji-regex-8.0.0"
+-            sources."string-width-4.2.3"
+-            sources."strip-ansi-6.0.1"
+-          ];
+-        }
+-      )
+-      sources."yargs-parser-21.1.1"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "Upgrade Elm projects";
--      homepage = "https://github.com/avh4/elm-upgrade#readme";
--      license = "MIT";
+-      description = "Verify examples in Elm doc-comments";
+-      license = "BSD-3-Clause";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   elm-verify-examples = nodeEnv.buildNodePackage {
-     name = "elm-verify-examples";
-     packageName = "elm-verify-examples";
+   elm-xref = nodeEnv.buildNodePackage {
+     name = "elm-xref";
+     packageName = "elm-xref";
