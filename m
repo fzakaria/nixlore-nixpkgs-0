@@ -1,84 +1,48 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] rustPlatform.buildRustPackage: specify environment variables via the env attribute
-Date: Fri, 14 Nov 2025 09:49:13 +0000
-Message-ID: <461523.patch.56a5fc5c7880@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] rustPlatform: run cargoDepsHook inside cargoSetupPostUnpackHook
+Date: Fri, 14 Nov 2025 09:49:14 +0000
+Message-ID: <461523.patch.cdb722fa01b2@nixpkgs.nixlore.dev>
 In-Reply-To: <461523@nixpkgs.nixlore.dev>
 References: <461523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/56a5fc5c7880db42af2c497d4488c1218bc952ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/cdb722fa01b243c104b74efcb896462d218ff8d7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rust/build-rust-package/default.nix       | 31 ++++++++++++++-----
- 1 file changed, 23 insertions(+), 8 deletions(-)
+ pkgs/build-support/rust/build-rust-package/default.nix | 5 -----
+ pkgs/build-support/rust/hooks/cargo-setup-hook.sh      | 2 ++
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index 7efbc8a9ea36..1e500cd82c97 100644
+index 1e500cd82c97..7ad39a58935c 100644
 --- a/pkgs/build-support/rust/build-rust-package/default.nix
 +++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -15,6 +15,16 @@
-   windows,
- }:
- 
-+let
-+  interpolateString =
-+    s:
-+    if lib.isList s then
-+      lib.concatMapStringsSep " " (s: "${s}") (lib.filter (s: s != null) s)
-+    else if s == null then
-+      ""
-+    else
-+      "${s}";
-+in
- lib.extendMkDerivation {
-   constructDrv = stdenv.mkDerivation;
- 
-@@ -23,6 +33,7 @@ lib.extendMkDerivation {
-     "cargoUpdateHook"
-     "cargoLock"
-     "useFetchCargoVendor"
-+    "RUSTFLAGS"
-   ];
- 
-   extendDrvArgs =
-@@ -77,11 +88,19 @@ lib.extendMkDerivation {
-     assert lib.warnIf (args ? useFetchCargoVendor)
-       "buildRustPackage: `useFetchCargoVendor` is non‐optional and enabled by default as of 25.05, remove it"
-       true;
-+    {
-+      env = {
-+        PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
-+        RUST_LOG = logLevel;
-+        RUSTFLAGS =
-+          lib.optionalString (
-+            stdenv.hostPlatform.isDarwin && buildType == "debug"
-+          ) "-C split-debuginfo=packed "
-+          # Workaround the existing RUSTFLAGS specified as a list.
-+          + interpolateString (args.RUSTFLAGS or "");
-+      }
-+      // args.env or { };
- 
--    lib.optionalAttrs (stdenv.hostPlatform.isDarwin && buildType == "debug") {
--      RUSTFLAGS = "-C split-debuginfo=packed " + (args.RUSTFLAGS or "");
--    }
--    // {
-       cargoDeps =
-         if cargoVendorDir != null then
-           null
-@@ -143,12 +162,8 @@ lib.extendMkDerivation {
+@@ -162,11 +162,6 @@ lib.extendMkDerivation {
  
        patches = cargoPatches ++ patches;
  
--      PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
+-      postUnpack = ''
+-        eval "$cargoDepsHook"
+-      ''
+-      + (args.postUnpack or "");
 -
-       postUnpack = ''
-         eval "$cargoDepsHook"
--
--        export RUST_LOG=${logLevel}
-       ''
-       + (args.postUnpack or "");
+       configurePhase =
+         args.configurePhase or ''
+           runHook preConfigure
+diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+index 1c779a6541d8..4ba6760a1a23 100644
+--- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+@@ -1,6 +1,8 @@
+ cargoSetupPostUnpackHook() {
+     echo "Executing cargoSetupPostUnpackHook"
  
++    eval "${cargoDepsHook-}"
++
+     # Some cargo builds include build hooks that modify their own vendor
+     # dependencies. This copies the vendor directory into the build tree and makes
+     # it writable. If we're using a tarball, the unpackFile hook already handles
