@@ -1,302 +1,80 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "galenhuntington" <galenhuntington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] cataclysm: Move dda to its own directory
+Subject: tmux and bash-completion: Conflicting completion files
 Date: Fri, 14 Nov 2025 20:45:21 +0000
-Message-ID: <461699.patch.e3504653f769@nixpkgs.nixlore.dev>
-In-Reply-To: <461699@nixpkgs.nixlore.dev>
-References: <461699@nixpkgs.nixlore.dev>
+Message-ID: <461700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461699/commits/e3504653f7695dcdfa139e611c8bee7787175e58
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461700
+X-GitHub-Login: galenhuntington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cataclysm-dda/dda/git.nix          | 45 ++++++++++++++++++
- .../cataclysm-dda/dda/locale-path-git.patch   | 17 +++++++
- .../games/cataclysm-dda/dda/locale-path.patch | 17 +++++++
- pkgs/games/cataclysm-dda/dda/stable.nix       | 46 +++++++++++++++++++
- pkgs/games/cataclysm-dda/default.nix          |  4 +-
- pkgs/games/cataclysm-dda/git.nix              | 45 ------------------
- pkgs/games/cataclysm-dda/stable.nix           | 46 -------------------
- 7 files changed, 127 insertions(+), 93 deletions(-)
- create mode 100644 pkgs/games/cataclysm-dda/dda/git.nix
- create mode 100644 pkgs/games/cataclysm-dda/dda/locale-path-git.patch
- create mode 100644 pkgs/games/cataclysm-dda/dda/locale-path.patch
- create mode 100644 pkgs/games/cataclysm-dda/dda/stable.nix
- delete mode 100644 pkgs/games/cataclysm-dda/git.nix
- delete mode 100644 pkgs/games/cataclysm-dda/stable.nix
+### Nixpkgs version
 
-diff --git a/pkgs/games/cataclysm-dda/dda/git.nix b/pkgs/games/cataclysm-dda/dda/git.nix
-new file mode 100644
-index 000000000000..ddd0bbf936fe
---- /dev/null
-+++ b/pkgs/games/cataclysm-dda/dda/git.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  callPackage,
-+  fetchFromGitHub,
-+  pkgs,
-+  attachPkgs,
-+  tiles ? true,
-+  debug ? false,
-+  useXdgDir ? false,
-+  version ? "2024-12-11",
-+  rev ? "b871679a2d54dbc6bf3e6566033fadd2dc651592",
-+  sha256 ? "sha256-t9R0QPky7zvjgGMq4kV8DdQFToJ/qngbJCw+8FlQztM=",
-+}:
-+
-+let
-+  common = callPackage ./../common.nix {
-+    inherit tiles debug useXdgDir;
-+  };
-+
-+  self = common.overrideAttrs (common: rec {
-+    pname = common.pname + "-git";
-+    inherit version;
-+
-+    src = fetchFromGitHub {
-+      owner = "CleverRaven";
-+      repo = "Cataclysm-DDA";
-+      inherit rev sha256;
-+    };
-+
-+    patches = [
-+      # Unconditionally look for translation files in $out/share/locale
-+      ./locale-path-git.patch
-+    ];
-+
-+    makeFlags = common.makeFlags ++ [
-+      "VERSION=git-${version}-${lib.substring 0 8 src.rev}"
-+    ];
-+
-+    meta = common.meta // {
-+      maintainers = with lib.maintainers; common.meta.maintainers ++ [ rardiol ];
-+    };
-+  });
-+in
-+
-+attachPkgs pkgs self
-diff --git a/pkgs/games/cataclysm-dda/dda/locale-path-git.patch b/pkgs/games/cataclysm-dda/dda/locale-path-git.patch
-new file mode 100644
-index 000000000000..480f7107946e
---- /dev/null
-+++ b/pkgs/games/cataclysm-dda/dda/locale-path-git.patch
-@@ -0,0 +1,17 @@
-+diff --git a/src/translations.cpp b/src/translations.cpp
-+--- a/src/translations.cpp
-++++ b/src/translations.cpp
-+@@ -52,13 +52,11 @@ std::string locale_dir()
-+ #define CATA_IS_ON_BSD
-+ #endif
-+ 
-+-#if !defined(__ANDROID__) && ((defined(__linux__) || defined(CATA_IS_ON_BSD) || (defined(MACOSX) && !defined(TILES))))
-+     if( !PATH_INFO::base_path().get_logical_root_path().empty() ) {
-+         loc_dir = ( PATH_INFO::base_path() / "share" / "locale" ).generic_u8string();
-+     } else {
-+         loc_dir = PATH_INFO::langdir();
-+     }
-+-#endif
-+ #endif // LOCALIZE
-+     return loc_dir;
-+ }
-diff --git a/pkgs/games/cataclysm-dda/dda/locale-path.patch b/pkgs/games/cataclysm-dda/dda/locale-path.patch
-new file mode 100644
-index 000000000000..8f18b0ffb71e
---- /dev/null
-+++ b/pkgs/games/cataclysm-dda/dda/locale-path.patch
-@@ -0,0 +1,17 @@
-+diff --git a/src/translations.cpp b/src/translations.cpp
-+--- a/src/translations.cpp
-++++ b/src/translations.cpp
-+@@ -52,13 +52,11 @@ std::string locale_dir()
-+ #define CATA_IS_ON_BSD
-+ #endif
-+
-+-#if !defined(__ANDROID__) && ((defined(__linux__) || defined(CATA_IS_ON_BSD) || (defined(MACOSX) && !defined(TILES))))
-+     if( !PATH_INFO::base_path().empty() ) {
-+         loc_dir = PATH_INFO::base_path() + "share/locale";
-+     } else {
-+         loc_dir = PATH_INFO::langdir();
-+     }
-+-#endif
-+ #endif // LOCALIZE
-+     return loc_dir;
-+ }
-diff --git a/pkgs/games/cataclysm-dda/dda/stable.nix b/pkgs/games/cataclysm-dda/dda/stable.nix
-new file mode 100644
-index 000000000000..2c6307665a31
---- /dev/null
-+++ b/pkgs/games/cataclysm-dda/dda/stable.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  callPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  pkgs,
-+  wrapCDDA,
-+  attachPkgs,
-+  tiles ? true,
-+  debug ? false,
-+  useXdgDir ? false,
-+}:
-+
-+let
-+  common = callPackage ./../common.nix {
-+    inherit tiles debug useXdgDir;
-+  };
-+
-+  self = common.overrideAttrs (common: rec {
-+    version = "0.H";
-+
-+    src = fetchFromGitHub {
-+      owner = "CleverRaven";
-+      repo = "Cataclysm-DDA";
-+      tag = "${version}-RELEASE";
-+      sha256 = "sha256-ZCD5qgqYSX7sS+Tc1oNYq9soYwNUUuWamY2uXfLjGoY=";
-+    };
-+
-+    patches = [
-+      # fix compilation of the vendored flatbuffers under gcc14
-+      (fetchpatch {
-+        name = "fix-flatbuffers-with-gcc14";
-+        url = "https://github.com/CleverRaven/Cataclysm-DDA/commit/1400b1018ff37196bd24ba4365bd50beb571ac14.patch";
-+        hash = "sha256-H0jct6lSQxu48eOZ4f8HICxo89qX49Ksw+Xwwtp7iFM=";
-+      })
-+      # Unconditionally look for translation files in $out/share/locale
-+      ./locale-path.patch
-+    ];
-+
-+    meta = common.meta // {
-+      changelog = "https://github.com/CleverRaven/Cataclysm-DDA/blob/${version}/data/changelog.txt";
-+    };
-+  });
-+in
-+
-+attachPkgs pkgs self
-diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
-index 3502d7c0fb54..a02d46020b55 100644
---- a/pkgs/games/cataclysm-dda/default.nix
-+++ b/pkgs/games/cataclysm-dda/default.nix
-@@ -4,13 +4,13 @@ let
-   callPackage = newScope self;
- 
-   stable = rec {
--    tiles = callPackage ./stable.nix { };
-+    tiles = callPackage ./dda/stable.nix { };
- 
-     curses = tiles.override { tiles = false; };
-   };
- 
-   git = rec {
--    tiles = callPackage ./git.nix { };
-+    tiles = callPackage ./dda/git.nix { };
- 
-     curses = tiles.override { tiles = false; };
-   };
-diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
-deleted file mode 100644
-index 0bab2db0ba3b..000000000000
---- a/pkgs/games/cataclysm-dda/git.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{
--  lib,
--  callPackage,
--  fetchFromGitHub,
--  pkgs,
--  attachPkgs,
--  tiles ? true,
--  debug ? false,
--  useXdgDir ? false,
--  version ? "2024-12-11",
--  rev ? "b871679a2d54dbc6bf3e6566033fadd2dc651592",
--  sha256 ? "sha256-t9R0QPky7zvjgGMq4kV8DdQFToJ/qngbJCw+8FlQztM=",
--}:
--
--let
--  common = callPackage ./common.nix {
--    inherit tiles debug useXdgDir;
--  };
--
--  self = common.overrideAttrs (common: rec {
--    pname = common.pname + "-git";
--    inherit version;
--
--    src = fetchFromGitHub {
--      owner = "CleverRaven";
--      repo = "Cataclysm-DDA";
--      inherit rev sha256;
--    };
--
--    patches = [
--      # Unconditionally look for translation files in $out/share/locale
--      ./locale-path-git.patch
--    ];
--
--    makeFlags = common.makeFlags ++ [
--      "VERSION=git-${version}-${lib.substring 0 8 src.rev}"
--    ];
--
--    meta = common.meta // {
--      maintainers = with lib.maintainers; common.meta.maintainers ++ [ rardiol ];
--    };
--  });
--in
--
--attachPkgs pkgs self
-diff --git a/pkgs/games/cataclysm-dda/stable.nix b/pkgs/games/cataclysm-dda/stable.nix
-deleted file mode 100644
-index cd3a9d556ecc..000000000000
---- a/pkgs/games/cataclysm-dda/stable.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{
--  lib,
--  callPackage,
--  fetchFromGitHub,
--  fetchpatch,
--  pkgs,
--  wrapCDDA,
--  attachPkgs,
--  tiles ? true,
--  debug ? false,
--  useXdgDir ? false,
--}:
--
--let
--  common = callPackage ./common.nix {
--    inherit tiles debug useXdgDir;
--  };
--
--  self = common.overrideAttrs (common: rec {
--    version = "0.H";
--
--    src = fetchFromGitHub {
--      owner = "CleverRaven";
--      repo = "Cataclysm-DDA";
--      tag = "${version}-RELEASE";
--      sha256 = "sha256-ZCD5qgqYSX7sS+Tc1oNYq9soYwNUUuWamY2uXfLjGoY=";
--    };
--
--    patches = [
--      # fix compilation of the vendored flatbuffers under gcc14
--      (fetchpatch {
--        name = "fix-flatbuffers-with-gcc14";
--        url = "https://github.com/CleverRaven/Cataclysm-DDA/commit/1400b1018ff37196bd24ba4365bd50beb571ac14.patch";
--        hash = "sha256-H0jct6lSQxu48eOZ4f8HICxo89qX49Ksw+Xwwtp7iFM=";
--      })
--      # Unconditionally look for translation files in $out/share/locale
--      ./locale-path.patch
--    ];
--
--    meta = common.meta // {
--      changelog = "https://github.com/CleverRaven/Cataclysm-DDA/blob/${version}/data/changelog.txt";
--    };
--  });
--in
--
--attachPkgs pkgs self
+- Unstable (25.11)
+
+### Describe the bug
+
+These packages both install a file at `share/bash-completion/completions/tmux` and thus cannot be installed together in a profile.  The cause is that the `tmux` package installs bash completions, while completions for tmux were added in `bash-completion` 2.17.0 (see https://github.com/scop/bash-completion/releases/tag/2.17.0), which was upgraded to in #457461.  Presumably the solution is to remove the completion file from one of these packages, although I can't say which is better to keep.
+
+### Steps to reproduce
+
+Try to install `tmux` and `bash-completion` together.
+
+### Expected behaviour
+
+They should be able to coexist.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+pkgs.buildEnv error: two given paths contain a conflicting subpath:
+  `/nix/store/1khxyciyd9j1parwnzdsb0q24lv5d4cj-tmux-3.5a/share/bash-completion/completions/tmux' and
+  `/nix/store/an1k68bpqj8sas0zcd3dq33pjkphkb8a-bash-completion-2.17.0/share/bash-completion/completions/tmux'
+hint: this may be caused by two different versions of the same package in buildEnv's `paths` parameter
+hint: `pkgs.nix-diff` can be used to compare derivations
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41+deb13-amd64, Debian GNU/Linux, 13 (trixie), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/jn20lhs4xvlvi0xz334l518pn36gfphv-nixpkgs/nixpkgs`
+
+### Notify maintainers
+
+@fpletz @philiptaron @trofi
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461700
