@@ -1,39 +1,59 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] {libsForQt5.qzxing,qt6Packages.qzxing}: Drop meta-wide with lib
-Date: Fri, 14 Nov 2025 22:20:36 +0000
-Message-ID: <461731.patch.575498d62884@nixpkgs.nixlore.dev>
-In-Reply-To: <461731@nixpkgs.nixlore.dev>
-References: <461731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.rtl8126: init at 10.016.00
+Date: Fri, 14 Nov 2025 22:20:50 +0000
+Message-ID: <461732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461731/commits/575498d62884eda49f64594b2317597dc5e9b33b
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461732
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qzxing/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This adds a new Realtek driver from https://github.com/openwrt/rtl8126 which is a mirror. The readme file in that repo explains why we can't just pull the tarball from Realtek's official website.
 
-diff --git a/pkgs/development/libraries/qzxing/default.nix b/pkgs/development/libraries/qzxing/default.nix
-index 474267b3a365..1159a6c9819c 100644
---- a/pkgs/development/libraries/qzxing/default.nix
-+++ b/pkgs/development/libraries/qzxing/default.nix
-@@ -55,12 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Qt/QML wrapper library for the ZXing library";
-     homepage = "https://github.com/ftylitak/qzxing";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ OPNA2608 ];
--    platforms = platforms.unix;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-+    platforms = lib.platforms.unix;
-     pkgConfigModules = [
-       "QZXing"
-     ];
+The tarball itself doesn't ship with a LICENSE file but source code file headers imply that the project is licensed under GPL-2-ONLY.
+
+Official website mentions that the current revision supports kernel versions up to 6.15. I couldn't find a proper way to assert this during eval or build.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461732
+base-commit: eab430480c7a56d6848a3790eae5c5babc8c59d3
