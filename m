@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tutanota-desktop: 310.251008.0 -> 314.251030.0
-Date: Fri, 14 Nov 2025 21:49:55 +0000
-Message-ID: <459506.merged.1763156995@nixpkgs.nixlore.dev>
-In-Reply-To: <459506@nixpkgs.nixlore.dev>
-References: <459506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.lsp-tree-sitter: 0.0.18 -> 0.1.1
+Date: Fri, 14 Nov 2025 22:15:52 +0000
+Message-ID: <459340.c3534865416@nixpkgs.nixlore.dev>
+In-Reply-To: <459340@nixpkgs.nixlore.dev>
+References: <459340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459506
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459340#issuecomment-3534865416
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as deefe404a63eb5c23a735b0a2ee5d5cae2f74d62.
+Yeah, I agree it's not worth reverting it now, but just wanted to make sure you were aware about the problem so it doesn't happen again. Also, so you can point out the problem to other people if you see others making the same mistake.
