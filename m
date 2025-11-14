@@ -1,30 +1,31 @@
-From: "Bonus" <root@bonusplay.pl>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beszel: add BonusPlay to maintainers list
-Date: Fri, 14 Nov 2025 00:03:32 +0000
-Message-ID: <461404.patch.f0bd783b454a@nixpkgs.nixlore.dev>
-In-Reply-To: <461404@nixpkgs.nixlore.dev>
-References: <461404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-photos-library-api: 0.12.1 -> 1.0.0
+Date: Fri, 14 Nov 2025 00:03:36 +0000
+Message-ID: <461358.c3530241794@nixpkgs.nixlore.dev>
+In-Reply-To: <461358@nixpkgs.nixlore.dev>
+References: <461358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461404/commits/f0bd783b454af093cea8621404096ddf2a843e96
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461358#issuecomment-3530241794
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beszel/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
-index bd0a1c254d5c..0f032cd94d83 100644
---- a/pkgs/by-name/be/beszel/package.nix
-+++ b/pkgs/by-name/be/beszel/package.nix
-@@ -80,6 +80,7 @@ buildGoModule rec {
-     maintainers = with lib.maintainers; [
-       bot-wxt1221
-       arunoruto
-+      BonusPlay
-     ];
-     license = lib.licenses.mit;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461358`
+Commit: `6f61a43abbe55118272ae476b64c0d4b4fb41644`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.google_photos
+- python312Packages.google-photos-library-api
+- python312Packages.google-photos-library-api.dist
+- python313Packages.google-photos-library-api
+- python313Packages.google-photos-library-api.dist
