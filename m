@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvrs: init at 0.1.9
-Date: Fri, 14 Nov 2025 12:07:04 +0000
-Message-ID: <452082.c3532436693@nixpkgs.nixlore.dev>
-In-Reply-To: <452082@nixpkgs.nixlore.dev>
-References: <452082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.linkedLists: init
+Date: Fri, 14 Nov 2025 13:05:05 +0000
+Message-ID: <452088.c3532635874@nixpkgs.nixlore.dev>
+In-Reply-To: <452088@nixpkgs.nixlore.dev>
+References: <452088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452082#issuecomment-3532436693
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452088#issuecomment-3532635874
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Any thoughts on something like creating a balanced binary tree (rope) and a fold-tree implementation (like https://hal.science/hal-04580379/document)?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2644
+Alternatively, thoughts on using the Scott encoding of lists if you need O(1) eliminators? IIRC attribute sets are fairly expensive and there’s no special case for them like with small lists.
