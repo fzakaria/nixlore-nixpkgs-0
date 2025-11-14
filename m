@@ -1,29 +1,35 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-smart-release: init at 0.21.8
-Date: Fri, 14 Nov 2025 13:23:50 +0000
-Message-ID: <461485.rc2527497072@nixpkgs.nixlore.dev>
-In-Reply-To: <461485.rc2526446065@nixpkgs.nixlore.dev>
-References: <461485@nixpkgs.nixlore.dev> <461485.rc2526446065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.14.4 -> 0.14.5
+Date: Fri, 14 Nov 2025 13:27:44 +0000
+Message-ID: <461535.c3532788686@nixpkgs.nixlore.dev>
+In-Reply-To: <461535@nixpkgs.nixlore.dev>
+References: <461535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461485#discussion_r2527497072
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461535#issuecomment-3532788686
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-smart-release/package.nix b/pkgs/by-name/ca/cargo-smart-release/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  cargoHash = "sha256-oFuOf7RtV0nRHk0woV11gdqw0mtFskTydC6L/cZf6JE=";
-> +
-> +  nativeBuildInputs = [
-> +    git
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [ openssl ];
+## `nixpkgs-review` result
 
-My intention is just to leave the `git` command executed during runtime to user's `git`, but if it is better to wrap the final binary then I will make the change.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also the current `build.rs`'s `git` command does nothing, I just added it there so that the build process does not fail.
+Command: `nixpkgs-review pr 461535 --package ruff --package ruff.tests`
+Commit: `05e5be1a53f522d8c978d664237b1417310a4085`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
