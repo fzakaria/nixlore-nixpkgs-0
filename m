@@ -1,13 +1,13 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ceph: Build with Python 3.12
-Date: Fri, 14 Nov 2025 19:23:55 +0000
-Message-ID: <455889.rc2528680435@nixpkgs.nixlore.dev>
-In-Reply-To: <455889.patch.e73414dce1b4@nixpkgs.nixlore.dev>
-References: <455889@nixpkgs.nixlore.dev> <455889.patch.e73414dce1b4@nixpkgs.nixlore.dev>
+Date: Fri, 14 Nov 2025 20:37:08 +0000
+Message-ID: <455889.rc2528875680@nixpkgs.nixlore.dev>
+In-Reply-To: <455889.rc2528680435@nixpkgs.nixlore.dev>
+References: <455889@nixpkgs.nixlore.dev> <455889.rc2528680435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#discussion_r2528680435
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#discussion_r2528875680
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        # * Moved to issue: https://tracker.ceph.com/issues/64213
 > -        #   > MGR modules incompatible with later PyO3 versions - PyO3 modules may only be initialized once per interpreter process
 
-Unfortunately still seeing the bcrypt issue via `ceph-mgr`:
-
-```
-ImportError: PyO3 modules do not yet support subinterpreters, see https://github.com/PyO3/pyo3/issues/576
-```
-
-Encountered this when trying to run the `ceph-single-node` NixOS test via `ceph.passthru.tests.ceph-single-node`. This test times out due to `ceph -s` printing `health: HEALTH_WARN` instead of `health: HEALTH_OK` (`13 mgr modules have failed dependencies`).
-
-Full logs: [ceph-single-node.log](https://github.com/user-attachments/files/23554181/ceph-single-node.log)
+I can reproduce the same failure.
