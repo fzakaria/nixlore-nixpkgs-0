@@ -1,83 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] home-assistant: 2025.11.1 -> 2025.11.2
-Date: Fri, 14 Nov 2025 22:44:05 +0000
-Message-ID: <461743.patch.927f8aa301eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3Packages.homeassistant-stubs: 2025.11.1 -> 2025.11.2
+Date: Fri, 14 Nov 2025 22:44:06 +0000
+Message-ID: <461743.patch.8861e676603e@nixpkgs.nixlore.dev>
 In-Reply-To: <461743@nixpkgs.nixlore.dev>
 References: <461743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461743/commits/927f8aa301eb0f8bc502c514784719eac58d2a74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461743/commits/8861e676603ef754343183f01fae9e3f57ac8fcc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2025.11.2
----
- pkgs/servers/home-assistant/component-packages.nix |  2 +-
- pkgs/servers/home-assistant/default.nix            | 13 ++++++++++---
- 2 files changed, 11 insertions(+), 4 deletions(-)
+Diff: https://github.com/KapJI/homeassistant-stubs/compare/2025.11.1...2025.11.2
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 30b5c5b44741..0b0986eb2f1b 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+Changelog: https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.11.2
+---
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 33a2bd1a11a8..f889abc0db67 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
  
- {
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
 -  version = "2025.11.1";
 +  version = "2025.11.2";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index f215353f88d9..155209209811 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -4,6 +4,7 @@
-   callPackage,
-   fetchFromGitHub,
-   fetchPypi,
-+  fetchpatch,
-   python313,
-   replaceVars,
-   ffmpeg-headless,
-@@ -292,7 +293,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
+   pyproject = true;
  
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2025.11.1";
-+  hassVersion = "2025.11.2";
- 
- in
- python.pkgs.buildPythonApplication rec {
-@@ -313,13 +314,13 @@ python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
      tag = version;
--    hash = "sha256-39OY9lKlqnv3QdIdJ698cMTBrF41SxbqQfz6N32mD5s=";
-+    hash = "sha256-o4rpdnO/TslJWRj7HwTyWOS0NBVOfAeDfWiYvlx/jhw=";
+-    hash = "sha256-OuW2hsYQ/KvCiu1Hfq6g/nryQ5R0Th5GmoR574DMXfU=";
++    hash = "sha256-xsFbgrXPWwA9c764Jp7fjsUjaG+C03zpdot/+mRAKgA=";
    };
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-W9xuWfz9lCQXaPg+O313mzMxvBfY64CrU7vwNjra/3k=";
-+    hash = "sha256-j10a2GSnFau6KYMpFrFCrCTqsmy/D5p6BwQMvlOEe+w=";
-   };
- 
-   build-system = with python.pkgs; [
-@@ -345,6 +346,12 @@ python.pkgs.buildPythonApplication rec {
-     (replaceVars ./patches/ffmpeg-path.patch {
-       ffmpeg = "${lib.getExe ffmpeg-headless}";
-     })
-+
-+    (fetchpatch {
-+      # [2025.11.2] fix matter snapshots
-+      url = "https://github.com/home-assistant/core/commit/04458e01be0748c3f6c980e126d5238d1ca915b6.patch";
-+      hash = "sha256-gzc0KmSZhOfHVRhIVmOTFTJMI+pAX+8LcOit4JUypyA=";
-+    })
-   ];
- 
-   postPatch = ''
+   build-system = [
