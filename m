@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-security: 5.6.2 -> 5.7.0
-Date: Fri, 14 Nov 2025 09:36:00 +0000
-Message-ID: <461494.r3463953958@nixpkgs.nixlore.dev>
-In-Reply-To: <461494@nixpkgs.nixlore.dev>
-References: <461494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codesnap: 0.12.10 -> 0.13.1
+Date: Fri, 14 Nov 2025 09:38:43 +0000
+Message-ID: <461462.merged.1763113123@nixpkgs.nixlore.dev>
+In-Reply-To: <461462@nixpkgs.nixlore.dev>
+References: <461462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461494#pullrequestreview-3463953958
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461462
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into master as 7bd13d4fcea91a80e39521e49401c99e1ebaee9c.
