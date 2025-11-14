@@ -1,21 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: 0-unstable-2025-07-23 -> 0-unstable-2025-11-12
-Date: Fri, 14 Nov 2025 15:04:38 +0000
-Message-ID: <461481.r3465367218@nixpkgs.nixlore.dev>
-In-Reply-To: <461481@nixpkgs.nixlore.dev>
-References: <461481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin-desktop: 0.1.3 -> 0.1.11
+Date: Fri, 14 Nov 2025 15:11:04 +0000
+Message-ID: <461304.c3533217680@nixpkgs.nixlore.dev>
+In-Reply-To: <461304@nixpkgs.nixlore.dev>
+References: <461304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461481#pullrequestreview-3465367218
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461304#issuecomment-3533217680
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I wonder if we should try bumping the eigen version? It seems these changes are related to allowing builds for 4.x or 5.x.
-
-This package should also probably be moved to by-name, mostly so I can automatically merge these via the bot when they come in.
-
-Reviewed-by: Wulfsta <Wulfsta@users.noreply.github.com>
+No worries. Whoever have a few minutes to spare may do the update. We can even enable the auto-update bot in the future. I have been doing these by hand, mostly to see how the build process goes, to familiarize myself with the development stack used here.
