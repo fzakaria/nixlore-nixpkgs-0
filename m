@@ -1,57 +1,43 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.swh-scanner: disable tests failing on click >= 8.2.0
-Date: Fri, 14 Nov 2025 09:50:24 +0000
-Message-ID: <461523.patch.204fe9a3775a@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] uv: 0.9.7 -> 0.9.8
+Date: Fri, 14 Nov 2025 09:50:25 +0000
+Message-ID: <461523.patch.305181922cd6@nixpkgs.nixlore.dev>
 In-Reply-To: <461523@nixpkgs.nixlore.dev>
 References: <461523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/204fe9a3775a16fe22d255225cd083dd2c3a0fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/305181922cd6fbc60623418ff7c22f7c6ad20426
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is no longer needed because the respective test is now
-disabled.
+Changelog: https://github.com/astral-sh/uv/releases/tag/0.9.8
 ---
- .../python-modules/swh-scanner/default.nix           | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/by-name/uv/uv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swh-scanner/default.nix b/pkgs/development/python-modules/swh-scanner/default.nix
-index e49ba7eb207e..5dca94bb53d2 100644
---- a/pkgs/development/python-modules/swh-scanner/default.nix
-+++ b/pkgs/development/python-modules/swh-scanner/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitLab,
--  fetchpatch,
-   setuptools,
-   setuptools-scm,
-   requests,
-@@ -36,15 +35,6 @@ buildPythonPackage rec {
-     hash = "sha256-baUUuYFapBD7iuDaDP8CSR9f4glVZcS5qBpZddVf7z8=";
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 98f9cd0eb5a5..a324cbee3d21 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -18,16 +18,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uv";
+-  version = "0.9.7";
++  version = "0.9.8";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-I0Oe6vaH7iQh+Ubp5RIk8Ol6Ni7OPu8HKX0fqLdewyk=";
++    hash = "sha256-e7yvEQggfBLq4akqnVoZTfvcpZLlbQRWr2fruGfF/N4=";
    };
  
--  patches = [
--    # To be removed at the next release
--    # See https://gitlab.softwareheritage.org/swh/devel/swh-scanner/-/merge_requests/160
--    (fetchpatch {
--      url = "https://gitlab.softwareheritage.org/swh/devel/swh-scanner/-/commit/0eb273475826b0074844c7619b767c052562cfe4.patch";
--      hash = "sha256-i3hpaQJmHpIYgix+/npICQGtJ/IKVRXcCTm2O1VsR9M=";
--    })
--  ];
--
-   build-system = [
-     setuptools
-     setuptools-scm
-@@ -78,6 +68,8 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # pytestRemoveBytecodePhase fails with: "error (ignored): error: opening directory "/tmp/nix-build-python3.12-swh-scanner-0.8.3.drv-5/build/pytest-of-nixbld/pytest-0/test_randomdir_policy_info_cal0/big-directory/dir/dir/dir/ ......"
-     "swh/scanner/tests/test_policy.py"
-+    # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
-+    "swh/scanner/tests/test_cli.py"
-   ];
+-  cargoHash = "sha256-K/RP7EA0VAAI8TGx+VwfKPmyT6+x4p3kekuoMZ0/egc=";
++  cargoHash = "sha256-lEGhXwzotvCuDAvVyrt22e/ReotWT7m1lt6d2GL8lFU=";
  
-   meta = {
+   buildInputs = [
+     rust-jemalloc-sys
