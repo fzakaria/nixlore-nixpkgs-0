@@ -1,53 +1,140 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: move cmake into nativeBuildInputs
-Date: Fri, 14 Nov 2025 21:51:44 +0000
-Message-ID: <461718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: move cmake into nativeBuildInputs
+Date: Fri, 14 Nov 2025 21:51:45 +0000
+Message-ID: <461718.patch.c1c3d13ae049@nixpkgs.nixlore.dev>
+In-Reply-To: <461718@nixpkgs.nixlore.dev>
+References: <461718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461718/commits/c1c3d13ae0490e8eb83d50fdab2822effcc30afb
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/du/dune3d/package.nix         | 4 +++-
+ pkgs/by-name/dy/dynein/package.nix         | 6 ++++--
+ pkgs/by-name/en/enzyme/package.nix         | 2 +-
+ pkgs/by-name/mi/mission-center/package.nix | 6 +-----
+ pkgs/by-name/pa/papilo/package.nix         | 1 -
+ 5 files changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461718
-base-commit: 00f1a985437a8f876a92019536582cb05d82b886
+diff --git a/pkgs/by-name/du/dune3d/package.nix b/pkgs/by-name/du/dune3d/package.nix
+index 5b59f7197b63..28f92f4def31 100644
+--- a/pkgs/by-name/du/dune3d/package.nix
++++ b/pkgs/by-name/du/dune3d/package.nix
+@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   nativeBuildInputs = [
++    cmake
+     gobject-introspection
+     meson
+     ninja
+@@ -46,8 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
+ 
++  dontUseCmakeConfigure = true;
++
+   buildInputs = [
+-    cmake
+     eigen
+     glm
+     gtkmm4
+diff --git a/pkgs/by-name/dy/dynein/package.nix b/pkgs/by-name/dy/dynein/package.nix
+index 8cc5eaf187d7..114690581a32 100644
+--- a/pkgs/by-name/dy/dynein/package.nix
++++ b/pkgs/by-name/dy/dynein/package.nix
+@@ -23,11 +23,13 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-PA7Hvn+vYBD80thkIamwOhw4lJWAmU/TQBnwJro4r7c=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
+ 
+   buildInputs = [
+     openssl
+-    cmake
+   ];
+ 
+   preBuild = ''
+diff --git a/pkgs/by-name/en/enzyme/package.nix b/pkgs/by-name/en/enzyme/package.nix
+index 64bbf9b095c0..1485b1364f3b 100644
+--- a/pkgs/by-name/en/enzyme/package.nix
++++ b/pkgs/by-name/en/enzyme/package.nix
+@@ -23,8 +23,8 @@ llvmPackages.stdenv.mkDerivation rec {
+   llvm = llvmPackages.llvm;
+   clang = llvmPackages.clang-unwrapped;
+ 
++  nativeBuildInputs = [ cmake ];
+   buildInputs = [
+-    cmake
+     git
+     llvm
+     clang
+diff --git a/pkgs/by-name/mi/mission-center/package.nix b/pkgs/by-name/mi/mission-center/package.nix
+index bfdd8f48fab6..b550d756f38e 100644
+--- a/pkgs/by-name/mi/mission-center/package.nix
++++ b/pkgs/by-name/mi/mission-center/package.nix
+@@ -5,7 +5,6 @@
+   fetchFromGitLab,
+   rustPlatform,
+   symlinkJoin,
+-
+   # nativeBuildInputs
+   blueprint-compiler,
+   cargo,
+@@ -18,7 +17,6 @@
+   python3,
+   rustc,
+   wrapGAppsHook4,
+-
+   # buildInputs
+   appstream-glib,
+   cairo,
+@@ -37,12 +35,10 @@
+   sqlite,
+   udev,
+   wayland,
+-
+   # magpie wrapper
+   addDriverRunpath,
+   libGL,
+   vulkan-loader,
+-
+   versionCheckHook,
+ }:
+ 
+@@ -129,6 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   nativeBuildInputs = [
++    cmake
+     addDriverRunpath
+     blueprint-compiler
+     cargo
+@@ -149,7 +146,6 @@ stdenv.mkDerivation (finalAttrs: {
+     appstream-glib
+     blueprint-compiler
+     cairo
+-    cmake
+     dbus
+     desktop-file-utils
+     gdk-pixbuf
+diff --git a/pkgs/by-name/pa/papilo/package.nix b/pkgs/by-name/pa/papilo/package.nix
+index b1792c608182..5ff6678a2a8b 100644
+--- a/pkgs/by-name/pa/papilo/package.nix
++++ b/pkgs/by-name/pa/papilo/package.nix
+@@ -38,7 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     boost
+-    cmake
+     onetbb
+   ];
+ 
