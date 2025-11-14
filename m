@@ -1,15 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: rename mariadb exes due to deprecation
-Date: Fri, 14 Nov 2025 10:23:42 +0000
-Message-ID: <461420.c3532034869@nixpkgs.nixlore.dev>
-In-Reply-To: <461420@nixpkgs.nixlore.dev>
-References: <461420@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskell.packages.ghc984.haskell-language-server
+Date: Fri, 14 Nov 2025 10:24:48 +0000
+Message-ID: <461522.c3532040361@nixpkgs.nixlore.dev>
+In-Reply-To: <461522@nixpkgs.nixlore.dev>
+References: <461522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461420#issuecomment-3532034869
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461522#issuecomment-3532040361
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also tested via nixos-tests that nothing breaks: PASS :)
+Thank you. I just noticed myself. Will hopefully fix this shortly.
