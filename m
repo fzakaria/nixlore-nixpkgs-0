@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.emoji: 2.14.1 -> 2.15.0
-Date: Thu, 13 Nov 2025 18:57:35 +0000
-Message-ID: <445173.merged.1763060255@nixpkgs.nixlore.dev>
-In-Reply-To: <445173@nixpkgs.nixlore.dev>
-References: <445173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-planner: 1.3.82 -> 1.3.83
+Date: Fri, 14 Nov 2025 01:35:37 +0000
+Message-ID: <445131.merged.1763084137@nixpkgs.nixlore.dev>
+In-Reply-To: <445131@nixpkgs.nixlore.dev>
+References: <445131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445173
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445131
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77668a1d0c91c1564fa38a682e6d3753c0965a8f.
+Merged into master as 9d1b4bb10a9216b1b53a7f19e1de915c1d0988aa.
