@@ -1,34 +1,17 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Partially fix cross compilation for Zig
-Date: Fri, 14 Nov 2025 18:47:01 +0000
-Message-ID: <438621.rc2528565984@nixpkgs.nixlore.dev>
-In-Reply-To: <438621.patch.e7817d7ccf5c@nixpkgs.nixlore.dev>
-References: <438621@nixpkgs.nixlore.dev> <438621.patch.e7817d7ccf5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] graylog-6_0: 6.0.8 -> 6.0.14
+Date: Fri, 14 Nov 2025 19:44:17 +0000
+Message-ID: <439009.r3466556745@nixpkgs.nixlore.dev>
+In-Reply-To: <439009@nixpkgs.nixlore.dev>
+References: <439009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438621#discussion_r2528565984
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439009#pullrequestreview-3466556745
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -370,6 +370,22 @@ let
->          # Handle Android SDK and NDK versions.
->          androidSdkVersion = args.androidSdkVersion or null;
->          androidNdkVersion = args.androidNdkVersion or null;
-> +
-> +        zigTarget =
-> +          let
-> +            cpu = final.parsed.cpu.name;
+Approved.
 
-btw, zig use different name for i686-linux and armv7l-linux, 
-
-I'm using something like:
-```
-    if stdenv.targetPlatform.isLinux && stdenv.targetPlatform.is32bit then
-      "-Dtarget=${stdenv.targetPlatform.parsed.cpu.family}-linux-${stdenv.targetPlatform.parsed.abi.name}"
-    else if stdenv.targetPlatform.isLinux then
-      "-Dtarget=${stdenv.targetPlatform.parsed.cpu.name}-linux-${stdenv.targetPlatform.parsed.abi.name}"
-     else
-```
+Reviewed-by: felschr <felschr@users.noreply.github.com>
