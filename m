@@ -1,15 +1,15 @@
-From: "Octachron" <Octachron@users.noreply.github.com>
+From: "Mr-Pi" <Mr-Pi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-ng: drop ocaml <=4.08
-Date: Thu, 06 Nov 2025 10:37:54 +0000
-Message-ID: <427222.c3496472345@nixpkgs.nixlore.dev>
-In-Reply-To: <427222@nixpkgs.nixlore.dev>
-References: <427222@nixpkgs.nixlore.dev>
+Subject: Re: nixos/installation-media: cannot boot in UEFI mode
+Date: Fri, 14 Nov 2025 20:38:36 +0000
+Message-ID: <427235.c3534483538@nixpkgs.nixlore.dev>
+In-Reply-To: <427235@nixpkgs.nixlore.dev>
+References: <427235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427222#issuecomment-3496472345
-X-GitHub-Login: Octachron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427235#issuecomment-3534483538
+X-GitHub-Login: Mr-Pi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For information, OCaml 4.14.2 is still a maintained version, as much as OCaml 5.4.0. I expect that the OCaml 4.14 branch would be maintained for few more years (five at least?). I will update the OCaml release calendar to better explain this point, thanks for the ping!
+I got the same problem with two n100 boards(both have a ami EFI).
