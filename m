@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bbox: init at 0.6.2; t-rex: drop
-Date: Fri, 14 Nov 2025 08:39:42 +0000
-Message-ID: <445739.r3463642382@nixpkgs.nixlore.dev>
-In-Reply-To: <445739@nixpkgs.nixlore.dev>
-References: <445739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
+Date: Fri, 14 Nov 2025 21:08:26 +0000
+Message-ID: <445583.c3534561201@nixpkgs.nixlore.dev>
+In-Reply-To: <445583@nixpkgs.nixlore.dev>
+References: <445583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445739#pullrequestreview-3463642382
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#issuecomment-3534561201
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Great job ! Thank you very much. I requested one small wording improvement and I am not sure about the outputs.
+@h7x4 Quick reminder! :)   :point_up_2:
