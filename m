@@ -1,42 +1,53 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8821au: mark broken on kernel versions < 5.4 and > 6.14
-Date: Fri, 14 Nov 2025 02:10:02 +0000
-Message-ID: <461440.patch.5d29c7df4353@nixpkgs.nixlore.dev>
-In-Reply-To: <461440@nixpkgs.nixlore.dev>
-References: <461440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.rtl8821cu: 2025-05-08 -> 2025-10-09
+Date: Fri, 14 Nov 2025 02:15:34 +0000
+Message-ID: <461439.c3530522794@nixpkgs.nixlore.dev>
+In-Reply-To: <461439@nixpkgs.nixlore.dev>
+References: <461439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461440/commits/5d29c7df43539910c90ae37df5fc9d2641f83fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461439#issuecomment-3530522794
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- On Hydra, builds for kernel version  5_10, 5_15, 6_1, 6_6 and 6_12
-  succeed, but the build for the latest latest kernel version 6_17 is
-  failing.
+## `nixpkgs-review` result
 
-- The upstream provider of the driver only supports kernel versions
-  between version 5.4 and 6.14, inclusive. This is partly because a
-  driver has been up-streamed into the kernel, so the package is not
-  needed for recent drivers.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-  [Reference](https://github.com/morrownr/8821au-20210708.)
+Command: `nixpkgs-review pr 461439`
+Commit: [`0c8f755827ec24df0d299e242888aa5086d8228c`](https://github.com/NixOS/nixpkgs/commit/0c8f755827ec24df0d299e242888aa5086d8228c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c8f755827ec24df0d299e242888aa5086d8228c..pull/461439/head))
+Merge: [`db55ec2c2ab16930cd68c70cb3030994e8cad009`](https://github.com/NixOS/nixpkgs/commit/db55ec2c2ab16930cd68c70cb3030994e8cad009)
 
-- Because of this, mark the driver as broken on the relevant kernel
-  versions.
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/19351768065
+
 ---
- pkgs/os-specific/linux/rtl8821au/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/os-specific/linux/rtl8821au/default.nix b/pkgs/os-specific/linux/rtl8821au/default.nix
-index bd683450a4b1..861e6d921585 100644
---- a/pkgs/os-specific/linux/rtl8821au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821au/default.nix
-@@ -66,5 +66,6 @@ stdenv.mkDerivation {
-     license = licenses.gpl2Only;
-     platforms = lib.platforms.linux;
-     maintainers = with maintainers; [ plchldr ];
-+    broken = kernel.kernelOlder "5.4" || kernel.kernelAtLeast "6.15";
-   };
- }
+  :white_check_mark: 11 packages built:
+
+- linuxKernel.packages.linux_5_10.rtl8821cu
+- linuxKernel.packages.linux_5_15.rtl8821cu
+- linuxKernel.packages.linux_6_1.rtl8821cu
+- linuxPackages.rtl8821cu (linuxKernel.packages.linux_6_12.rtl8821cu)
+- linuxKernel.packages.linux_hardened.rtl8821cu (linuxKernel.packages.linux_6_12_hardened.rtl8821cu)
+- linuxPackages_latest.rtl8821cu (linuxKernel.packages.linux_6_17.rtl8821cu)
+- linuxKernel.packages.linux_6_6.rtl8821cu
+- linuxPackages_lqx.rtl8821cu (linuxKernel.packages.linux_lqx.rtl8821cu)
+- linuxPackages_xanmod.rtl8821cu (linuxKernel.packages.linux_xanmod.rtl8821cu)
+- linuxPackages_xanmod_latest.rtl8821cu (linuxKernel.packages.linux_xanmod_latest.rtl8821cu, linuxPackages_xanmod_stable.rtl8821cu)
+- linuxPackages_zen.rtl8821cu (linuxKernel.packages.linux_zen.rtl8821cu)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- linuxKernel.packages.linux_5_10.rtl8821cu
+- linuxKernel.packages.linux_5_15.rtl8821cu
+- linuxKernel.packages.linux_6_1.rtl8821cu
+- linuxPackages.rtl8821cu (linuxKernel.packages.linux_6_12.rtl8821cu)
+- linuxKernel.packages.linux_hardened.rtl8821cu (linuxKernel.packages.linux_6_12_hardened.rtl8821cu)
+- linuxPackages_latest.rtl8821cu (linuxKernel.packages.linux_6_17.rtl8821cu)
+- linuxKernel.packages.linux_6_6.rtl8821cu
