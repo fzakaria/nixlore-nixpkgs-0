@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: add fetchGitHashesScript
-Date: Fri, 14 Nov 2025 08:30:58 +0000
-Message-ID: <461421.rc2526451724@nixpkgs.nixlore.dev>
-In-Reply-To: <461421.rc2525626156@nixpkgs.nixlore.dev>
-References: <461421@nixpkgs.nixlore.dev> <461421.rc2525626156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nodePackages: drop unmaintained packages
+Date: Fri, 14 Nov 2025 08:32:59 +0000
+Message-ID: <461486.r3463636920@nixpkgs.nixlore.dev>
+In-Reply-To: <461486@nixpkgs.nixlore.dev>
+References: <461486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461421#discussion_r2526451724
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461486#pullrequestreview-3463636920
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/butterfly/package.nix b/pkgs/by-name/bu/butterfly/package.nix
-> @@ -49,8 +50,14 @@ flutter335.buildFlutterApplication {
-> [...]
-> +          dart.fetchGitHashesScript
-> +          "--input"
-> +          ./pubspec.lock.json
-> +          "--output"
-> +          ./git-hashes.json
-> +        ];
-> +        supportedFeatures = [ ];
->        }
+Approved.
 
-Avoid rewriting this in every package?
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
