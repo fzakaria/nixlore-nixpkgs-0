@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubyz: init at 0.4.2
-Date: Thu, 13 Nov 2025 23:48:26 +0000
-Message-ID: <455683.rc2525279779@nixpkgs.nixlore.dev>
-In-Reply-To: <455683.rc2523176181@nixpkgs.nixlore.dev>
-References: <455683@nixpkgs.nixlore.dev> <455683.rc2523176181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uptime-kuma: 1.23.16 -> 2.0.2
+Date: Fri, 14 Nov 2025 01:14:04 +0000
+Message-ID: <455928.c3530391235@nixpkgs.nixlore.dev>
+In-Reply-To: <455928@nixpkgs.nixlore.dev>
+References: <455928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455683#discussion_r2525279779
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455928#issuecomment-3530391235
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cubyz/package.nix b/pkgs/by-name/cu/cubyz/package.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +
-> +  # Symlink the assets to $out, add a desktop entry
-> +  postBuild = ''
-> +    mkdir -p $out/assets/cubyz
-> +    ln -s $assets/* $out/assets/cubyz/
-> +    ln -s $src/assets/cubyz/* $out/assets/cubyz/
-> +
-> +    mkdir -p $out/share/applications
-
-Okay, it's okay.
+@felschr Thanks, I went ahead and moved it out of `pkgs/by-name`. Should hopefully be good now :crossed_fingers:
