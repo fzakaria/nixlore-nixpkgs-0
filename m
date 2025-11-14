@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "masrlinu" <masrlinu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noxdir: init at 0.9.0
-Date: Thu, 13 Nov 2025 18:25:48 +0000
-Message-ID: <445937.merged.1763058348@nixpkgs.nixlore.dev>
-In-Reply-To: <445937@nixpkgs.nixlore.dev>
-References: <445937@nixpkgs.nixlore.dev>
+Subject: Re: apx: fails to start, "One or more core components are not available."
+Date: Fri, 14 Nov 2025 02:36:28 +0000
+Message-ID: <445912.c3530567446@nixpkgs.nixlore.dev>
+In-Reply-To: <445912@nixpkgs.nixlore.dev>
+References: <445912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445937
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445912#issuecomment-3530567446
+X-GitHub-Login: masrlinu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2882beadec42c1a945aa30f0114b912728a4900.
+I created PR #461436, now if you add
+```
+virtualisation.podman.enable = true;
+environment.systemPackages = with pkgs; [ apx ];
+```
+to your configuration, the command `apx subsystems new` works and all the default stacks and package managers are available.
