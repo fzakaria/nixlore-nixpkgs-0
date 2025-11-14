@@ -1,17 +1,17 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manifold: 3.2.1 -> 3.3.2
-Date: Fri, 14 Nov 2025 11:35:10 +0000
-Message-ID: <461357.r3464530006@nixpkgs.nixlore.dev>
-In-Reply-To: <461357@nixpkgs.nixlore.dev>
-References: <461357@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tenacity 1.3.4
+Date: Fri, 14 Nov 2025 11:35:53 +0000
+Message-ID: <461508.c3532323224@nixpkgs.nixlore.dev>
+In-Reply-To: <461508@nixpkgs.nixlore.dev>
+References: <461508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461357#pullrequestreview-3464530006
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461508#issuecomment-3532323224
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: pca006132 <pca006132@users.noreply.github.com>
+https://discourse.nixos.org/t/tenacity-fails-to-build-on-nixos-unstable/72107/2
