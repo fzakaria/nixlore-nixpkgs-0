@@ -1,57 +1,58 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "Tom Vincent" <git@tlvince.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] immich-kiosk: 0.25.0 -> 0.26.1
-Date: Fri, 14 Nov 2025 13:34:23 +0000
-Message-ID: <461579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] immich-kiosk: 0.25.0 -> 0.26.1
+Date: Fri, 14 Nov 2025 13:34:24 +0000
+Message-ID: <461579.patch.7b62d97f574e@nixpkgs.nixlore.dev>
+In-Reply-To: <461579@nixpkgs.nixlore.dev>
+References: <461579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461579/commits/7b62d97f574eb17760cceb388936dee40f7a87bf
 X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/damongolding/immich-kiosk/compare/v0.25.0...v0.26.1
-
-Note, latest [0.27.1](https://github.com/damongolding/immich-kiosk/releases/tag/v0.27.1) depends on Go 1.25.4 (https://github.com/NixOS/nixpkgs/pull/459033)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/im/immich-kiosk/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461579
-base-commit: 5fcaf00aabdad6be977290ef6423e8f95a2aa29a
+diff --git a/pkgs/by-name/im/immich-kiosk/package.nix b/pkgs/by-name/im/immich-kiosk/package.nix
+index 2d8ec6500313..f3e6d0e05c51 100644
+--- a/pkgs/by-name/im/immich-kiosk/package.nix
++++ b/pkgs/by-name/im/immich-kiosk/package.nix
+@@ -8,31 +8,26 @@
+ 
+ buildGoModule rec {
+   pname = "immich-kiosk";
+-  version = "0.25.0";
++  version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "damongolding";
+     repo = "immich-kiosk";
+     tag = "v${version}";
+-    hash = "sha256-p/DP0rTO+1CVtREAIcP43mTd5zeeQaYRM2BlfqCfUm4=";
++    hash = "sha256-NsnJa5+P0xm12o7HAmfD8+w3H46f5WR2GO78My+YAi0=";
+   };
+ 
+-  # Remove pnpm-workspace.yaml as it causes monorepo detection issues
+   # Delete vendor directory to regenerate it consistently across platforms
+   postPatch = ''
+-    rm -f frontend/pnpm-workspace.yaml
+     rm -rf vendor
+   '';
+-  vendorHash = "sha256-kVyAGBOTgfvddsGlT4/wCnK9YYuks0OplUE3Z124z1k=";
++  vendorHash = "sha256-Mx6dCC8xRTfE/7j4chLtdKzQLHQE9y+xtEasWPtn94k=";
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit pname version src;
+     sourceRoot = "${src.name}/frontend";
+-    hash = "sha256-Gqd63bsipy/zpY75krSsQeaMsTpbNg8w0VIu7JYyv/k=";
++    hash = "sha256-En3y1fQRtwJm8fwxZ/VWuRfm1zPcnlDBuMNcY5WtxqM=";
+     fetcherVersion = 2;
+-    postPatch = ''
+-      rm -f pnpm-workspace.yaml
+-    '';
+   };
+ 
+   # Frontend is in a subdirectory
