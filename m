@@ -1,60 +1,39 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] go: set buildmode=exe when CGO_ENABLED=0
-Date: Fri, 14 Nov 2025 09:49:57 +0000
-Message-ID: <461523.patch.4d1d61c75c70@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] spandsp: backport additional memory safety fix
+Date: Fri, 14 Nov 2025 09:49:58 +0000
+Message-ID: <461523.patch.954c7a17bb43@nixpkgs.nixlore.dev>
 In-Reply-To: <461523@nixpkgs.nixlore.dev>
 References: <461523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/4d1d61c75c703c1c0cd03de5cad69e63f4c563b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/954c7a17bb43bdcfc0b64076a95d967bcc05ceba
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid breaking previous documented[^1] behavior of CGO_ENABLED=0
-producing fully static binaries we set buildmode=exe. Sadly go
-does not support static-pie binaries so this means these packages
-lose ASLR.
+This one caused a test failure on x86_64-unknown-linux-musl.
 
-This is likely to be revisited after branch-off, as
-go packages in the main package set with CGO_ENABLED=0 not having
-ASLR is not good security posture in the long term and makes
-go packages inconsistent with other languages.
-
-[1]: See #var-go-CGO_ENABLED
-
-Fixes: #456953
-Fixes: 08aadbf8d4dbdab061b455e3181b16046445b48b
+Closes: https://github.com/NixOS/nixpkgs/issues/458398
 ---
- pkgs/build-support/go/module.nix        | 3 +++
- pkgs/development/compilers/go/tests.nix | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/spandsp/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 30542b1d16c6..ce699c213454 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -253,6 +253,9 @@ lib.extendMkDerivation {
-             if [ -f "$NIX_CC_FOR_TARGET/nix-support/dynamic-linker" ]; then
-               export GO_LDSO=$(cat $NIX_CC_FOR_TARGET/nix-support/dynamic-linker)
-             fi
-+            if [ "$CGO_ENABLED" = "0" ]; then
-+              export GOFLAGS="-buildmode=exe $GOFLAGS"
-+            fi
-             cd "$modRoot"
-           ''
-           + lib.optionalString (finalAttrs.vendorHash != null) ''
-diff --git a/pkgs/development/compilers/go/tests.nix b/pkgs/development/compilers/go/tests.nix
-index e8756419fcfb..3eeaa8b53262 100644
---- a/pkgs/development/compilers/go/tests.nix
-+++ b/pkgs/development/compilers/go/tests.nix
-@@ -15,7 +15,7 @@ let
-   skopeo' = skopeo.override { buildGoModule = buildGoModule; };
-   athens' = athens.override { buildGoModule = buildGoModule; };
-   expectedCgoEnabledType = "DYN";
--  expectedCgoDisabledType = "DYN";
-+  expectedCgoDisabledType = "EXE";
- in
- {
-   skopeo = testers.testVersion { package = skopeo'; };
+diff --git a/pkgs/development/libraries/spandsp/default.nix b/pkgs/development/libraries/spandsp/default.nix
+index 9720e110f7cf..0a06b112e4c2 100644
+--- a/pkgs/development/libraries/spandsp/default.nix
++++ b/pkgs/development/libraries/spandsp/default.nix
+@@ -13,8 +13,11 @@
+   patches = [
+     (fetchpatch {
+       url = "https://github.com/freeswitch/spandsp/commit/f7b96b08db148763039cf3459d0e00da9636eb92.patch";
+-      includes = [ "spandsp-sim/g1050.c" ];
+-      hash = "sha256-TwMhWJXQG/UaWddWgice0klp1uATyHMiE6DcsCebXYQ=";
++      includes = [
++        "spandsp-sim/g1050.c"
++        "spandsp-sim/test_utils.c"
++      ];
++      hash = "sha256-2MmVgyMUK0Zn+mL7IX57Y7brYpgmt4GVlis5/NstuNM=";
+     })
+     (fetchpatch {
+       url = "https://github.com/freeswitch/spandsp/commit/f47bcdc301fbddad44e918939eed1b361882f740.patch";
