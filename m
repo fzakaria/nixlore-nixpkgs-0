@@ -1,87 +1,28 @@
-From: "Norbert Melzer" <timmelzer@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcue-lang: init at 0-unstable-2025-11-12
-Date: Fri, 14 Nov 2025 07:40:14 +0000
-Message-ID: <461490.patch.310b22e61527@nixpkgs.nixlore.dev>
-In-Reply-To: <461490@nixpkgs.nixlore.dev>
-References: <461490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] servo: 0.0.1-unstable-2025-10-29 -> 0.0.1-unstable-2025-11-12
+Date: Fri, 14 Nov 2025 07:41:59 +0000
+Message-ID: <461351.c3531359219@nixpkgs.nixlore.dev>
+In-Reply-To: <461351@nixpkgs.nixlore.dev>
+References: <461351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461490/commits/310b22e615271fa93e96d91fd13829d4adaf6395
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461351#issuecomment-3531359219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcue-lang/package.nix | 62 +++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/li/libcue-lang/package.nix
+@eljamm wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libcue-lang/package.nix b/pkgs/by-name/li/libcue-lang/package.nix
-new file mode 100644
-index 000000000000..d045fab657d1
---- /dev/null
-+++ b/pkgs/by-name/li/libcue-lang/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+  stdenv,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "libcue-lang";
-+  version = "0-unstable-2025-11-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "cue-lang";
-+    repo = "libcue";
-+    rev = "3dea836f38b69a36d1e87752c4bfa7e78d99fc04";
-+    hash = "sha256-ARWPFxM17pqfAuspNPR9wZSq+hcnTFuGlN+jm07sX/M=";
-+  };
-+
-+  vendorHash = "sha256-iZhICV5FpkJyHl42gP0rPrxobHKFId54sVVES7JZR9E=";
-+
-+  env.CGO_ENABLED = "1";
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    go build -buildmode=c-shared -o libcue${stdenv.hostPlatform.extensions.sharedLibrary} -v .
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 libcue.h  $out/include/libcue.h
-+    install -Dm644 cue.h     $out/include/cue.h
-+    install -Dm644 libcue.so $out/lib/libcue.so
-+
-+    # Create pkgconfig
-+    mkdir -p $out/lib/pkgconfig
-+    cat > $out/lib/pkgconfig/libcue.pc <<EOF
-+    prefix=${placeholder "out"}
-+    libdir=''${prefix}/lib
-+    includedir=''${prefix}/include
-+
-+    Name: libcue
-+    Description: ${finalAttrs.meta.description}
-+    Version: ${finalAttrs.version}
-+    Libs: -L\''${libdir} -lcue
-+    Cflags: -I\''${includedir}
-+    EOF
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Use CUE from C and C-like languages";
-+    homepage = "https://cuelang.org/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ nobbz ];
-+    platforms = with lib.platforms; linux ++ darwin;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
