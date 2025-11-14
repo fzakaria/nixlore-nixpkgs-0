@@ -1,81 +1,38 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tree-sitter-language-pack: 0.10.0 -> 0.13.0
+Subject: [PATCH 1/1] textcompare: 0.1.7 -> 0.1.8
 Date: Fri, 14 Nov 2025 01:53:12 +0000
-Message-ID: <461298.c3530478098@nixpkgs.nixlore.dev>
-In-Reply-To: <461298@nixpkgs.nixlore.dev>
-References: <461298@nixpkgs.nixlore.dev>
+Message-ID: <461438.patch.bbe4cb09b619@nixpkgs.nixlore.dev>
+In-Reply-To: <461438@nixpkgs.nixlore.dev>
+References: <461438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461298#issuecomment-3530478098
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461438/commits/bbe4cb09b619b4ac7791348458e75dc4a312c1ad
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 461298`
-Commit: `272f68555331e1a37cdb971beb3203b02cae5027`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/te/textcompare/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 23 packages built:
-
-- aider-chat
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
-- python312Packages.grep-ast
-- python312Packages.grep-ast.dist
-- python312Packages.tree-sitter-language-pack
-- python312Packages.tree-sitter-language-pack.dist
-- python313Packages.grep-ast
-- python313Packages.grep-ast.dist
-- python313Packages.tree-sitter-language-pack
-- python313Packages.tree-sitter-language-pack.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-darwin`
-
-  :x: 15 packages failed to build:
-
-- aider-chat
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.grep-ast
-- python312Packages.grep-ast.dist
-- python312Packages.tree-sitter-language-pack
-- python312Packages.tree-sitter-language-pack.dist
-- python313Packages.grep-ast
-- python313Packages.grep-ast.dist
-- python313Packages.tree-sitter-language-pack
-- python313Packages.tree-sitter-language-pack.dist
+diff --git a/pkgs/by-name/te/textcompare/package.nix b/pkgs/by-name/te/textcompare/package.nix
+index 2a1612a6fb8c..4da399b744fc 100644
+--- a/pkgs/by-name/te/textcompare/package.nix
++++ b/pkgs/by-name/te/textcompare/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "textcompare";
+-  version = "0.1.7";
++  version = "0.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "josephmawa";
+     repo = "TextCompare";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-d+P5Vf1WQCNCTXUl6yK2dYp8HhwTj1Wjf8puFKHuFtw=";
++    hash = "sha256-N4oFAfYUYWaFeAVyuf/bKz+540bOzRiltPfHXFydzzc=";
+   };
+ 
+   strictDeps = true;
