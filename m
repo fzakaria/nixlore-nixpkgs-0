@@ -1,15 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "dotdoom" <dotdoom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_documenso_0.9_=E2=86=92_1.12.6?=
-Date: Thu, 13 Nov 2025 12:24:19 +0000
-Message-ID: <448872.closed.1763036659@nixpkgs.nixlore.dev>
-In-Reply-To: <448872@nixpkgs.nixlore.dev>
-References: <448872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflared: add edge IP version option
+Date: Fri, 14 Nov 2025 20:39:41 +0000
+Message-ID: <448934.c3534486252@nixpkgs.nixlore.dev>
+In-Reply-To: <448934@nixpkgs.nixlore.dev>
+References: <448934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448872
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448934#issuecomment-3534486252
+X-GitHub-Login: dotdoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi folks!  Is there anything blocking this PR from being merged?  A review from @isabelroses perhaps.
+
+I just realized I created a dup of it in #461695 (my bad), but I'd very much love to see this feature live, and willing to help if possible. Cheers,
