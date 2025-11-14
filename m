@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.utitools: init at 0.4.0; python313Packages.osxphotos: 0.72.1 -> 0.72.3, fix build
-Date: Wed, 12 Nov 2025 16:35:44 +0000
-Message-ID: <441280.merged.1762965344@nixpkgs.nixlore.dev>
-In-Reply-To: <441280@nixpkgs.nixlore.dev>
-References: <441280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Vscode extensions
+Date: Fri, 14 Nov 2025 05:49:48 +0000
+Message-ID: <441298.merged.1763099388@nixpkgs.nixlore.dev>
+In-Reply-To: <441298@nixpkgs.nixlore.dev>
+References: <441298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441280
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441298
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf9b84979f5cf744c4889de71105379bec1b19b7.
+Merged into master as f65d3ff5142b4e0727acbbed000415065ffa60c2.
