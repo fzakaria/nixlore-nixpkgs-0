@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] positron-bin: 2025.10.1-4 -> 2025.11.0-234
-Date: Fri, 14 Nov 2025 03:15:06 +0000
-Message-ID: <460195.c3530636690@nixpkgs.nixlore.dev>
-In-Reply-To: <460195@nixpkgs.nixlore.dev>
-References: <460195@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_androidenv.emulateApp:_default_argument_values_cause_?= =?utf-8?q?=E2=80=9CError:_Package_path_is_not_valid._Valid_system_image_p?= =?utf-8?q?aths_are:_null=E2=80=9D?=
+Date: Fri, 14 Nov 2025 03:15:47 +0000
+Message-ID: <460128.c3530638225@nixpkgs.nixlore.dev>
+In-Reply-To: <460128@nixpkgs.nixlore.dev>
+References: <460128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460195#issuecomment-3530636690
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460128#issuecomment-3530638225
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@detroyejr wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: detroyejr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: detroyejr is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+I'd merge it :-)
