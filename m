@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dcode" <dcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2025-11-02 -> 0-unstable-2025-11-11
-Date: Fri, 14 Nov 2025 03:11:44 +0000
-Message-ID: <461449.patch.3cda2e63333e@nixpkgs.nixlore.dev>
-In-Reply-To: <461449@nixpkgs.nixlore.dev>
-References: <461449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: split xdg files into their own outputs
+Date: Fri, 14 Nov 2025 03:12:32 +0000
+Message-ID: <461350.c3530630120@nixpkgs.nixlore.dev>
+In-Reply-To: <461350@nixpkgs.nixlore.dev>
+References: <461350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461449/commits/3cda2e63333e6c35d281e38d46417ac15a2d5ec0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461350#issuecomment-3530630120
+X-GitHub-Login: dcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I apologize for the distraction. After digging deeper, my issue is mostly with the way Home Manager manages the things. After forking and overriding the home-manager module for ghostty I was able to rewrite these configs without this PR patch in place.
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index 53ecd0bbc887..c63e57952430 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2025-11-02";
-+  version = "0-unstable-2025-11-11";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "449dd3d06598714c2ba0ee3fa3556e24d034c624";
--    hash = "sha256-4ibgz7y1fsBn2aDuptqpdLd4Wdfx2sKGs7wVRJxCWW0=";
-+    rev = "ff8092707054ad091d67bd408374a39977e33c1b";
-+    hash = "sha256-oxnXzxQkNccCs36j+aMzg4QGHDcX7niJruqxCkeg0LM=";
-   };
- 
-   installPhase = ''
+Again, sorry for the time burden, but today I learned a lot more about how overlays and package builds and the whole system works..... versus the black magic approach I used before.
