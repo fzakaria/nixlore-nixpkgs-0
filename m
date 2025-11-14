@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.39.0 -> 1.39.2
-Date: Fri, 14 Nov 2025 01:50:03 +0000
-Message-ID: <461435.patch.f9b5f865984d@nixpkgs.nixlore.dev>
-In-Reply-To: <461435@nixpkgs.nixlore.dev>
-References: <461435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.rtl8189fs: 2025-05-04 -> 2025-09-26
+Date: Fri, 14 Nov 2025 01:50:26 +0000
+Message-ID: <461431.c3530472905@nixpkgs.nixlore.dev>
+In-Reply-To: <461431@nixpkgs.nixlore.dev>
+References: <461431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461435/commits/f9b5f865984da237b367c1831d085879001703e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461431#issuecomment-3530472905
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ty/typos/package.nix b/pkgs/by-name/ty/typos/package.nix
-index c81d03799e06..ac726251b661 100644
---- a/pkgs/by-name/ty/typos/package.nix
-+++ b/pkgs/by-name/ty/typos/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.39.0";
-+  version = "1.39.2";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = "typos";
-     tag = "v${version}";
--    hash = "sha256-S4toajgpKtPfvr6hhXE59lt0HPDHK/hF5vJJtxR0lTM=";
-+    hash = "sha256-N8lz/PEGtqBHH9smUGoPghGEIGukrS/9POv+FAb8L/M=";
-   };
- 
--  cargoHash = "sha256-DFbWFhj7ixO1kpgJNDIrtZ+FZfc4GEyw4AnwlTCXw4w=";
-+  cargoHash = "sha256-+8RKFg8XFYgqso3lvqaKHi8O8dFU3ayEMdLgZytNZlY=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 461431`
+Commit: [`6c80fe97e8cadf26325357f28f94b7b61b3e3a68`](https://github.com/NixOS/nixpkgs/commit/6c80fe97e8cadf26325357f28f94b7b61b3e3a68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c80fe97e8cadf26325357f28f94b7b61b3e3a68..pull/461431/head))
+Merge: [`71d0c0c8e7b9680b931ee3dd2af223433cd88f09`](https://github.com/NixOS/nixpkgs/commit/71d0c0c8e7b9680b931ee3dd2af223433cd88f09)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/19351398327
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- linuxKernel.packages.linux_5_10.rtl8189fs
+- linuxKernel.packages.linux_5_15.rtl8189fs
+- linuxKernel.packages.linux_6_1.rtl8189fs
+- linuxPackages.rtl8189fs (linuxKernel.packages.linux_6_12.rtl8189fs)
+- linuxKernel.packages.linux_hardened.rtl8189fs (linuxKernel.packages.linux_6_12_hardened.rtl8189fs)
+- linuxPackages_latest.rtl8189fs (linuxKernel.packages.linux_6_17.rtl8189fs)
+- linuxKernel.packages.linux_6_6.rtl8189fs
+- linuxPackages_lqx.rtl8189fs (linuxKernel.packages.linux_lqx.rtl8189fs)
+- linuxPackages_xanmod.rtl8189fs (linuxKernel.packages.linux_xanmod.rtl8189fs)
+- linuxPackages_xanmod_latest.rtl8189fs (linuxKernel.packages.linux_xanmod_latest.rtl8189fs, linuxPackages_xanmod_stable.rtl8189fs)
+- linuxPackages_zen.rtl8189fs (linuxKernel.packages.linux_zen.rtl8189fs)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- linuxKernel.packages.linux_5_10.rtl8189fs
+- linuxKernel.packages.linux_5_15.rtl8189fs
+- linuxKernel.packages.linux_6_1.rtl8189fs
+- linuxPackages.rtl8189fs (linuxKernel.packages.linux_6_12.rtl8189fs)
+- linuxKernel.packages.linux_hardened.rtl8189fs (linuxKernel.packages.linux_6_12_hardened.rtl8189fs)
+- linuxPackages_latest.rtl8189fs (linuxKernel.packages.linux_6_17.rtl8189fs)
+- linuxKernel.packages.linux_6_6.rtl8189fs
