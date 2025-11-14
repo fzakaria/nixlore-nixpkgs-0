@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wivrn: 25.9 -> 25.11.1
-Date: Fri, 14 Nov 2025 22:31:36 +0000
-Message-ID: <459927.merged.1763159496@nixpkgs.nixlore.dev>
+Date: Fri, 14 Nov 2025 22:32:39 +0000
+Message-ID: <459927.c3534924645@nixpkgs.nixlore.dev>
 In-Reply-To: <459927@nixpkgs.nixlore.dev>
 References: <459927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459927
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459927#issuecomment-3534924645
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f0ce1a5f189f299832bfb1307e810c7d54577d6.
+Successfully created backport PR for `release-25.05`:
+- #461736
