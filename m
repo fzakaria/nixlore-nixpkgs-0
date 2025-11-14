@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pat: 0.17.0 -> 0.19.1
-Date: Fri, 14 Nov 2025 22:36:49 +0000
-Message-ID: <460705.merged.1763159809@nixpkgs.nixlore.dev>
-In-Reply-To: <460705@nixpkgs.nixlore.dev>
-References: <460705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] electron-{source,bin,chromedriver}: updates, electron-source_39: fix build
+Date: Fri, 14 Nov 2025 23:33:31 +0000
+Message-ID: <460922.c3535046652@nixpkgs.nixlore.dev>
+In-Reply-To: <460922@nixpkgs.nixlore.dev>
+References: <460922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460705
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460922#issuecomment-3535046652
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4c5345233cb566c60806545e38c6664ccd38c0f.
+How are you planning to fix the build of electron_39? It is broken, because an outdated gclient2nix / NIX_PATH was used when running the update script (it must include https://github.com/NixOS/nixpkgs/commit/4dc9b83879ce51e180f37acb8e78ededdbf72798).
