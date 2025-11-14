@@ -1,23 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsc-leetcode-cli: unbreak
-Date: Fri, 14 Nov 2025 03:16:29 +0000
-Message-ID: <461250.rc2525616777@nixpkgs.nixlore.dev>
-In-Reply-To: <461250.patch.be15276c9339@nixpkgs.nixlore.dev>
-References: <461250@nixpkgs.nixlore.dev> <461250.patch.be15276c9339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/vpp: init module
+Date: Fri, 14 Nov 2025 03:22:15 +0000
+Message-ID: <461159.c3530653453@nixpkgs.nixlore.dev>
+In-Reply-To: <461159@nixpkgs.nixlore.dev>
+References: <461159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461250#discussion_r2525616777
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461159#issuecomment-3530653453
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vs/vsc-leetcode-cli/package.nix b/pkgs/by-name/vs/vsc-leetcode-cli/package.nix
-> @@ -19,6 +19,10 @@ buildNpmPackage {
->  
->    dontNpmBuild = true;
->  
-> +  postInstall = ''
-> +    find "$out/lib/node_modules" -xtype l -delete
-
-You just removed all symlinks. How would you ensure this doesn't break anything?
+@azey7f maybe also search for enabled hugepages in `boot.kernelParams`? they are usually configured as "default_hugepagesz=2M hugepagesz=2M hugepages=1024 hugepagesz=1G hugepages=32", so it makes sense to search for "hugepages="
