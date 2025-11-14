@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] grub2: apply patch for CVE-2025-4382 (#459793)
-Date: Fri, 14 Nov 2025 13:21:55 +0000
-Message-ID: <461577.patch.50360aa196c7@nixpkgs.nixlore.dev>
-In-Reply-To: <461577@nixpkgs.nixlore.dev>
-References: <461577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] kernel updates for 2025-11-13
+Date: Fri, 14 Nov 2025 13:22:21 +0000
+Message-ID: <461578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461577/commits/50360aa196c7eb50fdb28c256b0cf668c2a298d1
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 50360aa196c7eb50fdb28c256b0cf668c2a298d1 is a merge and has no patch of its own.]
+Bot-based backport to `release-25.05`, triggered by a label in #461393.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461578
+base-commit: c710683e4a9394224ba7028d585e4873c72661a4
