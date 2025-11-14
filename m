@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.avea: 1.5.2 -> 1.6.1
-Date: Fri, 14 Nov 2025 19:16:21 +0000
-Message-ID: <461662.merged.1763147781@nixpkgs.nixlore.dev>
-In-Reply-To: <461662@nixpkgs.nixlore.dev>
-References: <461662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python312Packages.mypy-boto3-*: updates
+Date: Fri, 14 Nov 2025 19:16:39 +0000
+Message-ID: <461656.merged.1763147799@nixpkgs.nixlore.dev>
+In-Reply-To: <461656@nixpkgs.nixlore.dev>
+References: <461656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461656
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d15e4077a366acc769f0a9fae26fb1c07990f97.
+Merged into master as 2ec02babde82b1161bb3ecbf66c755a1961b70af.
