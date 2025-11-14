@@ -1,100 +1,70 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] cataclysm.bright-nights: init at 0.8.0
-Date: Fri, 14 Nov 2025 20:45:35 +0000
-Message-ID: <461699.patch.932d16582b9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] cataclysm.the-last-generation: init at 1.0-2025-11-06-0503
+Date: Fri, 14 Nov 2025 20:45:36 +0000
+Message-ID: <461699.patch.76f12eb1a1f3@nixpkgs.nixlore.dev>
 In-Reply-To: <461699@nixpkgs.nixlore.dev>
 References: <461699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461699/commits/932d16582b9efe1eb0052b53831d19e69c340aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461699/commits/76f12eb1a1f3fec0edfeda4973d156de62ba7ae7
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/cataclysm-dda/bn/default.nix | 46 +++++++++++++++++++++++++
- pkgs/games/cataclysm-dda/default.nix    |  8 +++--
- 2 files changed, 52 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/games/cataclysm-dda/bn/default.nix
+ pkgs/games/cataclysm-dda/default.nix     |  1 +
+ pkgs/games/cataclysm-dda/tlg/default.nix | 32 ++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/games/cataclysm-dda/tlg/default.nix
 
-diff --git a/pkgs/games/cataclysm-dda/bn/default.nix b/pkgs/games/cataclysm-dda/bn/default.nix
+diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
+index 19fec80e7a80..a450de4a1026 100644
+--- a/pkgs/games/cataclysm-dda/default.nix
++++ b/pkgs/games/cataclysm-dda/default.nix
+@@ -26,6 +26,7 @@ lib.makeScope newScope (
+ 
+     # Forks
+     bright-nights = callPackage ./bn { };
++    the-last-generation = callPackage ./tlg { };
+ 
+     # Utilities
+     mkCataclysm = callPackage ./mkCataclysm.nix { };
+diff --git a/pkgs/games/cataclysm-dda/tlg/default.nix b/pkgs/games/cataclysm-dda/tlg/default.nix
 new file mode 100644
-index 000000000000..e99bbe93960b
+index 000000000000..d084189bd39b
 --- /dev/null
-+++ b/pkgs/games/cataclysm-dda/bn/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/games/cataclysm-dda/tlg/default.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
 +  mkCataclysm,
 +  fetchFromGitHub,
-+  sqlite,
 +}:
-+
 +mkCataclysm (finalAttrs: {
-+  pname = "cataclysm-bright-nights";
-+  version = "0.8.0";
++  pname = "cataclysm-the-last-generation";
++  version = "1.0-2025-11-06-0503";
 +
 +  src = fetchFromGitHub {
-+    owner = "cataclysmbnteam";
-+    repo = "Cataclysm-BN";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OKxYJKeSPGus9zbRsCbNIXx+qc27Ae/Se6oeFAGMHUY=";
++    owner = "Cataclysm-TLG";
++    repo = "Cataclysm-TLG";
++    tag = "cataclysm-tlg-${finalAttrs.version}";
++    hash = "sha256-8gwa3gx+PlJ7Yvdkv9j+qrn/KiXooiGM6KW2Xgr1xHs=";
 +  };
 +
-+  versionFile = ''
-+    build type: nixpkgs
-+    build number: ${finalAttrs.version}
-+    commit sha: ${finalAttrs.src.rev}
-+    commit url: ${finalAttrs.src.resolvedUrl}
-+  '';
-+
 +  postPatch = ''
-+    # Remove broken symlinks
-+    rm data/json/external_tileset/README.md
-+    rm data/json/mapgen/lab/README.md
-+
-+    # Fix build failure since git is not used
-+    echo "$versionFile" > VERSION.txt
++    substituteInPlace data/CMakeLists.txt \
++      --replace-fail "screenshots" ""
 +  '';
 +
 +  useCmake = true;
-+
-+  buildInputs = [
-+    sqlite
++  cmakeFlags = [
++    (lib.cmakeFeature "GIT_VERSION" finalAttrs.version)
 +  ];
 +
 +  meta = {
-+    homepage = "https://docs.cataclysmbn.org/";
-+    changelog = "https://github.com/cataclysmbnteam/Cataclysm-BN/releases/tag/v${finalAttrs.version}";
-+    description = "roguelike with sci-fi elements set in a post-apocalyptic world";
++    homepage = "https://github.com/Cataclysm-TLG/Cataclysm-TLG/";
++    changelog = "https://github.com/Cataclysm-TLG/Cataclysm-TLG/releases/tag/cataclysm-tlg-${finalAttrs.version}";
++    description = "single-player turn-based postapocalyptic survival game based on the all-time classic Cataclysm: Dark Days Ahead";
 +  };
 +})
-diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
-index b0b076646922..19fec80e7a80 100644
---- a/pkgs/games/cataclysm-dda/default.nix
-+++ b/pkgs/games/cataclysm-dda/default.nix
-@@ -9,6 +9,7 @@ lib.makeScope newScope (
-     inherit (self) callPackage;
-   in
-   {
-+    # Main game
-     dark-days-ahead =
-       (callPackage ./dda/stable.nix { })
-       // (lib.optionalAttrs config.allowAliases {
-@@ -23,10 +24,13 @@ lib.makeScope newScope (
-         curses = lib.warnOnInstantiate "'cataclysm.dark-days-ahead-unstable.curses ' is now named 'cataclysm.dark-days-ahead-unstable'" self.dark-days-ahead-unstable;
-       });
- 
--    mkCataclysm = callPackage ./mkCataclysm.nix { };
--    pkgs = callPackage ./pkgs { };
-+    # Forks
-+    bright-nights = callPackage ./bn { };
- 
-+    # Utilities
-+    mkCataclysm = callPackage ./mkCataclysm.nix { };
-     wrapCDDA = _: throw "'cataclysm.wrapCDDA' should be accessed via 'cataclysm.$GAME.withMods'";
-+    pkgs = callPackage ./pkgs { };
-   }
-   // lib.optionalAttrs config.allowAliases {
-     buildMod = lib.warn "'cataclysm.buildMod' has been moved to 'cataclysm.pkgs.buildMod'" self.pkgs.buildMod;
