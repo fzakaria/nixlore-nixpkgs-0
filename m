@@ -1,19 +1,33 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4{j{-{detect,scan,sniffer,vuln-scanner},check},shell-detector}: drop
-Date: Fri, 14 Nov 2025 21:36:40 +0000
-Message-ID: <461701.r3466910164@nixpkgs.nixlore.dev>
-In-Reply-To: <461701@nixpkgs.nixlore.dev>
-References: <461701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages: Add version regression checks + fix regressions
+Date: Fri, 14 Nov 2025 21:38:25 +0000
+Message-ID: <461637.rc2529023495@nixpkgs.nixlore.dev>
+In-Reply-To: <461637.patch.510cc6fe95d9@nixpkgs.nixlore.dev>
+References: <461637@nixpkgs.nixlore.dev> <461637.patch.510cc6fe95d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461701#pullrequestreview-3466910164
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461637#discussion_r2529023495
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/scripts/update-ruby-packages.checks.nix b/maintainers/scripts/update-ruby-packages.checks.nix
+> @@ -0,0 +1,204 @@
+> [...]
+> +    in
+> +    compact results;
+> +
+> +  checkRegression =
+> +    entry: message:
+> +    if
+> +      # Gems being added or gems being removed won't cause failures.
+> +      !(isNull entry.new || isNull entry.old)
 
-When @wolfgangwalther's review has been fixed, I'm happy and accept this change.
+Nit: I feel like
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+```suggestion
+            !isNull entry.new && !isNull entry.old
+```
+
+would be more readable, by avoiding the grouping and using a single operator in the expression.
