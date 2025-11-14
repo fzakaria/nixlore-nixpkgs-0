@@ -1,40 +1,70 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] Revert "nixos/postfix: fix in secure systemd-nspawn containers"
-Date: Fri, 14 Nov 2025 19:52:03 +0000
-Message-ID: <461679.patch.7f36b9d6e136@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] nixosTests.lxc: fix lxc test
+Date: Fri, 14 Nov 2025 19:52:04 +0000
+Message-ID: <461679.patch.0cd29d61c556@nixpkgs.nixlore.dev>
 In-Reply-To: <461679@nixpkgs.nixlore.dev>
 References: <461679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/7f36b9d6e136adaca2fa833a0127db5872f6c7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461679/commits/0cd29d61c556567c7fceafff59c4725116867d0e
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f2eda9a6a9d63793409f581ede99d450b0f76243.
-Adding `-p` results in a world-readable file which we don't want for
-e.g. `smtp_sasl_password_maps`:
-
-> Keep the SASL client password file in /etc/postfix, and make the file
-> read+write only for root to protect the username/password combinations
-> against other users.[^1]
-
-[^1]: https://www.postfix.org/SASL_README.html#client_sasl_enable
 ---
- nixos/modules/services/mail/postfix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../modules/virtualisation/lxc-instance-common.nix  |  7 ++++---
+ nixos/tests/lxc/default.nix                         | 13 ++++++++++---
+ 2 files changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index 86b9223eb604..7b2ef9e1d2fd 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -972,7 +972,7 @@ in
-             ${lib.concatStringsSep "\n" (
-               lib.mapAttrsToList (to: from: ''
-                 ln -sf ${from} /var/lib/postfix/conf/${to}
--                ${lib.getExe' cfg.package "postmap"} -o -p /var/lib/postfix/conf/${to}
-+                ${lib.getExe' cfg.package "postmap"} /var/lib/postfix/conf/${to}
-               '') cfg.mapFiles
-             )}
+diff --git a/nixos/modules/virtualisation/lxc-instance-common.nix b/nixos/modules/virtualisation/lxc-instance-common.nix
+index d589ad8028dc..ff27b1931f8b 100644
+--- a/nixos/modules/virtualisation/lxc-instance-common.nix
++++ b/nixos/modules/virtualisation/lxc-instance-common.nix
+@@ -26,8 +26,9 @@
+   services.openssh.enable = lib.mkDefault true;
+   services.openssh.startWhenNeeded = lib.mkDefault true;
+ 
+-  # As this is intended as a standalone image, undo some of the minimal profile stuff
+-  documentation.enable = lib.mkDefault true;
+-  documentation.nixos.enable = lib.mkDefault true;
++  # friendlier defaults than minimal profile provides
++  # but we can't use mkDefault since minimal uses it
++  documentation.enable = lib.mkOverride 890 true;
++  documentation.nixos.enable = lib.mkOverride 890 true;
+   services.logrotate.enable = true;
+ }
+diff --git a/nixos/tests/lxc/default.nix b/nixos/tests/lxc/default.nix
+index a4bbd4406e82..693f872ad093 100644
+--- a/nixos/tests/lxc/default.nix
++++ b/nixos/tests/lxc/default.nix
+@@ -6,11 +6,18 @@ import ../make-test-python.nix (
+       configuration = {
+         # Building documentation makes the test unnecessarily take a longer time:
+         documentation.enable = lib.mkForce false;
++        documentation.nixos.enable = lib.mkForce false;
++        # including a channel forces images to be rebuilt on any changes
++        system.installer.channel.enable = lib.mkForce false;
+       };
+     };
+ 
+-    lxc-image-metadata = releases.incusContainerMeta.${pkgs.stdenv.hostPlatform.system};
+-    lxc-image-rootfs = releases.incusContainerImage.${pkgs.stdenv.hostPlatform.system};
++    lxc-image-metadata =
++      releases.incusContainerMeta.${pkgs.stdenv.hostPlatform.system}
++      + "/tarball/nixos-image-lxc-*-${pkgs.stdenv.hostPlatform.system}.tar.xz";
++    lxc-image-rootfs =
++      releases.containerTarball.${pkgs.stdenv.hostPlatform.system}
++      + "/tarball/nixos-image-lxc-*-${pkgs.stdenv.hostPlatform.system}.tar.xz";
+ 
+   in
+   {
+@@ -109,7 +116,7 @@ import ../make-test-python.nix (
+       machine.execute("su -- alice -c 'cp /etc/lxc/default.conf ~/.config/lxc/'")
+       machine.execute("su -- alice -c 'cp /etc/lxc/lxc.conf ~/.config/lxc/'")
+ 
+-      machine.succeed("su -- alice -c 'lxc-create -t local -n test -- --metadata ${lxc-image-metadata}/*/*.tar.xz --fstree ${lxc-image-rootfs}/*/*.tar.xz'")
++      machine.succeed("su -- alice -c 'lxc-create -t local -n test -- --metadata ${lxc-image-metadata} --fstree ${lxc-image-rootfs}'")
+       machine.succeed("su -- alice -c 'lxc-start test'")
+       machine.succeed("su -- alice -c 'lxc-stop test'")
  
