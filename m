@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-11-13
-Date: Fri, 14 Nov 2025 12:49:09 +0000
-Message-ID: <461498.c3532585477@nixpkgs.nixlore.dev>
-In-Reply-To: <461498@nixpkgs.nixlore.dev>
-References: <461498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass-jsonapi: 1.15.18 -> 1.16.0
+Date: Fri, 14 Nov 2025 12:56:50 +0000
+Message-ID: <461353.merged.1763125010@nixpkgs.nixlore.dev>
+In-Reply-To: <461353@nixpkgs.nixlore.dev>
+References: <461353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461498#issuecomment-3532585477
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461353
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #461559
+Merged into master as 908300072877b0aa643a5ad290ff569b2caa4c96.
