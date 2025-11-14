@@ -1,37 +1,55 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rubyPackages: Add version regression checks + fix regressions
-Date: Fri, 14 Nov 2025 23:38:55 +0000
-Message-ID: <461637.rc2529243909@nixpkgs.nixlore.dev>
-In-Reply-To: <461637.rc2529005725@nixpkgs.nixlore.dev>
-References: <461637@nixpkgs.nixlore.dev> <461637.rc2529005725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] electron_38: fix build with Rust 1.91
+Date: Fri, 14 Nov 2025 23:39:45 +0000
+Message-ID: <461760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461637#discussion_r2529243909
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461760
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update-ruby-packages b/maintainers/scripts/update-ruby-packages
-> @@ -1,16 +1,61 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i bash -p bundler bundix
-> +#!nix-shell -i bash -p bundler bundix nixfmt
-> +# shellcheck shell=bash
+fixes #461710
 
-That won't work.
+## Things done
 
-The issue is not the script name, but the shebang.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-[nix-shell:~/tmp/nixpkgs/nixos-unstable]$ shellcheck maintainers/scripts/update-ruby-packages.bash
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-In maintainers/scripts/update-ruby-packages.bash line 1:
-#!/usr/bin/env nix-shell
-^-- SC1008 (error): This shebang was unrecognized. ShellCheck only supports sh/bash/dash/ksh/'busybox sh'. Add a 'shell' directive to specify.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-For more information:
-  https://www.shellcheck.net/wiki/SC1008 -- This shebang was unrecognized. Sh...
-```
+---
 
-And anyway, my nit is that this is not a good idea to make that part of the filename. The filename is the public (yet internal) API for the scripts. Whenever this ends-up changing from one interpreter to another, it would be nice if this was transparent to the end-users, no? (But that's, like, my opinion...)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461760
+base-commit: 41228b7161673f88b3e09df97d3771fd50c05c97
