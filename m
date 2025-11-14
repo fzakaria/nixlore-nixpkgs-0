@@ -1,17 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] actions for staging branchoff: release-notes 26.05 init and periodic-merge
-Date: Fri, 14 Nov 2025 11:25:08 +0000
-Message-ID: <461526.c3532286506@nixpkgs.nixlore.dev>
-In-Reply-To: <461526@nixpkgs.nixlore.dev>
-References: <461526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtraceevent: 1.8.4 -> 1.8.5
+Date: Fri, 14 Nov 2025 11:26:39 +0000
+Message-ID: <461477.c3532291054@nixpkgs.nixlore.dev>
+In-Reply-To: <461477@nixpkgs.nixlore.dev>
+References: <461477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461526#issuecomment-3532286506
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461477#issuecomment-3532291054
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, `staging-nixos` doesn't have a backport flow. But we need to add to `.github/labeler-no-sync.yml`, so that changes to CI stuff are backported to both stable branches.
+@wentasah wants to merge this PR.
 
-Edit: And from the same file, the backport label must be *removed* on the stable branch after-branch off, so that we're not getting duplicates.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wentasah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wentasah is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
