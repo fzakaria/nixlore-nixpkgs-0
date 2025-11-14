@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyvicare: 2.54.0 -> 2.55.0
-Date: Fri, 14 Nov 2025 23:40:29 +0000
-Message-ID: <461721.c3535058924@nixpkgs.nixlore.dev>
-In-Reply-To: <461721@nixpkgs.nixlore.dev>
-References: <461721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyleri: 1.4.3 -> 1.5.0
+Date: Fri, 14 Nov 2025 23:41:10 +0000
+Message-ID: <461717.c3535060228@nixpkgs.nixlore.dev>
+In-Reply-To: <461717@nixpkgs.nixlore.dev>
+References: <461717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461721#issuecomment-3535058924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461717#issuecomment-3535060228
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 461721`
-Commit: `cf711b0945fad9fa0931712c645a8d8fe1f10819`
+Command: `nixpkgs-review pr 461717`
+Commit: `67190d47f4346391a111b61d0704850448ecf342`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 8 packages built:
 
-- home-assistant-component-tests.vicare
-- python312Packages.pyvicare
-- python312Packages.pyvicare.dist
-- python313Packages.pyvicare
-- python313Packages.pyvicare.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.pyleri
+- python312Packages.pyleri.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.pyleri
+- python313Packages.pyleri.dist
