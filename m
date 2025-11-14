@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varia: 2025.7.19-1 -> 2025.10.14
-Date: Fri, 14 Nov 2025 14:27:26 +0000
-Message-ID: <453421.merged.1763130446@nixpkgs.nixlore.dev>
-In-Reply-To: <453421@nixpkgs.nixlore.dev>
-References: <453421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox_4_4: 4.4.2 -> 4.4.6
+Date: Fri, 14 Nov 2025 15:01:29 +0000
+Message-ID: <453521.merged.1763132489@nixpkgs.nixlore.dev>
+In-Reply-To: <453521@nixpkgs.nixlore.dev>
+References: <453521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453421
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453521
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf7ee62ae1c0e18492bdae52b36deb5d6083a16c.
+Merged into master as d69b87feda550b941fe80ea9924ee57e318459c9.
