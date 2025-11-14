@@ -1,17 +1,34 @@
-From: "TobiX" <TobiX@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosage: 3.0 -> 3.2
-Date: Fri, 14 Nov 2025 13:42:04 +0000
-Message-ID: <459794.c3532870885@nixpkgs.nixlore.dev>
-In-Reply-To: <459794@nixpkgs.nixlore.dev>
-References: <459794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlequalizer: init at 1.0.0
+Date: Fri, 14 Nov 2025 13:55:31 +0000
+Message-ID: <459902.c3532922291@nixpkgs.nixlore.dev>
+In-Reply-To: <459902@nixpkgs.nixlore.dev>
+References: <459902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459794#issuecomment-3532870885
-X-GitHub-Login: TobiX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459902#issuecomment-3532922291
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You say removed tests but you mean re-enabling them, correct?
+## `nixpkgs-review` result
 
-I removed the `disabledTests` list, therefore re-enabling them, correct :laughing: (damn double-negation)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459902`
+Commit: `77aa2ebe23f31354782cc6cfdd3facb8a6dde793`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zlequalizer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zlequalizer
