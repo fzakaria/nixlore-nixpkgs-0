@@ -1,24 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luksmeta: 9 -> 10
-Date: Fri, 14 Nov 2025 09:00:47 +0000
-Message-ID: <457758.c3531679183@nixpkgs.nixlore.dev>
-In-Reply-To: <457758@nixpkgs.nixlore.dev>
-References: <457758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.gpy: remove at 1.13.2
+Date: Fri, 14 Nov 2025 09:21:59 +0000
+Message-ID: <457904.rc2526654856@nixpkgs.nixlore.dev>
+In-Reply-To: <457904.patch.7338e96ef0c5@nixpkgs.nixlore.dev>
+References: <457904@nixpkgs.nixlore.dev> <457904.patch.7338e96ef0c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457758#issuecomment-3531679183
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457904#discussion_r2526654856
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -185,6 +185,7 @@ mapAliases {
+>    googleapis_common_protos = throw "'googleapis_common_protos' has been renamed to/replaced by 'googleapis-common-protos'"; # Converted to throw 2025-10-29
+>    gpapi = throw "'gpapi' has been superseded by google-api-python-client"; # Added 2025-11-09
+>    gplaycli = throw "'gplaycli' has been removed as it was broken and lacked maintenance"; # Added 2025-11-09
+> +  gpy = throw "'gpy' has been renamed as it is based on 'paramz', which was removed"; # added 2025-11-10
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-457758-to-release-25.05 origin/release-25.05
-cd .worktree/backport-457758-to-release-25.05
-git switch --create backport-457758-to-release-25.05
-git cherry-pick -x 12b91943b41c223e7c6be3897ebb7ff543c9f38b
+```suggestion
+  gpy = throw "'gpy' has been removed as it is based on 'paramz', which was removed"; # added 2025-11-10
 ```
