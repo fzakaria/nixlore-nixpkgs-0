@@ -1,15 +1,20 @@
-From: "1518152-ship-it" <1518152-ship-it@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: 2.0.9 -> 2.0.10
-Date: Fri, 14 Nov 2025 13:23:42 +0000
-Message-ID: <457240.c3532757864@nixpkgs.nixlore.dev>
-In-Reply-To: <457240@nixpkgs.nixlore.dev>
-References: <457240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Fix Windows pthread handling
+Date: Fri, 14 Nov 2025 15:47:56 +0000
+Message-ID: <457066.c3533383793@nixpkgs.nixlore.dev>
+In-Reply-To: <457066@nixpkgs.nixlore.dev>
+References: <457066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457240#issuecomment-3532757864
-X-GitHub-Login: 1518152-ship-it
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457066#issuecomment-3533383793
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes
+I see. There are two ways to do that. 
+
+1. Add a `rust.rustcTargetSpec` that specifies such a thing for mingwW64. 
+2. Patch rustc to add the linker flags for the mingw target
+
+Which is preferred?
