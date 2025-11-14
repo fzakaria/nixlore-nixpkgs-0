@@ -1,65 +1,47 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gradia: 1.9.0 -> 1.11.1
-Date: Fri, 14 Nov 2025 22:19:10 +0000
-Message-ID: <461730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradia: 1.9.0 -> 1.11.1
+Date: Fri, 14 Nov 2025 22:19:11 +0000
+Message-ID: <461730.patch.41033fc10d30@nixpkgs.nixlore.dev>
+In-Reply-To: <461730@nixpkgs.nixlore.dev>
+References: <461730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461730/commits/41033fc10d3020f6067b50e697bdc7204fbe37cb
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update gradia to v1.11.1
-
-## Changelogs
-
-- [https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.10.0](https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.10.0)
-- [https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.10.1](https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.10.1)
-- [https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.11.1](https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.11.1)
-
-Diff: [https://github.com/AlexanderVanhee/Gradia/compare/v1.9.0...v1.11.1](https://github.com/AlexanderVanhee/Gradia/compare/v1.9.0...v1.11.1)
-
-Fixes #435982 and AlexanderVanhee/Gradia#256 (at least on my machine; hope it really does)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/gradia/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461730
-base-commit: 191b40beac80a148d7924a5ad6a09f5fb1dc126a
+diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
+index 06e265dd873e..eb98c7aaa666 100644
+--- a/pkgs/by-name/gr/gradia/package.nix
++++ b/pkgs/by-name/gr/gradia/package.nix
+@@ -22,14 +22,14 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "gradia";
+-  version = "1.9.0";
++  version = "1.11.1";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "AlexanderVanhee";
+     repo = "Gradia";
+     tag = "v${version}";
+-    hash = "sha256-iDldzS7LLJ/+CfKBpD50LW/YrZ2xb8aqZI9Bs1AOcCM=";
++    hash = "sha256-2PSpFmojAIyDNx5yYrLE3CjO/q5iBArmIRikxCGW1HM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -54,6 +54,7 @@ python3Packages.buildPythonApplication rec {
+   dependencies = with python3Packages; [
+     pygobject3
+     pillow
++    pytesseract
+   ];
+ 
+   postInstall = ''
