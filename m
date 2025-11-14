@@ -1,28 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xen: 4.20.1 -> 4.20.2
-Date: Fri, 14 Nov 2025 05:06:39 +0000
-Message-ID: <461356.c3530853213@nixpkgs.nixlore.dev>
-In-Reply-To: <461356@nixpkgs.nixlore.dev>
-References: <461356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator: 17.0.2 -> 18.0.0
+Date: Fri, 14 Nov 2025 05:07:00 +0000
+Message-ID: <461366.rc2525756365@nixpkgs.nixlore.dev>
+In-Reply-To: <461366.patch.8c9abcdb034f@nixpkgs.nixlore.dev>
+References: <461366@nixpkgs.nixlore.dev> <461366.patch.8c9abcdb034f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461356#issuecomment-3530853213
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461366#discussion_r2525756365
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron wants to merge this PR.
+> diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+> @@ -29,24 +29,30 @@
+> [...]
+> -  version = "17.0.2";
+> -
+> -  src = fetchurl {
+> -    url = "mirror://qt/official_releases/${finalAttrs.pname}/${lib.versions.majorMinor finalAttrs.version}/${finalAttrs.version}/qt-creator-opensource-src-${finalAttrs.version}.tar.xz";
+> -    hash = "sha256-sOEY+fuJvnF2KLP5JRwpX6bfQfqLfYEhbi6tg1XlWhM=";
+> +  version = "18.0.0";
+> +  qtc_src = fetchFromGitHub {
+> +    owner = "qt-creator";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: SigmaSquadron is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: SigmaSquadron is a maintainer of all touched packages.
+Do not use mirrors on GitHub, as their releases are not officially supported.
+please check out https://download.qt.io/official_releases/qtcreator/18.0/18.0.0/
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://github.com/qt-creator/qt-creator/releases/tag/v18.0.0
