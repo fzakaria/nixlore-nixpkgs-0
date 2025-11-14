@@ -1,13 +1,13 @@
-From: "atagen" <atagen@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "python3Packages.python-jsonrpc-server: drop"
-Date: Fri, 14 Nov 2025 05:01:13 +0000
-Message-ID: <461423.rc2525748361@nixpkgs.nixlore.dev>
+Date: Fri, 14 Nov 2025 05:02:51 +0000
+Message-ID: <461423.rc2525750495@nixpkgs.nixlore.dev>
 In-Reply-To: <461423.rc2525680931@nixpkgs.nixlore.dev>
 References: <461423@nixpkgs.nixlore.dev> <461423.rc2525680931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461423#discussion_r2525748361
-X-GitHub-Login: atagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461423#discussion_r2525750495
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    maintainers = with maintainers; [ mic92 ];
 
-also @RossComputerGuy shouldn't this kind of thing be picked up in review ? I see `with lib` in here also
+I don't think that part matters too much unless Mic92 has any specific requests before merging.
