@@ -1,54 +1,85 @@
-From: "masrlinu" <masrlinu@users.noreply.github.com>
+From: "masrlinu" <5259918+masrlinu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apx: bugfix and add official vanilla-apx-configs #445912
-Date: Fri, 14 Nov 2025 01:50:31 +0000
-Message-ID: <461436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apx: add official vanilla-apx-configs
+Date: Fri, 14 Nov 2025 01:50:32 +0000
+Message-ID: <461436.patch.d05b2f1428bf@nixpkgs.nixlore.dev>
+In-Reply-To: <461436@nixpkgs.nixlore.dev>
+References: <461436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461436/commits/d05b2f1428bf9c27bbeb0f4d47e6f9a2ec1b8b21
 X-GitHub-Login: masrlinu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-I fixed a bug (I corrected the config path $out/share/apx) and I added the official vanilla-apx-configs
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ap/apx/package.nix | 29 ++++++++++++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461436
-base-commit: 90b81584f7db30127e022c6587c45b94ed2d1143
+diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+index 34091bef284a..a03aae7eb73c 100644
+--- a/pkgs/by-name/ap/apx/package.nix
++++ b/pkgs/by-name/ap/apx/package.nix
+@@ -11,6 +11,7 @@
+ buildGoModule rec {
+   pname = "apx";
+   version = "2.4.5";
++  versionConfig = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Vanilla-OS";
+@@ -19,6 +20,14 @@ buildGoModule rec {
+     hash = "sha256-0Rfj7hrH26R9GHOPPVdCaeb1bfAw9KnPpJYXyiei90U=";
+   };
+ 
++  # Official Vanilla APX configs (stacks + package-managers)
++  configsSrc = fetchFromGitHub {
++    owner = "Vanilla-OS";
++    repo = "vanilla-apx-configs";
++    tag = "v${versionConfig}";
++    hash = "sha256-cCXmHkRjcWcpMtgPVtQF5Q76jr1Qt2RHSLtWLQdq+aE=";
++  };
++
+   vendorHash = "sha256-RoZ6sXbvIHfQcup9Ba/PpzS0eytKdX4WjDUlgB3UjfE=";
+ 
+   # podman needed for apx to not error when building shell completions
+@@ -40,13 +49,21 @@ buildGoModule rec {
+   postPatch = ''
+     substituteInPlace config/apx.json \
+       --replace-fail "/usr/share/apx/distrobox/distrobox" "${distrobox}/bin/distrobox" \
+-      --replace-fail "/usr/share/apx" "$out/bin/apx"
++      --replace-fail "/usr/share/apx" "$out/share/apx"
+     substituteInPlace settings/config.go \
+       --replace-fail "/usr/share/apx/" "$out/share/apx/"
+   '';
+ 
+   postInstall = ''
++    # Base configuration of apx
+     install -Dm444 config/apx.json -t $out/share/apx/
++
++    # Install official Vanilla configs (same as install script)
++    install -d $out/share/apx
++    cp -r ${configsSrc}/stacks $out/share/apx/
++    cp -r ${configsSrc}/package-managers $out/share/apx/
++
++    # Man pages, documentation, license
+     installManPage man/man1/*
+     install -Dm444 README.md -t $out/share/docs/apx
+     install -Dm444 COPYING.md $out/share/licenses/apx/LICENSE
+@@ -61,6 +78,16 @@ buildGoModule rec {
+ 
+   meta = {
+     description = "Vanilla OS package manager";
++    longDescription = ''
++      Apx is the Vanilla OS package manager that allows you to install packages
++      from multiple sources inside managed containers without altering the host system.
++
++      Note: This package requires Podman to be enabled in your NixOS configuration.
++      Add the following to your configuration.nix:
++
++        virtualisation.podman.enable = true;
++        environment.systemPackages = with pkgs; [ apx ];
++    '';
+     homepage = "https://github.com/Vanilla-OS/apx";
+     changelog = "https://github.com/Vanilla-OS/apx/releases/tag/v${version}";
+     license = lib.licenses.gpl3Only;
