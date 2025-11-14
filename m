@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xenicle" <xenicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycontrol4: remove async_timeout dependency
-Date: Fri, 14 Nov 2025 15:29:30 +0000
-Message-ID: <461126.merged.1763134170@nixpkgs.nixlore.dev>
-In-Reply-To: <461126@nixpkgs.nixlore.dev>
-References: <461126@nixpkgs.nixlore.dev>
+Subject: Re: Winboat: Fails to launch since electron update
+Date: Fri, 14 Nov 2025 15:36:50 +0000
+Message-ID: <461457.c3533341489@nixpkgs.nixlore.dev>
+In-Reply-To: <461457@nixpkgs.nixlore.dev>
+References: <461457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461126
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461457#issuecomment-3533341489
+X-GitHub-Login: xenicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19c879f7df1ece5c7097758cd18e8f1b52d45597.
+Thanks it worked !
+I've adapted to my purpose :
+`(unstable.winboat.override { electron = pkgs.electron_37; })`
