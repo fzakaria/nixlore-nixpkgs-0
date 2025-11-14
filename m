@@ -1,16 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: v4l2loopback with testing kernel
-Date: Fri, 14 Nov 2025 03:48:33 +0000
-Message-ID: <453831.c3530712186@nixpkgs.nixlore.dev>
-In-Reply-To: <453831@nixpkgs.nixlore.dev>
-References: <453831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.vscode-pull-request-github: 0.120.0 -> 0.120.2
+Date: Fri, 14 Nov 2025 05:41:13 +0000
+Message-ID: <453864.merged.1763098873@nixpkgs.nixlore.dev>
+In-Reply-To: <453864@nixpkgs.nixlore.dev>
+References: <453864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453831#issuecomment-3530712186
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453864
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bot-wxt1221 That doesn't really demonstrate anything as testing kernel modules are not built by hydra. (#48800)
-Building `linuxPackages_testing.v4l2loopback` still fails on current `master` (964106ff5b8d0f5f466c45dd0f3e8e4b42749ab4)
+Merged into master as 7a5ed116586c1d2380d77316bf24637cef74f321.
