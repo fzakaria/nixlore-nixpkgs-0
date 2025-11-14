@@ -1,43 +1,15 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] uv: 0.9.7 -> 0.9.8
-Date: Fri, 14 Nov 2025 09:50:25 +0000
-Message-ID: <461523.patch.305181922cd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] uv: 0.9.7 -> 0.9.8 (#459575)
+Date: Fri, 14 Nov 2025 09:50:26 +0000
+Message-ID: <461523.patch.9a6f5e493dd3@nixpkgs.nixlore.dev>
 In-Reply-To: <461523@nixpkgs.nixlore.dev>
 References: <461523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/305181922cd6fbc60623418ff7c22f7c6ad20426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461523/commits/9a6f5e493dd3128945f3ca977d93ea75b971f265
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/uv/releases/tag/0.9.8
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 98f9cd0eb5a5..a324cbee3d21 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.9.7";
-+  version = "0.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-I0Oe6vaH7iQh+Ubp5RIk8Ol6Ni7OPu8HKX0fqLdewyk=";
-+    hash = "sha256-e7yvEQggfBLq4akqnVoZTfvcpZLlbQRWr2fruGfF/N4=";
-   };
- 
--  cargoHash = "sha256-K/RP7EA0VAAI8TGx+VwfKPmyT6+x4p3kekuoMZ0/egc=";
-+  cargoHash = "sha256-lEGhXwzotvCuDAvVyrt22e/ReotWT7m1lt6d2GL8lFU=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+[nixlore: commit 9a6f5e493dd3128945f3ca977d93ea75b971f265 is a merge and has no patch of its own.]
