@@ -1,45 +1,59 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asc: migrate to by-name
-Date: Fri, 14 Nov 2025 17:07:23 +0000
-Message-ID: <461630.c3533734025@nixpkgs.nixlore.dev>
-In-Reply-To: <461630@nixpkgs.nixlore.dev>
-References: <461630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victoriatraces: 0.2.0 -> 0.5.0, add myself as maintainer
+Date: Fri, 14 Nov 2025 17:08:49 +0000
+Message-ID: <461640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461630#issuecomment-3533734025
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461640
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+ChangeLogs:
+* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.3.0
+* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.4.0
+* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.4.1
+* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.5.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 461630`
-Commit: [`ac700b363449b9baa3317a6ab410ef7257d57961`](https://github.com/NixOS/nixpkgs/commit/ac700b363449b9baa3317a6ab410ef7257d57961) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac700b363449b9baa3317a6ab410ef7257d57961..pull/461630/head))
-Merge: [`d2271f56979d40380cc6f9f3e933ce20324c547b`](https://github.com/NixOS/nixpkgs/commit/d2271f56979d40380cc6f9f3e933ce20324c547b)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19371107052
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- asc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asc
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/461640
+base-commit: 44851a2f699402963ebc508dd78198aaa541dee0
