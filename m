@@ -1,20 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc15: fix build on aarch64-darwin
-Date: Fri, 14 Nov 2025 08:19:58 +0000
-Message-ID: <461497.c3531525431@nixpkgs.nixlore.dev>
-In-Reply-To: <461497@nixpkgs.nixlore.dev>
-References: <461497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.39.0 -> 1.39.2
+Date: Fri, 14 Nov 2025 08:20:04 +0000
+Message-ID: <461435.r3463566778@nixpkgs.nixlore.dev>
+In-Reply-To: <461435@nixpkgs.nixlore.dev>
+References: <461435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461497#issuecomment-3531525431
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461435#pullrequestreview-3463566778
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 461497`
-Commit: `385a5e291736a41841967bd3b0662e8c2c997794`
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
