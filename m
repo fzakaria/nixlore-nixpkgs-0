@@ -1,51 +1,27 @@
-From: "Sean Gilligan" <sean@msgilligan.com>
+From: "jakumule" <jakumule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbang: default JDK dependency to jdk25
-Date: Sat, 15 Nov 2025 20:57:03 +0000
-Message-ID: <462041.patch.43ae889e9c2f@nixpkgs.nixlore.dev>
-In-Reply-To: <462041@nixpkgs.nixlore.dev>
-References: <462041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monaspace: 1.200 -> 1.301
+Date: Sat, 15 Nov 2025 20:57:59 +0000
+Message-ID: <462000.rc2530138104@nixpkgs.nixlore.dev>
+In-Reply-To: <462000.rc2530072202@nixpkgs.nixlore.dev>
+References: <462000@nixpkgs.nixlore.dev> <462000.rc2530072202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462041/commits/43ae889e9c2fcd6ef1a667140ffa093e7074750c
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462000#discussion_r2530138104
+X-GitHub-Login: jakumule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JDK 25 JEP 512 offers a huge improvement for JBang scripts, this commit
-will make jdk25 available by default, but still allow overrides using
-`jbangJdk` when users want to use a different JDK.
----
- pkgs/by-name/jb/jbang/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mo/monaspace/package.nix b/pkgs/by-name/mo/monaspace/package.nix
+> @@ -20,16 +21,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> -    install -Dm644 variable/*.ttf -t $out/share/fonts/truetype
+> -    install -Dm644 webfonts/*.woff -t $woff/share/fonts/woff
+> -    popd
+> -
+> -    runHook postInstall
+> +    install -Dm444 -t $out/share/fonts/truetype fonts/Frozen\ Fonts/*/*.ttf fonts/Variable\ Fonts/*/*.ttf
+> +    install -Dm444 -t $out/share/fonts/opentype fonts/Static\ Fonts/*/*.otf fonts/NerdFonts/*/*.otf
+> +    install -Dm644 -t $woff/share/fonts/woff fonts/Web\ Fonts/*/*/*.woff fonts/Web\ Fonts/*/*/*.woff2
 
-diff --git a/pkgs/by-name/jb/jbang/package.nix b/pkgs/by-name/jb/jbang/package.nix
-index 501f3dbc8503..c45b138cdb48 100644
---- a/pkgs/by-name/jb/jbang/package.nix
-+++ b/pkgs/by-name/jb/jbang/package.nix
-@@ -2,7 +2,9 @@
-   stdenv,
-   lib,
-   fetchzip,
--  jdk,
-+  pkgs,
-+  jbangJdk ? jdk25,
-+  jdk25,
-   makeWrapper,
-   coreutils,
-   curl,
-@@ -24,12 +26,12 @@ stdenv.mkDerivation rec {
-     rm bin/jbang.{cmd,ps1}
-     cp -r . $out
-     wrapProgram $out/bin/jbang \
--      --set JAVA_HOME ${jdk} \
-+      --set JAVA_HOME ${jbangJdk} \
-       --prefix PATH ${
-         lib.makeBinPath [
-           (placeholder "out")
-           coreutils
--          jdk
-+          jbangJdk
-           curl
-         ]
-       }
+It’s done :+1:
