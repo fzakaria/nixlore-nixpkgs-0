@@ -1,19 +1,55 @@
-From: "Crdr0122" <Crdr0122@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/NIXOS_OZONE_WL: NIXOS_OZONE_WL is outdated for newer electron apps
-Date: Sat, 15 Nov 2025 08:45:08 +0000
-Message-ID: <461622.c3536215482@nixpkgs.nixlore.dev>
-In-Reply-To: <461622@nixpkgs.nixlore.dev>
-References: <461622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird: 144.0.1 -> 145.0
+Date: Sat, 15 Nov 2025 08:47:14 +0000
+Message-ID: <461850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461622#issuecomment-3536215482
-X-GitHub-Login: Crdr0122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461850
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.thunderbird.net/en-US/thunderbird/145.0/releasenotes/
 
-> No, it's different in every single app. So you'd have to change apps en masse, or add a hook for this.
+## Things done
 
-I see. In the end this flag wouldn't break anything in newer electron versions, so I guess it's okay to leave it there until whoever maintains the individual app decides to remove it. 
-The biggest change needed should be the documentation, to say that the variable is no longer useful for newer electron apps. I have added a note on the nixos wiki about this, and I'm not sure if this is documented anywhere else.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461850
+base-commit: 3a3af266fa4eec57441cef07447c31befcf21559
