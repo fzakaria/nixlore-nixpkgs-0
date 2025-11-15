@@ -1,41 +1,38 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] capypdf: remove obsolete darwinMinVersionHook
-Date: Sat, 15 Nov 2025 19:34:20 +0000
-Message-ID: <462019.patch.cb813c63ad3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] dolfinx: remove obsolete darwinMinVersionHook
+Date: Sat, 15 Nov 2025 19:34:21 +0000
+Message-ID: <462019.patch.2317a0e6737f@nixpkgs.nixlore.dev>
 In-Reply-To: <462019@nixpkgs.nixlore.dev>
 References: <462019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462019/commits/cb813c63ad3ea61680d5342e04698cd44683591c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462019/commits/2317a0e6737f41be5616c287d43190bcad574f66
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/capypdf/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/do/dolfinx/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/capypdf/package.nix b/pkgs/by-name/ca/capypdf/package.nix
-index 3ddff2102dc8..51f3a492ae3a 100644
---- a/pkgs/by-name/ca/capypdf/package.nix
-+++ b/pkgs/by-name/ca/capypdf/package.nix
-@@ -11,7 +11,6 @@
-   libpng,
-   libtiff,
-   zlib,
+diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
+index 5711046df824..b1ab5808661f 100644
+--- a/pkgs/by-name/do/dolfinx/package.nix
++++ b/pkgs/by-name/do/dolfinx/package.nix
+@@ -12,7 +12,6 @@
+   kahip,
+   adios2,
+   python3Packages,
 -  darwinMinVersionHook,
+   catch2_3,
+   withParmetis ? false,
  }:
+@@ -49,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
+     dolfinxPackages.kahip
+     dolfinxPackages.scotch
+   ]
+-  ++ lib.optional stdenv.hostPlatform.isDarwin (darwinMinVersionHook "13.3")
+   ++ lib.optional withParmetis dolfinxPackages.parmetis;
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -43,9 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libjpeg
-     libtiff
-     zlib
--  ]
--  # error: 'to_chars' is unavailable: introduced in macOS 13.3
--  ++ lib.optional stdenv.hostPlatform.isDarwin (darwinMinVersionHook "13.3");
-+  ];
- 
-   meta = {
-     description = "Fully color managed PDF generation library";
+   propagatedBuildInputs = [
