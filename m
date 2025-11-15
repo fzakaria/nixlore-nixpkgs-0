@@ -1,17 +1,16 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: 0.21.1 -> 0.22.3
-Date: Sat, 15 Nov 2025 22:34:40 +0000
-Message-ID: <460935.r3468534276@nixpkgs.nixlore.dev>
-In-Reply-To: <460935@nixpkgs.nixlore.dev>
-References: <460935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.11.0 -> 24.11.1
+Date: Sat, 15 Nov 2025 22:59:01 +0000
+Message-ID: <460791.c3537031746@nixpkgs.nixlore.dev>
+In-Reply-To: <460791@nixpkgs.nixlore.dev>
+References: <460791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460935#pullrequestreview-3468534276
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460791#issuecomment-3537031746
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #462069
