@@ -1,19 +1,15 @@
-From: "PlasmaPower" <PlasmaPower@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opendungeons: fix build with cmake4
-Date: Sat, 15 Nov 2025 15:58:41 +0000
-Message-ID: <455242.r3468166988@nixpkgs.nixlore.dev>
-In-Reply-To: <455242@nixpkgs.nixlore.dev>
-References: <455242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redshift-plasma-applet: drop
+Date: Sat, 15 Nov 2025 16:34:14 +0000
+Message-ID: <455078.merged.1763224454@nixpkgs.nixlore.dev>
+In-Reply-To: <455078@nixpkgs.nixlore.dev>
+References: <455078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455242#pullrequestreview-3468166988
-X-GitHub-Login: PlasmaPower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455078
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. I've locally confirmed it fixes the opendungeons build when #455100 is merged in.
-
-Reviewed-by: PlasmaPower <PlasmaPower@users.noreply.github.com>
+Merged into master as 69b16e031220452e2bd3dde9dfc2fbd0deba9bb8.
