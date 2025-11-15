@@ -1,55 +1,51 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.tesla-wall-connector: replace async-timeout with asyncio.timeout
-Date: Sat, 15 Nov 2025 06:49:40 +0000
-Message-ID: <461832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tesla-wall-connector: replace async-timeout with asyncio.timeout
+Date: Sat, 15 Nov 2025 06:49:41 +0000
+Message-ID: <461832.patch.a7e5ba588baa@nixpkgs.nixlore.dev>
+In-Reply-To: <461832@nixpkgs.nixlore.dev>
+References: <461832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461832/commits/a7e5ba588baa66f2df56c741db5ae32ca63d1031
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../tesla-wall-connector/default.nix              | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461832
-base-commit: 5886cf391ddcf4e81ae09f98483ea5fd1d27518f
+diff --git a/pkgs/development/python-modules/tesla-wall-connector/default.nix b/pkgs/development/python-modules/tesla-wall-connector/default.nix
+index 0194e2d22761..d515c60845e9 100644
+--- a/pkgs/development/python-modules/tesla-wall-connector/default.nix
++++ b/pkgs/development/python-modules/tesla-wall-connector/default.nix
+@@ -5,6 +5,7 @@
+   backoff,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   poetry-core,
+   pytest-asyncio,
+   pytestCheckHook,
+@@ -25,6 +26,20 @@ buildPythonPackage rec {
+     hash = "sha256-3jj3LU0xRIC6U5DmitkTNjejvSZJWguTS/TeotOD8oc=";
+   };
+ 
++  patches = [
++    # https://github.com/einarhauks/tesla-wall-connector/pull/16
++    (fetchpatch {
++      name = "replace-async-timeout-with-asyncio.timeout.patch";
++      url = "https://github.com/einarhauks/tesla-wall-connector/commit/4683738b4d2cccb2be337a383243ab3f7623bf8e.patch";
++      excludes = [
++        ".github/workflows/python-package.yml"
++        "poetry.lock"
++        "pyproject.toml"
++      ];
++      hash = "sha256-V9Ra7xA5JzBGe8tE8urVJNqCCdBkNmmqUcXo0cswSoY=";
++    })
++  ];
++
+   nativeBuildInputs = [ poetry-core ];
+ 
+   propagatedBuildInputs = [
