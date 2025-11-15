@@ -1,17 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.temporalio: 1.18.2 -> 1.19.0
-Date: Sat, 15 Nov 2025 18:53:12 +0000
-Message-ID: <461933.c3536774287@nixpkgs.nixlore.dev>
-In-Reply-To: <461933@nixpkgs.nixlore.dev>
-References: <461933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monaspace: 1.200 -> 1.301
+Date: Sat, 15 Nov 2025 18:55:19 +0000
+Message-ID: <462000.rc2530071491@nixpkgs.nixlore.dev>
+In-Reply-To: <462000.patch.04dbe16402e9@nixpkgs.nixlore.dev>
+References: <462000@nixpkgs.nixlore.dev> <462000.patch.04dbe16402e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461933#issuecomment-3536774287
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462000#discussion_r2530071491
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I look at the diff for this and only `pkgs/development/python-modules/temporalio/default.nix` is changed. This file is not in `pkgs/by-name`, so no bug. We don't support merge-bot on python packages, yet, we never did, so far.
+> diff --git a/pkgs/by-name/mo/monaspace/package.nix b/pkgs/by-name/mo/monaspace/package.nix
+> @@ -1,17 +1,18 @@
+> [...]
+> -  src = fetchzip {
+> -    url = "https://github.com/githubnext/monaspace/releases/download/v${finalAttrs.version}/monaspace-v${finalAttrs.version}.zip";
+> -    stripRoot = false;
+> -    hash = "sha256-j1xQYVxfTNDVuzCKvT5FbU29t8XsH4XqcZ477sjydts=";
+> +  src = fetchFromGitHub {
+> +    owner = "githubnext";
+> +    repo = "monaspace";
+> +    tag = "v1.301";
 
-In terms of where to report this, there is a `@NixOS/nixpkgs-ci` team that can be pinged or a Nixpkgs CI matrix channel to ask in as well.
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
