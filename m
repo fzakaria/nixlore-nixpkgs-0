@@ -1,30 +1,60 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "artemislena" <artemislena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/pantheon: Do not install onboard by default
-Date: Sat, 15 Nov 2025 12:55:44 +0000
-Message-ID: <461908.patch.ff28035782d6@nixpkgs.nixlore.dev>
-In-Reply-To: <461908@nixpkgs.nixlore.dev>
-References: <461908@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gvisor_20250512.0_=E2=86=92_20251110.0?=
+Date: Sat, 15 Nov 2025 12:55:58 +0000
+Message-ID: <461909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461908/commits/ff28035782d6212fa57c91feb8db3481c7331d4c
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461909
+X-GitHub-Login: artemislena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktop-managers/pantheon.nix | 1 -
- 1 file changed, 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/desktop-managers/pantheon.nix b/nixos/modules/services/desktop-managers/pantheon.nix
-index 9eca235f8740..adbda8212e8c 100644
---- a/nixos/modules/services/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/desktop-managers/pantheon.nix
-@@ -226,7 +226,6 @@ in
-             gnome-menus
-             adwaita-icon-theme
-             gtk3.out # for gtk-launch program
--            onboard
-             sound-theme-freedesktop
-             xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
-           ])
+- Unstable (25.11)
+
+### Package name
+
+gvisor
+
+### Upstream version
+
+20251110.0
+
+### Nixpkgs version
+
+20250512.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@gpl 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461909
