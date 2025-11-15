@@ -1,57 +1,52 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heimer: Fix build with CMake 4
-Date: Sat, 15 Nov 2025 10:33:21 +0000
-Message-ID: <461870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heimer: Fix build with CMake 4
+Date: Sat, 15 Nov 2025 10:33:22 +0000
+Message-ID: <461870.patch.610e627259e9@nixpkgs.nixlore.dev>
+In-Reply-To: <461870@nixpkgs.nixlore.dev>
+References: <461870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461870/commits/610e627259e97970b68b28a7cb67cd8ea3a1322c
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Pick unreleased patches from upstream master to make it build with CMake 4.
-
-#445447
-#ZurichZHF
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/misc/heimer/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461870
-base-commit: 7fc35dd1236aa66c79d3b5ee07fd703d5e022995
+diff --git a/pkgs/applications/misc/heimer/default.nix b/pkgs/applications/misc/heimer/default.nix
+index b9fd78bfaf1c..b4d31298c87c 100644
+--- a/pkgs/applications/misc/heimer/default.nix
++++ b/pkgs/applications/misc/heimer/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   mkDerivation,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   qttools,
+   qtbase,
+@@ -18,6 +19,20 @@ mkDerivation rec {
+     hash = "sha256-eKnGCYxC3b7qd/g2IMDyZveBg+jvFA9s3tWEGeTPSkU=";
+   };
+ 
++  patches = [
++    # Fix the build with CMake 4
++    (fetchpatch {
++      name = "update-Argengine.patch";
++      url = "https://github.com/juzzlin/Heimer/commit/76d9e8458038d2da4171be3a58766b84334119e8.patch";
++      hash = "sha256-mFzfxxhaJ1jdwfFVo36N66+jzS/scEeray1s75c+T8M=";
++    })
++    (fetchpatch {
++      name = "update-SimpleLogger.patch";
++      url = "https://github.com/juzzlin/Heimer/commit/75bff37b6ebd02d9f734e70ee4d3c10ec0291e0d.patch";
++      hash = "sha256-ZPj5GaM13UsGwJbc0NW0xJd07agZT+g86674i3apqWY=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];
