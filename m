@@ -1,18 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apache-orc: 2.1.2 -> 2.2.1, arrow-cpp: 20.0.0 -> 22.0.0
-Date: Sat, 15 Nov 2025 15:32:34 +0000
-Message-ID: <461569.r3468131669@nixpkgs.nixlore.dev>
-In-Reply-To: <461569@nixpkgs.nixlore.dev>
-References: <461569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iminuit: 2.31.3 -> 2.32.0
+Date: Sat, 15 Nov 2025 15:32:36 +0000
+Message-ID: <461799.merged.1763220756@nixpkgs.nixlore.dev>
+In-Reply-To: <461799@nixpkgs.nixlore.dev>
+References: <461799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461569#pullrequestreview-3468131669
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461799
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I assume this is now targeting staging-next because of the release, and I don't have an issue with that.
-But I find it very frustrating that PRs with significant overlap that have been open for weeks or even months are just being ignored here.
+Merged into master as bf41c8894b6972fe5508aaa845bb40c67396de82.
