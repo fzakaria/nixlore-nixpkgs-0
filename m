@@ -1,54 +1,56 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wireguard-go: remove injections of custom shortVer
-Date: Sat, 15 Nov 2025 17:37:36 +0000
-Message-ID: <461987.patch.70051b51da9f@nixpkgs.nixlore.dev>
-In-Reply-To: <461987@nixpkgs.nixlore.dev>
-References: <461987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keymapp: use versioned url for darwin src
+Date: Sat, 15 Nov 2025 17:40:16 +0000
+Message-ID: <461988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461987/commits/70051b51da9f42858e0afbdad772060c92104f46
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461988
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to the previous changes, shortVer is no longer custom at all.
-It is just equal to the official version number, so the custom
-injections became essentially no-ops.
+Upstream now provides versioned packages for darwin 🎉
+Additionally `stdenvNoCC` can be used for darwin.
 
-(cherry picked from commit e5af3da4df7b29b75633766596ef6369ed0fdfa7)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/wi/wireguard-go/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/wi/wireguard-go/package.nix b/pkgs/by-name/wi/wireguard-go/package.nix
-index cd8c2d331e3f..6386c2966000 100644
---- a/pkgs/by-name/wi/wireguard-go/package.nix
-+++ b/pkgs/by-name/wi/wireguard-go/package.nix
-@@ -10,7 +10,6 @@ buildGoModule (
-   finalAttrs:
-   let
-     version = "0.0.20250522";
--    shortVer = version;
-   in
-   {
-     pname = "wireguard-go";
-@@ -24,9 +23,6 @@ buildGoModule (
-     postPatch = ''
-       # Skip formatting tests
-       rm -f format_test.go
--
--      # Inject version
--      printf 'package main\n\nconst Version = "${shortVer}"' > version.go
-     '';
- 
-     vendorHash = "sha256-sCajxTV26jjlmgmbV4GG6hg9NkLGS773ZbFyKucvuBE=";
-@@ -56,7 +52,7 @@ buildGoModule (
- 
-     passthru.tests.version = testers.testVersion {
-       package = wireguard-go;
--      version = "v${shortVer}";
-+      version = "v${version}";
-     };
- 
-     meta = with lib; {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461988
+base-commit: 405d7499b74a415955aaf490c6b72b26e5365d0c
