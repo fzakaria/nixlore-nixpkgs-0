@@ -1,21 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: Fix application icon
-Date: Sat, 15 Nov 2025 23:24:55 +0000
-Message-ID: <461945.r3468655662@nixpkgs.nixlore.dev>
-In-Reply-To: <461945@nixpkgs.nixlore.dev>
-References: <461945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.youtubeaio: 2.0.0 -> 2.1.0
+Date: Sat, 15 Nov 2025 23:28:37 +0000
+Message-ID: <461801.merged.1763249317@nixpkgs.nixlore.dev>
+In-Reply-To: <461801@nixpkgs.nixlore.dev>
+References: <461801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461945#pullrequestreview-3468655662
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461801
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested this with `rofi -show drun -show-icons`, thanks!
-
-Apart from the commit message, this looks good.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into master as 047b035a0aaca0bcabd13cb858d4ad55b928dcdd.
