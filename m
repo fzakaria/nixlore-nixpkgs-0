@@ -1,40 +1,40 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] vte: remove obsolete darwinMinVersionHook
-Date: Sat, 15 Nov 2025 19:34:27 +0000
-Message-ID: <462019.patch.5142f7882c10@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] python3Packages.fenics-dolfinx: remove obsolete darwinMinVersionHook
+Date: Sat, 15 Nov 2025 19:34:28 +0000
+Message-ID: <462019.patch.357b4d9dd94a@nixpkgs.nixlore.dev>
 In-Reply-To: <462019@nixpkgs.nixlore.dev>
 References: <462019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462019/commits/5142f7882c10b510c547d555cadad1cd4e07126d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462019/commits/357b4d9dd94a8c8aadb85054d869ca46c4e982cb
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vt/vte/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/fenics-dolfinx/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
-index 6dc2f3aaecba..48033abbcce1 100644
---- a/pkgs/by-name/vt/vte/package.nix
-+++ b/pkgs/by-name/vt/vte/package.nix
-@@ -33,7 +33,6 @@
-   fast-float,
-   nixosTests,
-   blackbox-terminal,
+diff --git a/pkgs/development/python-modules/fenics-dolfinx/default.nix b/pkgs/development/python-modules/fenics-dolfinx/default.nix
+index f37135fffab6..07805060583e 100644
+--- a/pkgs/development/python-modules/fenics-dolfinx/default.nix
++++ b/pkgs/development/python-modules/fenics-dolfinx/default.nix
+@@ -16,7 +16,6 @@
+ 
+   # buildInputs
+   dolfinx,
 -  darwinMinVersionHook,
- }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -90,9 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals systemdSupport [
-     systemd
+   # dependency
+   numpy,
+@@ -87,8 +86,7 @@ buildPythonPackage rec {
+ 
+   buildInputs = [
+     fenicsPackages.dolfinx
 -  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    (darwinMinVersionHook "13.3")
-   ];
+-  ++ lib.optional stdenv.hostPlatform.isDarwin (darwinMinVersionHook "13.3");
++  ];
  
-   # Required by vte-2.91.pc.
+   dependencies = [
+     numpy
