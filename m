@@ -1,23 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move pkg-config into nativeBuildInputs
-Date: Sat, 15 Nov 2025 00:17:02 +0000
-Message-ID: <461728.rc2529304606@nixpkgs.nixlore.dev>
-In-Reply-To: <461728.rc2529274245@nixpkgs.nixlore.dev>
-References: <461728@nixpkgs.nixlore.dev> <461728.rc2529274245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.manim: don't override av
+Date: Sat, 15 Nov 2025 00:18:01 +0000
+Message-ID: <461602.c3535136294@nixpkgs.nixlore.dev>
+In-Reply-To: <461602@nixpkgs.nixlore.dev>
+References: <461602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461728#discussion_r2529304606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461602#issuecomment-3535136294
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
-> @@ -36,13 +35,16 @@ stdenv.mkDerivation rec {
->      substituteInPlace nsd-control-setup.sh.in --replace openssl ${openssl}/bin/openssl
->    '';
->  
-> +  nativeBuildInputs = [
-> +    pkg-config
+> Overriding Python packages isn't allowed within python3Packages.
 
-It probably makes no real world difference but we can add it back
+Since we have detection for that it is no longer as fatal as before but it should be avoided unless really necessary.
