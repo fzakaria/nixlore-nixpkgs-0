@@ -1,17 +1,39 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.2.30 -> 0.2.35
-Date: Sat, 15 Nov 2025 07:38:11 +0000
-Message-ID: <461765.r3467829236@nixpkgs.nixlore.dev>
-In-Reply-To: <461765@nixpkgs.nixlore.dev>
-References: <461765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.cyclopts: 4.2.2 -> 4.2.3
+Date: Sat, 15 Nov 2025 07:38:17 +0000
+Message-ID: <461663.c3536163359@nixpkgs.nixlore.dev>
+In-Reply-To: <461663@nixpkgs.nixlore.dev>
+References: <461663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461765#pullrequestreview-3467829236
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461663#issuecomment-3536163359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461663`
+Commit: `38784943ea97de6e6f470787a7332857ea28f6ff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- ark-pixel-font
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python312Packages.cyclopts
+- python312Packages.cyclopts.dist
+- python312Packages.fastmcp
+- python312Packages.fastmcp.dist
+- python313Packages.cyclopts
+- python313Packages.cyclopts.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
