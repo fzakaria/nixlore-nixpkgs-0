@@ -1,34 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird: 144.0.1 -> 145.0
-Date: Sat, 15 Nov 2025 08:47:15 +0000
-Message-ID: <461850.patch.5253f8922802@nixpkgs.nixlore.dev>
-In-Reply-To: <461850@nixpkgs.nixlore.dev>
-References: <461850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.87.0 -> 1.92.0
+Date: Sat, 15 Nov 2025 08:51:34 +0000
+Message-ID: <461716.merged.1763196694@nixpkgs.nixlore.dev>
+In-Reply-To: <461716@nixpkgs.nixlore.dev>
+References: <461716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461850/commits/5253f892280272d395c42e2289914b8c231a7b3c
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461716
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/145.0/releasenotes/
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 2daec752a2ff..8886b8f7c368 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -86,8 +86,8 @@ rec {
-   thunderbird = thunderbird-latest;
- 
-   thunderbird-latest = common {
--    version = "144.0.1";
--    sha512 = "e1859ecd247260c9303a335d14f51d2b80bca7fe0125c41cf6f6bdf1331072dcef490d75fba588b37db5410ce2e7084bbe1c8f568d40c46303891ae2bfbe431c";
-+    version = "145.0";
-+    sha512 = "f33835e4d740b32d072ac915124d988ef9d4cbe55d7c972c817991d19b64e8bc95b75b503ad3cb9abf4fd1d220fc7cb61720ea84dc49482faa13da1690d7d80e";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-latest";
+Merged into master as a9358dc4f763126bb4db0d4b0ecfa33a394c5d0a.
