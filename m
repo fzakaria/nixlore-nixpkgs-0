@@ -1,39 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.cyclopts: 4.2.2 -> 4.2.3
-Date: Sat, 15 Nov 2025 07:38:17 +0000
-Message-ID: <461663.c3536163359@nixpkgs.nixlore.dev>
-In-Reply-To: <461663@nixpkgs.nixlore.dev>
-References: <461663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] elmPackages: migrate easily doable packages from internal nodePackages
+Date: Sat, 15 Nov 2025 07:41:31 +0000
+Message-ID: <461751.r3467831326@nixpkgs.nixlore.dev>
+In-Reply-To: <461751@nixpkgs.nixlore.dev>
+References: <461751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461663#issuecomment-3536163359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461751#pullrequestreview-3467831326
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+looks great. This is a bit of gray zone in terms of number of commits but having commit per package makes sense to me.
 
-Command: `nixpkgs-review pr 461663`
-Commit: `38784943ea97de6e6f470787a7332857ea28f6ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- ark-pixel-font
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python312Packages.cyclopts
-- python312Packages.cyclopts.dist
-- python312Packages.fastmcp
-- python312Packages.fastmcp.dist
-- python313Packages.cyclopts
-- python313Packages.cyclopts.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
+Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
