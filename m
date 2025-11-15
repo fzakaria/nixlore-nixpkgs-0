@@ -1,124 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.wagtail: 7.1.1 -> 7.2
-Date: Fri, 14 Nov 2025 23:49:07 +0000
-Message-ID: <461519.c3535076545@nixpkgs.nixlore.dev>
-In-Reply-To: <461519@nixpkgs.nixlore.dev>
-References: <461519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: fix tailscale up when using extraSetFlags
+Date: Sat, 15 Nov 2025 00:03:43 +0000
+Message-ID: <461429.c3535108861@nixpkgs.nixlore.dev>
+In-Reply-To: <461429@nixpkgs.nixlore.dev>
+References: <461429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461519#issuecomment-3535076545
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461429#issuecomment-3535108861
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Yes, good catch.  This has been an existing issue and will require some manual intervention if someone gets theirs into this state.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I did not want to take that on in this cleanup and I feel this change removes most of the pointiness of this edge case of `tailscale down`
 
-Command: `nixpkgs-review pr 461519`
-Commit: `cf34409f34899e015b0df4369021b11b17a8446a`
+`extraUpFlags` has args that are only are valid with `tailscale up`  like `--advertise-tags` and `--client-id`
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- python312Packages.django-modelsearch
-- python312Packages.django-modelsearch.dist
-- python312Packages.wagtail
-- python312Packages.wagtail-factories
-- python312Packages.wagtail-factories.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
-- python312Packages.wagtail-modeladmin
-- python312Packages.wagtail-modeladmin.dist
-- python312Packages.wagtail.dist
-- python313Packages.django-modelsearch
-- python313Packages.django-modelsearch.dist
-- python313Packages.wagtail
-- python313Packages.wagtail-factories
-- python313Packages.wagtail-factories.dist
-- python313Packages.wagtail-localize
-- python313Packages.wagtail-localize.dist
-- python313Packages.wagtail-modeladmin
-- python313Packages.wagtail-modeladmin.dist
-- python313Packages.wagtail.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- python312Packages.django-modelsearch
-- python312Packages.django-modelsearch.dist
-- python312Packages.wagtail
-- python312Packages.wagtail-factories
-- python312Packages.wagtail-factories.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
-- python312Packages.wagtail-modeladmin
-- python312Packages.wagtail-modeladmin.dist
-- python312Packages.wagtail.dist
-- python313Packages.django-modelsearch
-- python313Packages.django-modelsearch.dist
-- python313Packages.wagtail
-- python313Packages.wagtail-factories
-- python313Packages.wagtail-factories.dist
-- python313Packages.wagtail-localize
-- python313Packages.wagtail-localize.dist
-- python313Packages.wagtail-modeladmin
-- python313Packages.wagtail-modeladmin.dist
-- python313Packages.wagtail.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 20 packages built:
-
-- python312Packages.django-modelsearch
-- python312Packages.django-modelsearch.dist
-- python312Packages.wagtail
-- python312Packages.wagtail-factories
-- python312Packages.wagtail-factories.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
-- python312Packages.wagtail-modeladmin
-- python312Packages.wagtail-modeladmin.dist
-- python312Packages.wagtail.dist
-- python313Packages.django-modelsearch
-- python313Packages.django-modelsearch.dist
-- python313Packages.wagtail
-- python313Packages.wagtail-factories
-- python313Packages.wagtail-factories.dist
-- python313Packages.wagtail-localize
-- python313Packages.wagtail-localize.dist
-- python313Packages.wagtail-modeladmin
-- python313Packages.wagtail-modeladmin.dist
-- python313Packages.wagtail.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 20 packages built:
-
-- python312Packages.django-modelsearch
-- python312Packages.django-modelsearch.dist
-- python312Packages.wagtail
-- python312Packages.wagtail-factories
-- python312Packages.wagtail-factories.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
-- python312Packages.wagtail-modeladmin
-- python312Packages.wagtail-modeladmin.dist
-- python312Packages.wagtail.dist
-- python313Packages.django-modelsearch
-- python313Packages.django-modelsearch.dist
-- python313Packages.wagtail
-- python313Packages.wagtail-factories
-- python313Packages.wagtail-factories.dist
-- python313Packages.wagtail-localize
-- python313Packages.wagtail-localize.dist
-- python313Packages.wagtail-modeladmin
-- python313Packages.wagtail-modeladmin.dist
-- python313Packages.wagtail.dist
+I think that is another PR
