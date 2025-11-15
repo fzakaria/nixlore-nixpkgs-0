@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tunwg: 24.09.18+760ee81 -> 25.11.15+bbd247b
-Date: Sat, 15 Nov 2025 08:35:17 +0000
-Message-ID: <461848.patch.4a8417a8bf0c@nixpkgs.nixlore.dev>
-In-Reply-To: <461848@nixpkgs.nixlore.dev>
-References: <461848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4{j{-{detect,scan,sniffer,vuln-scanner},check},shell-detector}: drop
+Date: Sat, 15 Nov 2025 08:35:37 +0000
+Message-ID: <461701.c3536208259@nixpkgs.nixlore.dev>
+In-Reply-To: <461701@nixpkgs.nixlore.dev>
+References: <461701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461848/commits/4a8417a8bf0c9f9cecd7e4063ca1c8f35bdea890
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461701#issuecomment-3536208259
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tunwg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Just came to mind, might be good to wait for @fabaff since they're the maintainer for these packages. Unless it takes longer than like a month, not really a time sensitive PR.
+> 
+> The maintainer guidelines say to _usually_ wait one week: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#definition-and-role-of-the-maintainer
 
-diff --git a/pkgs/by-name/tu/tunwg/package.nix b/pkgs/by-name/tu/tunwg/package.nix
-index 3616c023fea8..637ea2321748 100644
---- a/pkgs/by-name/tu/tunwg/package.nix
-+++ b/pkgs/by-name/tu/tunwg/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "tunwg";
--  version = "24.09.18+760ee81";
-+  version = "25.11.15+bbd247b";
- 
-   src = fetchFromGitHub {
-     owner = "ntnj";
-     repo = "tunwg";
-     rev = "v${version}";
--    hash = "sha256-+vgl7saHp1Co35nkxQ+IhqYr6GdGd0JIFEFrezQd5Yo=";
-+    hash = "sha256-1NWxVrah3AJPgFxaWJomEs4SAt0Eql3rXG1AaClJMkY=";
-   };
- 
--  vendorHash = "sha256-5BJFAnsmx6lbGQTx/6dIdcsETsllCr6C3wPbB2Gvj5Y=";
-+  vendorHash = "sha256-qYSSqynT+XLK5Gb3X9dmAbGKxTTN0C71p6QtrlovgJY=";
- 
-   ldflags = [
-     "-s"
+Ah, didn't know that it was a week. I was just giving a month as an example since it's a reasonable amount of time. Thought there's definitely no sense in urgency.
+
+> Since @fabaff is _the most active contributor on Nixpkgs_, I'd say we can wait _less than that_, because we can assume that the notification already reached him.
+
+True though people can turn off notifications so we can assume but that doesn't mean it'll reach the person.
+
+> While I agree that we should wait a few days, "requesting changes" is not the correct type of review, because the code is fine, as you approved earlier. There will be no changes to the PR required once this is approved. Thus dismissing.
+
+Was mostly using it to block someone from merging so we can at least let the maintainer have a chance to look at this. I've seen people use the request changes as a method to temporarily block so I don't really think it's the wrong type.
