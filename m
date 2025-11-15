@@ -1,37 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edopro: Fix build after fmt bump
-Date: Sat, 15 Nov 2025 08:52:24 +0000
-Message-ID: <461747.c3536219888@nixpkgs.nixlore.dev>
-In-Reply-To: <461747@nixpkgs.nixlore.dev>
-References: <461747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] komikku: 1.87.0 -> 1.92.0
+Date: Sat, 15 Nov 2025 08:52:29 +0000
+Message-ID: <461851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461747#issuecomment-3536219888
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461851
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #461716.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 461747`
-Commit: [`a21f800aa5932adb40bf48e5470ea724c507133c`](https://github.com/NixOS/nixpkgs/commit/a21f800aa5932adb40bf48e5470ea724c507133c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a21f800aa5932adb40bf48e5470ea724c507133c..pull/461747/head))
-Merge: [`0263ff03fddc1c0b805bd80e2f6ef6704e5cd989`](https://github.com/NixOS/nixpkgs/commit/0263ff03fddc1c0b805bd80e2f6ef6704e5cd989)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19387331373
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- edopro
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- edopro
+GitHub: https://github.com/NixOS/nixpkgs/pull/461851
+base-commit: bc531f970bd792db0a83b886cc325e0c53a78599
