@@ -1,24 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stevenblack: add whitelist
-Date: Sat, 15 Nov 2025 13:33:58 +0000
-Message-ID: <461000.c3536494745@nixpkgs.nixlore.dev>
-In-Reply-To: <461000@nixpkgs.nixlore.dev>
-References: <461000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.biosppy: 2.2.3 -> 2.2.4
+Date: Sat, 15 Nov 2025 13:54:21 +0000
+Message-ID: <460814.merged.1763214861@nixpkgs.nixlore.dev>
+In-Reply-To: <460814@nixpkgs.nixlore.dev>
+References: <460814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461000#issuecomment-3536494745
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460814
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok have set limit based on RFC like 1034 & 1035 : 
-
-Example :
-```
-0-1-x.06215785.xyz
-1.220.c752sa3k9oeb2eg2ehpgc8fnhkeyyyyyn.domsearch.net
-www.zgarniij_vouchher.skroc.pl
-```
-
-Best Regards
+Merged into master as 3c5e064a3251ac5968fc7015ec81f0faa47e4ed4.
