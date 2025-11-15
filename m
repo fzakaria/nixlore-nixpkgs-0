@@ -1,31 +1,57 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zlsplitter: add version in settings screen
-Date: Sat, 15 Nov 2025 22:38:09 +0000
-Message-ID: <462066.patch.1dbbf443db66@nixpkgs.nixlore.dev>
-In-Reply-To: <462066@nixpkgs.nixlore.dev>
-References: <462066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claude-code-acp: 0.4.5 -> 0.10.3 and add nix-update-script
+Date: Sat, 15 Nov 2025 22:45:13 +0000
+Message-ID: <462067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462066/commits/1dbbf443db668a926d7e6f896f0809b8d34c53e7
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462067
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zl/zlsplitter/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Diff: zed-industries/claude-code-acp@v0.4.5...v0.10.3
 
-diff --git a/pkgs/by-name/zl/zlsplitter/package.nix b/pkgs/by-name/zl/zlsplitter/package.nix
-index c28ceac5a8dc..8923fdd3c230 100644
---- a/pkgs/by-name/zl/zlsplitter/package.nix
-+++ b/pkgs/by-name/zl/zlsplitter/package.nix
-@@ -87,6 +87,8 @@ clangStdenv.mkDerivation (finalAttrs: {
-       if clangStdenv.hostPlatform.isAarch64 then "neon64" else "sse2;avx;avx2"
-     ))
-     (lib.cmakeBool "ZL_JUCE_COPY_PLUGIN" false)
-+    # set the version for in the settings screen.
-+    (lib.cmakeFeature "FOOBAR_VERSION" "${finalAttrs.version}")
-   ];
- 
-   installPhase = ''
+Changelog: https://github.com/zed-industries/claude-code-acp/releases/tag/v0.10.3
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462067
+base-commit: 2a8053fcf0e3b883aabb8b95458776d1cb8bc04f
