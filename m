@@ -1,60 +1,15 @@
-From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gnomeExtensions.space-bar_33_=E2=86=92_34?=
-Date: Sat, 15 Nov 2025 12:13:55 +0000
-Message-ID: <461896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asc: migrate to by-name
+Date: Sat, 15 Nov 2025 12:17:24 +0000
+Message-ID: <461630.c3536436782@nixpkgs.nixlore.dev>
+In-Reply-To: <461630@nixpkgs.nixlore.dev>
+References: <461630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461896
-X-GitHub-Login: edgar-vincent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461630#issuecomment-3536436782
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.11)
-
-### Package name
-
-gnomeExtensions.space-bar
-
-### Upstream version
-
-34
-
-### Nixpkgs version
-
-33
-
-### Changelog
-
-https://github.com/christopher-l/space-bar/blob/main/CHANGELOG.md
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@honnip 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/461896
+First campaign mission still winnable after unpinning the dependencies.
