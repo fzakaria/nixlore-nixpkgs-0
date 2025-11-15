@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: update meta.changelog
-Date: Sat, 15 Nov 2025 08:20:10 +0000
-Message-ID: <461842.merged.1763194810@nixpkgs.nixlore.dev>
-In-Reply-To: <461842@nixpkgs.nixlore.dev>
-References: <461842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso: 0.3.2 -> 0.4.0-pre.1
+Date: Sat, 15 Nov 2025 08:20:13 +0000
+Message-ID: <461844.closed.1763194813@nixpkgs.nixlore.dev>
+In-Reply-To: <461844@nixpkgs.nixlore.dev>
+References: <461844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461842
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461844
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f20d7b39669da68683b8178f07bc19c542b01a8.
+Closed without merging.
