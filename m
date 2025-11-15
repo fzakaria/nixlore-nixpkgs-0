@@ -1,55 +1,27 @@
-From: "Maxim Moskalets" <Maxim.Moskalets@kaspersky.com>
+From: "jakumule" <jakumule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spi-tools: init at 1.0.2
-Date: Sat, 15 Nov 2025 20:13:21 +0000
-Message-ID: <462036.patch.8c92c5d6d889@nixpkgs.nixlore.dev>
-In-Reply-To: <462036@nixpkgs.nixlore.dev>
-References: <462036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monaspace: 1.200 -> 1.301
+Date: Sat, 15 Nov 2025 20:14:47 +0000
+Message-ID: <462000.rc2530114162@nixpkgs.nixlore.dev>
+In-Reply-To: <462000.rc2530071491@nixpkgs.nixlore.dev>
+References: <462000@nixpkgs.nixlore.dev> <462000.rc2530071491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462036/commits/8c92c5d6d8892797b85c444f30754570e86b6d24
-X-GitHub-Login: maxmosk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462000#discussion_r2530114162
+X-GitHub-Login: jakumule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spi-tools/package.nix | 30 +++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/sp/spi-tools/package.nix
+> diff --git a/pkgs/by-name/mo/monaspace/package.nix b/pkgs/by-name/mo/monaspace/package.nix
+> @@ -1,17 +1,18 @@
+> [...]
+> -  src = fetchzip {
+> -    url = "https://github.com/githubnext/monaspace/releases/download/v${finalAttrs.version}/monaspace-v${finalAttrs.version}.zip";
+> -    stripRoot = false;
+> -    hash = "sha256-j1xQYVxfTNDVuzCKvT5FbU29t8XsH4XqcZ477sjydts=";
+> +  src = fetchFromGitHub {
+> +    owner = "githubnext";
+> +    repo = "monaspace";
+> +    tag = "v1.301";
 
-diff --git a/pkgs/by-name/sp/spi-tools/package.nix b/pkgs/by-name/sp/spi-tools/package.nix
-new file mode 100644
-index 000000000000..269d933f3f61
---- /dev/null
-+++ b/pkgs/by-name/sp/spi-tools/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "spi-tools";
-+  version = "1.0.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "cpb-";
-+    repo = "spi-tools";
-+    tag = finalAttrs.version;
-+    hash = "sha256-lrdoO4ZsZCf0pt1SSL5w4rXVuYzlkJZQpditYt61nUw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-+  meta = {
-+    description = "Simple command line tools to help using Linux spidev devices";
-+    homepage = "https://github.com/cpb-/spi-tools";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ maxmosk ];
-+  };
-+})
+I will fix that :+1:
