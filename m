@@ -1,243 +1,619 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "mystreamer" <mystreamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.protobuf4: Fix tests
-Date: Sat, 15 Nov 2025 12:26:40 +0000
-Message-ID: <461900.patch.eb83e76382da@nixpkgs.nixlore.dev>
-In-Reply-To: <461900@nixpkgs.nixlore.dev>
-References: <461900@nixpkgs.nixlore.dev>
+Subject: Build failure: python313Packages.pytask
+Date: Sat, 15 Nov 2025 12:27:39 +0000
+Message-ID: <461901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461900/commits/eb83e76382da36cb698e8f27b75f61a489a008b8
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461901
+X-GitHub-Login: mystreamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests were failing, it seems that the upstream makes backports to
-this branch but does not verify that the tests pass.
+### Nixpkgs version
 
-This includes two fixes:
+- Unstable (25.11)
 
-* Add a missing proto generation to the build.
-* Backport a NumPy compat fix from upstream master.
+### Steps to reproduce
+
+Build the package: `nix-build -A python313Packages.pytask`
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/313226555
+
+### Relevant log output
+```console
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+unpacking source archive /nix/store/yg6m7slbfxyzcsrcmfjx2v5blng901sp-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/uv.lock"
+Running phase: patchPhase
+applying patch /nix/store/gjbfxr1nsy8s0sysjgwxrbsz1grv6a2w-dont-use-uv-in-tests.patch
+patching file tests/test_capture.py
+patching file tests/test_config.py
+patching file tests/test_dag_command.py
+Hunk #1 succeeded at 95 (offset 3 lines).
+patching file tests/test_execute.py
+patching file tests/test_hook_module.py
+patching file tests/test_task.py
+patching file tests/test_warnings.py
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Setting SETUPTOOLS_SCM_PRETEND_VERSION to 0.5.5
+Including all tracked files automatically
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built pytask-0.5.5-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pytask-0.5.5-py3-none-any.whl
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+Executing pypaInstallPhase
+Successfully installed pytask-0.5.5-py3-none-any.whl
+Finished executing pypaInstallPhase
+Running phase: pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/sv4zcy07rc62rq3ac9dbhs9j7ilkfvq1-python3.12-pytask-0.5.5
+checking for references to /build/ in /nix/store/sv4zcy07rc62rq3ac9dbhs9j7ilkfvq1-python3.12-pytask-0.5.5...
+patching script interpreter paths in /nix/store/sv4zcy07rc62rq3ac9dbhs9j7ilkfvq1-python3.12-pytask-0.5.5
+stripping (with command strip and flags -S -p) in  /nix/store/sv4zcy07rc62rq3ac9dbhs9j7ilkfvq1-python3.12-pytask-0.5.5/lib /nix/store/sv4zcy07rc62rq3ac9dbhs9j7ilkfvq1-python3.12-pytask-0.5.5/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/zgrhx0h96ackb5pzdsf0n0iwc6p9rglz-python3.12-pytask-0.5.5-dist
+checking for references to /build/ in /nix/store/zgrhx0h96ackb5pzdsf0n0iwc6p9rglz-python3.12-pytask-0.5.5-dist...
+patching script interpreter paths in /nix/store/zgrhx0h96ackb5pzdsf0n0iwc6p9rglz-python3.12-pytask-0.5.5-dist
+Rewriting #!/nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12 to #!/nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12
+wrapping `/nix/store/sv4zcy07rc62rq3ac9dbhs9j7ilkfvq1-python3.12-pytask-0.5.5/bin/pytask'...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Running phase: pytestCheckPhase
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_download_file\)\ and\ not\ \(test_more_nested_pytree_and_python_node_as_return_with_names\)\ and\ not\ \(test_pytask_on_a_module_that_uses_the_functional_api\)\ and\ not\ \(test_pdb_interaction_capturing_twice\)\ and\ not\ \(test_pdb_interaction_capturing_simple\) --numprocesses=2
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-8.4.2, pluggy-1.6.0
+rootdir: /build/source
+configfile: pyproject.toml
+testpaths: src, tests
+plugins: nbmake-1.5.4, xdist-3.8.0, syrupy-5.0.0
+2 workers [859 items]  m
+......................FFFF...FF..FFFFF...................s.............. [  8%]
+........................................................................ [ 16%]
+............................................sssssssssssssss............. [ 25%]
+............x.............s............................................s [ 33%]
+........................................................................ [ 41%]
+........................................................................ [ 50%]
+........................................................................ [ 58%]
+........................................................................ [ 67%]
+......s.ssssss...................................................s...... [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 92%]
+............................................FFFF...................      [100%]
+=================================== FAILURES ===================================
+________________________ test_help_pages[commands1--h] _________________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffede8e4b0>
+commands = ('build',), help_option = '-h'
+
+    @pytest.mark.parametrize("help_option", ["-h", "--help"])
+    @pytest.mark.parametrize(
+        "commands",
+        [
+            (),
+            ("build",),
+            ("clean",),
+            ("collect",),
+            ("dag",),
+            ("markers",),
+            ("profile",),
+        ],
+    )
+    def test_help_pages(runner, commands, help_option):
+        result = runner.invoke(cli, [*commands, help_option])
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = <Result TypeError('sequence item 0: expected str instance, CaptureMethod found')>.exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_cli.py:31: AssertionError
+______________________ test_help_pages[commands1---help] _______________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffedef6150>
+commands = ('build',), help_option = '--help'
+
+    @pytest.mark.parametrize("help_option", ["-h", "--help"])
+    @pytest.mark.parametrize(
+        "commands",
+        [
+            (),
+            ("build",),
+            ("clean",),
+            ("collect",),
+            ("dag",),
+            ("markers",),
+            ("profile",),
+        ],
+    )
+    def test_help_pages(runner, commands, help_option):
+        result = runner.invoke(cli, [*commands, help_option])
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = <Result TypeError('sequence item 0: expected str instance, CaptureMethod found')>.exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_cli.py:31: AssertionError
+________________________ test_help_pages[commands2--h] _________________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffedeecfb0>
+commands = ('clean',), help_option = '-h'
+
+    @pytest.mark.parametrize("help_option", ["-h", "--help"])
+    @pytest.mark.parametrize(
+        "commands",
+        [
+            (),
+            ("build",),
+            ("clean",),
+            ("collect",),
+            ("dag",),
+            ("markers",),
+            ("profile",),
+        ],
+    )
+    def test_help_pages(runner, commands, help_option):
+        result = runner.invoke(cli, [*commands, help_option])
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = <Result TypeError('sequence item 0: expected str instance, _CleanMode found')>.exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_cli.py:31: AssertionError
+______________________ test_help_pages[commands2---help] _______________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffedef52e0>
+commands = ('clean',), help_option = '--help'
+
+    @pytest.mark.parametrize("help_option", ["-h", "--help"])
+    @pytest.mark.parametrize(
+        "commands",
+        [
+            (),
+            ("build",),
+            ("clean",),
+            ("collect",),
+            ("dag",),
+            ("markers",),
+            ("profile",),
+        ],
+    )
+    def test_help_pages(runner, commands, help_option):
+        result = runner.invoke(cli, [*commands, help_option])
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = <Result TypeError('sequence item 0: expected str instance, _CleanMode found')>.exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_cli.py:31: AssertionError
+________________________ test_help_pages[commands4--h] _________________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffedef7860>
+commands = ('dag',), help_option = '-h'
+
+    @pytest.mark.parametrize("help_option", ["-h", "--help"])
+    @pytest.mark.parametrize(
+        "commands",
+        [
+            (),
+            ("build",),
+            ("clean",),
+            ("collect",),
+            ("dag",),
+            ("markers",),
+            ("profile",),
+        ],
+    )
+    def test_help_pages(runner, commands, help_option):
+        result = runner.invoke(cli, [*commands, help_option])
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = <Result TypeError('sequence item 0: expected str instance, _RankDirection found')>.exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_cli.py:31: AssertionError
+______________________ test_help_pages[commands4---help] _______________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffedf4ef00>
+commands = ('dag',), help_option = '--help'
+
+    @pytest.mark.parametrize("help_option", ["-h", "--help"])
+    @pytest.mark.parametrize(
+        "commands",
+        [
+            (),
+            ("build",),
+            ("clean",),
+            ("collect",),
+            ("dag",),
+            ("markers",),
+            ("profile",),
+        ],
+    )
+    def test_help_pages(runner, commands, help_option):
+        result = runner.invoke(cli, [*commands, help_option])
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = <Result TypeError('sequence item 0: expected str instance, _RankDirection found')>.exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_cli.py:31: AssertionError
+________________________ test_help_pages[commands6--h] _________________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffede8dee0>
+commands = ('profile',), help_option = '-h'
+
+    @pytest.mark.parametrize("help_option", ["-h", "--help"])
+    @pytest.mark.parametrize(
+        "commands",
+        [
+            (),
+            ("build",),
+            ("clean",),
+            ("collect",),
+            ("dag",),
+            ("markers",),
+            ("profile",),
+        ],
+    )
+    def test_help_pages(runner, commands, help_option):
+        result = runner.invoke(cli, [*commands, help_option])
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = <Result TypeError('sequence item 0: expected str instance, _ExportFormats found')>.exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_cli.py:31: AssertionError
+______________________ test_help_pages[commands6---help] _______________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffedef1760>
+commands = ('profile',), help_option = '--help'
+
+    @pytest.mark.parametrize("help_option", ["-h", "--help"])
+    @pytest.mark.parametrize(
+        "commands",
+        [
+            (),
+            ("build",),
+            ("clean",),
+            ("collect",),
+            ("dag",),
+            ("markers",),
+            ("profile",),
+        ],
+    )
+    def test_help_pages(runner, commands, help_option):
+        result = runner.invoke(cli, [*commands, help_option])
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = <Result TypeError('sequence item 0: expected str instance, _ExportFormats found')>.exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_cli.py:31: AssertionError
+____________________ test_help_texts_are_modified_by_config ____________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffedeef740>
+tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw1/test_help_texts_are_modified_b0')
+
+    def test_help_texts_are_modified_by_config(runner, tmp_path):
+        tmp_path.joinpath("pyproject.toml").write_text(
+            '[tool.pytask.ini_options]\nshow_capture = "stdout"'
+        )
+    
+        result = runner.invoke(
+            cli,
+            ["build", "--help", "--config", tmp_path.joinpath("pyproject.toml").as_posix()],
+        )
+    
+>       assert "[default: stdout]" in result.output
+E       AssertionError: assert '[default: stdout]' in '                                 pytask v0.5.5                                  \n                                   ...                    \nUsage: pytask build [OPTIONS] [PATHS]\n\nCollect tasks, execute them and report the results.\n\n'
+E        +  where '                                 pytask v0.5.5                                  \n                                   ...                    \nUsage: pytask build [OPTIONS] [PATHS]\n\nCollect tasks, execute them and report the results.\n\n' = <Result TypeError('sequence item 0: expected str instance, CaptureMethod found')>.output
+
+tests/test_cli.py:44: AssertionError
+___________________ test_choices_are_displayed_in_help_page ____________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffedef0110>
+
+    def test_choices_are_displayed_in_help_page(runner):
+        result = runner.invoke(cli, ["build", "--help"])
+>       assert "[no|stdout|stderr|all]" in result.output
+E       AssertionError: assert '[no|stdout|stderr|all]' in '                                 pytask v0.5.5                                  \n                                   ...                    \nUsage: pytask build [OPTIONS] [PATHS]\n\nCollect tasks, execute them and report the results.\n\n'
+E        +  where '                                 pytask v0.5.5                                  \n                                   ...                    \nUsage: pytask build [OPTIONS] [PATHS]\n\nCollect tasks, execute them and report the results.\n\n' = <Result TypeError('sequence item 0: expected str instance, CaptureMethod found')>.output
+
+tests/test_click.py:14: AssertionError
+_________________________ test_defaults_are_displayed __________________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+runner = <tests.conftest.CustomCliRunner object at 0xffffedeeeba0>
+
+    def test_defaults_are_displayed(runner):
+        result = runner.invoke(cli, ["build", "--help"])
+>       assert "[default: all]" in result.output
+E       AssertionError: assert '[default: all]' in '                                 pytask v0.5.5                                  \n                                   ...                    \nUsage: pytask build [OPTIONS] [PATHS]\n\nCollect tasks, execute them and report the results.\n\n'
+E        +  where '                                 pytask v0.5.5                                  \n                                   ...                    \nUsage: pytask build [OPTIONS] [PATHS]\n\nCollect tasks, execute them and report the results.\n\n' = <Result TypeError('sequence item 0: expected str instance, CaptureMethod found')>.output
+
+tests/test_click.py:20: AssertionError
+_______________________ test_add_new_hook_via_cli[True] ________________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw1/test_add_new_hook_via_cli_True0')
+module_name = True
+
+    @pytest.mark.parametrize("module_name", [True, False])
+    def test_add_new_hook_via_cli(tmp_path, module_name):
+        hooks = """
+        import click
+        from pytask import hookimpl
+    
+        @hookimpl
+        def pytask_extend_command_line_interface(cli):
+            print("Hello World!")
+            cli.commands["build"].params.append(click.Option(["--new-option"]))
+        """
+        tmp_path.joinpath("hooks").mkdir()
+        tmp_path.joinpath("hooks", "hooks.py").write_text(textwrap.dedent(hooks))
+    
+        if module_name:
+            args = (
+                "python",
+                "-m",
+                "pytask",
+                "build",
+                "--hook-module",
+                "hooks.hooks",
+                "--help",
+            )
+        else:
+            args = (
+                "pytask",
+                "build",
+                "--hook-module",
+                "hooks/hooks.py",
+                "--help",
+            )
+    
+        result = run_in_subprocess(args, cwd=tmp_path)
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = Result(exit_code=1, stdout='Hello World!\n                                 pytask v0.5.5                              ...               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: sequence item 0: expected str instance, CaptureMethod found\n').exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_hook_module.py:46: AssertionError
+_______________________ test_add_new_hook_via_cli[False] _______________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw1/test_add_new_hook_via_cli_Fals0')
+module_name = False
+
+    @pytest.mark.parametrize("module_name", [True, False])
+    def test_add_new_hook_via_cli(tmp_path, module_name):
+        hooks = """
+        import click
+        from pytask import hookimpl
+    
+        @hookimpl
+        def pytask_extend_command_line_interface(cli):
+            print("Hello World!")
+            cli.commands["build"].params.append(click.Option(["--new-option"]))
+        """
+        tmp_path.joinpath("hooks").mkdir()
+        tmp_path.joinpath("hooks", "hooks.py").write_text(textwrap.dedent(hooks))
+    
+        if module_name:
+            args = (
+                "python",
+                "-m",
+                "pytask",
+                "build",
+                "--hook-module",
+                "hooks.hooks",
+                "--help",
+            )
+        else:
+            args = (
+                "pytask",
+                "build",
+                "--hook-module",
+                "hooks/hooks.py",
+                "--help",
+            )
+    
+        result = run_in_subprocess(args, cwd=tmp_path)
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = Result(exit_code=1, stdout='Hello World!\n                                 pytask v0.5.5                              ...               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: sequence item 0: expected str instance, CaptureMethod found\n').exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_hook_module.py:46: AssertionError
+______________________ test_add_new_hook_via_config[True] ______________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw1/test_add_new_hook_via_config_T0')
+module_name = True
+
+    @pytest.mark.parametrize("module_name", [True, False])
+    def test_add_new_hook_via_config(tmp_path, module_name):
+        tmp_path.joinpath("pyproject.toml").write_text(
+            "[tool.pytask.ini_options]\nhook_module = ['hooks/hooks.py']"
+        )
+    
+        hooks = """
+        import click
+        from pytask import hookimpl
+    
+        @hookimpl
+        def pytask_extend_command_line_interface(cli):
+            cli.commands["build"].params.append(click.Option(["--new-option"]))
+        """
+        tmp_path.joinpath("hooks").mkdir()
+        tmp_path.joinpath("hooks", "hooks.py").write_text(textwrap.dedent(hooks))
+    
+        if module_name:
+            args = (
+                "python",
+                "-m",
+                "pytask",
+                "build",
+                "--help",
+            )
+        else:
+            args = ("pytask", "build", "--help")
+    
+        result = run_in_subprocess(args, cwd=tmp_path)
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = Result(exit_code=1, stdout='                                 pytask v0.5.5                                  \n        ...               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: sequence item 0: expected str instance, CaptureMethod found\n').exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_hook_module.py:79: AssertionError
+_____________________ test_add_new_hook_via_config[False] ______________________
+[gw1] linux -- Python 3.12.12 /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/bin/python3.12
+
+tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw1/test_add_new_hook_via_config_F0')
+module_name = False
+
+    @pytest.mark.parametrize("module_name", [True, False])
+    def test_add_new_hook_via_config(tmp_path, module_name):
+        tmp_path.joinpath("pyproject.toml").write_text(
+            "[tool.pytask.ini_options]\nhook_module = ['hooks/hooks.py']"
+        )
+    
+        hooks = """
+        import click
+        from pytask import hookimpl
+    
+        @hookimpl
+        def pytask_extend_command_line_interface(cli):
+            cli.commands["build"].params.append(click.Option(["--new-option"]))
+        """
+        tmp_path.joinpath("hooks").mkdir()
+        tmp_path.joinpath("hooks", "hooks.py").write_text(textwrap.dedent(hooks))
+    
+        if module_name:
+            args = (
+                "python",
+                "-m",
+                "pytask",
+                "build",
+                "--help",
+            )
+        else:
+            args = ("pytask", "build", "--help")
+    
+        result = run_in_subprocess(args, cwd=tmp_path)
+>       assert result.exit_code == ExitCode.OK
+E       AssertionError: assert 1 == <ExitCode.OK: 0>
+E        +  where 1 = Result(exit_code=1, stdout='                                 pytask v0.5.5                                  \n        ...               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: sequence item 0: expected str instance, CaptureMethod found\n').exit_code
+E        +  and   <ExitCode.OK: 0> = ExitCode.OK
+
+tests/test_hook_module.py:79: AssertionError
+=============================== warnings summary ===============================
+tests/test_data_catalog.py: 1 warning
+tests/test_debugging.py: 14 warnings
+  /nix/store/fmbmncr09gqzsch95nd97i6lpan4yz2r-python3-3.12.12/lib/python3.12/pty.py:95: DeprecationWarning: This process (pid=414) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
+    pid, fd = os.forkpty()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_help_pages[commands1--h] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_cli.py::test_help_pages[commands1---help] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_cli.py::test_help_pages[commands2--h] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_cli.py::test_help_pages[commands2---help] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_cli.py::test_help_pages[commands4--h] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_cli.py::test_help_pages[commands4---help] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_cli.py::test_help_pages[commands6--h] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_cli.py::test_help_pages[commands6---help] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_cli.py::test_help_texts_are_modified_by_config - AssertionError: assert '[default: stdout]' in '                            ...
+FAILED tests/test_click.py::test_choices_are_displayed_in_help_page - AssertionError: assert '[no|stdout|stderr|all]' in '                       ...
+FAILED tests/test_click.py::test_defaults_are_displayed - AssertionError: assert '[default: all]' in '                               ...
+FAILED tests/test_hook_module.py::test_add_new_hook_via_cli[True] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_hook_module.py::test_add_new_hook_via_cli[False] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_hook_module.py::test_add_new_hook_via_config[True] - AssertionError: assert 1 == <ExitCode.OK: 0>
+FAILED tests/test_hook_module.py::test_add_new_hook_via_config[False] - AssertionError: assert 1 == <ExitCode.OK: 0>
+= 15 failed, 817 passed, 26 skipped, 1 xfailed, 15 warnings in 60.66s (0:01:00) =
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.12.55, NixOS, 25.11 (Xantusia), 25.11.20251112.91c9a64`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/yff8cp4mrjrf71i1g9llxqpip8a6sfyj-source`
+
+### Notify maintainers
+
 ---
- .../protobuf/4-tests-missing-proto.patch      |  30 ++++
- .../protobuf/4-tests-numpy-index.patch        | 128 ++++++++++++++++++
- .../development/python-modules/protobuf/4.nix |  33 +++--
- 3 files changed, 176 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/protobuf/4-tests-missing-proto.patch
- create mode 100644 pkgs/development/python-modules/protobuf/4-tests-numpy-index.patch
 
-diff --git a/pkgs/development/python-modules/protobuf/4-tests-missing-proto.patch b/pkgs/development/python-modules/protobuf/4-tests-missing-proto.patch
-new file mode 100644
-index 000000000000..25d1eabc7c6c
---- /dev/null
-+++ b/pkgs/development/python-modules/protobuf/4-tests-missing-proto.patch
-@@ -0,0 +1,30 @@
-+From c29857d56f9f74d11b7b087de1951c8b584be151 Mon Sep 17 00:00:00 2001
-+From: Kirill Elagin <kirelagin@gmail.com>
-+Date: Sat, 15 Nov 2025 13:21:11 +0100
-+Subject: [PATCH] tests: Generate proto for self_recusive
-+
-+The new functionality and the test for it were backported in
-+d31100c9195819edb0a12f44705dfc2da111ea9b, however the `setup.py` file
-+was not updated accordingly, so the proto for the test case was not
-+actually generated.
-+
-+Generate the proto in `setup.py`.
-+---
-+ python/setup.py | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/python/setup.py b/python/setup.py
-+index 057414d8f..c1eeeee39 100755
-+--- a/setup.py
-++++ b/setup.py
-+@@ -135,6 +135,7 @@ def GenerateUnittestProtos():
-+   GenProto('google/protobuf/internal/more_messages.proto', False)
-+   GenProto('google/protobuf/internal/no_package.proto', False)
-+   GenProto('google/protobuf/internal/packed_field_test.proto', False)
-++  GenProto('google/protobuf/internal/self_recursive.proto', False)
-+   GenProto('google/protobuf/internal/test_bad_identifiers.proto', False)
-+   GenProto('google/protobuf/internal/test_proto3_optional.proto', False)
-+   GenProto('google/protobuf/pyext/python.proto', False)
-+-- 
-+2.51.0
-+
-diff --git a/pkgs/development/python-modules/protobuf/4-tests-numpy-index.patch b/pkgs/development/python-modules/protobuf/4-tests-numpy-index.patch
-new file mode 100644
-index 000000000000..06bb28afb70f
---- /dev/null
-+++ b/pkgs/development/python-modules/protobuf/4-tests-numpy-index.patch
-@@ -0,0 +1,128 @@
-+From 55c8e8a67f5f960b7597032d3e290168641b531d Mon Sep 17 00:00:00 2001
-+From: Kirill Elagin <kirelagin@gmail.com>
-+Date: Sat, 15 Nov 2025 13:21:11 +0100
-+Subject: [PATCH] tests: Fix numpy type checking test
-+
-+The testing code assumes that all numpy scalars have `__index__`,
-+however this is no longer true with recent numpy.
-+
-+Backport the fix from upstream master by cherry-picking
-+64f5694cb2f9ae52ac6ffcad1eda4085e5cd5b7d.
-+---
-+ python/convert.c                              | 31 +++++++++++++++++++
-+ .../google/protobuf/internal/type_checkers.py | 13 ++++++--
-+ python/google/protobuf/pyext/message.cc       | 16 ++++++++--
-+ 3 files changed, 56 insertions(+), 4 deletions(-)
-+
-+diff --git a/python/convert.c b/python/convert.c
-+index 0c1174ba6..d4c17049e 100644
-+--- a/convert.c
-++++ b/convert.c
-+@@ -226,6 +226,37 @@ bool PyUpb_IsNumpyNdarray(PyObject* obj, const upb_FieldDef* f) {
-+   return is_ndarray;
-+ }
-+ 
-++bool PyUpb_IsNumpyBoolScalar(PyObject* obj) {
-++  PyObject* type_module_obj =
-++      PyObject_GetAttrString((PyObject*)Py_TYPE(obj), "__module__");
-++  bool is_numpy = !strcmp(PyUpb_GetStrData(type_module_obj), "numpy");
-++  Py_DECREF(type_module_obj);
-++  if (!is_numpy) {
-++    return false;
-++  }
-++
-++  PyObject* type_name_obj =
-++      PyObject_GetAttrString((PyObject*)Py_TYPE(obj), "__name__");
-++  bool is_bool = !strcmp(PyUpb_GetStrData(type_name_obj), "bool");
-++  Py_DECREF(type_name_obj);
-++  if (!is_bool) {
-++    return false;
-++  }
-++  return true;
-++}
-++
-++static bool PyUpb_GetBool(PyObject* obj, const upb_FieldDef* f, bool* val) {
-++  if (!PyBool_Check(obj)) {
-++    if (PyUpb_IsNumpyNdarray(obj, f)) return false;
-++    if (PyUpb_IsNumpyBoolScalar(obj)) {
-++      *val = PyObject_IsTrue(obj);
-++      return !PyErr_Occurred();
-++    }
-++  }
-++  *val = PyLong_AsLong(obj);
-++  return !PyErr_Occurred();
-++}
-++
-+ bool PyUpb_PyToUpb(PyObject* obj, const upb_FieldDef* f, upb_MessageValue* val,
-+                    upb_Arena* arena) {
-+   switch (upb_FieldDef_CType(f)) {
-+@@ -248,9 +248,7 @@ bool PyUpb_PyToUpb(PyObject* obj, const upb_FieldDef* f, upb_MessageValue* val,
-+       val->double_val = PyFloat_AsDouble(obj);
-+       return !PyErr_Occurred();
-+     case kUpb_CType_Bool:
-+-      if (PyUpb_IsNumpyNdarray(obj, f)) return false;
-+-      val->bool_val = PyLong_AsLong(obj);
-+-      return !PyErr_Occurred();
-++      return PyUpb_GetBool(obj, f, &val->bool_val);
-+     case kUpb_CType_Bytes: {
-+       char* ptr;
-+       Py_ssize_t size;
-+
-+diff --git a/python/google/protobuf/internal/type_checkers.py b/python/google/protobuf/internal/type_checkers.py
-+index e152a43f8..a0e23a0ab 100755
-+--- a/google/protobuf/internal/type_checkers.py
-++++ b/google/protobuf/internal/type_checkers.py
-+@@ -113,12 +113,21 @@ class BoolValueChecker(object):
-+   """Type checker used for bool fields."""
-+ 
-+   def CheckValue(self, proposed_value):
-+-    if not hasattr(proposed_value, '__index__') or (
-+-        type(proposed_value).__module__ == 'numpy' and
-++    if not hasattr(proposed_value, '__index__'):
-++      # Under NumPy 2.3, numpy.bool does not have an __index__ method.
-++      if (type(proposed_value).__module__ == 'numpy' and
-++          type(proposed_value).__name__ == 'bool'):
-++        return bool(proposed_value)
-++      message = ('%.1024r has type %s, but expected one of: %s' %
-++                 (proposed_value, type(proposed_value), (bool, int)))
-++      raise TypeError(message)
-++
-++    if (type(proposed_value).__module__ == 'numpy' and
-+         type(proposed_value).__name__ == 'ndarray'):
-+       message = ('%.1024r has type %s, but expected one of: %s' %
-+                  (proposed_value, type(proposed_value), (bool, int)))
-+       raise TypeError(message)
-++
-+     return bool(proposed_value)
-+ 
-+   def DefaultValue(self):
-+diff --git a/python/google/protobuf/pyext/message.cc b/python/google/protobuf/pyext/message.cc
-+index 449a11d99..f2c6fb4b7 100644
-+--- a/google/protobuf/pyext/message.cc
-++++ b/google/protobuf/pyext/message.cc
-+@@ -558,8 +558,20 @@ bool CheckAndGetFloat(PyObject* arg, float* value) {
-+ 
-+ bool CheckAndGetBool(PyObject* arg, bool* value) {
-+   long long_value = PyLong_AsLong(arg);  // NOLINT
-+-  if (!strcmp(Py_TYPE(arg)->tp_name, "numpy.ndarray") ||
-+-      (long_value == -1 && PyErr_Occurred())) {
-++  if (long_value == -1 && PyErr_Occurred()) {
-++    // In NumPy 2.3, numpy.bool does not have an __index__ method and cannot
-++    // be converted to a long using PyLong_AsLong.
-++    if (!strcmp(Py_TYPE(arg)->tp_name, "numpy.bool")) {
-++      PyErr_Clear();
-++      int is_true = PyObject_IsTrue(arg);
-++      if (is_true >= 0) {
-++        *value = static_cast<bool>(is_true);
-++        return true;
-++      }
-++    }
-++    FormatTypeError(arg, "int, bool");
-++    return false;
-++  } else if (!strcmp(Py_TYPE(arg)->tp_name, "numpy.ndarray")) {
-+     FormatTypeError(arg, "int, bool");
-+     return false;
-+   }
-+-- 
-+2.51.0
-+
-diff --git a/pkgs/development/python-modules/protobuf/4.nix b/pkgs/development/python-modules/protobuf/4.nix
-index b99cdb868a3c..9f136969f388 100644
---- a/pkgs/development/python-modules/protobuf/4.nix
-+++ b/pkgs/development/python-modules/protobuf/4.nix
-@@ -28,21 +28,24 @@ buildPythonPackage {
- 
-   sourceRoot = "${protobuf.src.name}/python";
- 
--  patches =
--    lib.optionals (lib.versionAtLeast protobuf.version "22") [
--      # Replace the vendored abseil-cpp with nixpkgs'
--      (replaceVars ./use-nixpkgs-abseil-cpp.patch {
--        abseil_cpp_include_path = "${lib.getDev protobuf.abseil-cpp}/include";
--      })
--    ]
--    ++ lib.optionals (pythonAtLeast "3.11" && lib.versionOlder protobuf.version "22") [
--      (fetchpatch {
--        name = "support-python311.patch";
--        url = "https://github.com/protocolbuffers/protobuf/commit/2206b63c4649cf2e8a06b66c9191c8ef862ca519.diff";
--        stripLen = 1; # because sourceRoot above
--        hash = "sha256-3GaoEyZIhS3QONq8LEvJCH5TdO9PKnOgcQF0GlEiwFo=";
--      })
--    ];
-+  patches = [
-+    ./4-tests-missing-proto.patch
-+    ./4-tests-numpy-index.patch
-+  ]
-+  ++ lib.optionals (lib.versionAtLeast protobuf.version "22") [
-+    # Replace the vendored abseil-cpp with nixpkgs'
-+    (replaceVars ./use-nixpkgs-abseil-cpp.patch {
-+      abseil_cpp_include_path = "${lib.getDev protobuf.abseil-cpp}/include";
-+    })
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.11" && lib.versionOlder protobuf.version "22") [
-+    (fetchpatch {
-+      name = "support-python311.patch";
-+      url = "https://github.com/protocolbuffers/protobuf/commit/2206b63c4649cf2e8a06b66c9191c8ef862ca519.diff";
-+      stripLen = 1; # because sourceRoot above
-+      hash = "sha256-3GaoEyZIhS3QONq8LEvJCH5TdO9PKnOgcQF0GlEiwFo=";
-+    })
-+  ];
- 
-   prePatch = ''
-     if [[ "$(<../version.json)" != *'"python": "'"$version"'"'* ]]; then
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461901
