@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotwell: 0.32.13 -> 0.32.14
-Date: Sat, 15 Nov 2025 15:37:40 +0000
-Message-ID: <461958.patch.429383361806@nixpkgs.nixlore.dev>
-In-Reply-To: <461958@nixpkgs.nixlore.dev>
-References: <461958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: 2.5.0 -> 3.0.0
+Date: Sat, 15 Nov 2025 15:38:03 +0000
+Message-ID: <461943.c3536602595@nixpkgs.nixlore.dev>
+In-Reply-To: <461943@nixpkgs.nixlore.dev>
+References: <461943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461958/commits/429383361806b02d5944228b3203b7d20f7b5788
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461943#issuecomment-3536602595
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shotwell/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shotwell/package.nix b/pkgs/by-name/sh/shotwell/package.nix
-index b865347be5ff..1839555c19c0 100644
---- a/pkgs/by-name/sh/shotwell/package.nix
-+++ b/pkgs/by-name/sh/shotwell/package.nix
-@@ -39,11 +39,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shotwell";
--  version = "0.32.13";
-+  version = "0.32.14";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/shotwell/${lib.versions.majorMinor finalAttrs.version}/shotwell-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-vdPoT2AuL8frQoQ8kKJes6pJ+y/7de21HbAb0pBdvR4=";
-+    sha256 = "sha256-QbEi9V0kWkto1ocIX9kjmNJfC7ylSDqYsreTK+Tyido=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461943`
+Commit: `50628ee225918dec2b9b0078c0aade24b58fd6db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gerbera
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gerbera
