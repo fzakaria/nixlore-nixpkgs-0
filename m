@@ -1,15 +1,66 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.10.0 -> 1.10.1
-Date: Sat, 15 Nov 2025 10:56:25 +0000
-Message-ID: <461846.merged.1763204185@nixpkgs.nixlore.dev>
-In-Reply-To: <461846@nixpkgs.nixlore.dev>
-References: <461846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.147 -> 0.0.149
+Date: Sat, 15 Nov 2025 10:56:35 +0000
+Message-ID: <461789.c3536335210@nixpkgs.nixlore.dev>
+In-Reply-To: <461789@nixpkgs.nixlore.dev>
+References: <461789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461846
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461789#issuecomment-3536335210
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b33b6c64bc453b9269e60db37c47dc765ab3f81.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461789`
+Commit: `32b3a6dbff1df3d2e5b17b921b89bd99f58734a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python312Packages.disposable-email-domains
+- python312Packages.disposable-email-domains.dist
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python312Packages.disposable-email-domains
+- python312Packages.disposable-email-domains.dist
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.disposable-email-domains
+- python312Packages.disposable-email-domains.dist
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.disposable-email-domains
+- python312Packages.disposable-email-domains.dist
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
