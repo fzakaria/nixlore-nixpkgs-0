@@ -1,21 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: cleanup
-Date: Sat, 15 Nov 2025 11:04:10 +0000
-Message-ID: <461572.c3536345363@nixpkgs.nixlore.dev>
-In-Reply-To: <461572@nixpkgs.nixlore.dev>
-References: <461572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
+Date: Sat, 15 Nov 2025 11:04:23 +0000
+Message-ID: <461881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461572#issuecomment-3536345363
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the protobuf unpin I believe we need
-> 
->     * https://github.com/protocolbuffers/protobuf/releases/tag/v33.1
-> 
->     * unpin google-cloud-cpp, but that has to wait [Tests using protobuf `Any` field `PackFrom()` method failing with protobuf 33 googleapis/google-cloud-cpp#15682 (comment)](https://github.com/googleapis/google-cloud-cpp/issues/15682#issuecomment-3481194949).
+Adds PolyMC back into nixpkgs. Nix code is pretty much copypasted from upstream.
 
-Thanks for the heads up! Let's merge https://github.com/NixOS/nixpkgs/pull/461186 first then.
+Feedback welcome.
+
+Closes https://github.com/NixOS/nixpkgs/issues/365781
+Supersedes https://github.com/NixOS/nixpkgs/pull/369915 (I assume orvitpng gave up)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461881
+base-commit: c72ad5039707a68dafa172fb136b3bca6f0b1358
