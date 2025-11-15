@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] electron-{source,bin,chromedriver}: updates, electron-source_39: fix build
-Date: Sat, 15 Nov 2025 16:28:36 +0000
-Message-ID: <460922.merged.1763224116@nixpkgs.nixlore.dev>
-In-Reply-To: <460922@nixpkgs.nixlore.dev>
-References: <460922@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_wine-staging_10.5_=E2=86=92_10.18?=
+Date: Sat, 15 Nov 2025 16:57:47 +0000
+Message-ID: <460937.c3536672642@nixpkgs.nixlore.dev>
+In-Reply-To: <460937@nixpkgs.nixlore.dev>
+References: <460937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460922
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460937#issuecomment-3536672642
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97515e044c4a5bf3ea328743fa89b55b589caac2.
+While it isn’t usually a problem for end users, wine-unstable occasionally has changes that break packages. I run into it with my out-of-tree FFXIV derivation, and it was a big problem with trying to get GPTK patches into nixpkgs. It was also a source of issues with yabridge.
+
+Wine is not a package where it stops working if users aren’t on the latest version, so it doesn’t feel like an appropriate backport target. If users _really_ need the latest version, they can always get it from unstable.
