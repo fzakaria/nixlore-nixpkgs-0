@@ -1,42 +1,15 @@
-From: "snylonue" <snylonue@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/suwayomi-server: use LoadCredential to load password
-Date: Sat, 15 Nov 2025 02:37:59 +0000
-Message-ID: <461794.patch.0b7ed6a60339@nixpkgs.nixlore.dev>
-In-Reply-To: <461794@nixpkgs.nixlore.dev>
-References: <461794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution-ews: 3.56.2 -> 3.58.1
+Date: Sat, 15 Nov 2025 02:39:33 +0000
+Message-ID: <461627.merged.1763174373@nixpkgs.nixlore.dev>
+In-Reply-To: <461627@nixpkgs.nixlore.dev>
+References: <461627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461794/commits/0b7ed6a603392b0174ca2fea7add7e1fda3ed6dd
-X-GitHub-Login: snylonue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461627
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/suwayomi-server.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/suwayomi-server.nix b/nixos/modules/services/web-apps/suwayomi-server.nix
-index 0041ee9f7860..c36e5b502312 100644
---- a/nixos/modules/services/web-apps/suwayomi-server.nix
-+++ b/nixos/modules/services/web-apps/suwayomi-server.nix
-@@ -218,7 +218,7 @@ in
- 
-         script = ''
-           ${lib.optionalString cfg.settings.server.basicAuthEnabled ''
--            export TACHIDESK_SERVER_BASIC_AUTH_PASSWORD="$(<${cfg.settings.server.basicAuthPasswordFile})"
-+            export TACHIDESK_SERVER_BASIC_AUTH_PASSWORD="$(cat "$CREDENTIALS_DIRECTORY/TACHIDESK_SERVER_BASIC_AUTH_PASSWORD")"
-           ''}
-           ${lib.getExe pkgs.envsubst} -i ${configFile} -o ${cfg.dataDir}/.local/share/Tachidesk/server.conf
-           ${lib.getExe cfg.package} -Dsuwayomi.tachidesk.config.server.rootDir=${cfg.dataDir}
-@@ -232,6 +232,10 @@ in
-           Restart = "on-failure";
- 
-           StateDirectory = mkIf (cfg.dataDir == "/var/lib/suwayomi-server") "suwayomi-server";
-+
-+          LoadCredential = mkIf cfg.settings.server.basicAuthEnabled [
-+            "TACHIDESK_SERVER_BASIC_AUTH_PASSWORD:${cfg.settings.server.basicAuthPasswordFile}"
-+          ];
-         };
-       };
-   };
+Merged into master as 6c0fa35e298ddfcdb8cb78602316bfddcfa7d714.
