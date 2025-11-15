@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4{j{-{detect,scan,sniffer,vuln-scanner},check},shell-detector}: drop
-Date: Sat, 15 Nov 2025 05:25:06 +0000
-Message-ID: <461701.r3467715463@nixpkgs.nixlore.dev>
-In-Reply-To: <461701@nixpkgs.nixlore.dev>
-References: <461701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_home: 0.4.3 -> 0.4.4
+Date: Sat, 15 Nov 2025 05:25:20 +0000
+Message-ID: <461798.merged.1763184320@nixpkgs.nixlore.dev>
+In-Reply-To: <461798@nixpkgs.nixlore.dev>
+References: <461798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461701#pullrequestreview-3467715463
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461798
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just came to mind, might be good to wait for @fabaff since they're the maintainer for these packages. Unless it takes longer than like a month, not really a time sensitive PR.
+Merged into master as cbd33d37fc26c9d47c5304f2202dda76da0ef51f.
