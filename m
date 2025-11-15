@@ -1,27 +1,30 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installShellFiles.section.md: fix `unde[r]sirable` typo
-Date: Sat, 15 Nov 2025 12:02:50 +0000
-Message-ID: <461892.c3536421585@nixpkgs.nixlore.dev>
-In-Reply-To: <461892@nixpkgs.nixlore.dev>
-References: <461892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kallisto: fix failing build
+Date: Sat, 15 Nov 2025 12:03:07 +0000
+Message-ID: <461888.rc2529846250@nixpkgs.nixlore.dev>
+In-Reply-To: <461888.patch.b7fe69eefaf8@nixpkgs.nixlore.dev>
+References: <461888@nixpkgs.nixlore.dev> <461888.patch.b7fe69eefaf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461892#issuecomment-3536421585
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461888#discussion_r2529846250
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ka/kallisto/package.nix b/pkgs/by-name/ka/kallisto/package.nix
+> @@ -21,6 +21,11 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-hfdeztEyHvuOnLS71oSv8sPqFe2UCX5KlANqrT/Gfx8=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt ext/bifrost/CMakeLists.txt \
+> +      --replace-warn "required(VERSION 3.0.0)" "required(VERSION 3.6.0)"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+From #445447:
 
-Command: `nixpkgs-review pr 461892`
-Commit: `040ab8d5f32bf6f99e343c6b78ac980d1f201bb4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+> Versions older than <3.5 are unsupported by cmake 4. Versions between 3.5<=version<3.10 are deprecated and will lose support in a bit. The goal is to bump cmake compat version to at least 3.10+ so we won't have the same issues in half a year again.
+> If you are authoring patches, prefer bumping straight to 3.10.
+```suggestion
+      --replace-fail "cmake_minimum_required(VERSION 3.0.0)" "cmake_minimum_required(VERSION 3.10)"
+```
