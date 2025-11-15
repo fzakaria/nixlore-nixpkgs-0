@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: move pkg-config into nativeBuildInputs
-Date: Sat, 15 Nov 2025 00:16:46 +0000
-Message-ID: <461728.rc2529304419@nixpkgs.nixlore.dev>
-In-Reply-To: <461728.patch.3d37c31dfc7d@nixpkgs.nixlore.dev>
-References: <461728@nixpkgs.nixlore.dev> <461728.patch.3d37c31dfc7d@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2025 00:17:02 +0000
+Message-ID: <461728.rc2529304606@nixpkgs.nixlore.dev>
+In-Reply-To: <461728.rc2529274245@nixpkgs.nixlore.dev>
+References: <461728@nixpkgs.nixlore.dev> <461728.rc2529274245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461728#discussion_r2529304419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461728#discussion_r2529304606
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,6 @@ Content-Transfer-Encoding: 8bit
 >    '';
 >  
 > +  nativeBuildInputs = [
+> +    pkg-config
 
-```suggestion
-  nativeBuildInputs = lib.optionals withSystemd [
-```
+It probably makes no real world difference but we can add it back
