@@ -1,40 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.onecache: 0.7.1 -> 0.8.0
-Date: Sat, 15 Nov 2025 05:11:55 +0000
-Message-ID: <461822.patch.18bb533e337d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiosonic: 0.26.0 -> 0.30.1
+Date: Sat, 15 Nov 2025 05:11:56 +0000
+Message-ID: <461822.patch.7015cb912f36@nixpkgs.nixlore.dev>
 In-Reply-To: <461822@nixpkgs.nixlore.dev>
 References: <461822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461822/commits/18bb533e337d74f2b29167fd5fa949c836b2701a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461822/commits/7015cb912f36c905466aa39b429a693edeae7c03
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/onecache/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/sonic182/aiosonic/compare/0.26.0...0.30.1
 
-diff --git a/pkgs/development/python-modules/onecache/default.nix b/pkgs/development/python-modules/onecache/default.nix
-index d5baed55f2b3..d3398a7266b7 100644
---- a/pkgs/development/python-modules/onecache/default.nix
-+++ b/pkgs/development/python-modules/onecache/default.nix
-@@ -12,7 +12,7 @@
+Changelog: https://github.com/sonic182/aiosonic/blob/0.30.1/CHANGELOG.md
+---
+ pkgs/development/python-modules/aiosonic/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosonic/default.nix b/pkgs/development/python-modules/aiosonic/default.nix
+index 10f676f7b721..89b92f988449 100644
+--- a/pkgs/development/python-modules/aiosonic/default.nix
++++ b/pkgs/development/python-modules/aiosonic/default.nix
+@@ -14,25 +14,22 @@
+   pytest-cov-stub,
+   pytest-mock,
+   pytestCheckHook,
+-  pythonOlder,
+   requests,
+   uvicorn,
+ }:
  
  buildPythonPackage rec {
-   pname = "onecache";
--  version = "0.7.1";
-+  version = "0.8.0";
+   pname = "aiosonic";
+-  version = "0.26.0";
++  version = "0.30.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   src = fetchFromGitHub {
      owner = "sonic182";
-     repo = "onecache";
+     repo = "aiosonic";
      tag = version;
--    hash = "sha256-uUtH2MIsnAa3cC5W1NEecrSScpKsKLFrqz7f3WdAO70=";
-+    hash = "sha256-W+5AF5W7Unz5EnAum4WOrKRKet1efzwmEryB2WWlRKY=";
+-    hash = "sha256-sYd7qjOiRENO6hPhJ01RLsr+2RtTITrXjcT6/ZaGfAU=";
++    hash = "sha256-VqtPl/dZmxjB7z9AjwBfmYmcxFae2NhWEnsw4l9+IYg=";
    };
  
-   build-system = [ poetry-core ];
+   postPatch = ''
+@@ -119,6 +116,11 @@ buildPythonPackage rec {
+       "test_proxy_request"
+     ];
+ 
++  disabledTestPaths = [
++    # tests hang
++    "tests/test_sse.py"
++  ];
++
+   meta = {
+     changelog = "https://github.com/sonic182/aiosonic/blob/${src.tag}/CHANGELOG.md";
+     description = "Very fast Python asyncio http client";
