@@ -1,23 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenmus: 6.0.1 -> 6.0.1-unstable-2025-09-15
-Date: Sat, 15 Nov 2025 10:22:35 +0000
-Message-ID: <459910.rc2529754236@nixpkgs.nixlore.dev>
-In-Reply-To: <459910.rc2529739465@nixpkgs.nixlore.dev>
-References: <459910@nixpkgs.nixlore.dev> <459910.rc2529739465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.7.34 -> 1.8.26
+Date: Sat, 15 Nov 2025 11:18:34 +0000
+Message-ID: <460030.c3536379316@nixpkgs.nixlore.dev>
+In-Reply-To: <460030@nixpkgs.nixlore.dev>
+References: <460030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459910#discussion_r2529754236
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460030#issuecomment-3536379316
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lenmus/package.nix b/pkgs/by-name/le/lenmus/package.nix
-> @@ -23,23 +23,15 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "lenmus";
-> -  version = "6.0.1";
-> +  version = "6.0.1-unstable-2023-05-14";
-
-Otherwise good to merge
+Bumped to version [1.8.26](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.8.26).
