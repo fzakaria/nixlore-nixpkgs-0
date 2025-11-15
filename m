@@ -1,59 +1,90 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] [25.05] electron-{source,bin,chromedriver}: updates
-Date: Sat, 15 Nov 2025 17:44:36 +0000
-Message-ID: <461991@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] electron-source.electron_38: 38.4.0 -> 38.6.0
+Date: Sat, 15 Nov 2025 17:44:37 +0000
+Message-ID: <461991.patch.02a3a7e2833c@nixpkgs.nixlore.dev>
+In-Reply-To: <461991@nixpkgs.nixlore.dev>
+References: <461991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461991/commits/02a3a7e2833c53d3bcfc5c94b5cb9f00f5a649b4
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partial backports of:
-- #459455
-- #460922
+- Changelog: https://github.com/electron/electron/releases/tag/v38.6.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v38.4.0...v38.6.0
 
-AFAIK `electron_39` would require backporting a newer rust version to 25.05. With NixOS 25.11 around the corner, I am currently leaning towards just leaving it be and to only backport updates to `electron_37`, `electron_38`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit ba3b5135830839808da6e4852fcab261840ab123)
 ---
+ pkgs/development/tools/electron/info.json | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461991
-base-commit: 9e9a014d8789f058c2e803df438fc1f1286f3c16
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 9c91b2ad7be5..62353f839e45 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -2656,7 +2656,7 @@
+         "version": "37.7.1"
+     },
+     "38": {
+-        "chrome": "140.0.7339.240",
++        "chrome": "140.0.7339.249",
+         "chromium": {
+             "deps": {
+                 "gn": {
+@@ -2665,15 +2665,15 @@
+                     "version": "0-unstable-2025-07-29"
+                 }
+             },
+-            "version": "140.0.7339.240"
++            "version": "140.0.7339.249"
+         },
+         "chromium_npm_hash": "sha256-R2gOpfPOUAmnsnUTIvzDPHuHNzL/b2fwlyyfTrywEcI=",
+         "deps": {
+             "src": {
+                 "args": {
+-                    "hash": "sha256-lO84baZNQgchjmLnSUQ4y2Yi1MEH8d0omB612F4vCxM=",
++                    "hash": "sha256-ny2ZfcFpdt53+UbjZExBPpxZ/SJts/3DfxgFqbz4QfI=",
+                     "postFetch": "rm -r $out/third_party/blink/web_tests; rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
+-                    "tag": "140.0.7339.240",
++                    "tag": "140.0.7339.249",
+                     "url": "https://chromium.googlesource.com/chromium/src.git"
+                 },
+                 "fetcher": "fetchFromGitiles"
+@@ -2712,10 +2712,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-HKUJyRtN5I/xOKyTfP3bHTwZ6AmpbWVzfT4BR3t9SOQ=",
++                    "hash": "sha256-zrShSv6a2TCaMR90dfsN//PWsthHtz8m5awwNFur6hM=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v38.4.0"
++                    "tag": "v38.6.0"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -3049,10 +3049,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-mguNvnynyvdqpk3JEgmKTI1vMRMeiD1jICsK6gqkvLQ=",
++                    "hash": "sha256-ZfbpeoBBCULqhNQxL78ikXG1OOZI/EQDgcTqgUYY0KY=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v22.20.0"
++                    "tag": "v22.21.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -3976,7 +3976,7 @@
+         },
+         "electron_yarn_hash": "1knhw3blk3bl2a8nl58ik272qj2q0cpqiih5gcsds1na3bbkbn2z",
+         "modules": "139",
+-        "node": "22.20.0",
+-        "version": "38.4.0"
++        "node": "22.21.1",
++        "version": "38.6.0"
+     }
+ }
