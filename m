@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geph: 0.2.85 -> 0.2.86
-Date: Sat, 15 Nov 2025 05:47:10 +0000
-Message-ID: <461823.patch.6d23b5a80fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <461823@nixpkgs.nixlore.dev>
-References: <461823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitra: 4.12.0 -> 4.13.0
+Date: Sat, 15 Nov 2025 05:51:33 +0000
+Message-ID: <461778.c3536050734@nixpkgs.nixlore.dev>
+In-Reply-To: <461778@nixpkgs.nixlore.dev>
+References: <461778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461823/commits/6d23b5a80fc19b8606f22404811b60914a6d8a61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461778#issuecomment-3536050734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geph/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@haruki7049 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
-index 97fa7273f163..a9ed2d243775 100644
---- a/pkgs/by-name/ge/geph/package.nix
-+++ b/pkgs/by-name/ge/geph/package.nix
-@@ -24,16 +24,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "geph5";
--  version = "0.2.85";
-+  version = "0.2.86";
- 
-   src = fetchFromGitHub {
-     owner = "geph-official";
-     repo = "geph5";
-     rev = "geph5-client-v${finalAttrs.version}";
--    hash = "sha256-n9LeGXXL4HK4fy/lvOlyXhhu10JmxGILmhIYxhEJ1B8=";
-+    hash = "sha256-68b6czefoqLskdqhc9kDIoS8eDCKu56lqvX8Jz47C3k=";
-   };
- 
--  cargoHash = "sha256-XCaf2sa4898xZFJLcFBRe9HTk2NCGpefQF6bfvrlca4=";
-+  cargoHash = "sha256-CoYnP83Ci5Jp3Hunm2+xdXBu0mlhADf4jyfLSIXZ0jI=";
- 
-   postPatch = ''
-     substituteInPlace binaries/geph5-client/src/vpn/*.sh \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: haruki7049 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: haruki7049 is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
