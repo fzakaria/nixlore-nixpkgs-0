@@ -1,45 +1,37 @@
 From: "Nils Cremer" <nils.crmr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sv-lang: add clang-tools to nativeBuildInputs
-Date: Sat, 15 Nov 2025 17:57:50 +0000
-Message-ID: <461994.patch.ab8a6ebf62f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] veridian: mark as broken on Darwin
+Date: Sat, 15 Nov 2025 17:57:51 +0000
+Message-ID: <461994.patch.cb5ca4a6d1bd@nixpkgs.nixlore.dev>
 In-Reply-To: <461994@nixpkgs.nixlore.dev>
 References: <461994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461994/commits/ab8a6ebf62f89fd98d81664ee86e9f286142f4ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461994/commits/cb5ca4a6d1bd0e289afc106ce249bbe30f7531a8
 X-GitHub-Login: nilscrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sv/sv-lang/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/ve/veridian/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/sv/sv-lang/package.nix b/pkgs/by-name/sv/sv-lang/package.nix
-index 8ab3836fc923..1c6c57ab4994 100644
---- a/pkgs/by-name/sv/sv-lang/package.nix
-+++ b/pkgs/by-name/sv/sv-lang/package.nix
-@@ -7,6 +7,7 @@
-   cmake,
-   ninja,
-   fmt,
-+  llvmPackages,
-   mimalloc,
-   python3,
- }:
-@@ -38,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ve/veridian/package.nix b/pkgs/by-name/ve/veridian/package.nix
+index 85cdc66221fa..acb578e60ab2 100644
+--- a/pkgs/by-name/ve/veridian/package.nix
++++ b/pkgs/by-name/ve/veridian/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  stdenv,
  
-   nativeBuildInputs = [
-     cmake
-+    llvmPackages.clang-tools
-     python3
-     ninja
-   ];
-@@ -63,6 +65,5 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [ sharzy ];
-     mainProgram = "slang";
-     platforms = lib.platforms.all;
--    broken = stdenv.hostPlatform.isDarwin;
+   cmake,
+   makeWrapper,
+@@ -76,5 +77,6 @@ rustPlatform.buildRustPackage {
+     homepage = "https://github.com/vivekmalneedi/veridian";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.hakan-demirli ];
++    broken = stdenv.hostPlatform.isDarwin;
    };
- })
+ }
