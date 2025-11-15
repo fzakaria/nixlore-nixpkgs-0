@@ -1,57 +1,39 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.packagefinder: fix build
-Date: Sat, 15 Nov 2025 11:04:38 +0000
-Message-ID: <461882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.packagefinder: fix build
+Date: Sat, 15 Nov 2025 11:04:39 +0000
+Message-ID: <461882.patch.035e9f70070e@nixpkgs.nixlore.dev>
+In-Reply-To: <461882@nixpkgs.nixlore.dev>
+References: <461882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461882/commits/035e9f70070e5e3c34d60bea54cd7726e3bcbc27
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea what type is `pf`, but it's not a data.frame. Possibly a function? But we just have to ensure that it's a data.frame, and it's all fine, it seems.
-
-https://github.com/NixOS/nixpkgs/pull/457385
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I have no idea what type is `pf`, but it's not a data.frame. Possibly a
+function? But we just have to ensure that it's a data.frame, and it's
+all fine, it seems.
 ---
+ pkgs/development/r-modules/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461882
-base-commit: 22d68fee42c6b4e95e8071b34d9cefa7ff6d2c43
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index f0152970898e..dc41a1660d22 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -2273,6 +2273,13 @@ let
+       };
+     });
+ 
++    packagefinder = old.packagefinder.overrideAttrs (attrs: {
++      postPatch = ''
++        substituteInPlace "R/packagefinder.r" --replace-fail \
++          "if(!is.null(pf)) {" "if(is.data.frame(pf)) {"
++      '';
++    });
++
+     rawrr = old.rawrr.overrideAttrs (attrs: {
+       postPatch = ''
+         substituteInPlace "R/zzz.R" "R/dotNetAssembly.R" --replace-warn \
