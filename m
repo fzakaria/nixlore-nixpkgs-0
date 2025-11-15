@@ -1,55 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyspcwebgw: replace async-timeout with asyncio.timeout
-Date: Sat, 15 Nov 2025 07:05:16 +0000
-Message-ID: <461836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyspcwebgw: replace async-timeout with asyncio.timeout
+Date: Sat, 15 Nov 2025 07:05:17 +0000
+Message-ID: <461836.patch.553ed1e92954@nixpkgs.nixlore.dev>
+In-Reply-To: <461836@nixpkgs.nixlore.dev>
+References: <461836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461836/commits/553ed1e92954955e8e6d8ec67ffaf31d6ec5525d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pyspcwebgw/default.nix     | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461836
-base-commit: 5886cf391ddcf4e81ae09f98483ea5fd1d27518f
+diff --git a/pkgs/development/python-modules/pyspcwebgw/default.nix b/pkgs/development/python-modules/pyspcwebgw/default.nix
+index 952f33739f24..e10b743b637e 100644
+--- a/pkgs/development/python-modules/pyspcwebgw/default.nix
++++ b/pkgs/development/python-modules/pyspcwebgw/default.nix
+@@ -5,18 +5,16 @@
+   asynccmd,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   poetry-core,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyspcwebgw";
+   version = "0.7.0";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.9";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mbrrg";
+@@ -25,9 +23,18 @@ buildPythonPackage rec {
+     hash = "sha256-gdIrbr25GXaX26B1f7u0NKbqqnAC2tmMFZspzW6I4HI=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  patches = [
++    # https://github.com/pyspcwebgw/pyspcwebgw/pull/27
++    (fetchpatch {
++      name = "replace-async-timeout-with-asyncio.timeout.patch";
++      url = "https://github.com/pyspcwebgw/pyspcwebgw/commit/22cacc8db53cf2a244c30c0e62a0dad90fbcb00b.patch";
++      hash = "sha256-Og0imZts49jwjbz7Yp41UIzwU/lVjKVc/Tp4+vNz32U=";
++    })
++  ];
++
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     asynccmd
+     aiohttp
+   ];
+@@ -38,8 +45,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pytestFlags = [ "--asyncio-mode=auto" ];
+-
+   pythonImportsCheck = [ "pyspcwebgw" ];
+ 
+   meta = with lib; {
