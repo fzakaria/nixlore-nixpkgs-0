@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edopro: Fix build after fmt bump
-Date: Sat, 15 Nov 2025 00:23:34 +0000
-Message-ID: <461747.r3467288419@nixpkgs.nixlore.dev>
-In-Reply-To: <461747@nixpkgs.nixlore.dev>
-References: <461747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 308 -> 309
+Date: Sat, 15 Nov 2025 00:24:05 +0000
+Message-ID: <461713.r3467289283@nixpkgs.nixlore.dev>
+In-Reply-To: <461713@nixpkgs.nixlore.dev>
+References: <461713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461747#pullrequestreview-3467288419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461713#pullrequestreview-3467289283
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
