@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.13.5 -> 1.13.6
-Date: Sat, 15 Nov 2025 00:06:27 +0000
-Message-ID: <461735.merged.1763165187@nixpkgs.nixlore.dev>
-In-Reply-To: <461735@nixpkgs.nixlore.dev>
-References: <461735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: fix torify failing because torsocks not found in PATH
+Date: Sat, 15 Nov 2025 00:06:56 +0000
+Message-ID: <461669.r3467268369@nixpkgs.nixlore.dev>
+In-Reply-To: <461669@nixpkgs.nixlore.dev>
+References: <461669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461735
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461669#pullrequestreview-3467268369
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3446ba03ceb28af4bf20f632b1f31e439e4b628.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
