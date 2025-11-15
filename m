@@ -1,82 +1,51 @@
-From: "alexyao2015" <33379584+alexyao2015@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] bitwarden-desktop: Build desktop proxy
-Date: Sat, 15 Nov 2025 18:31:32 +0000
-Message-ID: <462001.patch.c3d9e174fe59@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] bitwarden-desktop: 2025.8.0 -> 2025.8.1
+Date: Sat, 15 Nov 2025 18:31:33 +0000
+Message-ID: <462001.patch.68d11ff8dda0@nixpkgs.nixlore.dev>
 In-Reply-To: <462001@nixpkgs.nixlore.dev>
 References: <462001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462001/commits/c3d9e174fe592f8e15924a4175a0e5ace332ea53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462001/commits/68d11ff8dda07b1ca817819691eeb1dd2b4e693f
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 875383a0e559c59182dbfbf0cc6c2784060b517c)
+Diff: https://github.com/bitwarden/clients/compare/desktop-v2025.8.0...desktop-v2025.8.1
+
+Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2025.8.1
+(cherry picked from commit 72be82be05ca64b49923bbc193a457f358b26353)
 ---
- pkgs/by-name/bi/bitwarden-desktop/package.nix       | 10 ++++++++++
- .../bitwarden-desktop/set-desktop-proxy-path.patch  | 13 +++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/bi/bitwarden-desktop/set-desktop-proxy-path.patch
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index 18e08c311d00..e0ee4c7801fc 100644
+index e0ee4c7801fc..c56bf98bcbb6 100644
 --- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -49,6 +49,8 @@ buildNpmPackage' rec {
+@@ -34,13 +34,13 @@ let
+ in
+ buildNpmPackage' rec {
+   pname = "bitwarden-desktop";
+-  version = "2025.8.0";
++  version = "2025.8.1";
  
-     # ensures `app.getPath("exe")` returns our wrapper, not ${electron}/bin/electron
-     ./set-exe-path.patch
-+    # ensure that the desktop proxy is correctly located in libexec
-+    ./set-desktop-proxy-path.patch
-     # on linux: don't flip fuses, don't create wrapper script, on darwin: don't try copying safari extensions, don't try re-signing app
-     ./skip-afterpack-and-aftersign.patch
-     # since out arch doesn't match upstream, we'll generate and use desktop_napi.node instead of desktop_napi.${platform}-${arch}.node
-@@ -60,6 +62,8 @@ buildNpmPackage' rec {
-     rm -r bitwarden_license
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "desktop-v${version}";
+-    hash = "sha256-hW5Lgb0iLdOzch98EOemc8Uk6gWJIFhaMZfgxn1N5vI=";
++    hash = "sha256-8meYZIJQFD2CAfB8DwFrcqkMx2lj2ZRZ7Vsaen+fXb4=";
+   };
  
-     substituteInPlace apps/desktop/src/main.ts --replace-fail '%%exePath%%' "$out/bin/bitwarden"
-+    substituteInPlace apps/desktop/src/main/native-messaging.main.ts \
-+      --replace-fail '%%desktopProxyPath%%' "$out/libexec/desktop_proxy"
+   patches = [
+@@ -87,7 +87,7 @@ buildNpmPackage' rec {
+     "--ignore-scripts"
+   ];
+   npmWorkspace = "apps/desktop";
+-  npmDepsHash = "sha256-wi7ZDgGKXrtueLob5OVNKCpnzC00UW9zo8KwuoyL1Bo=";
++  npmDepsHash = "sha256-LMUbwrJNW1f9PaxZIY/1QEextfHUizaTcEdPLRUFihM=";
  
-     # force canUpdate to false
-     # will open releases page instead of trying to update files
-@@ -133,6 +137,10 @@ buildNpmPackage' rec {
-     pushd apps/desktop/desktop_native/napi
-     npm run build
-     popd
-+
-+    pushd apps/desktop/desktop_native/proxy
-+    cargo build --bin desktop_proxy --release -j $NIX_BUILD_CORES --offline
-+    popd
-   '';
- 
-   postBuild = ''
-@@ -176,6 +184,8 @@ buildNpmPackage' rec {
- 
-   installPhase = ''
-     runHook preInstall
-+
-+    install -Dm755 -t $out/libexec apps/desktop/desktop_native/target/release/desktop_proxy
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     mkdir -p $out/Applications
-diff --git a/pkgs/by-name/bi/bitwarden-desktop/set-desktop-proxy-path.patch b/pkgs/by-name/bi/bitwarden-desktop/set-desktop-proxy-path.patch
-new file mode 100644
-index 000000000000..ecdbd3e83f5f
---- /dev/null
-+++ b/pkgs/by-name/bi/bitwarden-desktop/set-desktop-proxy-path.patch
-@@ -0,0 +1,13 @@
-+diff --git a/apps/desktop/src/main/native-messaging.main.ts b/apps/desktop/src/main/native-messaging.main.ts
-+index 30f3e03..6bbf96f 100644
-+--- a/apps/desktop/src/main/native-messaging.main.ts
-++++ b/apps/desktop/src/main/native-messaging.main.ts
-+@@ -500,7 +500,7 @@ export class NativeMessagingMain {
-+       }
-+     }
-+ 
-+-    return path.join(path.dirname(this.exePath), `desktop_proxy${ext}`);
-++    return "%%desktopProxyPath%%";
-+   }
-+ 
-+   private homedir() {
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit
