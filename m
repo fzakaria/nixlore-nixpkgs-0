@@ -1,57 +1,31 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine: fix missing runpath entries
-Date: Sat, 15 Nov 2025 21:35:14 +0000
-Message-ID: <462049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine: fix missing runpath entries
+Date: Sat, 15 Nov 2025 21:35:15 +0000
+Message-ID: <462049.patch.33ae8c3ce49e@nixpkgs.nixlore.dev>
+In-Reply-To: <462049@nixpkgs.nixlore.dev>
+References: <462049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462049/commits/33ae8c3ce49e5b5d8f767869b6aa829c298d7aa2
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wine on Linux recently broke due to accidentally removing `buildInputs` from the runpath of Wine binaries in 9d540d1b8c7764f09d57c76113d562f23d8f6845, which showed up in nixos-unstable after the staging merge at de21549a840be528ef4763dd7dca2006caf9c11f (#457894). This restores the runpath without re-adding the Darwin frameworks.
-
-Closes #461890.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/emulators/wine/base.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462049
-base-commit: 16c4e805e6edae516a1395d63aadcd2a9f7e4fdc
+diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+index 92a849b8cdac..034130c88b6c 100644
+--- a/pkgs/applications/emulators/wine/base.nix
++++ b/pkgs/applications/emulators/wine/base.nix
+@@ -209,7 +209,7 @@ stdenv.mkDerivation (
+     # LD_LIBRARY_PATH.
+     NIX_LDFLAGS = toString (
+       map (path: "-rpath " + path) (
+-        map (x: "${lib.getLib x}/lib") [ stdenv.cc.cc ]
++        map (x: "${lib.getLib x}/lib") ([ stdenv.cc.cc ] ++ finalAttrs.buildInputs)
+         # libpulsecommon.so is linked but not found otherwise
+         ++ lib.optionals supportFlags.pulseaudioSupport (
+           map (x: "${lib.getLib x}/lib/pulseaudio") (toBuildInputs pkgArches (pkgs: [ pkgs.libpulseaudio ]))
