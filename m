@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Frozenreflex" <Frozenreflex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-oncall-app: 1.16.5 -> 1.16.6
-Date: Fri, 14 Nov 2025 22:33:09 +0000
-Message-ID: <459955.merged.1763159589@nixpkgs.nixlore.dev>
-In-Reply-To: <459955@nixpkgs.nixlore.dev>
-References: <459955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
+Date: Sat, 15 Nov 2025 07:33:35 +0000
+Message-ID: <459868.rc2529674548@nixpkgs.nixlore.dev>
+In-Reply-To: <459868.patch.f26157ad48fc@nixpkgs.nixlore.dev>
+References: <459868@nixpkgs.nixlore.dev> <459868.patch.f26157ad48fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459955
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#discussion_r2529674548
+X-GitHub-Login: Frozenreflex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3995c9dac0e4ac078f9ce762b5d491c8cd43cf79.
+> diff --git a/pkgs/by-name/ba/baballonia/package.nix b/pkgs/by-name/ba/baballonia/package.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +  dotnetCorePackages,
+> +  fetchFromGitHub,
+> +  fetchurl,
+> +}:
+> +let
+> +  internal = fetchurl {
+> +    # This URL is weird but this is the primary source
+> +    url = "http://217.154.52.44:7771/builds/trainer/1.0.0.0.zip";
+
+We don't use this anymore.
