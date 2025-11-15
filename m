@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-manilaclient: 5.6.0 -> 5.7.0
-Date: Sat, 15 Nov 2025 09:41:11 +0000
-Message-ID: <461418.merged.1763199671@nixpkgs.nixlore.dev>
-In-Reply-To: <461418@nixpkgs.nixlore.dev>
-References: <461418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptomator: 1.17.1 -> 1.18.0
+Date: Sat, 15 Nov 2025 09:48:40 +0000
+Message-ID: <461344.c3536263427@nixpkgs.nixlore.dev>
+In-Reply-To: <461344@nixpkgs.nixlore.dev>
+References: <461344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461418
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461344#issuecomment-3536263427
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1795b83bda07dffa11435261c35e8d64a5561148.
+@NixOS/nixpkgs-merge-bot merge
