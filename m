@@ -1,17 +1,15 @@
-From: "DashieTM" <DashieTM@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3-back: fix build on current version
-Date: Sat, 15 Nov 2025 13:18:46 +0000
-Message-ID: <461889.r3468067440@nixpkgs.nixlore.dev>
-In-Reply-To: <461889@nixpkgs.nixlore.dev>
-References: <461889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.manim: don't override av
+Date: Sat, 15 Nov 2025 13:21:30 +0000
+Message-ID: <461602.merged.1763212890@nixpkgs.nixlore.dev>
+In-Reply-To: <461602@nixpkgs.nixlore.dev>
+References: <461602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461889#pullrequestreview-3468067440
-X-GitHub-Login: DashieTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461602
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DashieTM <DashieTM@users.noreply.github.com>
+Merged into master as 12c397c8f72a8bf6e6c5e7d673bd2c56bc9d09c9.
