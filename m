@@ -1,15 +1,17 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: 1.9.0 -> 1.11.1
-Date: Fri, 14 Nov 2025 22:30:21 +0000
-Message-ID: <453433.closed.1763159421@nixpkgs.nixlore.dev>
-In-Reply-To: <453433@nixpkgs.nixlore.dev>
-References: <453433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogun: fix darwin build
+Date: Sat, 15 Nov 2025 23:19:33 +0000
+Message-ID: <453328.r3468642932@nixpkgs.nixlore.dev>
+In-Reply-To: <453328@nixpkgs.nixlore.dev>
+References: <453328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453433
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453328#pullrequestreview-3468642932
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>
