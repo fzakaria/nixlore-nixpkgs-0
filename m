@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cooklang-chef: init at version 0.10.2
-Date: Sat, 15 Nov 2025 06:02:53 +0000
-Message-ID: <460760.r3467752586@nixpkgs.nixlore.dev>
-In-Reply-To: <460760@nixpkgs.nixlore.dev>
-References: <460760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkg: 0.6.1 -> 0.7.1
+Date: Sat, 15 Nov 2025 07:26:10 +0000
+Message-ID: <460949.merged.1763191570@nixpkgs.nixlore.dev>
+In-Reply-To: <460949@nixpkgs.nixlore.dev>
+References: <460949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460760#pullrequestreview-3467752586
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460949
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and I'm done here
-
-btw, for merging you need attention from folks with commit access, who i am not
+Merged into master as affd9125487db9584a6988b7717eb1fcea37dee3.
