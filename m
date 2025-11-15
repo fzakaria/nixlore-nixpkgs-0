@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libvgm: 0-unstable-2025-08-31 -> 0-unstable-2025-11-28
-Date: Sat, 15 Nov 2025 17:18:12 +0000
-Message-ID: <461981.patch.389fc33a7a29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vgmplay-libvgm: 0.51.1-unstable-2025-04-05 -> 0.51.1-unstable-2025-11-15
+Date: Sat, 15 Nov 2025 17:18:13 +0000
+Message-ID: <461981.patch.9a75336ac318@nixpkgs.nixlore.dev>
 In-Reply-To: <461981@nixpkgs.nixlore.dev>
 References: <461981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461981/commits/389fc33a7a297705be676fd60a75ff1008a6ac71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461981/commits/9a75336ac3181e4311e9c7cf8dc6e7c020273596
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libvgm/package.nix | 6 +++---
+ pkgs/by-name/vg/vgmplay-libvgm/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libvgm/package.nix b/pkgs/by-name/li/libvgm/package.nix
-index d500f0d9a8e5..9dccb28e2e3a 100644
---- a/pkgs/by-name/li/libvgm/package.nix
-+++ b/pkgs/by-name/li/libvgm/package.nix
-@@ -38,13 +38,13 @@ assert enableTools -> enableAudio && enableEmulation && enableLibplayer;
+diff --git a/pkgs/by-name/vg/vgmplay-libvgm/package.nix b/pkgs/by-name/vg/vgmplay-libvgm/package.nix
+index 9e46d9ebe389..76ffc613df76 100644
+--- a/pkgs/by-name/vg/vgmplay-libvgm/package.nix
++++ b/pkgs/by-name/vg/vgmplay-libvgm/package.nix
+@@ -12,13 +12,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libvgm";
--  version = "0-unstable-2025-08-31";
-+  version = "0-unstable-2025-11-28";
+ stdenv.mkDerivation {
+   pname = "vgmplay-libvgm";
+-  version = "0.51.1-unstable-2025-04-05";
++  version = "0.51.1-unstable-2025-11-15";
  
    src = fetchFromGitHub {
      owner = "ValleyBell";
-     repo = "libvgm";
--    rev = "e9f2b023e8918b56be0d2e634b3f5aab2a589ffe";
--    hash = "sha256-jnjIWB+1IndV7XljG4lUJ93zP9Emlxlx+EWH4xdtLGE=";
-+    rev = "1aed079c8c9c3f3f4bc52080690e513db3ebaf25";
-+    hash = "sha256-U7QvLKrgGaBLe7GkDsRYi9fXypxTEWx1l1X6QEx9vCQ=";
+     repo = "vgmplay-libvgm";
+-    rev = "7aa3f749468e15ea6dcb94edce51315c19ee448e";
+-    hash = "sha256-g+nG+OdZjeHaLADQts0PcKbs3dXoBvL9qLgds+ozyRw=";
++    rev = "5b2e6b7d978d2de060b4840929e64c5bb239bfe2";
++    hash = "sha256-wgi1PofdPG5JU4cYrTw7mIJKT8gxy6PTKBbiTd7wlpQ=";
    };
  
-   outputs = [
+   nativeBuildInputs = [
