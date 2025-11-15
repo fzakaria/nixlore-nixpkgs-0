@@ -1,28 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terminal-typeracer: 2.1.3 -> 2.1.5
-Date: Sat, 15 Nov 2025 05:03:25 +0000
-Message-ID: <434238.rc2529580630@nixpkgs.nixlore.dev>
-In-Reply-To: <434238.patch.4df2ede0b337@nixpkgs.nixlore.dev>
-References: <434238@nixpkgs.nixlore.dev> <434238.patch.4df2ede0b337@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2025 20:28:19 +0000
+Message-ID: <434238.c3536859524@nixpkgs.nixlore.dev>
+In-Reply-To: <434238@nixpkgs.nixlore.dev>
+References: <434238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434238#discussion_r2529580630
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434238#issuecomment-3536859524
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/terminal-typeracer/package.nix b/pkgs/by-name/te/terminal-typeracer/package.nix
-> @@ -35,14 +33,14 @@ rustPlatform.buildRustPackage rec {
->    ];
->  
->    OPENSSL_NO_VENDOR = 1;
-> -  LIBGIT2_NO_VENDOR = 1;
-> +  LIBGIT2_NO_VENDOR = 0;
+## `nixpkgs-review` result
 
-```suggestion
-  env = {
-    OPENSSL_NO_VENDOR = 1;
-    LIBGIT2_NO_VENDOR = 0;
-  };
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434238`
+Commit: `4df2ede0b337c8c523d218eb3ab5a4267f9edd39`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- terminal-typeracer
