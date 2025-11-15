@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.morse-driver: init at 1.16.4
-Date: Fri, 14 Nov 2025 13:07:20 +0000
-Message-ID: <458358.c3532646183@nixpkgs.nixlore.dev>
-In-Reply-To: <458358@nixpkgs.nixlore.dev>
-References: <458358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gearlever: 3.4.5 -> 3.4.7
+Date: Sat, 15 Nov 2025 01:49:48 +0000
+Message-ID: <458400.merged.1763171388@nixpkgs.nixlore.dev>
+In-Reply-To: <458400@nixpkgs.nixlore.dev>
+References: <458400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458358#issuecomment-3532646183
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458400
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, the package looks fine, but the patch is quite big, and the fact that they haven't managed to update to support Linux 6.12 a year after it was released does not fill me with confidence for the future maintainability of this package, so I'll wait for a second opinion on whether this is something we feel we can maintain in Nixpkgs.
+Merged into master as f0eabe38d456c3ac62bc13f201d70de15ec05d52.
