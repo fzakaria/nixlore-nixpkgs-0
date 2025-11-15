@@ -1,37 +1,15 @@
-From: "Nils Cremer" <nils.crmr@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] veridian: mark as broken on Darwin
-Date: Sat, 15 Nov 2025 17:57:51 +0000
-Message-ID: <461994.patch.cb5ca4a6d1bd@nixpkgs.nixlore.dev>
-In-Reply-To: <461994@nixpkgs.nixlore.dev>
-References: <461994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli: 1.4.2 -> 1.4.3
+Date: Sat, 15 Nov 2025 17:59:50 +0000
+Message-ID: <461811.merged.1763229590@nixpkgs.nixlore.dev>
+In-Reply-To: <461811@nixpkgs.nixlore.dev>
+References: <461811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461994/commits/cb5ca4a6d1bd0e289afc106ce249bbe30f7531a8
-X-GitHub-Login: nilscrm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461811
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/veridian/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ve/veridian/package.nix b/pkgs/by-name/ve/veridian/package.nix
-index 85cdc66221fa..acb578e60ab2 100644
---- a/pkgs/by-name/ve/veridian/package.nix
-+++ b/pkgs/by-name/ve/veridian/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  stdenv,
- 
-   cmake,
-   makeWrapper,
-@@ -76,5 +77,6 @@ rustPlatform.buildRustPackage {
-     homepage = "https://github.com/vivekmalneedi/veridian";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.hakan-demirli ];
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+Merged into master as 69ec38ccdea07b2a007bd8cd4e84ac2cc46ca44b.
