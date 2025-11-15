@@ -1,17 +1,64 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp: 3.0.4 -> 3.0.6
-Date: Sat, 15 Nov 2025 17:58:18 +0000
-Message-ID: <459702.c3536725458@nixpkgs.nixlore.dev>
-In-Reply-To: <459702@nixpkgs.nixlore.dev>
-References: <459702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 11.5.1 -> 11.6.0
+Date: Sat, 15 Nov 2025 18:16:35 +0000
+Message-ID: <459647.c3536742725@nixpkgs.nixlore.dev>
+In-Reply-To: <459647@nixpkgs.nixlore.dev>
+References: <459647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459702#issuecomment-3536725458
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459647#issuecomment-3536742725
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was looking at this comment in the upstream issue https://gitlab.gnome.org/GNOME/gimp/-/issues/15257#note_2598400
+## `nixpkgs-review` result
 
-Is it just me or is there no mention of `bevel.c` in the `meson.build` of our sources?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459647`
+Commit: `eb8b38d707dba02e2feb4894d669eebc17f0cca8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 38 packages built:
+
+- eclib
+- flint
+- framac
+- giac
+- giac-with-xcas
+- giac.doc
+- haskellPackages.symengine-hs
+- haskellPackages.symengine-hs.doc
+- jasmin-compiler
+- jasmin-compiler.bin
+- jasmin-compiler.lib
+- latte-integrale
+- mopsa (mopsa.bin)
+- msolve
+- normaliz
+- normaliz.dev
+- normaliz.lib
+- ntl
+- polymake
+- pplite
+- python312Packages.firedrake
+- python312Packages.firedrake-fiat
+- python312Packages.firedrake-fiat.dist
+- python312Packages.firedrake.dist
+- python312Packages.symengine
+- python312Packages.symengine.dist
+- python313Packages.firedrake
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-fiat.dist
+- python313Packages.firedrake.dist
+- python313Packages.symengine
+- python313Packages.symengine.dist
+- s7
+- sage
+- sageWithDoc
+- singular
+- symengine
+- symengine.dev
