@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-docutils: 0.22.2.20251006 -> 0.22.3.20251115
-Date: Sat, 15 Nov 2025 22:27:19 +0000
-Message-ID: <462007.r3468515312@nixpkgs.nixlore.dev>
-In-Reply-To: <462007@nixpkgs.nixlore.dev>
-References: <462007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer-bin: fix opengl renderer on nvidia + wayland
+Date: Sat, 15 Nov 2025 22:31:31 +0000
+Message-ID: <462052.c3536989677@nixpkgs.nixlore.dev>
+In-Reply-To: <462052@nixpkgs.nixlore.dev>
+References: <462052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462007#pullrequestreview-3468515312
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462052#issuecomment-3536989677
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+thanks! though i have no proper hardware to test this
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+do you think it’d be better to guard ro-bind-try under a flag similar to nativeWayland?
