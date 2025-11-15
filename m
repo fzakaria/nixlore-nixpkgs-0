@@ -1,51 +1,79 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] font-misc-meltho: refactor, move to pkgs/by-name and rename from xorg.fontmiscmeltho
-Date: Sat, 15 Nov 2025 23:42:48 +0000
-Message-ID: <462085.patch.b84617f14e67@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] font-misc-misc: refactor, move to pkgs/by-name and rename from xorg.fontmiscmisc
+Date: Sat, 15 Nov 2025 23:42:49 +0000
+Message-ID: <462085.patch.f8a26c443a08@nixpkgs.nixlore.dev>
 In-Reply-To: <462085@nixpkgs.nixlore.dev>
 References: <462085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462085/commits/b84617f14e674406bdd0c147d45c77ebea8d1748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462085/commits/f8a26c443a08644b37d0775bd637bc0901959190
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the output doesn't change
+relevant changes:
+- remove the explicit copying of the alias file from font-alias
+  - potenially fix the nixos xorg module(maybe it didn't even break)
 ---
- pkgs/by-name/fo/font-misc-meltho/package.nix  | 42 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 40 +-----------------
+ nixos/modules/services/x11/xserver.nix        |  3 +-
+ pkgs/by-name/fo/font-misc-misc/package.nix    | 51 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 43 +---------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  8 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 4 files changed, 46 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/fo/font-misc-meltho/package.nix
+ 6 files changed, 57 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/by-name/fo/font-misc-misc/package.nix
 
-diff --git a/pkgs/by-name/fo/font-misc-meltho/package.nix b/pkgs/by-name/fo/font-misc-meltho/package.nix
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index fdc2164f0f9d..517305daab25 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -1021,7 +1021,8 @@ in
+ 
+     fonts.packages = [
+       (if cfg.upscaleDefaultCursor then fontcursormisc_hidpi else pkgs.xorg.fontcursormisc)
+-      pkgs.xorg.fontmiscmisc
++      pkgs.font-misc-misc
++      pkgs.font-alias
+     ];
+ 
+   };
+diff --git a/pkgs/by-name/fo/font-misc-misc/package.nix b/pkgs/by-name/fo/font-misc-misc/package.nix
 new file mode 100644
-index 000000000000..184dc791b055
+index 000000000000..2cc4f9c92c49
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-misc-meltho/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/fo/font-misc-misc/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
++  pkg-config,
++  font-util,
++  bdftopcf,
 +  mkfontscale,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "font-misc-meltho";
-+  version = "1.0.4";
++  pname = "font-misc-misc";
++  version = "1.1.3";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/font/font-misc-meltho-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Y75ewXB4iY8mPCQJami0OuWwa4iFLkJUmvoD0STWUhk=";
++    url = "mirror://xorg/individual/font/font-misc-misc-${finalAttrs.version}.tar.xz";
++    hash = "sha256-eavjYfWLshren1ZYmOSGMAzhzGIdUoW+wm4Utqhhj+0=";
 +  };
 +
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [ mkfontscale ];
++  nativeBuildInputs = [
++    pkg-config
++    bdftopcf
++    font-util
++    mkfontscale
++  ];
++
++  buildInputs = [ font-util ];
 +
 +  configureFlags = [ "--with-fontrootdir=$(out)/lib/X11/fonts" ];
 +
@@ -61,55 +89,55 @@ index 000000000000..184dc791b055
 +  };
 +
 +  meta = {
-+    description = "Collection of otf fonts designed for the display of syriac text";
-+    homepage = "https://gitlab.freedesktop.org/xorg/font/misc-meltho";
-+    # modified Bigelow & Holmes Font License
-+    license = lib.licenses.unfreeRedistributable;
++    description = "Misc pcf fonts in different sizes";
++    homepage = "https://gitlab.freedesktop.org/xorg/font/misc-misc";
++    license = lib.licenses.publicDomain;
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 8d5d3d0e2688..1396f117e6c6 100644
+index 1396f117e6c6..46a49e3f7d54 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -30,6 +30,7 @@
-   font-micro-misc,
+@@ -31,6 +31,7 @@
    font-misc-cyrillic,
    font-misc-ethiopic,
-+  font-misc-meltho,
+   font-misc-meltho,
++  font-misc-misc,
    font-mutt-misc,
    font-schumacher-misc,
    font-screen-cyrillic,
-@@ -239,6 +240,7 @@ self: with self; {
-   fontmicromisc = font-micro-misc;
+@@ -241,6 +242,7 @@ self: with self; {
    fontmisccyrillic = font-misc-cyrillic;
    fontmiscethiopic = font-misc-ethiopic;
-+  fontmiscmeltho = font-misc-meltho;
+   fontmiscmeltho = font-misc-meltho;
++  fontmiscmisc = font-misc-misc;
    fontmuttmisc = font-mutt-misc;
    fontschumachermisc = font-schumacher-misc;
    fontscreencyrillic = font-screen-cyrillic;
-@@ -394,44 +396,6 @@ self: with self; {
+@@ -396,47 +398,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  fontmiscmeltho = callPackage (
+-  fontmiscmisc = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      fontutil,
+-      bdftopcf,
 -      mkfontscale,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "font-misc-meltho";
--      version = "1.0.4";
+-      pname = "font-misc-misc";
+-      version = "1.1.3";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/font/font-misc-meltho-1.0.4.tar.xz";
--        sha256 = "06ajsqjd20zsk9a44bl5i1mv1r9snil6l2947hk8z2bqf30mxgk3";
+-        url = "mirror://xorg/individual/font/font-misc-misc-1.1.3.tar.xz";
+-        sha256 = "1vcgc6lbc53fqaz8alhxcb6f231hhvj9hn2nkzg1mclbymhy7avr";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -118,6 +146,8 @@ index 8d5d3d0e2688..1396f117e6c6 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [
 -        pkg-config
+-        bdftopcf
+-        fontutil
 -        mkfontscale
 -      ];
 -      buildInputs = [ fontutil ];
@@ -132,37 +162,55 @@ index 8d5d3d0e2688..1396f117e6c6 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   fontmiscmisc = callPackage (
+   fonttosfnt = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index e83973e25d3d..9c2f977b5451 100755
+index 9c2f977b5451..5e7eb1243b5b 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -361,6 +361,7 @@ print OUT <<EOF;
-   font-micro-misc,
+@@ -362,6 +362,7 @@ print OUT <<EOF;
    font-misc-cyrillic,
    font-misc-ethiopic,
-+  font-misc-meltho,
+   font-misc-meltho,
++  font-misc-misc,
    font-mutt-misc,
    font-schumacher-misc,
    font-screen-cyrillic,
-@@ -570,6 +571,7 @@ self: with self; {
-   fontmicromisc = font-micro-misc;
+@@ -572,6 +573,7 @@ self: with self; {
    fontmisccyrillic = font-misc-cyrillic;
    fontmiscethiopic = font-misc-ethiopic;
-+  fontmiscmeltho = font-misc-meltho;
+   fontmiscmeltho = font-misc-meltho;
++  fontmiscmisc = font-misc-misc;
    fontmuttmisc = font-mutt-misc;
    fontschumachermisc = font-schumacher-misc;
    fontscreencyrillic = font-screen-cyrillic;
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 3f68a6482147..b408c9156370 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -122,14 +122,6 @@ self: super:
+     };
+   });
+ 
+-  fontmiscmisc = super.fontmiscmisc.overrideAttrs (attrs: {
+-    postInstall = ''
+-      ALIASFILE=${xorg.fontalias}/share/fonts/X11/misc/fonts.alias
+-      test -f $ALIASFILE
+-      cp $ALIASFILE $out/lib/X11/fonts/misc/fonts.alias
+-    '';
+-  });
+-
+   fonttosfnt = super.fonttosfnt.overrideAttrs (attrs: {
+     meta = attrs.meta // {
+       license = lib.licenses.mit;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 63a3137f5a0b..4e6059b5ca5f 100644
+index 4e6059b5ca5f..452663e103e4 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -68,7 +68,6 @@ mirror://xorg/individual/driver/xf86-video-vesa-2.6.0.tar.xz
+@@ -68,6 +68,5 @@ mirror://xorg/individual/driver/xf86-video-vesa-2.6.0.tar.xz
  mirror://xorg/individual/driver/xf86-video-vmware-13.4.0.tar.xz
  mirror://xorg/individual/driver/xf86-video-voodoo-1.2.6.tar.xz
  mirror://xorg/individual/driver/xf86-video-wsfb-0.4.0.tar.bz2
--mirror://xorg/individual/font/font-misc-meltho-1.0.4.tar.xz
- mirror://xorg/individual/font/font-misc-misc-1.1.3.tar.xz
+-mirror://xorg/individual/font/font-misc-misc-1.1.3.tar.xz
  mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
  mirror://xorg/individual/xserver/xorg-server-21.1.20.tar.xz
