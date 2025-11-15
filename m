@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] botan3: optionally expose botan-test and test vectors
-Date: Sat, 15 Nov 2025 13:22:41 +0000
-Message-ID: <460893.rc2529885378@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2025 13:23:57 +0000
+Message-ID: <460893.rc2529885954@nixpkgs.nixlore.dev>
 In-Reply-To: <460893.rc2529882655@nixpkgs.nixlore.dev>
 References: <460893@nixpkgs.nixlore.dev> <460893.rc2529882655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460893#discussion_r2529885378
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460893#discussion_r2529885954
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # test vectors there. Useful to perform initial botan self-tests before using it
 > +  exposeSelftests ? true,
 
-It looks like 40MiB extra for a 20MiB-normally package, maybe better to keep it off by default?
+41MB currently. Disable by default than?
