@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aadcg" <aadcg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: 0-unstable-2025-11-08 -> 0-unstable-2025-11-19
-Date: Sat, 15 Nov 2025 09:06:11 +0000
-Message-ID: <461855.patch.5d4679a243c0@nixpkgs.nixlore.dev>
-In-Reply-To: <461855@nixpkgs.nixlore.dev>
-References: <461855@nixpkgs.nixlore.dev>
+Subject: SBCL: Please retain the version
+Date: Sat, 15 Nov 2025 09:09:38 +0000
+Message-ID: <461856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461855/commits/5d4679a243c09d5c46cebf4754ca7c561edb72bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461856
+X-GitHub-Login: aadcg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/ppsspp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/emulators/libretro/cores/ppsspp.nix b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-index e6799c37037d..f30f457c4d9c 100644
---- a/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-@@ -13,13 +13,13 @@
- }:
- mkLibretroCore {
-   core = "ppsspp";
--  version = "0-unstable-2025-11-08";
-+  version = "0-unstable-2025-11-19";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
--    rev = "5646e471699de213b0fd30eecc50628322b0a8e2";
--    hash = "sha256-TZqqABGy2smTsIScDKb4hMAyghyN8jW6RMba1o6/nNU=";
-+    rev = "c1581e6c3873331b93868bccd2f53f34a2316f89";
-+    hash = "sha256-9w2CtCQIaCBf2hwbQaMWjin0HT7ioc7vwBVMqbLJhqw=";
-     fetchSubmodules = true;
-   };
- 
+- Stable (25.05)
+
+### Describe the bug
+
+The SBCL package recipe overrides with the version number which impacts the return value of `lisp-implementation-version`. Is there a good reason for Nix to behave in this rather unorthodox manner?
+
+https://github.com/NixOS/nixpkgs/blob/50f126198cc4c667a968d5fcd53108b6422fd110/pkgs/development/compilers/sbcl/default.nix#L221
+
+### Steps to reproduce
+
+Run `sbcl --noinform --eval '(format t "~a~%" (lisp-implementation-version))' --quit` and notice that it returns `2.5.4-nixos`. 
+
+### Expected behaviour
+
+`sbcl --noinform --eval '(format t "~a~%" (lisp-implementation-version))' --quit` must return `2.5.4`. 
+
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461856
