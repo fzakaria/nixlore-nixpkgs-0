@@ -1,42 +1,45 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-browser: 15.0 -> 15.0.1
-Date: Sat, 15 Nov 2025 06:12:08 +0000
-Message-ID: <461828.patch.36c8e4390e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <461828@nixpkgs.nixlore.dev>
-References: <461828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] icemon: 3.3 -> 3.3-unstable-2025-05-15, fix build, migrate to pkgs/by-name
+Date: Sat, 15 Nov 2025 06:12:27 +0000
+Message-ID: <461826.c3536079291@nixpkgs.nixlore.dev>
+In-Reply-To: <461826@nixpkgs.nixlore.dev>
+References: <461826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461828/commits/36c8e4390e5f4897a60e02fd141bc43628822f63
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461826#issuecomment-3536079291
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/15.0.1
-(cherry picked from commit d33e57703f350f4f1315ace48376ac1f1af0ceee)
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index 1496b01ddbe4..a31aa9b5fb18 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "15.0";
-+  version = "15.0.1";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-BD5pnPeE3PZHJKNoJE46Gm6i+ksc7wdl9Eq7pWqB84g=";
-+      hash = "sha256-xnSi+0i5yG/sporHj+kIm39bE5KSpoBooFCpTcPfXiA=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 461826`
+Commit: [`48a0f1d1ba2c7e67521d0fd12ec655a08a0f1ce5`](https://github.com/NixOS/nixpkgs/commit/48a0f1d1ba2c7e67521d0fd12ec655a08a0f1ce5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48a0f1d1ba2c7e67521d0fd12ec655a08a0f1ce5..pull/461826/head))
+Merge: [`0799920b16b07419579fa1e048b274c0683564ec`](https://github.com/NixOS/nixpkgs/commit/0799920b16b07419579fa1e048b274c0683564ec)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/19385459278
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- icemon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- icemon
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
