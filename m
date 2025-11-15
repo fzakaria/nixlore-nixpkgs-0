@@ -1,15 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "karsontsang23" <karsontsang23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluetui: 0.7.2 -> 0.8.0
-Date: Sat, 15 Nov 2025 18:44:01 +0000
-Message-ID: <461992.c3536767639@nixpkgs.nixlore.dev>
-In-Reply-To: <461992@nixpkgs.nixlore.dev>
-References: <461992@nixpkgs.nixlore.dev>
+Subject: Package Request
+Date: Sat, 15 Nov 2025 18:44:13 +0000
+Message-ID: <462006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461992#issuecomment-3536767639
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462006
+X-GitHub-Login: karsontsang23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:disappointed:
+### Issues for new package requests are not accepted. Please open a Pull Request instead.
+
+- [x] I didn't read any of that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/462006
