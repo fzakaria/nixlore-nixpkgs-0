@@ -1,35 +1,27 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: fix tailscale up when using extraSetFlags
-Date: Sat, 15 Nov 2025 00:59:44 +0000
-Message-ID: <461429.c3535235260@nixpkgs.nixlore.dev>
-In-Reply-To: <461429@nixpkgs.nixlore.dev>
-References: <461429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidraw: 1.4.1 -> 1.4.4
+Date: Sat, 15 Nov 2025 00:59:45 +0000
+Message-ID: <461315.c3535235273@nixpkgs.nixlore.dev>
+In-Reply-To: <461315@nixpkgs.nixlore.dev>
+References: <461315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461429#issuecomment-3535235260
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461315#issuecomment-3535235273
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What might work is something like:
+## `nixpkgs-review` result
 
-```diff
-               case "$state" in
-                 NeedsLogin)
-                   echo "Server needs authentication, sending auth key"
--                  tailscale up --auth-key "$(cat ${cfg.authKeyFile})${params}" ${escapeShellArgs cfg.extraUpFlags}
-+                  tailscale up --auth-key "$(cat ${cfg.authKeyFile})${params}"
-                   ;;
-                 Running)
-+                  tailscale up --reset ${escapeShellArgs cfg.extraUpFlags}
-                   echo "Tailscale is running"
-                   systemd-notify --ready
-                   exit 0
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I don't like that the `Running` case is modifying the state and may fail before telling systemd that it's ready.
+Command: `nixpkgs-review pr 461315`
+Commit: `f739173c25a0134f3396dc57f0a997098cdecb92`
 
-But the idea is to pass `--reset`, which would allow changing the flags in an idempotent way.
+---
+### `aarch64-darwin`
 
-Anyway, this would require a lot of testing, on a different PR.
+  :white_check_mark: 1 package built:
+
+- rapidraw
