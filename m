@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.39.0 -> 1.39.2
-Date: Sat, 15 Nov 2025 21:37:55 +0000
-Message-ID: <461435.merged.1763242675@nixpkgs.nixlore.dev>
-In-Reply-To: <461435@nixpkgs.nixlore.dev>
-References: <461435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.recipe-scrapers: 15.9.0 -> 15.10.0
+Date: Sat, 15 Nov 2025 21:41:00 +0000
+Message-ID: <461318.merged.1763242860@nixpkgs.nixlore.dev>
+In-Reply-To: <461318@nixpkgs.nixlore.dev>
+References: <461318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461435
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461318
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06b4e7b72687c0c83737db79f211abde2dfe82ca.
+Merged into master as 131eeb3468749756506cf58f93d355b26e855f9c.
