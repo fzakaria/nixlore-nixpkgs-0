@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jeremystucki" <jeremystucki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geocachingapi: replace async-timeout with asyncio.timeout
-Date: Sat, 15 Nov 2025 10:34:38 +0000
-Message-ID: <461129.merged.1763202878@nixpkgs.nixlore.dev>
-In-Reply-To: <461129@nixpkgs.nixlore.dev>
-References: <461129@nixpkgs.nixlore.dev>
+Subject: Re: rpi-imager: error: builder for '/nix/store/...-rpi-imager-1.9.4.drv' failed with exit code 1
+Date: Sat, 15 Nov 2025 10:43:16 +0000
+Message-ID: <461249.c3536322613@nixpkgs.nixlore.dev>
+In-Reply-To: <461249@nixpkgs.nixlore.dev>
+References: <461249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461129
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461249#issuecomment-3536322613
+X-GitHub-Login: jeremystucki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a51daf6372a7ada228ae31315235213c592ab43.
+I think this might has been solved by https://github.com/NixOS/nixpkgs/pull/460416 as I cannot reproduce it on master.
