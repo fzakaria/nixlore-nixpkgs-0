@@ -1,92 +1,59 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "raphiz" <raphiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.33.0 -> 0.37.1
-Date: Sat, 15 Nov 2025 13:13:47 +0000
-Message-ID: <461845.r3468063827@nixpkgs.nixlore.dev>
-In-Reply-To: <461845@nixpkgs.nixlore.dev>
-References: <461845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjfx: pin to ffmpeg 7 to fix build
+Date: Sat, 15 Nov 2025 13:14:13 +0000
+Message-ID: <461918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461845#pullrequestreview-3468063827
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461918
+X-GitHub-Login: raphiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes:
+- https://hydra.nixos.org/build/312819705
+- https://hydra.nixos.org/build/313195102
 
-The changelog shows that some breaking changes were introduced, at least in the library.
-As for the CLI crate, it appears that the only change is the report format. I don't consider this a notable breaking change.
-However, to be cautious, I will wait to use the merge-bot until the merge restriction for the 25.11 release is unlocked.
-Since I am unable to set this PR to the draft state, I will only add the `2.status: wait for branch‐off` label.
-```bash
-schema_path="$(mktemp -u)"
+#ZurichZHF
 
-cat<<EOF >"$schema_path"
-{
-  "type": "object",
-    "properties": {
-      "foo": { "type": "string" }
-    },
-  "unevaluatedProperties": false
-}
-EOF
+## Things done
 
-instance_path="$(mktemp -u)"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-cat<<EOF >"$instance_path"
-{
-  "foo": 123,
-  "bar": "unexpected"
-}
-EOF
-```
-```console
-> nix run nixpkgs/c5ae371f1a6a7fd27823bc500d9390b38c05fa55#jsonschema-cli -- --version
-Version: 0.33.0
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> nix run nixpkgs/c5ae371f1a6a7fd27823bc500d9390b38c05fa55#jsonschema-cli -- --instance "$instance_path" "$schema_path"
-/tmp/tmp.MbiAn9Z9J8 - INVALID. Errors:
-1. 123 is not of type "string"
-2. Unevaluated properties are not allowed ('bar', 'foo' were unexpected)
-
-> /nix/store/l0c5p8agmpkz6jg54mfna6n47iydrvq5-jsonschema-cli-0.34.0/bin/jsonschema-cli --instance "$instance_path" "$schema_path"
-/tmp/tmp.MbiAn9Z9J8 - INVALID. Errors:
-1. 123 is not of type "string"
-2. Unevaluated properties are not allowed ('bar' was unexpected)
-```
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 461845`
-Commit: `a2e0970b4d87fa0dc26f6acffb77a20bcd12a2d1`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- jsonschema-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/461918
+base-commit: 2d3442c394a496b267b0b9027cbec3f85cb9f2a0
