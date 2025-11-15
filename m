@@ -1,60 +1,34 @@
-From: "aware70" <aware70@users.noreply.github.com>
+From: "aware70" <7832566+aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grive2: fix build with cmake 4
-Date: Sat, 15 Nov 2025 17:17:24 +0000
-Message-ID: <461980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grive2: fix build with cmake 4
+Date: Sat, 15 Nov 2025 17:17:25 +0000
+Message-ID: <461980.patch.a7487b5aed7f@nixpkgs.nixlore.dev>
+In-Reply-To: <461980@nixpkgs.nixlore.dev>
+References: <461980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461980/commits/a7487b5aed7f82af937a553cd48488d44d3446c6
 X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix grive2 build due to CMake 4: #445447
-
-Patches `cmake_minimum_required` to `VERSION 3.10` as suggested above.
-
-ZHF: #457852
-Current failure logs: https://hydra.nixos.org/build/313152887
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/grive2/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461980
-base-commit: ffa908d7111194d42465cea8f14b7c2cc7c23444
+diff --git a/pkgs/by-name/gr/grive2/package.nix b/pkgs/by-name/gr/grive2/package.nix
+index c5e2b90c4390..49bc32435d9b 100644
+--- a/pkgs/by-name/gr/grive2/package.nix
++++ b/pkgs/by-name/gr/grive2/package.nix
+@@ -34,6 +34,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'cmake_minimum_required(VERSION 2.8)' 'cmake_minimum_required(VERSION 3.10)'
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
