@@ -1,87 +1,93 @@
-From: "durable-vest" <durable-vest@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: manim
-Date: Sat, 15 Nov 2025 23:18:20 +0000
-Message-ID: <462075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawy: init at 1.0.0-alpha-unstable-2025-11-16
+Date: Sat, 15 Nov 2025 23:19:30 +0000
+Message-ID: <462071.c3537063596@nixpkgs.nixlore.dev>
+In-Reply-To: <462071@nixpkgs.nixlore.dev>
+References: <462071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462075
-X-GitHub-Login: durable-vest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462071#issuecomment-3537063596
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 462071`
+Commit: [`04c44b80901858968cc93042a51ea9e3ada34b1f`](https://github.com/NixOS/nixpkgs/commit/04c44b80901858968cc93042a51ea9e3ada34b1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04c44b80901858968cc93042a51ea9e3ada34b1f..pull/462071/head))
+Merge: [`fe05ce1006f032cc83c2cc251afc1629fe5deb9c`](https://github.com/NixOS/nixpkgs/commit/fe05ce1006f032cc83c2cc251afc1629fe5deb9c)
 
-Run `nix-shell -p manim`
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/19396882421
 
-### Can Hydra reproduce this build failure?
+Download packages from cache:
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/313186730
-
-### Relevant log output
-
-```console
-src/av/format.c: In function ‘__pyx_pf_2av_6format_15ContainerFormat___cinit__’:
-src/av/format.c:3129:24: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
- 3129 |     __pyx_v_self->iptr = av_find_input_format(__pyx_t_4);
-      |                        ^
-src/av/format.c:3166:24: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
- 3166 |     __pyx_v_self->optr = av_guess_format(__pyx_t_5, NULL, NULL);
-      |                        ^
-src/av/format.c: In function ‘__pyx_pymod_exec_format’:
-src/av/format.c:5663:49: error: ‘AVFMT_ALLOW_FLUSH’ undeclared (first use in this function)
- 5663 |   __pyx_t_4 = __Pyx_PyLong_From___pyx_anon_enum(AVFMT_ALLOW_FLUSH); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 37, __pyx_L1_error)
-      |                                                 ^~~~~~~~~~~~~~~~~
-src/av/format.c:5663:49: note: each undeclared identifier is reported only once for each function it appears in
-error: command '/nix/store/ag7fc58qzff4j1sgd7v98irhcr6vcg8v-gcc-wrapper-14.3.0/bin/gcc' failed with exit code 1
-
-ERROR Backend subprocess exited when trying to invoke build_wheel
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-462071-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/j8na6cbjqxcc6hbrfv5j82b0rw9n7brk-drawy-1.0.0
 ```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-462071-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/cq23zk4gvzi5gzskvml5x55b6r9yfrwf-drawy-1.0.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-462071-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/xsd6lkmbvkyhv5af3xn0cbpyzqm905z2-drawy-1.0.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-462071-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/r8gh0vcckq5ic28kzz3xqqab8x2irfbs-drawy-1.0.0
+```
+---
+### `x86_64-linux`
 
-### Additional context
+  :white_check_mark: 1 package built:
 
-Build failure is in `python3.13-av-13.1.0`, which is an override of nixpkgs' `python3.13-av` with an earlier version. https://github.com/NixOS/nixpkgs/blob/1d4c88323ac36805d09657d13a5273aea1b34f0c/pkgs/development/python-modules/manim/default.nix#L186-L195
-
-Thank you for your hard work.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.57, NixOS, 25.11 (Xantusia), 25.11.20251112.c5ae371`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - nixpkgs: `/nix/store/c9asdiqw1rf5qwdjz26f57hp68ppb8fc-source`
-
-### Notify maintainers
-
-@osbm 
+- drawy
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- drawy
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/462075
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- drawy
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- drawy
