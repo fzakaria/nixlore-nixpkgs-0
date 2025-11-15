@@ -1,71 +1,69 @@
-From: "ash" <x-hv2j5m@keysmash.solutions>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lixPackageSets: add comma, nix-prefetch-github, nixos-option
-Date: Sat, 15 Nov 2025 19:47:11 +0000
-Message-ID: <462022.patch.be31c4c82b4a@nixpkgs.nixlore.dev>
-In-Reply-To: <462022@nixpkgs.nixlore.dev>
-References: <462022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osquery: 5.19.0 -> 5.20.0
+Date: Sat, 15 Nov 2025 19:47:24 +0000
+Message-ID: <462023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462022/commits/be31c4c82b4afa9380e8b83e1463cc4b9a0d29bf
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462023
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/lix/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+https://github.com/osquery/osquery/releases/tag/5.20.0
 
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index dc16f7ab3cd4..501bf971736b 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -22,12 +22,15 @@
-   nix-direnv,
-   nix-du,
-   nix-fast-build,
-+  nix-prefetch-github,
-   haskell,
-   nix-serve-ng,
-   nixos-rebuild-ng,
-   colmena,
-+  comma,
-   nix-update,
-   nix-init,
-+  nixos-option,
-   nurl,
- 
-   storeDir ? "/nix/store",
-@@ -141,6 +144,10 @@ let
-             inherit (self) nix-eval-jobs;
-           };
- 
-+          nix-prefetch-github = nix-prefetch-github.override {
-+            nix = self.lix;
-+          };
-+
-           nix-serve-ng = lib.pipe (nix-serve-ng.override { nix = self.lix; }) [
-             (haskell.lib.compose.enableCabalFlag "lix")
-             (haskell.lib.compose.overrideCabal (drv: {
-@@ -158,6 +165,10 @@ let
-             inherit (self) nix-eval-jobs;
-           };
- 
-+          comma = comma.override {
-+            nix = self.lix;
-+          };
-+
-           nix-update = nix-update.override {
-             nix = self.lix;
-             inherit (self) nixpkgs-review;
-@@ -171,6 +182,10 @@ let
-           nurl = nurl.override {
-             nix = self.lix;
-           };
-+
-+          nixos-option = nixos-option.override {
-+            nix = self.lix;
-+          };
-         };
-     };
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462023`
+Commit: `539fa8e2e305d6c5b2635cc65aa9e0dc3490dded`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osquery
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462023
+base-commit: 7307bebb99cdd1f9e4e5b58d9c393883e94d6e8e
