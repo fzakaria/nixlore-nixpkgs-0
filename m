@@ -1,49 +1,32 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] podman-desktop: 1.21.0 -> 1.22.0
-Date: Sat, 15 Nov 2025 22:03:18 +0000
-Message-ID: <462053.patch.c34d6d145163@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] podman-desktop: 1.22.0 -> 1.22.1
+Date: Sat, 15 Nov 2025 22:03:19 +0000
+Message-ID: <462053.patch.37d147298476@nixpkgs.nixlore.dev>
 In-Reply-To: <462053@nixpkgs.nixlore.dev>
 References: <462053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462053/commits/c34d6d145163afe9cd64e61c6ba22f7543135e76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462053/commits/37d1472984763c1f54f8332eed459af4bb54a09f
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/podman-desktop/podman-desktop/releases/tag/v1.22.0
-Signed-off-by: misilelab <misileminecord@gmail.com>
-(cherry picked from commit 20f68e9d4c643c8f7d3786ab03b9cf4e1b907e77)
+(cherry picked from commit 97681c03119a7162beac1e5e93905c34c935f482)
 ---
- pkgs/by-name/po/podman-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/po/podman-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index 6ab8a2c43062..6a2578471e39 100644
+index 6a2578471e39..a71efb9b166b 100644
 --- a/pkgs/by-name/po/podman-desktop/package.nix
 +++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   makeWrapper,
-   copyDesktopItems,
--  electron_37,
-+  electron_38,
-   nodejs,
-   pnpm_10,
-   makeDesktopItem,
-@@ -19,12 +19,12 @@
- }:
- 
- let
--  electron = electron_37;
-+  electron = electron_38;
-   appName = "Podman Desktop";
+@@ -24,7 +24,7 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "podman-desktop";
--  version = "1.21.0";
-+  version = "1.22.0";
+-  version = "1.22.0";
++  version = "1.22.1";
  
    passthru.updateScript = _experimental-update-script-combinators.sequence [
      (nix-update-script { })
@@ -51,15 +34,15 @@ index 6ab8a2c43062..6a2578471e39 100644
      owner = "containers";
      repo = "podman-desktop";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Wio+lETdsDhcZvluKV6gUqjT0lTE9nYL5TqPLCR4Kr0=";
-+    hash = "sha256-gq4RMODR7AESMAGpg6ga5LS5SrpWD6pPe6dZ+Rx7a/g=";
+-    hash = "sha256-gq4RMODR7AESMAGpg6ga5LS5SrpWD6pPe6dZ+Rx7a/g=";
++    hash = "sha256-+YM1fiY2bH5nY1L/xWjMbWe5lH1LfyKW47OzCROB3nE=";
    };
  
    pnpmDeps = pnpm_10.fetchDeps {
      inherit (finalAttrs) pname version src;
      fetcherVersion = 1;
--    hash = "sha256-yteFC4/raBdL4gjBtsGL/lVRpo11BuhS7Xm0mFgz3t4=";
-+    hash = "sha256-tWWqnxPO27RcYeix5B+R3CyyyHYQL9PMPRhlse8FyVk=";
+-    hash = "sha256-tWWqnxPO27RcYeix5B+R3CyyyHYQL9PMPRhlse8FyVk=";
++    hash = "sha256-2Cja6CQxjOlxjhsjGQ5C9a/C/2RfzKdvtRCKO7VztwQ=";
    };
  
    patches = [
