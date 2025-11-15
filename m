@@ -1,28 +1,21 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dns-collector: 1.12.0 -> 1.13.0
-Date: Sat, 15 Nov 2025 05:02:16 +0000
-Message-ID: <461729.c3535984729@nixpkgs.nixlore.dev>
-In-Reply-To: <461729@nixpkgs.nixlore.dev>
-References: <461729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wechat: 4.1.4.17-31268 -> 4.1.5.11-31899 for darwin
+Date: Sat, 15 Nov 2025 05:03:24 +0000
+Message-ID: <461821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461729#issuecomment-3535984729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461821
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paepckehh wants to merge this PR.
+Bot-based backport to `release-25.05`, triggered by a label in #461513.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: paepckehh is a maintainer of all touched packages.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461821
+base-commit: ca97a2e0541ce35c4d5a2e262d4711e836e194ba
